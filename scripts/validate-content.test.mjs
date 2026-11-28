@@ -67,11 +67,11 @@ test('Skill Rune structure and realm-fit rules are enforced', () => {
       // realm fit: starter code must not already pass
       const r1 = findTrial(era, 'trial-04-r6').trial;
       r1.starterCode.standard = r1.referenceSolution;
-      // structure: numbered in order
+      // structure: runes sit together at the end of the realm, after the bonus
       const realm6 = era.realms.find((r) => r.id === 'realm-06-crypt');
       const i5 = realm6.trials.findIndex((t) => t.id === 'trial-06-r5');
-      const i6 = realm6.trials.findIndex((t) => t.id === 'trial-06-r6');
-      [realm6.trials[i5], realm6.trials[i6]] = [realm6.trials[i6], realm6.trials[i5]];
+      const [moved] = realm6.trials.splice(i5, 1);
+      realm6.trials.splice(0, 0, moved);
     });
     // map: marker dropped next to spawn, far from its lesson
     const meadow = path.join(dir, 'maps', 'realm-01-meadow.json');
@@ -93,7 +93,7 @@ test('Skill Rune structure and realm-fit rules are enforced', () => {
       /Realm "realm-03-cavern" Skill Runes need at least 4 code and at most 2 fix_bug runes/,
       /Skill Rune "trial-05-r1" shardReward must be 35, the era-01-8bit drill floor/,
       /trial-04-r6: Skill Rune starterCode.standard already passes/,
-      /Realm "realm-06-crypt": Skill Runes must be numbered r1..r6 in order/,
+      /Realm "realm-06-crypt": Skill Runes must sit together at the end of the trials list, after the bonus/,
       /Skill Rune marker "rune-01-r1" is [\d.]+ tiles from spawn/,
       /Skill Rune marker "rune-01-r1" is [\d.]+ tiles from its lesson's marker/,
     ];

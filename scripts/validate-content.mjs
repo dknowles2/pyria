@@ -379,7 +379,8 @@ function main() {
         realm.id,
         realmTrials.filter((t) => !t.isBonus && t.skillRuneFor === undefined).map((t) => t.id)
       );
-      // Structure: runes come last, numbered r1..rN, with mostly "write the code" runes
+      // Structure: runes come last, with mostly "write the code" runes. Rune ids are not renumbered:
+      // saved progress is keyed on them, so a rune that moves to another realm keeps its id.
       const firstRuneIdx = realmTrials.findIndex((t) => t.skillRuneFor !== undefined);
       if (firstRuneIdx >= 0) {
         check(
@@ -387,12 +388,6 @@ function main() {
           `Realm "${realm.id}": Skill Runes must sit together at the end of the trials list, after the bonus`
         );
       }
-      runes.forEach((rune, i) => {
-        check(
-          String(rune.id).endsWith(`-r${i + 1}`),
-          `Realm "${realm.id}": Skill Runes must be numbered r1..r${runes.length} in order ("${rune.id}" is number ${i + 1})`
-        );
-      });
       const codeRunes = runes.filter((t) => t.trialType === 'code').length;
       const fixRunes = runes.filter((t) => t.trialType === 'fix_bug').length;
       check(

@@ -196,7 +196,7 @@
     {"id": "rune-32-01-r5", "type": "skill_rune", "x": 56, "y": 18, "label": "Skill Rune: Find the Lowest Landing", "refId": "trial-32-01-r5", "spriteKey": "statue", "requiredTrialId": "trial-32-01-04"},
     {"id": "rune-32-07-r1", "type": "skill_rune", "x": 41, "y": 37, "label": "Skill Rune: Count Tally's Tools", "refId": "trial-32-07-r1", "spriteKey": "statue", "requiredTrialId": "trial-32-07-01"},
     {"id": "rune-32-07-r2", "type": "skill_rune", "x": 14, "y": 36, "label": "Skill Rune: The Crate Counter Prints Pairs", "refId": "trial-32-07-r2", "spriteKey": "statue", "requiredTrialId": "trial-32-07-02"},
-    {"id": "rune-32-07-r3", "type": "skill_rune", "x": 35, "y": 22, "label": "Skill Rune: Number Tally's Jobs", "refId": "trial-32-07-r3", "spriteKey": "statue", "requiredTrialId": "trial-32-07-03"},
-    {"id": "rune-32-07-r4", "type": "skill_rune", "x": 55, "y": 18, "label": "Skill Rune: Spot the Cracked Plank", "refId": "trial-32-07-r4", "spriteKey": "statue", "requiredTrialId": "trial-32-07-04"}
+    {"id": "rune-32-07-r3", "type": "skill_rune", "x": 36, "y": 24, "label": "Skill Rune: Number Tally's Jobs", "refId": "trial-32-07-r3", "spriteKey": "statue", "requiredTrialId": "trial-32-07-03"},
+    {"id": "rune-32-07-r4", "type": "skill_rune", "x": 54, "y": 20, "label": "Skill Rune: Spot the Cracked Plank", "refId": "trial-32-07-r4", "spriteKey": "statue", "requiredTrialId": "trial-32-07-04"}
   ]
 }

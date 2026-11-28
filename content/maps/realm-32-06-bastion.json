@@ -197,6 +197,6 @@
     {"id": "rune-32-06-r3", "type": "skill_rune", "x": 22, "y": 22, "label": "Skill Rune: Count the Arrows Safely", "refId": "trial-32-06-r3", "spriteKey": "statue", "requiredTrialId": "trial-32-06-03"},
     {"id": "rune-32-06-r4", "type": "skill_rune", "x": 12, "y": 18, "label": "Skill Rune: Share the Bread", "refId": "trial-32-06-r4", "spriteKey": "statue", "requiredTrialId": "trial-32-06-04"},
     {"id": "rune-32-06-r5", "type": "skill_rune", "x": 21, "y": 10, "label": "Skill Rune: Find the Right Shield", "refId": "trial-32-06-r5", "spriteKey": "statue", "requiredTrialId": "trial-32-06-05"},
-    {"id": "rune-32-06-r6", "type": "skill_rune", "x": 20, "y": 9, "label": "Skill Rune: Keep the Good Numbers", "refId": "trial-32-06-r6", "spriteKey": "statue", "requiredTrialId": "trial-32-06-06"}
+    {"id": "rune-32-06-r6", "type": "skill_rune", "x": 19, "y": 8, "label": "Skill Rune: Keep the Good Numbers", "refId": "trial-32-06-r6", "spriteKey": "statue", "requiredTrialId": "trial-32-06-06"}
   ]
 }

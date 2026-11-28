@@ -117,7 +117,7 @@ Everything marked **(enforced)** below fails `npm run test:content`. `scripts/va
 | Field / place | Rule |
 | :--- | :--- |
 | `skillRuneFor` | The id of the regular lesson in the **same realm** that the rune repeats: never the boss, the bonus, or another rune. **(enforced)** |
-| `id` | `<boss id prefix>-r<n>` (`trial-04-r1`, `trial-16-03-r2`), numbered `r1`..`r6` in list order. **(enforced)** |
+| `id` | Ends in `-r<number>` and is unique **(enforced)**. A new rune takes the realm's boss id prefix and the next free number (`trial-04-r1`, `trial-16-03-r2`). **Never renumber or rename a shipped rune id**: saved progress is keyed on trial ids, so a rune that moves to another realm keeps its old id (the 32-bit realms split in #172 kept `trial-32-01-r4` in Stepstone Ridge). |
 | Position | All 6 runes sit together at the **end** of the realm's `trials` list, after the bonus. **(enforced)** |
 | `title` | Starts with `Skill Rune: ` and repeats no other title in the realm. **(enforced)** |
 | `trialType` | At least **4 `code`** and at most **2 `fix_bug`** per realm. No `multiple_choice`. **(enforced)** |
