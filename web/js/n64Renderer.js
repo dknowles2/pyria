@@ -621,6 +621,8 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
       extraEntityDecor.set(key, 'portal');
     } else if (ent.type === 'workshop') {
       extraEntityDecor.set(key, 'anvil');
+    } else if (ent.type === 'skill_rune') {
+      extraEntityDecor.set(key, ent.spriteKey || 'statue');
     }
   }
 
@@ -1599,6 +1601,9 @@ class WebGLN64Renderer {
         floatingMarkers.push({ kind: 'trial', x: ex, y: ey + 1.55, z: ez });
       } else if (ent.type === 'bonus_trial' && !isSolved) {
         floatingMarkers.push({ kind: 'bonus', x: ex, y: ey + 1.5, z: ez });
+      } else if (ent.type === 'skill_rune' && !isSolved) {
+        const open = !ent.requiredTrialId || completed.has(ent.requiredTrialId);
+        floatingMarkers.push({ kind: open ? 'rune' : 'rune_locked', x: ex, y: ey + 1.5, z: ez });
       } else if (ent.type === 'chest' && !isOpened) {
         floatingMarkers.push({ kind: 'chest', x: ex, y: ey + 0.95, z: ez });
       } else if (ent.type === 'easter_egg') {
@@ -1680,6 +1685,17 @@ class WebGLN64Renderer {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('★', p.sx, p.sy + 1);
+      } else if (m.kind === 'rune' || m.kind === 'rune_locked') {
+        const open = m.kind === 'rune';
+        ctx.fillStyle = open ? '#14b8a6' : 'rgba(100, 116, 139, 0.6)';
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, r * (open ? 0.9 : 0.75), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = `bold ${Math.max(9, Math.round(r * (open ? 1.1 : 0.9)))}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(open ? '✦' : '🔒', p.sx, p.sy + 1);
       } else if (m.kind === 'chest') {
         ctx.font = `${Math.max(12, Math.round(r * 1.25))}px sans-serif`;
         ctx.textAlign = 'center';

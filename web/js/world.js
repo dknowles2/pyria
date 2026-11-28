@@ -8,6 +8,7 @@ import {
   renderN643D,
   pickEntityAtScreenPoint,
 } from './renderer3d.js?v=20261128b';
+import { getSkillRuneStatus, isSkillRuneUnlocked } from './skillRunes.js?v=20261128a';
 
 const BASE_TILE_PX = 16;
 const RENDER_SCALE = 3; // 48x48 screen px per 16x16 map tile
@@ -59,6 +60,7 @@ export class WorldEngine {
     this.callbacks = callbacks || {};
 
     this.map = null;
+    this.realm = null;
     this.save = null;
     this.eraKey = '8bit';
 
@@ -381,6 +383,11 @@ export class WorldEngine {
     this.save = save;
     this.eraKey = this.normalizeEraKey(save?.visualEra);
     this.sprites.preloadCore(this.eraKey);
+  }
+
+  /** The realm content (trials, boss, Skill Rune rules) for the map that is loaded next. */
+  setRealm(realm) {
+    this.realm = realm || null;
   }
 
   loadMap(mapData, save, spawnOverride = null) {
@@ -814,7 +821,7 @@ export class WorldEngine {
     if (ent.type === 'portal') {
       return !ent.requiredTrialId || solved.has(ent.requiredTrialId);
     }
-    if (ent.type === 'bonus_trial') {
+    if (ent.type === 'bonus_trial' || ent.type === 'skill_rune') {
       return Boolean(ent.refId && solved.has(ent.refId));
     }
     if (ent.type === 'workshop' || ent.type === 'npc') {
@@ -1702,9 +1709,18 @@ export class WorldEngine {
   getNextObjectiveEntity(completed, rescued) {
     const ents = this.map?.entities || [];
     // 1. First unsolved main Trial whose prerequisite is met
+    const runeStatus = getSkillRuneStatus(this.realm, completed);
     for (const ent of ents) {
       if (ent.type === 'trial' && !completed.has(ent.refId)) {
         if (!ent.requiredTrialId || completed.has(ent.requiredTrialId)) {
+          // The boss stays locked until enough Skill Runes are solved: point at the nearest open rune instead.
+          if (ent.refId === runeStatus.bossTrialId && runeStatus.needed > 0) {
+            const rune = this.getNearestOpenSkillRune(completed);
+            if (rune) {
+              const done = Math.min(runeStatus.solvedCount, runeStatus.required);
+              return { entity: rune, kind: 'skill_rune', text: `Skill Rune ${done}/${runeStatus.required}` };
+            }
+          }
           return { entity: ent, kind: 'trial', text: ent.label || 'Next Trial' };
         }
       }
@@ -1722,6 +1738,20 @@ export class WorldEngine {
       return { entity: portal, kind: 'portal', text: portal.label || 'Next Realm Portal' };
     }
     return null;
+  }
+
+  getNearestOpenSkillRune(completed) {
+    let best = null;
+    let bestDist = Infinity;
+    for (const ent of this.map?.entities || []) {
+      if (ent.type !== 'skill_rune' || completed.has(ent.refId) || !isSkillRuneUnlocked(ent, completed)) continue;
+      const d = Math.hypot(ent.x + 0.5 - this.hero.x, ent.y + 0.5 - this.hero.y);
+      if (d < bestDist) {
+        best = ent;
+        bestDist = d;
+      }
+    }
+    return best;
   }
 
   renderWayfinder(ctx, completed, rescued) {
@@ -2225,6 +2255,10 @@ export class WorldEngine {
       const ex = Math.round(pt.x);
       const ey = Math.round(pt.y);
 
+      if (ent.type === 'skill_rune') {
+        this.drawMinimapSkillRune(ctx, ent, ex, ey, completed);
+        continue;
+      }
       if (ent.type === 'bonus_trial') {
         if (completed.has(ent.refId)) {
           ctx.fillStyle = '#c084fc';
@@ -2783,6 +2817,10 @@ export class WorldEngine {
       const ex = Math.round(mx + (ent.x + 0.5) * scale);
       const ey = Math.round(my + (ent.y + 0.5) * scale);
 
+      if (ent.type === 'skill_rune') {
+        this.drawMinimapSkillRune(ctx, ent, ex, ey, completed);
+        continue;
+      }
       if (ent.type === 'bonus_trial') {
         // Hidden from minimap until discovered/solved!
         if (completed.has(ent.refId)) {
@@ -2900,6 +2938,41 @@ export class WorldEngine {
     ctx.restore();
   }
 
+  /** Teal Skill Rune stone: locked (grey lock), open (teal star), or solved (teal check). */
+  drawSkillRuneMarker(ctx, ent, completed, sx, sy, bob) {
+    if (!this.map.layers.decor[ent.y]?.[ent.x]) {
+      this.sprites.drawTile(ctx, ent.spriteKey || 'statue', this.eraKey, sx, sy, TILE_PX, TILE_PX);
+    }
+    const cx = sx + TILE_PX / 2;
+    const isDone = completed.has(ent.refId);
+    const isOpen = isSkillRuneUnlocked(ent, completed);
+    const cy = sy + 4 + (isDone ? 0 : bob);
+    ctx.beginPath();
+    ctx.arc(cx, cy, isOpen && !isDone ? 10 : 9, 0, Math.PI * 2);
+    ctx.fillStyle = isDone ? '#0f766e' : isOpen ? '#14b8a6' : 'rgba(100, 116, 139, 0.55)';
+    ctx.fill();
+    ctx.strokeStyle = isOpen || isDone ? '#99f6e4' : 'rgba(148, 163, 184, 0.75)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `bold ${isOpen || isDone ? 13 : 10}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(isDone ? '✓' : isOpen ? '✦' : '🔒', cx, cy + 1);
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  /** Minimap dot for a Skill Rune: hidden while locked, teal while open, dim teal once solved. */
+  drawMinimapSkillRune(ctx, ent, ex, ey, completed) {
+    if (!isSkillRuneUnlocked(ent, completed)) return;
+    const isDone = completed.has(ent.refId);
+    ctx.fillStyle = isDone ? '#0f766e' : '#2dd4bf';
+    ctx.beginPath();
+    ctx.arc(ex, ey, isDone ? 2.6 : 3.4, 0, Math.PI * 2);
+    ctx.fill();
+    this.minimapMarkers.push({ x: ex, y: ey, entity: ent });
+  }
+
   drawEntity(ctx, ent, completed, openedChests, rescued, camX, camY) {
     const sx = ent.x * TILE_PX - camX;
     const sy = ent.y * TILE_PX - camY;
@@ -3004,6 +3077,8 @@ export class WorldEngine {
         ctx.fillText('!', cx, cy + 1);
         ctx.textBaseline = 'alphabetic';
       }
+    } else if (ent.type === 'skill_rune') {
+      this.drawSkillRuneMarker(ctx, ent, completed, sx, sy, bob);
     } else if (ent.type === 'bonus_trial' || ent.type === 'easter_egg') {
       const foundEggs = new Set(this.save.foundEasterEggs || []);
       const isFound = ent.type === 'bonus_trial' ? completed.has(ent.refId) : foundEggs.has(ent.id);

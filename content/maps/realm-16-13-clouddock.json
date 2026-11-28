@@ -190,6 +190,12 @@
     {"id": "chest-realm-16-13-clouddock-6", "type": "chest", "x": 6, "y": 16, "label": "Cloud Dock Chest #6", "refId": null, "spriteKey": "chest_closed", "shardReward": 50, "requiredTrialId": "trial-16-13-05"},
     {"id": "bonus-realm-16-13-clouddock", "type": "bonus_trial", "x": 15, "y": 42, "label": "Secret Rune: Nimbus's Grid Riddle!", "refId": "trial-16-13-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-16-13-clouddock-a", "type": "easter_egg", "x": 57, "y": 31, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Cloud Dock Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Cloud Dock?!'", "shardReward": 20},
-    {"id": "egg-realm-16-13-clouddock-b", "type": "easter_egg", "x": 6, "y": 24, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Cloud Dock Bit!", "message": "Pip dances around a crystal humming with Cloud magic!", "shardReward": 20}
+    {"id": "egg-realm-16-13-clouddock-b", "type": "easter_egg", "x": 6, "y": 24, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Cloud Dock Bit!", "message": "Pip dances around a crystal humming with Cloud magic!", "shardReward": 20},
+    {"id": "rune-16-13-r1", "type": "skill_rune", "x": 16, "y": 36, "label": "trial-16-13-r1", "refId": "trial-16-13-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-13-01"},
+    {"id": "rune-16-13-r2", "type": "skill_rune", "x": 37, "y": 34, "label": "trial-16-13-r2", "refId": "trial-16-13-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-13-02"},
+    {"id": "rune-16-13-r3", "type": "skill_rune", "x": 47, "y": 34, "label": "trial-16-13-r3", "refId": "trial-16-13-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-13-02b"},
+    {"id": "rune-16-13-r4", "type": "skill_rune", "x": 54, "y": 31, "label": "trial-16-13-r4", "refId": "trial-16-13-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-13-03"},
+    {"id": "rune-16-13-r5", "type": "skill_rune", "x": 46, "y": 17, "label": "trial-16-13-r5", "refId": "trial-16-13-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-13-04"},
+    {"id": "rune-16-13-r6", "type": "skill_rune", "x": 25, "y": 18, "label": "trial-16-13-r6", "refId": "trial-16-13-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-13-05"}
   ]
 }

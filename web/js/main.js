@@ -41,6 +41,13 @@ import {
   buildPreferencesForFamiliarity,
   getFamiliarityOption,
 } from './onboarding.js?v=20261127r';
+import {
+  describeSkillRuneNeed,
+  getCoreTrials,
+  getSkillRuneStatus,
+  isBossLockedBySkillRunes,
+  isSkillRuneUnlocked,
+} from './skillRunes.js?v=20261128a';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -476,7 +483,7 @@ function getBonusLockInfo(entity, save, realm) {
     };
   }
   const activeRealm = realm || state.activeRealm;
-  const coreTrials = (activeRealm?.trials || []).filter((t) => !t.isBonus);
+  const coreTrials = getCoreTrials(activeRealm);
   const bossTrialId = activeRealm?.cutscenes?.bossTrialId || coreTrials[coreTrials.length - 1]?.id;
   const bossTrial = coreTrials.find((t) => t.id === bossTrialId);
   const unsolvedCore = coreTrials.filter((t) => !completed.has(t.id));
@@ -507,7 +514,7 @@ function updateInteractPrompt(entity) {
   }
   const solved = getSolvedTrialsSet(state.activeSave);
   touchBtn?.classList.add('near-target');
-  if ((entity.type === 'trial' || entity.type === 'bonus_trial') && solved.has(entity.refId)) {
+  if ((entity.type === 'trial' || entity.type === 'bonus_trial' || entity.type === 'skill_rune') && solved.has(entity.refId)) {
     label.textContent = `✓ ${entity.label} (Completed)`;
     if (touchLabel) touchLabel.textContent = 'Done';
     prompt.classList.remove('hidden');
@@ -522,6 +529,20 @@ function updateInteractPrompt(entity) {
       return;
     }
   }
+  if (entity.type === 'skill_rune' && !isSkillRuneUnlocked(entity, solved)) {
+    const source = getTrial(entity.requiredTrialId)?.trial;
+    label.textContent = `🔒 ${entity.label} (Solve "${source?.title || 'the earlier Trial'}" first)`;
+    if (touchLabel) touchLabel.textContent = 'Locked';
+    prompt.classList.remove('hidden');
+    return;
+  }
+  if (entity.type === 'trial' && isBossLockedBySkillRunes(state.activeRealm, entity.refId, solved)) {
+    const needed = getSkillRuneStatus(state.activeRealm, solved).needed;
+    label.textContent = `🔒 ${entity.label} (Needs ${needed} more Skill Rune${needed === 1 ? '' : 's'})`;
+    if (touchLabel) touchLabel.textContent = 'Locked';
+    prompt.classList.remove('hidden');
+    return;
+  }
   let verb = 'Inspect';
   let shortLabel = 'Act';
   if (entity.type === 'npc') { verb = 'Talk to'; shortLabel = 'Talk'; }
@@ -531,6 +552,7 @@ function updateInteractPrompt(entity) {
   else if (entity.type === 'portal') { verb = 'Step into'; shortLabel = 'Portal'; }
   else if (entity.type === 'trial') { verb = 'Begin'; shortLabel = 'Code'; }
   else if (entity.type === 'bonus_trial') { verb = 'Discover'; shortLabel = 'Bonus'; }
+  else if (entity.type === 'skill_rune') { verb = 'Solve'; shortLabel = 'Rune'; }
   else if (entity.type === 'easter_egg') { verb = 'Inspect'; shortLabel = 'Secret'; }
   label.textContent = `${verb} ${entity.label}`;
   if (touchLabel) touchLabel.textContent = shortLabel;
@@ -645,15 +667,22 @@ function updateHud() {
     hudHeroCodeBtn.classList.toggle('hidden', !showUpgrade);
   }
 
-  // Realm Trials progress indicator (excludes hidden isBonus Trials from main Vault count)
+  // Realm Trials progress indicator (excludes the hidden bonus and the Skill Runes from the main count)
   const completed = getSolvedTrialsSet(save);
-  const realmTrials = (state.activeRealm?.trials || []).filter((t) => !t.isBonus);
+  const realmTrials = getCoreTrials(state.activeRealm);
+  const runeStatus = getSkillRuneStatus(state.activeRealm, completed);
   const solvedInRealm = realmTrials.filter((t) => completed.has(t.id)).length;
   const totalInRealm = realmTrials.length;
   const trialsEl = $('#hud-trials-progress');
   if (trialsEl) {
     const allDone = totalInRealm > 0 && solvedInRealm >= totalInRealm;
-    trialsEl.textContent = `${allDone ? '✓' : '★'} Trials: ${solvedInRealm}/${totalInRealm}`;
+    const runeText = runeStatus.required > 0
+      ? ` · ✦ Runes: ${Math.min(runeStatus.solvedCount, runeStatus.required)}/${runeStatus.required}`
+      : '';
+    trialsEl.textContent = `${allDone ? '✓' : '★'} Trials: ${solvedInRealm}/${totalInRealm}${runeText}`;
+    trialsEl.title = runeStatus.required > 0
+      ? `Skill Runes solved: ${runeStatus.solvedCount} of ${runeStatus.total}. The boss gate needs ${runeStatus.required}.`
+      : '';
     trialsEl.classList.toggle('all-complete', allDone);
   }
 
@@ -686,7 +715,9 @@ function updateHud() {
   const realmDragon = state.activeRealm?.dragon;
   const nextTrial = realmTrials.find((t) => !completed.has(t.id));
   let tip = 'Explore the realm! Press E or click nearby to interact.';
-  if (nextTrial) {
+  if (nextTrial && nextTrial.id === runeStatus.bossTrialId && runeStatus.needed > 0) {
+    tip = `The boss gate is locked! ${describeSkillRuneNeed(runeStatus.needed)} Look for the teal ✦ Skill Rune stones.`;
+  } else if (nextTrial) {
     // Many titles already end in "!" or "?", so only add a period when the title has no ending mark.
     const titleEnd = /[.!?]$/.test(nextTrial.title) ? '' : '.';
     tip = `Next Trial (${solvedInRealm}/${totalInRealm}): ${nextTrial.title}${titleEnd} Follow the gold ! marker on your minimap!`;
@@ -1613,6 +1644,7 @@ async function loadRealm(realmId, spawnOverride = null) {
   state.activeMap = mapData;
   const visualEra = normalizeVisualEra(state.activeSave.visualEra);
   state.world.setEraKey(visualEra);
+  state.world.setRealm(realm);
   state.world.loadMap(mapData, state.activeSave, spawnOverride);
   const startX = Math.floor(state.world.hero.x);
   const startY = Math.floor(state.world.hero.y);
@@ -1683,7 +1715,7 @@ async function handleEntityInteractInner(entity) {
     const npc = getNpc(entity.refId);
     if (entity.refId === 'elder-ada') {
       const realm = state.activeRealm;
-      const realmTrials = (realm?.trials || []).filter((t) => !t.isBonus);
+      const realmTrials = getCoreTrials(realm);
       const solvedCount = realmTrials.filter((t) => completed.has(t.id)).length;
       const nextTrial = realmTrials.find((t) => !completed.has(t.id));
       const dragon = realm?.dragon;
@@ -1764,7 +1796,23 @@ async function handleEntityInteractInner(entity) {
     return;
   }
 
-  if (entity.type === 'trial' || entity.type === 'bonus_trial') {
+  if (entity.type === 'trial' || entity.type === 'bonus_trial' || entity.type === 'skill_rune') {
+    if (entity.type === 'skill_rune' && !isSkillRuneUnlocked(entity, completed)) {
+      const source = getTrial(entity.requiredTrialId)?.trial;
+      audio.playError();
+      showToast(`🔒 Pip: Solve "${source?.title || 'the earlier Trial'}" first to wake this Skill Rune!`);
+      return;
+    }
+    if (
+      entity.type === 'trial' &&
+      !completed.has(entity.refId) &&
+      isBossLockedBySkillRunes(state.activeRealm, entity.refId, completed)
+    ) {
+      const needed = getSkillRuneStatus(state.activeRealm, completed).needed;
+      audio.playError();
+      showToast(`🔒 Pip: ${describeSkillRuneNeed(needed)} Look for the teal ✦ Skill Rune stones!`);
+      return;
+    }
     if (entity.type === 'bonus_trial') {
       const lockInfo = getBonusLockInfo(entity, save, state.activeRealm);
       if (lockInfo.locked) {

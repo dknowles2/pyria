@@ -316,6 +316,7 @@ function getEntityScreenHitbox(ent, screenScale) {
       return { cyOffset: 24 * screenScale, rx: 22 * screenScale, ry: 28 * screenScale };
     case 'trial':
     case 'bonus_trial':
+    case 'skill_rune':
       return { cyOffset: 22 * screenScale, rx: 26 * screenScale, ry: 32 * screenScale };
     case 'portal':
       return { cyOffset: 20 * screenScale, rx: 24 * screenScale, ry: 28 * screenScale };
@@ -2731,7 +2732,8 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
           (ent.type === 'portal' ||
             ent.type === 'workshop' ||
             ent.type === 'easter_egg' ||
-            ent.type === 'bonus_trial') &&
+            ent.type === 'bonus_trial' ||
+            ent.type === 'skill_rune') &&
           ent.spriteKey
         ) {
           drawIsoProp(ctx, ent.spriteKey, p.x, p.y, ent.x, ent.y, time);
@@ -2811,6 +2813,18 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
           ctx.font = 'bold 11px monospace';
           ctx.textAlign = 'center';
           ctx.fillText('★', p.x, p.y - 30 + bob);
+        } else if (ent.type === 'skill_rune' && !isSolved) {
+          // Teal Skill Rune: a star when open, a lock until the lesson it repeats is solved
+          const open = !ent.requiredTrialId || completed.has(ent.requiredTrialId);
+          const bob = open ? Math.sin(time * 5 + ent.x) * 3 : 0;
+          ctx.fillStyle = open ? '#14b8a6' : 'rgba(100, 116, 139, 0.6)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y - 34 + bob, open ? 8 : 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `bold ${open ? 11 : 9}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText(open ? '✦' : '🔒', p.x, p.y - 30 + bob);
         } else if (ent.type === 'chest' && !isOpened) {
           const bob = Math.sin(time * 4.5 + ent.x) * 2;
           ctx.fillStyle = '#fde047';
@@ -3029,7 +3043,8 @@ export function renderN643D(engine, ctx, dynamicOverrides, completed, openedChes
         (tileEnt.type === 'portal' ||
           tileEnt.type === 'workshop' ||
           tileEnt.type === 'easter_egg' ||
-          tileEnt.type === 'bonus_trial')
+          tileEnt.type === 'bonus_trial' ||
+          tileEnt.type === 'skill_rune')
           ? tileEnt.spriteKey
           : null);
 
@@ -3208,6 +3223,17 @@ export function renderN643D(engine, ctx, dynamicOverrides, completed, openedChes
           ctx.beginPath();
           ctx.arc(p.sx, p.sy - s * 1.2 + bob, Math.max(6, s * 0.2), 0, Math.PI * 2);
           ctx.fill();
+        } else if (ent.type === 'skill_rune' && !isSolved) {
+          const open = !ent.requiredTrialId || completed.has(ent.requiredTrialId);
+          const bob = open ? Math.sin(time * 5 + ent.x) * s * 0.12 : 0;
+          ctx.fillStyle = open ? '#14b8a6' : 'rgba(100, 116, 139, 0.6)';
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy - s * 1.2 + bob, Math.max(6, s * 0.2), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `bold ${Math.max(9, Math.round(s * 0.24))}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText(open ? '✦' : '🔒', p.sx, p.sy - s * 1.12 + bob);
         }
       },
     });

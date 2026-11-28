@@ -15,6 +15,11 @@ const ROOT = path.resolve(__dirname, '..');
 const CONTENT_DIR = path.join(ROOT, 'content');
 
 const VALID_TRIAL_TYPES = new Set(['code', 'multiple_choice', 'fix_bug']);
+// Skill Runes: optional repetition challenges on the realm map. Each one repeats an
+// earlier lesson (`skillRuneFor`), and a realm's boss stays locked until the player
+// has solved `skillRunesRequired` of them.
+const SKILL_RUNES_PER_REALM = 6;
+const SKILL_RUNE_ID = /-r\d+$/;
 const VALID_SIMPLE_CONSTRUCTS = new Set([
   'if', 'elif', 'else', 'for', 'while', 'while_true', 'break', 'continue',
   'def', 'return', 'class', 'try', 'except', 'with', 'list_comp', 'gen_exp', 'lambda',
@@ -117,6 +122,7 @@ function main() {
   const seenDragonIds = new Set();
   const seenTrialIds = new Set();
   const allTrials = [];
+  const skillRunesByRealm = new Map();
   let totalRealms = 0;
   let totalTrials = 0;
 
@@ -273,6 +279,7 @@ function main() {
           trialType,
           isBoss: trial.id === realmBossTrialId,
           isBonus: Boolean(trial.isBonus || trial.id.endsWith('-bonus')),
+          skillRuneFor: typeof trial.skillRuneFor === 'string' ? trial.skillRuneFor : null,
           concepts: trialConcepts || [],
           codeSnippet: typeof trial.codeSnippet === 'string' ? trial.codeSnippet : '',
           referenceSolution: typeof trial.referenceSolution === 'string' ? trial.referenceSolution : '',
@@ -280,6 +287,37 @@ function main() {
           requiredConstructs: Array.isArray(trial.requiredConstructs) ? trial.requiredConstructs : [],
           variants: Array.isArray(trial.variants) ? trial.variants : [],
         });
+      }
+
+      // Skill Runes for this realm
+      const realmTrials = (trials || []).filter(isPlainObject);
+      const byId = new Map(realmTrials.map((t) => [t.id, t]));
+      const runes = realmTrials.filter((t) => t.skillRuneFor !== undefined);
+      skillRunesByRealm.set(realm.id, runes.map((t) => ({ id: t.id, source: t.skillRuneFor, title: t.title })));
+      check(
+        runes.length === SKILL_RUNES_PER_REALM,
+        `Realm "${realm.id}" has ${runes.length} Skill Runes, expected ${SKILL_RUNES_PER_REALM}`
+      );
+      check(
+        Number.isInteger(realm.skillRunesRequired) && realm.skillRunesRequired >= 1 && realm.skillRunesRequired <= runes.length,
+        `Realm "${realm.id}" skillRunesRequired must be a whole number from 1 to its Skill Rune count (${runes.length})`
+      );
+      for (const rune of runes) {
+        const source = byId.get(rune.skillRuneFor);
+        check(SKILL_RUNE_ID.test(rune.id), `Skill Rune "${rune.id}" id must end in -r<number>`);
+        check(!rune.isBonus, `Skill Rune "${rune.id}" must not also be a bonus trial`);
+        check(rune.id !== realmBossTrialId, `Skill Rune "${rune.id}" must not be the realm boss`);
+        check(Boolean(source), `Skill Rune "${rune.id}" skillRuneFor "${rune.skillRuneFor}" is not a trial in realm "${realm.id}"`);
+        if (source) {
+          check(
+            source.id !== realmBossTrialId && !source.isBonus && source.skillRuneFor === undefined,
+            `Skill Rune "${rune.id}" must repeat a regular lesson, not "${source.id}"`
+          );
+          check(
+            realmTrials.indexOf(source) < realmTrials.indexOf(rune),
+            `Skill Rune "${rune.id}" must come after the lesson it repeats ("${source.id}") in the trials list`
+          );
+        }
       }
     }
   }
@@ -368,6 +406,33 @@ function main() {
       }
     }
 
+    // Skill Rune markers: one per rune, gated on the lesson it repeats, on a free walkable tile
+    const runeEntities = (Array.isArray(map.entities) ? map.entities : []).filter(
+      (e) => isPlainObject(e) && e.type === 'skill_rune'
+    );
+    const expectedRunes = skillRunesByRealm.get(expectedRealmId) || [];
+    for (const rune of expectedRunes) {
+      const markers = runeEntities.filter((e) => e.refId === rune.id);
+      check(markers.length === 1, `Map ${file}: Skill Rune "${rune.id}" needs exactly one skill_rune marker (found ${markers.length})`);
+      const m = markers[0];
+      if (!m) continue;
+      check(
+        m.requiredTrialId === rune.source,
+        `Map ${file}: Skill Rune marker "${m.id}" must have requiredTrialId "${rune.source}"`
+      );
+      check(m.label === rune.title, `Map ${file}: Skill Rune marker "${m.id}" label must copy the trial title`);
+      const row = Array.isArray(layers?.collision) ? layers.collision[m.y] : null;
+      check(Array.isArray(row) && row[m.x] === 0, `Map ${file}: Skill Rune marker "${m.id}" sits on a blocked tile`);
+      const sharing = (map.entities || []).filter((e) => isPlainObject(e) && e !== m && e.x === m.x && e.y === m.y);
+      check(sharing.length === 0, `Map ${file}: Skill Rune marker "${m.id}" shares its tile with "${sharing[0]?.id}"`);
+    }
+    for (const e of runeEntities) {
+      check(
+        expectedRunes.some((r) => r.id === e.refId),
+        `Map ${file}: skill_rune marker "${e.id}" points at "${e.refId}", which is not a Skill Rune in this realm`
+      );
+    }
+
     if (spawnInBounds && Array.isArray(layers?.collision) && Array.isArray(layers.collision[map.spawn.y])) {
       check(
         layers.collision[map.spawn.y][map.spawn.x] === 0,
@@ -391,6 +456,7 @@ passed = 0
 coding = 0
 cheat_passed = []
 seen_features = set()
+seen_after = {}
 
 def _calls(tree, names):
     for n in ast.walk(tree):
@@ -598,13 +664,22 @@ for t in trials:
     code = t["referenceSolution"]
     code_for_feats = code or t["codeSnippet"]
     feats = extract_features(code_for_feats)
-    if t["isBoss"] or t["isBonus"]:
+    if t.get("skillRuneFor"):
+        # A Skill Rune unlocks right after the lesson it repeats, so it may only use
+        # what the player had seen by then.
+        known = seen_after.get(t["skillRuneFor"], seen_features)
+        new_feats = sorted(feats - known)
+        if new_feats:
+            errs.append(f"Trial {tid}: Skill Rune uses features not yet taught by {t['skillRuneFor']}: {', '.join(new_feats)}")
+    elif t["isBoss"] or t["isBonus"]:
         new_feats = sorted(feats - seen_features)
         if new_feats:
             kind = "bonus" if t["isBonus"] else "boss"
             errs.append(f"Trial {tid}: debuts features in {kind} trial: {', '.join(new_feats)}")
     else:
         seen_features |= feats
+    if not t.get("skillRuneFor"):
+        seen_after[t["id"]] = frozenset(seen_features)
 
     if t["trialType"] not in ("code", "fix_bug") or not code.strip() or not t["testCode"].strip():
         continue

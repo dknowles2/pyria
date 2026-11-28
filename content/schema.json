@@ -331,6 +331,10 @@
               ]
             }
           }
+        },
+        "skillRuneFor": {
+          "type": "string",
+          "description": "Marks this trial as a Skill Rune: an optional repetition challenge that repeats the named earlier lesson in the same realm. It unlocks once that lesson is solved and appears on the map as a skill_rune marker."
         }
       }
     },
@@ -389,6 +393,11 @@
           "items": {
             "$ref": "#/$defs/trial"
           }
+        },
+        "skillRunesRequired": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many of this realm's Skill Runes the player must solve before the boss trial opens."
         }
       }
     },

@@ -732,7 +732,7 @@ export class ModalManager {
           <div>
             <h2>✓ ${escapeHtml(trial.title)}</h2>
             <div class="modal-badges">
-              <span class="pill pill-green">${isPractice ? '✓ PRACTICE COMPLETE' : trial.isBonus ? '✦ BONUS TRIAL COMPLETE' : '✓ TRIAL COMPLETE'}</span>
+              <span class="pill pill-green">${isPractice ? '✓ PRACTICE COMPLETE' : trial.isBonus ? '✦ BONUS TRIAL COMPLETE' : trial.skillRuneFor ? '✦ SKILL RUNE COMPLETE' : '✓ TRIAL COMPLETE'}</span>
               ${solvedInChallenge ? `<span class="pill pill-violet">🏆 CHALLENGE MASTERED (+${CHALLENGE_BONUS_SHARDS} Bonus 💎)</span>` : ''}
               <span class="pill pill-blue">${escapeHtml(realm.name)}</span>
             </div>
@@ -742,7 +742,7 @@ export class ModalManager {
 
         <div class="trial-complete-card">
           <div class="trial-complete-icon">${solvedInChallenge ? '🏆' : '✓'}</div>
-          <h3 class="trial-complete-title">${isPractice ? 'Great Practice Run!' : solvedInChallenge ? '🏆 Challenge Mode Mastered!' : trial.isBonus ? '🌟 Hidden Bonus Complete!' : '🎉 Trial Complete!'}</h3>
+          <h3 class="trial-complete-title">${isPractice ? 'Great Practice Run!' : solvedInChallenge ? '🏆 Challenge Mode Mastered!' : trial.isBonus ? '🌟 Hidden Bonus Complete!' : trial.skillRuneFor ? '✦ Skill Rune Solved!' : '🎉 Trial Complete!'}</h3>
           <p class="dialogue-text">
             ${
               isPractice

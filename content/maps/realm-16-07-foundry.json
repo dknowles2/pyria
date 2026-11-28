@@ -191,6 +191,12 @@
     {"id": "chest-realm-16-07-foundry-6", "type": "chest", "x": 5, "y": 5, "label": "Steam Foundry Chest #6", "refId": null, "spriteKey": "chest_closed", "shardReward": 50, "requiredTrialId": "trial-16-07-05"},
     {"id": "bonus-realm-16-07-foundry", "type": "bonus_trial", "x": 18, "y": 43, "label": "Secret Rune: Piston's Return Riddle!", "refId": "trial-16-07-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-16-07-foundry-a", "type": "easter_egg", "x": 32, "y": 43, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Steam Foundry Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Steam Foundry?!'", "shardReward": 20},
-    {"id": "egg-realm-16-07-foundry-b", "type": "easter_egg", "x": 24, "y": 5, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Steam Foundry Bit!", "message": "Pip dances around a crystal humming with Steam magic!", "shardReward": 20}
+    {"id": "egg-realm-16-07-foundry-b", "type": "easter_egg", "x": 24, "y": 5, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Steam Foundry Bit!", "message": "Pip dances around a crystal humming with Steam magic!", "shardReward": 20},
+    {"id": "rune-16-07-r1", "type": "skill_rune", "x": 52, "y": 36, "label": "trial-16-07-r1", "refId": "trial-16-07-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-07-02"},
+    {"id": "rune-16-07-r2", "type": "skill_rune", "x": 42, "y": 22, "label": "trial-16-07-r2", "refId": "trial-16-07-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-07-03"},
+    {"id": "rune-16-07-r3", "type": "skill_rune", "x": 22, "y": 22, "label": "trial-16-07-r3", "refId": "trial-16-07-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-07-04"},
+    {"id": "rune-16-07-r4", "type": "skill_rune", "x": 13, "y": 22, "label": "trial-16-07-r4", "refId": "trial-16-07-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-07-04b"},
+    {"id": "rune-16-07-r5", "type": "skill_rune", "x": 12, "y": 18, "label": "trial-16-07-r5", "refId": "trial-16-07-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-07-05"},
+    {"id": "rune-16-07-r6", "type": "skill_rune", "x": 17, "y": 10, "label": "trial-16-07-r6", "refId": "trial-16-07-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-07-05b"}
   ]
 }

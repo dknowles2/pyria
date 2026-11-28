@@ -108,7 +108,16 @@ Each trial has a marker in `content/maps/<realm>.json` carrying a player-visible
 - `content/maps/*.json` do **not** (their arrays are compact), so edit them as text and never reserialize them.
 - `assets/world/maps_bundle.js` is a derived copy of the maps read only by `assets/world/preview.html`; the game fetches `content/maps` directly. `assets/tilesets/build_tilesets.py` now bundles only two of the 36 maps, so regenerating it would discard the rest. Patch it in place, or leave it.
 
-## 11. Verification
+## 11. Skill Runes (Repetition Before the Boss)
+Every realm has **6 Skill Runes**: optional practice challenges on the realm map. A realm's boss trial stays locked until the player has solved `realm.skillRunesRequired` of them (2 everywhere today).
+
+- **A Skill Rune is a trial with `skillRuneFor`**, the id of the earlier lesson it repeats. Its id ends in `-r<number>` (`trial-04-r1`, `trial-16-03-r2`), its title starts with `Skill Rune: `, and it sits at the end of the realm's `trials` list, after the bonus.
+- **It teaches nothing new.** Same skill as its source lesson, new situation: different story, names, values, and output. No `introChoice`, no `multiple_choice`. `npm run test:content` fails a rune that uses anything the player had not seen by the time its source lesson was solved.
+- **About the same difficulty as the source lesson**, at the era's drill floor for shards (35, 45, 60, 70 for eras 1-4).
+- **Map marker:** one `skill_rune` entity per rune in `content/maps/<realm>.json`, with `refId` = the rune, `requiredTrialId` = its source lesson, `label` = the rune's title, on a free walkable tile near the source lesson's marker. The marker unlocks when the source lesson is solved.
+- The game logic lives in `web/js/skillRunes.js` (boss lock, rune counts) and is shared by `main.js` and `world.js`. The secret bonus rune is separate: it still opens after the boss and does not count as a Skill Rune.
+
+## 12. Verification
 - After editing any lesson file, always run:
   - `npm run test:content` (validates schema, maps, reference solutions, `requiredConstructs`, `variants`, and concept backing)
   - `npm run test:text` (rule 0 over the content JSON, the maps, `web/js`, and `web/index.html`)

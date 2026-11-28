@@ -192,6 +192,12 @@
     {"id": "chest-realm-08-citadel-6", "type": "chest", "x": 41, "y": 29, "label": "Null's Pixel Citadel Chest #6", "refId": null, "spriteKey": "chest_closed", "shardReward": 50, "requiredTrialId": "trial-08-05"},
     {"id": "bonus-realm-08-citadel", "type": "bonus_trial", "x": 19, "y": 43, "label": "Secret Rune: Nova's Starlight Multiplier", "refId": "trial-08-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-08-citadel-a", "type": "easter_egg", "x": 57, "y": 43, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Null's Pixel Citadel Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Null's Pixel Citadel?!'", "shardReward": 20},
-    {"id": "egg-realm-08-citadel-b", "type": "easter_egg", "x": 5, "y": 26, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Null's Pixel Citadel Bit!", "message": "Pip dances around a crystal humming with Starlight magic!", "shardReward": 20}
+    {"id": "egg-realm-08-citadel-b", "type": "easter_egg", "x": 5, "y": 26, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Null's Pixel Citadel Bit!", "message": "Pip dances around a crystal humming with Starlight magic!", "shardReward": 20},
+    {"id": "rune-08-r1", "type": "skill_rune", "x": 42, "y": 38, "label": "trial-08-r1", "refId": "trial-08-r1", "spriteKey": "statue", "requiredTrialId": "trial-08-01b"},
+    {"id": "rune-08-r2", "type": "skill_rune", "x": 55, "y": 37, "label": "trial-08-r2", "refId": "trial-08-r2", "spriteKey": "statue", "requiredTrialId": "trial-08-02"},
+    {"id": "rune-08-r3", "type": "skill_rune", "x": 51, "y": 26, "label": "trial-08-r3", "refId": "trial-08-r3", "spriteKey": "statue", "requiredTrialId": "trial-08-02b"},
+    {"id": "rune-08-r4", "type": "skill_rune", "x": 27, "y": 5, "label": "trial-08-r4", "refId": "trial-08-r4", "spriteKey": "statue", "requiredTrialId": "trial-08-04"},
+    {"id": "rune-08-r5", "type": "skill_rune", "x": 18, "y": 17, "label": "trial-08-r5", "refId": "trial-08-r5", "spriteKey": "statue", "requiredTrialId": "trial-08-04b"},
+    {"id": "rune-08-r6", "type": "skill_rune", "x": 18, "y": 25, "label": "trial-08-r6", "refId": "trial-08-r6", "spriteKey": "statue", "requiredTrialId": "trial-08-05"}
   ]
 }

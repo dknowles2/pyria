@@ -192,6 +192,12 @@
     {"id": "chest-realm-16-03-grotto-6", "type": "chest", "x": 5, "y": 5, "label": "Pearl Grotto Chest #6", "refId": null, "spriteKey": "chest_closed", "shardReward": 50, "requiredTrialId": "trial-16-03-05"},
     {"id": "bonus-realm-16-03-grotto", "type": "bonus_trial", "x": 18, "y": 43, "label": "Secret Rune: Nacre's Min Riddle!", "refId": "trial-16-03-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-16-03-grotto-a", "type": "easter_egg", "x": 32, "y": 43, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Pearl Grotto Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Pearl Grotto?!'", "shardReward": 20},
-    {"id": "egg-realm-16-03-grotto-b", "type": "easter_egg", "x": 24, "y": 5, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Pearl Grotto Bit!", "message": "Pip dances around a crystal humming with Light magic!", "shardReward": 20}
+    {"id": "egg-realm-16-03-grotto-b", "type": "easter_egg", "x": 24, "y": 5, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Pearl Grotto Bit!", "message": "Pip dances around a crystal humming with Light magic!", "shardReward": 20},
+    {"id": "rune-16-03-r1", "type": "skill_rune", "x": 48, "y": 36, "label": "trial-16-03-r1", "refId": "trial-16-03-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-03-02"},
+    {"id": "rune-16-03-r2", "type": "skill_rune", "x": 46, "y": 28, "label": "trial-16-03-r2", "refId": "trial-16-03-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-03-02b"},
+    {"id": "rune-16-03-r3", "type": "skill_rune", "x": 42, "y": 22, "label": "trial-16-03-r3", "refId": "trial-16-03-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-03-03"},
+    {"id": "rune-16-03-r4", "type": "skill_rune", "x": 22, "y": 22, "label": "trial-16-03-r4", "refId": "trial-16-03-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-03-04"},
+    {"id": "rune-16-03-r5", "type": "skill_rune", "x": 13, "y": 22, "label": "trial-16-03-r5", "refId": "trial-16-03-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-03-04b"},
+    {"id": "rune-16-03-r6", "type": "skill_rune", "x": 12, "y": 18, "label": "trial-16-03-r6", "refId": "trial-16-03-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-03-05"}
   ]
 }

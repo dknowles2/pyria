@@ -190,6 +190,12 @@
     {"id": "chest-realm-16-10-alembic-6", "type": "chest", "x": 58, "y": 8, "label": "Crystal Alembic Chest #6", "refId": null, "spriteKey": "chest_closed", "shardReward": 50, "requiredTrialId": "trial-16-10-05"},
     {"id": "bonus-realm-16-10-alembic", "type": "bonus_trial", "x": 22, "y": 43, "label": "Secret Rune: Prism's f-String Math!", "refId": "trial-16-10-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-16-10-alembic-a", "type": "easter_egg", "x": 15, "y": 8, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Crystal Alembic Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Crystal Alembic?!'", "shardReward": 20},
-    {"id": "egg-realm-16-10-alembic-b", "type": "easter_egg", "x": 48, "y": 42, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Crystal Alembic Bit!", "message": "Pip dances around a crystal humming with Crystal magic!", "shardReward": 20}
+    {"id": "egg-realm-16-10-alembic-b", "type": "easter_egg", "x": 48, "y": 42, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Crystal Alembic Bit!", "message": "Pip dances around a crystal humming with Crystal magic!", "shardReward": 20},
+    {"id": "rune-16-10-r1", "type": "skill_rune", "x": 22, "y": 37, "label": "trial-16-10-r1", "refId": "trial-16-10-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-10-01"},
+    {"id": "rune-16-10-r2", "type": "skill_rune", "x": 12, "y": 29, "label": "trial-16-10-r2", "refId": "trial-16-10-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-10-02"},
+    {"id": "rune-16-10-r3", "type": "skill_rune", "x": 15, "y": 18, "label": "trial-16-10-r3", "refId": "trial-16-10-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-10-03"},
+    {"id": "rune-16-10-r4", "type": "skill_rune", "x": 35, "y": 22, "label": "trial-16-10-r4", "refId": "trial-16-10-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-10-03b"},
+    {"id": "rune-16-10-r5", "type": "skill_rune", "x": 39, "y": 26, "label": "trial-16-10-r5", "refId": "trial-16-10-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-10-04"},
+    {"id": "rune-16-10-r6", "type": "skill_rune", "x": 55, "y": 29, "label": "trial-16-10-r6", "refId": "trial-16-10-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-10-05"}
   ]
 }

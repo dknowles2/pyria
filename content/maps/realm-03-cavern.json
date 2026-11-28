@@ -192,6 +192,12 @@
     {"id": "chest-realm-03-cavern-6", "type": "chest", "x": 5, "y": 5, "label": "Cinder Cavern Chest #6", "refId": null, "spriteKey": "chest_closed", "shardReward": 50, "requiredTrialId": "trial-03-05"},
     {"id": "bonus-realm-03-cavern", "type": "bonus_trial", "x": 18, "y": 43, "label": "Secret Rune: Emberwing's Secret Flame", "refId": "trial-03-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-03-cavern-a", "type": "easter_egg", "x": 32, "y": 43, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Cinder Cavern Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Cinder Cavern?!'", "shardReward": 20},
-    {"id": "egg-realm-03-cavern-b", "type": "easter_egg", "x": 24, "y": 5, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Cinder Cavern Bit!", "message": "Pip dances around a crystal humming with Fire magic!", "shardReward": 20}
+    {"id": "egg-realm-03-cavern-b", "type": "easter_egg", "x": 24, "y": 5, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Cinder Cavern Bit!", "message": "Pip dances around a crystal humming with Fire magic!", "shardReward": 20},
+    {"id": "rune-03-r1", "type": "skill_rune", "x": 48, "y": 36, "label": "trial-03-r1", "refId": "trial-03-r1", "spriteKey": "statue", "requiredTrialId": "trial-03-02"},
+    {"id": "rune-03-r2", "type": "skill_rune", "x": 42, "y": 22, "label": "trial-03-r2", "refId": "trial-03-r2", "spriteKey": "statue", "requiredTrialId": "trial-03-03"},
+    {"id": "rune-03-r3", "type": "skill_rune", "x": 32, "y": 26, "label": "trial-03-r3", "refId": "trial-03-r3", "spriteKey": "statue", "requiredTrialId": "trial-03-03b"},
+    {"id": "rune-03-r4", "type": "skill_rune", "x": 22, "y": 22, "label": "trial-03-r4", "refId": "trial-03-r4", "spriteKey": "statue", "requiredTrialId": "trial-03-04"},
+    {"id": "rune-03-r5", "type": "skill_rune", "x": 13, "y": 22, "label": "trial-03-r5", "refId": "trial-03-r5", "spriteKey": "statue", "requiredTrialId": "trial-03-04b"},
+    {"id": "rune-03-r6", "type": "skill_rune", "x": 12, "y": 18, "label": "trial-03-r6", "refId": "trial-03-r6", "spriteKey": "statue", "requiredTrialId": "trial-03-05"}
   ]
 }

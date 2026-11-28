@@ -191,6 +191,12 @@
     {"id": "chest-realm-16-06-pendulum-6", "type": "chest", "x": 58, "y": 8, "label": "Pendulum Halls Chest #6", "refId": null, "spriteKey": "chest_closed", "shardReward": 50, "requiredTrialId": "trial-16-06-05"},
     {"id": "bonus-realm-16-06-pendulum", "type": "bonus_trial", "x": 22, "y": 43, "label": "Secret Rune: Tock's While Riddle!", "refId": "trial-16-06-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-16-06-pendulum-a", "type": "easter_egg", "x": 15, "y": 8, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Pendulum Halls Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Pendulum Halls?!'", "shardReward": 20},
-    {"id": "egg-realm-16-06-pendulum-b", "type": "easter_egg", "x": 48, "y": 42, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Pendulum Halls Bit!", "message": "Pip dances around a crystal humming with Time magic!", "shardReward": 20}
+    {"id": "egg-realm-16-06-pendulum-b", "type": "easter_egg", "x": 48, "y": 42, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Pendulum Halls Bit!", "message": "Pip dances around a crystal humming with Time magic!", "shardReward": 20},
+    {"id": "rune-16-06-r1", "type": "skill_rune", "x": 12, "y": 29, "label": "trial-16-06-r1", "refId": "trial-16-06-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-06-02"},
+    {"id": "rune-16-06-r2", "type": "skill_rune", "x": 15, "y": 18, "label": "trial-16-06-r2", "refId": "trial-16-06-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-06-03"},
+    {"id": "rune-16-06-r3", "type": "skill_rune", "x": 39, "y": 26, "label": "trial-16-06-r3", "refId": "trial-16-06-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-06-04"},
+    {"id": "rune-16-06-r4", "type": "skill_rune", "x": 48, "y": 31, "label": "trial-16-06-r4", "refId": "trial-16-06-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-06-04b"},
+    {"id": "rune-16-06-r5", "type": "skill_rune", "x": 53, "y": 30, "label": "trial-16-06-r5", "refId": "trial-16-06-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-06-04c"},
+    {"id": "rune-16-06-r6", "type": "skill_rune", "x": 56, "y": 28, "label": "trial-16-06-r6", "refId": "trial-16-06-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-06-05"}
   ]
 }

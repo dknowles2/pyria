@@ -192,6 +192,12 @@
     {"id": "chest-realm-05-woods-6", "type": "chest", "x": 6, "y": 5, "label": "Echo Woods Chest #6", "refId": null, "spriteKey": "chest_closed", "shardReward": 50, "requiredTrialId": "trial-05-05"},
     {"id": "bonus-realm-05-woods", "type": "bonus_trial", "x": 21, "y": 43, "label": "Secret Rune: Bramble's Hidden Echo", "refId": "trial-05-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-05-woods-a", "type": "easter_egg", "x": 34, "y": 43, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Echo Woods Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Echo Woods?!'", "shardReward": 20},
-    {"id": "egg-realm-05-woods-b", "type": "easter_egg", "x": 27, "y": 5, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Echo Woods Bit!", "message": "Pip dances around a crystal humming with Forest magic!", "shardReward": 20}
+    {"id": "egg-realm-05-woods-b", "type": "easter_egg", "x": 27, "y": 5, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Echo Woods Bit!", "message": "Pip dances around a crystal humming with Forest magic!", "shardReward": 20},
+    {"id": "rune-05-r1", "type": "skill_rune", "x": 49, "y": 36, "label": "trial-05-r1", "refId": "trial-05-r1", "spriteKey": "statue", "requiredTrialId": "trial-05-02"},
+    {"id": "rune-05-r2", "type": "skill_rune", "x": 47, "y": 28, "label": "trial-05-r2", "refId": "trial-05-r2", "spriteKey": "statue", "requiredTrialId": "trial-05-02b"},
+    {"id": "rune-05-r3", "type": "skill_rune", "x": 44, "y": 22, "label": "trial-05-r3", "refId": "trial-05-r3", "spriteKey": "statue", "requiredTrialId": "trial-05-03"},
+    {"id": "rune-05-r4", "type": "skill_rune", "x": 20, "y": 22, "label": "trial-05-r4", "refId": "trial-05-r4", "spriteKey": "statue", "requiredTrialId": "trial-05-04"},
+    {"id": "rune-05-r5", "type": "skill_rune", "x": 11, "y": 18, "label": "trial-05-r5", "refId": "trial-05-r5", "spriteKey": "statue", "requiredTrialId": "trial-05-05"},
+    {"id": "rune-05-r6", "type": "skill_rune", "x": 23, "y": 11, "label": "trial-05-r6", "refId": "trial-05-r6", "spriteKey": "statue", "requiredTrialId": "trial-05-05b"}
   ]
 }

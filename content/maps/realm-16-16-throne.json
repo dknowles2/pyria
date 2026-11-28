@@ -189,6 +189,12 @@
     {"id": "chest-realm-16-16-throne-6", "type": "chest", "x": 41, "y": 29, "label": "Null's 16-Bit Throne Chest #6", "refId": null, "spriteKey": "chest_closed", "shardReward": 50, "requiredTrialId": "trial-16-16-05"},
     {"id": "bonus-realm-16-16-throne", "type": "bonus_trial", "x": 19, "y": 43, "label": "Secret Rune: Zenith's 16-Bit Crown Riddle!", "refId": "trial-16-16-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-16-16-throne-a", "type": "easter_egg", "x": 57, "y": 43, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Null's 16-Bit Throne Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Null's 16-Bit Throne?!'", "shardReward": 20},
-    {"id": "egg-realm-16-16-throne-b", "type": "easter_egg", "x": 5, "y": 26, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Null's 16-Bit Throne Bit!", "message": "Pip dances around a crystal humming with Prism magic!", "shardReward": 20}
+    {"id": "egg-realm-16-16-throne-b", "type": "easter_egg", "x": 5, "y": 26, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Null's 16-Bit Throne Bit!", "message": "Pip dances around a crystal humming with Prism magic!", "shardReward": 20},
+    {"id": "rune-16-16-r1", "type": "skill_rune", "x": 20, "y": 38, "label": "trial-16-16-r1", "refId": "trial-16-16-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-16-01"},
+    {"id": "rune-16-16-r2", "type": "skill_rune", "x": 55, "y": 37, "label": "trial-16-16-r2", "refId": "trial-16-16-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-16-02"},
+    {"id": "rune-16-16-r3", "type": "skill_rune", "x": 51, "y": 16, "label": "trial-16-16-r3", "refId": "trial-16-16-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-16-03"},
+    {"id": "rune-16-16-r4", "type": "skill_rune", "x": 27, "y": 5, "label": "trial-16-16-r4", "refId": "trial-16-16-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-16-04"},
+    {"id": "rune-16-16-r5", "type": "skill_rune", "x": 18, "y": 25, "label": "trial-16-16-r5", "refId": "trial-16-16-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-16-05"},
+    {"id": "rune-16-16-r6", "type": "skill_rune", "x": 17, "y": 28, "label": "trial-16-16-r6", "refId": "trial-16-16-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-16-05"}
   ]
 }
