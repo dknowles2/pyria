@@ -12,6 +12,7 @@ import {
   TEX,
   getN64TextureAtlas,
 } from './n64Textures.js?v=20261127u';
+import { drawCutscene3DStage } from './renderer3d.js?v=20261127v';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -62,40 +63,6 @@ function getN64Pattern(ctx, slot) {
     return pat;
   } catch {
     return null;
-  }
-}
-
-function drawIsoCube(ctx, cx, cy, hw, hh, h, top, left, right) {
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - hh);
-  ctx.lineTo(cx + hw, cy);
-  ctx.lineTo(cx, cy + hh);
-  ctx.lineTo(cx - hw, cy);
-  ctx.closePath();
-  ctx.fillStyle = top;
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(15, 23, 42, 0.25)';
-  ctx.lineWidth = 0.6;
-  ctx.stroke();
-
-  if (h > 0) {
-    ctx.beginPath();
-    ctx.moveTo(cx - hw, cy);
-    ctx.lineTo(cx, cy + hh);
-    ctx.lineTo(cx, cy + hh + h);
-    ctx.lineTo(cx - hw, cy + h);
-    ctx.closePath();
-    ctx.fillStyle = left;
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.moveTo(cx + hw, cy);
-    ctx.lineTo(cx, cy + hh);
-    ctx.lineTo(cx, cy + hh + h);
-    ctx.lineTo(cx + hw, cy + h);
-    ctx.closePath();
-    ctx.fillStyle = right;
-    ctx.fill();
   }
 }
 
@@ -183,52 +150,6 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
         } else if (col === 5 || col === 14) {
           sprites.drawTile(ctx, 'torch', eraKey, x, y - 4, T, T);
         }
-      }
-    }
-  }
-}
-
-// Live 32-Bit Isometric 2.5D Diorama stage matching renderIsometric32Bit
-function drawIsometric32Stage(ctx, now) {
-  const sky = ctx.createLinearGradient(0, 0, 0, 148);
-  sky.addColorStop(0, '#0f172a');
-  sky.addColorStop(0.55, '#1e293b');
-  sky.addColorStop(1, '#0b1020');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, 320, 148);
-
-  const HW = 18;
-  const HH = 9;
-  const originX = 160;
-  const originY = 42;
-
-  for (let gy = 0; gy < 7; gy++) {
-    for (let gx = 0; gx < 7; gx++) {
-      const cx = originX + (gx - gy) * HW;
-      const cy = originY + (gx + gy) * HH;
-      const isWater = gy === 0 && gx >= 2 && gx <= 4;
-      const isPath = gy === 3 || gx === 3;
-      const isHigh = (gx === 0 || gy === 0) && !isWater;
-      const elev = isWater ? 0 : isHigh ? 14 : 6;
-      const wave = isWater ? Math.sin(now * 0.004 + gx + gy) * 1.2 : 0;
-
-      if (isWater) {
-        drawIsoCube(ctx, cx, cy - elev + wave, HW, HH, 8, '#29b6f6', '#0288d1', '#01579b');
-      } else if (isPath) {
-        drawIsoCube(ctx, cx, cy - elev, HW, HH, 12 + elev, '#c79c6e', '#9c7248', '#785230');
-      } else if (isHigh) {
-        drawIsoCube(ctx, cx, cy - elev, HW, HH, 14 + elev, '#8d99ae', '#64748b', '#475569');
-      } else {
-        drawIsoCube(ctx, cx, cy - elev, HW, HH, 12 + elev, '#43a047', '#2e7d32', '#1b5e20');
-      }
-
-      // Isometric trees & stone pillars framing the stage
-      if (gy === 1 && (gx === 1 || gx === 5)) {
-        ctx.fillStyle = '#6d4c41';
-        ctx.fillRect(Math.round(cx - 2), Math.round(cy - elev - 10), 4, 10);
-        drawIsoCube(ctx, cx, cy - elev - 18, HW * 0.62, HH * 0.62, 10, '#22c55e', '#15803d', '#14532d');
-      } else if (gx === 0 && gy === 2) {
-        drawIsoCube(ctx, cx, cy - elev - 18, HW * 0.48, HH * 0.48, 18, '#f8fafc', '#cbd5e1', '#64748b');
       }
     }
   }
@@ -405,7 +326,7 @@ function drawEraStage(ctx, targetEra, realmId, sprites, now) {
   if (targetEra === '64bit') {
     drawN64Stage(ctx, realmId, now);
   } else if (targetEra === '32bit') {
-    drawIsometric32Stage(ctx, now);
+    drawCutscene3DStage(ctx, realmId, '32bit', now / 1000);
   } else if (targetEra === '16bit') {
     drawTiledEraStage(ctx, '16bit', realmId, sprites, now);
   } else {
@@ -557,7 +478,7 @@ export const STORY_CUTSCENES = {
         side: 'right',
         vfx: 'glitch',
         stageEra: '32bit',
-        stageRealm: 'realm-32-01-highlands',
+        stageRealm: 'realm-32-04-citadel',
         text: 'A THIRD DIMENSION?! Impossible! Wait until you try navigating 3D Tuples, Sets, and Error Traps inside my Polygon Citadel!',
       },
       {
@@ -587,7 +508,7 @@ export const STORY_CUTSCENES = {
         side: 'right',
         vfx: 'bit_restore',
         stageEra: '32bit',
-        stageRealm: 'realm-32-01-highlands',
+        stageRealm: 'realm-32-04-citadel',
         text: 'ALL 32 BITS ARE RESTORED!! Hold onto your spellbook, {heroName} — the Isometric Frontier is breaking wide open into full 3D space!',
       },
       {
@@ -1019,12 +940,12 @@ export function playCutscene({
 
     // 3. Left side: Customized Hero + hovering Pip
     const heroAlpha = beat.side === 'left' ? 1.0 : 0.80;
-    const leftIs64 = charEraLeft === '64bit';
+    const leftIs3D = charEraLeft === '32bit' || charEraLeft === '64bit';
     ctx.globalAlpha = heroAlpha;
     if (sprites) {
-      if (leftIs64) {
-        sprites.drawHero(ctx, appearance, charEraLeft, 'right', animFrame, 52, 58, 56, 56);
-        sprites.drawPip(ctx, appearance, charEraLeft, 'right', animFrame, 106, 66 + bob, 32, 32);
+      if (leftIs3D) {
+        sprites.drawHero(ctx, appearance, charEraLeft, 'right', animFrame, 50, 56, 58, 58);
+        sprites.drawPip(ctx, appearance, charEraLeft, 'right', animFrame, 105, 66 + bob, 32, 32);
       } else {
         sprites.drawHero(ctx, appearance, charEraLeft, 'right', animFrame, 56, 66, 48, 48);
         sprites.drawPip(ctx, appearance, charEraLeft, 'right', animFrame, 104, 72 + bob, 26, 26);
@@ -1035,14 +956,17 @@ export function playCutscene({
     // 4. Right side: Antagonist (Lord Null) or Realm Dragon Guardian
     if (rightSpriteKey && sprites) {
       const slideOffset = Math.round((1 - rightSlide) * 44);
-      const rightIs64 = charEraRight === '64bit';
+      const rightIs3D = charEraRight === '32bit' || charEraRight === '64bit';
       let rightAlpha = beat.side === 'right' ? 1.0 : 0.84;
       if (vfx === 'shatter' && rightSpriteKey === 'lord_null') {
         rightAlpha = Math.max(0.08, 1 - elapsedSec * 0.85);
       }
       ctx.globalAlpha = rightAlpha;
-      if (rightIs64) {
-        sprites.drawNpc(ctx, rightSpriteKey, charEraRight, 204 + slideOffset, 56 + bob, 56, 56, 'left');
+      if (rightIs3D) {
+        const rightOpts = charEraRight === '32bit'
+          ? { direction: 'left', rescued: vfx === 'celebrate' || vfx === 'bit_restore' }
+          : 'left';
+        sprites.drawNpc(ctx, rightSpriteKey, charEraRight, 202 + slideOffset, 54 + bob, 60, 60, rightOpts);
       } else {
         sprites.drawNpc(ctx, rightSpriteKey, charEraRight, 210 + slideOffset, 64 + bob, 48, 48);
       }

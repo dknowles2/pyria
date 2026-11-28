@@ -1,7 +1,7 @@
 // Crisp HTML5 Canvas Overworld Engine for Pyria (8-Bit, 16-Bit, 32-Bit Isometric 2.5D, 64-Bit N64 3D)
 
 import { audio } from './audio.js?v=20261127i';
-import { pickN64Entity, renderIsometric32Bit, renderN643D } from './renderer3d.js?v=20261127v';
+import { pickN64Entity, renderIsometric32Bit, renderN643D, pickEntityAtScreenPoint } from './renderer3d.js?v=20261127v';
 
 const BASE_TILE_PX = 16;
 const RENDER_SCALE = 3; // 48x48 screen px per 16x16 map tile
@@ -62,6 +62,8 @@ export class WorldEngine {
       y: 17,
       dir: 'down',
       facingAngle: 0,
+      moveX: 0,
+      moveY: 0,
       moving: false,
       animTimer: 0,
       frame: 0,
@@ -75,10 +77,13 @@ export class WorldEngine {
       y: 17,
       dir: 'down',
       facingAngle: 0,
+      moveX: 0,
+      moveY: 0,
       frame: 0,
       animTimer: 0,
     };
     this.trail = [];
+    this._cam3d = null;
 
     // Camera top-left in world pixels (smoothly lerped toward hero)
     this.camera = { x: 0, y: 0, initialized: false };
@@ -182,7 +187,7 @@ export class WorldEngine {
 
       // 64-Bit 3D perspective hit-testing against projected entity screen targets
       if (this.eraKey === '64bit') {
-        const hit = pickN64Entity(cx, cy);
+        const hit = pickN64Entity(cx, cy) || pickEntityAtScreenPoint(this, cx, cy);
         if (hit) {
           const dHero = Math.hypot(hit.x + 0.5 - this.hero.x, hit.y + 0.5 - this.hero.y);
           if (dHero <= 3.6 && this.callbacks.onInteract) {
@@ -196,21 +201,8 @@ export class WorldEngine {
         return;
       }
 
-      const camX = Math.round(this.camera.x);
-      const camY = Math.round(this.camera.y);
-      const tileX = (cx + camX) / TILE_PX;
-      const tileY = (cy + camY) / TILE_PX;
-
-      // Check if user clicked an entity near the hero
-      let clicked = null;
-      let bestDist = 1.3;
-      for (const ent of this.map.entities || []) {
-        const dClick = Math.hypot(ent.x + 0.5 - tileX, ent.y + 0.5 - tileY);
-        if (dClick < bestDist) {
-          bestDist = dClick;
-          clicked = ent;
-        }
-      }
+      // Check if user clicked an entity near the hero (supports 2D & 32-bit Isometric)
+      const clicked = this.pickEntityAtCanvasPoint(cx, cy);
       if (clicked) {
         const dHero = Math.hypot(clicked.x + 0.5 - this.hero.x, clicked.y + 0.5 - this.hero.y);
         if (dHero <= 3.2) {
@@ -412,13 +404,18 @@ export class WorldEngine {
     this.hero.y = startY;
     this.hero.dir = 'down';
     this.hero.facingAngle = 0;
+    this.hero.moveX = 0;
+    this.hero.moveY = 0;
     this.pip.x = startX - 0.9;
     this.pip.y = startY;
     this.pip.dir = 'down';
     this.pip.facingAngle = 0;
+    this.pip.moveX = 0;
+    this.pip.moveY = 0;
     this.trail = [];
     this.currentRegionId = null;
     this.camera.initialized = false;
+    this._cam3d = null;
     this.minimapCacheKey = null;
     this.minimapMarkers = [];
     this.cancelAutoPath();
@@ -611,6 +608,8 @@ export class WorldEngine {
 
       if (this.hero.moving) {
         this.hero.facingAngle = Math.atan2(dx, dy);
+        this.hero.moveX = dx;
+        this.hero.moveY = dy;
         if (Math.abs(dx) > Math.abs(dy)) {
           this.hero.dir = dx < 0 ? 'left' : 'right';
         } else {
@@ -667,12 +666,16 @@ export class WorldEngine {
       this.pip.x += pipDx * Math.min(1, dt * 6);
       this.pip.y += pipDy * Math.min(1, dt * 6);
       this.pip.facingAngle = Math.atan2(pipDx, pipDy);
+      this.pip.moveX = pipDx;
+      this.pip.moveY = pipDy;
       if (Math.abs(pipDx) > Math.abs(pipDy)) {
         this.pip.dir = pipDx < 0 ? 'left' : 'right';
       } else {
         this.pip.dir = pipDy < 0 ? 'up' : 'down';
       }
     } else {
+      this.pip.moveX = 0;
+      this.pip.moveY = 0;
       this.pip.dir = this.hero.dir;
       this.pip.facingAngle = this.hero.facingAngle;
     }
@@ -739,6 +742,32 @@ export class WorldEngine {
         this.callbacks.onNearestEntityChange(nearest);
       }
     }
+  }
+
+  pickEntityAtCanvasPoint(cx, cy) {
+    if (!this.map) return null;
+    if (this.eraKey === '64bit') {
+      return pickN64Entity(cx, cy) || pickEntityAtScreenPoint(this, cx, cy);
+    }
+    if (this.eraKey === '32bit') {
+      return pickEntityAtScreenPoint(this, cx, cy);
+    }
+
+    const camX = Math.round(this.camera.x);
+    const camY = Math.round(this.camera.y);
+    const tileX = (cx + camX) / TILE_PX;
+    const tileY = (cy + camY) / TILE_PX;
+
+    let clicked = null;
+    let bestDist = 1.3;
+    for (const ent of this.map.entities || []) {
+      const dClick = Math.hypot(ent.x + 0.5 - tileX, ent.y + 0.5 - tileY);
+      if (dClick < bestDist) {
+        bestDist = dClick;
+        clicked = ent;
+      }
+    }
+    return clicked;
   }
 
   triggerInteract() {
