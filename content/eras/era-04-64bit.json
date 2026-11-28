@@ -16,12 +16,11 @@
         "element": "Sky",
         "rescueDialogue": "Thank you! Welcome to the 64-Bit world. Your Dragon blueprints let us soar across Polygon Valley again!"
       },
-      "miniVisualUpgrade": "Bits 33-36 Restored: Bright green 3D hills, deep blue skies, and spinning 3D gems.",
+      "miniVisualUpgrade": "Bits 33-35 Restored: Bright green 3D hills, deep blue skies, and spinning 3D gems.",
       "bitsRestored": [
         33,
         34,
-        35,
-        36
+        35
       ],
       "storyIntro": "Pyria leaps into 3D! Green hills stretch toward a faraway castle. Use Python classes to build and control 3D objects in Polygon Valley.",
       "storyOutro": "Polywing glides across the valley and opens the workshop doors to the Mesh Workshop.",
@@ -617,7 +616,7 @@
         "element": "Glass",
         "rescueDialogue": "Thank you! Now your objects can change themselves and say what they are holding. Take Bits 37-40!"
       },
-      "miniVisualUpgrade": "Bits 37-40 Restored: Glass workshop lamps and slowly turning 3D parts on the bench.",
+      "miniVisualUpgrade": "Bits 36-38 Restored: Glass workshop lamps and slowly turning 3D parts on the bench.",
       "storyIntro": "Down the valley path sits Facet's Mesh Workshop, where every 3D part can be adjusted. Here an action changes the object it belongs to, and `__str__` lets an object say what it is holding in plain words.",
       "storyOutro": "Facet polishes one last pane and opens the long steps up to Beacon Terrace.",
       "primaryConcepts": [
@@ -1179,10 +1178,9 @@
       },
       "skillRunesRequired": 2,
       "bitsRestored": [
+        36,
         37,
-        38,
-        39,
-        40
+        38
       ]
     },
     {
@@ -1196,7 +1194,7 @@
         "element": "Signal",
         "rescueDialogue": "Great sweeping! One list can hold a whole row of objects, and one loop can read them all. Take Bits 41-44!"
       },
-      "miniVisualUpgrade": "Bits 41-44 Restored: A long terrace of signal beacons blinking back on, one by one.",
+      "miniVisualUpgrade": "Bits 39-41 Restored: A long terrace of signal beacons blinking back on, one by one.",
       "storyIntro": "Above the workshop runs Beacon Terrace, a long wall of signal pods. Dragon Cluster keeps them all in one list, so here you learn to walk a row of objects and read a value off each one.",
       "storyOutro": "Cluster lights the whole terrace and points the way on to Stonelight Courtyard.",
       "primaryConcepts": [
@@ -1782,10 +1780,9 @@
       },
       "skillRunesRequired": 2,
       "bitsRestored": [
-        41,
-        42,
-        43,
-        44
+        39,
+        40,
+        41
       ]
     },
     {
@@ -1799,12 +1796,11 @@
         "element": "Brass",
         "rescueDialogue": "Thank you! Now one of your objects can carry another, and reach right through it. Take Bits 45-48!"
       },
-      "miniVisualUpgrade": "Bits 45-48 Restored: Brass rigs and sockets swing back into place along the bay.",
+      "miniVisualUpgrade": "Bits 42-44 Restored: Brass rigs and sockets swing back into place along the bay.",
       "bitsRestored": [
-        45,
-        46,
-        47,
-        48
+        42,
+        43,
+        44
       ],
       "storyIntro": "Past the hive road opens the Mounting Bay, where nothing stands alone: lamps sit in sockets, panes sit in frames, cameras sit on rigs. Dragon Mount shows you how one object can keep another whole object inside it.",
       "storyOutro": "Mount swings the great rig aside and opens the way up to the Hive Gallery.",
@@ -2415,15 +2411,14 @@
         "element": "Amber",
         "rescueDialogue": "Great keeping! One object can hold a whole list of others, count them and grow. Take Bits 49-52!"
       },
-      "miniVisualUpgrade": "Bits 49-52 Restored: Amber hive walls glow as the swarm pours back in.",
+      "miniVisualUpgrade": "Bits 45-47 Restored: Amber hive walls glow as the swarm pours back in.",
       "bitsRestored": [
-        49,
-        50,
-        51,
-        52
+        45,
+        46,
+        47
       ],
       "storyIntro": "Above the bay hums the Hive Gallery. Each hive here keeps its own swarm, so dragon Hive teaches the two ideas joined: an object whose own data is a list of other objects.",
-      "storyOutro": "Hive lifts the swarm clear of the gallery and points the way on to Poly-Forge Arena.",
+      "storyOutro": "Hive lifts the swarm clear of the gallery and points the way on to Scale Court.",
       "primaryConcepts": [
         "classes_intro",
         "list_iteration",
@@ -2978,7 +2973,7 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "shatter",
-            "text": "You broke my lock in the Hive Gallery? Wait until you reach Poly-Forge Arena, {heroName}!"
+            "text": "You broke my lock in the Hive Gallery? Wait until you reach Scale Court, {heroName}!"
           },
           {
             "speaker": "Hive",
@@ -2992,14 +2987,1158 @@
             "spriteKey": "pip",
             "side": "left",
             "vfx": "celebrate",
-            "text": "Hive is free! Head through the portal to Poly-Forge Arena."
+            "text": "Hive is free! Head through the portal to Scale Court."
           }
         ]
       }
     },
     {
-      "id": "realm-64-05-workshop",
+      "id": "realm-64-11-scale",
       "number": 6,
+      "name": "Scale Court",
+      "dragon": {
+        "id": "dragon-scale",
+        "name": "Scale",
+        "title": "Weigher of Two",
+        "element": "Iron",
+        "rescueDialogue": "Well weighed! Now one of your objects can be handed another of its own kind and judge between them. Take Bits 48-50!"
+      },
+      "miniVisualUpgrade": "Bits 48-50 Restored: Iron beams and weighing pans swing level again across the court.",
+      "storyIntro": "Beyond the hive stands Scale Court, where everything is weighed against something else. Dragon Scale teaches an action that is handed a second object of the same blueprint, so an object can judge between itself and another.",
+      "storyOutro": "Scale levels the great beam and opens the doors into Crest Hall.",
+      "primaryConcepts": [
+        "classes_intro",
+        "comparisons"
+      ],
+      "difficultyOverride": {
+        "mode": "standard",
+        "showRawTracebacks": true
+      },
+      "trials": [
+        {
+          "id": "trial-64-11-01",
+          "trialType": "multiple_choice",
+          "title": "Two Objects, Same Numbers",
+          "storyPrompt": "Scale's court weighs one thing against another. Before you can compare objects, there is a catch worth knowing: building two objects with the same data makes two separate objects. They each hold a `5`, but they are not the same ox.",
+          "objective": "Predict what the comparison prints.",
+          "concepts": [
+            "classes_intro",
+            "comparisons"
+          ],
+          "shardReward": 185,
+          "unlockId": null,
+          "codeSnippet": "class Ox:\n    def __init__(self, pull):\n        self.pull = pull\n\na = Ox(5)\nb = Ox(5)\nprint(a == b)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "True",
+              "explanation": "Both oxen hold `5`, but `==` on two objects asks whether they are the same object, not whether their numbers match."
+            },
+            {
+              "id": "b",
+              "label": "5",
+              "explanation": "The comparison hands back a truth value, not the number inside either ox."
+            },
+            {
+              "id": "c",
+              "label": "False",
+              "explanation": "Spot on! `Ox(5)` was called twice, so there are two separate oxen and neither is the other."
+            },
+            {
+              "id": "d",
+              "label": "An error stops the program",
+              "explanation": "Comparing two objects is allowed. It simply answers whether they are the same one."
+            }
+          ],
+          "correctChoiceId": "c",
+          "hints": {
+            "tier1_nudge": "Pip builds two oxen side by side: 'They match in what they carry. Ask yourself whether that makes them the same ox.'",
+            "tier2_pattern": "`Ox(5)` runs twice, so two separate oxen exist. Plain `==` between objects asks whether they are the very same object.",
+            "tier3_walkthrough": "Tap Option C (`False`): same numbers, different oxen. To compare their numbers you read `a.pull` and `b.pull`."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-11-02",
+          "trialType": "fix_bug",
+          "title": "The Scale Weighs an Ox Against a Number",
+          "storyPrompt": "Scale's beam crashes with a `TypeError`. The action compares this ox's pull against the whole other ox instead of against the other ox's pull.",
+          "objective": "Fix `stronger_than` so it compares the two pulls and prints `True`.",
+          "concepts": [
+            "classes_intro",
+            "comparisons"
+          ],
+          "shardReward": 190,
+          "unlockId": null,
+          "bugSummary": "`self.pull > other` compares a number with a whole ox. The number on the other ox is `other.pull`.",
+          "starterCode": {
+            "explorer": "class Ox:\n    def __init__(self, pull):\n        self.pull = pull\n    def stronger_than(self, other):\n        return self.pull > other\n\nbig = Ox(9)\nsmall = Ox(4)\nprint(big.stronger_than(small))\n",
+            "standard": "class Ox:\n    def __init__(self, pull):\n        self.pull = pull\n    def stronger_than(self, other):\n        return self.pull > other\n\nbig = Ox(9)\nsmall = Ox(4)\nprint(big.stronger_than(small))\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Ox:\n    def __init__(self, pull):\n        self.pull = pull\n    def stronger_than(self, other):\n        return self.pull > other\n\nbig = Ox(9)\nsmall = Ox(4)\nprint(big.stronger_than(small))\n"
+          },
+          "referenceSolution": "class Ox:\n    def __init__(self, pull):\n        self.pull = pull\n    def stronger_than(self, other):\n        return self.pull > other.pull\n\nbig = Ox(9)\nsmall = Ox(4)\nprint(big.stronger_than(small))\n",
+          "testCode": "assert big.stronger_than(small) is True, 'The bigger ox should come out stronger.'\nassert small.stronger_than(big) is False, 'The smaller ox should not.'\nassert OUTPUT.strip() == 'True', f\"Expected 'True', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip sets both oxen on the beam: 'You read the pull off your own ox. Read it off the other one too.'",
+            "tier2_pattern": "    def stronger_than(self, other):\n        return self.pull > other.<saved_name>",
+            "tier3_walkthrough": "Change the line inside `stronger_than` to:\n        return self.pull > other.pull"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "compare"
+          ]
+        },
+        {
+          "id": "trial-64-11-03",
+          "trialType": "code",
+          "title": "An Action That Takes Another Object",
+          "storyPrompt": "Write the comparison yourself. An action can be handed a second object of the same blueprint, and the usual name for it is `other`. Inside, `self` is one ox and `other` is the ox you were handed.",
+          "objective": "Create `class Ox:` saving `self.pull`, with `heavier_than(self, other)` returning `True` when `self.pull` is greater than the other ox's `pull`. Build `big = Ox(9)` and `small = Ox(4)`, then print `big.heavier_than(small)`.",
+          "concepts": [
+            "classes_intro",
+            "comparisons"
+          ],
+          "shardReward": 195,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Ox:\n    def __init__(self, pull):\n        self.pull = pull\n    def heavier_than(self, other):\n        return self.pull > ???\n\nbig = Ox(9)\nsmall = Ox(4)\nprint(big.heavier_than(small))\n",
+            "standard": "# Define class Ox saving pull, with heavier_than(self, other)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Ox:\n    def __init__(self, pull):\n        self.pull = pull\n    def heavier_than(self, other):\n        return self.pull > other.pull\n\nbig = Ox(9)\nsmall = Ox(4)\nprint(big.heavier_than(small))\n",
+          "testCode": "assert big.heavier_than(small) is True and small.heavier_than(big) is False, 'The action should answer either way round.'\nassert Ox(3).heavier_than(Ox(3)) is False, 'Equal pulls are not heavier.'\nassert OUTPUT.strip() == 'True', f\"Expected 'True', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip hands you a second ox: 'Inside the action you have two oxen. Read the pull off each of them and compare.'",
+            "tier2_pattern": "    def heavier_than(self, other):\n        return self.<saved_name> > other.<saved_name>",
+            "tier3_walkthrough": "Write:\nclass Ox:\n    def __init__(self, pull):\n        self.pull = pull\n    def heavier_than(self, other):\n        return self.pull > other.pull"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "compare"
+          ]
+        },
+        {
+          "id": "trial-64-11-04",
+          "trialType": "code",
+          "title": "Hand Back the Winner",
+          "storyPrompt": "An action can give back a whole object, not just a yes or no. Have the ox hand back whichever of the two pulls harder, so the court knows who leads the team.",
+          "objective": "Create `class Ox:` saving `self.name` and `self.pull`, with `beats(self, other)` returning whichever ox has the greater `pull`, preferring `self` when they tie. Build `big = Ox(\"Bruk\", 9)` and `small = Ox(\"Tol\", 4)`, then print `big.beats(small).name`.",
+          "concepts": [
+            "classes_intro",
+            "comparisons",
+            "conditionals_if"
+          ],
+          "shardReward": 200,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return ???\n\nbig = Ox(\"Bruk\", 9)\nsmall = Ox(\"Tol\", 4)\nprint(big.beats(small).name)\n",
+            "standard": "# Define class Ox saving name and pull, with beats(self, other) handing back an ox\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other\n\nbig = Ox(\"Bruk\", 9)\nsmall = Ox(\"Tol\", 4)\nprint(big.beats(small).name)\n",
+          "testCode": "assert big.beats(small).name == 'Bruk', 'The stronger ox should come back.'\nassert small.beats(big).name == 'Bruk', 'It should work whichever ox is asked.'\nassert Ox('A', 5).beats(Ox('B', 5)).name == 'A', 'A tie should hand back the ox that was asked.'\nassert OUTPUT.strip() == 'Bruk', f\"Expected 'Bruk', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip holds up one ox, then the other: 'The action hands back a whole ox, so afterwards you can read its name with a dot.'",
+            "tier2_pattern": "    def beats(self, other):\n        if self.pull >= other.pull:\n            return <this_one>\n        return <the_other>",
+            "tier3_walkthrough": "Write:\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "if",
+            "compare"
+          ]
+        },
+        {
+          "id": "trial-64-11-05",
+          "trialType": "code",
+          "title": "Find the Court Champion",
+          "storyPrompt": "Now put the comparison to work across a whole team. Walk the line of oxen, keeping whichever one has beaten everything so far, using the ox's own action to decide.",
+          "objective": "Using `beats`, loop over `team` and store the strongest ox in the variable `champ`, then print `champ.name`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "comparisons"
+          ],
+          "shardReward": 205,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other\n\nteam = [Ox(\"Bruk\", 6), Ox(\"Tol\", 9), Ox(\"Mag\", 4)]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(???)\nprint(champ.name)\n",
+            "standard": "class Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other\n\nteam = [Ox(\"Bruk\", 6), Ox(\"Tol\", 9), Ox(\"Mag\", 4)]\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other\n\nteam = [Ox(\"Bruk\", 6), Ox(\"Tol\", 9), Ox(\"Mag\", 4)]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(ox)\nprint(champ.name)\n",
+          "testCode": "assert champ.name == 'Tol', f\"Expected 'Tol', got {champ.name!r}\"\nassert OUTPUT.strip() == 'Tol', f\"Expected 'Tol', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip lines the team up: 'Hold one ox, and on every turn ask it to beat the next. Keep whichever one comes back.'",
+            "tier2_pattern": "champ = <team>[0]\nfor <ox> in <team>:\n    champ = champ.beats(<ox>)",
+            "tier3_walkthrough": "Write:\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(ox)\nprint(champ.name)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "for",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-11-06",
+          "trialType": "code",
+          "title": "Tip Scale's Great Beam (Boss)",
+          "storyPrompt": "Lord Null has pinned the court's great beam. Give the ox a comparison of its own, find the champion of the team with it, and name it to free Scale.",
+          "objective": "Create `class Ox:` saving `self.name` and `self.pull`, with `beats(self, other)` handing back whichever ox pulls harder (preferring `self` on a tie). Loop over `team`, keep the strongest in `champ`, and print `champ.name`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "comparisons",
+            "conditionals_if"
+          ],
+          "shardReward": 225,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "team_data = [(\"Bruk\", 6), (\"Tol\", 9), (\"Mag\", 4)]\n\nclass Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return ???\n\nteam = [Ox(n, p) for n, p in team_data]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(ox)\nprint(champ.name)\n",
+            "standard": "team_data = [(\"Bruk\", 6), (\"Tol\", 9), (\"Mag\", 4)]\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "team_data = [(\"Bruk\", 6), (\"Tol\", 9), (\"Mag\", 4)]\n\nclass Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other\n\nteam = [Ox(n, p) for n, p in team_data]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(ox)\nprint(champ.name)\n",
+          "testCode": "assert champ.name == 'Tol', f\"Expected 'Tol', got {champ.name!r}\"\nassert Ox('A', 2).beats(Ox('B', 7)).name == 'B', 'beats should hand back the stronger ox either way round.'\nassert OUTPUT.strip() == 'Tol', f\"Expected 'Tol', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip steadies the beam: 'The ox decides between itself and the one it is handed. The loop just keeps asking.'",
+            "tier2_pattern": "    def beats(self, other):\n        if self.pull >= other.pull:\n            return <this_one>\n        return <the_other>\n\nchamp = <team>[0]\nfor <ox> in <team>:\n    champ = champ.beats(<ox>)",
+            "tier3_walkthrough": "Write:\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other\n\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(ox)\nprint(champ.name)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "if",
+            "for",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "team_data": [
+                  [
+                    "Bruk",
+                    20
+                  ],
+                  [
+                    "Tol",
+                    9
+                  ]
+                ]
+              },
+              "expectOutput": "Bruk"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-11-bonus",
+          "trialType": "multiple_choice",
+          "title": "Secret Rune: Scale's Same-or-Equal Riddle",
+          "storyPrompt": "An iron rune swings above the beam. It asks the difference between two objects matching and two objects being the same object.",
+          "objective": "Choose what the two comparisons print, in order.",
+          "concepts": [
+            "classes_intro",
+            "comparisons"
+          ],
+          "shardReward": 205,
+          "unlockId": null,
+          "codeSnippet": "class Ox:\n    def __init__(self, pull):\n        self.pull = pull\n\na = Ox(5)\nb = a\nc = Ox(5)\nprint(a == b)\nprint(a == c)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "True then True",
+              "explanation": "`c` was built by its own call to `Ox(5)`, so it is a different ox from `a`."
+            },
+            {
+              "id": "b",
+              "label": "True then False",
+              "explanation": "Spot on! `b` is another name for the very same ox, while `c` is a separate one holding the same number."
+            },
+            {
+              "id": "c",
+              "label": "False then False",
+              "explanation": "`b = a` does not build anything. It gives the same ox a second name."
+            },
+            {
+              "id": "d",
+              "label": "False then True",
+              "explanation": "It is the other way round: naming the same ox twice matches, building a second one does not."
+            }
+          ],
+          "correctChoiceId": "b",
+          "hints": {
+            "tier1_nudge": "Pip points at the names, not the numbers: 'One of these lines builds a new ox and one does not. Which is which?'",
+            "tier2_pattern": "`b = a` only adds a second name for one ox. `c = Ox(5)` calls the blueprint again and makes a separate ox.",
+            "tier3_walkthrough": "Tap Option B (`True` then `False`): `a` and `b` are one ox; `a` and `c` are two oxen that happen to match."
+          },
+          "difficultyOverride": null,
+          "isBonus": true,
+          "bonusKitReward": {
+            "name": "Scale's Iron Crest (+1 Hint)",
+            "description": "Hidden treasure from Scale Court!",
+            "unlockId": "bonus-trial-64-11",
+            "equipLayer": "tunic",
+            "equipKey": "violet"
+          }
+        },
+        {
+          "id": "trial-64-11-r1",
+          "trialType": "code",
+          "title": "Skill Rune: Two Carts, One Load",
+          "storyPrompt": "Two carts in the court are loaded the same. Print whether they are the same cart, then whether their loads match.",
+          "objective": "Print `a == b`, then print whether `a.load` equals `b.load`.",
+          "concepts": [
+            "classes_intro",
+            "comparisons"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Cart:\n    def __init__(self, load):\n        self.load = load\n\na = Cart(7)\nb = Cart(7)\nprint(a == b)\nprint(a.load == b.???)\n",
+            "standard": "class Cart:\n    def __init__(self, load):\n        self.load = load\n\na = Cart(7)\nb = Cart(7)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Cart:\n    def __init__(self, load):\n        self.load = load\n\na = Cart(7)\nb = Cart(7)\nprint(a == b)\nprint(a.load == b.load)\n",
+          "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['False', 'True'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip weighs the carts, then looks at the carts themselves: 'Comparing the carts asks if they are one cart. Comparing their loads asks if the numbers match.'",
+            "tier2_pattern": "print(a == b)\nprint(a.<saved_name> == b.<saved_name>)",
+            "tier3_walkthrough": "Write:\nprint(a == b)\nprint(a.load == b.load)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "call:print",
+            "compare"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "False\nTrue"
+            }
+          ],
+          "skillRuneFor": "trial-64-11-01"
+        },
+        {
+          "id": "trial-64-11-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Rope Test Compares Wrong",
+          "storyPrompt": "The rope test crashes with a `TypeError`. It compares this rope's strength against the whole other rope instead of against the other rope's strength.",
+          "objective": "Fix `tougher_than` so it compares the two strengths and prints `True`.",
+          "concepts": [
+            "classes_intro",
+            "comparisons"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "bugSummary": "`self.strength > other` compares a number with a whole rope. Use `other.strength`.",
+          "starterCode": {
+            "explorer": "class Rope:\n    def __init__(self, strength):\n        self.strength = strength\n    def tougher_than(self, other):\n        return self.strength > other\n\nthick = Rope(12)\nthin = Rope(3)\nprint(thick.tougher_than(thin))\n",
+            "standard": "class Rope:\n    def __init__(self, strength):\n        self.strength = strength\n    def tougher_than(self, other):\n        return self.strength > other\n\nthick = Rope(12)\nthin = Rope(3)\nprint(thick.tougher_than(thin))\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Rope:\n    def __init__(self, strength):\n        self.strength = strength\n    def tougher_than(self, other):\n        return self.strength > other\n\nthick = Rope(12)\nthin = Rope(3)\nprint(thick.tougher_than(thin))\n"
+          },
+          "referenceSolution": "class Rope:\n    def __init__(self, strength):\n        self.strength = strength\n    def tougher_than(self, other):\n        return self.strength > other.strength\n\nthick = Rope(12)\nthin = Rope(3)\nprint(thick.tougher_than(thin))\n",
+          "testCode": "assert thick.tougher_than(thin) is True and thin.tougher_than(thick) is False, 'It should answer either way round.'\nassert OUTPUT.strip() == 'True', f\"Expected 'True', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip holds both ropes: 'Read the strength off the other rope as well, not the rope itself.'",
+            "tier2_pattern": "        return self.strength > other.<saved_name>",
+            "tier3_walkthrough": "Change the line to:\n        return self.strength > other.strength"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "compare"
+          ],
+          "skillRuneFor": "trial-64-11-02"
+        },
+        {
+          "id": "trial-64-11-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Which Lantern Burns Brighter",
+          "storyPrompt": "Write the comparison yourself: a lantern that can say whether it burns brighter than another lantern.",
+          "objective": "Create `class Lantern:` saving `self.glow`, with `brighter_than(self, other)` returning `True` when `self.glow` is greater than the other lantern's `glow`. Print `big.brighter_than(small)`.",
+          "concepts": [
+            "classes_intro",
+            "comparisons"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Lantern:\n    def __init__(self, glow):\n        self.glow = glow\n    def brighter_than(self, other):\n        return self.glow > ???\n\nbig = Lantern(8)\nsmall = Lantern(2)\nprint(big.brighter_than(small))\n",
+            "standard": "# Define class Lantern saving glow, with brighter_than(self, other)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Lantern:\n    def __init__(self, glow):\n        self.glow = glow\n    def brighter_than(self, other):\n        return self.glow > other.glow\n\nbig = Lantern(8)\nsmall = Lantern(2)\nprint(big.brighter_than(small))\n",
+          "testCode": "assert big.brighter_than(small) is True and small.brighter_than(big) is False, 'It should answer either way round.'\nassert OUTPUT.strip() == 'True', f\"Expected 'True', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip sets the lanterns side by side: 'Two lanterns are in the action. Read the glow off each one.'",
+            "tier2_pattern": "    def brighter_than(self, other):\n        return self.<saved_name> > other.<saved_name>",
+            "tier3_walkthrough": "Write:\n    def brighter_than(self, other):\n        return self.glow > other.glow"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "compare"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "True"
+            }
+          ],
+          "skillRuneFor": "trial-64-11-03"
+        },
+        {
+          "id": "trial-64-11-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Hand Back the Louder Bell",
+          "storyPrompt": "An action can hand back a whole object. Have the bell give back whichever of two rings louder, then read its name.",
+          "objective": "Create `class Bell:` saving `self.name` and `self.loud`, with `louder(self, other)` handing back whichever bell has the greater `loud` (preferring `self` on a tie). Print `big.louder(small).name`.",
+          "concepts": [
+            "classes_intro",
+            "comparisons",
+            "conditionals_if"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Bell:\n    def __init__(self, name, loud):\n        self.name = name\n        self.loud = loud\n    def louder(self, other):\n        if self.loud >= other.loud:\n            return self\n        return ???\n\nbig = Bell(\"Deep\", 9)\nsmall = Bell(\"Tink\", 2)\nprint(big.louder(small).name)\n",
+            "standard": "# Define class Bell saving name and loud, with louder(self, other) handing back a bell\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Bell:\n    def __init__(self, name, loud):\n        self.name = name\n        self.loud = loud\n    def louder(self, other):\n        if self.loud >= other.loud:\n            return self\n        return other\n\nbig = Bell(\"Deep\", 9)\nsmall = Bell(\"Tink\", 2)\nprint(big.louder(small).name)\n",
+          "testCode": "assert big.louder(small).name == 'Deep' and small.louder(big).name == 'Deep', 'It should pick the louder bell either way round.'\nassert OUTPUT.strip() == 'Deep', f\"Expected 'Deep', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip rings both: 'The action hands back a whole bell, so you can read its name afterwards with a dot.'",
+            "tier2_pattern": "    def louder(self, other):\n        if self.loud >= other.loud:\n            return <this_one>\n        return <the_other>",
+            "tier3_walkthrough": "Write:\n    def louder(self, other):\n        if self.loud >= other.loud:\n            return self\n        return other"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "if",
+            "compare"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "Deep"
+            }
+          ],
+          "skillRuneFor": "trial-64-11-04"
+        },
+        {
+          "id": "trial-64-11-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Find the Heaviest Stone",
+          "storyPrompt": "Put the comparison to work across a pile. Walk the stones, keeping whichever one has outweighed the rest so far.",
+          "objective": "Using `heavier`, loop over `pile` and store the heaviest stone in `best`, then print `best.name`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "comparisons"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Stone:\n    def __init__(self, name, mass):\n        self.name = name\n        self.mass = mass\n    def heavier(self, other):\n        if self.mass >= other.mass:\n            return self\n        return other\n\npile = [Stone(\"Grey\", 4), Stone(\"Flint\", 11), Stone(\"Chalk\", 2)]\nbest = pile[0]\nfor s in pile:\n    best = best.heavier(???)\nprint(best.name)\n",
+            "standard": "class Stone:\n    def __init__(self, name, mass):\n        self.name = name\n        self.mass = mass\n    def heavier(self, other):\n        if self.mass >= other.mass:\n            return self\n        return other\n\npile = [Stone(\"Grey\", 4), Stone(\"Flint\", 11), Stone(\"Chalk\", 2)]\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Stone:\n    def __init__(self, name, mass):\n        self.name = name\n        self.mass = mass\n    def heavier(self, other):\n        if self.mass >= other.mass:\n            return self\n        return other\n\npile = [Stone(\"Grey\", 4), Stone(\"Flint\", 11), Stone(\"Chalk\", 2)]\nbest = pile[0]\nfor s in pile:\n    best = best.heavier(s)\nprint(best.name)\n",
+          "testCode": "assert best.name == 'Flint', f\"Expected 'Flint', got {best.name!r}\"\nassert OUTPUT.strip() == 'Flint', f\"Expected 'Flint', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip lifts each stone in turn: 'Hold one stone, and ask it to outweigh the next. Keep whichever comes back.'",
+            "tier2_pattern": "best = <pile>[0]\nfor <stone> in <pile>:\n    best = best.heavier(<stone>)",
+            "tier3_walkthrough": "Write:\nbest = pile[0]\nfor s in pile:\n    best = best.heavier(s)\nprint(best.name)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "for",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "Flint"
+            }
+          ],
+          "skillRuneFor": "trial-64-11-05"
+        },
+        {
+          "id": "trial-64-11-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Are the Gears a Match?",
+          "storyPrompt": "Sometimes the question is whether two objects match rather than which is bigger. Have the gear say whether another gear has the same number of teeth.",
+          "objective": "Create `class Gear:` saving `self.teeth`, with `matches(self, other)` returning `True` when both have the same `teeth`. Print `a.matches(b)`.",
+          "concepts": [
+            "classes_intro",
+            "comparisons"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Gear:\n    def __init__(self, teeth):\n        self.teeth = teeth\n    def matches(self, other):\n        return self.teeth == ???\n\na = Gear(12)\nb = Gear(12)\nprint(a.matches(b))\n",
+            "standard": "# Define class Gear saving teeth, with matches(self, other)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Gear:\n    def __init__(self, teeth):\n        self.teeth = teeth\n    def matches(self, other):\n        return self.teeth == other.teeth\n\na = Gear(12)\nb = Gear(12)\nprint(a.matches(b))\n",
+          "testCode": "assert a.matches(b) is True, 'Two 12-tooth gears should match.'\nassert Gear(4).matches(Gear(5)) is False, 'Different teeth should not match.'\nassert OUTPUT.strip() == 'True', f\"Expected 'True', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip counts the teeth on both: 'Comparing the gears themselves asks if they are one gear. Compare their numbers instead.'",
+            "tier2_pattern": "    def matches(self, other):\n        return self.<saved_name> == other.<saved_name>",
+            "tier3_walkthrough": "Write:\n    def matches(self, other):\n        return self.teeth == other.teeth"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "compare"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "True"
+            }
+          ],
+          "skillRuneFor": "trial-64-11-03"
+        }
+      ],
+      "skillRunesRequired": 2,
+      "cutscenes": {
+        "bossTrialId": "trial-64-11-06",
+        "preBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "glitch",
+            "text": "Welcome to Scale Court, {heroName}! My vault will keep Scale locked up for good!"
+          },
+          {
+            "speaker": "Scale",
+            "spriteKey": "nova",
+            "side": "right",
+            "vfx": "vault_glow",
+            "text": "Stay sharp, {heroName}! Use what you learned in Scale Court to break Null's lock."
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "none",
+            "text": "Chirp! Ready to put your Python skills to work, {heroName}? Let's rescue Scale!"
+          }
+        ],
+        "postBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "shatter",
+            "text": "You broke my lock in Scale Court? Wait until you reach Crest Hall, {heroName}!"
+          },
+          {
+            "speaker": "Scale",
+            "spriteKey": "nova",
+            "side": "right",
+            "vfx": "bit_restore",
+            "text": "I'm free, {heroName}! Watch every beam in the court swing level again!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "celebrate",
+            "text": "Scale is free! Head through the portal to Crest Hall."
+          }
+        ]
+      },
+      "bitsRestored": [
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "id": "realm-64-12-crest",
+      "number": 7,
+      "name": "Crest Hall",
+      "dragon": {
+        "id": "dragon-crest",
+        "name": "Crest",
+        "title": "Keeper of the Shared Mark",
+        "element": "Silver",
+        "rescueDialogue": "Thank you! Some data belongs to every object at once, and some to each one alone. Take Bits 51-53!"
+      },
+      "miniVisualUpgrade": "Bits 51-53 Restored: Silver banners unfurl the length of the hall, every one bearing the same crest.",
+      "storyIntro": "Crest Hall hangs a banner for every realm in Pyria. They all carry one crest, yet each keeps its own name, so dragon Crest shows you which data belongs to the blueprint and which to each object.",
+      "storyOutro": "Crest raises the hall banner and opens the gates to Poly-Forge Arena.",
+      "primaryConcepts": [
+        "classes_intro"
+      ],
+      "difficultyOverride": {
+        "mode": "standard",
+        "showRawTracebacks": true
+      },
+      "trials": [
+        {
+          "id": "trial-64-12-01",
+          "trialType": "multiple_choice",
+          "title": "One Crest for Every Banner",
+          "storyPrompt": "Crest Hall hangs a banner for every realm, and they all carry the same crest. A value written straight into the class body belongs to the blueprint, so every object built from it sees that one value. A value saved with `self.` belongs to that object alone.",
+          "objective": "Predict what the code prints.",
+          "concepts": [
+            "classes_intro"
+          ],
+          "shardReward": 190,
+          "unlockId": null,
+          "codeSnippet": "class Banner:\n    crest = \"Pyria\"\n    def __init__(self, name):\n        self.name = name\n\na = Banner(\"North\")\nb = Banner(\"South\")\nprint(a.crest, b.crest, a.name)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Pyria Pyria North",
+              "explanation": "Spot on! Both banners share the one crest, and each keeps its own name."
+            },
+            {
+              "id": "b",
+              "label": "Pyria Pyria South",
+              "explanation": "`a.name` is asked for, and `a` was built with `\"North\"`."
+            },
+            {
+              "id": "c",
+              "label": "North South North",
+              "explanation": "`crest` is not saved per banner. It is written once in the class body."
+            },
+            {
+              "id": "d",
+              "label": "An error stops the program",
+              "explanation": "Reading a shared value off an object is completely normal."
+            }
+          ],
+          "correctChoiceId": "a",
+          "hints": {
+            "tier1_nudge": "Pip looks up at the banners: 'Which of the two values was written once in the blueprint, and which was handed in per banner?'",
+            "tier2_pattern": "`crest` sits in the class body, so every banner reads the same one. `self.name` is set inside `__init__`, once per banner.",
+            "tier3_walkthrough": "Tap Option A (`Pyria Pyria North`): one shared crest, and `a`'s own name."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-12-02",
+          "trialType": "fix_bug",
+          "title": "Every Banner Ends Up Named the Same",
+          "storyPrompt": "The hall has two banners, but both report `South`. The setup line saves the name onto the blueprint instead of onto the banner, so each new banner overwrites the last one's name.",
+          "objective": "Fix `__init__` so each banner keeps its own name, and the first banner still prints `North`.",
+          "concepts": [
+            "classes_intro"
+          ],
+          "shardReward": 195,
+          "unlockId": null,
+          "bugSummary": "`Banner.name = name` writes onto the blueprint, which every banner shares. Each banner needs its own `self.name`.",
+          "starterCode": {
+            "explorer": "class Banner:\n    crest = \"Pyria\"\n    def __init__(self, name):\n        Banner.name = name\n\na = Banner(\"North\")\nb = Banner(\"South\")\nprint(a.name)\n",
+            "standard": "class Banner:\n    crest = \"Pyria\"\n    def __init__(self, name):\n        Banner.name = name\n\na = Banner(\"North\")\nb = Banner(\"South\")\nprint(a.name)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Banner:\n    crest = \"Pyria\"\n    def __init__(self, name):\n        Banner.name = name\n\na = Banner(\"North\")\nb = Banner(\"South\")\nprint(a.name)\n"
+          },
+          "referenceSolution": "class Banner:\n    crest = \"Pyria\"\n    def __init__(self, name):\n        self.name = name\n\na = Banner(\"North\")\nb = Banner(\"South\")\nprint(a.name)\n",
+          "testCode": "assert a.name == 'North', f\"Expected a.name to stay 'North', got {a.name!r}\"\nassert b.name == 'South', f\"Expected b.name to be 'South', got {b.name!r}\"\nassert OUTPUT.strip() == 'North', f\"Expected 'North', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip hangs the second banner and watches the first change: 'The name is being written somewhere both banners share. Give each banner its own.'",
+            "tier2_pattern": "    def __init__(self, name):\n        <this_banner>.name = name",
+            "tier3_walkthrough": "Change the line inside `__init__` to:\n        self.name = name"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def"
+          ]
+        },
+        {
+          "id": "trial-64-12-03",
+          "trialType": "code",
+          "title": "Give a Blueprint a Shared Mark",
+          "storyPrompt": "Write the shared value yourself. Every torch in the hall burns the same fuel, so `fuel` belongs in the class body, while each torch keeps its own height.",
+          "objective": "Create `class Torch:` with `fuel = \"oil\"` in the class body and `__init__(self, height)` saving `self.height`. Build `t` from `tall`, then print `t.fuel` and `t.height` on one line.",
+          "concepts": [
+            "classes_intro"
+          ],
+          "shardReward": 200,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Torch:\n    fuel = ???\n    def __init__(self, height):\n        self.height = height\n\ntall = 3\nt = Torch(tall)\nprint(t.fuel, t.height)\n",
+            "standard": "# Define class Torch with a shared fuel and a per-torch height\ntall = 3\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Torch:\n    fuel = \"oil\"\n    def __init__(self, height):\n        self.height = height\n\ntall = 3\nt = Torch(tall)\nprint(t.fuel, t.height)\n",
+          "testCode": "assert Torch.fuel == 'oil', 'fuel should sit on the blueprint, not on one torch.'\nassert t.height == 3 and Torch(9).height == 9, 'Each torch keeps its own height.'\nassert OUTPUT.strip() == 'oil 3', f\"Expected 'oil 3', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip points at the blueprint, then at the torch: 'The shared value is written straight in the class body, with no `self.` anywhere near it.'",
+            "tier2_pattern": "class Torch:\n    fuel = \"<shared_value>\"\n    def __init__(self, <height>):\n        self.<height> = <height>",
+            "tier3_walkthrough": "Write:\nclass Torch:\n    fuel = \"oil\"\n    def __init__(self, height):\n        self.height = height\n\nt = Torch(tall)\nprint(t.fuel, t.height)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "tall": 11
+              },
+              "expectOutput": "oil 11"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-12-04",
+          "trialType": "code",
+          "title": "Change the Shared Mark Once",
+          "storyPrompt": "Because the crest belongs to the blueprint, changing it on the blueprint changes it for every banner at once, even ones built long before.",
+          "objective": "Create `class Banner:` with `crest = \"Pyria\"` in the class body. Build `a` and `b`, then set the blueprint's `crest` to `\"Dragon\"` and print `a.crest` and `b.crest` on one line.",
+          "concepts": [
+            "classes_intro"
+          ],
+          "shardReward": 205,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Banner:\n    crest = \"Pyria\"\n\na = Banner()\nb = Banner()\n???.crest = \"Dragon\"\nprint(a.crest, b.crest)\n",
+            "standard": "# Define class Banner with a shared crest, then change it on the blueprint\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Banner:\n    crest = \"Pyria\"\n\na = Banner()\nb = Banner()\nBanner.crest = \"Dragon\"\nprint(a.crest, b.crest)\n",
+          "testCode": "assert a.crest == 'Dragon' and b.crest == 'Dragon', 'Both banners should see the new shared crest.'\nassert Banner().crest == 'Dragon', 'A banner built afterwards should see it too.'\nassert OUTPUT.strip() == 'Dragon Dragon', f\"Expected 'Dragon Dragon', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip repaints one sign and every banner changes: 'Set it on the blueprint by name, not on one banner.'",
+            "tier2_pattern": "<BlueprintName>.crest = \"<new_value>\"\nprint(a.crest, b.crest)",
+            "tier3_walkthrough": "Write:\nBanner.crest = \"Dragon\"\nprint(a.crest, b.crest)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "assign",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-12-05",
+          "trialType": "code",
+          "title": "Read Both Kinds in One Line",
+          "storyPrompt": "A hall sign shows what every banner shares and what this one banner owns, side by side. One action can read both: the shared value and this object's own.",
+          "objective": "Create `class Banner:` with `crest = \"Pyria\"` in the class body and `__init__(self, name)` saving `self.name`, plus `sign(self)` returning `f\"{self.name} of {self.crest}\"`. Build `a` from `\"North\"`, then print `a.sign()`.",
+          "concepts": [
+            "classes_intro",
+            "f_strings"
+          ],
+          "shardReward": 215,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Banner:\n    crest = \"Pyria\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {???}\"\n\na = Banner(\"North\")\nprint(a.sign())\n",
+            "standard": "# Define class Banner with a shared crest, a per-banner name, and sign(self)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Banner:\n    crest = \"Pyria\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.crest}\"\n\na = Banner(\"North\")\nprint(a.sign())\n",
+          "testCode": "assert a.sign() == 'North of Pyria', f\"Expected 'North of Pyria', got {a.sign()!r}\"\nassert Banner('East').sign() == 'East of Pyria', 'Every banner should read the same shared crest.'\nassert OUTPUT.strip() == 'North of Pyria', f\"Expected 'North of Pyria', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip reads the sign aloud: 'Both values are reachable through `self`, even though only one of them is stored per banner.'",
+            "tier2_pattern": "    def sign(self):\n        return f\"{self.<own_name>} of {self.<shared_name>}\"",
+            "tier3_walkthrough": "Write:\n    def sign(self):\n        return f\"{self.name} of {self.crest}\""
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "fstring",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-12-06",
+          "trialType": "code",
+          "title": "Raise Crest's Great Banner (Boss)",
+          "storyPrompt": "Lord Null has torn the hall's crest from every banner. Build a banner blueprint that shares one crest, keeps each banner's own name, and can be re-crested in a single line to free Crest.",
+          "objective": "Create `class Banner:` with `crest = \"Null\"` in the class body, `__init__(self, name)` saving `self.name`, and `sign(self)` returning `f\"{self.name} of {self.crest}\"`. Build `a` from `\"North\"` and `b` from `\"South\"`, set the blueprint's `crest` to `\"Pyria\"`, then print `a.sign()` and `b.sign()` on separate lines.",
+          "concepts": [
+            "classes_intro",
+            "f_strings"
+          ],
+          "shardReward": 230,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Banner:\n    crest = \"Null\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.crest}\"\n\na = Banner(\"North\")\nb = Banner(\"South\")\n???.crest = \"Pyria\"\nprint(a.sign())\nprint(b.sign())\n",
+            "standard": "",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Banner:\n    crest = \"Null\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.crest}\"\n\na = Banner(\"North\")\nb = Banner(\"South\")\nBanner.crest = \"Pyria\"\nprint(a.sign())\nprint(b.sign())\n",
+          "testCode": "assert a.sign() == 'North of Pyria', f\"Expected 'North of Pyria', got {a.sign()!r}\"\nassert b.sign() == 'South of Pyria', f\"Expected 'South of Pyria', got {b.sign()!r}\"\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['North of Pyria', 'South of Pyria'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip hauls the new crest up: 'Each banner keeps its own name. The crest is set once, on the blueprint, and both signs change.'",
+            "tier2_pattern": "class Banner:\n    crest = \"<start>\"\n    def __init__(self, <name>):\n        self.<name> = <name>\n    def sign(self):\n        return f\"{self.<name>} of {self.crest}\"\n\n<BlueprintName>.crest = \"<new>\"",
+            "tier3_walkthrough": "Write:\nclass Banner:\n    crest = \"Null\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.crest}\"\n\na = Banner(\"North\")\nb = Banner(\"South\")\nBanner.crest = \"Pyria\"\nprint(a.sign())\nprint(b.sign())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "fstring",
+            "assign",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-12-bonus",
+          "trialType": "multiple_choice",
+          "title": "Secret Rune: Crest's Shared Mark Riddle",
+          "storyPrompt": "A silver rune hangs in the hall. It asks what happens to the other banner when one banner sets the shared value on itself.",
+          "objective": "Choose what the code prints.",
+          "concepts": [
+            "classes_intro"
+          ],
+          "shardReward": 210,
+          "unlockId": null,
+          "codeSnippet": "class Banner:\n    crest = \"Pyria\"\n\na = Banner()\nb = Banner()\na.crest = \"Dragon\"\nprint(a.crest, b.crest)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Dragon Dragon",
+              "explanation": "Setting it on `a` does not reach the blueprint, so `b` is untouched."
+            },
+            {
+              "id": "b",
+              "label": "Pyria Pyria",
+              "explanation": "`a.crest = \"Dragon\"` really does change what `a` reports."
+            },
+            {
+              "id": "c",
+              "label": "Dragon Pyria",
+              "explanation": "Spot on! Setting it on one banner gives that banner its own copy, and leaves the shared one alone."
+            },
+            {
+              "id": "d",
+              "label": "An error stops the program",
+              "explanation": "It runs cleanly. A banner is allowed its own value with the same name."
+            }
+          ],
+          "correctChoiceId": "c",
+          "hints": {
+            "tier1_nudge": "Pip paints one banner only: 'Was the crest set on the blueprint this time, or on a single banner?'",
+            "tier2_pattern": "`Banner.crest = ...` changes the shared value for everyone. `a.crest = ...` gives `a` its own, leaving the blueprint's alone.",
+            "tier3_walkthrough": "Tap Option C (`Dragon Pyria`): `a` now has its own crest, while `b` still reads the shared one."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-12-r1",
+          "trialType": "code",
+          "title": "Skill Rune: One Forge for Every Blade",
+          "storyPrompt": "Every blade in the hall is made at the same forge, but each has its own length. Print the shared forge and this blade's own length.",
+          "objective": "Print `b.forge` and `b.length` on one line.",
+          "concepts": [
+            "classes_intro"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Blade:\n    forge = \"Sky-Forge\"\n    def __init__(self, length):\n        self.length = length\n\nb = Blade(30)\nprint(b.???, b.length)\n",
+            "standard": "class Blade:\n    forge = \"Sky-Forge\"\n    def __init__(self, length):\n        self.length = length\n\nb = Blade(30)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Blade:\n    forge = \"Sky-Forge\"\n    def __init__(self, length):\n        self.length = length\n\nb = Blade(30)\nprint(b.forge, b.length)\n",
+          "testCode": "assert OUTPUT.strip() == 'Sky-Forge 30', f\"Expected 'Sky-Forge 30', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip checks the blade and the stamp on it: 'One value was written once in the blueprint, the other handed in per blade. Both read with a dot.'",
+            "tier2_pattern": "print(b.<shared_name>, b.<own_name>)",
+            "tier3_walkthrough": "Write:\nprint(b.forge, b.length)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "Sky-Forge 30"
+            }
+          ],
+          "skillRuneFor": "trial-64-12-01"
+        },
+        {
+          "id": "trial-64-12-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: All the Lamps Share One Name",
+          "storyPrompt": "Both lamps in the hall report `Low`. The setup line writes the name onto the blueprint, so each new lamp overwrites the last one's name.",
+          "objective": "Fix `__init__` so each lamp keeps its own name, and the first lamp still prints `High`.",
+          "concepts": [
+            "classes_intro"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "bugSummary": "`Lamp.name = name` writes onto the blueprint that every lamp shares. Each lamp needs its own `self.name`.",
+          "starterCode": {
+            "explorer": "class Lamp:\n    fuel = \"oil\"\n    def __init__(self, name):\n        Lamp.name = name\n\nfirst = Lamp(\"High\")\nsecond = Lamp(\"Low\")\nprint(first.name)\n",
+            "standard": "class Lamp:\n    fuel = \"oil\"\n    def __init__(self, name):\n        Lamp.name = name\n\nfirst = Lamp(\"High\")\nsecond = Lamp(\"Low\")\nprint(first.name)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Lamp:\n    fuel = \"oil\"\n    def __init__(self, name):\n        Lamp.name = name\n\nfirst = Lamp(\"High\")\nsecond = Lamp(\"Low\")\nprint(first.name)\n"
+          },
+          "referenceSolution": "class Lamp:\n    fuel = \"oil\"\n    def __init__(self, name):\n        self.name = name\n\nfirst = Lamp(\"High\")\nsecond = Lamp(\"Low\")\nprint(first.name)\n",
+          "testCode": "assert first.name == 'High' and second.name == 'Low', 'Each lamp should keep its own name.'\nassert OUTPUT.strip() == 'High', f\"Expected 'High', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip lights the second lamp and the first changes: 'The name is going somewhere both lamps share.'",
+            "tier2_pattern": "    def __init__(self, name):\n        <this_lamp>.name = name",
+            "tier3_walkthrough": "Change the line inside `__init__` to:\n        self.name = name"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def"
+          ],
+          "skillRuneFor": "trial-64-12-02"
+        },
+        {
+          "id": "trial-64-12-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Give the Shields One Maker",
+          "storyPrompt": "Write the shared value yourself: every shield comes from the same maker, while each has its own weight.",
+          "objective": "Create `class Shield:` with `maker = \"Bram\"` in the class body and `__init__(self, weight)` saving `self.weight`. Build `s` from `heavy`, then print `s.maker` and `s.weight` on one line.",
+          "concepts": [
+            "classes_intro"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Shield:\n    maker = ???\n    def __init__(self, weight):\n        self.weight = weight\n\nheavy = 8\ns = Shield(heavy)\nprint(s.maker, s.weight)\n",
+            "standard": "# Define class Shield with a shared maker and a per-shield weight\nheavy = 8\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Shield:\n    maker = \"Bram\"\n    def __init__(self, weight):\n        self.weight = weight\n\nheavy = 8\ns = Shield(heavy)\nprint(s.maker, s.weight)\n",
+          "testCode": "assert Shield.maker == 'Bram', 'maker should sit on the blueprint.'\nassert s.weight == 8 and Shield(2).weight == 2, 'Each shield keeps its own weight.'\nassert OUTPUT.strip() == 'Bram 8', f\"Expected 'Bram 8', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip stamps the maker once: 'The shared value goes straight in the class body, with no `self.` near it.'",
+            "tier2_pattern": "class Shield:\n    maker = \"<shared>\"\n    def __init__(self, <weight>):\n        self.<weight> = <weight>",
+            "tier3_walkthrough": "Write:\nclass Shield:\n    maker = \"Bram\"\n    def __init__(self, weight):\n        self.weight = weight"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "heavy": 40
+              },
+              "expectOutput": "Bram 40"
+            }
+          ],
+          "skillRuneFor": "trial-64-12-03"
+        },
+        {
+          "id": "trial-64-12-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Repaint Every Helm at Once",
+          "storyPrompt": "The helms all share one colour. Change it on the blueprint and every helm, old or new, follows.",
+          "objective": "Create `class Helm:` with `colour = \"grey\"` in the class body. Build `x` and `y`, then set the blueprint's `colour` to `\"gold\"` and print `x.colour` and `y.colour` on one line.",
+          "concepts": [
+            "classes_intro"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Helm:\n    colour = \"grey\"\n\nx = Helm()\ny = Helm()\n???.colour = \"gold\"\nprint(x.colour, y.colour)\n",
+            "standard": "# Define class Helm with a shared colour, then change it on the blueprint\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Helm:\n    colour = \"grey\"\n\nx = Helm()\ny = Helm()\nHelm.colour = \"gold\"\nprint(x.colour, y.colour)\n",
+          "testCode": "assert x.colour == 'gold' and y.colour == 'gold', 'Both helms should see the new shared colour.'\nassert OUTPUT.strip() == 'gold gold', f\"Expected 'gold gold', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip repaints the blueprint: 'Set it by the blueprint's name, not on one helm.'",
+            "tier2_pattern": "<BlueprintName>.colour = \"<new>\"",
+            "tier3_walkthrough": "Write:\nHelm.colour = \"gold\"\nprint(x.colour, y.colour)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "assign",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "gold gold"
+            }
+          ],
+          "skillRuneFor": "trial-64-12-04"
+        },
+        {
+          "id": "trial-64-12-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Stamp a Full Shield Mark",
+          "storyPrompt": "The shield mark shows what every shield shares and what this one owns. One action reads both.",
+          "objective": "Create `class Shield:` with `maker = \"Bram\"` in the class body and `__init__(self, weight)` saving `self.weight`, plus `mark(self)` returning `f\"{self.maker}: {self.weight}\"`. Print `s.mark()`.",
+          "concepts": [
+            "classes_intro",
+            "f_strings"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Shield:\n    maker = \"Bram\"\n    def __init__(self, weight):\n        self.weight = weight\n    def mark(self):\n        return f\"{???}: {self.weight}\"\n\ns = Shield(8)\nprint(s.mark())\n",
+            "standard": "# Define class Shield with a shared maker, a per-shield weight, and mark(self)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Shield:\n    maker = \"Bram\"\n    def __init__(self, weight):\n        self.weight = weight\n    def mark(self):\n        return f\"{self.maker}: {self.weight}\"\n\ns = Shield(8)\nprint(s.mark())\n",
+          "testCode": "assert s.mark() == 'Bram: 8', f\"Expected 'Bram: 8', got {s.mark()!r}\"\nassert Shield(1).mark() == 'Bram: 1', 'Every shield should read the same shared maker.'\nassert OUTPUT.strip() == 'Bram: 8', f\"Expected 'Bram: 8', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip reads the stamp: 'Both values come through `self`, even though only the weight is stored per shield.'",
+            "tier2_pattern": "    def mark(self):\n        return f\"{self.<shared>}: {self.<own>}\"",
+            "tier3_walkthrough": "Write:\n    def mark(self):\n        return f\"{self.maker}: {self.weight}\""
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "fstring",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "Bram: 8"
+            }
+          ],
+          "skillRuneFor": "trial-64-12-05"
+        },
+        {
+          "id": "trial-64-12-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Count the Shared and the Own",
+          "storyPrompt": "A bell shares its foundry with every other bell but keeps its own weight. Print the shared foundry, then this bell's weight on the next line.",
+          "objective": "Print `b.foundry`, then print `b.weight`.",
+          "concepts": [
+            "classes_intro"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Bell:\n    foundry = \"Clockwork\"\n    def __init__(self, weight):\n        self.weight = weight\n\nb = Bell(55)\nprint(b.???)\nprint(b.weight)\n",
+            "standard": "class Bell:\n    foundry = \"Clockwork\"\n    def __init__(self, weight):\n        self.weight = weight\n\nb = Bell(55)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Bell:\n    foundry = \"Clockwork\"\n    def __init__(self, weight):\n        self.weight = weight\n\nb = Bell(55)\nprint(b.foundry)\nprint(b.weight)\n",
+          "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['Clockwork', '55'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip reads the bell twice: 'One value is written once in the blueprint, the other handed in per bell.'",
+            "tier2_pattern": "print(b.<shared_name>)\nprint(b.<own_name>)",
+            "tier3_walkthrough": "Write:\nprint(b.foundry)\nprint(b.weight)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "Clockwork\n55"
+            }
+          ],
+          "skillRuneFor": "trial-64-12-01"
+        }
+      ],
+      "skillRunesRequired": 2,
+      "cutscenes": {
+        "bossTrialId": "trial-64-12-06",
+        "preBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "glitch",
+            "text": "Welcome to Crest Hall, {heroName}! My vault will keep Crest locked up for good!"
+          },
+          {
+            "speaker": "Crest",
+            "spriteKey": "bramble",
+            "side": "right",
+            "vfx": "vault_glow",
+            "text": "Stay sharp, {heroName}! Use what you learned in Crest Hall to break Null's lock."
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "none",
+            "text": "Chirp! Ready to put your Python skills to work, {heroName}? Let's rescue Crest!"
+          }
+        ],
+        "postBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "shatter",
+            "text": "You broke my lock in Crest Hall? Wait until you reach Poly-Forge Arena, {heroName}!"
+          },
+          {
+            "speaker": "Crest",
+            "spriteKey": "bramble",
+            "side": "right",
+            "vfx": "bit_restore",
+            "text": "I'm free, {heroName}! Look along the hall as every banner takes back its crest!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "celebrate",
+            "text": "Crest is free! Head through the portal to Poly-Forge Arena."
+          }
+        ]
+      },
+      "bitsRestored": [
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "id": "realm-64-05-workshop",
+      "number": 8,
       "name": "Poly-Forge Arena",
       "dragon": {
         "id": "dragon-vector",
@@ -3008,9 +4147,8 @@
         "element": "Light",
         "rescueDialogue": "Great building! Your 3D scenes and shape loops brought the whole arena back to life. Next up is the Clockwork Testing Lab!"
       },
-      "miniVisualUpgrade": "Bits 53-56 Restored: Bright 3D light beams and moving 3D statues come to life in the arena.",
+      "miniVisualUpgrade": "Bits 54-56 Restored: Bright 3D light beams and moving 3D statues come to life in the arena.",
       "bitsRestored": [
-        53,
         54,
         55,
         56
@@ -3034,7 +4172,7 @@
             "classes_intro",
             "world_scripting_3d"
           ],
-          "shardReward": 185,
+          "shardReward": 195,
           "unlockId": null,
           "codeSnippet": "class Cube:\n    def draw(self): return \"BOX\"\nclass Cone:\n    def draw(self): return \"TIP\"\n\nshapes = [Cube(), Cone()]\nprint([s.draw() for s in shapes])",
           "choices": [
@@ -3077,7 +4215,7 @@
             "classes_intro",
             "world_scripting_3d"
           ],
-          "shardReward": 190,
+          "shardReward": 200,
           "unlockId": null,
           "bugSummary": "Missing `self.` before `lights` causes a `NameError`.",
           "starterCode": {
@@ -3110,7 +4248,7 @@
             "classes_intro",
             "world_scripting_3d"
           ],
-          "shardReward": 195,
+          "shardReward": 205,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Box3D:\n    def __init__(self, w, h, d):\n        self.w, self.h, self.d = w, h, d\n    def volume(self):\n        return self.w * self.h * ???\n\nprint(Box3D(2, 3, 4).volume())\n",
@@ -3143,7 +4281,7 @@
             "classes_intro",
             "world_scripting_3d"
           ],
-          "shardReward": 200,
+          "shardReward": 210,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Entity:\n    def __init__(self, name): self.name = name\n\nclass Scene:\n    def __init__(self, items):\n        self.items = items\n    def count(self):\n        return len(self.???)\n\ns = Scene([Entity(\"A\"), Entity(\"B\")])\nprint(s.count())\n",
@@ -3177,7 +4315,7 @@
             "world_scripting_3d",
             "list_comprehensions"
           ],
-          "shardReward": 205,
+          "shardReward": 215,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Lamp:\n    def update(self): return \"glow\"\nclass Door:\n    def update(self): return \"creak\"\n\nprops = [Lamp(), Door()]\nevents = [p.update() for p in ???]\nprint(events)\n",
@@ -3208,7 +4346,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 210,
+          "shardReward": 218,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Prop:\n    def describe(self): return \"STATIC\"\n\nclass MovingProp(Prop):\n    def describe(self):\n        return \"???\"\n\nprint(MovingProp().describe())\n",
@@ -3240,7 +4378,7 @@
             "classes_intro",
             "world_scripting_3d"
           ],
-          "shardReward": 215,
+          "shardReward": 220,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Shape:\n    def __init__(self, name, sides):\n        self.name = name\n        self.sides = sides\n    def __str__(self):\n        return f\"{self.name} ({???} sides)\"\n\nprint(Shape(\"Cube\", 6))\n",
@@ -3301,7 +4439,7 @@
             "classes_intro",
             "world_scripting_3d"
           ],
-          "shardReward": 225,
+          "shardReward": 235,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Gear:\n    def __init__(self, power): self.power = power\n\nclass Engine:\n    def __init__(self, parts): self.parts = parts\n    def total_power(self):\n        return sum(p.power for p in self.parts)\n\nif Engine([Gear(20), Gear(44)]).total_power() == 64:\n    print(\"VECTOR FREE!\")\n",
@@ -3334,7 +4472,7 @@
           "concepts": [
             "world_scripting_3d"
           ],
-          "shardReward": 205,
+          "shardReward": 215,
           "unlockId": null,
           "choices": [
             {
@@ -3692,7 +4830,7 @@
     },
     {
       "id": "realm-64-02-courtyard",
-      "number": 7,
+      "number": 9,
       "name": "Stonelight Courtyard",
       "dragon": {
         "id": "dragon-vertex",
@@ -3729,7 +4867,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 190,
+          "shardReward": 200,
           "unlockId": null,
           "codeSnippet": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass FireDragon(Dragon):\n    def breath(self):\n        return f\"{self.name}: FIRE!\"\n\nprint(FireDragon(\"Vertex\").breath())",
           "choices": [
@@ -3772,7 +4910,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 195,
+          "shardReward": 205,
           "unlockId": null,
           "bugSummary": "Calling `IceDragon().roar()` crashes with an `AttributeError` because `IceDragon` does not inherit from `Dragon`.",
           "starterCode": {
@@ -3804,7 +4942,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 200,
+          "shardReward": 210,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Dragon:\n    def power(self):\n        return 20\n\nclass BossDragon(Dragon):\n    def power(self):\n        return 100\n",
@@ -3896,7 +5034,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 205,
+          "shardReward": 215,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(name)\n        self.altitude = altitude\n",
@@ -3990,7 +5128,7 @@
             "classes_intro",
             "list_comprehensions"
           ],
-          "shardReward": 215,
+          "shardReward": 225,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Torch:\n    def tick(self):\n        return \"flicker\"\nclass Fountain:\n    def tick(self):\n        return \"splash\"\nobjs = [Torch(), Fountain()]\nout = [o.tick() for o in objs]\n",
@@ -4051,7 +5189,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 230,
+          "shardReward": 240,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Mesh:\n    def __init__(self, verts):\n        self.verts = verts\nclass CastleMesh(Mesh):\n    def double_verts(self):\n        return self.verts * 2\nif CastleMesh(32).double_verts() == 64:\n    \n",
@@ -4083,7 +5221,7 @@
           "concepts": [
             "world_scripting_3d"
           ],
-          "shardReward": 210,
+          "shardReward": 220,
           "unlockId": null,
           "codeSnippet": "super().__init__(name)",
           "choices": [
@@ -4427,7 +5565,7 @@
     },
     {
       "id": "realm-64-04-sanctum",
-      "number": 8,
+      "number": 10,
       "name": "Null's 64-Bit Sanctum",
       "dragon": {
         "id": "dragon-aurelion",
