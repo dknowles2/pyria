@@ -10,7 +10,9 @@ Whenever a change alters Pyria's visuals, curriculum, gameplay features, Parent/
 
 ## 1. Visual & UI Changes → Refresh Screenshots
 
-Recapture and commit updated screenshots whenever you change any era's renderer, tilesets, sprites, 3D avatars, HUD, minimap, overworld layout, or `/builder` / `/console` UI:
+Recapture and commit updated screenshots whenever you change any era's renderer, tilesets, sprites, 3D avatars, HUD, minimap, overworld layout, or `/builder` / `/console` UI.
+
+**Moving, adding, or relabelling the markers on a captured realm's map counts as an overworld layout change**, even when the terrain is untouched: the markers and the HUD's trial count are both in frame. The four gameplay captures are of Whispering Meadow, Coral Shallows, Blockstone Highlands and Polygon Valley, so a change to any of those four realms needs its capture refreshed.
 
 | File (keep identical in both locations) | Target Scene |
 | :--- | :--- |

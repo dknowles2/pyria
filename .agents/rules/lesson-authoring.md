@@ -56,6 +56,8 @@ Pip's hints and error translations live in `web/js/pyRunner.js`, and `web/js/pyR
 - **No untaught concepts in distractors**: Wrong answer choices must only test rules/concepts already introduced. Never sneak an untaught syntax trap (e.g., `=` vs `==` before equality is taught) into a distractor.
 - **Specific explanation on every choice**: Every choice (`a`–`d`) in both standalone `multiple_choice` trials and `introChoice` warm-ups **must** include a friendly, specific `explanation` stating *why* that choice is right or wrong.
 - **Balance correct answers**: Distribute `correctChoiceId` across `a`, `b`, `c`, and `d` rather than putting the right answer in the same slot repeatedly.
+- **Balance it per realm, not just per era**, and count `introChoice` warm-ups alongside standalone `multiple_choice` trials. Nothing enforces this, so check it when you touch quizzes. An even era total hides realms that answer one letter over and over: when #172 came to the 16-bit era its totals were a28 / b20 / c9 / d5, but Steam Foundry ran `b, b, b` and Crystal Alembic `a, a, a`, so a child who always tapped the same letter cleared whole realms without reading them. Aim for no two questions in a row in a realm sharing an answer.
+- **Move an answer by swapping `label` and `explanation` into the new slot**, so each distractor keeps the reasoning written for it, then reletter the `Tap Option X` wording in `tier3_walkthrough`. Where the choices are themselves labelled `Option A`..`Option D` (they name the slot, not the content), leave each label on its own slot and swap only `code` and `explanation`.
 
 ## 4. Scaffold `starterCode.standard` to Focus on the New Concept
 - In **non-boss `code` trials** (Trials 1–5), do **not** force players in Standard mode to retype boilerplate setup or author an entire multi-branch/multi-class structure on their very first try:
@@ -104,8 +106,9 @@ Each trial has a marker in `content/maps/<realm>.json` carrying a player-visible
 - **Renaming a realm changes labels, never ids.** `realm-64-02-courtyard` kept its id when its name changed. Check for labels copied between maps while you are there: the workshop map held ten labels belonging to the courtyard.
 
 ## 10. Editing These Files Safely
-- `content/eras/*.json` and `content/game.json` round-trip byte-stable through `json.dumps(data, indent=2, ensure_ascii=False) + "\n"`, so a script may rewrite them wholesale.
-- `content/maps/*.json` do **not** (their arrays are compact), so edit them as text and never reserialize them.
+- `content/eras/*.json` and `content/game.json` round-trip byte-stable through `json.dumps(data, indent=2, ensure_ascii=False) + "\n"`, so a script may rewrite them wholesale. Assert the round-trip on the file you are about to rewrite before you rewrite it, rather than assuming.
+- `content/maps/*.json` do **not** (their arrays are compact), so edit them as text and never reserialize them. If you genuinely have to generate a whole map, write an emitter that reproduces **every existing map byte for byte** and check that first; until it does, it is not safe to write one.
+- **`variants` are JSON, so `expectVars` cannot hold a tuple.** A tuple written in a build script lands in the file as a list and then never matches the tuple the solution builds, and the trial fails with `expected [1, 2, 30], got (1, 2, 30)`. Assert on the printed output instead, or on a scalar the solution stores.
 - `assets/world/maps_bundle.js` is a derived copy of the maps read only by `assets/world/preview.html`; the game fetches `content/maps` directly. `assets/tilesets/build_tilesets.py` now bundles only two of the 36 maps, so regenerating it would discard the rest. Patch it in place, or leave it.
 
 ## 11. Skill Runes (Repetition Before the Boss)
@@ -153,7 +156,42 @@ One `skill_rune` entity per rune in `content/maps/<realm>.json`:
 ### Game code
 `web/js/skillRunes.js` holds the rules (rune counts, the boss lock, rune unlocking) and is shared by `main.js` (boss gate, HUD `Runes: n/2`, prompts, Pip's tips) and `world.js` (markers, minimap, Walk to Next). `renderer3d.js` and `n64Renderer.js` draw the markers in the 32-bit and 64-bit eras. Keep realm lesson counts that players see (the HUD, Elder Ada, the Secret Rune lock) on `getCoreTrials()`, which leaves out the bonus and the runes.
 
-## 12. Verification
+## 12. Adding, Splitting, or Reordering Realms
+#172 split the 32-bit era's 6 realms into 8. Most of what follows is **not enforced**, and the first item can ship a realm that cannot be finished while every check passes.
+
+### The lesson markers are a gate chain, and the last one opens the vault
+Each map's `trial` markers were hand-placed as a route: the first is reachable from spawn, each one's `dynamicTiles` open the ground the next one stands on, and **the last one opens the way to the dragon's vault**. The gate lives in the marker slot, not in the trial.
+
+- **Hand out slots by position, never by trial identity.** Trial *i* takes slot *i*, and the realm's boss takes the **final** slot. A spare slot in the middle is simply dropped.
+- Reassigning slots so that a trial keeps "its own" old position looks tidier and is wrong: while #172 was being built it left three realms whose boss sat on a plain marker with no gate tiles, while the slot that opens the route to the vault belonged to an earlier trial. Nothing in `npm run test:content` catches that shape, because the rune reachability walk added in #173 covers `skill_rune` markers only, and for lesson markers the validator checks that they exist, not that a player can reach them. Work it out by hand or it ships.
+- A realm with more trials than its map has slots gives the spare trials a plain `statue` marker beside the preceding marker, on ground that is already reachable. Spend those on lettered drills, never on a trial that has to open a gate.
+- After any such change, check per realm that the boss's marker still carries `dynamicTiles`, that `requiredTrialId` chains in trial order, and that no two entities share a tile.
+
+### A new realm's map
+Reuse a neighbour's terrain **mirrored left to right** (flip each layer row, and map every entity, `dynamicTiles` coordinate and region to `width - 1 - x`). That keeps a known-good gate chain and a reachable spawn while reading as a new place, which hand-laying 64x48 of tiles does not. Then repoint the markers, vault, portals, chests, bonus rune and easter eggs at the new realm's trials and dragon.
+
+### Ids, order, and portals
+- **Realm order is the order of the era file's `realms` array**, and `realm.number` is that position. Trial id prefixes are already decoupled from it: era 3's eight realms run `32-01, 32-07, 32-02, 32-03, 32-05, 32-08, 32-06, 32-04`.
+- So **a new realm takes the next free trial prefix and nothing is renumbered**, and **a trial that moves to another realm keeps its id** (saved progress and map markers are keyed on it). `realm.number` is renumbered, because it is positional.
+- Each map carries a back portal and a forward portal following realm order, so **inserting a realm rewires its two neighbours**. Walk the whole chain afterwards, including the links into the previous and next era.
+
+### Bits restored
+Each realm states the Bits it restores in `bitsRestored`, and `web/js/main.js` renders the cutscene title, the rescue toast and Elder Ada's line from it via `bitLabel()`.
+
+- **Never derive a Bit number from `realm.number`.** That is what `main.js` used to do, so every era counted from "Bit 1" again: Blockstone Highlands announced "BIT 1 RESTORED" while its own `miniVisualUpgrade` said "Bits 17-20" and Terracrest said "Take Bit 17". Arithmetic cannot fix it, because the 16-bit era has 16 realms but only Bits 9-16.
+- The 8-bit era restores one Bit per realm, the 32-bit era two, the 64-bit era four or eight, and the 16-bit era's Act III and IV realms restore none (`[]`, which `bitLabel()` renders as dragon-only wording).
+- **Bits 1-64 must each be claimed exactly once.** Before #172 the 32-bit era never restored 29-31 and the 64-bit era never restored 57-63, because the realm counts no longer divided their ranges. Check the whole range after adding or removing a realm.
+
+### Text that names the old realm
+A moved trial keeps its story, and the story names the dragon it used to belong to. Nothing checks this: #172 moved ten lessons and their runes, and left six trials asking Terracrest for a landing spot in Tally's realm, or reading "Lumina's" map in Chronis's. **Grep every moved trial's `title`, `storyPrompt`, `objective`, `bugSummary` and hints for the other realms' names and dragons**, and rewrite the prose only, leaving the code, variable names and output alone so the lesson is unchanged. Watch for a new title that collides with another realm's dragon: "The Gem Tally Counts Twice" read like Tally's rune.
+
+### Everything else to update
+- Shard rewards rebanded across the new realm count (rule 8), with the boss curve still rising into the next era's first boss.
+- `realm.skillRunesRequired` and 6 Skill Runes per realm (rule 11). Splitting realms leaves some short, because each rune's source lesson must sit in its own realm.
+- Chest, region and easter-egg labels name their own realm (rule 9); they are the labels that go stale when a map is copied.
+- Realm and dragon counts in `README.md` and `site/index.html`, kept exact, plus the era's realm table and era card, and the map count in the README tree. Trial totals stay rounded (`550+`). See `.agents/rules/docs-and-screenshots.md`.
+
+## 13. Verification
 - After editing any lesson file, always run:
   - `npm run test:content` (validates schema, maps, reference solutions, `requiredConstructs`, `variants`, concept backing, and the Skill Rune rules in section 11)
   - `npm run test:text` (rule 0 over the content JSON, the maps, `web/js`, and `web/index.html`)
@@ -161,5 +199,5 @@ One `skill_rune` entity per rune in `content/maps/<realm>.json`:
 - After editing anything under `web/js`, also run:
   - `npm run test:parse` (parse-checks every browser module)
   - `npm run test:web` (unit tests)
-  - **In that order, and do not read a green `test:web` as proof the code parses.** It imports only 6 of the 19 modules, so an unterminated string in `cutscene.js` left the game unloadable while all 39 tests passed.
+  - **In that order, and do not read a green `test:web` as proof the code parses.** It imports only 8 of the 20 modules, so an unterminated string in `cutscene.js` left the game unloadable while all 39 tests passed.
 - **Never hand-scan for rule-0 violations.** `npm run test:text` is the check; a manual pass over the content JSON is what missed the 42 violations in `web/js`.
