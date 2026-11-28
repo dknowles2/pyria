@@ -1394,7 +1394,7 @@
           "id": "trial-03-03",
           "trialType": "fix_bug",
           "title": "The Jammed Cavern Door",
-          "storyPrompt": "The cavern door lock crashes with an indentation error when you run it! Remember: lines that belong inside an `if` block must be indented 4 spaces (tap **⇥ Indent**). Notice `==` checks whether `gems` equals `7`. Fix the lock!",
+          "storyPrompt": "The cavern door lock crashes with an indentation error when you run it! Remember: lines that belong inside an `if` block must be indented 4 spaces (tap **⇥ Indent**). Notice `>` checks whether `gems` is greater than `5`. Fix the lock!",
           "objective": "Fix the broken `if` block so `door` becomes `'OPEN'` and Python shouts `CLICK!`.",
           "concepts": [
             "variables",
@@ -1406,16 +1406,16 @@
           "unlockId": null,
           "bugSummary": "Python shows an indentation error under the `if` statement.",
           "starterCode": {
-            "explorer": "# Indent both lines inside the if block!\ngems = 7\ndoor = \"SHUT\"\nif gems == 7:\ndoor = \"OPEN\"\nshout(\"Click!\")\n",
-            "standard": "# Fix the block inside the if-statement\ngems = 7\ndoor = \"SHUT\"\nif gems == 7:\ndoor = \"OPEN\"\nshout(\"Click!\")\n",
-            "challenge": "gems = 7\ndoor = \"SHUT\"\nif gems == 7:\ndoor = \"OPEN\"\nshout(\"Click!\")\n"
+            "explorer": "# Indent both lines inside the if block!\ngems = 7\ndoor = \"SHUT\"\nif gems > 5:\ndoor = \"OPEN\"\nshout(\"Click!\")\n",
+            "standard": "# Fix the block inside the if-statement\ngems = 7\ndoor = \"SHUT\"\nif gems > 5:\ndoor = \"OPEN\"\nshout(\"Click!\")\n",
+            "challenge": "gems = 7\ndoor = \"SHUT\"\nif gems > 5:\ndoor = \"OPEN\"\nshout(\"Click!\")\n"
           },
-          "referenceSolution": "gems = 7\ndoor = \"SHUT\"\nif gems == 7:\n    door = \"OPEN\"\n    shout(\"Click!\")\n",
+          "referenceSolution": "gems = 7\ndoor = \"SHUT\"\nif gems > 5:\n    door = \"OPEN\"\n    shout(\"Click!\")\n",
           "testCode": "assert isinstance(door, str) and door.strip().upper() == 'OPEN', f\"Expected door to be 'OPEN', got {door!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call shout(...).\"\nif _norm(_got) != _norm('CLICK!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('CLICK!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'CLICK!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
-            "tier1_nudge": "Pip hops 4 steps to the right: \"Put 4 spaces (or tap ⇥ Indent) before both lines under `if gems == 7:`.\"",
+            "tier1_nudge": "Pip hops 4 steps to the right: \"Put 4 spaces (or tap ⇥ Indent) before both lines under `if gems > 5:`.\"",
             "tier2_pattern": "if <condition>:\n    <line 1 indented 4 spaces>\n    <line 2 indented 4 spaces>",
-            "tier3_walkthrough": "Make sure both lines under `if gems == 7:` start with 4 spaces:\n    door = \"OPEN\"\n    shout(\"Click!\")"
+            "tier3_walkthrough": "Make sure both lines under `if gems > 5:` start with 4 spaces:\n    door = \"OPEN\"\n    shout(\"Click!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
