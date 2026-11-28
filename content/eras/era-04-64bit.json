@@ -53,8 +53,8 @@
             },
             {
               "id": "b",
-              "label": "7",
-              "explanation": "Spot on! `Gem(7)` builds a gem and `__init__` saves `7` onto it, so `g.value` is `7`."
+              "label": "0",
+              "explanation": "Nothing sets the value to `0`. The `7` passed into `Gem(7)` is what gets saved."
             },
             {
               "id": "c",
@@ -63,15 +63,15 @@
             },
             {
               "id": "d",
-              "label": "0",
-              "explanation": "Nothing sets the value to `0`. The `7` passed into `Gem(7)` is what gets saved."
+              "label": "7",
+              "explanation": "Spot on! `Gem(7)` builds a gem and `__init__` saves `7` onto it, so `g.value` is `7`."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip peers at the new gem: 'Follow the `7`. It goes into `Gem(...)`, through the setup line, and onto the gem itself.'",
             "tier2_pattern": "`Gem(7)` runs `__init__` with `value` set to `7`, and `self.value = value` saves it onto that gem. `g.value` reads it back.",
-            "tier3_walkthrough": "Tap Option B (`7`): `__init__` saves the `7` onto the new gem, so `g.value` prints `7`."
+            "tier3_walkthrough": "Tap Option D (`7`): `__init__` saves the `7` onto the new gem, so `g.value` prints `7`."
           },
           "difficultyOverride": null
         },
@@ -5613,8 +5613,8 @@
             "choices": [
               {
                 "id": "a",
-                "label": "[\"flicker\", \"splash\"]",
-                "explanation": "Right! `Torch().tick()` returns `\"flicker\"` and `Fountain().tick()` returns `\"splash\"`."
+                "label": "[\"Torch\", \"Fountain\"]",
+                "explanation": "`o.tick()` runs the action and collects what it returns (`\"flicker\"` and `\"splash\"`), not the class names."
               },
               {
                 "id": "b",
@@ -5628,11 +5628,11 @@
               },
               {
                 "id": "d",
-                "label": "[\"Torch\", \"Fountain\"]",
-                "explanation": "`o.tick()` runs the action and collects what it returns (`\"flicker\"` and `\"splash\"`), not the class names."
+                "label": "[\"flicker\", \"splash\"]",
+                "explanation": "Right! `Torch().tick()` returns `\"flicker\"` and `Fountain().tick()` returns `\"splash\"`."
               }
             ],
-            "correctChoiceId": "a"
+            "correctChoiceId": "d"
           }
         },
         {
@@ -6147,8 +6147,8 @@
               },
               {
                 "id": "b",
-                "label": "Only g.altitude exists (g.name is missing)",
-                "explanation": "That would happen without `super().__init__(name)`. Calling `super()` runs `Dragon`'s setup too."
+                "label": "g.name is \"Gale\" and g.altitude is 50",
+                "explanation": "Right! `super().__init__(name)` lets `Dragon` save `self.name`, and then `SkyDragon` saves `self.altitude`."
               },
               {
                 "id": "c",
@@ -6157,11 +6157,11 @@
               },
               {
                 "id": "d",
-                "label": "g.name is \"Gale\" and g.altitude is 50",
-                "explanation": "Right! `super().__init__(name)` lets `Dragon` save `self.name`, and then `SkyDragon` saves `self.altitude`."
+                "label": "Only g.altitude exists (g.name is missing)",
+                "explanation": "That would happen without `super().__init__(name)`. Calling `super()` runs `Dragon`'s setup too."
               }
             ],
-            "correctChoiceId": "d"
+            "correctChoiceId": "b"
           }
         },
         {
