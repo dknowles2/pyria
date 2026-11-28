@@ -2074,9 +2074,9 @@
         {
           "id": "trial-04-02b",
           "trialType": "fix_bug",
-          "title": "The Un-Indented Snowdrift",
-          "storyPrompt": "Another indentation trap! Every line inside an `if`, `elif`, or `else` block must be indented 4 spaces. Spot the un-indented line under `elif` and indent it!",
-          "objective": "Fix the indentation under the `elif` branch so the variable `ice_state` becomes `'slush'` and Python says `slush`.",
+          "title": "The Weather Sign Mix-Up (= vs ==)",
+          "storyPrompt": "Lord Null jammed Glacier's weather sign! Python crashes with an error on one of the branch lines. Remember from Cinder Cavern: one `=` stores a value in a box, and two `==` ask \"are these two values equal?\"",
+          "objective": "Fix the broken check so `gear` becomes `'SLED'` and Python says `SLED`.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -2084,43 +2084,44 @@
           ],
           "shardReward": 35,
           "unlockId": null,
-          "bugSummary": "Python shows an indentation error under the `elif` line.",
+          "bugSummary": "Python crashes with an error on the `elif` line.",
           "starterCode": {
-            "explorer": "# Indent the line under elif by 4 spaces!\ntemp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\nice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nsay(ice_state)\n",
-            "standard": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\nice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nsay(ice_state)\n",
-            "challenge": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\nice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nsay(ice_state)\n"
+            "explorer": "# Look at the sign on the elif line!\nsky = \"SNOW\"\nif sky == \"SUN\":\n    gear = \"GOGGLES\"\nelif sky = \"SNOW\":\n    gear = \"SLED\"\nelse:\n    gear = \"BOOTS\"\nsay(gear)\n",
+            "standard": "# Why does Python crash on the elif line?\nsky = \"SNOW\"\nif sky == \"SUN\":\n    gear = \"GOGGLES\"\nelif sky = \"SNOW\":\n    gear = \"SLED\"\nelse:\n    gear = \"BOOTS\"\nsay(gear)\n",
+            "challenge": "sky = \"SNOW\"\nif sky == \"SUN\":\n    gear = \"GOGGLES\"\nelif sky = \"SNOW\":\n    gear = \"SLED\"\nelse:\n    gear = \"BOOTS\"\nsay(gear)\n"
           },
-          "referenceSolution": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\n    ice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nsay(ice_state)\n",
-          "testCode": "assert ice_state == 'slush', f'Expected \"slush\", got {ice_state!r}'\nassert OUTPUT.strip() == 'slush', f'Expected \"slush\", got {OUTPUT.strip()!r}'\n",
+          "referenceSolution": "sky = \"SNOW\"\nif sky == \"SUN\":\n    gear = \"GOGGLES\"\nelif sky == \"SNOW\":\n    gear = \"SLED\"\nelse:\n    gear = \"BOOTS\"\nsay(gear)\n",
+          "testCode": "assert gear == 'SLED', f'Expected gear == \"SLED\", got {gear!r}'\nassert OUTPUT.strip() == 'SLED', f'Expected \"SLED\", got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip points at `ice_state = \"slush\"`: \"Give it 4 spaces (or tap ⇥ Indent) so it sits inside the `elif` block.\"",
-            "tier2_pattern": "elif <condition>:\n    <action indented 4 spaces>",
-            "tier3_walkthrough": "Add 4 spaces before `ice_state = \"slush\"`."
+            "tier1_nudge": "Pip taps the `elif` line: \"This line asks a question, so it needs the comparing sign, not the storing sign.\"",
+            "tier2_pattern": "elif sky <compare_sign> \"<word>\":",
+            "tier3_walkthrough": "Change `=` to `==` on the `elif` line:\nelif sky == \"SNOW\":"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "if",
             "elif",
             "else",
+            "compare",
             "call:say"
           ],
           "variants": [
             {
               "overrides": {
-                "temp": -4
+                "sky": "SUN"
               },
-              "expectOutput": "frozen",
+              "expectOutput": "GOGGLES",
               "expectVars": {
-                "ice_state": "frozen"
+                "gear": "GOGGLES"
               }
             },
             {
               "overrides": {
-                "temp": 20
+                "sky": "RAIN"
               },
-              "expectOutput": "melted",
+              "expectOutput": "BOOTS",
               "expectVars": {
-                "ice_state": "melted"
+                "gear": "BOOTS"
               }
             }
           ]
