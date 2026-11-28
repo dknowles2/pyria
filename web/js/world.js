@@ -1,9 +1,9 @@
 // Crisp HTML5 Canvas Overworld Engine for Pyria (8-Bit, 16-Bit, 32-Bit Isometric 2.5D, 64-Bit N64 3D)
 
 import { audio } from './audio.js?v=20261127i';
+import { pickN64Entity, renderN64WebGL } from './n64Renderer.js?v=20261127v';
 import {
   getTileElevation,
-  pickN64Entity,
   renderIsometric32Bit,
   renderN643D,
   pickEntityAtScreenPoint,
@@ -1068,7 +1068,12 @@ export class WorldEngine {
       return;
     }
     if (this.eraKey === '64bit') {
-      renderN643D(this, ctx, dynamicOverrides, completed, openedChests, rescued);
+      if (renderN64WebGL(this, ctx, dynamicOverrides, completed, openedChests)) {
+        this._n64UsingWebGL = true;
+      } else {
+        this._n64UsingWebGL = false;
+        renderN643D(this, ctx, dynamicOverrides, completed, openedChests, rescued);
+      }
       this.renderWayfinder(ctx, completed, rescued);
       this.renderMinimap(ctx, dynamicOverrides, completed, openedChests, camX, camY);
       return;

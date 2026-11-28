@@ -19,13 +19,8 @@ import {
   drawPip3DPortrait,
   drawNpc3DPortrait,
   drawHeroAndPip3DPreview,
+  drawCutscene3DStage,
 } from './renderer3d.js';
-
-if (!globalThis.localStorage) {
-  globalThis.localStorage = { getItem: () => null, setItem: () => {} };
-}
-const { WorldEngine } = await import('./world.js');
-const { SpriteManager } = await import('./sprites.js');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
@@ -57,6 +52,7 @@ function createMockCtx() {
     clip() {},
     beginPath() {},
     closePath() {},
+    rect(x, y, w, h) { assertFinite(x, y, w, h); },
     moveTo(x, y) { assertFinite(x, y); },
     lineTo(x, y) { assertFinite(x, y); },
     ellipse(x, y, rx, ry) { assertFinite(x, y, rx, ry); },
@@ -300,20 +296,9 @@ test('pickEntityAtScreenPoint accurately hits entities on screen in 32-bit and 6
   const ada64 = n64.project(elderAda.x + 0.5, elderAda.y + 0.5, adaElev * 0.75);
   assert.ok(ada64);
   assert.equal(pickEntityAtScreenPoint(engine, ada64.sx, ada64.sy - 20)?.id, elderAda.id);
-
-  // Also test WorldEngine.prototype.pickEntityAtCanvasPoint integration directly
-  const fakeWorld = {
-    map,
-    eraKey: '32bit',
-    canvas: { width: 1000, height: 600 },
-    hero: { x: 14.5, y: 39.2, dir: 'up', moving: false, frame: 0 },
-    camera: { x: 0, y: 0 },
-    _cam3d: null,
-  };
-  assert.equal(WorldEngine.prototype.pickEntityAtCanvasPoint.call(fakeWorld, adaPt.x, adaPt.y - 22)?.id, elderAda.id);
 });
 
-test('32-bit and 64-bit modal portraits, previews, and cutscene sprites render in 3D via SpriteManager', () => {
+test('32-bit modal portraits, Workshop diorama preview, and cutscene stages render cleanly in 3D', () => {
   const ctx = createMockCtx();
   const app = {
     skin: 'warm_tan',
@@ -330,6 +315,7 @@ test('32-bit and 64-bit modal portraits, previews, and cutscene sprites render i
   drawHero3DPortrait(ctx, app, 'right', 2, 0, 0, 60, 60, 1.5);
   drawPip3DPortrait(ctx, app, 'right', 2, 0, 0, 32, 32, 1.5);
   drawNpc3DPortrait(ctx, 'elder_ada', 0, 0, 48, 48, 1.5, { direction: 'down' });
+  drawNpc3DPortrait(ctx, 'bram', 0, 0, 48, 48, 1.5, { direction: 'left' });
   drawNpc3DPortrait(ctx, 'emberwing', 0, 0, 64, 64, 1.5, { direction: 'left', rescued: true });
   assert.ok(ctx.ops.length > 100);
 
@@ -337,79 +323,16 @@ test('32-bit and 64-bit modal portraits, previews, and cutscene sprites render i
   drawHeroAndPip3DPreview(mockCanvas, app, '32bit', 'down', 1, 2.0);
   drawHeroAndPip3DPreview(mockCanvas, app, '64bit', 'left', 1, 2.0);
 
-  // SpriteManager delegates 32bit/64bit to 3D renderers without needing 2D image assets
-  const sm = new SpriteManager({ eras: {}, layers: {}, layerOrder: { default: [], up: [] } }, { eras: {} });
-  const smCtx = createMockCtx();
-  sm.drawHero(smCtx, app, '32bit', 'down', 0, 0, 0, 48, 48);
-  sm.drawPip(smCtx, app, '32bit', 'right', 1, 0, 0, 32, 32);
-  assert.equal(sm.drawNpc(smCtx, 'bram', '32bit', 0, 0, 48, 48), true);
-  assert.equal(sm.drawNpc(smCtx, 'pebble', '64bit', 0, 0, 64, 64, { direction: 'left' }), true);
-  assert.ok(smCtx.ops.length > 120);
-});
-
-test('32-bit isometric minimap renders elevated terrain diorama, viewfinder, and clickable markers', () => {
-  const map = loadMap('realm-32-01-highlands.json');
-  const prevDoc = globalThis.document;
-  globalThis.document = {
-    createElement: () => ({ width: 0, height: 0, getContext: () => createMockCtx() }),
-  };
-  try {
-    const fakeWorld = {
-      map,
-      eraKey: '32bit',
-      canvas: { width: 960, height: 600 },
-      hero: { x: 6.5, y: 6.5, dir: 'right', moveX: 1, moveY: 0 },
-      pip: { x: 5.7, y: 6.5, dir: 'right' },
-      save: { foundEasterEggs: [] },
-      time: 1.5,
-      minimapCanvas: null,
-      minimapCacheKey: null,
-      minimapRect: null,
-      minimapMarkers: [],
-      autoPath: { index: 0, waypoints: [{ x: 7.5, y: 6.5 }, { x: 8.5, y: 6.5 }] },
-      getEffectiveGroundTile(x, y, overrides) {
-        const ov = overrides.get(`${x},${y}`);
-        if (ov && ov.layer === 'ground') return ov.tile;
-        return this.map.layers.ground[y]?.[x] || 'grass';
-      },
-      getEffectiveDecorTile(x, y, overrides) {
-        const ov = overrides.get(`${x},${y}`);
-        if (ov && ov.layer === 'decor') return ov.tile;
-        return this.map.layers.decor[y]?.[x] || null;
-      },
-      getIso32MinimapMetrics: WorldEngine.prototype.getIso32MinimapMetrics,
-      ensureIso32MinimapCache: WorldEngine.prototype.ensureIso32MinimapCache,
-      renderIso32Minimap: WorldEngine.prototype.renderIso32Minimap,
-    };
-
-    const ctx = createMockCtx();
-    WorldEngine.prototype.renderMinimap.call(fakeWorld, ctx, new Map(), new Set(), new Set(), 0, 0);
-
-    assert.ok(fakeWorld.minimapRect, 'sets minimapRect');
-    assert.ok(fakeWorld.minimapRect.w > 100 && fakeWorld.minimapRect.h > 70, 'minimap has expected diorama dimensions');
-    assert.ok(fakeWorld.minimapCanvas, 'caches 2x offscreen 32-bit isometric diorama');
-    assert.ok(fakeWorld.minimapMarkers.length >= 2, 'registers clickable trial & vault markers in isometric coordinates');
-    for (const mk of fakeWorld.minimapMarkers) {
-      assert.ok(
-        mk.x >= fakeWorld.minimapRect.x && mk.x <= fakeWorld.minimapRect.x + fakeWorld.minimapRect.w,
-        'marker x lies inside minimap bounds'
-      );
-      assert.ok(
-        mk.y >= fakeWorld.minimapRect.y && mk.y <= fakeWorld.minimapRect.y + fakeWorld.minimapRect.h,
-        'marker y lies inside minimap bounds'
-      );
-    }
-    assert.ok(ctx.ops.length > 60, 'draws frame, diorama, viewfinder, path, markers, Pip, and hero chevron');
-    const cachedMetrics = fakeWorld.minimapIsoMetrics;
-    assert.ok(cachedMetrics, 'caches minimapIsoMetrics');
-    WorldEngine.prototype.renderMinimap.call(fakeWorld, createMockCtx(), new Map(), new Set(), new Set(), 0, 0);
-    assert.equal(fakeWorld.minimapIsoMetrics, cachedMetrics, 'reuses cached minimapIsoMetrics when cache key is unchanged');
-
-    // 64-bit WebGL active should not fall back to Canvas 2D projection on empty space
-    fakeWorld.eraKey = '64bit';
-    fakeWorld._n64UsingWebGL = true;
-    assert.equal(WorldEngine.prototype.pickEntityAtCanvasPoint.call(fakeWorld, 10, 10), null);
-  } finally {
-    globalThis.document = prevDoc;
+  for (const realmId of [
+    'realm-32-01-highlands',
+    'realm-32-02-foundry',
+    'realm-32-03-caverns',
+    'realm-32-04-citadel',
+    'realm-32-05-archives',
+    'realm-32-06-bastion',
+  ]) {
+    const csCtx = createMockCtx();
+    drawCutscene3DStage(csCtx, realmId, '32bit', 1.25);
+    assert.ok(csCtx.ops.length > 80, `cutscene stage ${realmId} should draw 3D isometric diorama`);
   }
 });

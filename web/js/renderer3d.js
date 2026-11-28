@@ -1,7 +1,4 @@
-// Zero-dependency 32-Bit (PS1/GBA Isometric 2.5D) & 64-Bit (Nintendo 64 Textured 3D) Canvas Renderers
-
-import { pickN64Entity, renderN64WebGL } from './n64Renderer.js?v=20261127v';
-export { pickN64Entity };
+// Zero-dependency 32-Bit (PS1/GBA Isometric 2.5D) & 64-Bit (Nintendo 64 Canvas 2D Fallback) Renderers
 
 const ISO_HW = 30;
 const ISO_HH = 15;
@@ -2921,12 +2918,6 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
 // ==================== 64-BIT N64 GOURAUD 3D RENDERER ====================
 
 export function renderN643D(engine, ctx, dynamicOverrides, completed, openedChests, rescued) {
-  // Prefer hardware-accelerated WebGL N64 textured 3D renderer; fall back to Canvas 2D if unavailable
-  if (renderN64WebGL(engine, ctx, dynamicOverrides, completed, openedChests)) {
-    engine._n64UsingWebGL = true;
-    return;
-  }
-  engine._n64UsingWebGL = false;
   const { map, hero, pip, save, time, canvas, nearestEntity } = engine;
   const W = canvas.width;
   const H = canvas.height;
