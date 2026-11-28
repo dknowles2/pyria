@@ -867,7 +867,12 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
         purchased.append(label)
         print(f"Bram cheers: Magnificent craft! Forged {label}! ({shards[0]} Shards left)")
 
+    def _workshop_shout(*args, **kwargs):
+        print(*(a.upper() if isinstance(a, str) else a for a in args), **kwargs)
+
     ns = {
+        "say": print,
+        "shout": _workshop_shout,
         "wear_hat": wear_hat,
         "set_tunic_color": set_tunic_color,
         "equip_boots": equip_boots,

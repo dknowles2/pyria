@@ -71,6 +71,7 @@
       "storyIntro": "Your ship lands on the sunny beaches of Coral Shallows in crisp 16-bit detail. Sea dragon Ripple is tangled in a list of glowing reef crystals.",
       "storyOutro": "Ripple leaps through the waves and restores Bit 9. The Tideglass Archipelago opens its ocean paths to your crew.",
       "primaryConcepts": [
+        "print_output",
         "lists",
         "list_indexing"
       ],
@@ -80,10 +81,54 @@
       },
       "trials": [
         {
+          "id": "trial-16-01-00",
+          "trialType": "multiple_choice",
+          "title": "Meet print(): say()'s Real Name!",
+          "storyPrompt": "Welcome to the 16-Bit Era! Time for a secret: `say()` was a training spell. The real Python command for showing things on the screen is `print()`, and it works the exact same way. The golden rule stays the same too: quotes mean plain text, and no quotes opens the variable box. From now on, every spell uses `print()`. What will the code below print?",
+          "objective": "Predict what `print(\"Hello!\")` and `print(dragon)` display when `dragon` holds `Ripple`.",
+          "concepts": [
+            "print_output",
+            "strings",
+            "variables"
+          ],
+          "shardReward": 40,
+          "unlockId": null,
+          "codeSnippet": "dragon = \"Ripple\"\nprint(\"Hello!\")\nprint(dragon)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Two lines: Hello! then dragon",
+              "explanation": "Careful! That would need quotes: `print(\"dragon\")`. With no quotes, Python opens the `dragon` box and prints `Ripple`."
+            },
+            {
+              "id": "b",
+              "label": "One line: Hello! Ripple",
+              "explanation": "Almost! Each `print(...)` starts a new line, so `Hello!` and `Ripple` appear on two separate lines."
+            },
+            {
+              "id": "c",
+              "label": "Two lines: Hello! then Ripple",
+              "explanation": "Spot on! `print(\"Hello!\")` prints the quoted text, and `print(dragon)` opens the box to print `Ripple`, each on its own line."
+            },
+            {
+              "id": "d",
+              "label": "Error: print() is not a real Python spell",
+              "explanation": "The opposite! `print()` is real Python used by programmers everywhere. `say()` was the training version."
+            }
+          ],
+          "correctChoiceId": "c",
+          "hints": {
+            "tier1_nudge": "Pip chirps: \"`print()` works just like `say()`. Watch the quotes: line 2 has them, line 3 does not.\"",
+            "tier2_pattern": "Quoted text prints as-is, and an unquoted variable name opens that box. Every `print()` puts its output on its own line.",
+            "tier3_walkthrough": "Tap Option C (`Hello!` then `Ripple`). Each `print()` puts its output on a new line."
+          },
+          "difficultyOverride": null
+        },
+        {
           "id": "trial-16-01-01",
           "trialType": "multiple_choice",
           "title": "Peek Inside a List",
-          "storyPrompt": "Welcome to the 16-Bit Era! A Python **list** holds a group of items in order inside square brackets `[...]` (like `[\"aqua\", \"pearl\", \"coral\"]`). Python starts counting positions (indexes) at **0**. What will `print(crystals[0])` show?",
+          "storyPrompt": "Your first big 16-bit tool is the list! A Python **list** holds a group of items in order inside square brackets `[...]` (like `[\"aqua\", \"pearl\", \"coral\"]`). Python starts counting positions (indexes) at **0**. What will `print(crystals[0])` show?",
           "objective": "Predict what `print(crystals[0])` displays when `crystals` is `[\"aqua\", \"pearl\", \"coral\"]`.",
           "concepts": [
             "lists",

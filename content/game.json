@@ -61,7 +61,7 @@
       "label": "Printing Output",
       "minEra": "era-01-8bit",
       "maxBasicRealm": 4,
-      "description": "Showing messages on the screen with print()."
+      "description": "Showing messages on the screen with say(), and with Python's real print() from the 16-bit era on."
     },
     {
       "id": "strings",

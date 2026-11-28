@@ -340,17 +340,17 @@ export function buildTrialSuggestions({ realm, era, trial }) {
   // Any era after the 8-bit era: the player has finished the whole 8-bit curriculum.
   const isLaterEra = Boolean(era?.id) && era.id !== 'era-01-8bit';
   const effectiveRealm = isLaterEra ? 99 : realmNum;
-  const usesTrainingSpells = !isLaterEra && realmNum <= 3;
+  // The whole 8-bit era uses the say() / shout() training spells; real print() arrives in the 16-bit era.
+  const usesTrainingSpells = !isLaterEra;
 
   const list = usesTrainingSpells
     ? [
-        // Realms 1–3: Pyria training spells first, with real print() also available
+        // 8-bit era: Pyria training spells only
         { label: 'say("...")', matchText: 'say', snippet: 'say("$0")', category: 'fn', description: 'Speak a message or value (Pyria training spell for print)' },
         { label: 'shout("...")', matchText: 'shout', snippet: 'shout("$0")', category: 'fn', description: 'Shout a password or command (Pyria training spell for print)' },
-        { label: 'print("...")', matchText: 'print', snippet: 'print("$0")', category: 'fn', description: 'Real Python built-in (same as say/shout)' },
       ]
     : [
-        // Realm 4+ and later eras: real print() right at the top!
+        // 16-bit era and later: real print() right at the top!
         { label: 'print("...")', matchText: 'print', snippet: 'print("$0")', category: 'fn', description: 'Display text or numbers in the output' },
       ];
 

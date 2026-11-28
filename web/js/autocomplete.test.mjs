@@ -60,15 +60,15 @@ test('buildTrialSuggestions adapts by realm/era progression and extracts trial h
   assert.equal(r5Names.includes('len'), false);
   assert.equal(r5Names.includes('for'), false);
 
-  // Realm 7 (8-bit): print at top (no say/shout), conditionals, and loops over letters (range() comes later)
+  // Realm 7 (8-bit): still say/shout (print() waits for the 16-bit era), conditionals, and loops over letters
   const r7 = buildTrialSuggestions({
     era: { id: 'era-01-8bit' },
     realm: { number: 7 },
     trial: {},
   });
   const r7Names = r7.map((i) => i.matchText);
-  assert.equal(r7Names[0], 'print');
-  assert.equal(r7Names.includes('say'), false);
+  assert.equal(r7Names[0], 'say');
+  assert.equal(r7Names.includes('print'), false);
   assert.ok(r7Names.includes('abs'));
   assert.ok(r7Names.includes('elif'));
   assert.ok(r7Names.includes('for'));
@@ -78,13 +78,15 @@ test('buildTrialSuggestions adapts by realm/era progression and extracts trial h
   assert.equal(r7Names.includes('str'), false);
   assert.equal(r7Names.includes('def'), false);
 
-  // Era 2 (16-bit): includes def, return, while, .append
+  // Era 2 (16-bit): real print() first, plus def, return, while, .append
   const e2 = buildTrialSuggestions({
     era: { id: 'era-02-16bit' },
     realm: { number: 1 },
     trial: {},
   });
   const e2Names = e2.map((i) => i.matchText);
+  assert.equal(e2Names[0], 'print');
+  assert.equal(e2Names.includes('say'), false);
   assert.ok(e2Names.includes('def'));
   assert.ok(e2Names.includes('return'));
   assert.ok(e2Names.includes('while'));

@@ -495,6 +495,14 @@ forge_custom(Huge())
     "saveState": {"byteShards": 50, "inventory": {"arrows": 0, "potions": 0}, "customItems": []},
 })))
 assert not w_bad["passed"] and w_bad["errorType"] == "ValueError" and "24 characters" in w_bad["errorMessage"], w_bad
+
+# 8-bit players use the say() / shout() training spells in the workshop too
+w_say = json.loads(_pyria_run_workshop(json.dumps({
+    "code": 'say("Saving up!")\\nshout("forge", 3)',
+    "unlockables": [],
+    "saveState": {"byteShards": 10, "inventory": {"arrows": 0, "potions": 0}, "customItems": []},
+})))
+assert w_say["passed"] and w_say["stdout"].strip() == "Saving up!\\nFORGE 3", w_say
 print("WORKSHOP_BUILTINS_OK")
 `;
   const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });

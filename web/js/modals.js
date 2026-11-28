@@ -668,7 +668,7 @@ export class ModalManager {
     })();
 
     const renderCompletedSummary = () => {
-      const useTrainingSpells = era?.id === 'era-01-8bit' && (Number(realm?.number) || 1) <= 3;
+      const useTrainingSpells = era?.id === 'era-01-8bit';
       const trialQuickKeys = getQuickKeysForContext({ useTrainingSpells });
 
       this.open(
@@ -1085,7 +1085,7 @@ export class ModalManager {
       const initialCode = hasRestoredDraft ? savedDraft : starterText;
       let skipFlushOnClose = false;
 
-      const useTrainingSpells = era?.id === 'era-01-8bit' && (Number(realm?.number) || 1) <= 3;
+      const useTrainingSpells = era?.id === 'era-01-8bit';
       const trialQuickKeys = getQuickKeysForContext({ useTrainingSpells });
       const isFixBug = trial.trialType === 'fix_bug';
       const hasHashComment = (code) => /^\s*#/m.test(code || '');
@@ -1803,7 +1803,7 @@ export class ModalManager {
         .join('');
     };
 
-    const wsQuickKeys = getQuickKeysForContext({ useTrainingSpells: false });
+    const wsQuickKeys = getQuickKeysForContext({ useTrainingSpells: eraKey === '8bit' });
 
     this.open(
       `

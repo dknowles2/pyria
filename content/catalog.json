@@ -251,7 +251,7 @@
       "minSolvedTrials": 4,
       "shardEstimate": 0,
       "description": "Check `get_shards()` with `if`/`elif`/`else` to automatically forge the best gear you can afford!",
-      "starterCode": "# Pick gear automatically based on your Byte Shards!\nbudget = get_shards()\nif budget >= 35:\n    equip_boots(\"swift\")\nelif budget >= 25:\n    wear_hat(\"explorer\")\nelif budget >= 5:\n    forge_arrows(1)\nelse:\n    print(\"Saving up more Byte Shards!\")\n"
+      "starterCode": "# Pick gear automatically based on your Byte Shards!\nbudget = get_shards()\nif budget >= 35:\n    equip_boots(\"swift\")\nelif budget >= 25:\n    wear_hat(\"explorer\")\nelif budget >= 5:\n    forge_arrows(1)\nelse:\n    say(\"Saving up more Byte Shards!\")\n"
     },
     {
       "id": "recipe-def-loadout",
@@ -279,7 +279,7 @@
       "concept": "Variables & Arithmetic",
       "realmHint": "Era 1 Review",
       "shardReward": 15,
-      "prompt": "Set `quivers = 3` and `arrows_per_quiver = 6`, compute `total_arrows = quivers * arrows_per_quiver`, and print `total_arrows`.",
+      "prompt": "Set `quivers = 3` and `arrows_per_quiver = 6`, compute `total_arrows = quivers * arrows_per_quiver`, and call `say()` with `total_arrows`.",
       "starterCode": "# Calculate the total arrows across 3 quivers of 6\nquivers = 3\narrows_per_quiver = 6\n",
       "requiredConstructs": ["assign", "math_op"],
       "testCode": "assert total_arrows == 18, f'Expected total_arrows == 18, got {total_arrows!r}'\nassert OUTPUT.strip() == '18', f'Expected output \"18\", got {OUTPUT.strip()!r}'\n"
@@ -290,7 +290,7 @@
       "concept": "Conditionals (`if`/`else`)",
       "realmHint": "Era 1 Review",
       "shardReward": 20,
-      "prompt": "Given `shards = 40` and `price = 35`, use `if`/`else` to print `\"Forge it!\"` if `shards >= price`, otherwise print `\"Keep saving!\"`.",
+      "prompt": "Given `shards = 40` and `price = 35`, use `if`/`else` to say `\"Forge it!\"` if `shards >= price`, otherwise say `\"Keep saving!\"`.",
       "starterCode": "shards = 40\nprice = 35\n# Write an if/else check below:\n",
       "requiredConstructs": ["if", "else"],
       "testCode": "assert OUTPUT.strip() == 'Forge it!', f'Expected \"Forge it!\", got {OUTPUT.strip()!r}'\n"
@@ -301,8 +301,8 @@
       "concept": "For Loops",
       "realmHint": "Era 1–2 Review",
       "shardReward": 20,
-      "prompt": "Use a `for` loop over the word `\"BRAM\"` to print each letter with `\"!\"` glued on the end, one per line.",
-      "starterCode": "# Use a for loop to print B!, R!, A!, and M! on separate lines\n",
+      "prompt": "Use a `for` loop over the word `\"BRAM\"` to say each letter with `\"!\"` glued on the end, one per line.",
+      "starterCode": "# Use a for loop to say B!, R!, A!, and M! on separate lines\n",
       "requiredConstructs": ["for"],
       "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['B!', 'R!', 'A!', 'M!'], f'Got {lines!r}'\n"
     },

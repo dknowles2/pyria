@@ -1332,7 +1332,7 @@
           "bugSummary": "The magma alarm crashes with an error on the `if` line.",
           "starterCode": {
             "explorer": "# Check the end of the if line!\nheat = 80\nalarm_on = False\nif heat > 50\n    alarm_on = True\n    shout(\"Shield up!\")\n",
-            "standard": "# Fix the syntax error so the alarm fires\nheat = 80\nalarm_on = False\nif heat > 50\n    alarm_on = True\n    shout(\"Shield up!\")\n",
+            "standard": "# Fix the broken if line so the alarm fires\nheat = 80\nalarm_on = False\nif heat > 50\n    alarm_on = True\n    shout(\"Shield up!\")\n",
             "challenge": "heat = 80\nalarm_on = False\nif heat > 50\n    alarm_on = True\n    shout(\"Shield up!\")\n"
           },
           "referenceSolution": "heat = 80\nalarm_on = False\nif heat > 50:\n    alarm_on = True\n    shout(\"Shield up!\")\n",
@@ -1887,13 +1887,6 @@
             "side": "left",
             "vfx": "celebrate",
             "text": "Emberwing is flying free! Bit 3 is ours, {heroName}. Grab your warm tunic for Frostbite Hollow!"
-          },
-          {
-            "speaker": "Pip",
-            "spriteKey": "pip",
-            "side": "left",
-            "vfx": "none",
-            "text": "Code-Tamer secret, {heroName}: `say()` and `shout()` were training spells powered by real Python's `print()`! You've mastered three realms. Starting in Frostbite Hollow, you're ready to use real `print()`!"
           }
         ]
       }
@@ -1910,7 +1903,7 @@
         "rescueDialogue": "Cool work, Code-Tamer! You picked the exact right branch. Take Bit 4 and let the frost crystals sparkle!"
       },
       "miniVisualUpgrade": "Bit 4 Restored: Falling pixel snowflakes and icy tile shine.",
-      "storyIntro": "An icy canyon chills the northern edge of the 8-Bit Flatlands. Now that you've graduated from training spells to real Python's `print()`, ice dragon Glacier needs you to master `if`, `elif`, and `else`!",
+      "storyIntro": "An icy canyon chills the northern edge of the 8-Bit Flatlands. Ice dragon Glacier needs you to master `<=`, `>=`, and `if`, `elif`, and `else` so you can pick the right path every time!",
       "storyOutro": "Glacier glides out of the crystal vault and restores Bit 4! Soft pixel snow drifts across the hollow.",
       "primaryConcepts": [
         "conditionals_elif_else"
@@ -1919,78 +1912,34 @@
       "trials": [
         {
           "id": "trial-04-01",
-          "trialType": "multiple_choice",
-          "title": "Meet print(): say()'s Real Name!",
-          "storyPrompt": "Welcome to Frostbite Hollow! Time for a secret: `say()` was a training spell. The real Python command for showing things on screen is `print()`, and it works the exact same way. The golden rule stays the same too: quotes mean plain text, and no quotes opens the variable box. What will the code below print?",
-          "objective": "Predict what `print(\"Hello!\")` and `print(dragon)` display when `dragon` holds `Glacier`.",
-          "concepts": [
-            "print_output",
-            "strings",
-            "variables"
-          ],
-          "shardReward": 40,
-          "unlockId": "tunic-navy",
-          "codeSnippet": "dragon = \"Glacier\"\nprint(\"Hello!\")\nprint(dragon)",
-          "choices": [
-            {
-              "id": "a",
-              "label": "Two lines: Hello! then dragon",
-              "explanation": "Careful! That would need quotes: `print(\"dragon\")`. With no quotes, Python opens the `dragon` box and prints `Glacier`."
-            },
-            {
-              "id": "b",
-              "label": "One line: Hello! Glacier",
-              "explanation": "Almost! Each `print(...)` starts a new line, so `Hello!` and `Glacier` appear on two separate lines."
-            },
-            {
-              "id": "c",
-              "label": "Two lines: Hello! then Glacier",
-              "explanation": "Spot on! `print(\"Hello!\")` prints the quoted text, and `print(dragon)` opens the box to print `Glacier`, each on its own line."
-            },
-            {
-              "id": "d",
-              "label": "Error: print() is not a real Python spell",
-              "explanation": "The opposite! `print()` is real Python used by programmers everywhere. `say()` was the training version."
-            }
-          ],
-          "correctChoiceId": "c",
-          "hints": {
-            "tier1_nudge": "Pip chirps: \"`print()` works just like `say()`. Watch the quotes: line 2 has them, line 3 does not.\"",
-            "tier2_pattern": "Quoted text prints as-is, and an unquoted variable name opens that box. Every `print()` puts its output on its own line.",
-            "tier3_walkthrough": "Tap Option C (`Hello!` then `Glacier`). Each `print()` puts its output on a new line."
-          },
-          "difficultyOverride": null
-        },
-        {
-          "id": "trial-04-01b",
           "trialType": "code",
           "title": "Meet <= (At Most) & >= (At Least)",
-          "storyPrompt": "In Frostbite Hollow, let's add two handy comparisons to your toolkit: `<=` (**less than or equal to / at most**) and `>=` (**greater than or equal to / at least**). Practice a quick 2-line `if` check with `<=`!",
-          "objective": "If `temp` is at most 0 (less than or equal to 0), print `'FROZEN'`.",
+          "storyPrompt": "Welcome to Frostbite Hollow! Let's add two handy comparisons to your toolkit: `<=` (**less than or equal to**, or \"at most\") and `>=` (**greater than or equal to**, or \"at least\"). Practice a quick 2-line `if` check with `<=`!",
+          "objective": "If `temp` is at most 0 (less than or equal to 0), say `'FROZEN'`.",
           "concepts": [
             "comparisons",
             "conditionals_if",
             "print_output"
           ],
-          "shardReward": 35,
-          "unlockId": null,
+          "shardReward": 40,
+          "unlockId": "tunic-navy",
           "starterCode": {
-            "explorer": "temp = 0\nif temp <= ???:\n    print(\"FROZEN\")\n",
+            "explorer": "temp = 0\nif temp <= ???:\n    say(\"FROZEN\")\n",
             "standard": "temp = 0\n",
             "challenge": ""
           },
-          "referenceSolution": "temp = 0\nif temp <= 0:\n    print(\"FROZEN\")\n",
+          "referenceSolution": "temp = 0\nif temp <= 0:\n    say(\"FROZEN\")\n",
           "testCode": "assert OUTPUT.strip() == 'FROZEN', f'Expected \"FROZEN\", got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip shivers: \"Use `<=` (less than or equal to) so `0 <= 0` is `True`, end with `:`, and indent `print(...)` 4 spaces.\"",
-            "tier2_pattern": "if temp <= 0:\n    print(\"<word>\")",
-            "tier3_walkthrough": "Add:\nif temp <= 0:\n    print(\"FROZEN\")"
+            "tier1_nudge": "Pip shivers: \"Use `<=` (less than or equal to) so `0 <= 0` is `True`, end with `:`, and indent `say(...)` 4 spaces.\"",
+            "tier2_pattern": "if temp <= 0:\n    say(\"<word>\")",
+            "tier3_walkthrough": "Add:\nif temp <= 0:\n    say(\"FROZEN\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "if",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -2031,11 +1980,55 @@
           }
         },
         {
+          "id": "trial-04-01b",
+          "trialType": "multiple_choice",
+          "title": "Predict the if / elif / else Path!",
+          "storyPrompt": "Sometimes there are three or more choices. Python uses `if`, `elif`, and `else` for that. `elif` is short for \"else if\". Python checks the branches from top to bottom, runs only the first one that is `True`, and skips the rest. Which word will the code below say?",
+          "objective": "Predict what Python says when `temp` is `20`.",
+          "concepts": [
+            "conditionals_elif_else",
+            "comparisons",
+            "print_output"
+          ],
+          "shardReward": 35,
+          "unlockId": null,
+          "codeSnippet": "temp = 20\nif temp <= 0:\n    say(\"FROZEN\")\nelif temp <= 25:\n    say(\"CHILLY\")\nelse:\n    say(\"WARM\")",
+          "choices": [
+            {
+              "id": "a",
+              "label": "FROZEN",
+              "explanation": "Not quite! `temp` is `20`, and `20 <= 0` is `False`, so Python skips the first `if` branch."
+            },
+            {
+              "id": "b",
+              "label": "CHILLY",
+              "explanation": "Nailed it! `20 <= 0` is `False`, so Python checks `elif temp <= 25`. That's `True`, so Python says `CHILLY` and skips `else`."
+            },
+            {
+              "id": "c",
+              "label": "WARM",
+              "explanation": "Almost! `else` only runs if both `if` and `elif` are `False`, but `20 <= 25` is `True`."
+            },
+            {
+              "id": "d",
+              "label": "FROZEN, CHILLY, and WARM",
+              "explanation": "Good guess, but Python only runs one branch in an `if / elif / else` chain: the very first one that is `True`."
+            }
+          ],
+          "correctChoiceId": "b",
+          "hints": {
+            "tier1_nudge": "Pip shivers: \"Check each branch from the top. Is `20 <= 0` True? What about `20 <= 25`?\"",
+            "tier2_pattern": "Python runs only the first branch whose check is `True`, then skips every branch below it, including `else`.",
+            "tier3_walkthrough": "Tap Option B (`CHILLY`). `20 <= 0` is `False`, but `20 <= 25` is `True`, so Python says `CHILLY` and skips `else`."
+          },
+          "difficultyOverride": null
+        },
+        {
           "id": "trial-04-02",
-          "trialType": "fix_bug",
-          "title": "The Frozen Temperature Gate",
-          "storyPrompt": "Lord Null froze the temperature gate so the spell crashes with an error before it can check `temp = 5`. Look closely at the branches and fix the gate using real `print()`!",
-          "objective": "Fix the error in the `if`/`elif`/`else` chain so `ice_state` becomes `'slush'` and Python prints `slush`.",
+          "trialType": "code",
+          "title": "Snowstorm Wind Gauge",
+          "storyPrompt": "Time to try `elif` yourself! The snowstorm gauge already handles `BLIZZARD` (`wind >= 60`) and `CALM` (`else:`). Add an `elif` branch in the middle so that when `wind >= 30`, `weather` is set to `\"GUSTY\"`.",
+          "objective": "Between the existing `if` and `else` blocks, add an `elif` branch: if `wind` is at least 30, store `'GUSTY'` in the variable `weather`.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -2043,18 +2036,17 @@
           ],
           "shardReward": 45,
           "unlockId": null,
-          "bugSummary": "The temperature gate crashes with an error on one of the branches.",
           "starterCode": {
-            "explorer": "# Check the end of every branch header!\ntemp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10\n    ice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nprint(ice_state)\n",
-            "standard": "# Find and fix the syntax error in the branches\ntemp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10\n    ice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nprint(ice_state)\n",
-            "challenge": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10\n    ice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nprint(ice_state)\n"
+            "explorer": "wind = 45\nif wind >= 60:\n    weather = \"BLIZZARD\"\nelif wind >= 30:\n    weather = \"GUSTY\"\nelse:\n    \nsay(weather)\n",
+            "standard": "wind = 45\nif wind >= 60:\n    weather = \"BLIZZARD\"\n# Add your elif branch for wind >= 30 here:\n\nelse:\n    weather = \"CALM\"\nsay(weather)\n",
+            "challenge": ""
           },
-          "referenceSolution": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\n    ice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nprint(ice_state)\n",
-          "testCode": "assert isinstance(ice_state, str) and ice_state.strip().upper() == 'SLUSH', f\"Expected ice_state to be 'slush', got {ice_state!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('slush'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('slush')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'slush', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "wind = 45\nif wind >= 60:\n    weather = \"BLIZZARD\"\nelif wind >= 30:\n    weather = \"GUSTY\"\nelse:\n    weather = \"CALM\"\nsay(weather)\n",
+          "testCode": "assert isinstance(weather, str) and weather.strip().upper() == 'GUSTY', f\"Expected weather to be 'GUSTY', got {weather!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('GUSTY'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('GUSTY')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'GUSTY', got {_got!r} (check your spelling!)\"\n",
           "hints": {
-            "tier1_nudge": "Pip shivers: \"Check the end of `elif temp <= 10`. Every branch line needs a colon `:`!\"",
-            "tier2_pattern": "elif <condition>:\n    <indented action>",
-            "tier3_walkthrough": "Add `:` at the end of the `elif` line:\nelif temp <= 10:"
+            "tier1_nudge": "Pip points between `if` and `else:`: \"The new `elif` line sits at 0 spaces like the others, and its action is indented 4 spaces underneath it.\"",
+            "tier2_pattern": "elif wind >= 30:\n    weather = \"<label>\"",
+            "tier3_walkthrough": "Insert these two lines between `if` and `else:`:\nelif wind >= 30:\n    weather = \"GUSTY\""
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -2062,58 +2054,29 @@
             "elif",
             "else",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
               "overrides": {
-                "temp": -5
+                "wind": 70
               },
-              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert _norm(OUTPUT.strip()) == _norm('frozen')\nassert isinstance(ice_state, str) and ice_state.strip().upper() == 'FROZEN'\n"
+              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert _norm(OUTPUT.strip()) == _norm('BLIZZARD')\nassert isinstance(weather, str) and weather.strip().upper() == 'BLIZZARD'\n"
             },
             {
               "overrides": {
-                "temp": 20
+                "wind": 10
               },
-              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert _norm(OUTPUT.strip()) == _norm('melted')\nassert isinstance(ice_state, str) and ice_state.strip().upper() == 'MELTED'\n"
+              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert _norm(OUTPUT.strip()) == _norm('CALM')\nassert isinstance(weather, str) and weather.strip().upper() == 'CALM'\n"
             }
-          ],
-          "introChoice": {
-            "title": "Predict the if / elif / else Path!",
-            "prompt": "When you have three or more choices, Python uses `if`, `elif` (short for 'else if'), and `else`. Python checks them from top to bottom and runs only the first branch that is `True`, then skips the rest.",
-            "question": "What will Python print when `temp` is `20`?",
-            "codeSnippet": "temp = 20\nif temp <= 0:\n    print(\"FROZEN\")\nelif temp <= 25:\n    print(\"CHILLY\")\nelse:\n    print(\"WARM\")",
-            "choices": [
-              {
-                "id": "a",
-                "label": "FROZEN",
-                "explanation": "Not quite! `temp` is `20`, and `20 <= 0` is `False`, so Python skips the first `if` branch."
-              },
-              {
-                "id": "b",
-                "label": "CHILLY",
-                "explanation": "Nailed it! `20 <= 0` is `False`, so Python checks `elif temp <= 25`. That's `True`, so Python prints `CHILLY` and skips `else`."
-              },
-              {
-                "id": "c",
-                "label": "WARM",
-                "explanation": "Almost! `else` only runs if both `if` and `elif` are `False`, but `20 <= 25` is `True`."
-              },
-              {
-                "id": "d",
-                "label": "FROZEN, CHILLY, and WARM",
-                "explanation": "Good guess, but Python only runs one branch in an `if / elif / else` chain: the very first one that is `True`."
-              }
-            ],
-            "correctChoiceId": "b"
-          }
+          ]
         },
         {
           "id": "trial-04-02b",
           "trialType": "fix_bug",
           "title": "The Un-Indented Snowdrift",
           "storyPrompt": "Another indentation trap! Every line inside an `if`, `elif`, or `else` block must be indented 4 spaces. Spot the un-indented line under `elif` and indent it!",
-          "objective": "Fix the indentation under the `elif` branch so the variable `ice_state` becomes `'slush'` and Python prints `slush`.",
+          "objective": "Fix the indentation under the `elif` branch so the variable `ice_state` becomes `'slush'` and Python says `slush`.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -2123,11 +2086,11 @@
           "unlockId": null,
           "bugSummary": "Python shows an indentation error under the `elif` line.",
           "starterCode": {
-            "explorer": "# Indent the line under elif by 4 spaces!\ntemp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\nice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nprint(ice_state)\n",
-            "standard": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\nice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nprint(ice_state)\n",
-            "challenge": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\nice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nprint(ice_state)\n"
+            "explorer": "# Indent the line under elif by 4 spaces!\ntemp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\nice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nsay(ice_state)\n",
+            "standard": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\nice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nsay(ice_state)\n",
+            "challenge": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\nice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nsay(ice_state)\n"
           },
-          "referenceSolution": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\n    ice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nprint(ice_state)\n",
+          "referenceSolution": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\n    ice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nsay(ice_state)\n",
           "testCode": "assert ice_state == 'slush', f'Expected \"slush\", got {ice_state!r}'\nassert OUTPUT.strip() == 'slush', f'Expected \"slush\", got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip points at `ice_state = \"slush\"`: \"Give it 4 spaces (or tap ⇥ Indent) so it sits inside the `elif` block.\"",
@@ -2139,7 +2102,7 @@
             "if",
             "elif",
             "else",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -2164,10 +2127,10 @@
         },
         {
           "id": "trial-04-03",
-          "trialType": "code",
-          "title": "Snowstorm Wind Gauge",
-          "storyPrompt": "Time to try `elif` yourself! The snowstorm gauge already handles `BLIZZARD` (`wind >= 60`) and `CALM` (`else:`). Add an `elif` branch in the middle so that when `wind >= 30`, `weather` is set to `\"GUSTY\"`.",
-          "objective": "Between the existing `if` and `else` blocks, add an `elif` branch: if `wind` is at least 30, store `'GUSTY'` in the variable `weather`.",
+          "trialType": "fix_bug",
+          "title": "The Frozen Temperature Gate",
+          "storyPrompt": "Lord Null froze the temperature gate so the spell crashes with an error before it can check `temp = 5`. Look closely at the end of each branch line and fix the gate!",
+          "objective": "Fix the error in the `if`/`elif`/`else` chain so `ice_state` becomes `'slush'` and Python says `slush`.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -2175,17 +2138,18 @@
           ],
           "shardReward": 45,
           "unlockId": null,
+          "bugSummary": "The temperature gate crashes with an error on one of the branches.",
           "starterCode": {
-            "explorer": "wind = 45\nif wind >= 60:\n    weather = \"BLIZZARD\"\nelif wind >= 30:\n    weather = \"GUSTY\"\nelse:\n    \nprint(weather)\n",
-            "standard": "wind = 45\nif wind >= 60:\n    weather = \"BLIZZARD\"\n# Add your elif branch for wind >= 30 here:\n\nelse:\n    weather = \"CALM\"\nprint(weather)\n",
-            "challenge": ""
+            "explorer": "# Check the end of every branch header!\ntemp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10\n    ice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nsay(ice_state)\n",
+            "standard": "# One branch line is broken. Find it and fix it!\ntemp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10\n    ice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nsay(ice_state)\n",
+            "challenge": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10\n    ice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nsay(ice_state)\n"
           },
-          "referenceSolution": "wind = 45\nif wind >= 60:\n    weather = \"BLIZZARD\"\nelif wind >= 30:\n    weather = \"GUSTY\"\nelse:\n    weather = \"CALM\"\nprint(weather)\n",
-          "testCode": "assert isinstance(weather, str) and weather.strip().upper() == 'GUSTY', f\"Expected weather to be 'GUSTY', got {weather!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('GUSTY'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('GUSTY')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'GUSTY', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "temp = 5\nif temp <= 0:\n    ice_state = \"frozen\"\nelif temp <= 10:\n    ice_state = \"slush\"\nelse:\n    ice_state = \"melted\"\nsay(ice_state)\n",
+          "testCode": "assert isinstance(ice_state, str) and ice_state.strip().upper() == 'SLUSH', f\"Expected ice_state to be 'slush', got {ice_state!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('slush'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('slush')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'slush', got {_got!r} (check your spelling!)\"\n",
           "hints": {
-            "tier1_nudge": "Pip points between `if` and `else:`: \"The new `elif` line sits at 0 spaces like the others, and its action is indented 4 spaces underneath it.\"",
-            "tier2_pattern": "elif wind >= 30:\n    weather = \"<label>\"",
-            "tier3_walkthrough": "Insert these two lines between `if` and `else:`:\nelif wind >= 30:\n    weather = \"GUSTY\""
+            "tier1_nudge": "Pip shivers: \"Check the end of `elif temp <= 10`. Every branch line needs a colon `:`!\"",
+            "tier2_pattern": "elif <condition>:\n    <indented action>",
+            "tier3_walkthrough": "Add `:` at the end of the `elif` line:\nelif temp <= 10:"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -2193,20 +2157,20 @@
             "elif",
             "else",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
               "overrides": {
-                "wind": 70
+                "temp": -5
               },
-              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert _norm(OUTPUT.strip()) == _norm('BLIZZARD')\nassert isinstance(weather, str) and weather.strip().upper() == 'BLIZZARD'\n"
+              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert _norm(OUTPUT.strip()) == _norm('frozen')\nassert isinstance(ice_state, str) and ice_state.strip().upper() == 'FROZEN'\n"
             },
             {
               "overrides": {
-                "wind": 10
+                "temp": 20
               },
-              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert _norm(OUTPUT.strip()) == _norm('CALM')\nassert isinstance(weather, str) and weather.strip().upper() == 'CALM'\n"
+              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert _norm(OUTPUT.strip()) == _norm('melted')\nassert isinstance(ice_state, str) and ice_state.strip().upper() == 'MELTED'\n"
             }
           ]
         },
@@ -2224,12 +2188,12 @@
           "shardReward": 50,
           "unlockId": null,
           "starterCode": {
-            "explorer": "shards = 50 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\nelif shards >= 10:\n    \nelse:\n    badge = \"STARTER\"\nprint(badge)\n",
-            "standard": "shards = 50 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\n# Add your elif branch for shards >= 10 here:\n\nelse:\n    badge = \"STARTER\"\nprint(badge)\n",
+            "explorer": "shards = 50 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\nelif shards >= 10:\n    \nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
+            "standard": "shards = 50 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\n# Add your elif branch for shards >= 10 here:\n\nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
             "challenge": ""
           },
-          "referenceSolution": "shards = 50 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\nelif shards >= 10:\n    badge = \"BRONZE\"\nelse:\n    badge = \"STARTER\"\nprint(badge)\n",
-          "testCode": "assert shards == 55, f\"Expected 55 shards, got {shards!r}\"\nassert isinstance(badge, str) and badge.strip().upper() == 'SILVER', f\"Expected badge to be 'SILVER', got {badge!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('SILVER'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('SILVER')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'SILVER', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "shards = 50 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\nelif shards >= 10:\n    badge = \"BRONZE\"\nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
+          "testCode": "assert shards == 55, f\"Expected 55 shards, got {shards!r}\"\nassert isinstance(badge, str) and badge.strip().upper() == 'SILVER', f\"Expected badge to be 'SILVER', got {badge!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('SILVER'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('SILVER')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'SILVER', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip sparkles: \"Python stops at the first `True` branch, so 55 matches `SILVER`, and your new `elif` goes right before `else:`.\"",
             "tier2_pattern": "elif shards >= 10:\n    badge = \"<label>\"",
@@ -2242,7 +2206,7 @@
             "else",
             "compare",
             "math_op",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -2267,13 +2231,13 @@
           "introChoice": {
             "title": "Chaining Multiple elif Branches",
             "prompt": "You can stack as many `elif` branches as you want! Python checks them from top to bottom and runs only the very first branch that is `True`, then skips the rest.",
-            "question": "When `pts = 85`, what does this 4-tier chain print?",
-            "codeSnippet": "pts = 85\nif pts >= 80:\n    print(\"GOLD\")\nelif pts >= 40:\n    print(\"SILVER\")\nelif pts >= 10:\n    print(\"BRONZE\")\nelse:\n    print(\"STARTER\")",
+            "question": "When `pts = 85`, what does this 4-tier chain say?",
+            "codeSnippet": "pts = 85\nif pts >= 80:\n    say(\"GOLD\")\nelif pts >= 40:\n    say(\"SILVER\")\nelif pts >= 10:\n    say(\"BRONZE\")\nelse:\n    say(\"STARTER\")",
             "choices": [
               {
                 "id": "a",
                 "label": "GOLD only",
-                "explanation": "Exactly! `85 >= 80` is `True`, so Python prints `GOLD` and skips all the remaining `elif` and `else` blocks."
+                "explanation": "Exactly! `85 >= 80` is `True`, so Python says `GOLD` and skips all the remaining `elif` and `else` blocks."
               },
               {
                 "id": "b",
@@ -2309,12 +2273,12 @@
           "shardReward": 50,
           "unlockId": null,
           "starterCode": {
-            "explorer": "rune = \"ICE\"\nif rune == \"FIRE\":\n    action = \"MELT\"\nelif rune == \"ICE\":\n    \nelse:\n    action = \"WAIT\"\nprint(action)\n",
-            "standard": "rune = \"ICE\"\nif rune == \"FIRE\":\n    action = \"MELT\"\n# Add your elif branch for rune == \"ICE\" here:\n\nelse:\n    action = \"WAIT\"\nprint(action)\n",
+            "explorer": "rune = \"ICE\"\nif rune == \"FIRE\":\n    action = \"MELT\"\nelif rune == \"ICE\":\n    \nelse:\n    action = \"WAIT\"\nsay(action)\n",
+            "standard": "rune = \"ICE\"\nif rune == \"FIRE\":\n    action = \"MELT\"\n# Add your elif branch for rune == \"ICE\" here:\n\nelse:\n    action = \"WAIT\"\nsay(action)\n",
             "challenge": ""
           },
-          "referenceSolution": "rune = \"ICE\"\nif rune == \"FIRE\":\n    action = \"MELT\"\nelif rune == \"ICE\":\n    action = \"GLOW\"\nelse:\n    action = \"WAIT\"\nprint(action)\n",
-          "testCode": "assert isinstance(action, str) and action.strip().upper() == 'GLOW', f\"Expected action to be 'GLOW', got {action!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('GLOW'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('GLOW')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'GLOW', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "rune = \"ICE\"\nif rune == \"FIRE\":\n    action = \"MELT\"\nelif rune == \"ICE\":\n    action = \"GLOW\"\nelse:\n    action = \"WAIT\"\nsay(action)\n",
+          "testCode": "assert isinstance(action, str) and action.strip().upper() == 'GLOW', f\"Expected action to be 'GLOW', got {action!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('GLOW'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('GLOW')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'GLOW', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip taps the stone: \"Use `==` to check the rune word, and put quotes around the action string.\"",
             "tier2_pattern": "elif rune == \"<word>\":\n    action = \"<result>\"",
@@ -2326,7 +2290,7 @@
             "elif",
             "else",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -2348,7 +2312,7 @@
           "trialType": "code",
           "title": "Pick the Right Sled (if / elif / else)",
           "storyPrompt": "Now write a whole `if / elif / else` chain by yourself! Glacier's sled hills come in three sizes. Big hills make the sled go FAST, middle hills make it go STEADY, and small hills make it go SLOW.",
-          "objective": "If `hill` is at least 20, store `'FAST'` in the variable `sled`. Else if `hill` is at least 10, store `'STEADY'` in `sled`. Otherwise, store `'SLOW'` in `sled`. Then print `sled`.",
+          "objective": "If `hill` is at least 20, store `'FAST'` in the variable `sled`. Else if `hill` is at least 10, store `'STEADY'` in `sled`. Otherwise, store `'SLOW'` in `sled`. Then say `sled`.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -2357,16 +2321,16 @@
           "shardReward": 40,
           "unlockId": null,
           "starterCode": {
-            "explorer": "hill = 15\nif hill >= 20:\n    sled = \"FAST\"\nelif hill >= ???:\n    sled = \"STEADY\"\nelse:\n    sled = ???\nprint(sled)\n",
+            "explorer": "hill = 15\nif hill >= 20:\n    sled = \"FAST\"\nelif hill >= ???:\n    sled = \"STEADY\"\nelse:\n    sled = ???\nsay(sled)\n",
             "standard": "hill = 15\n# 1. if hill is at least 20, sled is \"FAST\"\n# 2. elif hill is at least 10, sled is \"STEADY\"\n# 3. else, sled is \"SLOW\"\n# 4. print sled\n",
             "challenge": ""
           },
-          "referenceSolution": "hill = 15\nif hill >= 20:\n    sled = \"FAST\"\nelif hill >= 10:\n    sled = \"STEADY\"\nelse:\n    sled = \"SLOW\"\nprint(sled)\n",
+          "referenceSolution": "hill = 15\nif hill >= 20:\n    sled = \"FAST\"\nelif hill >= 10:\n    sled = \"STEADY\"\nelse:\n    sled = \"SLOW\"\nsay(sled)\n",
           "testCode": "_want = 'STEADY'\nassert sled == _want, f'Expected sled == {_want!r}, got {sled!r}'\n_want = 'STEADY'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip slides down the hill: \"Put the biggest check (`>= 20`) at the top. Python stops at the first branch that is `True`.\"",
-            "tier2_pattern": "if hill >= <big_limit>:\n    sled = \"<fast_word>\"\nelif hill >= <middle_limit>:\n    sled = \"<steady_word>\"\nelse:\n    sled = \"<slow_word>\"\nprint(sled)",
-            "tier3_walkthrough": "Write:\nif hill >= 20:\n    sled = \"FAST\"\nelif hill >= 10:\n    sled = \"STEADY\"\nelse:\n    sled = \"SLOW\"\nprint(sled)"
+            "tier2_pattern": "if hill >= <big_limit>:\n    sled = \"<fast_word>\"\nelif hill >= <middle_limit>:\n    sled = \"<steady_word>\"\nelse:\n    sled = \"<slow_word>\"\nsay(sled)",
+            "tier3_walkthrough": "Write:\nif hill >= 20:\n    sled = \"FAST\"\nelif hill >= 10:\n    sled = \"STEADY\"\nelse:\n    sled = \"SLOW\"\nsay(sled)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -2374,7 +2338,7 @@
             "elif",
             "else",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -2402,7 +2366,7 @@
           "trialType": "code",
           "title": "Free Glacier (Multi-Branch Capstone)",
           "storyPrompt": "Glacier's crystal vault needs at least 20 frost crystals! You found 4 clusters with 5 crystals each. Use `*` from Mossy Ruins to get the total, then use a three-way branch where each path does something different: the vault opens, it warns you that you are short, or it stays silent.",
-          "objective": "Create the variable `crystals` storing `4 * 5`. Then write an `if / elif / else` chain: if `crystals` is at least 20, store `True` in `vault_open` and print `'Glacier is free!'`; else if `crystals` is at least 10, store `False` in `vault_open` and print `'Not enough crystals!'`; otherwise, store `False` in `vault_open`.",
+          "objective": "Create the variable `crystals` storing `4 * 5`. Then write an `if / elif / else` chain: if `crystals` is at least 20, store `True` in `vault_open` and say `'Glacier is free!'`; else if `crystals` is at least 10, store `False` in `vault_open` and say `'Not enough crystals!'`; otherwise, store `False` in `vault_open`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -2417,12 +2381,12 @@
             "standard": "crystals = 4 * 5\n",
             "challenge": ""
           },
-          "referenceSolution": "crystals = 4 * 5\nif crystals >= 20:\n    vault_open = True\n    print(\"Glacier is free!\")\nelif crystals >= 10:\n    vault_open = False\n    print(\"Not enough crystals!\")\nelse:\n    vault_open = False\n",
-          "testCode": "assert crystals == 20, f\"Expected crystals == 20, got {crystals!r}\"\nassert vault_open is True, f\"Expected vault_open is True, got {vault_open!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('Glacier is free!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Glacier is free!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Glacier is free!', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "crystals = 4 * 5\nif crystals >= 20:\n    vault_open = True\n    say(\"Glacier is free!\")\nelif crystals >= 10:\n    vault_open = False\n    say(\"Not enough crystals!\")\nelse:\n    vault_open = False\n",
+          "testCode": "assert crystals == 20, f\"Expected crystals == 20, got {crystals!r}\"\nassert vault_open is True, f\"Expected vault_open is True, got {vault_open!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('Glacier is free!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Glacier is free!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Glacier is free!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip glows blue: \"`4 * 5` is 20, which matches the first branch, and each of the three paths should handle its own case.\"",
-            "tier2_pattern": "if <crystals> >= <open_limit>:\n    vault_open = True\n    print(\"<free_message>\")\nelif <crystals> >= <warn_limit>:\n    vault_open = False\n    print(\"<short_message>\")\nelse:\n    vault_open = False",
-            "tier3_walkthrough": "Complete with:\nif crystals >= 20:\n    vault_open = True\n    print(\"Glacier is free!\")\nelif crystals >= 10:\n    vault_open = False\n    print(\"Not enough crystals!\")\nelse:\n    vault_open = False"
+            "tier2_pattern": "if <crystals> >= <open_limit>:\n    vault_open = True\n    say(\"<free_message>\")\nelif <crystals> >= <warn_limit>:\n    vault_open = False\n    say(\"<short_message>\")\nelse:\n    vault_open = False",
+            "tier3_walkthrough": "Complete with:\nif crystals >= 20:\n    vault_open = True\n    say(\"Glacier is free!\")\nelif crystals >= 10:\n    vault_open = False\n    say(\"Not enough crystals!\")\nelse:\n    vault_open = False"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -2432,7 +2396,7 @@
             "compare",
             "math_op",
             "bool",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -2461,7 +2425,7 @@
           "isBonus": true,
           "title": "Secret Rune: Glacier's Snowball Riddle",
           "storyPrompt": "Hidden behind the frost pillars sits Glacier's secret bonus rune! Trace this `if / elif / else` code when `snowballs = 10` to unlock the Frostguard Navy Tunic and `ice_shimmer()`!",
-          "objective": "Predict what Python will `print()` when `snowballs = 10`.",
+          "objective": "Predict what Python will `say()` when `snowballs = 10`.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -2477,7 +2441,7 @@
             "equipKey": "navy",
             "spellName": "ice_shimmer()"
           },
-          "codeSnippet": "snowballs = 10\nif snowballs > 10:\n    print(\"MEGA FORT\")\nelif snowballs == 10:\n    print(\"PERFECT TEN\")\nelse:\n    print(\"KEEP PACKING\")",
+          "codeSnippet": "snowballs = 10\nif snowballs > 10:\n    say(\"MEGA FORT\")\nelif snowballs == 10:\n    say(\"PERFECT TEN\")\nelse:\n    say(\"KEEP PACKING\")",
           "choices": [
             {
               "id": "a",
@@ -2487,7 +2451,7 @@
             {
               "id": "b",
               "label": "PERFECT TEN",
-              "explanation": "Bullseye! `10 > 10` is `False`, so Python checks `elif snowballs == 10:`, which is `True`! It prints `PERFECT TEN`."
+              "explanation": "Bullseye! `10 > 10` is `False`, so Python checks `elif snowballs == 10:`, which is `True`! It says `PERFECT TEN`."
             },
             {
               "id": "c",
@@ -2497,7 +2461,7 @@
             {
               "id": "d",
               "label": "10",
-              "explanation": "Look inside the `print(...)` calls: each branch prints a message string, not the number 10."
+              "explanation": "Look inside the `say(...)` calls: each branch says a message string, not the number 10."
             }
           ],
           "correctChoiceId": "b",
@@ -2582,8 +2546,8 @@
           "id": "trial-05-01",
           "trialType": "multiple_choice",
           "title": "Both Must Be True: and",
-          "storyPrompt": "Welcome to Echo Woods! The old trees here only open a path when the right checks line up. Your first tool is `and`. It joins two checks, and the answer is `True` only when both sides are `True`. If even one side is `False`, the answer is `False`. What will the code below print?",
-          "objective": "Predict what `print(can_enter)` shows when `has_key` is `True` and `has_torch` is `False`.",
+          "storyPrompt": "Welcome to Echo Woods! The old trees here only open a path when the right checks line up. Your first tool is `and`. It joins two checks, and the answer is `True` only when both sides are `True`. If even one side is `False`, the answer is `False`. What will the code below say?",
+          "objective": "Predict what `say(can_enter)` shows when `has_key` is `True` and `has_torch` is `False`.",
           "concepts": [
             "boolean_logic",
             "booleans",
@@ -2591,7 +2555,7 @@
           ],
           "shardReward": 45,
           "unlockId": "hat-wizard-cap",
-          "codeSnippet": "has_key = True\nhas_torch = False\ncan_enter = has_key and has_torch\nprint(can_enter)",
+          "codeSnippet": "has_key = True\nhas_torch = False\ncan_enter = has_key and has_torch\nsay(can_enter)",
           "choices": [
             {
               "id": "a",
@@ -2627,7 +2591,7 @@
           "trialType": "fix_bug",
           "title": "The Capital And Trap",
           "storyPrompt": "Lord Null messed up the tree gate! Python crashes with an error before it can check the key and the torch. Python's special words must be spelled exactly right, with the same capital and small letters.",
-          "objective": "Fix the broken check so `can_enter` becomes `True` and Python prints `Enter!`.",
+          "objective": "Fix the broken check so `can_enter` becomes `True` and Python says `Enter!`.",
           "concepts": [
             "boolean_logic",
             "booleans",
@@ -2637,12 +2601,12 @@
           "shardReward": 45,
           "unlockId": null,
           "starterCode": {
-            "explorer": "# Python's and is written in small letters!\nhas_key = True\nhas_torch = True\ncan_enter = has_key And has_torch\nif can_enter:\n    print(\"Enter!\")\n",
-            "standard": "# Why does Python crash on line 3?\nhas_key = True\nhas_torch = True\ncan_enter = has_key And has_torch\nif can_enter:\n    print(\"Enter!\")\n",
-            "challenge": "has_key = True\nhas_torch = True\ncan_enter = has_key And has_torch\nif can_enter:\n    print(\"Enter!\")\n"
+            "explorer": "# Python's and is written in small letters!\nhas_key = True\nhas_torch = True\ncan_enter = has_key And has_torch\nif can_enter:\n    say(\"Enter!\")\n",
+            "standard": "# Why does Python crash on line 3?\nhas_key = True\nhas_torch = True\ncan_enter = has_key And has_torch\nif can_enter:\n    say(\"Enter!\")\n",
+            "challenge": "has_key = True\nhas_torch = True\ncan_enter = has_key And has_torch\nif can_enter:\n    say(\"Enter!\")\n"
           },
-          "referenceSolution": "has_key = True\nhas_torch = True\ncan_enter = has_key and has_torch\nif can_enter:\n    print(\"Enter!\")\n",
-          "testCode": "assert can_enter is True, f'Expected can_enter to be True, got {can_enter!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('Enter!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Enter!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Enter!', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "has_key = True\nhas_torch = True\ncan_enter = has_key and has_torch\nif can_enter:\n    say(\"Enter!\")\n",
+          "testCode": "assert can_enter is True, f'Expected can_enter to be True, got {can_enter!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('Enter!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Enter!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Enter!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip points at line 3: \"Look at how `And` is spelled. Python only knows that word in small letters.\"",
             "tier2_pattern": "can_enter = <first_check> and <second_check>",
@@ -2652,7 +2616,7 @@
           "requiredConstructs": [
             "bool_op",
             "if",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -2672,7 +2636,7 @@
           "trialType": "code",
           "title": "Two Keys for One Door (and)",
           "storyPrompt": "A stone door in the woods has two locks. It opens only if you have the moss key and the bark key. Use `and` to join the two checks into one answer.",
-          "objective": "Create the variable `door_open` that is `True` only when `has_moss_key` and `has_bark_key` are both `True`, then print `door_open`.",
+          "objective": "Create the variable `door_open` that is `True` only when `has_moss_key` and `has_bark_key` are both `True`, then say `door_open`.",
           "concepts": [
             "boolean_logic",
             "booleans",
@@ -2682,22 +2646,22 @@
           "shardReward": 35,
           "unlockId": null,
           "starterCode": {
-            "explorer": "has_moss_key = True\nhas_bark_key = True\ndoor_open = has_moss_key and ???\nprint(door_open)\n",
+            "explorer": "has_moss_key = True\nhas_bark_key = True\ndoor_open = has_moss_key and ???\nsay(door_open)\n",
             "standard": "has_moss_key = True\nhas_bark_key = True\n",
             "challenge": ""
           },
-          "referenceSolution": "has_moss_key = True\nhas_bark_key = True\ndoor_open = has_moss_key and has_bark_key\nprint(door_open)\n",
+          "referenceSolution": "has_moss_key = True\nhas_bark_key = True\ndoor_open = has_moss_key and has_bark_key\nsay(door_open)\n",
           "testCode": "assert door_open is True, f'Expected door_open to be True, got {door_open!r}'\n_want = 'True'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip jingles two keys: \"Join the two key boxes with `and`, then store the answer in `door_open`.\"",
-            "tier2_pattern": "door_open = <first_key> and <second_key>\nprint(door_open)",
-            "tier3_walkthrough": "Add:\ndoor_open = has_moss_key and has_bark_key\nprint(door_open)"
+            "tier2_pattern": "door_open = <first_key> and <second_key>\nsay(door_open)",
+            "tier3_walkthrough": "Add:\ndoor_open = has_moss_key and has_bark_key\nsay(door_open)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "assign",
             "bool_op",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -2716,7 +2680,7 @@
           "trialType": "code",
           "title": "Level and Map Check (and + Comparisons)",
           "storyPrompt": "You can put a comparison on one side of `and` too! The treetop path is safe if your `level` is at least 3 and you carry a map. Wrap the comparison in `( )` so it is easy to read.",
-          "objective": "If `level` is at least 3 and `has_map` is `True`, update the variable `path` to `'OPEN'` and print `path`.",
+          "objective": "If `level` is at least 3 and `has_map` is `True`, update the variable `path` to `'OPEN'` and say `path`.",
           "concepts": [
             "boolean_logic",
             "comparisons",
@@ -2726,23 +2690,23 @@
           "shardReward": 50,
           "unlockId": null,
           "starterCode": {
-            "explorer": "level = 4\nhas_map = True\npath = \"CLOSED\"\nif (level >= 3) and ???:\n    path = \"OPEN\"\n    print(path)\n",
+            "explorer": "level = 4\nhas_map = True\npath = \"CLOSED\"\nif (level >= 3) and ???:\n    path = \"OPEN\"\n    say(path)\n",
             "standard": "level = 4\nhas_map = True\npath = \"CLOSED\"\n",
             "challenge": ""
           },
-          "referenceSolution": "level = 4\nhas_map = True\npath = \"CLOSED\"\nif (level >= 3) and has_map:\n    path = \"OPEN\"\n    print(path)\n",
+          "referenceSolution": "level = 4\nhas_map = True\npath = \"CLOSED\"\nif (level >= 3) and has_map:\n    path = \"OPEN\"\n    say(path)\n",
           "testCode": "_want = 'OPEN'\nassert path == _want, f'Expected path == {_want!r}, got {path!r}'\n_want = 'OPEN'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip climbs a branch: \"Check the level with `>=` on the left of `and`, and check the map on the right.\"",
-            "tier2_pattern": "if (level >= <min_level>) and <map_box>:\n    path = \"<word>\"\n    print(path)",
-            "tier3_walkthrough": "Write:\nif (level >= 3) and has_map:\n    path = \"OPEN\"\n    print(path)"
+            "tier2_pattern": "if (level >= <min_level>) and <map_box>:\n    path = \"<word>\"\n    say(path)",
+            "tier3_walkthrough": "Write:\nif (level >= 3) and has_map:\n    path = \"OPEN\"\n    say(path)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "if",
             "bool_op",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -2770,7 +2734,7 @@
           "trialType": "code",
           "title": "Either One Works: or",
           "storyPrompt": "Bramble's berry patch lets you in if you bring a basket or if you walk with a forest friend. Python's `or` is `True` when at least one side is `True`.",
-          "objective": "Create the variable `can_pick` using `or` to check whether `has_basket` or `has_friend` is `True`. If `can_pick` is `True`, print `'Berries!'`.",
+          "objective": "Create the variable `can_pick` using `or` to check whether `has_basket` or `has_friend` is `True`. If `can_pick` is `True`, say `'Berries!'`.",
           "concepts": [
             "boolean_logic",
             "booleans",
@@ -2780,23 +2744,23 @@
           "shardReward": 35,
           "unlockId": null,
           "starterCode": {
-            "explorer": "has_basket = False\nhas_friend = True\ncan_pick = has_basket or ???\nif can_pick:\n    print(\"Berries!\")\n",
+            "explorer": "has_basket = False\nhas_friend = True\ncan_pick = has_basket or ???\nif can_pick:\n    say(\"Berries!\")\n",
             "standard": "has_basket = False\nhas_friend = True\n",
             "challenge": ""
           },
-          "referenceSolution": "has_basket = False\nhas_friend = True\ncan_pick = has_basket or has_friend\nif can_pick:\n    print(\"Berries!\")\n",
-          "testCode": "assert can_pick is True, f'Expected can_pick to be True, got {can_pick!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('Berries!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Berries!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Berries!', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "has_basket = False\nhas_friend = True\ncan_pick = has_basket or has_friend\nif can_pick:\n    say(\"Berries!\")\n",
+          "testCode": "assert can_pick is True, f'Expected can_pick to be True, got {can_pick!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('Berries!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Berries!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Berries!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip sniffs the berries: \"Join the basket check and the friend check with `or`. Only one of them needs to be `True`.\"",
-            "tier2_pattern": "can_pick = <first_check> or <second_check>\nif can_pick:\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\ncan_pick = has_basket or has_friend\nif can_pick:\n    print(\"Berries!\")"
+            "tier2_pattern": "can_pick = <first_check> or <second_check>\nif can_pick:\n    say(\"<message>\")",
+            "tier3_walkthrough": "Write:\ncan_pick = has_basket or has_friend\nif can_pick:\n    say(\"Berries!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "assign",
             "bool_op",
             "if",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -2824,7 +2788,7 @@
             "title": "Either One Works: or",
             "prompt": "While `and` needs both sides to be `True`, `or` only needs at least one side to be `True`!",
             "question": "What does `can_cross` hold below?",
-            "codeSnippet": "has_rope = False\nhas_wings = True\ncan_cross = has_rope or has_wings\nprint(can_cross)",
+            "codeSnippet": "has_rope = False\nhas_wings = True\ncan_cross = has_rope or has_wings\nsay(can_cross)",
             "choices": [
               {
                 "id": "a",
@@ -2844,7 +2808,7 @@
               {
                 "id": "d",
                 "label": "Nothing",
-                "explanation": "`print(can_cross)` prints the Boolean result of `False or True`."
+                "explanation": "`say(can_cross)` says the Boolean result of `False or True`."
               }
             ],
             "correctChoiceId": "a"
@@ -2855,7 +2819,7 @@
           "trialType": "code",
           "title": "Cross the Ravine (or + Comparisons)",
           "storyPrompt": "A deep ravine blocks the forest path! You can cross if the gap is at most 4 steps wide, or if you have wings. Put a comparison on one side of `or` and the wings check on the other.",
-          "objective": "Create the variable `can_cross` that is `True` when `gap` is at most 4 or `has_wings` is `True`. If `can_cross` is `True`, print `'Crossed!'`.",
+          "objective": "Create the variable `can_cross` that is `True` when `gap` is at most 4 or `has_wings` is `True`. If `can_cross` is `True`, say `'Crossed!'`.",
           "concepts": [
             "boolean_logic",
             "comparisons",
@@ -2865,16 +2829,16 @@
           "shardReward": 50,
           "unlockId": null,
           "starterCode": {
-            "explorer": "gap = 7\nhas_wings = True\ncan_cross = (gap <= 4) or ???\nif can_cross:\n    print(\"Crossed!\")\n",
+            "explorer": "gap = 7\nhas_wings = True\ncan_cross = (gap <= 4) or ???\nif can_cross:\n    say(\"Crossed!\")\n",
             "standard": "gap = 7\nhas_wings = True\n",
             "challenge": ""
           },
-          "referenceSolution": "gap = 7\nhas_wings = True\ncan_cross = (gap <= 4) or has_wings\nif can_cross:\n    print(\"Crossed!\")\n",
-          "testCode": "assert can_cross is True, f'Expected can_cross to be True, got {can_cross!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('Crossed!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Crossed!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Crossed!', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "gap = 7\nhas_wings = True\ncan_cross = (gap <= 4) or has_wings\nif can_cross:\n    say(\"Crossed!\")\n",
+          "testCode": "assert can_cross is True, f'Expected can_cross to be True, got {can_cross!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('Crossed!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Crossed!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Crossed!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip measures the gap: \"Check the gap with `<=` on one side of `or`, and the wings on the other side.\"",
-            "tier2_pattern": "can_cross = (gap <= <limit>) or <wings_box>\nif can_cross:\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\ncan_cross = (gap <= 4) or has_wings\nif can_cross:\n    print(\"Crossed!\")"
+            "tier2_pattern": "can_cross = (gap <= <limit>) or <wings_box>\nif can_cross:\n    say(\"<message>\")",
+            "tier3_walkthrough": "Write:\ncan_cross = (gap <= 4) or has_wings\nif can_cross:\n    say(\"Crossed!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -2882,7 +2846,7 @@
             "bool_op",
             "compare",
             "if",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -2911,7 +2875,7 @@
           "trialType": "code",
           "title": "Flip It Around: not",
           "storyPrompt": "Python's `not` keyword flips a Boolean upside down: `not False` becomes `True`, and `not True` becomes `False`! Check if Bramble is `not is_asleep` so you can talk to him.",
-          "objective": "If `is_asleep` is `False` (using `not`), update the variable `status` to `'AWAKE'` and print `'Bramble hears you!'`.",
+          "objective": "If `is_asleep` is `False` (using `not`), update the variable `status` to `'AWAKE'` and say `'Bramble hears you!'`.",
           "concepts": [
             "boolean_logic",
             "booleans",
@@ -2925,18 +2889,18 @@
             "standard": "is_asleep = False\nstatus = \"QUIET\"\n",
             "challenge": ""
           },
-          "referenceSolution": "is_asleep = False\nstatus = \"QUIET\"\nif not is_asleep:\n    status = \"AWAKE\"\n    print(\"Bramble hears you!\")\n",
-          "testCode": "assert isinstance(status, str) and status.strip().upper() == 'AWAKE', f\"Expected status to be 'AWAKE', got {status!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('Bramble hears you!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Bramble hears you!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Bramble hears you!', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "is_asleep = False\nstatus = \"QUIET\"\nif not is_asleep:\n    status = \"AWAKE\"\n    say(\"Bramble hears you!\")\n",
+          "testCode": "assert isinstance(status, str) and status.strip().upper() == 'AWAKE', f\"Expected status to be 'AWAKE', got {status!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('Bramble hears you!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Bramble hears you!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Bramble hears you!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip nods: \"`not` flips `False` into `True`, so Python runs the indented lines.\"",
-            "tier2_pattern": "if not <flag>:\n    status = \"<value>\"\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nif not is_asleep:\n    status = \"AWAKE\"\n    print(\"Bramble hears you!\")"
+            "tier2_pattern": "if not <flag>:\n    status = \"<value>\"\n    say(\"<message>\")",
+            "tier3_walkthrough": "Write:\nif not is_asleep:\n    status = \"AWAKE\"\n    say(\"Bramble hears you!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "if",
             "bool_op",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -2950,23 +2914,23 @@
           "introChoice": {
             "title": "Flipping Booleans with not",
             "prompt": "The `not` keyword flips a Boolean to its opposite! `not False` becomes `True`, and `not True` becomes `False`.",
-            "question": "What does this code print when `is_asleep = False`?",
-            "codeSnippet": "is_asleep = False\nif not is_asleep:\n    print(\"AWAKE\")",
+            "question": "What does this code say when `is_asleep = False`?",
+            "codeSnippet": "is_asleep = False\nif not is_asleep:\n    say(\"AWAKE\")",
             "choices": [
               {
                 "id": "a",
                 "label": "False",
-                "explanation": "The `print()` inside the `if` prints the string `\"AWAKE\"`, not the variable."
+                "explanation": "The `say()` inside the `if` says the string `\"AWAKE\"`, not the variable."
               },
               {
                 "id": "b",
-                "label": "Nothing prints",
+                "label": "Nothing shows up",
                 "explanation": "Look closely at `not`! `not False` becomes `True`, so the `if` block does run."
               },
               {
                 "id": "c",
                 "label": "AWAKE",
-                "explanation": "Spot on! Since `is_asleep` is `False`, `not is_asleep` flips it to `True`, so Python prints `AWAKE`."
+                "explanation": "Spot on! Since `is_asleep` is `False`, `not is_asleep` flips it to `True`, so Python says `AWAKE`."
               },
               {
                 "id": "d",
@@ -2982,7 +2946,7 @@
           "trialType": "fix_bug",
           "title": "The Tangled Vine Check",
           "storyPrompt": "Another quick indentation check! Lord Null un-indented the two lines inside `if not is_locked:`. Indent both lines 4 spaces so the Echo Woods path clears!",
-          "objective": "Fix the indentation inside `if not is_locked:` so `path` becomes `'CLEAR'` and Python prints `CLEAR`.",
+          "objective": "Fix the indentation inside `if not is_locked:` so `path` becomes `'CLEAR'` and Python says `CLEAR`.",
           "concepts": [
             "boolean_logic",
             "conditionals_if",
@@ -2992,11 +2956,11 @@
           "unlockId": null,
           "bugSummary": "Python shows an indentation error under the `if not is_locked:` line.",
           "starterCode": {
-            "explorer": "# Indent both lines under if not is_locked: by 4 spaces!\nis_locked = False\npath = \"BLOCKED\"\nif not is_locked:\npath = \"CLEAR\"\nprint(path)\n",
-            "standard": "is_locked = False\npath = \"BLOCKED\"\nif not is_locked:\npath = \"CLEAR\"\nprint(path)\n",
-            "challenge": "is_locked = False\npath = \"BLOCKED\"\nif not is_locked:\npath = \"CLEAR\"\nprint(path)\n"
+            "explorer": "# Indent both lines under if not is_locked: by 4 spaces!\nis_locked = False\npath = \"BLOCKED\"\nif not is_locked:\npath = \"CLEAR\"\nsay(path)\n",
+            "standard": "is_locked = False\npath = \"BLOCKED\"\nif not is_locked:\npath = \"CLEAR\"\nsay(path)\n",
+            "challenge": "is_locked = False\npath = \"BLOCKED\"\nif not is_locked:\npath = \"CLEAR\"\nsay(path)\n"
           },
-          "referenceSolution": "is_locked = False\npath = \"BLOCKED\"\nif not is_locked:\n    path = \"CLEAR\"\n    print(path)\n",
+          "referenceSolution": "is_locked = False\npath = \"BLOCKED\"\nif not is_locked:\n    path = \"CLEAR\"\n    say(path)\n",
           "testCode": "assert path == 'CLEAR', f'Expected \"CLEAR\", got {path!r}'\nassert OUTPUT.strip() == 'CLEAR', f'Expected \"CLEAR\", got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip taps ⇥ Indent: \"Indent both lines under the `if` statement by 4 spaces.\"",
@@ -3007,7 +2971,7 @@
           "requiredConstructs": [
             "if",
             "bool_op",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3026,7 +2990,7 @@
           "trialType": "code",
           "title": "Awaken Bramble (Logic Capstone)",
           "storyPrompt": "Bramble sleeps behind a treetop gate with two rules. You must sing at least 5 forest songs, and it must not be night. Use `and` to join the rules, and `not` to flip the night check.",
-          "objective": "If `songs` is at least 5 and it is not night (use `not` on `is_night`), update the variable `gate_open` to `True` and print `'Bramble is free!'`.",
+          "objective": "If `songs` is at least 5 and it is not night (use `not` on `is_night`), update the variable `gate_open` to `True` and say `'Bramble is free!'`.",
           "concepts": [
             "boolean_logic",
             "comparisons",
@@ -3040,19 +3004,19 @@
             "standard": "songs = 6\nis_night = False\ngate_open = False\n",
             "challenge": ""
           },
-          "referenceSolution": "songs = 6\nis_night = False\ngate_open = False\nif (songs >= 5) and not is_night:\n    gate_open = True\n    print(\"Bramble is free!\")\n",
-          "testCode": "assert gate_open is True, f'Expected gate_open to be True, got {gate_open!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('Bramble is free!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Bramble is free!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Bramble is free!', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "songs = 6\nis_night = False\ngate_open = False\nif (songs >= 5) and not is_night:\n    gate_open = True\n    say(\"Bramble is free!\")\n",
+          "testCode": "assert gate_open is True, f'Expected gate_open to be True, got {gate_open!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('Bramble is free!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Bramble is free!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Bramble is free!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip hums a forest song: \"Check `songs` with `>=` on the left of `and`, then use `not` to flip `is_night` on the right.\"",
-            "tier2_pattern": "if (songs >= <min_songs>) and not <night_box>:\n    gate_open = True\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nif (songs >= 5) and not is_night:\n    gate_open = True\n    print(\"Bramble is free!\")"
+            "tier2_pattern": "if (songs >= <min_songs>) and not <night_box>:\n    gate_open = True\n    say(\"<message>\")",
+            "tier3_walkthrough": "Write:\nif (songs >= 5) and not is_night:\n    gate_open = True\n    say(\"Bramble is free!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "if",
             "bool_op",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3081,7 +3045,7 @@
           "isBonus": true,
           "title": "Secret Rune: The Grounded Echo",
           "storyPrompt": "A glowing green rune hides deep in Echo Woods! You have wings (`has_wings = True`), which should be enough to fly across even without a rope, yet the spell stays silent. Find Lord Null's logic bug and fix it!",
-          "objective": "Fix the logic so having either a rope or wings sets `can_fly` to `True` and prints `ECHO CALL!`.",
+          "objective": "Fix the logic so having either a rope or wings sets `can_fly` to `True` and says `ECHO CALL!`.",
           "concepts": [
             "boolean_logic",
             "booleans",
@@ -3098,14 +3062,14 @@
             "equipKey": "hat_wizard_cap",
             "spellName": "echo_call()"
           },
-          "bugSummary": "You have wings, yet `can_fly` stays `False` and nothing prints!",
+          "bugSummary": "You have wings, yet `can_fly` stays `False` and nothing shows up!",
           "starterCode": {
-            "explorer": "# Check the boolean keyword on line 3!\nhas_rope = False\nhas_wings = True\ncan_fly = has_rope and has_wings\nif can_fly:\n    print(\"ECHO CALL!\")\n",
-            "standard": "# Why is can_fly False when has_wings is True?\nhas_rope = False\nhas_wings = True\ncan_fly = has_rope and has_wings\nif can_fly:\n    print(\"ECHO CALL!\")\n",
-            "challenge": "has_rope = False\nhas_wings = True\ncan_fly = has_rope and has_wings\nif can_fly:\n    print(\"ECHO CALL!\")\n"
+            "explorer": "# Check the boolean keyword on line 3!\nhas_rope = False\nhas_wings = True\ncan_fly = has_rope and has_wings\nif can_fly:\n    say(\"ECHO CALL!\")\n",
+            "standard": "# Why is can_fly False when has_wings is True?\nhas_rope = False\nhas_wings = True\ncan_fly = has_rope and has_wings\nif can_fly:\n    say(\"ECHO CALL!\")\n",
+            "challenge": "has_rope = False\nhas_wings = True\ncan_fly = has_rope and has_wings\nif can_fly:\n    say(\"ECHO CALL!\")\n"
           },
-          "referenceSolution": "has_rope = False\nhas_wings = True\ncan_fly = has_rope or has_wings\nif can_fly:\n    print(\"ECHO CALL!\")\n",
-          "testCode": "assert can_fly is True, f\"Expected can_fly is True, got {can_fly!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('ECHO CALL!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('ECHO CALL!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'ECHO CALL!', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "has_rope = False\nhas_wings = True\ncan_fly = has_rope or has_wings\nif can_fly:\n    say(\"ECHO CALL!\")\n",
+          "testCode": "assert can_fly is True, f\"Expected can_fly is True, got {can_fly!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('ECHO CALL!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('ECHO CALL!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'ECHO CALL!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip flaps happily: \"Which logic keyword only needs one side to be `True`?\"",
             "tier2_pattern": "can_fly = <option1> or <option2>",
@@ -3115,7 +3079,7 @@
           "requiredConstructs": [
             "bool_op",
             "if",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3207,8 +3171,8 @@
           "id": "trial-06-01",
           "trialType": "multiple_choice",
           "title": "Predict the Diving Bell Air Gauge!",
-          "storyPrompt": "Welcome to Sunken Crypt! Here we combine variables, math, and `if / elif / else` together. Your diving bell starts with 60 air units and uses `12 * 3` units. Trace the code below: which alert will Python `print()`?",
-          "objective": "Calculate `remaining_air = 60 - (12 * 3)` and predict which branch Python prints.",
+          "storyPrompt": "Welcome to Sunken Crypt! Here we combine variables, math, and `if / elif / else` together. Your diving bell starts with 60 air units and uses `12 * 3` units. Trace the code below: which alert will Python `say()`?",
+          "objective": "Calculate `remaining_air = 60 - (12 * 3)` and predict which branch Python says.",
           "concepts": [
             "variables",
             "basic_math",
@@ -3217,7 +3181,7 @@
           ],
           "shardReward": 50,
           "unlockId": "cloak-tide",
-          "codeSnippet": "remaining_air = 60 - (12 * 3)\nif remaining_air < 15:\n    print(\"DANGER\")\nelif remaining_air < 30:\n    print(\"CAUTION\")\nelse:\n    print(\"SAFE\")",
+          "codeSnippet": "remaining_air = 60 - (12 * 3)\nif remaining_air < 15:\n    say(\"DANGER\")\nelif remaining_air < 30:\n    say(\"CAUTION\")\nelse:\n    say(\"SAFE\")",
           "choices": [
             {
               "id": "a",
@@ -3227,7 +3191,7 @@
             {
               "id": "b",
               "label": "CAUTION",
-              "explanation": "Spot on! `60 - 36 = 24`. `24 < 15` is `False`, so Python checks `elif 24 < 30`. That's `True`, so it prints `CAUTION`."
+              "explanation": "Spot on! `60 - 36 = 24`. `24 < 15` is `False`, so Python checks `elif 24 < 30`. That's `True`, so it says `CAUTION`."
             },
             {
               "id": "c",
@@ -3237,7 +3201,7 @@
             {
               "id": "d",
               "label": "24",
-              "explanation": "Each `print(...)` outputs an alert word (`DANGER`, `CAUTION`, or `SAFE`), not the number `24`."
+              "explanation": "Each `say(...)` outputs an alert word (`DANGER`, `CAUTION`, or `SAFE`), not the number `24`."
             }
           ],
           "correctChoiceId": "b",
@@ -3253,7 +3217,7 @@
           "trialType": "fix_bug",
           "title": "The Stuck Sluice Rune",
           "storyPrompt": "Lord Null jammed the sluice rune! Python crashes with an error before it can read the rune word. Look closely at the first check. Remember: one `=` stores a value, and two `==` compare two values.",
-          "objective": "Fix the broken check so `valve` becomes `'OPEN'` and Python prints `OPEN`.",
+          "objective": "Fix the broken check so `valve` becomes `'OPEN'` and Python says `OPEN`.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -3262,11 +3226,11 @@
           "shardReward": 50,
           "unlockId": null,
           "starterCode": {
-            "explorer": "# Look at the sign on line 2!\nrune = \"tide\"\nif rune = \"tide\":\n    valve = \"OPEN\"\nelif rune == \"stone\":\n    valve = \"SHUT\"\nelse:\n    valve = \"WAIT\"\nprint(valve)\n",
-            "standard": "# Why does Python crash on line 2?\nrune = \"tide\"\nif rune = \"tide\":\n    valve = \"OPEN\"\nelif rune == \"stone\":\n    valve = \"SHUT\"\nelse:\n    valve = \"WAIT\"\nprint(valve)\n",
-            "challenge": "rune = \"tide\"\nif rune = \"tide\":\n    valve = \"OPEN\"\nelif rune == \"stone\":\n    valve = \"SHUT\"\nelse:\n    valve = \"WAIT\"\nprint(valve)\n"
+            "explorer": "# Look at the sign on line 2!\nrune = \"tide\"\nif rune = \"tide\":\n    valve = \"OPEN\"\nelif rune == \"stone\":\n    valve = \"SHUT\"\nelse:\n    valve = \"WAIT\"\nsay(valve)\n",
+            "standard": "# Why does Python crash on line 2?\nrune = \"tide\"\nif rune = \"tide\":\n    valve = \"OPEN\"\nelif rune == \"stone\":\n    valve = \"SHUT\"\nelse:\n    valve = \"WAIT\"\nsay(valve)\n",
+            "challenge": "rune = \"tide\"\nif rune = \"tide\":\n    valve = \"OPEN\"\nelif rune == \"stone\":\n    valve = \"SHUT\"\nelse:\n    valve = \"WAIT\"\nsay(valve)\n"
           },
-          "referenceSolution": "rune = \"tide\"\nif rune == \"tide\":\n    valve = \"OPEN\"\nelif rune == \"stone\":\n    valve = \"SHUT\"\nelse:\n    valve = \"WAIT\"\nprint(valve)\n",
+          "referenceSolution": "rune = \"tide\"\nif rune == \"tide\":\n    valve = \"OPEN\"\nelif rune == \"stone\":\n    valve = \"SHUT\"\nelse:\n    valve = \"WAIT\"\nsay(valve)\n",
           "testCode": "_want = 'OPEN'\nassert valve == _want, f'Expected valve == {_want!r}, got {valve!r}'\n_want = 'OPEN'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip taps line 2: \"This line asks a question. Questions need the comparing sign, not the storing sign.\"",
@@ -3279,7 +3243,7 @@
             "elif",
             "else",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3307,8 +3271,8 @@
           "id": "trial-06-02b",
           "trialType": "code",
           "title": "Diving Bell Air Check (-)",
-          "storyPrompt": "Before combining math with `if / elif / else`, practice subtracting two variables! Subtract `used_air` (25) from `start_air` (60), store the result in `air_left`, and print it.",
-          "objective": "Subtract `used_air` from `start_air`, store the result in the variable `air_left`, and print `air_left`.",
+          "storyPrompt": "Before combining math with `if / elif / else`, practice subtracting two variables! Subtract `used_air` (25) from `start_air` (60), store the result in `air_left`, and say it.",
+          "objective": "Subtract `used_air` from `start_air`, store the result in the variable `air_left`, and say `air_left`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -3317,22 +3281,22 @@
           "shardReward": 35,
           "unlockId": null,
           "starterCode": {
-            "explorer": "start_air = 60\nused_air = 25\nair_left = start_air - ???\nprint(air_left)\n",
+            "explorer": "start_air = 60\nused_air = 25\nair_left = start_air - ???\nsay(air_left)\n",
             "standard": "start_air = 60\nused_air = 25\n",
             "challenge": ""
           },
-          "referenceSolution": "start_air = 60\nused_air = 25\nair_left = start_air - used_air\nprint(air_left)\n",
+          "referenceSolution": "start_air = 60\nused_air = 25\nair_left = start_air - used_air\nsay(air_left)\n",
           "testCode": "assert air_left == 35, f'Expected 35, got {air_left!r}'\nassert OUTPUT.strip() == '35', f'Expected \"35\", got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip taps the minus sign `-`: \"Subtract the used air from the starting air, store the result in its own box, then print what is inside it.\"",
-            "tier2_pattern": "air_left = <start> - <used>\nprint(air_left)",
-            "tier3_walkthrough": "Add:\nair_left = start_air - used_air\nprint(air_left)"
+            "tier1_nudge": "Pip taps the minus sign `-`: \"Subtract the used air from the starting air, store the result in its own box, then say what is inside it.\"",
+            "tier2_pattern": "air_left = <start> - <used>\nsay(air_left)",
+            "tier3_walkthrough": "Add:\nair_left = start_air - used_air\nsay(air_left)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3352,7 +3316,7 @@
           "trialType": "code",
           "title": "Twin Pressure Valves (and + Comparisons)",
           "storyPrompt": "Two underwater pressure gauges guard the flooded bridge. Both `left_psi` and `right_psi` must be at least 30 for the seal to balance!",
-          "objective": "If `left_psi` is at least 30 and `right_psi` is at least 30, update the variable `seal` to `'BALANCED'` and print `seal`.",
+          "objective": "If `left_psi` is at least 30 and `right_psi` is at least 30, update the variable `seal` to `'BALANCED'` and say `seal`.",
           "concepts": [
             "variables",
             "comparisons",
@@ -3367,19 +3331,19 @@
             "standard": "left_psi = 40\nright_psi = 40\nseal = \"UNBALANCED\"\n",
             "challenge": ""
           },
-          "referenceSolution": "left_psi = 40\nright_psi = 40\nseal = \"UNBALANCED\"\nif (left_psi >= 30) and (right_psi >= 30):\n    seal = \"BALANCED\"\n    print(seal)\n",
-          "testCode": "assert isinstance(seal, str) and seal.strip().upper() == 'BALANCED', f\"Expected seal to be 'BALANCED', got {seal!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('BALANCED'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('BALANCED')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'BALANCED', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "left_psi = 40\nright_psi = 40\nseal = \"UNBALANCED\"\nif (left_psi >= 30) and (right_psi >= 30):\n    seal = \"BALANCED\"\n    say(seal)\n",
+          "testCode": "assert isinstance(seal, str) and seal.strip().upper() == 'BALANCED', f\"Expected seal to be 'BALANCED', got {seal!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('BALANCED'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('BALANCED')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'BALANCED', got {_got!r} (check your spelling!)\"\n",
           "hints": {
-            "tier1_nudge": "Pip checks both dials: \"Use `>=` on both gauges, join them with `and`, and pass `seal` without quotes to `print()`.\"",
-            "tier2_pattern": "if (<left_check>) and (<right_check>):\n    seal = \"<value>\"\n    print(seal)",
-            "tier3_walkthrough": "Write:\nif (left_psi >= 30) and (right_psi >= 30):\n    seal = \"BALANCED\"\n    print(seal)"
+            "tier1_nudge": "Pip checks both dials: \"Use `>=` on both gauges, join them with `and`, and pass `seal` without quotes to `say()`.\"",
+            "tier2_pattern": "if (<left_check>) and (<right_check>):\n    seal = \"<value>\"\n    say(seal)",
+            "tier3_walkthrough": "Write:\nif (left_psi >= 30) and (right_psi >= 30):\n    seal = \"BALANCED\"\n    say(seal)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "if",
             "bool_op",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3396,8 +3360,8 @@
           "id": "trial-06-03b",
           "trialType": "code",
           "title": "Either Hatch Sensor (or)",
-          "storyPrompt": "Practice `or` with two number comparisons before adding math! If `left_depth` is greater than 20 or `right_depth` is greater than 20, update the variable `alert` to `'ON'` and print `alert`.",
-          "objective": "If `left_depth` is greater than 20 or `right_depth` is greater than 20, update the variable `alert` to `'ON'` and print `alert`.",
+          "storyPrompt": "Practice `or` with two number comparisons before adding math! If `left_depth` is greater than 20 or `right_depth` is greater than 20, update the variable `alert` to `'ON'` and say `alert`.",
+          "objective": "If `left_depth` is greater than 20 or `right_depth` is greater than 20, update the variable `alert` to `'ON'` and say `alert`.",
           "concepts": [
             "variables",
             "comparisons",
@@ -3408,23 +3372,23 @@
           "shardReward": 40,
           "unlockId": null,
           "starterCode": {
-            "explorer": "left_depth = 10\nright_depth = 25\nalert = \"OFF\"\nif (left_depth > 20) or (right_depth > ???):\n    alert = \"ON\"\n    print(alert)\n",
+            "explorer": "left_depth = 10\nright_depth = 25\nalert = \"OFF\"\nif (left_depth > 20) or (right_depth > ???):\n    alert = \"ON\"\n    say(alert)\n",
             "standard": "left_depth = 10\nright_depth = 25\nalert = \"OFF\"\n",
             "challenge": ""
           },
-          "referenceSolution": "left_depth = 10\nright_depth = 25\nalert = \"OFF\"\nif (left_depth > 20) or (right_depth > 20):\n    alert = \"ON\"\n    print(alert)\n",
+          "referenceSolution": "left_depth = 10\nright_depth = 25\nalert = \"OFF\"\nif (left_depth > 20) or (right_depth > 20):\n    alert = \"ON\"\n    say(alert)\n",
           "testCode": "assert alert == 'ON', f'Expected \"ON\", got {alert!r}'\nassert OUTPUT.strip() == 'ON', f'Expected \"ON\", got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip blinks: \"With `or`, only one side needs to be `True`. Compare each depth against the limit and join the two checks.\"",
-            "tier2_pattern": "if (<left> > <limit>) or (<right> > <limit>):\n    alert = \"<on_value>\"\n    print(alert)",
-            "tier3_walkthrough": "Add:\nif (left_depth > 20) or (right_depth > 20):\n    alert = \"ON\"\n    print(alert)"
+            "tier2_pattern": "if (<left> > <limit>) or (<right> > <limit>):\n    alert = \"<on_value>\"\n    say(alert)",
+            "tier3_walkthrough": "Add:\nif (left_depth > 20) or (right_depth > 20):\n    alert = \"ON\"\n    say(alert)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "if",
             "bool_op",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3444,7 +3408,7 @@
           "trialType": "code",
           "title": "Flood Pump Emergency (or + Math)",
           "storyPrompt": "Water is rising in the lower tunnel! Add the two depth readings (`18 + 7`). If `depth > 20` or `leak` is `True`, switch on the emergency pumps!",
-          "objective": "Create the variables `depth` (`18 + 7`), `leak` (`False`), and `pump_on` (`False`). If `depth` is greater than 20 or `leak` is `True`, update the variable `pump_on` to `True` and print `'Pumps active!'`.",
+          "objective": "Create the variables `depth` (`18 + 7`), `leak` (`False`), and `pump_on` (`False`). If `depth` is greater than 20 or `leak` is `True`, update the variable `pump_on` to `True` and say `'Pumps active!'`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -3459,12 +3423,12 @@
             "standard": "depth = 18 + 7\nleak = False\npump_on = False\n",
             "challenge": ""
           },
-          "referenceSolution": "depth = 18 + 7\nleak = False\npump_on = False\nif (depth > 20) or leak:\n    pump_on = True\n    print(\"Pumps active!\")\n",
-          "testCode": "assert depth == 25, f\"Expected depth == 25, got {depth!r}\"\nassert pump_on is True, f\"Expected pump_on is True, got {pump_on!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('Pumps active!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Pumps active!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Pumps active!', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "depth = 18 + 7\nleak = False\npump_on = False\nif (depth > 20) or leak:\n    pump_on = True\n    say(\"Pumps active!\")\n",
+          "testCode": "assert depth == 25, f\"Expected depth == 25, got {depth!r}\"\nassert pump_on is True, f\"Expected pump_on is True, got {pump_on!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('Pumps active!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Pumps active!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Pumps active!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip watches the gauge: \"`18 + 7` is 25, which is greater than 20, so the `or` condition will be `True`.\"",
-            "tier2_pattern": "if (<depth_check>) or <flag>:\n    pump_on = True\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nif (depth > 20) or leak:\n    pump_on = True\n    print(\"Pumps active!\")"
+            "tier2_pattern": "if (<depth_check>) or <flag>:\n    pump_on = True\n    say(\"<message>\")",
+            "tier3_walkthrough": "Write:\nif (depth > 20) or leak:\n    pump_on = True\n    say(\"Pumps active!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -3472,7 +3436,7 @@
             "bool_op",
             "compare",
             "math_op",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3501,8 +3465,8 @@
           "id": "trial-06-04b",
           "trialType": "code",
           "title": "Weigh the Sunken Chests (*)",
-          "storyPrompt": "Quick warm-up before the ferry check! Remember the `*` star from Mossy Ruins? Multiply `chests` (4) by `weight_each` (12), store the result in the variable `total_weight`, and print `total_weight`.",
-          "objective": "Multiply `chests` by `weight_each`, store the result in the variable `total_weight`, and print `total_weight`.",
+          "storyPrompt": "Quick warm-up before the ferry check! Remember the `*` star from Mossy Ruins? Multiply `chests` (4) by `weight_each` (12), store the result in the variable `total_weight`, and say `total_weight`.",
+          "objective": "Multiply `chests` by `weight_each`, store the result in the variable `total_weight`, and say `total_weight`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -3511,22 +3475,22 @@
           "shardReward": 35,
           "unlockId": null,
           "starterCode": {
-            "explorer": "chests = 4\nweight_each = 12\ntotal_weight = chests * ???\nprint(total_weight)\n",
+            "explorer": "chests = 4\nweight_each = 12\ntotal_weight = chests * ???\nsay(total_weight)\n",
             "standard": "chests = 4\nweight_each = 12\n",
             "challenge": ""
           },
-          "referenceSolution": "chests = 4\nweight_each = 12\ntotal_weight = chests * weight_each\nprint(total_weight)\n",
+          "referenceSolution": "chests = 4\nweight_each = 12\ntotal_weight = chests * weight_each\nsay(total_weight)\n",
           "testCode": "assert total_weight == 48, f'Expected 48, got {total_weight!r}'\nassert OUTPUT.strip() == '48', f'Expected \"48\", got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip points at `*`: \"Multiply the two boxes together with `*` and store the answer in a third box.\"",
-            "tier2_pattern": "total_weight = <count> * <each>\nprint(total_weight)",
-            "tier3_walkthrough": "Add:\ntotal_weight = chests * weight_each\nprint(total_weight)"
+            "tier2_pattern": "total_weight = <count> * <each>\nsay(total_weight)",
+            "tier3_walkthrough": "Add:\ntotal_weight = chests * weight_each\nsay(total_weight)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3546,7 +3510,7 @@
           "trialType": "fix_bug",
           "title": "The Backwards Air Gauge",
           "storyPrompt": "Mire's air gauge says `HALF` even though the tank holds 45 air. Lord Null swapped the order of the checks! Python checks from the top and stops at the first branch that is `True`, so the biggest check has to come first.",
-          "objective": "Fix the order of the checks so `gauge` becomes `'FULL'` when `air` is 45, and Python prints `FULL`.",
+          "objective": "Fix the order of the checks so `gauge` becomes `'FULL'` when `air` is 45, and Python says `FULL`.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -3556,11 +3520,11 @@
           "shardReward": 40,
           "unlockId": null,
           "starterCode": {
-            "explorer": "# Which check does Python try first?\nair = 50 - 5\nif air >= 20:\n    gauge = \"HALF\"\nelif air >= 40:\n    gauge = \"FULL\"\nelse:\n    gauge = \"LOW\"\nprint(gauge)\n",
-            "standard": "# Why does a full tank print HALF?\nair = 50 - 5\nif air >= 20:\n    gauge = \"HALF\"\nelif air >= 40:\n    gauge = \"FULL\"\nelse:\n    gauge = \"LOW\"\nprint(gauge)\n",
-            "challenge": "air = 50 - 5\nif air >= 20:\n    gauge = \"HALF\"\nelif air >= 40:\n    gauge = \"FULL\"\nelse:\n    gauge = \"LOW\"\nprint(gauge)\n"
+            "explorer": "# Which check does Python try first?\nair = 50 - 5\nif air >= 20:\n    gauge = \"HALF\"\nelif air >= 40:\n    gauge = \"FULL\"\nelse:\n    gauge = \"LOW\"\nsay(gauge)\n",
+            "standard": "# Why does a full tank print HALF?\nair = 50 - 5\nif air >= 20:\n    gauge = \"HALF\"\nelif air >= 40:\n    gauge = \"FULL\"\nelse:\n    gauge = \"LOW\"\nsay(gauge)\n",
+            "challenge": "air = 50 - 5\nif air >= 20:\n    gauge = \"HALF\"\nelif air >= 40:\n    gauge = \"FULL\"\nelse:\n    gauge = \"LOW\"\nsay(gauge)\n"
           },
-          "referenceSolution": "air = 50 - 5\nif air >= 40:\n    gauge = \"FULL\"\nelif air >= 20:\n    gauge = \"HALF\"\nelse:\n    gauge = \"LOW\"\nprint(gauge)\n",
+          "referenceSolution": "air = 50 - 5\nif air >= 40:\n    gauge = \"FULL\"\nelif air >= 20:\n    gauge = \"HALF\"\nelse:\n    gauge = \"LOW\"\nsay(gauge)\n",
           "testCode": "_want = 'FULL'\nassert gauge == _want, f'Expected gauge == {_want!r}, got {gauge!r}'\n_want = 'FULL'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip taps the top check: \"45 is at least 20, so Python stops right there. Which check should Python try first?\"",
@@ -3573,7 +3537,7 @@
             "elif",
             "else",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3595,14 +3559,14 @@
               }
             }
           ],
-          "bugSummary": "The gauge prints `HALF` instead of `FULL`."
+          "bugSummary": "The gauge says `HALF` instead of `FULL`."
         },
         {
           "id": "trial-06-05",
           "trialType": "code",
           "title": "Crypt Ferry Weight Check",
           "storyPrompt": "A wooden boat carries 3 stone chests weighing 15 units each across the marsh. Multiply to find `total_weight`, then use `if / else` to make sure it is `<= 50`!",
-          "objective": "Under the existing `if` block, add an `else` branch that stores `'TOO HEAVY'` in the variable `boat`, then print `boat` after the `if / else`.",
+          "objective": "Under the existing `if` block, add an `else` branch that stores `'TOO HEAVY'` in the variable `boat`, then say `boat` after the `if / else`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -3613,16 +3577,16 @@
           "shardReward": 60,
           "unlockId": null,
           "starterCode": {
-            "explorer": "chests = 3\nweight_each = 15\ntotal_weight = chests * weight_each\nif total_weight <= 50:\n    boat = \"SAFE\"\nelse:\n    \nprint(boat)\n",
+            "explorer": "chests = 3\nweight_each = 15\ntotal_weight = chests * weight_each\nif total_weight <= 50:\n    boat = \"SAFE\"\nelse:\n    \nsay(boat)\n",
             "standard": "chests = 3\nweight_each = 15\ntotal_weight = chests * weight_each\nif total_weight <= 50:\n    boat = \"SAFE\"\n",
             "challenge": ""
           },
-          "referenceSolution": "chests = 3\nweight_each = 15\ntotal_weight = chests * weight_each\nif total_weight <= 50:\n    boat = \"SAFE\"\nelse:\n    boat = \"TOO HEAVY\"\nprint(boat)\n",
-          "testCode": "assert total_weight == 45, f\"Expected total_weight == 45, got {total_weight!r}\"\nassert isinstance(boat, str) and boat.strip().upper() == 'SAFE', f\"Expected boat to be 'SAFE', got {boat!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('SAFE'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('SAFE')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'SAFE', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "chests = 3\nweight_each = 15\ntotal_weight = chests * weight_each\nif total_weight <= 50:\n    boat = \"SAFE\"\nelse:\n    boat = \"TOO HEAVY\"\nsay(boat)\n",
+          "testCode": "assert total_weight == 45, f\"Expected total_weight == 45, got {total_weight!r}\"\nassert isinstance(boat, str) and boat.strip().upper() == 'SAFE', f\"Expected boat to be 'SAFE', got {boat!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('SAFE'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('SAFE')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'SAFE', got {_got!r} (check your spelling!)\"\n",
           "hints": {
-            "tier1_nudge": "Pip balances on the bow: \"Put `else:` at 0 spaces, indent the `boat` line 4 spaces, and put `print(boat)` back at 0 spaces.\"",
-            "tier2_pattern": "else:\n    boat = \"<heavy_label>\"\nprint(boat)",
-            "tier3_walkthrough": "Add at the bottom:\nelse:\n    boat = \"TOO HEAVY\"\nprint(boat)"
+            "tier1_nudge": "Pip balances on the bow: \"Put `else:` at 0 spaces, indent the `boat` line 4 spaces, and put `say(boat)` back at 0 spaces.\"",
+            "tier2_pattern": "else:\n    boat = \"<heavy_label>\"\nsay(boat)",
+            "tier3_walkthrough": "Add at the bottom:\nelse:\n    boat = \"TOO HEAVY\"\nsay(boat)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -3630,7 +3594,7 @@
             "if",
             "else",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3650,7 +3614,7 @@
           "trialType": "code",
           "title": "Release Mire (Sunken Crypt Capstone)",
           "storyPrompt": "Mire's bell chamber has two air rules. You need at least 25 bubbles, and the bell must be less than 30 steps deep. Find the bubbles with `*`, find the depth with `-`, then pick the right message with `if`, `elif`, and `else`.",
-          "objective": "Create the variables `bubbles` (`5 * 6`), `depth` (`40 - 15`), and `mire_free` (`False`). If `bubbles` is at least 25 and `depth` is less than 30, update `mire_free` to `True` and print `'Mire is free!'`. Else if `bubbles` is at least 25, print `'Swim higher!'`. Otherwise, print `'Need more air!'`.",
+          "objective": "Create the variables `bubbles` (`5 * 6`), `depth` (`40 - 15`), and `mire_free` (`False`). If `bubbles` is at least 25 and `depth` is less than 30, update `mire_free` to `True` and say `'Mire is free!'`. Else if `bubbles` is at least 25, say `'Swim higher!'`. Otherwise, say `'Need more air!'`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -3661,16 +3625,16 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "bubbles = 5 * 6\ndepth = 40 - 15\nmire_free = False\nif (bubbles >= 25) and (depth < 30):\n    mire_free = True\n    print(\"Mire is free!\")\nelif bubbles >= 25:\n    \nelse:\n    \n",
+            "explorer": "bubbles = 5 * 6\ndepth = 40 - 15\nmire_free = False\nif (bubbles >= 25) and (depth < 30):\n    mire_free = True\n    say(\"Mire is free!\")\nelif bubbles >= 25:\n    \nelse:\n    \n",
             "standard": "bubbles = 5 * 6\ndepth = 40 - 15\nmire_free = False\n",
             "challenge": ""
           },
-          "referenceSolution": "bubbles = 5 * 6\ndepth = 40 - 15\nmire_free = False\nif (bubbles >= 25) and (depth < 30):\n    mire_free = True\n    print(\"Mire is free!\")\nelif bubbles >= 25:\n    print(\"Swim higher!\")\nelse:\n    print(\"Need more air!\")\n",
-          "testCode": "_want = 30\nassert bubbles == _want, f'Expected bubbles == {_want!r}, got {bubbles!r}'\n_want = 25\nassert depth == _want, f'Expected depth == {_want!r}, got {depth!r}'\nassert mire_free is True, f'Expected mire_free to be True, got {mire_free!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('Mire is free!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Mire is free!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Mire is free!', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "bubbles = 5 * 6\ndepth = 40 - 15\nmire_free = False\nif (bubbles >= 25) and (depth < 30):\n    mire_free = True\n    say(\"Mire is free!\")\nelif bubbles >= 25:\n    say(\"Swim higher!\")\nelse:\n    say(\"Need more air!\")\n",
+          "testCode": "_want = 30\nassert bubbles == _want, f'Expected bubbles == {_want!r}, got {bubbles!r}'\n_want = 25\nassert depth == _want, f'Expected depth == {_want!r}, got {depth!r}'\nassert mire_free is True, f'Expected mire_free to be True, got {mire_free!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('Mire is free!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Mire is free!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Mire is free!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip blows a bubble: \"The first branch needs both rules joined with `and`. The `elif` only checks the bubbles.\"",
-            "tier2_pattern": "if (bubbles >= <min_bubbles>) and (depth < <max_depth>):\n    mire_free = True\n    print(\"<free_message>\")\nelif bubbles >= <min_bubbles>:\n    print(\"<higher_message>\")\nelse:\n    print(\"<air_message>\")",
-            "tier3_walkthrough": "Write:\nif (bubbles >= 25) and (depth < 30):\n    mire_free = True\n    print(\"Mire is free!\")\nelif bubbles >= 25:\n    print(\"Swim higher!\")\nelse:\n    print(\"Need more air!\")"
+            "tier2_pattern": "if (bubbles >= <min_bubbles>) and (depth < <max_depth>):\n    mire_free = True\n    say(\"<free_message>\")\nelif bubbles >= <min_bubbles>:\n    say(\"<higher_message>\")\nelse:\n    say(\"<air_message>\")",
+            "tier3_walkthrough": "Write:\nif (bubbles >= 25) and (depth < 30):\n    mire_free = True\n    say(\"Mire is free!\")\nelif bubbles >= 25:\n    say(\"Swim higher!\")\nelse:\n    say(\"Need more air!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -3680,7 +3644,7 @@
             "elif",
             "else",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3708,7 +3672,7 @@
           "trialType": "code",
           "title": "Secret Rune: Mire's Pearl Cipher",
           "storyPrompt": "A secret pearl rune glows at the bottom of the crypt! Glue two pieces of text into the cipher word, count the pearls with `*`, and check both with `and` to unlock the Tide-Weaver Cloak.",
-          "objective": "Create the variable `cipher` by gluing `'TI'` and `'DE'` together, and the variable `pearls` storing `3 * 4`. If `cipher` equals `'TIDE'` and `pearls` equals 12, print `'TIDE WAVE!'`.",
+          "objective": "Create the variable `cipher` by gluing `'TI'` and `'DE'` together, and the variable `pearls` storing `3 * 4`. If `cipher` equals `'TIDE'` and `pearls` equals 12, say `'TIDE WAVE!'`.",
           "concepts": [
             "variables",
             "strings",
@@ -3724,12 +3688,12 @@
             "standard": "",
             "challenge": ""
           },
-          "referenceSolution": "cipher = \"TI\" + \"DE\"\npearls = 3 * 4\nif (cipher == \"TIDE\") and (pearls == 12):\n    print(\"TIDE WAVE!\")\n",
-          "testCode": "_want = 'TIDE'\nassert cipher == _want, f'Expected cipher == {_want!r}, got {cipher!r}'\n_want = 12\nassert pearls == _want, f'Expected pearls == {_want!r}, got {pearls!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('TIDE WAVE!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('TIDE WAVE!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'TIDE WAVE!', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "cipher = \"TI\" + \"DE\"\npearls = 3 * 4\nif (cipher == \"TIDE\") and (pearls == 12):\n    say(\"TIDE WAVE!\")\n",
+          "testCode": "_want = 'TIDE'\nassert cipher == _want, f'Expected cipher == {_want!r}, got {cipher!r}'\n_want = 12\nassert pearls == _want, f'Expected pearls == {_want!r}, got {pearls!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('TIDE WAVE!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('TIDE WAVE!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'TIDE WAVE!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip spins a pearl: \"Glue the two text pieces with `+`, multiply for the pearls, then join both `==` checks with `and`.\"",
-            "tier2_pattern": "cipher = \"<part_1>\" + \"<part_2>\"\npearls = <a> * <b>\nif (cipher == \"<word>\") and (pearls == <count>):\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\ncipher = \"TI\" + \"DE\"\npearls = 3 * 4\nif (cipher == \"TIDE\") and (pearls == 12):\n    print(\"TIDE WAVE!\")"
+            "tier2_pattern": "cipher = \"<part_1>\" + \"<part_2>\"\npearls = <a> * <b>\nif (cipher == \"<word>\") and (pearls == <count>):\n    say(\"<message>\")",
+            "tier3_walkthrough": "Write:\ncipher = \"TI\" + \"DE\"\npearls = 3 * 4\nif (cipher == \"TIDE\") and (pearls == 12):\n    say(\"TIDE WAVE!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -3737,7 +3701,7 @@
             "math_op",
             "bool_op",
             "if",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3840,15 +3804,15 @@
           "id": "trial-07-01",
           "trialType": "multiple_choice",
           "title": "Predict the Wind Loop!",
-          "storyPrompt": "Welcome to Obsidian Keep! Writing the same `print()` again and again is slow. A `for` loop repeats its indented lines for you. When you loop over a word, the loop runs once for every letter in it. How many times will the code below print `WHOOSH!`?",
-          "objective": "Predict how many lines `for letter in \"WIND\":` will print.",
+          "storyPrompt": "Welcome to Obsidian Keep! Writing the same `say()` again and again is slow. A `for` loop repeats its indented lines for you. When you loop over a word, the loop runs once for every letter in it. How many times will the code below say `WHOOSH!`?",
+          "objective": "Predict how many lines `for letter in \"WIND\":` will show.",
           "concepts": [
             "for_loops",
             "print_output"
           ],
           "shardReward": 50,
           "unlockId": "stat-courage-1",
-          "codeSnippet": "for letter in \"WIND\":\n    print(\"WHOOSH!\")",
+          "codeSnippet": "for letter in \"WIND\":\n    say(\"WHOOSH!\")",
           "choices": [
             {
               "id": "a",
@@ -3862,8 +3826,8 @@
             },
             {
               "id": "c",
-              "label": "It prints WIND",
-              "explanation": "The loop prints the text inside `print(...)`, which is `WHOOSH!`, not the word it loops over."
+              "label": "It says WIND",
+              "explanation": "The loop says the text inside `say(...)`, which is `WHOOSH!`, not the word it loops over."
             },
             {
               "id": "d",
@@ -3884,7 +3848,7 @@
           "trialType": "fix_bug",
           "title": "The Stalled Wind Turbine",
           "storyPrompt": "Lord Null broke the turbine loop! Python crashes with an error before the turbine can spin. A `for` line needs the same mark at its end that an `if` line needs.",
-          "objective": "Fix the broken `for` loop so Python prints `Spin!` 4 times.",
+          "objective": "Fix the broken `for` loop so Python says `Spin!` 4 times.",
           "concepts": [
             "for_loops",
             "print_output"
@@ -3892,21 +3856,21 @@
           "shardReward": 55,
           "unlockId": null,
           "starterCode": {
-            "explorer": "# Check the end of the for line!\nfor letter in \"GUST\"\n    print(\"Spin!\")\n",
-            "standard": "# Why does Python crash on line 1?\nfor letter in \"GUST\"\n    print(\"Spin!\")\n",
-            "challenge": "for letter in \"GUST\"\n    print(\"Spin!\")\n"
+            "explorer": "# Check the end of the for line!\nfor letter in \"GUST\"\n    say(\"Spin!\")\n",
+            "standard": "# Why does Python crash on line 1?\nfor letter in \"GUST\"\n    say(\"Spin!\")\n",
+            "challenge": "for letter in \"GUST\"\n    say(\"Spin!\")\n"
           },
-          "referenceSolution": "for letter in \"GUST\":\n    print(\"Spin!\")\n",
+          "referenceSolution": "for letter in \"GUST\":\n    say(\"Spin!\")\n",
           "testCode": "_want = ['Spin!', 'Spin!', 'Spin!', 'Spin!']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip checks the end of line 1: \"`for` lines end with the same mark that `if` lines end with.\"",
-            "tier2_pattern": "for <letter_name> in \"<word>\":\n    print(\"Spin!\")",
+            "tier2_pattern": "for <letter_name> in \"<word>\":\n    say(\"Spin!\")",
             "tier3_walkthrough": "Add a colon `:` to the end of line 1:\nfor letter in \"GUST\":"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
-            "call:print"
+            "call:say"
           ],
           "bugSummary": "Python crashes with an error on the `for` line."
         },
@@ -3915,7 +3879,7 @@
           "trialType": "fix_bug",
           "title": "The Un-Indented Gale Loop",
           "storyPrompt": "Another indentation trap! The lines that repeat must be indented 4 spaces under the `for` line, just like lines inside an `if`.",
-          "objective": "Indent the line inside the `for` loop by 4 spaces so Python prints `Wind!` 3 times.",
+          "objective": "Indent the line inside the `for` loop by 4 spaces so Python says `Wind!` 3 times.",
           "concepts": [
             "for_loops",
             "print_output"
@@ -3923,21 +3887,21 @@
           "shardReward": 35,
           "unlockId": null,
           "starterCode": {
-            "explorer": "# Indent the print line by 4 spaces!\nfor letter in \"AIR\":\nprint(\"Wind!\")\n",
-            "standard": "# Fix the indentation inside the loop\nfor letter in \"AIR\":\nprint(\"Wind!\")\n",
-            "challenge": "for letter in \"AIR\":\nprint(\"Wind!\")\n"
+            "explorer": "# Indent the print line by 4 spaces!\nfor letter in \"AIR\":\nsay(\"Wind!\")\n",
+            "standard": "# Fix the indentation inside the loop\nfor letter in \"AIR\":\nsay(\"Wind!\")\n",
+            "challenge": "for letter in \"AIR\":\nsay(\"Wind!\")\n"
           },
-          "referenceSolution": "for letter in \"AIR\":\n    print(\"Wind!\")\n",
+          "referenceSolution": "for letter in \"AIR\":\n    say(\"Wind!\")\n",
           "testCode": "_want = ['Wind!', 'Wind!', 'Wind!']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip taps ⇥ Indent: \"The `print` line must sit 4 spaces in so it belongs to the loop.\"",
+            "tier1_nudge": "Pip taps ⇥ Indent: \"The `say` line must sit 4 spaces in so it belongs to the loop.\"",
             "tier2_pattern": "for <letter_name> in \"<word>\":\n    <line indented 4 spaces>",
-            "tier3_walkthrough": "Add 4 spaces before `print(\"Wind!\")`."
+            "tier3_walkthrough": "Add 4 spaces before `say(\"Wind!\")`."
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
-            "call:print"
+            "call:say"
           ],
           "bugSummary": "Python shows an indentation error under the `for` line."
         },
@@ -3945,8 +3909,8 @@
           "id": "trial-07-03",
           "trialType": "code",
           "title": "Sound the Four Gale Horns",
-          "storyPrompt": "Gale needs one horn blast for each letter in the word `HORN`. Write your first `for` loop: go through `horn` and print `GALE!` on every turn.",
-          "objective": "Write a `for` loop over `horn` that prints `GALE!` once for each letter.",
+          "storyPrompt": "Gale needs one horn blast for each letter in the word `HORN`. Write your first `for` loop: go through `horn` and say `GALE!` on every turn.",
+          "objective": "Write a `for` loop over `horn` that says `GALE!` once for each letter.",
           "concepts": [
             "for_loops",
             "print_output"
@@ -3954,21 +3918,21 @@
           "shardReward": 55,
           "unlockId": null,
           "starterCode": {
-            "explorer": "horn = \"HORN\"\nfor letter in ???:\n    print(\"GALE!\")\n",
+            "explorer": "horn = \"HORN\"\nfor letter in ???:\n    say(\"GALE!\")\n",
             "standard": "horn = \"HORN\"\n",
             "challenge": ""
           },
-          "referenceSolution": "horn = \"HORN\"\nfor letter in horn:\n    print(\"GALE!\")\n",
+          "referenceSolution": "horn = \"HORN\"\nfor letter in horn:\n    say(\"GALE!\")\n",
           "testCode": "_want = ['GALE!', 'GALE!', 'GALE!', 'GALE!']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip puffs his cheeks: \"Start with `for`, pick a name for each letter, then put the word box after `in`. End the line with a colon.\"",
-            "tier2_pattern": "for <letter_name> in horn:\n    print(\"<shout>\")",
-            "tier3_walkthrough": "Write:\nfor letter in horn:\n    print(\"GALE!\")"
+            "tier2_pattern": "for <letter_name> in horn:\n    say(\"<shout>\")",
+            "tier3_walkthrough": "Write:\nfor letter in horn:\n    say(\"GALE!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -3984,7 +3948,7 @@
           "trialType": "code",
           "title": "Peek at the Loop Variable",
           "storyPrompt": "The name right after `for` is the **loop variable**. On each turn, it holds the next letter of the word. Print it to watch the loop walk through `GALE` one letter at a time.",
-          "objective": "Write a `for` loop over `word` that prints the loop variable on each turn, so each letter of `GALE` prints on its own line.",
+          "objective": "Write a `for` loop over `word` that says the loop variable on each turn, so each letter of `GALE` shows up on its own line.",
           "concepts": [
             "for_loops",
             "variables",
@@ -3993,21 +3957,21 @@
           "shardReward": 40,
           "unlockId": null,
           "starterCode": {
-            "explorer": "word = \"GALE\"\nfor letter in word:\n    print(???)\n",
+            "explorer": "word = \"GALE\"\nfor letter in word:\n    say(???)\n",
             "standard": "word = \"GALE\"\n",
             "challenge": ""
           },
-          "referenceSolution": "word = \"GALE\"\nfor letter in word:\n    print(letter)\n",
+          "referenceSolution": "word = \"GALE\"\nfor letter in word:\n    say(letter)\n",
           "testCode": "_want = ['G', 'A', 'L', 'E']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip points at the name after `for`: \"Print that name with no quotes, so Python opens the box on every turn.\"",
-            "tier2_pattern": "for <letter_name> in word:\n    print(<letter_name>)",
-            "tier3_walkthrough": "Write:\nfor letter in word:\n    print(letter)"
+            "tier2_pattern": "for <letter_name> in word:\n    say(<letter_name>)",
+            "tier3_walkthrough": "Write:\nfor letter in word:\n    say(letter)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4020,28 +3984,28 @@
           "introChoice": {
             "title": "What Does the Loop Variable Hold?",
             "prompt": "In `for letter in \"SKY\":`, the name `letter` is a variable box that the loop fills for you. On turn 1 it holds `S`, on turn 2 it holds `K`, and on turn 3 it holds `Y`.",
-            "question": "What does this loop print?",
-            "codeSnippet": "for letter in \"SKY\":\n    print(letter)",
+            "question": "What does this loop say?",
+            "codeSnippet": "for letter in \"SKY\":\n    say(letter)",
             "choices": [
               {
                 "id": "a",
                 "label": "SKY on one line",
-                "explanation": "Each `print()` runs on its own turn, so the letters land on separate lines."
+                "explanation": "Each `say()` runs on its own turn, so the letters land on separate lines."
               },
               {
                 "id": "b",
                 "label": "The word letter, 3 times",
-                "explanation": "There are no quotes around `letter`, so Python opens the box and prints what's inside."
+                "explanation": "There are no quotes around `letter`, so Python opens the box and says what's inside."
               },
               {
                 "id": "c",
                 "label": "S, K, Y on separate lines",
-                "explanation": "Spot on! Each turn, `letter` holds the next letter, and `print(letter)` shows it on its own line."
+                "explanation": "Spot on! Each turn, `letter` holds the next letter, and `say(letter)` shows it on its own line."
               },
               {
                 "id": "d",
                 "label": "Nothing",
-                "explanation": "The loop runs 3 times, once per letter, and prints on every turn."
+                "explanation": "The loop runs 3 times, once per letter, and says something on every turn."
               }
             ],
             "correctChoiceId": "c"
@@ -4052,7 +4016,7 @@
           "trialType": "code",
           "title": "Cheer the Sky Tower",
           "storyPrompt": "You can use the loop variable just like any other variable. Glue a `!` onto each letter with `+` to cheer every floor of the Sky Tower.",
-          "objective": "Write a `for` loop over `tower` that prints each letter with `'!'` glued on the end, one per line.",
+          "objective": "Write a `for` loop over `tower` that says each letter with `'!'` glued on the end, one per line.",
           "concepts": [
             "for_loops",
             "strings",
@@ -4061,22 +4025,22 @@
           "shardReward": 60,
           "unlockId": null,
           "starterCode": {
-            "explorer": "tower = \"SKY\"\nfor letter in tower:\n    print(letter + ???)\n",
+            "explorer": "tower = \"SKY\"\nfor letter in tower:\n    say(letter + ???)\n",
             "standard": "tower = \"SKY\"\n",
             "challenge": ""
           },
-          "referenceSolution": "tower = \"SKY\"\nfor letter in tower:\n    print(letter + \"!\")\n",
+          "referenceSolution": "tower = \"SKY\"\nfor letter in tower:\n    say(letter + \"!\")\n",
           "testCode": "_want = ['S!', 'K!', 'Y!']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip cheers: \"Inside the loop, glue the loop variable and the `!` text together with `+`.\"",
-            "tier2_pattern": "for <letter_name> in tower:\n    print(<letter_name> + \"<mark>\")",
-            "tier3_walkthrough": "Write:\nfor letter in tower:\n    print(letter + \"!\")"
+            "tier2_pattern": "for <letter_name> in tower:\n    say(<letter_name> + \"<mark>\")",
+            "tier3_walkthrough": "Write:\nfor letter in tower:\n    say(letter + \"!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
             "str_concat",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4091,7 +4055,7 @@
           "id": "trial-07-04b",
           "trialType": "code",
           "title": "Charge Up With += in a Loop",
-          "storyPrompt": "Now use a loop to build up a total! Start `charge` at 0, then add 5 on every turn of the loop. Print `charge` once after the loop, at 0 spaces, so it only prints the final total.",
+          "storyPrompt": "Now use a loop to build up a total! Start `charge` at 0, then add 5 on every turn of the loop. Print `charge` once after the loop, at 0 spaces, so it only says the final total.",
           "objective": "Start the variable `charge` at 0. Loop over `wind` and add 5 to `charge` on each turn. Print `charge` once after the loop.",
           "concepts": [
             "for_loops",
@@ -4102,22 +4066,22 @@
           "shardReward": 40,
           "unlockId": null,
           "starterCode": {
-            "explorer": "wind = \"WIND\"\ncharge = 0\nfor letter in wind:\n    charge += ???\nprint(charge)\n",
+            "explorer": "wind = \"WIND\"\ncharge = 0\nfor letter in wind:\n    charge += ???\nsay(charge)\n",
             "standard": "wind = \"WIND\"\ncharge = 0\nfor letter in wind:\n",
             "challenge": ""
           },
-          "referenceSolution": "wind = \"WIND\"\ncharge = 0\nfor letter in wind:\n    charge += 5\nprint(charge)\n",
+          "referenceSolution": "wind = \"WIND\"\ncharge = 0\nfor letter in wind:\n    charge += 5\nsay(charge)\n",
           "testCode": "_want = 20\nassert charge == _want, f'Expected charge == {_want!r}, got {charge!r}'\n_want = '20'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip points at the indent: \"The adding line goes 4 spaces in so it repeats, and the `print` line sits at 0 spaces so it runs once after the loop.\"",
-            "tier2_pattern": "charge = 0\nfor <letter_name> in wind:\n    charge += <amount>\nprint(charge)",
-            "tier3_walkthrough": "Complete with:\n    charge += 5\nprint(charge)"
+            "tier1_nudge": "Pip points at the indent: \"The adding line goes 4 spaces in so it repeats, and the `say` line sits at 0 spaces so it runs once after the loop.\"",
+            "tier2_pattern": "charge = 0\nfor <letter_name> in wind:\n    charge += <amount>\nsay(charge)",
+            "tier3_walkthrough": "Complete with:\n    charge += 5\nsay(charge)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
             "aug_assign",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4134,7 +4098,7 @@
             "title": "Adding Shortcut (+=)",
             "prompt": "Adding to a running total is so common that Python has a shortcut: `charge += 5` means the exact same thing as `charge = charge + 5`!",
             "question": "What does `charge` equal after this loop?",
-            "codeSnippet": "charge = 0\nfor letter in \"SKY\":\n    charge += 5\nprint(charge)",
+            "codeSnippet": "charge = 0\nfor letter in \"SKY\":\n    charge += 5\nsay(charge)",
             "choices": [
               {
                 "id": "a",
@@ -4175,22 +4139,22 @@
           "shardReward": 65,
           "unlockId": null,
           "starterCode": {
-            "explorer": "rune = \"TEMPEST\"\ncount = 0\nfor letter in rune:\n    count += ???\nprint(count)\n",
+            "explorer": "rune = \"TEMPEST\"\ncount = 0\nfor letter in rune:\n    count += ???\nsay(count)\n",
             "standard": "rune = \"TEMPEST\"\n",
             "challenge": ""
           },
-          "referenceSolution": "rune = \"TEMPEST\"\ncount = 0\nfor letter in rune:\n    count += 1\nprint(count)\n",
+          "referenceSolution": "rune = \"TEMPEST\"\ncount = 0\nfor letter in rune:\n    count += 1\nsay(count)\n",
           "testCode": "_want = 7\nassert count == _want, f'Expected count == {_want!r}, got {count!r}'\n_want = '7'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip taps each letter: \"Add 1 inside the loop, then print once after the loop at 0 spaces.\"",
-            "tier2_pattern": "count = 0\nfor <letter_name> in rune:\n    count += <step>\nprint(count)",
-            "tier3_walkthrough": "Write:\ncount = 0\nfor letter in rune:\n    count += 1\nprint(count)"
+            "tier1_nudge": "Pip taps each letter: \"Add 1 inside the loop, then use `say()` once after the loop at 0 spaces.\"",
+            "tier2_pattern": "count = 0\nfor <letter_name> in rune:\n    count += <step>\nsay(count)",
+            "tier3_walkthrough": "Write:\ncount = 0\nfor letter in rune:\n    count += 1\nsay(count)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
             "aug_assign",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4208,8 +4172,8 @@
           "id": "trial-07-06",
           "trialType": "code",
           "title": "Charge Gale's Five Wind Turbines (Boss)",
-          "storyPrompt": "Gale is bound by five storm turbines, one for each letter in `turbines`. Loop through them: on every turn, add 10 to `total_wind` and print `Turbine ready!`. Then print the final `total_wind` once after the loop.",
-          "objective": "Start `total_wind` at 0. Loop over `turbines`: on each turn, add 10 to `total_wind` and print `'Turbine ready!'`. After the loop, print `total_wind`.",
+          "storyPrompt": "Gale is bound by five storm turbines, one for each letter in `turbines`. Loop through them: on every turn, add 10 to `total_wind` and say `Turbine ready!`. Then say the final `total_wind` once after the loop.",
+          "objective": "Start `total_wind` at 0. Loop over `turbines`: on each turn, add 10 to `total_wind` and say `'Turbine ready!'`. After the loop, say `total_wind`.",
           "concepts": [
             "for_loops",
             "variables",
@@ -4223,18 +4187,18 @@
             "standard": "turbines = \"GALES\"\ntotal_wind = 0\n",
             "challenge": ""
           },
-          "referenceSolution": "turbines = \"GALES\"\ntotal_wind = 0\nfor turbine in turbines:\n    total_wind += 10\n    print(\"Turbine ready!\")\nprint(total_wind)\n",
+          "referenceSolution": "turbines = \"GALES\"\ntotal_wind = 0\nfor turbine in turbines:\n    total_wind += 10\n    say(\"Turbine ready!\")\nsay(total_wind)\n",
           "testCode": "_want = 50\nassert total_wind == _want, f'Expected total_wind == {_want!r}, got {total_wind!r}'\n_want = ['Turbine ready!', 'Turbine ready!', 'Turbine ready!', 'Turbine ready!', 'Turbine ready!', '50']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip spins in the wind: \"Two lines go inside the loop, 4 spaces in. The final print sits at 0 spaces after the loop.\"",
-            "tier2_pattern": "total_wind = 0\nfor <name> in turbines:\n    total_wind += <amount>\n    print(\"<message>\")\nprint(total_wind)",
-            "tier3_walkthrough": "Write:\nfor turbine in turbines:\n    total_wind += 10\n    print(\"Turbine ready!\")\nprint(total_wind)"
+            "tier1_nudge": "Pip spins in the wind: \"Two lines go inside the loop, 4 spaces in. The final `say()` sits at 0 spaces after the loop.\"",
+            "tier2_pattern": "total_wind = 0\nfor <name> in turbines:\n    total_wind += <amount>\n    say(\"<message>\")\nsay(total_wind)",
+            "tier3_walkthrough": "Write:\nfor turbine in turbines:\n    total_wind += 10\n    say(\"Turbine ready!\")\nsay(total_wind)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
             "aug_assign",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4253,7 +4217,7 @@
           "trialType": "multiple_choice",
           "title": "Secret Rune: Gale's Backwards Riddle!",
           "storyPrompt": "A secret rune spins in the wind above the keep! The code starts `word` as empty text: `\"\"` is a pair of quotes with nothing inside. Trace the loop one turn at a time and watch which side each new letter is glued onto.",
-          "objective": "Predict what `print(word)` shows after the loop finishes.",
+          "objective": "Predict what `say(word)` shows after the loop finishes.",
           "concepts": [
             "for_loops",
             "strings",
@@ -4261,7 +4225,7 @@
           ],
           "shardReward": 55,
           "unlockId": null,
-          "codeSnippet": "word = \"\"\nfor letter in \"SKY\":\n    word = letter + word\nprint(word)",
+          "codeSnippet": "word = \"\"\nfor letter in \"SKY\":\n    word = letter + word\nsay(word)",
           "choices": [
             {
               "id": "a",
@@ -4276,7 +4240,7 @@
             {
               "id": "c",
               "label": "S, K, Y on separate lines",
-              "explanation": "There is only one `print()`, and it sits after the loop, so it prints once."
+              "explanation": "There is only one `say()`, and it sits after the loop, so it says once."
             },
             {
               "id": "d",
@@ -4381,8 +4345,8 @@
           "id": "trial-08-01",
           "trialType": "multiple_choice",
           "title": "Predict the Bit Scanner!",
-          "storyPrompt": "Welcome to Null's Pixel Citadel! Lord Null's barrier is made of bits, written as text like `\"1011\"`. Each bit is a `\"1\"` (on) or a `\"0\"` (off). You can put an `if` inside a loop to check every bit. The bits are text, so compare them with `\"1\"` in quotes. How many times will the code below print `ON`?",
-          "objective": "Predict how many times `ON` prints when the loop checks the bits in `\"1011\"`.",
+          "storyPrompt": "Welcome to Null's Pixel Citadel! Lord Null's barrier is made of bits, written as text like `\"1011\"`. Each bit is a `\"1\"` (on) or a `\"0\"` (off). You can put an `if` inside a loop to check every bit. The bits are text, so compare them with `\"1\"` in quotes. How many times will the code below say `ON`?",
+          "objective": "Predict how many times `ON` shows up when the loop checks the bits in `\"1011\"`.",
           "concepts": [
             "for_loops",
             "conditionals_if",
@@ -4390,7 +4354,7 @@
           ],
           "shardReward": 60,
           "unlockId": "pip-scarf-ember",
-          "codeSnippet": "for bit in \"1011\":\n    if bit == \"1\":\n        print(\"ON\")",
+          "codeSnippet": "for bit in \"1011\":\n    if bit == \"1\":\n        say(\"ON\")",
           "choices": [
             {
               "id": "a",
@@ -4400,23 +4364,23 @@
             {
               "id": "b",
               "label": "3 times",
-              "explanation": "Spot on! The loop checks all 4 bits, and three of them are `\"1\"`, so `ON` prints 3 times."
+              "explanation": "Spot on! The loop checks all 4 bits, and three of them are `\"1\"`, so `ON` shows up 3 times."
             },
             {
               "id": "c",
               "label": "4 times",
-              "explanation": "Only bits equal to `\"1\"` reach the `print`. The `\"0\"` bit is skipped."
+              "explanation": "Only bits equal to `\"1\"` reach the `say`. The `\"0\"` bit is skipped."
             },
             {
               "id": "d",
-              "label": "It prints 1011",
-              "explanation": "The code prints `ON`, not the bits themselves."
+              "label": "It says 1011",
+              "explanation": "The code says `ON`, not the bits themselves."
             }
           ],
           "correctChoiceId": "b",
           "hints": {
             "tier1_nudge": "Pip blinks like a light: \"Go through the bits one at a time. Which ones pass the `if` check?\"",
-            "tier2_pattern": "The `if` runs once per bit, and only bits equal to `\"1\"` reach the indented `print`.",
+            "tier2_pattern": "The `if` runs once per bit, and only bits equal to `\"1\"` reach the indented `say`.",
             "tier3_walkthrough": "Tap Option B (3 times). Three of the four bits are `\"1\"`."
           },
           "difficultyOverride": null
@@ -4425,8 +4389,8 @@
           "id": "trial-08-01b",
           "trialType": "code",
           "title": "Light Up the Bits (if / else in a Loop)",
-          "storyPrompt": "Turn the barrier's bits into lights! For each bit, print `ON` if it is `\"1\"`, and `OFF` if it is not. The `if` goes inside the loop, so the lines under it are indented 8 spaces.",
-          "objective": "Loop over `signal`. If a bit equals `'1'`, print `'ON'`; otherwise, print `'OFF'`.",
+          "storyPrompt": "Turn the barrier's bits into lights! For each bit, say `ON` if it is `\"1\"`, and `OFF` if it is not. The `if` goes inside the loop, so the lines under it are indented 8 spaces.",
+          "objective": "Loop over `signal`. If a bit equals `'1'`, say `'ON'`; otherwise, say `'OFF'`.",
           "concepts": [
             "for_loops",
             "conditionals_if",
@@ -4436,16 +4400,16 @@
           "shardReward": 40,
           "unlockId": null,
           "starterCode": {
-            "explorer": "signal = \"1101\"\nfor bit in signal:\n    if bit == ???:\n        print(\"ON\")\n    else:\n        print(\"OFF\")\n",
+            "explorer": "signal = \"1101\"\nfor bit in signal:\n    if bit == ???:\n        say(\"ON\")\n    else:\n        say(\"OFF\")\n",
             "standard": "signal = \"1101\"\nfor bit in signal:\n",
             "challenge": ""
           },
-          "referenceSolution": "signal = \"1101\"\nfor bit in signal:\n    if bit == \"1\":\n        print(\"ON\")\n    else:\n        print(\"OFF\")\n",
+          "referenceSolution": "signal = \"1101\"\nfor bit in signal:\n    if bit == \"1\":\n        say(\"ON\")\n    else:\n        say(\"OFF\")\n",
           "testCode": "_want = ['ON', 'ON', 'OFF', 'ON']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip flicks a switch: \"Inside the loop, check the bit against `\"1\"` in quotes. Bits are text, so the quotes matter.\"",
-            "tier2_pattern": "for bit in signal:\n    if bit == \"<on_bit>\":\n        print(\"<on_word>\")\n    else:\n        print(\"<off_word>\")",
-            "tier3_walkthrough": "Write:\nfor bit in signal:\n    if bit == \"1\":\n        print(\"ON\")\n    else:\n        print(\"OFF\")"
+            "tier2_pattern": "for bit in signal:\n    if bit == \"<on_bit>\":\n        say(\"<on_word>\")\n    else:\n        say(\"<off_word>\")",
+            "tier3_walkthrough": "Write:\nfor bit in signal:\n    if bit == \"1\":\n        say(\"ON\")\n    else:\n        say(\"OFF\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -4453,7 +4417,7 @@
             "if",
             "else",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4469,7 +4433,7 @@
           "trialType": "fix_bug",
           "title": "The Citadel Counter Trap",
           "storyPrompt": "Lord Null broke the bit counter! Python crashes with an indentation error before it can count. The line that adds to `count` belongs inside the `if`, and the `if` is inside the loop. That means the line needs 8 spaces.",
-          "objective": "Fix the indentation so `count` counts the `'1'` bits in `bits` and Python prints `4`.",
+          "objective": "Fix the indentation so `count` counts the `'1'` bits in `bits` and Python says `4`.",
           "concepts": [
             "for_loops",
             "conditionals_if",
@@ -4478,11 +4442,11 @@
           "shardReward": 65,
           "unlockId": null,
           "starterCode": {
-            "explorer": "# Indent the line inside the if block by 8 spaces!\nbits = \"110101\"\ncount = 0\nfor bit in bits:\n    if bit == \"1\":\ncount = count + 1\nprint(count)\n",
-            "standard": "# Fix the indentation inside the if block\nbits = \"110101\"\ncount = 0\nfor bit in bits:\n    if bit == \"1\":\ncount = count + 1\nprint(count)\n",
-            "challenge": "bits = \"110101\"\ncount = 0\nfor bit in bits:\n    if bit == \"1\":\ncount = count + 1\nprint(count)\n"
+            "explorer": "# Indent the line inside the if block by 8 spaces!\nbits = \"110101\"\ncount = 0\nfor bit in bits:\n    if bit == \"1\":\ncount = count + 1\nsay(count)\n",
+            "standard": "# Fix the indentation inside the if block\nbits = \"110101\"\ncount = 0\nfor bit in bits:\n    if bit == \"1\":\ncount = count + 1\nsay(count)\n",
+            "challenge": "bits = \"110101\"\ncount = 0\nfor bit in bits:\n    if bit == \"1\":\ncount = count + 1\nsay(count)\n"
           },
-          "referenceSolution": "bits = \"110101\"\ncount = 0\nfor bit in bits:\n    if bit == \"1\":\n        count = count + 1\nprint(count)\n",
+          "referenceSolution": "bits = \"110101\"\ncount = 0\nfor bit in bits:\n    if bit == \"1\":\n        count = count + 1\nsay(count)\n",
           "testCode": "_want = 4\nassert count == _want, f'Expected count == {_want!r}, got {count!r}'\n_want = '4'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip counts the steps in: \"The line under `if` belongs to the `if`, and the `if` belongs to the loop, so it needs 8 spaces.\"",
@@ -4494,7 +4458,7 @@
             "for",
             "if",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4524,22 +4488,22 @@
           "shardReward": 40,
           "unlockId": null,
           "starterCode": {
-            "explorer": "name = \"NOVA\"\npassword = \"\"\nfor letter in name:\n    password = password + ??? + \"*\"\nprint(password)\n",
+            "explorer": "name = \"NOVA\"\npassword = \"\"\nfor letter in name:\n    password = password + ??? + \"*\"\nsay(password)\n",
             "standard": "name = \"NOVA\"\npassword = \"\"\n",
             "challenge": ""
           },
-          "referenceSolution": "name = \"NOVA\"\npassword = \"\"\nfor letter in name:\n    password = password + letter + \"*\"\nprint(password)\n",
+          "referenceSolution": "name = \"NOVA\"\npassword = \"\"\nfor letter in name:\n    password = password + letter + \"*\"\nsay(password)\n",
           "testCode": "_want = 'N*O*V*A*'\nassert password == _want, f'Expected password == {_want!r}, got {password!r}'\n_want = 'N*O*V*A*'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip sparkles: \"Inside the loop, update `password` using its old value, then the letter, then the star.\"",
-            "tier2_pattern": "for letter in name:\n    password = password + <letter_name> + \"<star>\"\nprint(password)",
-            "tier3_walkthrough": "Write:\nfor letter in name:\n    password = password + letter + \"*\"\nprint(password)"
+            "tier2_pattern": "for letter in name:\n    password = password + <letter_name> + \"<star>\"\nsay(password)",
+            "tier3_walkthrough": "Write:\nfor letter in name:\n    password = password + letter + \"*\"\nsay(password)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
             "str_concat",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4558,7 +4522,7 @@
           "trialType": "code",
           "title": "Sort the Pixel Colors (elif in a Loop)",
           "storyPrompt": "The citadel's broken screen shows color codes: `R` for red, `G` for green, and `B` for blue. Put an `if / elif / else` chain inside a loop to name each color.",
-          "objective": "Loop over `pixels`. If a letter equals `'R'`, print `'RED'`; else if it equals `'G'`, print `'GREEN'`; otherwise, print `'BLUE'`.",
+          "objective": "Loop over `pixels`. If a letter equals `'R'`, say `'RED'`; else if it equals `'G'`, say `'GREEN'`; otherwise, say `'BLUE'`.",
           "concepts": [
             "for_loops",
             "conditionals_elif_else",
@@ -4568,16 +4532,16 @@
           "shardReward": 65,
           "unlockId": null,
           "starterCode": {
-            "explorer": "pixels = \"RGB\"\nfor p in pixels:\n    if p == \"R\":\n        print(\"RED\")\n    elif p == ???:\n        print(\"GREEN\")\n    else:\n        print(\"BLUE\")\n",
+            "explorer": "pixels = \"RGB\"\nfor p in pixels:\n    if p == \"R\":\n        say(\"RED\")\n    elif p == ???:\n        say(\"GREEN\")\n    else:\n        say(\"BLUE\")\n",
             "standard": "pixels = \"RGB\"\nfor p in pixels:\n",
             "challenge": ""
           },
-          "referenceSolution": "pixels = \"RGB\"\nfor p in pixels:\n    if p == \"R\":\n        print(\"RED\")\n    elif p == \"G\":\n        print(\"GREEN\")\n    else:\n        print(\"BLUE\")\n",
+          "referenceSolution": "pixels = \"RGB\"\nfor p in pixels:\n    if p == \"R\":\n        say(\"RED\")\n    elif p == \"G\":\n        say(\"GREEN\")\n    else:\n        say(\"BLUE\")\n",
           "testCode": "_want = ['RED', 'GREEN', 'BLUE']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip squints at the screen: \"The whole `if / elif / else` chain goes inside the loop, 4 spaces in, with each `print` 8 spaces in.\"",
-            "tier2_pattern": "for p in pixels:\n    if p == \"<red_code>\":\n        print(\"RED\")\n    elif p == \"<green_code>\":\n        print(\"GREEN\")\n    else:\n        print(\"<last_color>\")",
-            "tier3_walkthrough": "Write:\nfor p in pixels:\n    if p == \"R\":\n        print(\"RED\")\n    elif p == \"G\":\n        print(\"GREEN\")\n    else:\n        print(\"BLUE\")"
+            "tier1_nudge": "Pip squints at the screen: \"The whole `if / elif / else` chain goes inside the loop, 4 spaces in, with each `say` 8 spaces in.\"",
+            "tier2_pattern": "for p in pixels:\n    if p == \"<red_code>\":\n        say(\"RED\")\n    elif p == \"<green_code>\":\n        say(\"GREEN\")\n    else:\n        say(\"<last_color>\")",
+            "tier3_walkthrough": "Write:\nfor p in pixels:\n    if p == \"R\":\n        say(\"RED\")\n    elif p == \"G\":\n        say(\"GREEN\")\n    else:\n        say(\"BLUE\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -4586,7 +4550,7 @@
             "elif",
             "else",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4601,8 +4565,8 @@
           "id": "trial-08-04",
           "trialType": "code",
           "title": "Dual-Key Security Lock (and / or)",
-          "storyPrompt": "The Inner Sanctum door needs both `bits_ready == 7` and `has_key == True`. Write an `if` check using `and` to set `door = \"OPEN\"` and print `\"ACCESS GRANTED\"`!",
-          "objective": "If `bits_ready` equals 7 and `has_key` is `True`, update the variable `door` to `'OPEN'` and print `'ACCESS GRANTED'`.",
+          "storyPrompt": "The Inner Sanctum door needs both `bits_ready == 7` and `has_key == True`. Write an `if` check using `and` to set `door = \"OPEN\"` and say `\"ACCESS GRANTED\"`!",
+          "objective": "If `bits_ready` equals 7 and `has_key` is `True`, update the variable `door` to `'OPEN'` and say `'ACCESS GRANTED'`.",
           "concepts": [
             "boolean_logic",
             "conditionals_if",
@@ -4615,19 +4579,19 @@
             "standard": "bits_ready = 7\nhas_key = True\ndoor = \"LOCKED\"\n",
             "challenge": ""
           },
-          "referenceSolution": "bits_ready = 7\nhas_key = True\ndoor = \"LOCKED\"\nif bits_ready == 7 and has_key:\n    door = \"OPEN\"\n    print(\"ACCESS GRANTED\")\n",
-          "testCode": "assert isinstance(door, str) and door.strip().upper() == 'OPEN', f\"Expected door to be 'OPEN', got {door!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('ACCESS GRANTED'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('ACCESS GRANTED')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'ACCESS GRANTED', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "bits_ready = 7\nhas_key = True\ndoor = \"LOCKED\"\nif bits_ready == 7 and has_key:\n    door = \"OPEN\"\n    say(\"ACCESS GRANTED\")\n",
+          "testCode": "assert isinstance(door, str) and door.strip().upper() == 'OPEN', f\"Expected door to be 'OPEN', got {door!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('ACCESS GRANTED'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('ACCESS GRANTED')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'ACCESS GRANTED', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip holds up two keys: \"`and` checks that both sides are `True`.\"",
-            "tier2_pattern": "if <check1> and <check2>:\n    door = \"OPEN\"\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nif bits_ready == 7 and has_key:\n    door = \"OPEN\"\n    print(\"ACCESS GRANTED\")"
+            "tier2_pattern": "if <check1> and <check2>:\n    door = \"OPEN\"\n    say(\"<message>\")",
+            "tier3_walkthrough": "Write:\nif bits_ready == 7 and has_key:\n    door = \"OPEN\"\n    say(\"ACCESS GRANTED\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "if",
             "bool_op",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4664,16 +4628,16 @@
           "shardReward": 45,
           "unlockId": null,
           "starterCode": {
-            "explorer": "word = \"STARLIGHT\"\nfound = 0\nfor letter in word:\n    if (letter == \"A\") or (letter == ???):\n        found += 1\nprint(found)\n",
+            "explorer": "word = \"STARLIGHT\"\nfound = 0\nfor letter in word:\n    if (letter == \"A\") or (letter == ???):\n        found += 1\nsay(found)\n",
             "standard": "word = \"STARLIGHT\"\nfound = 0\n",
             "challenge": ""
           },
-          "referenceSolution": "word = \"STARLIGHT\"\nfound = 0\nfor letter in word:\n    if (letter == \"A\") or (letter == \"I\"):\n        found += 1\nprint(found)\n",
+          "referenceSolution": "word = \"STARLIGHT\"\nfound = 0\nfor letter in word:\n    if (letter == \"A\") or (letter == \"I\"):\n        found += 1\nsay(found)\n",
           "testCode": "_want = 2\nassert found == _want, f'Expected found == {_want!r}, got {found!r}'\n_want = '2'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip checks each letter: \"Write a full `letter == ...` check on both sides of `or`. Python needs two complete checks.\"",
-            "tier2_pattern": "for letter in word:\n    if (letter == \"<first>\") or (letter == \"<second>\"):\n        found += 1\nprint(found)",
-            "tier3_walkthrough": "Write:\nfor letter in word:\n    if (letter == \"A\") or (letter == \"I\"):\n        found += 1\nprint(found)"
+            "tier2_pattern": "for letter in word:\n    if (letter == \"<first>\") or (letter == \"<second>\"):\n        found += 1\nsay(found)",
+            "tier3_walkthrough": "Write:\nfor letter in word:\n    if (letter == \"A\") or (letter == \"I\"):\n        found += 1\nsay(found)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -4682,7 +4646,7 @@
             "bool_op",
             "compare",
             "aug_assign",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4710,7 +4674,7 @@
           "trialType": "code",
           "title": "Power the Starlight Conduits",
           "storyPrompt": "Each starlight conduit is a bit. A `\"1\"` conduit gives 10 energy, and a `\"0\"` conduit still gives 5. Add up the energy from every conduit.",
-          "objective": "Start the variable `energy` at 0. Loop over `conduits`: if a bit equals `'1'`, add 10 to `energy`; otherwise, add 5. After the loop, print `energy`.",
+          "objective": "Start the variable `energy` at 0. Loop over `conduits`: if a bit equals `'1'`, add 10 to `energy`; otherwise, add 5. After the loop, say `energy`.",
           "concepts": [
             "for_loops",
             "conditionals_elif_else",
@@ -4720,16 +4684,16 @@
           "shardReward": 75,
           "unlockId": null,
           "starterCode": {
-            "explorer": "conduits = \"1101\"\nenergy = 0\nfor c in conduits:\n    if c == \"1\":\n        energy += 10\n    else:\n        energy += ???\nprint(energy)\n",
+            "explorer": "conduits = \"1101\"\nenergy = 0\nfor c in conduits:\n    if c == \"1\":\n        energy += 10\n    else:\n        energy += ???\nsay(energy)\n",
             "standard": "conduits = \"1101\"\nenergy = 0\n",
             "challenge": ""
           },
-          "referenceSolution": "conduits = \"1101\"\nenergy = 0\nfor c in conduits:\n    if c == \"1\":\n        energy += 10\n    else:\n        energy += 5\nprint(energy)\n",
+          "referenceSolution": "conduits = \"1101\"\nenergy = 0\nfor c in conduits:\n    if c == \"1\":\n        energy += 10\n    else:\n        energy += 5\nsay(energy)\n",
           "testCode": "_want = 35\nassert energy == _want, f'Expected energy == {_want!r}, got {energy!r}'\n_want = '35'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip glows: \"Inside the loop, use `if` and `else` to pick how much to add. Print once after the loop.\"",
-            "tier2_pattern": "for c in conduits:\n    if c == \"<on_bit>\":\n        energy += <big>\n    else:\n        energy += <small>\nprint(energy)",
-            "tier3_walkthrough": "Write:\nfor c in conduits:\n    if c == \"1\":\n        energy += 10\n    else:\n        energy += 5\nprint(energy)"
+            "tier2_pattern": "for c in conduits:\n    if c == \"<on_bit>\":\n        energy += <big>\n    else:\n        energy += <small>\nsay(energy)",
+            "tier3_walkthrough": "Write:\nfor c in conduits:\n    if c == \"1\":\n        energy += 10\n    else:\n        energy += 5\nsay(energy)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -4737,7 +4701,7 @@
             "if",
             "else",
             "aug_assign",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4765,7 +4729,7 @@
           "trialType": "code",
           "title": "Shatter the 8-Bit Null Barrier (Era 1 Boss)",
           "storyPrompt": "This is it! Null's barrier is 8 bits long. Every `\"1\"` bit you charge adds 5 to `shield_charge`. If the charge reaches at least 25, the barrier breaks and all 8 Bits come back!",
-          "objective": "Create the variables `shield_charge` (0) and `citadel_breached` (`False`). Loop over `barrier`, adding 5 to `shield_charge` for every bit that equals `'1'`. After the loop, if `shield_charge` is at least 25, update `citadel_breached` to `True` and print `'8-BIT RESTORED!'`.",
+          "objective": "Create the variables `shield_charge` (0) and `citadel_breached` (`False`). Loop over `barrier`, adding 5 to `shield_charge` for every bit that equals `'1'`. After the loop, if `shield_charge` is at least 25, update `citadel_breached` to `True` and say `'8-BIT RESTORED!'`.",
           "concepts": [
             "for_loops",
             "conditionals_if",
@@ -4779,12 +4743,12 @@
             "standard": "barrier = \"10110111\"\nshield_charge = 0\ncitadel_breached = False\n",
             "challenge": ""
           },
-          "referenceSolution": "barrier = \"10110111\"\nshield_charge = 0\ncitadel_breached = False\nfor bit in barrier:\n    if bit == \"1\":\n        shield_charge += 5\n\nif shield_charge >= 25:\n    citadel_breached = True\n    print(\"8-BIT RESTORED!\")\n",
-          "testCode": "_want = 30\nassert shield_charge == _want, f'Expected shield_charge == {_want!r}, got {shield_charge!r}'\nassert citadel_breached is True, f'Expected citadel_breached to be True, got {citadel_breached!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('8-BIT RESTORED!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('8-BIT RESTORED!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected '8-BIT RESTORED!', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "barrier = \"10110111\"\nshield_charge = 0\ncitadel_breached = False\nfor bit in barrier:\n    if bit == \"1\":\n        shield_charge += 5\n\nif shield_charge >= 25:\n    citadel_breached = True\n    say(\"8-BIT RESTORED!\")\n",
+          "testCode": "_want = 30\nassert shield_charge == _want, f'Expected shield_charge == {_want!r}, got {shield_charge!r}'\nassert citadel_breached is True, f'Expected citadel_breached to be True, got {citadel_breached!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('8-BIT RESTORED!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('8-BIT RESTORED!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected '8-BIT RESTORED!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip gathers starlight: \"Build up the charge inside the loop first. The final `if` goes after the loop, at 0 spaces.\"",
-            "tier2_pattern": "for bit in barrier:\n    if bit == \"<on_bit>\":\n        shield_charge += <amount>\n\nif shield_charge >= <goal>:\n    citadel_breached = True\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nfor bit in barrier:\n    if bit == \"1\":\n        shield_charge += 5\n\nif shield_charge >= 25:\n    citadel_breached = True\n    print(\"8-BIT RESTORED!\")"
+            "tier2_pattern": "for bit in barrier:\n    if bit == \"<on_bit>\":\n        shield_charge += <amount>\n\nif shield_charge >= <goal>:\n    citadel_breached = True\n    say(\"<message>\")",
+            "tier3_walkthrough": "Write:\nfor bit in barrier:\n    if bit == \"1\":\n        shield_charge += 5\n\nif shield_charge >= 25:\n    citadel_breached = True\n    say(\"8-BIT RESTORED!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -4792,7 +4756,7 @@
             "if",
             "aug_assign",
             "compare",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4835,18 +4799,18 @@
             "standard": "stars = \"****\"\npower = 1\n",
             "challenge": ""
           },
-          "referenceSolution": "stars = \"****\"\npower = 1\nfor star in stars:\n    power = power * 2\nprint(power)\n",
+          "referenceSolution": "stars = \"****\"\npower = 1\nfor star in stars:\n    power = power * 2\nsay(power)\n",
           "testCode": "_want = 16\nassert power == _want, f'Expected power == {_want!r}, got {power!r}'\n_want = '16'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip twinkles: \"Inside the loop, update `power` using its old value times 2. Print once after the loop.\"",
-            "tier2_pattern": "for star in stars:\n    power = power * <factor>\nprint(power)",
-            "tier3_walkthrough": "Write:\nfor star in stars:\n    power = power * 2\nprint(power)"
+            "tier2_pattern": "for star in stars:\n    power = power * <factor>\nsay(power)",
+            "tier3_walkthrough": "Write:\nfor star in stars:\n    power = power * 2\nsay(power)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
             "math_op",
-            "call:print"
+            "call:say"
           ],
           "variants": [
             {
@@ -4908,6 +4872,13 @@
             "side": "right",
             "vfx": "bit_restore",
             "text": "All eight Bits are whole! Hold tight, {heroName}: Pyria is upgrading into the 16-Bit Era!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "none",
+            "text": "Code-Tamer secret, {heroName}: `say()` and `shout()` were training spells! In the 16-Bit Era, you'll use real Python's `print()`, the same command real programmers use."
           },
           {
             "speaker": "Pip",
