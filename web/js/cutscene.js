@@ -134,7 +134,10 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
         gTile = 'grass_flower';
       }
       if (sprites) {
-        sprites.drawTile(ctx, gTile, eraKey, x, y, T, T);
+        const tileId = is16 && typeof sprites.getTileVariantId === 'function'
+          ? sprites.getTileVariantId(gTile, eraKey, col, row)
+          : gTile;
+        sprites.drawTile(ctx, tileId, eraKey, x, y, T, T);
       } else {
         ctx.fillStyle = gTile === 'dirt_path' ? '#a67c52' : gTile === 'water' ? '#0284c7' : '#2d6a4f';
         ctx.fillRect(x, y, T, T);
