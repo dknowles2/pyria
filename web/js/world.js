@@ -7,7 +7,7 @@ import {
   renderIsometric32Bit,
   renderN643D,
   pickEntityAtScreenPoint,
-} from './renderer3d.js?v=20261127v';
+} from './renderer3d.js?v=20261128b';
 
 const BASE_TILE_PX = 16;
 const RENDER_SCALE = 3; // 48x48 screen px per 16x16 map tile
@@ -191,27 +191,12 @@ export class WorldEngine {
         }
       }
 
-      // 64-Bit 3D perspective hit-testing against projected entity screen targets
-      if (this.eraKey === '64bit') {
-        const hit = pickN64Entity(cx, cy) || pickEntityAtScreenPoint(this, cx, cy);
-        if (hit) {
-          const dHero = Math.hypot(hit.x + 0.5 - this.hero.x, hit.y + 0.5 - this.hero.y);
-          if (dHero <= 3.6 && this.callbacks.onInteract) {
-            this.callbacks.onInteract(hit);
-            return;
-          }
-        }
-        if (this.nearestEntity) {
-          this.triggerInteract();
-        }
-        return;
-      }
-
-      // Check if user clicked an entity near the hero (supports 2D & 32-bit Isometric)
+      // Check if user clicked an entity near the hero (supports 2D, 32-bit Isometric & 64-bit 3D)
       const clicked = this.pickEntityAtCanvasPoint(cx, cy);
       if (clicked) {
         const dHero = Math.hypot(clicked.x + 0.5 - this.hero.x, clicked.y + 0.5 - this.hero.y);
-        if (dHero <= 3.2) {
+        const maxDist = this.eraKey === '64bit' ? 3.6 : 3.2;
+        if (dHero <= maxDist) {
           if (this.callbacks.onInteract) {
             this.callbacks.onInteract(clicked);
           }
@@ -753,7 +738,10 @@ export class WorldEngine {
   pickEntityAtCanvasPoint(cx, cy) {
     if (!this.map) return null;
     if (this.eraKey === '64bit') {
-      return pickN64Entity(cx, cy) || pickEntityAtScreenPoint(this, cx, cy);
+      if (this._n64UsingWebGL) {
+        return pickN64Entity(cx, cy);
+      }
+      return pickEntityAtScreenPoint(this, cx, cy);
     }
     if (this.eraKey === '32bit') {
       return pickEntityAtScreenPoint(this, cx, cy);
@@ -866,6 +854,8 @@ export class WorldEngine {
     this.cancelAutoPath();
     this.hero.x = spot.x;
     this.hero.y = spot.y;
+    this.hero.moveX = 0;
+    this.hero.moveY = 0;
     const fdx = ent.x + 0.5 - spot.x;
     const fdy = ent.y + 0.5 - spot.y;
     if (Math.abs(fdx) > 0.05 || Math.abs(fdy) > 0.05) {
@@ -873,6 +863,9 @@ export class WorldEngine {
     }
     this.pip.x = spot.x - 0.85;
     this.pip.y = spot.y + 0.1;
+    this.pip.moveX = 0;
+    this.pip.moveY = 0;
+    this._cam3d = null;
     this.trail = [];
     this.snapCameraToHero();
     audio.playPortal();
@@ -1015,6 +1008,8 @@ export class WorldEngine {
       const fdy = target.y + 0.5 - this.hero.y;
       if (Math.abs(fdx) > 0.05 || Math.abs(fdy) > 0.05) {
         this.hero.dir = Math.abs(fdx) > Math.abs(fdy) ? (fdx < 0 ? 'left' : 'right') : (fdy < 0 ? 'up' : 'down');
+        this.hero.moveX = 0;
+        this.hero.moveY = 0;
       }
     }
     if (this.callbacks.onAutoPathChange) {
@@ -2056,7 +2051,11 @@ export class WorldEngine {
   }
 
   renderIso32Minimap(ctx, dynamicOverrides, completed, openedChests) {
-    const metrics = this.getIso32MinimapMetrics(dynamicOverrides);
+    const cacheKey = `${this.map.id}:32bit:${[...completed].sort().join(',')}`;
+    const metrics =
+      this.minimapCacheKey === cacheKey && this.minimapIsoMetrics
+        ? this.minimapIsoMetrics
+        : (this.minimapIsoMetrics = this.getIso32MinimapMetrics(dynamicOverrides));
     const { mHW, mHH, elevStep, isoW, isoH, originX, originY } = metrics;
     const padX = 8;
     const padTop = 18;
@@ -2174,7 +2173,7 @@ export class WorldEngine {
     const vy0 = Math.max(my + 1, heroPt.y - halfViewH);
     const vx1 = Math.min(mx + isoW - 1, heroPt.x + halfViewW);
     const vy1 = Math.min(my + isoH - 1, heroPt.y + halfViewH);
-    const brk = 6;
+    const brk = Math.max(0, Math.min(6, (vx1 - vx0) * 0.4, (vy1 - vy0) * 0.4));
     ctx.strokeStyle = 'rgba(125, 211, 252, 0.78)';
     ctx.lineWidth = 1.25;
     ctx.beginPath();

@@ -4,7 +4,7 @@ import {
   drawPip3DPortrait as drawPip32Portrait,
   drawNpc3DPortrait as drawNpc32Portrait,
   drawHeroAndPip3DPreview as drawHeroAndPip32Preview,
-} from './renderer3d.js?v=20261127v';
+} from './renderer3d.js?v=20261128b';
 
 import {
   drawHero3DPortrait,

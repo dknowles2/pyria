@@ -202,13 +202,24 @@ function getSmoothedIsoCamElev(engine, rawHeroElev) {
 
 // ==================== PROJECTION & CLICK HIT-TESTING ====================
 
-export function createIso32Projection(engine) {
+function getEngineGroundTile(engine, x, y, dynamicOverrides = null, fallback = 'grass') {
+  const map = engine?.map;
+  if (!map) return fallback;
+  const ov = dynamicOverrides ? dynamicOverrides.get(`${x},${y}`) : null;
+  if (ov && ov.layer === 'ground') return ov.tile;
+  if (!dynamicOverrides && typeof engine.getDynamicStateMap === 'function' && typeof engine.getEffectiveGroundTile === 'function') {
+    return engine.getEffectiveGroundTile(x, y, engine.getDynamicStateMap()) || fallback;
+  }
+  return map.layers?.ground?.[y]?.[x] || fallback;
+}
+
+export function createIso32Projection(engine, dynamicOverrides = null) {
   const { map, hero, canvas } = engine;
   const W = canvas.width;
   const H = canvas.height;
   const hx = Math.min(map.width - 1, Math.max(0, Math.floor(hero.x)));
   const hy = Math.min(map.height - 1, Math.max(0, Math.floor(hero.y)));
-  const heroGround = map.layers.ground[hy]?.[hx] || 'grass';
+  const heroGround = getEngineGroundTile(engine, hx, hy, dynamicOverrides, 'grass');
   const rawHeroElev = getTileElevation(map, hx, hy, heroGround);
   const heroElev =
     engine._cam3d && engine._cam3d.eraKey === '32bit' && engine._cam3d.mapId === map.id
@@ -246,14 +257,14 @@ export function createIso32Projection(engine) {
   };
 }
 
-export function createN64Projection(engine) {
+export function createN64Projection(engine, dynamicOverrides = null) {
   const { map, hero, canvas } = engine;
   const W = canvas.width;
   const H = canvas.height;
   const horizonY = H * 0.36;
   const hx = Math.min(map.width - 1, Math.max(0, Math.floor(hero.x)));
   const hy = Math.min(map.height - 1, Math.max(0, Math.floor(hero.y)));
-  const heroGround = map.layers.ground[hy]?.[hx] || 'grass';
+  const heroGround = getEngineGroundTile(engine, hx, hy, dynamicOverrides, 'grass');
   const heroElev = getTileElevation(map, hx, hy, heroGround) * 0.75;
 
   const camX = hero.x;
@@ -323,8 +334,9 @@ export function pickEntityAtScreenPoint(engine, cx, cy) {
   const { map, eraKey } = engine;
   if (!map || !Array.isArray(map.entities) || map.entities.length === 0) return null;
 
+  const dyn = typeof engine.getDynamicStateMap === 'function' ? engine.getDynamicStateMap() : null;
   const is64 = eraKey === '64bit';
-  const proj = is64 ? createN64Projection(engine) : createIso32Projection(engine);
+  const proj = is64 ? createN64Projection(engine, dyn) : createIso32Projection(engine, dyn);
   const elevScale = is64 ? 0.75 : 1;
 
   // 1. Direct visual screen-space hit-test (handles tall 3D models & floating markers)
@@ -332,7 +344,7 @@ export function pickEntityAtScreenPoint(engine, cx, cy) {
   let bestHitScore = Infinity;
 
   for (const ent of map.entities) {
-    const g = map.layers.ground[ent.y]?.[ent.x] || 'stone_floor';
+    const g = getEngineGroundTile(engine, ent.x, ent.y, dyn, 'stone_floor');
     const elev = getTileElevation(map, ent.x, ent.y, g) * elevScale;
     const p = proj.project(ent.x + 0.5, ent.y + 0.5, elev);
     if (!p) continue;
@@ -359,7 +371,7 @@ export function pickEntityAtScreenPoint(engine, cx, cy) {
   let bestFallback = null;
   let bestDist = 1.3;
   for (const ent of map.entities) {
-    const g = map.layers.ground[ent.y]?.[ent.x] || 'stone_floor';
+    const g = getEngineGroundTile(engine, ent.x, ent.y, dyn, 'stone_floor');
     const elev = getTileElevation(map, ent.x, ent.y, g) * elevScale;
     const w = proj.unproject(cx, cy, elev);
     if (!w) continue;
@@ -1351,8 +1363,8 @@ export function buildDragonModel(spriteKey, anchor, yaw, time = 0, rescued = fal
 function getBiomeTheme(map) {
   const id = String(map?.realmId || '').toLowerCase();
   const name = String(map?.name || '').toLowerCase();
-  if (id.includes('foundry') || name.includes('cinder')) return 'foundry';
-  if (id.includes('cavern') || id.includes('hollow') || id.includes('crypt')) return 'caverns';
+  if (id.includes('foundry') || id.includes('bastion') || name.includes('cinder') || name.includes('forge')) return 'foundry';
+  if (id.includes('cavern') || id.includes('hollow') || id.includes('crypt') || id.includes('archive') || name.includes('crystal')) return 'caverns';
   if (id.includes('citadel') || id.includes('sanctum') || id.includes('observatory') || id.includes('keep')) return 'citadel';
   return 'highlands';
 }
@@ -1998,16 +2010,22 @@ function drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, cx, cy, elev, theme
   const { groundTile } = getEffectiveTile(map, dynamicOverrides, x, y);
   const isBroken = groundTile === 'bridge_broken';
 
-  // Draw water/lava underneath bridge at z = 0
-  const dropPx = Math.max(0, elev) * ISO_ELEV_PX;
-  const underTile = theme === 'foundry' ? 'lava' : (theme === 'highlands' ? 'water' : 'obsidian_floor');
-  drawTexturedIsoTile(ctx, cx, cy + dropPx, hw, hh, 8, 8, underTile, tileHash(x, y), false, false, time, x, y);
-
   const getTileG = (nx, ny) => {
-    if (nx < 0 || ny < 0 || nx >= map.width || ny >= map.height) return 'water';
+    if (nx < 0 || ny < 0 || nx >= map.width || ny >= map.height) return null;
     return getEffectiveTile(map, dynamicOverrides, nx, ny).groundTile;
   };
-  const isLand = (g) => g !== 'water' && g !== 'lava' && g !== 'bridge_wood' && g !== 'bridge_broken';
+
+  // Draw water/lava/obsidian underneath bridge at z = 0 (infer from neighboring liquid/floor first)
+  const dropPx = Math.max(0, elev) * ISO_ELEV_PX;
+  const neighbors = [getTileG(x - 1, y), getTileG(x + 1, y), getTileG(x, y - 1), getTileG(x, y + 1)];
+  let underTile = null;
+  if (neighbors.includes('lava')) underTile = 'lava';
+  else if (neighbors.includes('water')) underTile = 'water';
+  else if (neighbors.includes('obsidian_floor')) underTile = 'obsidian_floor';
+  else underTile = theme === 'foundry' ? 'lava' : (theme === 'highlands' ? 'water' : 'obsidian_floor');
+  drawTexturedIsoTile(ctx, cx, cy + dropPx, hw, hh, 8, 8, underTile, tileHash(x, y), false, false, time, x, y);
+
+  const isLand = (g) => g !== null && g !== 'water' && g !== 'lava' && g !== 'bridge_wood' && g !== 'bridge_broken';
   const landW = isLand(getTileG(x - 1, y));
   const landE = isLand(getTileG(x + 1, y));
   const landN = isLand(getTileG(x, y - 1));
@@ -2572,7 +2590,7 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
 
   const heroTileX = Math.min(map.width - 1, Math.max(0, Math.floor(hero.x)));
   const heroTileY = Math.min(map.height - 1, Math.max(0, Math.floor(hero.y)));
-  const heroGround = map.layers.ground[heroTileY]?.[heroTileX] || 'grass';
+  const heroGround = getEngineGroundTile(engine, heroTileX, heroTileY, dynamicOverrides, 'grass');
   const rawHeroElev = getTileElevation(map, heroTileX, heroTileY, heroGround);
   const camElev = getSmoothedIsoCamElev(engine, rawHeroElev);
 
@@ -2810,7 +2828,7 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
   // 4. 3D Pip Companion
   const pipTileX = Math.min(map.width - 1, Math.max(0, Math.floor(pip.x)));
   const pipTileY = Math.min(map.height - 1, Math.max(0, Math.floor(pip.y)));
-  const pipGround = map.layers.ground[pipTileY]?.[pipTileX] || 'grass';
+  const pipGround = getEngineGroundTile(engine, pipTileX, pipTileY, dynamicOverrides, 'grass');
   const pipElev = getTileElevation(map, pipTileX, pipTileY, pipGround);
   const pp = project(pip.x, pip.y, pipElev);
   const pipYaw = getSmoothedYaw(pip, time);
@@ -2905,8 +2923,10 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
 export function renderN643D(engine, ctx, dynamicOverrides, completed, openedChests, rescued) {
   // Prefer hardware-accelerated WebGL N64 textured 3D renderer; fall back to Canvas 2D if unavailable
   if (renderN64WebGL(engine, ctx, dynamicOverrides, completed, openedChests)) {
+    engine._n64UsingWebGL = true;
     return;
   }
+  engine._n64UsingWebGL = false;
   const { map, hero, pip, save, time, canvas, nearestEntity } = engine;
   const W = canvas.width;
   const H = canvas.height;
@@ -3139,7 +3159,7 @@ export function renderN643D(engine, ctx, dynamicOverrides, completed, openedChes
   const n64Scale = { xyScale: 0.78, zScale: 0.78 };
   for (const ent of map.entities || []) {
     if (Math.abs(ent.x - hero.x) > 12 || Math.abs(ent.y - hero.y) > 15) continue;
-    const g = map.layers.ground[ent.y]?.[ent.x] || 'grass';
+    const g = getEngineGroundTile(engine, ent.x, ent.y, dynamicOverrides, 'grass');
     const elev = getTileElevation(map, ent.x, ent.y, g) * 0.75;
     const p = project3D(ent.x + 0.5, ent.y + 0.5, elev);
     if (!p) continue;
@@ -3203,8 +3223,10 @@ export function renderN643D(engine, ctx, dynamicOverrides, completed, openedChes
   }
 
   // Pip in 3D
-  const pipGround = map.layers.ground[Math.floor(pip.y)]?.[Math.floor(pip.x)] || 'grass';
-  const pipElev = getTileElevation(map, Math.floor(pip.x), Math.floor(pip.y), pipGround) * 0.75;
+  const pipTileX = Math.min(map.width - 1, Math.max(0, Math.floor(pip.x)));
+  const pipTileY = Math.min(map.height - 1, Math.max(0, Math.floor(pip.y)));
+  const pipGround = getEngineGroundTile(engine, pipTileX, pipTileY, dynamicOverrides, 'grass');
+  const pipElev = getTileElevation(map, pipTileX, pipTileY, pipGround) * 0.75;
   const pp = project3D(pip.x, pip.y, pipElev);
   const pipYaw = getSmoothedYaw(pip, time);
   if (pp) {
@@ -3453,58 +3475,6 @@ export function drawCutscene3DStage(ctx, realmId, eraKey = '32bit', time = 0) {
   ctx.beginPath();
   ctx.rect(0, 0, 320, 148);
   ctx.clip();
-
-  if (eraKey === '64bit') {
-    // 64-Bit Nintendo 64 vibrant cobalt sky + distant low-poly mountain ring + Gouraud green valley
-    const sky = ctx.createLinearGradient(0, 0, 0, 96);
-    sky.addColorStop(0, '#1d4ed8');
-    sky.addColorStop(0.65, '#38bdf8');
-    sky.addColorStop(1, '#bae6fd');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, 320, 148);
-
-    ctx.fillStyle = '#3b82f6';
-    ctx.beginPath();
-    ctx.moveTo(0, 96);
-    for (let i = 0; i <= 10; i++) {
-      const mx = i * 32;
-      const peak = (i % 2 === 0 ? 14 : 34) + Math.sin(i * 1.9) * 6;
-      ctx.lineTo(mx, 88 - peak);
-    }
-    ctx.lineTo(320, 96);
-    ctx.closePath();
-    ctx.fill();
-
-    const gGrad = ctx.createLinearGradient(0, 88, 0, 148);
-    gGrad.addColorStop(0, '#93c5fd');
-    gGrad.addColorStop(0.24, '#43a047');
-    gGrad.addColorStop(1, '#14532d');
-    ctx.fillStyle = gGrad;
-    ctx.fillRect(0, 88, 320, 60);
-
-    // Low-poly N64 perspective path & pine silhouettes
-    ctx.fillStyle = '#c79c6e';
-    ctx.beginPath();
-    ctx.moveTo(118, 88);
-    ctx.lineTo(202, 88);
-    ctx.lineTo(256, 148);
-    ctx.lineTo(64, 148);
-    ctx.closePath();
-    ctx.fill();
-    for (const [tx, ty, sc] of [[24, 98, 0.72], [58, 92, 0.62], [268, 92, 0.65], [296, 100, 0.78]]) {
-      ctx.fillStyle = '#78350f';
-      ctx.fillRect(tx - 3 * sc, ty - 10 * sc, 6 * sc, 10 * sc);
-      ctx.fillStyle = '#22c55e';
-      ctx.beginPath();
-      ctx.moveTo(tx, ty - 34 * sc);
-      ctx.lineTo(tx - 14 * sc, ty - 8 * sc);
-      ctx.lineTo(tx + 14 * sc, ty - 8 * sc);
-      ctx.closePath();
-      ctx.fill();
-    }
-    ctx.restore();
-    return;
-  }
 
   // 32-Bit Isometric 2.5D Diorama Stage (matches our overworld 32-bit renderer!)
   const sky = ctx.createLinearGradient(0, 0, 0, 110);

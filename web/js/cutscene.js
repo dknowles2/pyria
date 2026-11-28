@@ -12,7 +12,7 @@ import {
   TEX,
   getN64TextureAtlas,
 } from './n64Textures.js?v=20261127u';
-import { drawCutscene3DStage } from './renderer3d.js?v=20261127v';
+import { drawCutscene3DStage } from './renderer3d.js?v=20261128b';
 
 function escapeHtml(str) {
   return String(str ?? '')

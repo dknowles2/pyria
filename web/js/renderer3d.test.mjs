@@ -223,6 +223,8 @@ test('renderIsometric32Bit and renderN643D render all 32-bit biomes without erro
     'realm-32-02-foundry.json',
     'realm-32-03-caverns.json',
     'realm-32-04-citadel.json',
+    'realm-32-05-archives.json',
+    'realm-32-06-bastion.json',
   ];
   for (const file of realms) {
     const map = loadMap(file);
@@ -398,6 +400,15 @@ test('32-bit isometric minimap renders elevated terrain diorama, viewfinder, and
       );
     }
     assert.ok(ctx.ops.length > 60, 'draws frame, diorama, viewfinder, path, markers, Pip, and hero chevron');
+    const cachedMetrics = fakeWorld.minimapIsoMetrics;
+    assert.ok(cachedMetrics, 'caches minimapIsoMetrics');
+    WorldEngine.prototype.renderMinimap.call(fakeWorld, createMockCtx(), new Map(), new Set(), new Set(), 0, 0);
+    assert.equal(fakeWorld.minimapIsoMetrics, cachedMetrics, 'reuses cached minimapIsoMetrics when cache key is unchanged');
+
+    // 64-bit WebGL active should not fall back to Canvas 2D projection on empty space
+    fakeWorld.eraKey = '64bit';
+    fakeWorld._n64UsingWebGL = true;
+    assert.equal(WorldEngine.prototype.pickEntityAtCanvasPoint.call(fakeWorld, 10, 10), null);
   } finally {
     globalThis.document = prevDoc;
   }
