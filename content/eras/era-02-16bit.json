@@ -8679,16 +8679,16 @@
               },
               {
                 "id": "c",
-                "label": "2",
-                "explanation": "Spot on! `\"gold\"` appears twice in `ore`, so `counts[\"gold\"]` goes `0 -> 1 -> 2`."
+                "label": "KeyError",
+                "explanation": "`.get(x, 0)` safely gives back `0` the first time a new key is seen, with no KeyError."
               },
               {
                 "id": "d",
-                "label": "KeyError",
-                "explanation": "`.get(x, 0)` safely gives back `0` the first time a new key is seen, with no KeyError."
+                "label": "2",
+                "explanation": "Spot on! `\"gold\"` appears twice in `ore`, so `counts[\"gold\"]` goes `0 -> 1 -> 2`."
               }
             ],
-            "correctChoiceId": "c"
+            "correctChoiceId": "d"
           }
         },
         {
@@ -9992,13 +9992,13 @@
           "choices": [
             {
               "id": "a",
-              "label": "BRIDGE UP",
-              "explanation": "So close! The two words look the same, but one of them has an extra space on the end."
+              "label": "NO MATCH",
+              "explanation": "Spot on! `\"OPEN \"` has a space on the end, so it is not equal to `\"OPEN\"`."
             },
             {
               "id": "b",
-              "label": "NO MATCH",
-              "explanation": "Spot on! `\"OPEN \"` has a space on the end, so it is not equal to `\"OPEN\"`."
+              "label": "BRIDGE UP",
+              "explanation": "So close! The two words look the same, but one of them has an extra space on the end."
             },
             {
               "id": "c",
@@ -10011,11 +10011,11 @@
               "explanation": "Only one branch of an `if` / `else` ever runs."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "a",
           "hints": {
             "tier1_nudge": "Pip counts the characters out loud: 'Look very closely at the end of the word it heard. Is anything there?'",
             "tier2_pattern": "`==` is only true when the two pieces of text match exactly, character for character. A space counts as a character.",
-            "tier3_walkthrough": "Tap Option B (`NO MATCH`): the extra space makes `\"OPEN \"` different from `\"OPEN\"`, so the `else` branch runs."
+            "tier3_walkthrough": "Tap Option A (`NO MATCH`): the extra space makes `\"OPEN \"` different from `\"OPEN\"`, so the `else` branch runs."
           },
           "difficultyOverride": null
         },
@@ -10057,7 +10057,36 @@
               },
               "expectOutput": "BRIDGE UP"
             }
-          ]
+          ],
+          "introChoice": {
+            "title": "Taking the Spare Spaces Off",
+            "prompt": "`.strip()` hands back the same text with the spaces at each end removed. The text you started with is left exactly as it was.",
+            "question": "What does `\" OPEN \".strip()` hand back?",
+            "codeSnippet": "print(\" OPEN \".strip())",
+            "choices": [
+              {
+                "id": "a",
+                "label": "\" OPEN \"",
+                "explanation": "That is the text before stripping. `.strip()` hands back a copy with the end spaces gone."
+              },
+              {
+                "id": "b",
+                "label": "\"OPEN\"",
+                "explanation": "Spot on! The spaces at each end come off and the letters are left alone."
+              },
+              {
+                "id": "c",
+                "label": "\"open\"",
+                "explanation": "`.strip()` only removes spaces. Making letters small is a different text action."
+              },
+              {
+                "id": "d",
+                "label": "\"OPEN \" with one space",
+                "explanation": "It takes the spaces off both ends, not just the front."
+              }
+            ],
+            "correctChoiceId": "b"
+          }
         },
         {
           "id": "trial-16-14-03",
@@ -10097,7 +10126,36 @@
               },
               "expectOutput": "MATCH"
             }
-          ]
+          ],
+          "introChoice": {
+            "title": "Making Every Letter Small",
+            "prompt": "`.lower()` hands back the same text with every letter made small. One comparison against the small version then accepts `Ice`, `ICE` and `ice` alike.",
+            "question": "What does `\"Ice\".lower()` hand back?",
+            "codeSnippet": "print(\"Ice\".lower())",
+            "choices": [
+              {
+                "id": "a",
+                "label": "\"ICE\"",
+                "explanation": "That is what making every letter big would give. This action makes them small."
+              },
+              {
+                "id": "b",
+                "label": "\"Ice\"",
+                "explanation": "That is the text before the action runs. The capital `I` becomes small."
+              },
+              {
+                "id": "c",
+                "label": "\"i\"",
+                "explanation": "It keeps the whole word. Nothing is thrown away, only made small."
+              },
+              {
+                "id": "d",
+                "label": "\"ice\"",
+                "explanation": "Spot on! Every letter is made small, so `\"Ice\"` becomes `\"ice\"`."
+              }
+            ],
+            "correctChoiceId": "d"
+          }
         },
         {
           "id": "trial-16-14-03b",
@@ -10134,7 +10192,36 @@
               },
               "expectOutput": "NOVA"
             }
-          ]
+          ],
+          "introChoice": {
+            "title": "Making Every Letter Big",
+            "prompt": "`.upper()` is the mirror of `.lower()`: it hands back the same text with every letter made big, leaving the text you started with untouched.",
+            "question": "What does `\"comet\".upper()` hand back?",
+            "codeSnippet": "print(\"comet\".upper())",
+            "choices": [
+              {
+                "id": "a",
+                "label": "\"COMET\"",
+                "explanation": "Spot on! Every letter is made big, and the original `\"comet\"` is unchanged."
+              },
+              {
+                "id": "b",
+                "label": "\"comet\"",
+                "explanation": "That is the text before the action runs. Each letter becomes a big one."
+              },
+              {
+                "id": "c",
+                "label": "\"Comet\"",
+                "explanation": "It makes every letter big, not only the first one."
+              },
+              {
+                "id": "d",
+                "label": "\"C\"",
+                "explanation": "It keeps the whole word. Nothing is thrown away, only made big."
+              }
+            ],
+            "correctChoiceId": "a"
+          }
         },
         {
           "id": "trial-16-14-04",
@@ -10648,13 +10735,13 @@
             },
             {
               "id": "b",
-              "label": "80",
-              "explanation": "That doubles the north tower. The last line asks about `\"east\"`."
+              "label": "50",
+              "explanation": "Spot on! `volts(\"east\")` gives `25`, and `doubled` hands back `25 * 2`."
             },
             {
               "id": "c",
-              "label": "50",
-              "explanation": "Spot on! `volts(\"east\")` gives `25`, and `doubled` hands back `25 * 2`."
+              "label": "80",
+              "explanation": "That doubles the north tower. The last line asks about `\"east\"`."
             },
             {
               "id": "d",
@@ -10662,11 +10749,11 @@
               "explanation": "The helpers hand back numbers from the mapping, not the name they were given."
             }
           ],
-          "correctChoiceId": "c",
+          "correctChoiceId": "b",
           "hints": {
             "tier1_nudge": "Pip traces the call from the bottom up: 'Start at the last line, find which helper it calls, then see which helper that one calls.'",
             "tier2_pattern": "`doubled(\"east\")` calls `volts(\"east\")`, which looks `\"east\"` up in `towers`. Whatever comes back is doubled.",
-            "tier3_walkthrough": "Tap Option C (`50`): `volts(\"east\")` is `25`, and `doubled` returns `25 * 2`."
+            "tier3_walkthrough": "Tap Option B (`50`): `volts(\"east\")` is `25`, and `doubled` returns `25 * 2`."
           },
           "difficultyOverride": null
         },

@@ -271,8 +271,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "4",
-              "explanation": "That is `a.value`. Each gem keeps the number it was built with, and `b` was built with `9`."
+              "label": "9",
+              "explanation": "Spot on! One blueprint can build many gems, and each one holds its own value."
             },
             {
               "id": "b",
@@ -281,8 +281,8 @@
             },
             {
               "id": "c",
-              "label": "9",
-              "explanation": "Spot on! One blueprint can build many gems, and each one holds its own value."
+              "label": "4",
+              "explanation": "That is `a.value`. Each gem keeps the number it was built with, and `b` was built with `9`."
             },
             {
               "id": "d",
@@ -290,11 +290,11 @@
               "explanation": "Building two gems from one blueprint is completely normal."
             }
           ],
-          "correctChoiceId": "c",
+          "correctChoiceId": "a",
           "hints": {
             "tier1_nudge": "Pip holds up both gems: 'They came from the same blueprint, but ask yourself whether they share one value or keep their own.'",
             "tier2_pattern": "`Gem(4)` and `Gem(9)` each run the setup line separately, so each gem stores its own number. The riddle asks for `b`.",
-            "tier3_walkthrough": "Tap Option C (`9`): `b` was built with `9`, and it keeps that value whatever `a` holds."
+            "tier3_walkthrough": "Tap Option A (`9`): `b` was built with `9`, and it keeps that value whatever `a` holds."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -645,8 +645,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "2",
-              "explanation": "`2` is how much each call adds, not the level it reaches."
+              "label": "5",
+              "explanation": "Spot on! It starts at `1`, and each call adds `2`, so two calls reach `5`."
             },
             {
               "id": "b",
@@ -660,15 +660,15 @@
             },
             {
               "id": "d",
-              "label": "5",
-              "explanation": "Spot on! It starts at `1`, and each call adds `2`, so two calls reach `5`."
+              "label": "2",
+              "explanation": "`2` is how much each call adds, not the level it reaches."
             }
           ],
-          "correctChoiceId": "d",
+          "correctChoiceId": "a",
           "hints": {
             "tier1_nudge": "Pip clicks the switch twice: 'Each call reads the level it is already holding and saves a bigger one back. Start at `1` and work forwards.'",
             "tier2_pattern": "`self.level = self.level + 2` saves a new level onto the lamp every time. Track the level through both calls.",
-            "tier3_walkthrough": "Tap Option D (`5`): `1` becomes `3` on the first call and `5` on the second."
+            "tier3_walkthrough": "Tap Option A (`5`): `1` becomes `3` on the first call and `5` on the second."
           },
           "difficultyOverride": null
         },
@@ -2787,7 +2787,36 @@
             "self_attr",
             "fstring",
             "call:print"
-          ]
+          ],
+          "introChoice": {
+            "title": "Printing an Object Your Own Way",
+            "prompt": "Normally `print(my_object)` shows a confusing label like `<Shape object at 0x...>`. Adding `def __str__(self):` tells Python the friendly text to show whenever that object is printed. You never call it yourself.",
+            "question": "What does `print(Shape(\"Cube\", 6))` show?",
+            "codeSnippet": "class Shape:\n    def __init__(self, name, sides):\n        self.name = name\n        self.sides = sides\n    def __str__(self):\n        return f\"{self.name} ({self.sides} sides)\"\n\nprint(Shape(\"Cube\", 6))",
+            "choices": [
+              {
+                "id": "a",
+                "label": "<Shape object>",
+                "explanation": "Because `Shape` has a `__str__` action, Python shows its text instead of the default label."
+              },
+              {
+                "id": "b",
+                "label": "Cube 6 sides",
+                "explanation": "Look closely at the text inside `__str__`: it puts round brackets around the number and the word `sides`."
+              },
+              {
+                "id": "c",
+                "label": "Nothing, because __str__ was never called",
+                "explanation": "You never call `__str__` yourself. `print()` runs it for you."
+              },
+              {
+                "id": "d",
+                "label": "Cube (6 sides)",
+                "explanation": "Spot on! `print()` runs `__str__` and shows exactly the text it hands back."
+              }
+            ],
+            "correctChoiceId": "d"
+          }
         },
         {
           "id": "trial-64-05-07",
@@ -4913,13 +4942,13 @@
           "choices": [
             {
               "id": "a",
-              "label": "32",
-              "explanation": "`32` is `2 ** 5`, one power smaller."
+              "label": "64",
+              "explanation": "Right! `2 ** 6` means multiplying `2` by itself six times, which equals `64`."
             },
             {
               "id": "b",
-              "label": "64",
-              "explanation": "Right! `2 ** 6` means multiplying `2` by itself six times, which equals `64`."
+              "label": "32",
+              "explanation": "`32` is `2 ** 5`, one power smaller."
             },
             {
               "id": "c",
@@ -4932,11 +4961,11 @@
               "explanation": "Remember: `**` raises to a power, it does not multiply `2 * 6`."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "a",
           "hints": {
             "tier1_nudge": "`**` means multiplying `2` by itself `6` times.",
             "tier2_pattern": "Count by doubling: 2, 4, 8, 16, 32, ... one more double gives the 6th power.",
-            "tier3_walkthrough": "Tap Option B (`64`). Multiplying `2` by itself 6 times gives `64`."
+            "tier3_walkthrough": "Tap Option A (`64`). Multiplying `2` by itself 6 times gives `64`."
           },
           "difficultyOverride": null,
           "isBonus": true,
