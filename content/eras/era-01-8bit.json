@@ -207,9 +207,9 @@
               },
               {
                 "id": "b",
-                "label": "Two lines: GO! then SPARK!",
-                "code": "GO!\nSPARK!",
-                "explanation": "Spot on! Python runs line 1 first (`GO!`), then moves down to line 2 (`SPARK!`), and `shout()` makes both all caps."
+                "label": "Two lines, but not shouted: Go! then Spark!",
+                "code": "Go!\nSpark!",
+                "explanation": "Almost! Both lines run in order, and `shout()` turns every message into all caps: `GO!` and `SPARK!`."
               },
               {
                 "id": "c",
@@ -219,12 +219,12 @@
               },
               {
                 "id": "d",
-                "label": "Two lines, but not shouted: Go! then Spark!",
-                "code": "Go!\nSpark!",
-                "explanation": "Almost! Both lines run in order, and `shout()` turns every message into all caps: `GO!` and `SPARK!`."
+                "label": "Two lines: GO! then SPARK!",
+                "code": "GO!\nSPARK!",
+                "explanation": "Spot on! Python runs line 1 first (`GO!`), then moves down to line 2 (`SPARK!`), and `shout()` makes both all caps."
               }
             ],
-            "correctChoiceId": "b"
+            "correctChoiceId": "d"
           }
         },
         {
@@ -636,13 +636,13 @@
             "choices": [
               {
                 "id": "a",
-                "label": "Pip",
-                "explanation": "Careful! `say(hero)` (no quotes) opens the box and says `Pip`, but `say(\"hero\")` has quotes around `hero`."
+                "label": "hero",
+                "explanation": "Spot on! Because `\"hero\"` is inside quotes, Python treats it as a plain string and literally says `hero`, not `Pip`."
               },
               {
                 "id": "b",
-                "label": "hero",
-                "explanation": "Spot on! Because `\"hero\"` is inside quotes, Python treats it as a plain string and literally says `hero`, not `Pip`."
+                "label": "Pip",
+                "explanation": "Careful! `say(hero)` (no quotes) opens the box and says `Pip`, but `say(\"hero\")` has quotes around `hero`."
               },
               {
                 "id": "c",
@@ -655,7 +655,7 @@
                 "explanation": "It's valid Python! It just prints the word `hero` because of the quotes."
               }
             ],
-            "correctChoiceId": "b"
+            "correctChoiceId": "a"
           }
         },
         {
@@ -1105,7 +1105,36 @@
                 "gems": 16
               }
             }
-          ]
+          ],
+          "introChoice": {
+            "title": "Subtracting With -",
+            "prompt": "The minus sign `-` takes one number away from another, just like in math class. `10 - 3` equals `7`. You can subtract from a variable box too, then save the answer back into the same box.",
+            "question": "What does `say(gems)` display below?",
+            "codeSnippet": "gems = 9\ngems = gems - 2\nsay(gems)",
+            "choices": [
+              {
+                "id": "a",
+                "label": "11",
+                "explanation": "That would be `9 + 2`. The minus sign `-` takes 2 away, so the answer is `7`."
+              },
+              {
+                "id": "b",
+                "label": "9",
+                "explanation": "Line 2 updates `gems`, so it no longer holds `9`. It holds `9 - 2`, which is `7`."
+              },
+              {
+                "id": "c",
+                "label": "gems - 2",
+                "explanation": "There are no quotes, so Python does the math and shows the answer, `7`."
+              },
+              {
+                "id": "d",
+                "label": "7",
+                "explanation": "Spot on! `9 - 2` is `7`, and Python saves `7` back into `gems`."
+              }
+            ],
+            "correctChoiceId": "d"
+          }
         },
         {
           "id": "trial-02-06",
@@ -1319,8 +1348,8 @@
           "id": "trial-03-02",
           "trialType": "fix_bug",
           "title": "The Broken Magma Alarm",
-          "storyPrompt": "Lord Null messed with Cinder Cavern's magma alarm! Pressing Run gives an error instead of setting the Boolean `alarm_on` to `True` and sounding the alert. Find the problem and fix it!",
-          "objective": "Fix the broken `if` statement so `alarm_on` becomes `True` and Python shouts `SHIELD UP!`.",
+          "storyPrompt": "Lord Null messed with Cinder Cavern's magma alarm! Pressing Run gives an error instead of sounding the alert. Find the problem and fix it!",
+          "objective": "Fix the broken `if` statement so Python shouts `SHIELD UP!`.",
           "concepts": [
             "variables",
             "comparisons",
@@ -1331,14 +1360,14 @@
           "unlockId": null,
           "bugSummary": "The magma alarm crashes with an error on the `if` line.",
           "starterCode": {
-            "explorer": "# Check the end of the if line!\nheat = 80\nalarm_on = False\nif heat > 50\n    alarm_on = True\n    shout(\"Shield up!\")\n",
-            "standard": "# Fix the broken if line so the alarm fires\nheat = 80\nalarm_on = False\nif heat > 50\n    alarm_on = True\n    shout(\"Shield up!\")\n",
-            "challenge": "heat = 80\nalarm_on = False\nif heat > 50\n    alarm_on = True\n    shout(\"Shield up!\")\n"
+            "explorer": "# Check the end of the if line!\nheat = 80\nif heat > 50\n    shout(\"Shield up!\")\n",
+            "standard": "# Fix the broken if line so the alarm fires\nheat = 80\nif heat > 50\n    shout(\"Shield up!\")\n",
+            "challenge": "heat = 80\nif heat > 50\n    shout(\"Shield up!\")\n"
           },
-          "referenceSolution": "heat = 80\nalarm_on = False\nif heat > 50:\n    alarm_on = True\n    shout(\"Shield up!\")\n",
-          "testCode": "assert alarm_on is True, f\"Expected alarm_on is True, got {alarm_on!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call shout(...).\"\nif _norm(_got) != _norm('SHIELD UP!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('SHIELD UP!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'SHIELD UP!', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "heat = 80\nif heat > 50:\n    shout(\"Shield up!\")\n",
+          "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call shout(...).\"\nif _norm(_got) != _norm('SHIELD UP!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('SHIELD UP!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'SHIELD UP!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
-            "tier1_nudge": "Pip taps line 3: \"Every `if` line in Python must end with a colon `:`!\"",
+            "tier1_nudge": "Pip taps line 2: \"Every `if` line in Python must end with a colon `:`!\"",
             "tier2_pattern": "if <condition>:\n    <indented action>",
             "tier3_walkthrough": "Add `:` right after `50` so the line reads:\nif heat > 50:"
           },
@@ -1346,7 +1375,6 @@
           "requiredConstructs": [
             "if",
             "compare",
-            "bool",
             "call:shout"
           ],
           "variants": [
@@ -1354,10 +1382,7 @@
               "overrides": {
                 "heat": 30
               },
-              "expectOutput": "",
-              "expectVars": {
-                "alarm_on": false
-              }
+              "expectOutput": ""
             }
           ],
           "introChoice": {
@@ -2001,8 +2026,8 @@
             },
             {
               "id": "b",
-              "label": "CHILLY",
-              "explanation": "Nailed it! `20 <= 0` is `False`, so Python checks `elif temp <= 25`. That's `True`, so Python says `CHILLY` and skips `else`."
+              "label": "FROZEN, CHILLY, and WARM",
+              "explanation": "Good guess, but Python only runs one branch in an `if / elif / else` chain: the very first one that is `True`."
             },
             {
               "id": "c",
@@ -2011,15 +2036,15 @@
             },
             {
               "id": "d",
-              "label": "FROZEN, CHILLY, and WARM",
-              "explanation": "Good guess, but Python only runs one branch in an `if / elif / else` chain: the very first one that is `True`."
+              "label": "CHILLY",
+              "explanation": "Nailed it! `20 <= 0` is `False`, so Python checks `elif temp <= 25`. That's `True`, so Python says `CHILLY` and skips `else`."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip shivers: \"Check each branch from the top. Is `20 <= 0` True? What about `20 <= 25`?\"",
             "tier2_pattern": "Python runs only the first branch whose check is `True`, then skips every branch below it, including `else`.",
-            "tier3_walkthrough": "Tap Option B (`CHILLY`). `20 <= 0` is `False`, but `20 <= 25` is `True`, so Python says `CHILLY` and skips `else`."
+            "tier3_walkthrough": "Tap Option D (`CHILLY`). `20 <= 0` is `False`, but `20 <= 25` is `True`, so Python says `CHILLY` and skips `else`."
           },
           "difficultyOverride": null
         },
@@ -2565,8 +2590,8 @@
             },
             {
               "id": "b",
-              "label": "False",
-              "explanation": "Spot on! One side is `False`, so `and` makes the whole check `False`."
+              "label": "An error",
+              "explanation": "Joining two `True`/`False` values with `and` works fine in Python."
             },
             {
               "id": "c",
@@ -2575,15 +2600,15 @@
             },
             {
               "id": "d",
-              "label": "An error",
-              "explanation": "Joining two `True`/`False` values with `and` works fine in Python."
+              "label": "False",
+              "explanation": "Spot on! One side is `False`, so `and` makes the whole check `False`."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip holds up a key and an unlit torch: \"Look at both sides of `and`. Is each one `True`?\"",
-            "tier2_pattern": "`and` is `True` only when both sides are `True`. If either side is `False`, the answer is `False`.",
-            "tier3_walkthrough": "Tap Option B (`False`). `has_torch` is `False`, so `has_key and has_torch` is `False`."
+            "tier2_pattern": "`and` is `True` only when both sides are `True`. If either side is `False`, the whole check is `False`.",
+            "tier3_walkthrough": "Tap Option D (`False`). `has_torch` is `False`, so `has_key and has_torch` is `False`."
           },
           "difficultyOverride": null
         },
@@ -3186,13 +3211,13 @@
           "choices": [
             {
               "id": "a",
-              "label": "DANGER",
-              "explanation": "Check the math: `12 * 3 = 36`, and `60 - 36 = 24`. Is `24 < 15`? Nope!"
+              "label": "CAUTION",
+              "explanation": "Spot on! `60 - 36 = 24`. `24 < 15` is `False`, so Python checks `elif 24 < 30`. That's `True`, so it says `CAUTION`."
             },
             {
               "id": "b",
-              "label": "CAUTION",
-              "explanation": "Spot on! `60 - 36 = 24`. `24 < 15` is `False`, so Python checks `elif 24 < 30`. That's `True`, so it says `CAUTION`."
+              "label": "DANGER",
+              "explanation": "Check the math: `12 * 3 = 36`, and `60 - 36 = 24`. Is `24 < 15`? Nope!"
             },
             {
               "id": "c",
@@ -3205,11 +3230,11 @@
               "explanation": "Each `say(...)` outputs an alert word (`DANGER`, `CAUTION`, or `SAFE`), not the number `24`."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "a",
           "hints": {
             "tier1_nudge": "Pip counts bubbles: \"Work out the multiplication inside the parentheses first, then subtract that from the starting air.\"",
             "tier2_pattern": "Work out the math first, then read the branches top to bottom and stop at the first `True` one.",
-            "tier3_walkthrough": "Tap Option B (`CAUTION`). The air works out to 24, which fails `< 15` but passes `< 30`."
+            "tier3_walkthrough": "Tap Option A (`CAUTION`). The air works out to 24, which fails `< 15` but passes `< 30`."
           },
           "difficultyOverride": null
         },
@@ -3822,8 +3847,8 @@
             },
             {
               "id": "b",
-              "label": "4 times",
-              "explanation": "Spot on! `WIND` has 4 letters: W, I, N, D. The loop runs once for each one."
+              "label": "5 times",
+              "explanation": "Count the letters again: W, I, N, D. That's 4 turns."
             },
             {
               "id": "c",
@@ -3832,15 +3857,15 @@
             },
             {
               "id": "d",
-              "label": "5 times",
-              "explanation": "Count the letters again: W, I, N, D. That's 4 turns."
+              "label": "4 times",
+              "explanation": "Spot on! `WIND` has 4 letters: W, I, N, D. The loop runs once for each one."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip counts on his claws: \"The loop runs once for every letter in the word. How many letters does it have?\"",
             "tier2_pattern": "A `for` loop over a word runs one turn per letter, and each turn runs every indented line once.",
-            "tier3_walkthrough": "Tap Option B (4 times). `WIND` has 4 letters, so the loop runs 4 times."
+            "tier3_walkthrough": "Tap Option D (4 times). `WIND` has 4 letters, so the loop runs 4 times."
           },
           "difficultyOverride": null
         },
@@ -4217,7 +4242,7 @@
           "id": "trial-07-bonus",
           "trialType": "multiple_choice",
           "title": "Secret Rune: Gale's Backwards Riddle!",
-          "storyPrompt": "A secret rune spins in the wind above the keep! The code starts `word` as empty text: `\"\"` is a pair of quotes with nothing inside. Trace the loop one turn at a time and watch which side each new letter is glued onto.",
+          "storyPrompt": "A secret rune spins in the wind above the keep! Trace the loop one turn at a time and watch which side each new letter is glued onto.",
           "objective": "Predict what `say(word)` shows after the loop finishes.",
           "concepts": [
             "for_loops",
@@ -4226,34 +4251,34 @@
           ],
           "shardReward": 55,
           "unlockId": null,
-          "codeSnippet": "word = \"\"\nfor letter in \"SKY\":\n    word = letter + word\nsay(word)",
+          "codeSnippet": "word = \"!\"\nfor letter in \"SKY\":\n    word = letter + word\nsay(word)",
           "choices": [
             {
               "id": "a",
-              "label": "SKY",
-              "explanation": "Look at the order: `letter + word` puts the new letter in front each time."
+              "label": "YKS!",
+              "explanation": "Bullseye! Turn 1: `S` + `!` makes `S!`. Turn 2: `K` + `S!` makes `KS!`. Turn 3: `Y` + `KS!` makes `YKS!`."
             },
             {
               "id": "b",
-              "label": "YKS",
-              "explanation": "Bullseye! Turn 1: `S`. Turn 2: `K` + `S` makes `KS`. Turn 3: `Y` + `KS` makes `YKS`."
+              "label": "SKY!",
+              "explanation": "Look at the order: `letter + word` puts each new letter in front, so the word builds backwards."
             },
             {
               "id": "c",
-              "label": "S, K, Y on separate lines",
-              "explanation": "There is only one `say()`, and it sits after the loop, so it says once."
+              "label": "S!, K!, Y! on separate lines",
+              "explanation": "There is only one `say()`, and it sits after the loop, so it says one word at the end."
             },
             {
               "id": "d",
-              "label": "Nothing, the word is empty",
-              "explanation": "The loop adds a letter on every turn, so `word` is not empty by the end."
+              "label": "!",
+              "explanation": "The loop changes `word` on every turn, so it does not stay `!`."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "a",
           "hints": {
             "tier1_nudge": "Pip spins around: \"Write down what `word` holds after each turn. Which side does the new letter go on?\"",
-            "tier2_pattern": "`letter + word` glues the new letter onto the front of the old word. Start from `\"\"` and trace all 3 turns.",
-            "tier3_walkthrough": "Tap Option B (`YKS`). Each turn puts the new letter in front: `S`, then `KS`, then `YKS`."
+            "tier2_pattern": "`letter + word` glues the new letter onto the front of the old word. Start from `\"!\"` and trace all 3 turns.",
+            "tier3_walkthrough": "Tap Option A (`YKS!`). Each turn puts the new letter in front: `S!`, then `KS!`, then `YKS!`."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -4364,8 +4389,8 @@
             },
             {
               "id": "b",
-              "label": "3 times",
-              "explanation": "Spot on! The loop checks all 4 bits, and three of them are `\"1\"`, so `ON` shows up 3 times."
+              "label": "It says 1011",
+              "explanation": "The code says `ON`, not the bits themselves."
             },
             {
               "id": "c",
@@ -4374,15 +4399,15 @@
             },
             {
               "id": "d",
-              "label": "It says 1011",
-              "explanation": "The code says `ON`, not the bits themselves."
+              "label": "3 times",
+              "explanation": "Spot on! The loop checks all 4 bits, and three of them are `\"1\"`, so `ON` shows up 3 times."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip blinks like a light: \"Go through the bits one at a time. Which ones pass the `if` check?\"",
             "tier2_pattern": "The `if` runs once per bit, and only bits equal to `\"1\"` reach the indented `say`.",
-            "tier3_walkthrough": "Tap Option B (3 times). Three of the four bits are `\"1\"`."
+            "tier3_walkthrough": "Tap Option D (3 times). Three of the four bits are `\"1\"`."
           },
           "difficultyOverride": null
         },
@@ -4516,7 +4541,36 @@
                 "password": "H*I*"
               }
             }
-          ]
+          ],
+          "introChoice": {
+            "title": "Starting With Empty Text",
+            "prompt": "`\"\"` is a pair of quotes with nothing inside. It is empty text: a string with no letters in it yet. It makes a good starting point when you want to build a word one piece at a time.",
+            "question": "What does `say(word)` display below?",
+            "codeSnippet": "word = \"\"\nword = word + \"Hi\"\nsay(word)",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Nothing, the box is empty",
+                "explanation": "Line 2 glues `Hi` onto the empty text, so `word` now holds `Hi`."
+              },
+              {
+                "id": "b",
+                "label": "\"\"Hi",
+                "explanation": "The empty quotes hold nothing, so they add nothing to the word."
+              },
+              {
+                "id": "c",
+                "label": "Hi",
+                "explanation": "Spot on! Empty text plus `Hi` is just `Hi`."
+              },
+              {
+                "id": "d",
+                "label": "An error",
+                "explanation": "Empty text is fine in Python. It is a string with no letters in it."
+              }
+            ],
+            "correctChoiceId": "c"
+          }
         },
         {
           "id": "trial-08-03",
