@@ -1,4 +1,10 @@
 // Modular Sprite & Tileset Renderer matching assets/sprites/manifest.json & assets/tilesets/manifest.json
+import {
+  drawHero3DPortrait as drawHero32Portrait,
+  drawPip3DPortrait as drawPip32Portrait,
+  drawNpc3DPortrait as drawNpc32Portrait,
+  drawHeroAndPip3DPreview as drawHeroAndPip32Preview,
+} from './renderer3d.js?v=20261128b';
 
 import {
   drawHero3DPortrait,
@@ -53,7 +59,7 @@ export class SpriteManager {
   getTilesetImage(eraKey = '8bit') {
     const key = this.normalizeEra(eraKey);
     const era = this.tilesetManifest.eras[key] || this.tilesetManifest.eras['8bit'];
-    const entry = this.loadImage(`/assets/tilesets/${era.tilesetImage}?v=20261127z`);
+    const entry = this.loadImage(`/assets/tilesets/${era.tilesetImage}?v=20261128a`);
     return entry.loaded ? entry.img : null;
   }
 
@@ -150,6 +156,10 @@ export class SpriteManager {
     if (eraKey === '64bit' && drawHero3DPortrait(ctx, appearance, direction, frameIndex, dx, dy, dw, dh)) {
       return;
     }
+    if (eraKey === '32bit' || eraKey === '64bit') {
+      drawHero32Portrait(ctx, appearance, direction, frameIndex, dx, dy, dw, dh);
+      return;
+    }
     const spec = this.getEraSpec(eraKey);
     const row = DIRECTION_ROWS[direction] ?? 0;
     const col = ((frameIndex % spec.heroFramesPerDirection) + spec.heroFramesPerDirection) % spec.heroFramesPerDirection;
@@ -179,6 +189,10 @@ export class SpriteManager {
     if (eraKey === '64bit' && drawPip3DPortrait(ctx, appearance, direction, frameIndex, dx, dy, dw, dh)) {
       return;
     }
+    if (eraKey === '32bit' || eraKey === '64bit') {
+      drawPip32Portrait(ctx, appearance, direction, frameIndex, dx, dy, dw, dh);
+      return;
+    }
     const key = this.normalizeEra(eraKey);
     const spec = this.getEraSpec(key);
     const row = DIRECTION_ROWS[direction] ?? 0;
@@ -204,6 +218,23 @@ export class SpriteManager {
     }
   }
 
+  hasTile(tileId, eraKey = '8bit') {
+    if (!tileId) return false;
+    const key = this.normalizeEra(eraKey);
+    const era = this.tilesetManifest.eras[key] || this.tilesetManifest.eras['8bit'];
+    return Boolean(era.tiles && era.tiles[tileId]);
+  }
+
+  getTileVariantId(tileId, eraKey, x, y) {
+    if (!tileId || this.normalizeEra(eraKey) === '8bit') return tileId;
+    const era = this.tilesetManifest.eras['16bit'];
+    const group = era?.variants?.[tileId];
+    if (!Array.isArray(group) || group.length < 4) return tileId;
+    // Map (x, y) onto the 2x2 seamless 64x64 world-space macro-tile
+    const idx = ((y & 1) << 1) | (x & 1);
+    return group[idx] || tileId;
+  }
+
   /**
    * Draws a map tile from meadow_ruins tileset.
    */
@@ -221,11 +252,21 @@ export class SpriteManager {
   }
 
   /**
-   * Draws an NPC or Dragon sprite from npcs_and_dragons sheet.
+   * Draws an NPC or Dragon sprite from npcs_and_dragons sheet (or 3D low-poly model in 32-bit/64-bit).
    */
-  drawNpc(ctx, npcKey, eraKey, dx, dy, dw, dh, direction = null) {
+  drawNpc(ctx, npcKey, eraKey, dx, dy, dw, dh, directionOrOpts = null) {
     if (!npcKey) return false;
+    const direction = typeof directionOrOpts === 'string'
+      ? directionOrOpts
+      : (directionOrOpts?.direction || null);
     if (eraKey === '64bit' && drawNpc3DPortrait(ctx, npcKey, direction, dx, dy, dw, dh)) {
+      return true;
+    }
+    if (eraKey === '32bit' || eraKey === '64bit') {
+      const opts = typeof directionOrOpts === 'object' && directionOrOpts !== null
+        ? directionOrOpts
+        : (direction ? { direction } : {});
+      drawNpc32Portrait(ctx, npcKey, dx, dy, dw, dh, undefined, opts);
       return true;
     }
     const key = this.normalizeEra(eraKey);
@@ -286,6 +327,10 @@ export class SpriteManager {
    */
   drawHeroAndPipPreview(canvas, appearance, eraKey = '8bit', direction = 'down', frameIndex = 0) {
     if (!canvas) return;
+    if (eraKey === '32bit') {
+      drawHeroAndPip32Preview(canvas, appearance, eraKey, direction, frameIndex);
+      return;
+    }
     const ctx = canvas.getContext('2d');
     const w = canvas.width;
     const h = canvas.height;

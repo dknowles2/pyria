@@ -1,12 +1,6 @@
 ---
 trigger: glob
-globs:
-  - "content/eras/*.json"
-  - "content/schema.json"
-  - "content/game.json"
-  - "content/maps/*.json"
-  - "web/js/*.js"
-  - "web/index.html"
+globs: "**/content/eras/*.json, **/content/schema.json, **/content/game.json, **/content/maps/*.json, **/web/js/*.js, **/web/index.html"
 description: Pedagogical and authoring rules for creating or editing Pyria lessons and trials
 ---
 
