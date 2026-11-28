@@ -192,11 +192,11 @@
     {"id": "bonus-realm-16-08-chronometer", "type": "bonus_trial", "x": 19, "y": 43, "label": "Secret Rune: Aether's Act II Riddle!", "refId": "trial-16-08-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-16-08-chronometer-a", "type": "easter_egg", "x": 57, "y": 43, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Grand Chronometer Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Grand Chronometer?!'", "shardReward": 20},
     {"id": "egg-realm-16-08-chronometer-b", "type": "easter_egg", "x": 5, "y": 26, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Grand Chronometer Bit!", "message": "Pip dances around a crystal humming with Aether magic!", "shardReward": 20},
-    {"id": "rune-16-08-r1", "type": "skill_rune", "x": 55, "y": 37, "label": "trial-16-08-r1", "refId": "trial-16-08-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-08-02"},
-    {"id": "rune-16-08-r2", "type": "skill_rune", "x": 51, "y": 26, "label": "trial-16-08-r2", "refId": "trial-16-08-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-08-02b"},
-    {"id": "rune-16-08-r3", "type": "skill_rune", "x": 51, "y": 16, "label": "trial-16-08-r3", "refId": "trial-16-08-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-08-03"},
-    {"id": "rune-16-08-r4", "type": "skill_rune", "x": 37, "y": 8, "label": "trial-16-08-r4", "refId": "trial-16-08-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-08-03b"},
-    {"id": "rune-16-08-r5", "type": "skill_rune", "x": 27, "y": 5, "label": "trial-16-08-r5", "refId": "trial-16-08-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-08-04"},
-    {"id": "rune-16-08-r6", "type": "skill_rune", "x": 18, "y": 25, "label": "trial-16-08-r6", "refId": "trial-16-08-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-08-05"}
+    {"id": "rune-16-08-r1", "type": "skill_rune", "x": 55, "y": 37, "label": "Skill Rune: The Slow Clock Hand", "refId": "trial-16-08-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-08-02"},
+    {"id": "rune-16-08-r2", "type": "skill_rune", "x": 51, "y": 26, "label": "Skill Rune: Warm the Clock Oil", "refId": "trial-16-08-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-08-02b"},
+    {"id": "rune-16-08-r3", "type": "skill_rune", "x": 51, "y": 16, "label": "Skill Rune: Double the Double", "refId": "trial-16-08-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-08-03"},
+    {"id": "rune-16-08-r4", "type": "skill_rune", "x": 37, "y": 8, "label": "Skill Rune: The Missing Alarm", "refId": "trial-16-08-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-08-03b"},
+    {"id": "rune-16-08-r5", "type": "skill_rune", "x": 27, "y": 5, "label": "Skill Rune: Not On the Guest List", "refId": "trial-16-08-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-08-04"},
+    {"id": "rune-16-08-r6", "type": "skill_rune", "x": 18, "y": 25, "label": "Skill Rune: Ring at Noon", "refId": "trial-16-08-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-08-05"}
   ]
 }

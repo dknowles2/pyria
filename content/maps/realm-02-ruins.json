@@ -191,11 +191,11 @@
     {"id": "bonus-trial-02", "type": "bonus_trial", "x": 18, "y": 44, "label": "Secret Rune: The Hidden Torch Count", "refId": "trial-02-bonus", "spriteKey": "torch"},
     {"id": "egg-02-a", "type": "easter_egg", "x": 24, "y": 44, "label": "Floating Invisible Stair", "refId": null, "spriteKey": "statue", "title": "Obby Checkpoint #99", "message": "A tiny Roblox-style glowing neon pad beeps under your boots: 'CHECKPOINT REACHED! Warning: lava bricks ahead in Realm 3, no jumping over them!'", "shardReward": 15},
     {"id": "egg-02-b", "type": "easter_egg", "x": 2, "y": 14, "label": "Carved Wing Print", "refId": null, "spriteKey": "torch", "title": "Night Fury Claw Marks", "message": "Sleek black dragon scales shimmer on the mossy stone! Pip whispers: 'Whoa... I think a Night Fury stopped by here for fish snacks!'", "shardReward": 15},
-    {"id": "rune-02-r1", "type": "skill_rune", "x": 41, "y": 32, "label": "trial-02-r1", "refId": "trial-02-r1", "spriteKey": "statue", "requiredTrialId": "trial-02-02"},
-    {"id": "rune-02-r2", "type": "skill_rune", "x": 51, "y": 31, "label": "trial-02-r2", "refId": "trial-02-r2", "spriteKey": "statue", "requiredTrialId": "trial-02-02c"},
-    {"id": "rune-02-r3", "type": "skill_rune", "x": 50, "y": 26, "label": "trial-02-r3", "refId": "trial-02-r3", "spriteKey": "statue", "requiredTrialId": "trial-02-02d"},
-    {"id": "rune-02-r4", "type": "skill_rune", "x": 40, "y": 24, "label": "trial-02-r4", "refId": "trial-02-r4", "spriteKey": "statue", "requiredTrialId": "trial-02-03b"},
-    {"id": "rune-02-r5", "type": "skill_rune", "x": 36, "y": 15, "label": "trial-02-r5", "refId": "trial-02-r5", "spriteKey": "statue", "requiredTrialId": "trial-02-04"},
-    {"id": "rune-02-r6", "type": "skill_rune", "x": 15, "y": 15, "label": "trial-02-r6", "refId": "trial-02-r6", "spriteKey": "statue", "requiredTrialId": "trial-02-05"}
+    {"id": "rune-02-r1", "type": "skill_rune", "x": 41, "y": 32, "label": "Skill Rune: The Mixed-Up Moss Counter", "refId": "trial-02-r1", "spriteKey": "statue", "requiredTrialId": "trial-02-02"},
+    {"id": "rune-02-r2", "type": "skill_rune", "x": 51, "y": 31, "label": "Skill Rune: Pebble's Lost Snack", "refId": "trial-02-r2", "spriteKey": "statue", "requiredTrialId": "trial-02-02c"},
+    {"id": "rune-02-r3", "type": "skill_rune", "x": 50, "y": 26, "label": "Skill Rune: Name the Old Statue", "refId": "trial-02-r3", "spriteKey": "statue", "requiredTrialId": "trial-02-02d"},
+    {"id": "rune-02-r4", "type": "skill_rune", "x": 40, "y": 24, "label": "Skill Rune: Count the Mushrooms", "refId": "trial-02-r4", "spriteKey": "statue", "requiredTrialId": "trial-02-03b"},
+    {"id": "rune-02-r5", "type": "skill_rune", "x": 36, "y": 15, "label": "Skill Rune: Vines on the Pillars", "refId": "trial-02-r5", "spriteKey": "statue", "requiredTrialId": "trial-02-04"},
+    {"id": "rune-02-r6", "type": "skill_rune", "x": 15, "y": 15, "label": "Skill Rune: Bram Buys a Hammer", "refId": "trial-02-r6", "spriteKey": "statue", "requiredTrialId": "trial-02-05"}
   ]
 }

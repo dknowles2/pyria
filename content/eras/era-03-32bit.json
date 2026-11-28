@@ -468,6 +468,330 @@
             "equipLayer": "tunic",
             "equipKey": "violet"
           }
+        },
+        {
+          "id": "trial-32-01-r1",
+          "trialType": "code",
+          "title": "Skill Rune: Split the Camp Spot",
+          "storyPrompt": "Terracrest found a good camp spot on the hill, saved as the tuple `camp`. Split its three numbers into `x`, `y`, and `z` in one line, just like before.",
+          "objective": "Split `camp` into `x`, `y`, and `z`, then print `y`.",
+          "concepts": [
+            "tuples",
+            "coords_3d"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-01-01",
+          "starterCode": {
+            "explorer": "camp = (6, 2, 8)\n???, ???, ??? = camp\nprint(y)\n",
+            "standard": "camp = (6, 2, 8)\n",
+            "challenge": ""
+          },
+          "referenceSolution": "camp = (6, 2, 8)\nx, y, z = camp\nprint(y)\n",
+          "testCode": "assert (x, y, z) == (6, 2, 8), 'Split `camp` into x, y, and z, in that order.'\n_exp = '2'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip counts the slots: 'Put three names on the left of `=` and `camp` on the right. The middle name gets the middle number.'",
+            "tier2_pattern": "<first>, <second>, <third> = camp\nprint(<second>)",
+            "tier3_walkthrough": "Write:\nx, y, z = camp\nprint(y)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "tuple",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "camp": [
+                  1,
+                  5,
+                  9
+                ]
+              },
+              "expectOutput": "5",
+              "expectVars": {
+                "y": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-01-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Flag Reader Jams",
+          "storyPrompt": "Bram's flag reader on the windy ridge crashes with a `ValueError`. The tuple `flag` holds three numbers, but the line that splits it asks for four.",
+          "objective": "Fix the splitting line so `x`, `y`, and `z` each get one value from `flag`, then print `x` (`2`).",
+          "concepts": [
+            "tuples",
+            "coords_3d"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-01-02",
+          "bugSummary": "Splitting `flag` causes a `ValueError` because there are four names for only three numbers.",
+          "starterCode": {
+            "explorer": "# Count the names and the numbers on line 2\nflag = (2, 9, 4)\nx, y, z, h = flag\nprint(x)\n",
+            "standard": "flag = (2, 9, 4)\nx, y, z, h = flag\nprint(x)\n",
+            "challenge": "flag = (2, 9, 4)\nx, y, z, h = flag\nprint(x)\n"
+          },
+          "referenceSolution": "flag = (2, 9, 4)\nx, y, z = flag\nprint(x)\n",
+          "testCode": "assert (x, y, z) == (2, 9, 4), 'x, y, and z should hold 2, 9, and 4.'\n_exp = '2'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip counts names against numbers: 'The left side of `=` needs exactly one name for each number in the tuple. Count both sides.'",
+            "tier2_pattern": "<a>, <b>, <c> = flag\nprint(<a>)",
+            "tier3_walkthrough": "Change line 2 to:\nx, y, z = flag"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "tuple"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "flag": [
+                  7,
+                  1,
+                  1
+                ]
+              },
+              "expectOutput": "7"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-01-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Drop the Stone Block",
+          "storyPrompt": "Terracrest drops a stone block down the cliff. A tuple is locked, so you cannot change `block` itself. Split it up and build a new tuple that is 3 steps lower.",
+          "objective": "Split `block` into `x`, `y`, and `z`, create the variable `dropped` holding the tuple `(x, y, z - 3)`, and print `dropped`.",
+          "concepts": [
+            "tuples",
+            "coords_3d"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-01-03",
+          "starterCode": {
+            "explorer": "block = (5, 2, 7)\nx, y, z = block\ndropped = (x, y, ???)\nprint(dropped)\n",
+            "standard": "block = (5, 2, 7)\n",
+            "challenge": ""
+          },
+          "referenceSolution": "block = (5, 2, 7)\nx, y, z = block\ndropped = (x, y, z - 3)\nprint(dropped)\n",
+          "testCode": "assert dropped == (5, 2, 4), f'dropped should be (5, 2, 4), got {dropped!r}'\n_exp = '(5, 2, 4)'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip points at the height: 'Split `block` first, then make a brand-new tuple. Keep `x` and `y` the same and take 3 away from `z`.'",
+            "tier2_pattern": "x, y, z = block\ndropped = (x, y, z <sign> <amount>)\nprint(dropped)",
+            "tier3_walkthrough": "Write:\nx, y, z = block\ndropped = (x, y, z - 3)\nprint(dropped)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "tuple",
+            "math_op"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "block": [
+                  1,
+                  1,
+                  10
+                ]
+              },
+              "expectOutput": "(1, 1, 7)",
+              "testCode": "assert dropped == (1, 1, 7)"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-01-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Number the Path Stones",
+          "storyPrompt": "Pip wants to number the stepping stones on the mountain path. `enumerate()` hands you each stone along with its position number, starting at `0`.",
+          "objective": "Loop over `stones` with `enumerate()`, splitting each pair into `idx` and `stone`, and print `idx` and `stone` on each turn.",
+          "concepts": [
+            "tuples",
+            "for_loops"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-01-03b",
+          "starterCode": {
+            "explorer": "stones = [\"moss\", \"rock\", \"sand\"]\nfor idx, stone in ???(stones):\n    print(idx, stone)\n",
+            "standard": "stones = [\"moss\", \"rock\", \"sand\"]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "stones = [\"moss\", \"rock\", \"sand\"]\nfor idx, stone in enumerate(stones):\n    print(idx, stone)\n",
+          "testCode": "_lines = [l.strip() for l in OUTPUT.strip().splitlines() if l.strip()]\nassert _lines == ['0 moss', '1 rock', '2 sand'], f\"Expected ['0 moss', '1 rock', '2 sand'], got {_lines!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip lines up the stones: 'Wrap `stones` in `enumerate(...)` in the `for` line, and give the loop two names: one for the position and one for the stone.'",
+            "tier2_pattern": "for <idx>, <stone> in enumerate(<list>):\n    print(<idx>, <stone>)",
+            "tier3_walkthrough": "Write:\nfor idx, stone in enumerate(stones):\n    print(idx, stone)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:enumerate",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "stones": [
+                  "ice"
+                ]
+              },
+              "expectOutput": "0 ice"
+            },
+            {
+              "overrides": {
+                "stones": [
+                  "clay",
+                  "mud"
+                ]
+              },
+              "expectOutput": "0 clay\n1 mud"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-01-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Find the Lowest Landing",
+          "storyPrompt": "Terracrest needs a low, soft spot to land. Use `enumerate()` to check each height in `drops`, and remember the lowest one and where it is.",
+          "objective": "Loop over `drops` with `enumerate()`, splitting each pair into `idx` and `h`. If `h` is less than `low_h`, update `low_h` to `h` and `low_idx` to `idx`. After the loop, print `low_idx`.",
+          "concepts": [
+            "tuples",
+            "for_loops",
+            "conditionals_if"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-01-04",
+          "starterCode": {
+            "explorer": "drops = [7, 3, 5]\nlow_idx = 0\nlow_h = 99\nfor idx, h in enumerate(drops):\n    if h ??? low_h:\n        low_h = h\n        low_idx = idx\nprint(low_idx)\n",
+            "standard": "drops = [7, 3, 5]\nlow_idx = 0\nlow_h = 99\n",
+            "challenge": ""
+          },
+          "referenceSolution": "drops = [7, 3, 5]\nlow_idx = 0\nlow_h = 99\nfor idx, h in enumerate(drops):\n    if h < low_h:\n        low_h = h\n        low_idx = idx\nprint(low_idx)\n",
+          "testCode": "assert low_h == 3, f'low_h should end as 3, got {low_h!r}'\nassert low_idx == 1, f'low_idx should end as 1, got {low_idx!r}'\n_exp = '1'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip checks each landing: 'Inside the loop, use `<` to see if this height is lower than the lowest one so far. If it is, save both the height and its position.'",
+            "tier2_pattern": "for idx, h in enumerate(drops):\n    if h < <lowest_so_far>:\n        low_h = <height>\n        low_idx = <position>\nprint(low_idx)",
+            "tier3_walkthrough": "Write:\nfor idx, h in enumerate(drops):\n    if h < low_h:\n        low_h = h\n        low_idx = idx\nprint(low_idx)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "if",
+            "call:enumerate"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "drops": [
+                  9,
+                  8,
+                  2,
+                  4
+                ]
+              },
+              "expectOutput": "2",
+              "expectVars": {
+                "low_idx": 2,
+                "low_h": 2
+              }
+            },
+            {
+              "overrides": {
+                "drops": [
+                  1,
+                  6
+                ]
+              },
+              "expectOutput": "0",
+              "expectVars": {
+                "low_idx": 0,
+                "low_h": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-01-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Count the Tall Cliffs",
+          "storyPrompt": "Strong winds hit the highest cliffs. Each cliff in `cliffs` is a 3D tuple `(x, y, z)`. Split all three numbers right in the `for` line and count the tall ones.",
+          "objective": "Loop through `cliffs` by splitting each one into `x`, `y`, and `z`. If `z` is at least `6`, add `1` to `tall`. After the loop, print `tall`.",
+          "concepts": [
+            "tuples",
+            "coords_3d",
+            "for_loops",
+            "conditionals_if"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-01-05",
+          "starterCode": {
+            "explorer": "cliffs = [(1, 0, 7), (2, 3, 2), (4, 1, 9)]\ntall = 0\nfor x, y, z in cliffs:\n    if z >= ???:\n        tall += 1\nprint(tall)\n",
+            "standard": "cliffs = [(1, 0, 7), (2, 3, 2), (4, 1, 9)]\ntall = 0\n",
+            "challenge": ""
+          },
+          "referenceSolution": "cliffs = [(1, 0, 7), (2, 3, 2), (4, 1, 9)]\ntall = 0\nfor x, y, z in cliffs:\n    if z >= 6:\n        tall += 1\nprint(tall)\n",
+          "testCode": "assert tall == 2, f'tall should end as 2, got {tall!r}'\n_exp = '2'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip watches the heights: 'Put `x, y, z` right after `for` so each cliff splits apart. Then use `>=` on `z` and add one to `tall` when it is high enough.'",
+            "tier2_pattern": "for x, y, z in <list>:\n    if z >= <limit>:\n        <counter> += 1\nprint(<counter>)",
+            "tier3_walkthrough": "Write:\nfor x, y, z in cliffs:\n    if z >= 6:\n        tall += 1\nprint(tall)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "if",
+            "aug_assign",
+            "tuple"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "cliffs": [
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "expectOutput": "0",
+              "expectVars": {
+                "tall": 0
+              }
+            },
+            {
+              "overrides": {
+                "cliffs": [
+                  [
+                    1,
+                    1,
+                    6
+                  ],
+                  [
+                    2,
+                    2,
+                    8
+                  ],
+                  [
+                    3,
+                    3,
+                    6
+                  ]
+                ]
+              },
+              "expectOutput": "3",
+              "expectVars": {
+                "tall": 3
+              }
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -518,7 +842,8 @@
             "text": "Yes! Terracrest is free! Head through the portal to Sky-Forge Foundry!"
           }
         ]
-      }
+      },
+      "skillRunesRequired": 2
     },
     {
       "id": "realm-32-02-foundry",
@@ -1071,6 +1396,312 @@
             "equipLayer": "tunic",
             "equipKey": "amber"
           }
+        },
+        {
+          "id": "trial-32-02-r1",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Coal Cart Mix-Up",
+          "storyPrompt": "Bram wrote a one-line list builder to triple the heat of each coal, but he put its pieces in the wrong order. Now Python cannot run it.",
+          "objective": "Fix the one-line list builder so `heat` becomes `[3, 12, 6]`, then print `heat`.",
+          "concepts": [
+            "list_comprehensions"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-02-02",
+          "bugSummary": "The `for` part comes before the math in the one-line list builder, but the math must come first.",
+          "starterCode": {
+            "explorer": "# The math part should come first\ncoals = [1, 4, 2]\nheat = [for c in coals c * 3]\nprint(heat)\n",
+            "standard": "coals = [1, 4, 2]\nheat = [for c in coals c * 3]\nprint(heat)\n",
+            "challenge": "coals = [1, 4, 2]\nheat = [for c in coals c * 3]\nprint(heat)\n"
+          },
+          "referenceSolution": "coals = [1, 4, 2]\nheat = [c * 3 for c in coals]\nprint(heat)\n",
+          "testCode": "assert heat == [3, 12, 6], f'heat should be [3, 12, 6], got {heat!r}'\n_exp = '[3, 12, 6]'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip reads the line aloud: 'A list builder says the math first, then which list to walk through. One part of Bram's line is in the wrong spot.'",
+            "tier2_pattern": "[<math> for <item> in <list>]",
+            "tier3_walkthrough": "Change line 2 to:\nheat = [c * 3 for c in coals]"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "list_comp"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "coals": [
+                  5
+                ]
+              },
+              "expectOutput": "[15]",
+              "expectVars": {
+                "heat": [
+                  15
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-02-r2",
+          "trialType": "code",
+          "title": "Skill Rune: Heat Every Rivet",
+          "storyPrompt": "Anvilwing warms each rivet by 10 degrees before it goes into the forge. Build the new list in one short line.",
+          "objective": "Create the variable `hot_rivets` using a one-line list builder that adds `10` to each number in `rivets`, then print `hot_rivets`.",
+          "concepts": [
+            "list_comprehensions"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-02-02b",
+          "starterCode": {
+            "explorer": "rivets = [3, 5, 8]\nhot_rivets = [r + ??? for r in rivets]\nprint(hot_rivets)\n",
+            "standard": "rivets = [3, 5, 8]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "rivets = [3, 5, 8]\nhot_rivets = [r + 10 for r in rivets]\nprint(hot_rivets)\n",
+          "testCode": "assert hot_rivets == [13, 15, 18], f'hot_rivets should be [13, 15, 18], got {hot_rivets!r}'\n_exp = '[13, 15, 18]'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip pictures the forge: 'Inside square brackets, write the math for one rivet first, then a `for` part that walks through `rivets`.'",
+            "tier2_pattern": "hot_rivets = [<item> + <amount> for <item> in rivets]\nprint(hot_rivets)",
+            "tier3_walkthrough": "Write:\nhot_rivets = [r + 10 for r in rivets]\nprint(hot_rivets)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "list_comp",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "rivets": [
+                  0,
+                  90
+                ]
+              },
+              "expectOutput": "[10, 100]",
+              "expectVars": {
+                "hot_rivets": [
+                  10,
+                  100
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-02-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Light Loads Only",
+          "storyPrompt": "The sky cart can only lift light crates. Add an `if` check at the end of a one-line list builder to keep only the crates that weigh `4` or less.",
+          "objective": "Using `crates`, create the variable `light` with a one-line list builder that keeps only numbers `<= 4`, then print `light`.",
+          "concepts": [
+            "list_comprehensions"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-02-03",
+          "starterCode": {
+            "explorer": "crates = [6, 2, 9, 4, 1]\nlight = [c for c in crates if c ??? 4]\nprint(light)\n",
+            "standard": "crates = [6, 2, 9, 4, 1]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "crates = [6, 2, 9, 4, 1]\nlight = [c for c in crates if c <= 4]\nprint(light)\n",
+          "testCode": "assert light == [2, 4, 1], f'light should be [2, 4, 1], got {light!r}'\n_exp = '[2, 4, 1]'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip weighs each crate: 'Write a list builder that keeps each crate as it is, then put an `if` check with `<=` at the very end.'",
+            "tier2_pattern": "light = [<item> for <item> in crates if <item> <= <limit>]\nprint(light)",
+            "tier3_walkthrough": "Write:\nlight = [c for c in crates if c <= 4]\nprint(light)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "list_comp",
+            "compare"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "crates": [
+                  5,
+                  3
+                ]
+              },
+              "expectOutput": "[3]",
+              "expectVars": {
+                "light": [
+                  3
+                ]
+              }
+            },
+            {
+              "overrides": {
+                "crates": [
+                  7,
+                  8
+                ]
+              },
+              "expectOutput": "[]",
+              "expectVars": {
+                "light": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-02-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Map the Anvil Floor",
+          "storyPrompt": "Anvilwing wants a floor map of `(x, y)` spots for her new anvils. Use two `for` parts inside one list builder, with `range(width)` for `x` and `range(depth)` for `y`.",
+          "objective": "Create the variable `tiles` holding every `(x, y)` tuple for `x` in `range(width)` and `y` in `range(depth)` using a one-line list builder, then print `len(tiles)`.",
+          "concepts": [
+            "list_comprehensions",
+            "tuples",
+            "range_function"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-02-04",
+          "starterCode": {
+            "explorer": "width = 3\ndepth = 2\ntiles = [(x, y) for x in range(???) for y in range(???)]\nprint(len(tiles))\n",
+            "standard": "width = 3\ndepth = 2\n",
+            "challenge": ""
+          },
+          "referenceSolution": "width = 3\ndepth = 2\ntiles = [(x, y) for x in range(width) for y in range(depth)]\nprint(len(tiles))\n",
+          "testCode": "assert tiles == [(0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1)], f'Put the x part first and the y part second. Got {tiles!r}'\n_exp = '6'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip sketches the floor: 'Write `(x, y)` first, then one `for` part for `x` and a second `for` part for `y`, each using `range(...)`.'",
+            "tier2_pattern": "tiles = [(x, y) for x in range(<across>) for y in range(<down>)]\nprint(len(tiles))",
+            "tier3_walkthrough": "Write:\ntiles = [(x, y) for x in range(width) for y in range(depth)]\nprint(len(tiles))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "list_comp",
+            "tuple",
+            "call:range",
+            "call:len"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "width": 4,
+                "depth": 4
+              },
+              "expectOutput": "16",
+              "testCode": "assert len(tiles) == 16 and (3, 3) in tiles"
+            },
+            {
+              "overrides": {
+                "width": 1,
+                "depth": 5
+              },
+              "expectOutput": "5",
+              "testCode": "assert tiles[-1] == (0, 4)"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-02-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Stamp the Sword Names",
+          "storyPrompt": "Each new sword gets its name stamped in capital letters with a `\"!\"` at the end. You can use `.upper()` and `+` right at the front of a one-line list builder.",
+          "objective": "Using `swords`, create the variable `stamped` with a one-line list builder that turns each name into uppercase with `.upper()` and adds `\"!\"` to the end, then print `stamped`.",
+          "concepts": [
+            "list_comprehensions",
+            "string_methods"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-02-05",
+          "starterCode": {
+            "explorer": "swords = [\"ember\", \"frost\"]\nstamped = [s.???() + \"!\" for s in swords]\nprint(stamped)\n",
+            "standard": "swords = [\"ember\", \"frost\"]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "swords = [\"ember\", \"frost\"]\nstamped = [s.upper() + \"!\" for s in swords]\nprint(stamped)\n",
+          "testCode": "assert stamped == ['EMBER!', 'FROST!'], f\"stamped should be ['EMBER!', 'FROST!'], got {stamped!r}\"\n_exp = \"['EMBER!', 'FROST!']\"\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip holds up the stamp: 'At the front of the list builder, use `.upper()` on each name, then join `\"!\"` onto the end with `+`.'",
+            "tier2_pattern": "stamped = [<name>.upper() + \"<mark>\" for <name> in swords]\nprint(stamped)",
+            "tier3_walkthrough": "Write:\nstamped = [s.upper() + \"!\" for s in swords]\nprint(stamped)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "list_comp",
+            "method_call:upper",
+            "str_concat"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "swords": [
+                  "dawn"
+                ]
+              },
+              "expectOutput": "['DAWN!']",
+              "expectVars": {
+                "stamped": [
+                  "DAWN!"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-02-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Weigh the Bolt Boxes",
+          "storyPrompt": "Every bolt weighs 5, and Bram wants the total weight of his bolt boxes. Put the list builder right inside `sum(...)` and leave out the square brackets.",
+          "objective": "Multiply each number in `boxes` by `5` inside `sum(...)` without square brackets, store the result in `weight`, then print `weight`.",
+          "concepts": [
+            "basic_math",
+            "generator_expressions"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-02-05b",
+          "starterCode": {
+            "explorer": "boxes = [2, 4, 3]\nweight = sum(b * ??? for b in boxes)\nprint(weight)\n",
+            "standard": "boxes = [2, 4, 3]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "boxes = [2, 4, 3]\nweight = sum(b * 5 for b in boxes)\nprint(weight)\n",
+          "testCode": "assert weight == 45, f'weight should be 45, got {weight!r}'\n_exp = '45'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip lifts the boxes: 'Write the list builder straight inside the round brackets of `sum(...)`, with no square brackets around it.'",
+            "tier2_pattern": "weight = sum(<item> * <amount> for <item> in boxes)\nprint(weight)",
+            "tier3_walkthrough": "Write:\nweight = sum(b * 5 for b in boxes)\nprint(weight)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "gen_exp",
+            "call:sum",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "boxes": [
+                  1
+                ]
+              },
+              "expectOutput": "5",
+              "expectVars": {
+                "weight": 5
+              }
+            },
+            {
+              "overrides": {
+                "boxes": [
+                  10,
+                  0
+                ]
+              },
+              "expectOutput": "50",
+              "expectVars": {
+                "weight": 50
+              }
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -1121,7 +1752,8 @@
             "text": "Yes! Anvilwing is free! Head through the portal to Prism Caverns!"
           }
         ]
-      }
+      },
+      "skillRunesRequired": 2
     },
     {
       "id": "realm-32-03-caverns",
@@ -1608,6 +2240,315 @@
             "equipLayer": "tunic",
             "equipKey": "navy"
           }
+        },
+        {
+          "id": "trial-32-03-r1",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Lake Map Typo",
+          "storyPrompt": "Lumina's map of the glowing lake crashes with a `KeyError`. Someone misspelled the outer key, so Python cannot find that part of the map.",
+          "objective": "Fix the nested dictionary lookup so it prints `blue`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-03-02",
+          "bugSummary": "The lookup causes a `KeyError` because the outer key is spelled wrong.",
+          "starterCode": {
+            "explorer": "# Compare the keys on line 2 with line 1\nlake = {\"boat\": {\"color\": \"blue\"}}\nprint(lake[\"baot\"][\"color\"])\n",
+            "standard": "lake = {\"boat\": {\"color\": \"blue\"}}\nprint(lake[\"baot\"][\"color\"])\n",
+            "challenge": "lake = {\"boat\": {\"color\": \"blue\"}}\nprint(lake[\"baot\"][\"color\"])\n"
+          },
+          "referenceSolution": "lake = {\"boat\": {\"color\": \"blue\"}}\nprint(lake[\"boat\"][\"color\"])\n",
+          "testCode": "_exp = 'blue'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip checks the first key letter by letter: 'Both keys must match real keys in `lake`. Compare the outer key in the `print` line with line 1.'",
+            "tier2_pattern": "print(<dict>[\"<outer_key>\"][\"<inner_key>\"])",
+            "tier3_walkthrough": "Change `\"baot\"` to `\"boat\"`:\nprint(lake[\"boat\"][\"color\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "dict",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "lake": {
+                  "boat": {
+                    "color": "red"
+                  }
+                }
+              },
+              "expectOutput": "red"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-03-r2",
+          "trialType": "code",
+          "title": "Skill Rune: Count the Cave Critters",
+          "storyPrompt": "Pip wrote down every critter seen in the tunnels, but some kinds showed up more than once. Turn the list into a `set` so each kind is kept only once, then count them.",
+          "objective": "Using `seen`, create the variable `kinds` storing the number of different critters (using `set()` and `len()`), then print `kinds`.",
+          "concepts": [
+            "sets"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-03-03",
+          "starterCode": {
+            "explorer": "seen = [\"bat\", \"newt\", \"bat\", \"moth\", \"newt\", \"bat\"]\nkinds = len(???(seen))\nprint(kinds)\n",
+            "standard": "seen = [\"bat\", \"newt\", \"bat\", \"moth\", \"newt\", \"bat\"]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "seen = [\"bat\", \"newt\", \"bat\", \"moth\", \"newt\", \"bat\"]\nkinds = len(set(seen))\nprint(kinds)\n",
+          "testCode": "assert kinds == 3, f'kinds should be 3, got {kinds!r}'\n_exp = '3'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip sorts the notes: 'Wrap the list in `set(...)` to drop the repeats, then wrap that in `len(...)` to count what is left.'",
+            "tier2_pattern": "kinds = len(set(<list>))\nprint(kinds)",
+            "tier3_walkthrough": "Write:\nkinds = len(set(seen))\nprint(kinds)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "call:set",
+            "call:len"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "seen": [
+                  "mole",
+                  "mole",
+                  "crab"
+                ]
+              },
+              "expectOutput": "2",
+              "expectVars": {
+                "kinds": 2
+              }
+            },
+            {
+              "overrides": {
+                "seen": [
+                  "slug"
+                ]
+              },
+              "expectOutput": "1",
+              "expectVars": {
+                "kinds": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-03-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Join the Two Gem Piles",
+          "storyPrompt": "Lumina and Bram each found some gems. Turn both lists into sets and join them with `|`, so a gem found by both still counts only once.",
+          "objective": "Create the variable `all_found` by joining `set(lumina)` and `set(bram)` with `|`, then print `len(all_found)`.",
+          "concepts": [
+            "sets"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-03-03b",
+          "starterCode": {
+            "explorer": "lumina = [\"amber\", \"jade\"]\nbram = [\"jade\", \"onyx\", \"pearl\"]\nall_found = set(lumina) ??? set(bram)\nprint(len(all_found))\n",
+            "standard": "lumina = [\"amber\", \"jade\"]\nbram = [\"jade\", \"onyx\", \"pearl\"]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "lumina = [\"amber\", \"jade\"]\nbram = [\"jade\", \"onyx\", \"pearl\"]\nall_found = set(lumina) | set(bram)\nprint(len(all_found))\n",
+          "testCode": "assert all_found == {'amber', 'jade', 'onyx', 'pearl'}, f'all_found should hold all four gems once, got {all_found!r}'\n_exp = '4'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip piles up the gems: 'Turn each list into a set with `set(...)`, then put the union symbol `|` between them.'",
+            "tier2_pattern": "all_found = set(<list_one>) | set(<list_two>)\nprint(len(all_found))",
+            "tier3_walkthrough": "Write:\nall_found = set(lumina) | set(bram)\nprint(len(all_found))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "call:set",
+            "call:len",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "lumina": [
+                  "ruby"
+                ],
+                "bram": [
+                  "ruby"
+                ]
+              },
+              "expectOutput": "1",
+              "testCode": "assert all_found == {'ruby'}"
+            },
+            {
+              "overrides": {
+                "lumina": [
+                  "opal",
+                  "gold"
+                ],
+                "bram": [
+                  "jet"
+                ]
+              },
+              "expectOutput": "3",
+              "testCode": "assert all_found == {'opal', 'gold', 'jet'}"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-03-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Gems in Both Bags",
+          "storyPrompt": "Pip and Lumina compare their gem bags. Turn both lists into sets and use `&` to keep only the gems that are in both bags. `sorted()` lines them up from A to Z for printing.",
+          "objective": "Create the variable `shared` by keeping only the gems in both `set(pip_bag)` and `set(lumina_bag)` with `&`, then print `sorted(shared)`.",
+          "concepts": [
+            "sets"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-03-04",
+          "starterCode": {
+            "explorer": "pip_bag = [\"ruby\", \"jade\", \"gold\"]\nlumina_bag = [\"gold\", \"opal\", \"ruby\"]\nshared = set(pip_bag) ??? set(lumina_bag)\nprint(sorted(shared))\n",
+            "standard": "pip_bag = [\"ruby\", \"jade\", \"gold\"]\nlumina_bag = [\"gold\", \"opal\", \"ruby\"]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "pip_bag = [\"ruby\", \"jade\", \"gold\"]\nlumina_bag = [\"gold\", \"opal\", \"ruby\"]\nshared = set(pip_bag) & set(lumina_bag)\nprint(sorted(shared))\n",
+          "testCode": "assert shared == {'gold', 'ruby'}, f'shared should hold only gold and ruby, got {shared!r}'\n_exp = \"['gold', 'ruby']\"\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip opens both bags: 'Turn each list into a set, then put the `&` symbol between them to keep only the gems they share.'",
+            "tier2_pattern": "shared = set(<bag_one>) & set(<bag_two>)\nprint(sorted(shared))",
+            "tier3_walkthrough": "Write:\nshared = set(pip_bag) & set(lumina_bag)\nprint(sorted(shared))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "call:set",
+            "call:sorted",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "pip_bag": [
+                  "opal"
+                ],
+                "lumina_bag": [
+                  "opal",
+                  "jade"
+                ]
+              },
+              "expectOutput": "['opal']",
+              "testCode": "assert shared == {'opal'}"
+            },
+            {
+              "overrides": {
+                "pip_bag": [
+                  "jet"
+                ],
+                "lumina_bag": [
+                  "ruby"
+                ]
+              },
+              "expectOutput": "[]",
+              "testCode": "assert shared == set()"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-03-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Fish in the Glow Pool",
+          "storyPrompt": "The cave map `cave` keeps each spot's details in an inner dictionary. Put two square-bracket lookups side by side to read how many fish live in the pool.",
+          "objective": "Create the variable `fish` by reading the `\"fish\"` value inside `cave[\"pool\"]`, then print `fish`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-03-04b",
+          "starterCode": {
+            "explorer": "cave = {\"pool\": {\"fish\": 9, \"deep\": True}, \"ledge\": {\"fish\": 0, \"deep\": False}}\nfish = cave[\"pool\"][???]\nprint(fish)\n",
+            "standard": "cave = {\"pool\": {\"fish\": 9, \"deep\": True}, \"ledge\": {\"fish\": 0, \"deep\": False}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "cave = {\"pool\": {\"fish\": 9, \"deep\": True}, \"ledge\": {\"fish\": 0, \"deep\": False}}\nfish = cave[\"pool\"][\"fish\"]\nprint(fish)\n",
+          "testCode": "assert fish == 9, f'fish should be 9, got {fish!r}'\n_exp = '9'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip peeks into the pool: 'First look up the spot with `cave[...]`, then put a second lookup right after it for the inner key.'",
+            "tier2_pattern": "fish = cave[\"<spot>\"][\"<key>\"]\nprint(fish)",
+            "tier3_walkthrough": "Write:\nfish = cave[\"pool\"][\"fish\"]\nprint(fish)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "assign",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "cave": {
+                  "pool": {
+                    "fish": 4,
+                    "deep": true
+                  }
+                }
+              },
+              "expectOutput": "4",
+              "expectVars": {
+                "fish": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-03-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Which Way Out?",
+          "storyPrompt": "Lumina's tunnel map `tunnels` stores where each tunnel leads. Pip is stuck in the nest and needs to know the way out.",
+          "objective": "Create the variable `way_out` by reading `\"exit\"` inside `tunnels[\"nest\"]`, then print `way_out`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-03-05",
+          "starterCode": {
+            "explorer": "tunnels = {\"pool\": {\"exit\": \"bridge\", \"steps\": 4}, \"nest\": {\"exit\": \"spire\", \"steps\": 2}}\nway_out = tunnels[???][???]\nprint(way_out)\n",
+            "standard": "tunnels = {\"pool\": {\"exit\": \"bridge\", \"steps\": 4}, \"nest\": {\"exit\": \"spire\", \"steps\": 2}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "tunnels = {\"pool\": {\"exit\": \"bridge\", \"steps\": 4}, \"nest\": {\"exit\": \"spire\", \"steps\": 2}}\nway_out = tunnels[\"nest\"][\"exit\"]\nprint(way_out)\n",
+          "testCode": "assert way_out == 'spire', f'way_out should be spire, got {way_out!r}'\n_exp = 'spire'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip traces the tunnels: 'The outer key picks the tunnel and the inner key picks the detail. Look up `\"nest\"` first.'",
+            "tier2_pattern": "way_out = tunnels[\"<tunnel>\"][\"<detail>\"]\nprint(way_out)",
+            "tier3_walkthrough": "Write:\nway_out = tunnels[\"nest\"][\"exit\"]\nprint(way_out)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "tunnels": {
+                  "nest": {
+                    "exit": "gate",
+                    "steps": 1
+                  }
+                }
+              },
+              "expectOutput": "gate",
+              "expectVars": {
+                "way_out": "gate"
+              }
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -1658,7 +2599,8 @@
             "text": "Yes! Lumina is free! Head through the portal to The Crystal Archives!"
           }
         ]
-      }
+      },
+      "skillRunesRequired": 2
     },
     {
       "id": "realm-32-05-archives",
@@ -2052,6 +2994,312 @@
             "tier3_walkthrough": "Tap Option B (`3`): `len()` checks the inner dictionary, which holds three keys (`a`, `b`, and `c`)."
           },
           "difficultyOverride": null
+        },
+        {
+          "id": "trial-32-05-r1",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Backward Shelf Lookup",
+          "storyPrompt": "Lord Null swapped the two keys in a shelf lookup, so the archive crashes with a `KeyError`. Remember: the outer key goes first and the inner key goes second.",
+          "objective": "Fix the nested lookup so it prints `MAPS`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-05-02",
+          "bugSummary": "The lookup causes a `KeyError` because the inner key comes before the outer key.",
+          "starterCode": {
+            "explorer": "# Which key belongs to the outer dictionary?\nshelf = {\"top\": {\"book\": \"MAPS\"}}\nprint(shelf[\"book\"][\"top\"])\n",
+            "standard": "shelf = {\"top\": {\"book\": \"MAPS\"}}\nprint(shelf[\"book\"][\"top\"])\n",
+            "challenge": "shelf = {\"top\": {\"book\": \"MAPS\"}}\nprint(shelf[\"book\"][\"top\"])\n"
+          },
+          "referenceSolution": "shelf = {\"top\": {\"book\": \"MAPS\"}}\nprint(shelf[\"top\"][\"book\"])\n",
+          "testCode": "_exp = 'MAPS'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip reads line 2: 'Check which key belongs to the outer dictionary and which belongs to the inner one. Are they in the right order?'",
+            "tier2_pattern": "print(<dict>[\"<outer_key>\"][\"<inner_key>\"])",
+            "tier3_walkthrough": "Swap the two keys:\nprint(shelf[\"top\"][\"book\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "dict",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "shelf": {
+                  "top": {
+                    "book": "SONGS"
+                  }
+                }
+              },
+              "expectOutput": "SONGS"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-05-r2",
+          "trialType": "code",
+          "title": "Skill Rune: Read a Scroll Title",
+          "storyPrompt": "Chronis keeps every scroll's details in the nested `scrolls` dictionary. Find the title of the red scroll.",
+          "objective": "Create the variable `title` by reading `\"title\"` inside `scrolls[\"red\"]`, then print `title`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-05-03",
+          "starterCode": {
+            "explorer": "scrolls = {\"red\": {\"title\": \"Sky Map\", \"pages\": 8}, \"green\": {\"title\": \"Old Songs\", \"pages\": 3}}\ntitle = scrolls[???][???]\nprint(title)\n",
+            "standard": "scrolls = {\"red\": {\"title\": \"Sky Map\", \"pages\": 8}, \"green\": {\"title\": \"Old Songs\", \"pages\": 3}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "scrolls = {\"red\": {\"title\": \"Sky Map\", \"pages\": 8}, \"green\": {\"title\": \"Old Songs\", \"pages\": 3}}\ntitle = scrolls[\"red\"][\"title\"]\nprint(title)\n",
+          "testCode": "assert title == 'Sky Map', f'title should be Sky Map, got {title!r}'\n_exp = 'Sky Map'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip pulls out the red scroll: 'Look up the scroll first with `scrolls[...]`, then add a second lookup for the inner key.'",
+            "tier2_pattern": "title = scrolls[\"<scroll>\"][\"<key>\"]\nprint(title)",
+            "tier3_walkthrough": "Write:\ntitle = scrolls[\"red\"][\"title\"]\nprint(title)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "assign",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "scrolls": {
+                  "red": {
+                    "title": "Star Chart",
+                    "pages": 1
+                  }
+                }
+              },
+              "expectOutput": "Star Chart",
+              "expectVars": {
+                "title": "Star Chart"
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-05-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Bram Borrows Books",
+          "storyPrompt": "Bram borrows 4 books from the tall shelf. You can lower a value inside a nested dictionary with `-=`, the same way `+=` raises one.",
+          "objective": "Decrease `shelves[\"tall\"][\"books\"]` by `4`, then print `shelves[\"tall\"][\"books\"]`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-05-04",
+          "starterCode": {
+            "explorer": "shelves = {\"tall\": {\"books\": 30}, \"short\": {\"books\": 12}}\nshelves[\"tall\"][\"books\"] ??? 4\nprint(shelves[\"tall\"][\"books\"])\n",
+            "standard": "shelves = {\"tall\": {\"books\": 30}, \"short\": {\"books\": 12}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "shelves = {\"tall\": {\"books\": 30}, \"short\": {\"books\": 12}}\nshelves[\"tall\"][\"books\"] -= 4\nprint(shelves[\"tall\"][\"books\"])\n",
+          "testCode": "assert shelves['tall']['books'] == 26, f\"The tall shelf should have 26 books left, got {shelves['tall']['books']!r}\"\nassert shelves['short']['books'] == 12, 'Leave the short shelf alone.'\n_exp = '26'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip counts the shelf: 'Point at the inner value with two lookups, then use `-=` to take books away from it.'",
+            "tier2_pattern": "shelves[\"<shelf>\"][\"<key>\"] -= <amount>\nprint(shelves[\"<shelf>\"][\"<key>\"])",
+            "tier3_walkthrough": "Write:\nshelves[\"tall\"][\"books\"] -= 4\nprint(shelves[\"tall\"][\"books\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "aug_assign",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "shelves": {
+                  "tall": {
+                    "books": 10
+                  },
+                  "short": {
+                    "books": 1
+                  }
+                }
+              },
+              "expectOutput": "6",
+              "expectVars": {
+                "shelves": {
+                  "tall": {
+                    "books": 6
+                  },
+                  "short": {
+                    "books": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-05-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Sign the Blue Book",
+          "storyPrompt": "The blue book has no author yet. You can add a brand-new inner key to `books[\"blue\"]` just by storing a value at it.",
+          "objective": "Store the value of `writer` at `books[\"blue\"][\"author\"]`, then print `books[\"blue\"][\"author\"]`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-05-05",
+          "starterCode": {
+            "explorer": "books = {\"blue\": {\"pages\": 40}}\nwriter = \"Pip\"\nbooks[\"blue\"][???] = writer\nprint(books[\"blue\"][\"author\"])\n",
+            "standard": "books = {\"blue\": {\"pages\": 40}}\nwriter = \"Pip\"\n",
+            "challenge": ""
+          },
+          "referenceSolution": "books = {\"blue\": {\"pages\": 40}}\nwriter = \"Pip\"\nbooks[\"blue\"][\"author\"] = writer\nprint(books[\"blue\"][\"author\"])\n",
+          "testCode": "assert books['blue'] == {'pages': 40, 'author': 'Pip'}, f\"books['blue'] should now have an author, got {books['blue']!r}\"\n_exp = 'Pip'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip dips the pen: 'Use two lookups on the left of `=` with the new inner key, and put `writer` on the right.'",
+            "tier2_pattern": "books[\"<book>\"][\"<new_key>\"] = <value>\nprint(books[\"<book>\"][\"<new_key>\"])",
+            "tier3_walkthrough": "Write:\nbooks[\"blue\"][\"author\"] = writer\nprint(books[\"blue\"][\"author\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "subscript",
+            "assign",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "writer": "Chronis"
+              },
+              "expectOutput": "Chronis",
+              "expectVars": {
+                "books": {
+                  "blue": {
+                    "pages": 40,
+                    "author": "Chronis"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-05-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Count Every Candle",
+          "storyPrompt": "Chronis lights candles in each reading room. Loop over `rooms.values()` to get each inner room dictionary, and add up its `\"candles\"`.",
+          "objective": "Loop over `rooms.values()`, adding each room's `\"candles\"` value into `lit`, then print `lit`.",
+          "concepts": [
+            "dictionaries_nested",
+            "for_loops",
+            "dict_iteration"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-05-06",
+          "starterCode": {
+            "explorer": "rooms = {\"study\": {\"candles\": 6}, \"hall\": {\"candles\": 10}, \"attic\": {\"candles\": 3}}\nlit = 0\nfor r in rooms.values():\n    lit += r[???]\nprint(lit)\n",
+            "standard": "rooms = {\"study\": {\"candles\": 6}, \"hall\": {\"candles\": 10}, \"attic\": {\"candles\": 3}}\nlit = 0\n",
+            "challenge": ""
+          },
+          "referenceSolution": "rooms = {\"study\": {\"candles\": 6}, \"hall\": {\"candles\": 10}, \"attic\": {\"candles\": 3}}\nlit = 0\nfor r in rooms.values():\n    lit += r[\"candles\"]\nprint(lit)\n",
+          "testCode": "assert lit == 19, f'lit should be 19, got {lit!r}'\n_exp = '19'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip walks the halls: 'Each turn of `for r in rooms.values():` gives you one room. Read its `\"candles\"` and add it to `lit` with `+=`.'",
+            "tier2_pattern": "for <room> in rooms.values():\n    lit += <room>[\"<key>\"]\nprint(lit)",
+            "tier3_walkthrough": "Write:\nfor r in rooms.values():\n    lit += r[\"candles\"]\nprint(lit)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "method_call:values",
+            "aug_assign",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "rooms": {
+                  "cellar": {
+                    "candles": 2
+                  }
+                }
+              },
+              "expectOutput": "2",
+              "expectVars": {
+                "lit": 2
+              }
+            },
+            {
+              "overrides": {
+                "rooms": {
+                  "a": {
+                    "candles": 5
+                  },
+                  "b": {
+                    "candles": 5
+                  }
+                }
+              },
+              "expectOutput": "10",
+              "expectVars": {
+                "lit": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-05-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Read Out Every Wing",
+          "storyPrompt": "Chronis wants a list of every archive wing and how many scrolls it holds. `.items()` hands you each wing's name and its inner dictionary together.",
+          "objective": "Loop over `wings` with `.items()`, splitting each pair into `wing` and `info`, and print `wing` and `info[\"scrolls\"]` on each turn.",
+          "concepts": [
+            "dictionaries_nested",
+            "dict_iteration",
+            "for_loops"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-05-06b",
+          "starterCode": {
+            "explorer": "wings = {\"north\": {\"scrolls\": 3}, \"south\": {\"scrolls\": 9}, \"east\": {\"scrolls\": 5}}\nfor wing, info in wings.???():\n    print(wing, info[\"scrolls\"])\n",
+            "standard": "wings = {\"north\": {\"scrolls\": 3}, \"south\": {\"scrolls\": 9}, \"east\": {\"scrolls\": 5}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "wings = {\"north\": {\"scrolls\": 3}, \"south\": {\"scrolls\": 9}, \"east\": {\"scrolls\": 5}}\nfor wing, info in wings.items():\n    print(wing, info[\"scrolls\"])\n",
+          "testCode": "_lines = [l.strip() for l in OUTPUT.strip().splitlines() if l.strip()]\nassert _lines == ['north 3', 'south 9', 'east 5'], f\"Expected ['north 3', 'south 9', 'east 5'], got {_lines!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip opens the record book: 'Use the dictionary command that hands over the key and the value together, and give the `for` line two names.'",
+            "tier2_pattern": "for <wing>, <info> in wings.items():\n    print(<wing>, <info>[\"<key>\"])",
+            "tier3_walkthrough": "Write:\nfor wing, info in wings.items():\n    print(wing, info[\"scrolls\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "method_call:items",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "wings": {
+                  "west": {
+                    "scrolls": 1
+                  }
+                }
+              },
+              "expectOutput": "west 1"
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -2102,7 +3350,8 @@
             "text": "Yes! Chronis is free! Onward to Shieldwall Bastion!"
           }
         ]
-      }
+      },
+      "skillRunesRequired": 2
     },
     {
       "id": "realm-32-06-bastion",
@@ -2492,6 +3741,307 @@
             "tier3_walkthrough": "Tap Option B: `except` is a safety net, so it only runs when the `try` block causes a matching error."
           },
           "difficultyOverride": null
+        },
+        {
+          "id": "trial-32-06-r1",
+          "trialType": "code",
+          "title": "Skill Rune: Is It a Number?",
+          "storyPrompt": "A guard wrote the word `\"ten\"` on the arrow list. Use a `try / except` safety net so the bad word prints a warning instead of crashing.",
+          "objective": "Inside `try:`, store `int(word)` in the variable `num` and print `num`. If `ValueError` happens, catch it and print `\"NOT A NUMBER\"`.",
+          "concepts": [
+            "error_handling",
+            "type_conversion"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-06-01",
+          "starterCode": {
+            "explorer": "word = \"ten\"\ntry:\n    num = int(word)\n    print(num)\nexcept ???:\n    print(\"NOT A NUMBER\")\n",
+            "standard": "word = \"ten\"\n",
+            "challenge": ""
+          },
+          "referenceSolution": "word = \"ten\"\ntry:\n    num = int(word)\n    print(num)\nexcept ValueError:\n    print(\"NOT A NUMBER\")\n",
+          "testCode": "_exp = 'NOT A NUMBER'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip raises a shield: 'Put the risky `int(...)` line and its `print` inside `try:`. Put the warning `print` inside `except ValueError:`.'",
+            "tier2_pattern": "try:\n    num = int(<text>)\n    print(num)\nexcept <ErrorName>:\n    print(\"<warning>\")",
+            "tier3_walkthrough": "Write:\ntry:\n    num = int(word)\n    print(num)\nexcept ValueError:\n    print(\"NOT A NUMBER\")"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "try",
+            "except",
+            "int_call",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "word": "10"
+              },
+              "expectOutput": "10",
+              "expectVars": {
+                "num": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-06-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Cracked Except Line",
+          "storyPrompt": "Aegis tests the wall's shield by dividing by zero on purpose. The safety net is there, but the `except` line lost its punctuation, so Python cannot run it.",
+          "objective": "Fix the missing punctuation on the `except` line so Python catches the error and prints `SAFE`.",
+          "concepts": [
+            "error_handling"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-06-02",
+          "bugSummary": "A missing colon after `except ZeroDivisionError` stops Python from running the block.",
+          "starterCode": {
+            "explorer": "# Check the end of line 3\ntry:\n    share = 12 // 0\nexcept ZeroDivisionError\n    print(\"SAFE\")\n",
+            "standard": "try:\n    share = 12 // 0\nexcept ZeroDivisionError\n    print(\"SAFE\")\n",
+            "challenge": "try:\n    share = 12 // 0\nexcept ZeroDivisionError\n    print(\"SAFE\")\n"
+          },
+          "referenceSolution": "try:\n    share = 12 // 0\nexcept ZeroDivisionError:\n    print(\"SAFE\")\n",
+          "testCode": "_exp = 'SAFE'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip taps line 3: 'Every block header in Python (`if`, `for`, `try`, `except`) ends with the same punctuation mark.'",
+            "tier2_pattern": "except ZeroDivisionError<punctuation>\n    print(\"SAFE\")",
+            "tier3_walkthrough": "Change `except ZeroDivisionError` to `except ZeroDivisionError:`."
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "try",
+            "except",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-32-06-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Count the Arrows Safely",
+          "storyPrompt": "A scout typed the arrow count as text in `typed`. Turn it into a whole number inside `try:`, and if the text is not a number, use `5` arrows instead.",
+          "objective": "Inside `try:`, store `int(typed)` in the variable `arrows`. If `ValueError` happens, catch it and store `5` in `arrows`. After the block, print `arrows`.",
+          "concepts": [
+            "error_handling",
+            "type_conversion"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-06-03",
+          "starterCode": {
+            "explorer": "typed = \"seven\"\ntry:\n    arrows = int(typed)\nexcept ValueError:\n    arrows = ???\nprint(arrows)\n",
+            "standard": "typed = \"seven\"\n",
+            "challenge": ""
+          },
+          "referenceSolution": "typed = \"seven\"\ntry:\n    arrows = int(typed)\nexcept ValueError:\n    arrows = 5\nprint(arrows)\n",
+          "testCode": "assert arrows == 5, f'arrows should be 5, got {arrows!r}'\n_exp = '5'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip guards the count: 'Put the risky `int(...)` line inside `try:` and the backup number inside `except ValueError:`, then print after both.'",
+            "tier2_pattern": "try:\n    arrows = int(<text>)\nexcept ValueError:\n    arrows = <backup>\nprint(arrows)",
+            "tier3_walkthrough": "Write:\ntry:\n    arrows = int(typed)\nexcept ValueError:\n    arrows = 5\nprint(arrows)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "try",
+            "except",
+            "int_call",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "typed": "12"
+              },
+              "expectOutput": "12",
+              "expectVars": {
+                "arrows": 12
+              }
+            },
+            {
+              "overrides": {
+                "typed": "0"
+              },
+              "expectOutput": "0",
+              "expectVars": {
+                "arrows": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-06-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Share the Bread",
+          "storyPrompt": "Aegis shares `bread` loaves equally among the `guards` on the wall. With no guards, dividing by zero would crash, so catch `ZeroDivisionError` and give `0` instead.",
+          "objective": "Inside `try:`, store `bread // guards` in the variable `each`. If `ZeroDivisionError` happens, catch it and store `0` in `each`. After the block, print `each`.",
+          "concepts": [
+            "error_handling",
+            "basic_math"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-06-04",
+          "starterCode": {
+            "explorer": "bread = 12\nguards = 0\ntry:\n    each = bread // guards\nexcept ???:\n    each = 0\nprint(each)\n",
+            "standard": "bread = 12\nguards = 0\n",
+            "challenge": ""
+          },
+          "referenceSolution": "bread = 12\nguards = 0\ntry:\n    each = bread // guards\nexcept ZeroDivisionError:\n    each = 0\nprint(each)\n",
+          "testCode": "assert each == 0, f'each should be 0, got {each!r}'\n_exp = '0'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip counts the loaves: 'Put the `//` line inside `try:`, and catch `ZeroDivisionError` with a backup of `0`.'",
+            "tier2_pattern": "try:\n    each = bread // <how_many>\nexcept <ErrorName>:\n    each = <backup>\nprint(each)",
+            "tier3_walkthrough": "Write:\ntry:\n    each = bread // guards\nexcept ZeroDivisionError:\n    each = 0\nprint(each)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "try",
+            "except",
+            "math_op",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "guards": 3
+              },
+              "expectOutput": "4",
+              "expectVars": {
+                "each": 4
+              }
+            },
+            {
+              "overrides": {
+                "bread": 10,
+                "guards": 4
+              },
+              "expectOutput": "2",
+              "expectVars": {
+                "each": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-06-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Find the Right Shield",
+          "storyPrompt": "The armory dictionary `shields` lists how strong each shield is. Looking up a shield that is not there causes a `KeyError`, so catch it and use `0` instead.",
+          "objective": "Inside `try:`, store `shields[pick]` in the variable `power`. If `KeyError` happens, catch it and store `0` in `power`. After the block, print `power`.",
+          "concepts": [
+            "error_handling",
+            "dictionaries"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-06-05",
+          "starterCode": {
+            "explorer": "shields = {\"oak\": 5, \"iron\": 9}\npick = \"gold\"\ntry:\n    power = shields[pick]\nexcept ???:\n    power = 0\nprint(power)\n",
+            "standard": "shields = {\"oak\": 5, \"iron\": 9}\npick = \"gold\"\n",
+            "challenge": ""
+          },
+          "referenceSolution": "shields = {\"oak\": 5, \"iron\": 9}\npick = \"gold\"\ntry:\n    power = shields[pick]\nexcept KeyError:\n    power = 0\nprint(power)\n",
+          "testCode": "assert power == 0, f'power should be 0, got {power!r}'\n_exp = '0'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip checks the armory: 'Put the `shields[pick]` lookup inside `try:`, and catch `KeyError` with a backup of `0`.'",
+            "tier2_pattern": "try:\n    power = shields[<key>]\nexcept <ErrorName>:\n    power = <backup>\nprint(power)",
+            "tier3_walkthrough": "Write:\ntry:\n    power = shields[pick]\nexcept KeyError:\n    power = 0\nprint(power)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "try",
+            "except",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "pick": "iron"
+              },
+              "expectOutput": "9",
+              "expectVars": {
+                "power": 9
+              }
+            },
+            {
+              "overrides": {
+                "pick": "oak"
+              },
+              "expectOutput": "5",
+              "expectVars": {
+                "power": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-06-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Keep the Good Numbers",
+          "storyPrompt": "The wall guards sent in their arrow counts, but some notes are smudged. Inside your loop, use `try / except ValueError:` and `continue` to skip a bad note and keep only real numbers.",
+          "objective": "Loop over `notes`. Inside the loop, try adding `int(n)` to the end of `good` with `.append(...)`; if `ValueError` happens, catch it and `continue`. After the loop, print `good`.",
+          "concepts": [
+            "error_handling",
+            "for_loops",
+            "lists",
+            "type_conversion"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-06-06",
+          "starterCode": {
+            "explorer": "notes = [\"3\", \"blot\", \"8\", \"smudge\"]\ngood = []\nfor n in notes:\n    try:\n        good.append(int(n))\n    except ValueError:\n        ???\nprint(good)\n",
+            "standard": "notes = [\"3\", \"blot\", \"8\", \"smudge\"]\ngood = []\n",
+            "challenge": ""
+          },
+          "referenceSolution": "notes = [\"3\", \"blot\", \"8\", \"smudge\"]\ngood = []\nfor n in notes:\n    try:\n        good.append(int(n))\n    except ValueError:\n        continue\nprint(good)\n",
+          "testCode": "assert good == [3, 8], f'good should be [3, 8], got {good!r}'\n_exp = '[3, 8]'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip sorts the notes: 'Put the `try:` inside the loop so each note gets its own safety net. Add the number with `.append(...)`, and use `continue` in the `except` part.'",
+            "tier2_pattern": "for n in notes:\n    try:\n        good.append(<number>)\n    except ValueError:\n        <skip_word>\nprint(good)",
+            "tier3_walkthrough": "Write:\nfor n in notes:\n    try:\n        good.append(int(n))\n    except ValueError:\n        continue\nprint(good)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "try",
+            "except",
+            "int_call",
+            "method_call:append",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "notes": [
+                  "1",
+                  "2"
+                ]
+              },
+              "expectOutput": "[1, 2]",
+              "expectVars": {
+                "good": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "overrides": {
+                "notes": [
+                  "x"
+                ]
+              },
+              "expectOutput": "[]",
+              "expectVars": {
+                "good": []
+              }
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -2542,7 +4092,8 @@
             "text": "Yes! Aegis is free! Onward to Null's Polygon Citadel!"
           }
         ]
-      }
+      },
+      "skillRunesRequired": 2
     },
     {
       "id": "realm-32-04-citadel",
@@ -3035,6 +4586,327 @@
             "equipLayer": "tunic",
             "equipKey": "emerald"
           }
+        },
+        {
+          "id": "trial-32-04-r1",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Slipping Pass",
+          "storyPrompt": "Vortex's power loop skips glitch words with `pass`, but the `pass` line slid out of place. Python cannot run a block that has nothing indented inside it.",
+          "objective": "Fix the indentation so the `except` part skips bad entries with `pass` and the code prints `10`.",
+          "concepts": [
+            "error_handling",
+            "for_loops",
+            "type_conversion"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-04-02",
+          "bugSummary": "The `pass` line is not indented under `except ValueError:`, so Python stops with an `IndentationError`.",
+          "starterCode": {
+            "explorer": "# Look at the line under except\ncores = [\"7\", \"glitch\", \"3\"]\npower = 0\nfor c in cores:\n    try:\n        power += int(c)\n    except ValueError:\n    pass\nprint(power)\n",
+            "standard": "cores = [\"7\", \"glitch\", \"3\"]\npower = 0\nfor c in cores:\n    try:\n        power += int(c)\n    except ValueError:\n    pass\nprint(power)\n",
+            "challenge": "cores = [\"7\", \"glitch\", \"3\"]\npower = 0\nfor c in cores:\n    try:\n        power += int(c)\n    except ValueError:\n    pass\nprint(power)\n"
+          },
+          "referenceSolution": "cores = [\"7\", \"glitch\", \"3\"]\npower = 0\nfor c in cores:\n    try:\n        power += int(c)\n    except ValueError:\n        pass\nprint(power)\n",
+          "testCode": "assert power == 10, f'power should be 10, got {power!r}'\n_exp = '10'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip looks at the end of the loop: 'Every line inside a block sits 4 spaces further in than the line that opens it. Check the line under `except ValueError:`.'",
+            "tier2_pattern": "    except ValueError:\n        <do_nothing_word>",
+            "tier3_walkthrough": "Move `pass` 4 spaces to the right so it sits inside `except ValueError:`:\n    except ValueError:\n        pass"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "try",
+            "except",
+            "for",
+            "aug_assign",
+            "int_call"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "cores": [
+                  "4",
+                  "bad",
+                  "4"
+                ]
+              },
+              "expectOutput": "8",
+              "expectVars": {
+                "power": 8
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-04-r2",
+          "trialType": "code",
+          "title": "Skill Rune: The Code Reader Shield",
+          "storyPrompt": "Lord Null's door wants a number code, but he keeps sending words. Write a function `safe_parse(text)` that turns `text` into a whole number, or returns `-1` when it cannot.",
+          "objective": "Define `safe_parse(text)` to return `int(text)` inside `try:`, or return `-1` on `ValueError`. Then print `safe_parse(code)`.",
+          "concepts": [
+            "error_handling",
+            "functions_def",
+            "functions_return",
+            "type_conversion"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-04-03",
+          "starterCode": {
+            "explorer": "code = \"glitch\"\ndef safe_parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return ???\nprint(safe_parse(code))\n",
+            "standard": "code = \"glitch\"\n",
+            "challenge": ""
+          },
+          "referenceSolution": "code = \"glitch\"\ndef safe_parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return -1\nprint(safe_parse(code))\n",
+          "testCode": "assert safe_parse('25') == 25, 'safe_parse(\"25\") should hand back 25'\nassert safe_parse('null') == -1, 'safe_parse(\"null\") should hand back -1'\n_exp = '-1'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip shields the door: 'Both parts of the safety net use `return`: one hands back the whole number, and the other hands back `-1`.'",
+            "tier2_pattern": "def safe_parse(<text>):\n    try:\n        return int(<text>)\n    except ValueError:\n        return <backup>\n\nprint(safe_parse(code))",
+            "tier3_walkthrough": "Write:\ndef safe_parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return -1\nprint(safe_parse(code))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "def",
+            "return",
+            "try",
+            "except",
+            "int_call"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "code": "64"
+              },
+              "expectOutput": "64"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-04-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Split the Shards Evenly",
+          "storyPrompt": "Vortex wants to share `shards` equally among `bags`. Use `//` to get the whole number for each bag and drop any leftover.",
+          "objective": "Create the variable `per_bag` storing how many shards go in each bag, using `shards`, `bags`, and `//`. Then print `per_bag`.",
+          "concepts": [
+            "basic_math"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-04-03b",
+          "starterCode": {
+            "explorer": "shards = 29\nbags = 4\nper_bag = shards ??? bags\nprint(per_bag)\n",
+            "standard": "shards = 29\nbags = 4\n",
+            "challenge": ""
+          },
+          "referenceSolution": "shards = 29\nbags = 4\nper_bag = shards // bags\nprint(per_bag)\n",
+          "testCode": "assert per_bag == 7, f'per_bag should be 7, got {per_bag!r}'\n_exp = '7'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip fills the bags: 'Use the whole-number division sign `//` between the shards and the bags. It drops the leftover for you.'",
+            "tier2_pattern": "per_bag = <total> // <groups>\nprint(per_bag)",
+            "tier3_walkthrough": "Write:\nper_bag = shards // bags\nprint(per_bag)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "assign",
+            "math_op",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "shards": 10,
+                "bags": 3
+              },
+              "expectOutput": "3",
+              "expectVars": {
+                "per_bag": 3
+              }
+            },
+            {
+              "overrides": {
+                "shards": 8,
+                "bags": 8
+              },
+              "expectOutput": "1",
+              "expectVars": {
+                "per_bag": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-04-r4",
+          "trialType": "code",
+          "title": "Skill Rune: The Fair Share Spell",
+          "storyPrompt": "Lord Null sets `guards` to `0` to break Vortex's sharing spell. Write `safe_div(total, parts)` so it hands back `total // parts`, or `0` when there is a divide-by-zero.",
+          "objective": "Define `safe_div(total, parts)` to return `total // parts` inside `try:`, or return `0` on `ZeroDivisionError`. Then print `safe_div(loot, guards)`.",
+          "concepts": [
+            "error_handling",
+            "functions_def",
+            "functions_return",
+            "basic_math"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-04-04",
+          "starterCode": {
+            "explorer": "loot = 30\nguards = 0\ndef safe_div(total, parts):\n    try:\n        return total // parts\n    except ???:\n        return 0\nprint(safe_div(loot, guards))\n",
+            "standard": "loot = 30\nguards = 0\n",
+            "challenge": ""
+          },
+          "referenceSolution": "loot = 30\nguards = 0\ndef safe_div(total, parts):\n    try:\n        return total // parts\n    except ZeroDivisionError:\n        return 0\nprint(safe_div(loot, guards))\n",
+          "testCode": "assert safe_div(30, 6) == 5, 'safe_div(30, 6) should hand back 5'\nassert safe_div(9, 0) == 0, 'safe_div(9, 0) should hand back 0'\n_exp = '0'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip guards the spell: 'Inside the function, put the `//` line after `return` in `try:`, and `return 0` inside `except ZeroDivisionError:`.'",
+            "tier2_pattern": "def safe_div(<total>, <parts>):\n    try:\n        return <total> // <parts>\n    except <ErrorName>:\n        return <backup>\n\nprint(safe_div(loot, guards))",
+            "tier3_walkthrough": "Write:\ndef safe_div(total, parts):\n    try:\n        return total // parts\n    except ZeroDivisionError:\n        return 0\nprint(safe_div(loot, guards))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "def",
+            "return",
+            "try",
+            "except",
+            "math_op"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "guards": 6
+              },
+              "expectOutput": "5"
+            },
+            {
+              "overrides": {
+                "loot": 9,
+                "guards": 2
+              },
+              "expectOutput": "4"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-04-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Fill the Cube Room",
+          "storyPrompt": "A cube room in the citadel is `side` blocks long on every edge. The power symbol `**` tells you how many small blocks fill it: the side to the power of `3`.",
+          "objective": "Create the variable `blocks` storing `side` to the power of `3` using `**`, then print `blocks`.",
+          "concepts": [
+            "basic_math"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-04-04b",
+          "starterCode": {
+            "explorer": "side = 4\nblocks = side ??? 3\nprint(blocks)\n",
+            "standard": "side = 4\n",
+            "challenge": ""
+          },
+          "referenceSolution": "side = 4\nblocks = side ** 3\nprint(blocks)\n",
+          "testCode": "assert blocks == 64, f'blocks should be 64, got {blocks!r}'\n_exp = '64'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip measures the room: 'Use the power symbol `**` with `side` on the left and the number of times to multiply on the right.'",
+            "tier2_pattern": "blocks = side ** <power>\nprint(blocks)",
+            "tier3_walkthrough": "Write:\nblocks = side ** 3\nprint(blocks)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "assign",
+            "math_op",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "side": 2
+              },
+              "expectOutput": "8",
+              "expectVars": {
+                "blocks": 8
+              }
+            },
+            {
+              "overrides": {
+                "side": 5
+              },
+              "expectOutput": "125",
+              "expectVars": {
+                "blocks": 125
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-04-r6",
+          "trialType": "code",
+          "title": "Skill Rune: How Far to the Core?",
+          "storyPrompt": "A scout drone at `drone` flies toward Null's core at `core`. Split each 3D point into three numbers, take each matching pair away from each other, square each gap with `** 2`, and add all three.",
+          "objective": "Split `drone` into `x1`, `y1`, `z1` and `core` into `x2`, `y2`, `z2`. Create the variable `gap` storing the squared 3D distance between them, then print `gap`.",
+          "concepts": [
+            "tuples",
+            "coords_3d",
+            "basic_math"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-04-05",
+          "starterCode": {
+            "explorer": "drone = (2, 1, 5)\ncore = (5, 5, 5)\nx1, y1, z1 = drone\nx2, y2, z2 = core\ngap = (x2 - x1) ** 2 + (y2 - y1) ** 2 + ???\nprint(gap)\n",
+            "standard": "drone = (2, 1, 5)\ncore = (5, 5, 5)\n",
+            "challenge": ""
+          },
+          "referenceSolution": "drone = (2, 1, 5)\ncore = (5, 5, 5)\nx1, y1, z1 = drone\nx2, y2, z2 = core\ngap = (x2 - x1) ** 2 + (y2 - y1) ** 2 + (z2 - z1) ** 2\nprint(gap)\n",
+          "testCode": "assert gap == 25, f'gap should be 25, got {gap!r}'\n_exp = '25'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip measures the flight: 'Split both tuples first. Then work out each gap in `( )`, square it with `** 2`, and add the three squares with `+`.'",
+            "tier2_pattern": "x1, y1, z1 = drone\nx2, y2, z2 = core\ngap = (<x_gap>) ** 2 + (<y_gap>) ** 2 + (<z_gap>) ** 2\nprint(gap)",
+            "tier3_walkthrough": "Write:\nx1, y1, z1 = drone\nx2, y2, z2 = core\ngap = (x2 - x1) ** 2 + (y2 - y1) ** 2 + (z2 - z1) ** 2\nprint(gap)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "tuple",
+            "math_op",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "drone": [
+                  0,
+                  0,
+                  0
+                ],
+                "core": [
+                  2,
+                  3,
+                  6
+                ]
+              },
+              "expectOutput": "49",
+              "expectVars": {
+                "gap": 49
+              }
+            },
+            {
+              "overrides": {
+                "drone": [
+                  1,
+                  1,
+                  1
+                ],
+                "core": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "expectOutput": "0",
+              "expectVars": {
+                "gap": 0
+              }
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -3085,7 +4957,8 @@
             "text": "Era complete! Vortex is free! Step through the portal into Polygon Valley and the 64-Bit Era!"
           }
         ]
-      }
+      },
+      "skillRunesRequired": 2
     }
   ]
 }

@@ -343,6 +343,268 @@
             "equipLayer": "tunic",
             "equipKey": "violet"
           }
+        },
+        {
+          "id": "trial-64-01-r1",
+          "trialType": "code",
+          "title": "Skill Rune: Floating Prism",
+          "storyPrompt": "Polywing found a glowing prism floating over Polygon Valley. Give the `Prism` blueprint a `rise` action that lifts it higher by changing `self.z`.",
+          "objective": "Inside `Prism`, add `rise(self)` that adds `3` to `self.z`. Create `p = Prism(1, 2, start_z)`, call `p.rise()`, and print `p.z`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d",
+            "tuples"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-01-01",
+          "starterCode": {
+            "explorer": "class Prism:\n    def __init__(self, x, y, z):\n        self.x, self.y, self.z = x, y, z\n    def rise(self):\n        self.z = self.z + ???\n\nstart_z = 4\np = Prism(1, 2, start_z)\np.rise()\nprint(p.z)\n",
+            "standard": "class Prism:\n    def __init__(self, x, y, z):\n        self.x, self.y, self.z = x, y, z\n\nstart_z = 4\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Prism:\n    def __init__(self, x, y, z):\n        self.x, self.y, self.z = x, y, z\n    def rise(self):\n        self.z = self.z + 3\n\nstart_z = 4\np = Prism(1, 2, start_z)\np.rise()\nprint(p.z)\n",
+          "testCode": "assert p.z == 7, f\"Expected p.z to be 7 after one rise, got {p.z!r}\"\n_p2 = Prism(0, 0, 10)\n_p2.rise()\nassert _p2.z == 13, f\"rise() should add 3 to self.z, but Prism(0, 0, 10) ended at z = {_p2.z!r}\"\nassert _p2.x == 0 and _p2.y == 0, \"rise() should only change z, not x or y\"\n_exp_out = '7'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Add a new action inside `Prism` that takes only `self` and adds to `self.z`. Then call it on `p` and print `p.z`.",
+            "tier2_pattern": "    def rise(self):\n        self.z = self.z + <lift>\n\np = Prism(1, 2, start_z)\np.rise()\nprint(<value>)",
+            "tier3_walkthrough": "Add inside `Prism`:\n    def rise(self):\n        self.z = self.z + 3\nThen write:\np = Prism(1, 2, start_z)\np.rise()\nprint(p.z)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "start_z": 10
+              },
+              "expectOutput": "13"
+            },
+            {
+              "overrides": {
+                "start_z": 0
+              },
+              "expectOutput": "3"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-01-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Stuck Watchtower",
+          "storyPrompt": "Polywing's watchtower should grow taller, but `t.grow(4)` crashes with a `TypeError`. Every action inside a class needs `self` as its first input.",
+          "objective": "Fix `grow` inside `Tower` so `t.grow(4)` changes `t.height` to `10` and prints `10`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-01-02",
+          "bugSummary": "`grow` is missing `self` as its first input, so `t.grow(4)` crashes with a `TypeError`.",
+          "starterCode": {
+            "explorer": "class Tower:\n    def __init__(self, height):\n        self.height = height\n    def grow(amount):\n        self.height = self.height + amount\n\nt = Tower(6)\nt.grow(4)\nprint(t.height)\n",
+            "standard": "class Tower:\n    def __init__(self, height):\n        self.height = height\n    def grow(amount):\n        self.height = self.height + amount\n\nt = Tower(6)\nt.grow(4)\nprint(t.height)\n",
+            "challenge": "class Tower:\n    def __init__(self, height):\n        self.height = height\n    def grow(amount):\n        self.height = self.height + amount\n\nt = Tower(6)\nt.grow(4)\nprint(t.height)\n"
+          },
+          "referenceSolution": "class Tower:\n    def __init__(self, height):\n        self.height = height\n    def grow(self, amount):\n        self.height = self.height + amount\n\nt = Tower(6)\nt.grow(4)\nprint(t.height)\n",
+          "testCode": "assert t.height == 10, f\"Expected t.height to be 10, got {t.height!r}\"\n_t2 = Tower(1)\n_t2.grow(2)\nassert _t2.height == 3, \"grow(amount) should add amount to self.height\"\n_exp_out = '10'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Look at line 4 where `grow` is made. Every action inside a class needs one special word as its very first input.",
+            "tier2_pattern": "    def grow(<first_input>, amount):\n        self.height = self.height + amount",
+            "tier3_walkthrough": "Add `self` as the first input of `grow`:\n    def grow(self, amount):"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def"
+          ]
+        },
+        {
+          "id": "trial-64-01-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Star Map Label",
+          "storyPrompt": "Polywing is making a map of the stars over the valley. Build a `Star` blueprint that saves a name and a 3D spot, and hands back its name and height as a locked group in `()`.",
+          "objective": "Create `class Star:` with `__init__(self, name, x, y, z)` saving all four on `self`, plus `label(self)` returning `(self.name, self.z)`. Create `s = Star(star_name, 3, 5, height)` and print `s.label()`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d",
+            "tuples"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-01-03",
+          "starterCode": {
+            "explorer": "class Star:\n    def __init__(self, name, x, y, z):\n        self.name = name\n        self.x, self.y, self.z = x, y, z\n    def label(self):\n        return (self.name, self.???)\n\nstar_name = \"Vega\"\nheight = 30\ns = Star(star_name, 3, 5, height)\nprint(s.label())\n",
+            "standard": "star_name = \"Vega\"\nheight = 30\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Star:\n    def __init__(self, name, x, y, z):\n        self.name = name\n        self.x, self.y, self.z = x, y, z\n    def label(self):\n        return (self.name, self.z)\n\nstar_name = \"Vega\"\nheight = 30\ns = Star(star_name, 3, 5, height)\nprint(s.label())\n",
+          "testCode": "assert s.x == 3 and s.y == 5 and s.z == 30, \"Star should save x, y and z on self\"\nassert s.label() == (\"Vega\", 30), f\"Expected s.label() to be ('Vega', 30), got {s.label()!r}\"\nassert Star(\"Sol\", 0, 0, 1).label() == (\"Sol\", 1), \"label() should return (self.name, self.z)\"\n_exp_out = \"('Vega', 30)\"\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Save all four inputs on `self` inside `__init__`, then add a `label` action that returns the name and the height together inside parentheses.",
+            "tier2_pattern": "class Star:\n    def __init__(self, name, x, y, z):\n        self.name = <name_input>\n        self.x, self.y, self.z = <x_y_z>\n    def label(self):\n        return (<name_value>, <height_value>)\n\ns = Star(star_name, 3, 5, height)\nprint(s.label())",
+            "tier3_walkthrough": "Write:\nclass Star:\n    def __init__(self, name, x, y, z):\n        self.name = name\n        self.x, self.y, self.z = x, y, z\n    def label(self):\n        return (self.name, self.z)\n\ns = Star(star_name, 3, 5, height)\nprint(s.label())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "tuple"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "star_name": "Rigel",
+                "height": 12
+              },
+              "expectOutput": "('Rigel', 12)"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-01-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Gem Name Tag",
+          "storyPrompt": "Bram wants every gem in the valley to print a friendly label instead of a messy one. Add `__str__(self)` to `Gem` so `print()` shows its color and how much it is worth.",
+          "objective": "Add `__str__(self)` to `Gem` so it returns text like `Blue gem worth 12`, using `self.color` and `self.value`. Then print `Gem(gem_color, gem_value)`.",
+          "concepts": [
+            "classes_intro",
+            "f_strings"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-01-04",
+          "starterCode": {
+            "explorer": "class Gem:\n    def __init__(self, color, value):\n        self.color = color\n        self.value = value\n    def __str__(self):\n        return f\"{self.color} gem worth {self.???}\"\n\ngem_color = \"Blue\"\ngem_value = 12\nprint(Gem(gem_color, gem_value))\n",
+            "standard": "class Gem:\n    def __init__(self, color, value):\n        self.color = color\n        self.value = value\n\ngem_color = \"Blue\"\ngem_value = 12\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Gem:\n    def __init__(self, color, value):\n        self.color = color\n        self.value = value\n    def __str__(self):\n        return f\"{self.color} gem worth {self.value}\"\n\ngem_color = \"Blue\"\ngem_value = 12\nprint(Gem(gem_color, gem_value))\n",
+          "testCode": "_val = str(Gem(\"Red\", 5))\nassert \"{\" not in _val, \"Curly braces were printed! Put the letter f right before the opening quote.\"\nassert _val == \"Red gem worth 5\", f\"Expected str(Gem('Red', 5)) to be 'Red gem worth 5', got {_val!r}\"\n_exp_out = 'Blue gem worth 12'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Add `def __str__(self):` inside `Gem` and return an f-string that puts `self.color` and `self.value` into the label.",
+            "tier2_pattern": "    def __str__(self):\n        return f\"{<color_value>} gem worth {<worth_value>}\"\n\nprint(Gem(<color>, <worth>))",
+            "tier3_walkthrough": "Add inside `Gem`:\n    def __str__(self):\n        return f\"{self.color} gem worth {self.value}\"\nThen write:\nprint(Gem(gem_color, gem_value))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "fstring"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "gem_color": "Green",
+                "gem_value": 40
+              },
+              "expectOutput": "Green gem worth 40"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-01-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Tower Lookout",
+          "storyPrompt": "A lookout tower can keep a star inside it as `self.target`. Then the tower can read the star's height and tell how far above the tower that star shines.",
+          "objective": "Inside `Tower`, add `gap_above(self)` returning `self.target.z - self.height`. Create `north = Star(star_z)` and `tower = Tower(north)`, then print `tower.gap_above()`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-01-05",
+          "starterCode": {
+            "explorer": "class Star:\n    def __init__(self, z):\n        self.z = z\n\nclass Tower:\n    def __init__(self, target, height=8):\n        self.target = target\n        self.height = height\n    def gap_above(self):\n        return self.target.??? - self.height\n\nstar_z = 20\nnorth = Star(star_z)\ntower = Tower(north)\nprint(tower.gap_above())\n",
+            "standard": "class Star:\n    def __init__(self, z):\n        self.z = z\n\nclass Tower:\n    def __init__(self, target, height=8):\n        self.target = target\n        self.height = height\n\nstar_z = 20\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Star:\n    def __init__(self, z):\n        self.z = z\n\nclass Tower:\n    def __init__(self, target, height=8):\n        self.target = target\n        self.height = height\n    def gap_above(self):\n        return self.target.z - self.height\n\nstar_z = 20\nnorth = Star(star_z)\ntower = Tower(north)\nprint(tower.gap_above())\n",
+          "testCode": "assert tower.gap_above() == 12, f\"Expected tower.gap_above() to be 12, got {tower.gap_above()!r}\"\nassert Tower(Star(50), 10).gap_above() == 40, \"gap_above() should take self.height away from self.target.z\"\n_exp_out = '12'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Inside `Tower`, add a `gap_above` action that reads `.z` from the star saved in `self.target`, then takes away `self.height`.",
+            "tier2_pattern": "    def gap_above(self):\n        return self.target.<coord> - self.<tower_value>\n\nnorth = Star(<z_input>)\ntower = Tower(<target>)\nprint(tower.gap_above())",
+            "tier3_walkthrough": "Add inside `Tower`:\n    def gap_above(self):\n        return self.target.z - self.height\nThen write:\nnorth = Star(star_z)\ntower = Tower(north)\nprint(tower.gap_above())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "star_z": 30
+              },
+              "expectOutput": "22"
+            },
+            {
+              "overrides": {
+                "star_z": 8
+              },
+              "expectOutput": "0"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-01-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Ride With Polywing",
+          "storyPrompt": "Polywing carries a hero on its back. The dragon saves the hero as `self.rider`, so when the dragon climbs, it can lift the hero's `z` too.",
+          "objective": "Inside `Dragon`, add `climb(self, lift)` that adds `lift` to `self.rider.z`. Create `hero = Hero3D(3)` and `polywing = Dragon(hero)`, call `polywing.climb(lift)`, and print `hero.z`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-01-05",
+          "starterCode": {
+            "explorer": "class Hero3D:\n    def __init__(self, z):\n        self.z = z\n\nclass Dragon:\n    def __init__(self, rider):\n        self.rider = rider\n    def climb(self, lift):\n        self.rider.z = self.rider.z + ???\n\nlift = 7\nhero = Hero3D(3)\npolywing = Dragon(hero)\npolywing.climb(lift)\nprint(hero.z)\n",
+            "standard": "class Hero3D:\n    def __init__(self, z):\n        self.z = z\n\nclass Dragon:\n    def __init__(self, rider):\n        self.rider = rider\n\nlift = 7\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Hero3D:\n    def __init__(self, z):\n        self.z = z\n\nclass Dragon:\n    def __init__(self, rider):\n        self.rider = rider\n    def climb(self, lift):\n        self.rider.z = self.rider.z + lift\n\nlift = 7\nhero = Hero3D(3)\npolywing = Dragon(hero)\npolywing.climb(lift)\nprint(hero.z)\n",
+          "testCode": "assert hero.z == 10, f\"Expected hero.z to be 10 after the climb, got {hero.z!r}\"\n_h = Hero3D(0)\nDragon(_h).climb(5)\nassert _h.z == 5, \"climb(lift) should add lift to self.rider.z\"\n_exp_out = '10'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Inside `Dragon`, add a `climb` action that changes `.z` on the hero saved in `self.rider`. Then make the hero and the dragon, climb, and print the hero's height.",
+            "tier2_pattern": "    def climb(self, lift):\n        self.rider.z = self.rider.z + <amount>\n\nhero = Hero3D(<start_z>)\npolywing = Dragon(<rider>)\npolywing.climb(lift)\nprint(<value>)",
+            "tier3_walkthrough": "Add inside `Dragon`:\n    def climb(self, lift):\n        self.rider.z = self.rider.z + lift\nThen write:\nhero = Hero3D(3)\npolywing = Dragon(hero)\npolywing.climb(lift)\nprint(hero.z)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "lift": 12
+              },
+              "expectOutput": "15"
+            },
+            {
+              "overrides": {
+                "lift": 0
+              },
+              "expectOutput": "3"
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -393,7 +655,8 @@
             "text": "Polywing is free! Head through the portal to Stonelight Courtyard."
           }
         ]
-      }
+      },
+      "skillRunesRequired": 2
     },
     {
       "id": "realm-64-02-courtyard",
@@ -823,6 +1086,255 @@
             "equipLayer": "tunic",
             "equipKey": "amber"
           }
+        },
+        {
+          "id": "trial-64-02-r1",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: Player Can't Jump",
+          "storyPrompt": "In Stonelight Courtyard, `Player().jump()` crashes with an `AttributeError`. `Player` should get every action from its parent class `Hero3D`, but the two are not connected yet.",
+          "objective": "Fix `class Player` so it gets its actions from `Hero3D` and `Player().jump()` prints `HOP!`.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-02-02",
+          "bugSummary": "`Player` is not connected to its parent class `Hero3D`, so `Player().jump()` crashes with an `AttributeError`.",
+          "starterCode": {
+            "explorer": "class Hero3D:\n    def jump(self):\n        return \"HOP!\"\n\nclass Player:\n    pass\n\nprint(Player().jump())\n",
+            "standard": "class Hero3D:\n    def jump(self):\n        return \"HOP!\"\n\nclass Player:\n    pass\n\nprint(Player().jump())\n",
+            "challenge": "class Hero3D:\n    def jump(self):\n        return \"HOP!\"\n\nclass Player:\n    pass\n\nprint(Player().jump())\n"
+          },
+          "referenceSolution": "class Hero3D:\n    def jump(self):\n        return \"HOP!\"\n\nclass Player(Hero3D):\n    pass\n\nprint(Player().jump())\n",
+          "testCode": "assert issubclass(Player, Hero3D), \"Player should get its actions from Hero3D: class Player(Hero3D):\"\nassert Player().jump() == \"HOP!\", f\"Expected Player().jump() to be 'HOP!', got {Player().jump()!r}\"\n_exp_out = 'HOP!'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Look at line 5 (`class Player:`). A child class names its parent class inside parentheses right after its own name.",
+            "tier2_pattern": "class Player(<parent_class>):\n    pass",
+            "tier3_walkthrough": "Change line 5 to:\nclass Player(Hero3D):"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "return"
+          ]
+        },
+        {
+          "id": "trial-64-02-r2",
+          "trialType": "code",
+          "title": "Skill Rune: Triple-Light Prism",
+          "storyPrompt": "A plain `Gem` shines with its own value. A `Prism` is a child class of `Gem` that shines three times as bright, so it needs its own `shine` action with the same name.",
+          "objective": "Create child class `Prism(Gem)` with its own `shine(self)` returning `self.value * 3`. Then print `Prism(gem_value).shine()`.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-02-03",
+          "starterCode": {
+            "explorer": "class Gem:\n    def __init__(self, value):\n        self.value = value\n    def shine(self):\n        return self.value\n\nclass Prism(Gem):\n    def shine(self):\n        return self.value * ???\n\ngem_value = 4\nprint(Prism(gem_value).shine())\n",
+            "standard": "class Gem:\n    def __init__(self, value):\n        self.value = value\n    def shine(self):\n        return self.value\n\ngem_value = 4\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Gem:\n    def __init__(self, value):\n        self.value = value\n    def shine(self):\n        return self.value\n\nclass Prism(Gem):\n    def shine(self):\n        return self.value * 3\n\ngem_value = 4\nprint(Prism(gem_value).shine())\n",
+          "testCode": "assert issubclass(Prism, Gem), \"Prism should be a child class of Gem: class Prism(Gem):\"\nassert Gem(5).shine() == 5, \"Gem's own shine() should still return self.value\"\nassert Prism(5).shine() == 15, f\"Expected Prism(5).shine() to be 15, got {Prism(5).shine()!r}\"\n_exp_out = '12'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Make `Prism` a child class of `Gem`, then give it its own `shine(self)` that returns three times `self.value`.",
+            "tier2_pattern": "class Prism(<parent>):\n    def shine(self):\n        return self.value * <times>\n\nprint(Prism(gem_value).shine())",
+            "tier3_walkthrough": "Write:\nclass Prism(Gem):\n    def shine(self):\n        return self.value * 3\n\nprint(Prism(gem_value).shine())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "return",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "gem_value": 10
+              },
+              "expectOutput": "30"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-02-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Smoke or Fire",
+          "storyPrompt": "Every `Dragon` in the courtyard breathes smoke. A `FireDragon` is a child class of `Dragon`, so give it its own `breath` action that breathes fire instead.",
+          "objective": "Create child class `FireDragon(Dragon)` with its own `breath(self)` returning text like `Vertex breathes fire`, using `self.name`. Then print `FireDragon(dragon_name).breath()`.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d",
+            "f_strings"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-02-03b",
+          "starterCode": {
+            "explorer": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n    def breath(self):\n        return f\"{self.name} breathes smoke\"\n\nclass FireDragon(Dragon):\n    def breath(self):\n        return f\"{self.name} breathes ???\"\n\ndragon_name = \"Vertex\"\nprint(FireDragon(dragon_name).breath())\n",
+            "standard": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n    def breath(self):\n        return f\"{self.name} breathes smoke\"\n\ndragon_name = \"Vertex\"\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n    def breath(self):\n        return f\"{self.name} breathes smoke\"\n\nclass FireDragon(Dragon):\n    def breath(self):\n        return f\"{self.name} breathes fire\"\n\ndragon_name = \"Vertex\"\nprint(FireDragon(dragon_name).breath())\n",
+          "testCode": "assert issubclass(FireDragon, Dragon), \"FireDragon should be a child class of Dragon: class FireDragon(Dragon):\"\nassert Dragon(\"Ash\").breath() == \"Ash breathes smoke\", \"Dragon's own breath() should not change\"\nassert FireDragon(\"Ash\").breath() == \"Ash breathes fire\", f\"Expected FireDragon('Ash').breath() to be 'Ash breathes fire', got {FireDragon('Ash').breath()!r}\"\n_exp_out = 'Vertex breathes fire'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Make `FireDragon` a child class of `Dragon`, then give it its own `breath(self)` that returns an f-string with `self.name` and the word fire.",
+            "tier2_pattern": "class FireDragon(<parent>):\n    def breath(self):\n        return f\"{<name_value>} breathes <element>\"\n\nprint(FireDragon(dragon_name).breath())",
+            "tier3_walkthrough": "Write:\nclass FireDragon(Dragon):\n    def breath(self):\n        return f\"{self.name} breathes fire\"\n\nprint(FireDragon(dragon_name).breath())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "return",
+            "fstring"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "dragon_name": "Ember"
+              },
+              "expectOutput": "Ember breathes fire"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-02-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Hero on the Wall",
+          "storyPrompt": "`Player` already saves a `name`. A `Hero3D` is a child class that also needs a height `z`, so its own `__init__` runs the parent's setup first with `super().__init__(name)`.",
+          "objective": "Create `Hero3D(Player)` whose `__init__(self, name, z)` calls `super().__init__(name)` and saves `self.z = z`. Create `h = Hero3D(hero_name, height)` and print `f\"{h.name} at {h.z}\"`.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d",
+            "f_strings"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-02-04",
+          "starterCode": {
+            "explorer": "class Player:\n    def __init__(self, name):\n        self.name = name\n\nclass Hero3D(Player):\n    def __init__(self, name, z):\n        super().__init__(???)\n        self.z = z\n\nhero_name = \"Pip\"\nheight = 12\nh = Hero3D(hero_name, height)\nprint(f\"{h.name} at {h.z}\")\n",
+            "standard": "class Player:\n    def __init__(self, name):\n        self.name = name\n\nhero_name = \"Pip\"\nheight = 12\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Player:\n    def __init__(self, name):\n        self.name = name\n\nclass Hero3D(Player):\n    def __init__(self, name, z):\n        super().__init__(name)\n        self.z = z\n\nhero_name = \"Pip\"\nheight = 12\nh = Hero3D(hero_name, height)\nprint(f\"{h.name} at {h.z}\")\n",
+          "testCode": "assert issubclass(Hero3D, Player), \"Hero3D should be a child class of Player: class Hero3D(Player):\"\n_h = Hero3D(\"Ada\", 3)\nassert _h.name == \"Ada\", \"Hero3D should still get self.name from Player. Did you call super().__init__(name)?\"\nassert _h.z == 3, \"Hero3D should save self.z = z\"\n_exp_out = 'Pip at 12'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Inside `Hero3D.__init__`, call `super().__init__(...)` with the hero's name so `Player` saves it, then save `z` on `self`.",
+            "tier2_pattern": "class Hero3D(<parent>):\n    def __init__(self, name, z):\n        super().__init__(<name_input>)\n        self.z = <z_input>\n\nh = Hero3D(hero_name, height)\nprint(f\"{h.name} at {h.z}\")",
+            "tier3_walkthrough": "Write:\nclass Hero3D(Player):\n    def __init__(self, name, z):\n        super().__init__(name)\n        self.z = z\n\nh = Hero3D(hero_name, height)\nprint(f\"{h.name} at {h.z}\")"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "call:super"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "hero_name": "Bram",
+                "height": 40
+              },
+              "expectOutput": "Bram at 40"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-02-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Gem With a Price",
+          "storyPrompt": "A `Gem` saves its `color`. A `Gem3D` is a child class that saves a `value` too. Let the parent save the color with `super()`, then save the value yourself.",
+          "objective": "Create `Gem3D(Gem)` whose `__init__(self, color, value)` calls `super().__init__(color)` and saves `self.value = value`. Create `g = Gem3D(gem_color, gem_value)`, then print `g.color` and `g.value` on one line.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-02-04b",
+          "starterCode": {
+            "explorer": "class Gem:\n    def __init__(self, color):\n        self.color = color\n\nclass Gem3D(Gem):\n    def __init__(self, color, value):\n        super().__init__(color)\n        self.value = ???\n\ngem_color = \"Red\"\ngem_value = 25\ng = Gem3D(gem_color, gem_value)\nprint(g.color, g.value)\n",
+            "standard": "class Gem:\n    def __init__(self, color):\n        self.color = color\n\ngem_color = \"Red\"\ngem_value = 25\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Gem:\n    def __init__(self, color):\n        self.color = color\n\nclass Gem3D(Gem):\n    def __init__(self, color, value):\n        super().__init__(color)\n        self.value = value\n\ngem_color = \"Red\"\ngem_value = 25\ng = Gem3D(gem_color, gem_value)\nprint(g.color, g.value)\n",
+          "testCode": "assert issubclass(Gem3D, Gem), \"Gem3D should be a child class of Gem: class Gem3D(Gem):\"\n_g = Gem3D(\"Jade\", 7)\nassert _g.color == \"Jade\", \"Gem3D should still get self.color from Gem. Did you call super().__init__(color)?\"\nassert _g.value == 7, \"Gem3D should save self.value = value\"\n_exp_out = 'Red 25'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "In `Gem3D.__init__`, pass the color up to `Gem` with `super().__init__(...)`, then store the value in `self.value`. Print both values with one `print()`.",
+            "tier2_pattern": "class Gem3D(<parent>):\n    def __init__(self, color, value):\n        super().__init__(<color_input>)\n        self.value = <value_input>\n\ng = Gem3D(gem_color, gem_value)\nprint(g.<first>, g.<second>)",
+            "tier3_walkthrough": "Write:\nclass Gem3D(Gem):\n    def __init__(self, color, value):\n        super().__init__(color)\n        self.value = value\n\ng = Gem3D(gem_color, gem_value)\nprint(g.color, g.value)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "call:super",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "gem_color": "Gold",
+                "gem_value": 90
+              },
+              "expectOutput": "Gold 90"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-02-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Bolt and Coil Boost",
+          "storyPrompt": "Bolts and coils are different classes, but both have a `boost` action. Send the same `lift` to both in one short list loop, and each one boosts it in its own way.",
+          "objective": "With `Bolt` (returning `n * 2`) and `Coil` (returning `n + 1`), create `parts = [Bolt(), Coil()]`. Collect `p.boost(lift)` for each `p` in `parts` into `out` using a one-line list loop `[... for ... in ...]`, and print `out`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d",
+            "list_comprehensions"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-02-05",
+          "starterCode": {
+            "explorer": "class Bolt:\n    def boost(self, n):\n        return n * 2\n\nclass Coil:\n    def boost(self, n):\n        return n + 1\n\nlift = 5\nparts = [Bolt(), Coil()]\nout = [p.boost(lift) for p in ???]\nprint(out)\n",
+            "standard": "class Bolt:\n    def boost(self, n):\n        return n * 2\n\nclass Coil:\n    def boost(self, n):\n        return n + 1\n\nlift = 5\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Bolt:\n    def boost(self, n):\n        return n * 2\n\nclass Coil:\n    def boost(self, n):\n        return n + 1\n\nlift = 5\nparts = [Bolt(), Coil()]\nout = [p.boost(lift) for p in parts]\nprint(out)\n",
+          "testCode": "assert Bolt().boost(4) == 8 and Coil().boost(4) == 5, \"Check that Bolt.boost and Coil.boost return the right numbers\"\nassert out == [10, 6], f\"Expected out to be [10, 6], got {out!r}\"\n_exp_out = '[10, 6]'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Put a `Bolt()` and a `Coil()` in a list called `parts`, then use a one-line list loop that calls `.boost(lift)` on each part.",
+            "tier2_pattern": "parts = [<first_part>, <second_part>]\nout = [<boost_call> for p in <list_name>]\nprint(out)",
+            "tier3_walkthrough": "Add:\nparts = [Bolt(), Coil()]\nout = [p.boost(lift) for p in parts]\nprint(out)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "return",
+            "list_comp"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "lift": 3
+              },
+              "expectOutput": "[6, 4]",
+              "expectVars": {
+                "out": [
+                  6,
+                  4
+                ]
+              }
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -873,7 +1385,8 @@
             "text": "Vertex is free! Step through the portal to Poly-Forge Arena."
           }
         ]
-      }
+      },
+      "skillRunesRequired": 2
     },
     {
       "id": "realm-64-05-workshop",
@@ -1177,6 +1690,278 @@
             "tier3_walkthrough": "Tap Option A (`One loop can call the same action name on different types of objects`)."
           },
           "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-05-r1",
+          "trialType": "code",
+          "title": "Skill Rune: Paint the Arena Shapes",
+          "storyPrompt": "Vector's arena has stars and prisms. They are different classes, but both have a `draw` action, so one loop can draw every shape.",
+          "objective": "Give `Prism` its own `draw(self)` returning text like `red prism`, using `self.color`. Create `shapes = [Star(color), Prism(color)]`, then use a `for` loop to print `s.draw()` for each `s` in `shapes`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d",
+            "for_loops",
+            "f_strings"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-05-01",
+          "starterCode": {
+            "explorer": "class Star:\n    def __init__(self, color):\n        self.color = color\n    def draw(self):\n        return f\"{self.color} star\"\n\nclass Prism:\n    def __init__(self, color):\n        self.color = color\n    def draw(self):\n        return f\"{self.color} ???\"\n\ncolor = \"red\"\nshapes = [Star(color), Prism(color)]\nfor s in shapes:\n    print(s.draw())\n",
+            "standard": "class Star:\n    def __init__(self, color):\n        self.color = color\n    def draw(self):\n        return f\"{self.color} star\"\n\nclass Prism:\n    def __init__(self, color):\n        self.color = color\n\ncolor = \"red\"\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Star:\n    def __init__(self, color):\n        self.color = color\n    def draw(self):\n        return f\"{self.color} star\"\n\nclass Prism:\n    def __init__(self, color):\n        self.color = color\n    def draw(self):\n        return f\"{self.color} prism\"\n\ncolor = \"red\"\nshapes = [Star(color), Prism(color)]\nfor s in shapes:\n    print(s.draw())\n",
+          "testCode": "assert Prism(\"gold\").draw() == \"gold prism\", f\"Expected Prism('gold').draw() to be 'gold prism', got {Prism('gold').draw()!r}\"\nassert OUTPUT.split() == [\"red\", \"star\", \"red\", \"prism\"], f\"Expected two lines, 'red star' then 'red prism', got {OUTPUT.strip()!r}\"\nassert OUTPUT.strip().splitlines() == [\"red star\", \"red prism\"], f\"Print each shape on its own line, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Add a `draw(self)` action inside `Prism` that returns an f-string with `self.color`. Then loop over `shapes` with `for` and print what each `draw()` gives back.",
+            "tier2_pattern": "    def draw(self):\n        return f\"{<color_value>} prism\"\n\nshapes = [Star(color), Prism(color)]\nfor s in <list_name>:\n    print(<draw_call>)",
+            "tier3_walkthrough": "Add inside `Prism`:\n    def draw(self):\n        return f\"{self.color} prism\"\nThen write:\nshapes = [Star(color), Prism(color)]\nfor s in shapes:\n    print(s.draw())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "return",
+            "for",
+            "fstring"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "color": "blue"
+              },
+              "expectOutput": "blue star\nblue prism"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-05-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Tower Height Bug",
+          "storyPrompt": "Vector's tower should report its full height, but `total_height` crashes with a `NameError`. Lord Null left out `self.` in front of one saved value.",
+          "objective": "Fix `total_height` inside `Tower` so it uses `self.floors` and the code prints `15`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-05-02",
+          "bugSummary": "`total_height` uses `floors` without `self.` in front, so Python cannot find it and stops with a `NameError`.",
+          "starterCode": {
+            "explorer": "class Tower:\n    def __init__(self, floors, floor_height):\n        self.floors = floors\n        self.floor_height = floor_height\n    def total_height(self):\n        return floors * self.floor_height\n\nprint(Tower(5, 3).total_height())\n",
+            "standard": "class Tower:\n    def __init__(self, floors, floor_height):\n        self.floors = floors\n        self.floor_height = floor_height\n    def total_height(self):\n        return floors * self.floor_height\n\nprint(Tower(5, 3).total_height())\n",
+            "challenge": "class Tower:\n    def __init__(self, floors, floor_height):\n        self.floors = floors\n        self.floor_height = floor_height\n    def total_height(self):\n        return floors * self.floor_height\n\nprint(Tower(5, 3).total_height())\n"
+          },
+          "referenceSolution": "class Tower:\n    def __init__(self, floors, floor_height):\n        self.floors = floors\n        self.floor_height = floor_height\n    def total_height(self):\n        return self.floors * self.floor_height\n\nprint(Tower(5, 3).total_height())\n",
+          "testCode": "assert Tower(2, 4).total_height() == 8, \"total_height() should multiply self.floors by self.floor_height\"\n_exp_out = '15'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Look at line 6. A value saved in `__init__` needs `self.` in front when another action uses it.",
+            "tier2_pattern": "    def total_height(self):\n        return self.<saved_value> * self.floor_height",
+            "tier3_walkthrough": "Change line 6 to:\n        return self.floors * self.floor_height"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "self_attr",
+            "return"
+          ]
+        },
+        {
+          "id": "trial-64-05-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Measure a Cube",
+          "storyPrompt": "A cube has the same length on every side. To find how much a `Cube` can hold, multiply its side by itself three times.",
+          "objective": "Add `volume(self)` to `Cube` returning `self.side * self.side * self.side`, then print `Cube(side).volume()`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-05-03",
+          "starterCode": {
+            "explorer": "class Cube:\n    def __init__(self, side):\n        self.side = side\n    def volume(self):\n        return self.side * self.side * ???\n\nside = 3\nprint(Cube(side).volume())\n",
+            "standard": "class Cube:\n    def __init__(self, side):\n        self.side = side\n\nside = 3\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Cube:\n    def __init__(self, side):\n        self.side = side\n    def volume(self):\n        return self.side * self.side * self.side\n\nside = 3\nprint(Cube(side).volume())\n",
+          "testCode": "assert Cube(2).volume() == 8 and Cube(4).volume() == 64, \"volume() should multiply self.side by itself three times\"\n_exp_out = '27'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Add a `volume(self)` action inside `Cube` that multiplies `self.side` three times, then print the result for `Cube(side)`.",
+            "tier2_pattern": "    def volume(self):\n        return self.side * <second> * <third>\n\nprint(Cube(<side_input>).volume())",
+            "tier3_walkthrough": "Add inside `Cube`:\n    def volume(self):\n        return self.side * self.side * self.side\nThen write:\nprint(Cube(side).volume())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "return",
+            "self_attr",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "side": 2
+              },
+              "expectOutput": "8"
+            },
+            {
+              "overrides": {
+                "side": 5
+              },
+              "expectOutput": "125"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-05-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Count the Tower Floors",
+          "storyPrompt": "A `Tower` object can keep a whole list inside `self.floors`. Give it a `count` action so Vector knows how many floors the tower has.",
+          "objective": "Add `count(self)` to `Tower` returning `len(self.floors)`. Create `t = Tower(floors)` and print `t.count()`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-05-04",
+          "starterCode": {
+            "explorer": "class Tower:\n    def __init__(self, floors):\n        self.floors = floors\n    def count(self):\n        return len(self.???)\n\nfloors = [\"forge\", \"armory\", \"lookout\"]\nt = Tower(floors)\nprint(t.count())\n",
+            "standard": "class Tower:\n    def __init__(self, floors):\n        self.floors = floors\n\nfloors = [\"forge\", \"armory\", \"lookout\"]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Tower:\n    def __init__(self, floors):\n        self.floors = floors\n    def count(self):\n        return len(self.floors)\n\nfloors = [\"forge\", \"armory\", \"lookout\"]\nt = Tower(floors)\nprint(t.count())\n",
+          "testCode": "assert t.count() == 3, f\"Expected t.count() to be 3, got {t.count()!r}\"\nassert Tower([\"a\", \"b\"]).count() == 2, \"count() should return len(self.floors)\"\n_exp_out = '3'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Inside `Tower`, add a `count(self)` action that uses `len(...)` on the list saved in `self.floors`. Then make `t` and print its count.",
+            "tier2_pattern": "    def count(self):\n        return len(self.<list_name>)\n\nt = Tower(<floor_list>)\nprint(t.count())",
+            "tier3_walkthrough": "Add inside `Tower`:\n    def count(self):\n        return len(self.floors)\nThen write:\nt = Tower(floors)\nprint(t.count())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "return",
+            "call:len",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "floors": [
+                  "vault"
+                ]
+              },
+              "expectOutput": "1"
+            },
+            {
+              "overrides": {
+                "floors": [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "e"
+                ]
+              },
+              "expectOutput": "5"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-05-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Power Up the Props",
+          "storyPrompt": "Vector sends the same `power` to every prop in the arena. A `Lamp` turns it into twice as much light, and a `Door` adds 10 to it to swing open.",
+          "objective": "Create `props = [Lamp(), Door()]`, build `events` by calling `p.update(power)` on each `p` in `props` with a one-line list loop, and print `events`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d",
+            "list_comprehensions"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-05-05",
+          "starterCode": {
+            "explorer": "class Lamp:\n    def update(self, power):\n        return power * 2\n\nclass Door:\n    def update(self, power):\n        return power + 10\n\npower = 5\nprops = [Lamp(), Door()]\nevents = [p.update(power) for p in ???]\nprint(events)\n",
+            "standard": "class Lamp:\n    def update(self, power):\n        return power * 2\n\nclass Door:\n    def update(self, power):\n        return power + 10\n\npower = 5\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Lamp:\n    def update(self, power):\n        return power * 2\n\nclass Door:\n    def update(self, power):\n        return power + 10\n\npower = 5\nprops = [Lamp(), Door()]\nevents = [p.update(power) for p in props]\nprint(events)\n",
+          "testCode": "assert events == [10, 15], f\"Expected events to be [10, 15], got {events!r}\"\n_exp_out = '[10, 15]'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Store a `Lamp()` and a `Door()` in `props`, then use a one-line list loop that calls `.update(power)` on each prop and print the list.",
+            "tier2_pattern": "props = [<first_prop>, <second_prop>]\nevents = [<update_call> for p in <list_name>]\nprint(events)",
+            "tier3_walkthrough": "Add:\nprops = [Lamp(), Door()]\nevents = [p.update(power) for p in props]\nprint(events)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "list_comp",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "power": 8
+              },
+              "expectOutput": "[16, 18]",
+              "expectVars": {
+                "events": [
+                  16,
+                  18
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-64-05-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Flying Arena Prop",
+          "storyPrompt": "Most arena props stand still. A `FlyingProp` is a child class of `Prop` that zooms around, so give it its own `describe` action.",
+          "objective": "Create child class `FlyingProp(Prop)` with its own `describe(self)` returning text like `FLYING AT 7`, using `self.speed`. Then print `FlyingProp(speed).describe()`.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d",
+            "f_strings"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-05-06",
+          "starterCode": {
+            "explorer": "class Prop:\n    def __init__(self, speed):\n        self.speed = speed\n    def describe(self):\n        return \"STILL\"\n\nclass FlyingProp(Prop):\n    def describe(self):\n        return f\"FLYING AT {self.???}\"\n\nspeed = 7\nprint(FlyingProp(speed).describe())\n",
+            "standard": "class Prop:\n    def __init__(self, speed):\n        self.speed = speed\n    def describe(self):\n        return \"STILL\"\n\nspeed = 7\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Prop:\n    def __init__(self, speed):\n        self.speed = speed\n    def describe(self):\n        return \"STILL\"\n\nclass FlyingProp(Prop):\n    def describe(self):\n        return f\"FLYING AT {self.speed}\"\n\nspeed = 7\nprint(FlyingProp(speed).describe())\n",
+          "testCode": "assert issubclass(FlyingProp, Prop), \"FlyingProp should be a child class of Prop: class FlyingProp(Prop):\"\nassert Prop(3).describe() == \"STILL\", \"Prop's own describe() should not change\"\nassert FlyingProp(3).describe() == \"FLYING AT 3\", f\"Expected FlyingProp(3).describe() to be 'FLYING AT 3', got {FlyingProp(3).describe()!r}\"\n_exp_out = 'FLYING AT 7'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Make `FlyingProp` a child class of `Prop` with parentheses, then give it its own `describe(self)` that returns an f-string using `self.speed`.",
+            "tier2_pattern": "class FlyingProp(<parent>):\n    def describe(self):\n        return f\"FLYING AT {<speed_value>}\"\n\nprint(FlyingProp(speed).describe())",
+            "tier3_walkthrough": "Write:\nclass FlyingProp(Prop):\n    def describe(self):\n        return f\"FLYING AT {self.speed}\"\n\nprint(FlyingProp(speed).describe())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "return",
+            "fstring",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "speed": 12
+              },
+              "expectOutput": "FLYING AT 12"
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -1227,7 +2012,8 @@
             "text": "Vector is free! Onward to Clockwork Testing Lab!"
           }
         ]
-      }
+      },
+      "skillRunesRequired": 2
     },
     {
       "id": "realm-64-06-atelier",
@@ -1533,6 +2319,271 @@
             "tier3_walkthrough": "Tap Option A (`range(1, 5) stops right before 5 (visiting 1, 2, 3, 4)`)."
           },
           "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-06-r1",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Wrong Smallest Gear",
+          "storyPrompt": "Verify's lab check stops with an `AssertionError`. One `assert` line expects the wrong number. Remember: `min()` gives back the smallest value in a list.",
+          "objective": "Fix the `assert` line about `min(gears)` so every check passes and the code prints `ALL GEARS OK`.",
+          "concepts": [
+            "debugging"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-06-01",
+          "bugSummary": "`assert min(gears) == 7` fails because the smallest gear in `[7, 3, 5]` is `3`, not `7`.",
+          "starterCode": {
+            "explorer": "gears = [7, 3, 5]\nassert len(gears) == 3\nassert min(gears) == 7\nprint(\"ALL GEARS OK\")\n",
+            "standard": "gears = [7, 3, 5]\nassert len(gears) == 3\nassert min(gears) == 7\nprint(\"ALL GEARS OK\")\n",
+            "challenge": "gears = [7, 3, 5]\nassert len(gears) == 3\nassert min(gears) == 7\nprint(\"ALL GEARS OK\")\n"
+          },
+          "referenceSolution": "gears = [7, 3, 5]\nassert len(gears) == 3\nassert min(gears) == 3\nprint(\"ALL GEARS OK\")\n",
+          "testCode": "_exp_out = 'ALL GEARS OK'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Look at line 3. Work out what `min(gears)` really gives back for the list on line 1.",
+            "tier2_pattern": "assert min(gears) == <smallest_number>",
+            "tier3_walkthrough": "Change line 3 to:\nassert min(gears) == 3"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "compare",
+            "call:min",
+            "call:len",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-06-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Hot Pipe Counter",
+          "storyPrompt": "Verify counts the pipes hotter than `5`, and the `assert hot == 3` check caught a bug. The counter `hot` started at `1` instead of `0`, so the count is 1 too high.",
+          "objective": "Fix the starting value of `hot` so `assert hot == 3` passes and the code prints `3`.",
+          "concepts": [
+            "debugging",
+            "for_loops",
+            "conditionals_if"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-06-02",
+          "bugSummary": "`hot` starts at `1` instead of `0`, so the count ends 1 too high and `assert hot == 3` fails.",
+          "starterCode": {
+            "explorer": "hot = 1\nfor t in [3, 8, 6, 9]:\n    if t > 5:\n        hot += 1\nassert hot == 3\nprint(hot)\n",
+            "standard": "hot = 1\nfor t in [3, 8, 6, 9]:\n    if t > 5:\n        hot += 1\nassert hot == 3\nprint(hot)\n",
+            "challenge": "hot = 1\nfor t in [3, 8, 6, 9]:\n    if t > 5:\n        hot += 1\nassert hot == 3\nprint(hot)\n"
+          },
+          "referenceSolution": "hot = 0\nfor t in [3, 8, 6, 9]:\n    if t > 5:\n        hot += 1\nassert hot == 3\nprint(hot)\n",
+          "testCode": "assert hot == 3, f\"Expected hot to be 3, got {hot!r}\"\n_exp_out = '3'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Look at line 1. A counter should start at nothing before the loop adds to it.",
+            "tier2_pattern": "hot = <starting_number>",
+            "tier3_walkthrough": "Change `hot = 1` on line 1 to `hot = 0`."
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "if",
+            "compare",
+            "aug_assign",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-06-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Test the Tripler",
+          "storyPrompt": "Verify only trusts a helper after it passes its own checks. Write `assert` lines that test `triple(n)` before you use it.",
+          "objective": "Using `triple(n)`, write two `assert` checks: `triple(2)` equals `6`, and `triple(0)` equals `0`. Then print `triple(power)`.",
+          "concepts": [
+            "debugging",
+            "functions_def"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-06-03",
+          "starterCode": {
+            "explorer": "def triple(n):\n    return n * 3\n\npower = 4\nassert triple(2) == ???\nassert triple(0) == 0\nprint(triple(power))\n",
+            "standard": "def triple(n):\n    return n * 3\n\npower = 4\n",
+            "challenge": ""
+          },
+          "referenceSolution": "def triple(n):\n    return n * 3\n\npower = 4\nassert triple(2) == 6\nassert triple(0) == 0\nprint(triple(power))\n",
+          "testCode": "_exp_out = '12'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Write two `assert` lines that call `triple(...)` with `2` and with `0` and compare each to its right answer. Then print `triple(power)`.",
+            "tier2_pattern": "assert triple(2) == <answer_1>\nassert triple(0) == <answer_2>\nprint(triple(<input>))",
+            "tier3_walkthrough": "Add:\nassert triple(2) == 6\nassert triple(0) == 0\nprint(triple(power))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "def",
+            "compare",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "power": 5
+              },
+              "expectOutput": "15"
+            },
+            {
+              "overrides": {
+                "power": 10
+              },
+              "expectOutput": "30"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-06-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Strong or Weak",
+          "storyPrompt": "Verify sorts machines into strong and weak ones. Build your own `is_strong(power)` function that picks the right word, then test it with `assert`.",
+          "objective": "Define `is_strong(power)` so if `power >= 50`, it returns `'STRONG'`; otherwise, it returns `'WEAK'`. Check it with `assert is_strong(80) == 'STRONG'`, then print `is_strong(level)`.",
+          "concepts": [
+            "debugging",
+            "functions_def",
+            "functions_return",
+            "conditionals_if"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-06-04",
+          "starterCode": {
+            "explorer": "level = 30\n\ndef is_strong(power):\n    if power >= 50:\n        return \"STRONG\"\n    return ???\n\nassert is_strong(80) == \"STRONG\"\nprint(is_strong(level))\n",
+            "standard": "level = 30\n\ndef is_strong(power):\n",
+            "challenge": ""
+          },
+          "referenceSolution": "level = 30\n\ndef is_strong(power):\n    if power >= 50:\n        return \"STRONG\"\n    return \"WEAK\"\n\nassert is_strong(80) == \"STRONG\"\nprint(is_strong(level))\n",
+          "testCode": "assert is_strong(50) == \"STRONG\", \"is_strong(50) should be 'STRONG' because 50 >= 50\"\nassert is_strong(49) == \"WEAK\", \"is_strong(49) should be 'WEAK'\"\n_exp_out = 'WEAK'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Inside `is_strong(power)`, use `if` to check whether `power >= 50`. Return the strong word when it is true and the weak word otherwise. Then add the `assert` and `print` lines.",
+            "tier2_pattern": "def is_strong(power):\n    if power >= 50:\n        return <strong_word>\n    return <weak_word>\n\nassert is_strong(80) == <expected>\nprint(is_strong(level))",
+            "tier3_walkthrough": "Write:\ndef is_strong(power):\n    if power >= 50:\n        return \"STRONG\"\n    return \"WEAK\"\n\nassert is_strong(80) == \"STRONG\"\nprint(is_strong(level))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "def",
+            "if",
+            "return",
+            "compare",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "level": 75
+              },
+              "expectOutput": "STRONG"
+            },
+            {
+              "overrides": {
+                "level": 50
+              },
+              "expectOutput": "STRONG"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-06-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Guard the Empty Score List",
+          "storyPrompt": "`max([])` crashes because an empty list has no biggest number. Add a check at the start of `find_highest(nums)` so an empty list is safe.",
+          "objective": "Define `find_highest(nums)` so if `len(nums) == 0`, it returns `0`; otherwise, it returns `max(nums)`. Check it with `assert find_highest([]) == 0`, then print `find_highest(scores)`.",
+          "concepts": [
+            "debugging",
+            "functions_def",
+            "functions_return",
+            "conditionals_if"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-06-05",
+          "starterCode": {
+            "explorer": "scores = [12, 40, 7]\n\ndef find_highest(nums):\n    if len(nums) == 0:\n        return 0\n    return max(???)\n\nassert find_highest([]) == 0\nprint(find_highest(scores))\n",
+            "standard": "scores = [12, 40, 7]\n\ndef find_highest(nums):\n",
+            "challenge": ""
+          },
+          "referenceSolution": "scores = [12, 40, 7]\n\ndef find_highest(nums):\n    if len(nums) == 0:\n        return 0\n    return max(nums)\n\nassert find_highest([]) == 0\nprint(find_highest(scores))\n",
+          "testCode": "assert find_highest([]) == 0, \"find_highest([]) should return 0\"\nassert find_highest([2, 9, 4]) == 9, \"find_highest([2, 9, 4]) should return 9\"\n_exp_out = '40'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Check if `len(nums) == 0` first and return `0`. On the next line, return the biggest number with `max(...)`.",
+            "tier2_pattern": "def find_highest(nums):\n    if len(nums) == 0:\n        return <empty_result>\n    return max(<list_name>)\n\nassert find_highest([]) == 0\nprint(find_highest(scores))",
+            "tier3_walkthrough": "Write:\ndef find_highest(nums):\n    if len(nums) == 0:\n        return 0\n    return max(nums)\n\nassert find_highest([]) == 0\nprint(find_highest(scores))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "def",
+            "if",
+            "return",
+            "call:len",
+            "call:max",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "scores": []
+              },
+              "expectOutput": "0"
+            },
+            {
+              "overrides": {
+                "scores": [
+                  5,
+                  3
+                ]
+              },
+              "expectOutput": "5"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-06-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Test the Power Cap",
+          "storyPrompt": "`boost(level)` doubles a number but never goes above `100`. Good tests try a low, a middle, and a high number, so test all three with `assert`.",
+          "objective": "Add three `assert` checks for `boost`: the low number `0` gives `0`, the middle number `30` gives `60`, and the high number `80` gives `100`. Then print `boost(dial)`.",
+          "concepts": [
+            "debugging",
+            "functions_def"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-06-06",
+          "starterCode": {
+            "explorer": "def boost(level):\n    return min(level * 2, 100)\n\ndial = 45\nassert boost(0) == 0\nassert boost(30) == ???\nassert boost(80) == 100\nprint(boost(dial))\n",
+            "standard": "def boost(level):\n    return min(level * 2, 100)\n\ndial = 45\n",
+            "challenge": ""
+          },
+          "referenceSolution": "def boost(level):\n    return min(level * 2, 100)\n\ndial = 45\nassert boost(0) == 0\nassert boost(30) == 60\nassert boost(80) == 100\nprint(boost(dial))\n",
+          "testCode": "_exp_out = '90'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Write one `assert` for the low number, one for the middle number, and one for the high number, each comparing `boost(...)` to its right answer. Then print `boost(dial)`.",
+            "tier2_pattern": "assert boost(0) == <low_result>\nassert boost(30) == <middle_result>\nassert boost(80) == <high_result>\nprint(boost(<input>))",
+            "tier3_walkthrough": "Add:\nassert boost(0) == 0\nassert boost(30) == 60\nassert boost(80) == 100\nprint(boost(dial))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "def",
+            "compare",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "dial": 70
+              },
+              "expectOutput": "100"
+            },
+            {
+              "overrides": {
+                "dial": 10
+              },
+              "expectOutput": "20"
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -1583,7 +2634,8 @@
             "text": "Verify is free! Next stop: Star-Mesh Observatory!"
           }
         ]
-      }
+      },
+      "skillRunesRequired": 2
     },
     {
       "id": "realm-64-03-observatory",
@@ -2050,6 +3102,285 @@
             "equipLayer": "tunic",
             "equipKey": "navy"
           }
+        },
+        {
+          "id": "trial-64-03-r1",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Missing Night",
+          "storyPrompt": "Quasar counts 1 star on night 1, 2 stars on night 2, and so on up to night 4. The `assert` stops the program because the loop skips the last night. Remember where `range()` stops!",
+          "objective": "Fix the `range(...)` so the loop counts nights `1` to `4`, `stars` equals `10`, and the code prints `10`.",
+          "concepts": [
+            "debugging",
+            "for_loops",
+            "range_function"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-03-02",
+          "bugSummary": "`range(1, 4)` stops before `4`, so night 4 is never added and `assert stars == 10` fails.",
+          "starterCode": {
+            "explorer": "stars = 0\nfor night in range(1, 4):\n    stars += night\nassert stars == 10\nprint(stars)\n",
+            "standard": "stars = 0\nfor night in range(1, 4):\n    stars += night\nassert stars == 10\nprint(stars)\n",
+            "challenge": "stars = 0\nfor night in range(1, 4):\n    stars += night\nassert stars == 10\nprint(stars)\n"
+          },
+          "referenceSolution": "stars = 0\nfor night in range(1, 5):\n    stars += night\nassert stars == 10\nprint(stars)\n",
+          "testCode": "assert stars == 10, f\"Expected stars to be 10, got {stars!r}\"\n_exp_out = '10'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Look at line 2. `range(1, 4)` only gives `1, 2, 3`, because it stops one before the second number.",
+            "tier2_pattern": "for night in range(1, <stop_number>):",
+            "tier3_walkthrough": "Change `range(1, 4)` on line 2 to `range(1, 5)` so night `4` is counted."
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:range",
+            "aug_assign"
+          ]
+        },
+        {
+          "id": "trial-64-03-r2",
+          "trialType": "code",
+          "title": "Skill Rune: Lens Check",
+          "storyPrompt": "Quasar's telescope needs at least one lens before it can gather light. Write a quick `assert` check that stops the program if there are no lenses.",
+          "objective": "Write an `assert` checking that `lenses` is more than `0`, then print `lenses * 3`.",
+          "concepts": [
+            "debugging"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-03-02b",
+          "starterCode": {
+            "explorer": "lenses = 4\nassert lenses > ???\nprint(lenses * 3)\n",
+            "standard": "lenses = 4\n",
+            "challenge": ""
+          },
+          "referenceSolution": "lenses = 4\nassert lenses > 0\nprint(lenses * 3)\n",
+          "testCode": "_exp_out = '12'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Start a line with `assert`, then compare `lenses` to zero with `>`. On the next line, print `lenses` times 3.",
+            "tier2_pattern": "assert lenses > <smallest_ok>\nprint(lenses * <times>)",
+            "tier3_walkthrough": "Write:\nassert lenses > 0\nprint(lenses * 3)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "compare",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "lenses": 5
+              },
+              "expectOutput": "15"
+            },
+            {
+              "overrides": {
+                "lenses": 1
+              },
+              "expectOutput": "3"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-03-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Rank the Telescopes",
+          "storyPrompt": "Each telescope is a pair `(name, zoom)`. Quasar wants the two strongest telescopes at the front of the line.",
+          "objective": "Sort `scopes` from biggest to smallest zoom into `best` using `sorted()` with a `lambda` and `reverse=True`. Then print the names of the first two telescopes in `best` on one line.",
+          "concepts": [
+            "sorting_lambdas",
+            "tuples"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-03-03",
+          "starterCode": {
+            "explorer": "scopes = [(\"Tiny\", 5), (\"Giant\", 90), (\"Mid\", 40)]\nbest = sorted(scopes, key=lambda s: s[???], reverse=True)\nprint(best[0][0], best[1][0])\n",
+            "standard": "scopes = [(\"Tiny\", 5), (\"Giant\", 90), (\"Mid\", 40)]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "scopes = [(\"Tiny\", 5), (\"Giant\", 90), (\"Mid\", 40)]\nbest = sorted(scopes, key=lambda s: s[1], reverse=True)\nprint(best[0][0], best[1][0])\n",
+          "testCode": "assert [b[0] for b in best] == [\"Giant\", \"Mid\", \"Tiny\"], f\"Expected best to go Giant, Mid, Tiny, got {best!r}\"\n_exp_out = 'Giant Mid'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Use `sorted()` with a `lambda` that picks the zoom number (position `1`) from each pair, and add `reverse=True` so the biggest comes first.",
+            "tier2_pattern": "best = sorted(scopes, key=lambda s: s[<zoom_position>], reverse=<flag>)\nprint(best[0][<name_position>], best[1][<name_position>])",
+            "tier3_walkthrough": "Add:\nbest = sorted(scopes, key=lambda s: s[1], reverse=True)\nprint(best[0][0], best[1][0])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "lambda",
+            "call:sorted",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "scopes": [
+                  [
+                    "A",
+                    1
+                  ],
+                  [
+                    "B",
+                    7
+                  ],
+                  [
+                    "C",
+                    3
+                  ]
+                ]
+              },
+              "expectOutput": "B C"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-03-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Slowest Comet First",
+          "storyPrompt": "Comets zoom past the observatory at different speeds. Sort them so the slowest comet comes first, the easiest one for Quasar to spot.",
+          "objective": "Sort `comets` from smallest to biggest `\"speed\"` into `slow_first` using `sorted()` and a `lambda`, then print `slow_first[0][\"name\"]`.",
+          "concepts": [
+            "sorting_lambdas",
+            "dictionaries"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-03-03b",
+          "starterCode": {
+            "explorer": "comets = [{\"name\": \"Rook\", \"speed\": 30}, {\"name\": \"Wisp\", \"speed\": 12}, {\"name\": \"Blaze\", \"speed\": 55}]\nslow_first = sorted(comets, key=lambda c: c[\"???\"])\nprint(slow_first[0][\"name\"])\n",
+            "standard": "comets = [{\"name\": \"Rook\", \"speed\": 30}, {\"name\": \"Wisp\", \"speed\": 12}, {\"name\": \"Blaze\", \"speed\": 55}]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "comets = [{\"name\": \"Rook\", \"speed\": 30}, {\"name\": \"Wisp\", \"speed\": 12}, {\"name\": \"Blaze\", \"speed\": 55}]\nslow_first = sorted(comets, key=lambda c: c[\"speed\"])\nprint(slow_first[0][\"name\"])\n",
+          "testCode": "assert [c[\"name\"] for c in slow_first] == [\"Wisp\", \"Rook\", \"Blaze\"], f\"Expected slow_first to go Wisp, Rook, Blaze, got {slow_first!r}\"\n_exp_out = 'Wisp'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Call `sorted(comets, ...)` with a `lambda` that reads each comet's `\"speed\"`. Save the result in `slow_first` and print the first comet's `\"name\"`.",
+            "tier2_pattern": "slow_first = sorted(comets, key=lambda c: c[\"<speed_key>\"])\nprint(slow_first[0][\"<name_key>\"])",
+            "tier3_walkthrough": "Add:\nslow_first = sorted(comets, key=lambda c: c[\"speed\"])\nprint(slow_first[0][\"name\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "lambda",
+            "call:sorted",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "comets": [
+                  {
+                    "name": "Zip",
+                    "speed": 99
+                  },
+                  {
+                    "name": "Drift",
+                    "speed": 3
+                  }
+                ]
+              },
+              "expectOutput": "Drift"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-03-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Safe Pressure Gauge",
+          "storyPrompt": "The telescope's pressure gauge only goes from `0` to `50`. Build `calc_pressure(p)` so any reading stays inside that range, then test it with `assert`.",
+          "objective": "Define `calc_pressure(p)` returning `max(0, min(50, p))`. Check `assert calc_pressure(80) == 50`, then print `calc_pressure(reading)`.",
+          "concepts": [
+            "debugging",
+            "functions_def",
+            "functions_return"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-03-04",
+          "starterCode": {
+            "explorer": "reading = -4\n\ndef calc_pressure(p):\n    return max(0, min(???, p))\n\nassert calc_pressure(80) == 50\nprint(calc_pressure(reading))\n",
+            "standard": "reading = -4\n",
+            "challenge": ""
+          },
+          "referenceSolution": "reading = -4\n\ndef calc_pressure(p):\n    return max(0, min(50, p))\n\nassert calc_pressure(80) == 50\nprint(calc_pressure(reading))\n",
+          "testCode": "assert calc_pressure(-1) == 0 and calc_pressure(25) == 25 and calc_pressure(51) == 50, \"calc_pressure should keep numbers from 0 to 50\"\n_exp_out = '0'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Use `min(50, p)` to cap the top, wrap that in `max(0, ...)` to guard the bottom, then add an `assert` and a `print`.",
+            "tier2_pattern": "def calc_pressure(p):\n    return max(<low>, min(<high>, p))\n\nassert calc_pressure(80) == <expected>\nprint(calc_pressure(reading))",
+            "tier3_walkthrough": "Write:\ndef calc_pressure(p):\n    return max(0, min(50, p))\n\nassert calc_pressure(80) == 50\nprint(calc_pressure(reading))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "def",
+            "return",
+            "call:max",
+            "call:min",
+            "compare"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "reading": 20
+              },
+              "expectOutput": "20"
+            },
+            {
+              "overrides": {
+                "reading": 70
+              },
+              "expectOutput": "50"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-03-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Paint the Sky Layers",
+          "storyPrompt": "Quasar paints the night sky one layer at a time. The farthest layer (biggest `z`) goes first so nearer layers show on top of it.",
+          "objective": "Sort `layers` from biggest to smallest `\"z\"` into `draw_order` using `sorted()` and a `lambda`. Then use a `for` loop to print each layer's `\"id\"`.",
+          "concepts": [
+            "sorting_lambdas",
+            "dictionaries",
+            "for_loops"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-03-05",
+          "starterCode": {
+            "explorer": "layers = [{\"id\": \"moon\", \"z\": 30}, {\"id\": \"cloud\", \"z\": 5}, {\"id\": \"sky\", \"z\": 99}]\ndraw_order = sorted(layers, key=lambda lay: lay[\"z\"], reverse=???)\nfor layer in draw_order:\n    print(layer[\"id\"])\n",
+            "standard": "layers = [{\"id\": \"moon\", \"z\": 30}, {\"id\": \"cloud\", \"z\": 5}, {\"id\": \"sky\", \"z\": 99}]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "layers = [{\"id\": \"moon\", \"z\": 30}, {\"id\": \"cloud\", \"z\": 5}, {\"id\": \"sky\", \"z\": 99}]\ndraw_order = sorted(layers, key=lambda lay: lay[\"z\"], reverse=True)\nfor layer in draw_order:\n    print(layer[\"id\"])\n",
+          "testCode": "assert [lay[\"id\"] for lay in draw_order] == [\"sky\", \"moon\", \"cloud\"], f\"Expected draw_order to go sky, moon, cloud, got {draw_order!r}\"\nassert OUTPUT.strip().splitlines() == [\"sky\", \"moon\", \"cloud\"], f\"Expected sky, moon, cloud on separate lines, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Use `sorted(layers, ...)` with a `lambda` that reads `\"z\"` and `reverse=True`. Then loop over `draw_order` with `for` and print each `\"id\"`.",
+            "tier2_pattern": "draw_order = sorted(layers, key=lambda lay: lay[\"<depth_key>\"], reverse=<flag>)\nfor layer in <list_name>:\n    print(layer[\"<id_key>\"])",
+            "tier3_walkthrough": "Add:\ndraw_order = sorted(layers, key=lambda lay: lay[\"z\"], reverse=True)\nfor layer in draw_order:\n    print(layer[\"id\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "lambda",
+            "call:sorted",
+            "for"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "layers": [
+                  {
+                    "id": "a",
+                    "z": 1
+                  },
+                  {
+                    "id": "b",
+                    "z": 2
+                  }
+                ]
+              },
+              "expectOutput": "b\na"
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -2100,7 +3431,8 @@
             "text": "Quasar is free! Head through the portal to Null's 64-Bit Sanctum."
           }
         ]
-      }
+      },
+      "skillRunesRequired": 2
     },
     {
       "id": "realm-64-04-sanctum",
@@ -2423,6 +3755,296 @@
             "equipLayer": "tunic",
             "equipKey": "emerald"
           }
+        },
+        {
+          "id": "trial-64-04-r1",
+          "trialType": "code",
+          "title": "Skill Rune: Add Up the Shields",
+          "storyPrompt": "Aurelion's sanctum is guarded by a row of `Shield` objects. Each one saves its own `power`, and together they must be strong enough to hold back Lord Null.",
+          "objective": "Using `shields`, add up `s.power` for every `s` in `shields` with `sum()` and a one-line loop. Store it in `total` and print `total`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d",
+            "generator_expressions"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-04-01",
+          "starterCode": {
+            "explorer": "class Shield:\n    def __init__(self, power):\n        self.power = power\n\npowers = [10, 25, 30]\nshields = [Shield(p) for p in powers]\ntotal = sum(s.??? for s in shields)\nprint(total)\n",
+            "standard": "class Shield:\n    def __init__(self, power):\n        self.power = power\n\npowers = [10, 25, 30]\nshields = [Shield(p) for p in powers]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Shield:\n    def __init__(self, power):\n        self.power = power\n\npowers = [10, 25, 30]\nshields = [Shield(p) for p in powers]\ntotal = sum(s.power for s in shields)\nprint(total)\n",
+          "testCode": "assert total == 65, f\"Expected total to be 65, got {total!r}\"\n_exp_out = '65'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Use `sum(...)` with a one-line loop inside it that reads `.power` from each shield in `shields`.",
+            "tier2_pattern": "total = sum(s.<saved_value> for s in <list_name>)\nprint(total)",
+            "tier3_walkthrough": "Add:\ntotal = sum(s.power for s in shields)\nprint(total)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "gen_exp",
+            "call:sum",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "powers": [
+                  1,
+                  2
+                ]
+              },
+              "expectOutput": "3",
+              "expectVars": {
+                "total": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-64-04-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Throne Lock Bug",
+          "storyPrompt": "Lord Null's throne lock should open with 3 or more keys, but `is_open` crashes with a `NameError`. One saved value is missing `self.` in front.",
+          "objective": "Fix `is_open` inside `ThroneLock` so it checks `self.keys` and the code prints `True`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d",
+            "debugging"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-04-02",
+          "bugSummary": "`is_open` uses `keys` without `self.` in front, so Python cannot find it and stops with a `NameError`.",
+          "starterCode": {
+            "explorer": "class ThroneLock:\n    def __init__(self, keys):\n        self.keys = keys\n    def is_open(self):\n        return keys >= 3\n\nprint(ThroneLock(4).is_open())\n",
+            "standard": "class ThroneLock:\n    def __init__(self, keys):\n        self.keys = keys\n    def is_open(self):\n        return keys >= 3\n\nprint(ThroneLock(4).is_open())\n",
+            "challenge": "class ThroneLock:\n    def __init__(self, keys):\n        self.keys = keys\n    def is_open(self):\n        return keys >= 3\n\nprint(ThroneLock(4).is_open())\n"
+          },
+          "referenceSolution": "class ThroneLock:\n    def __init__(self, keys):\n        self.keys = keys\n    def is_open(self):\n        return self.keys >= 3\n\nprint(ThroneLock(4).is_open())\n",
+          "testCode": "assert ThroneLock(4).is_open() is True and ThroneLock(3).is_open() is True, \"3 or more keys should open the lock\"\nassert ThroneLock(2).is_open() is False, \"2 keys should not open the lock\"\n_exp_out = 'True'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Look at line 5. Inside a class action, put `self.` in front of any value saved in `__init__`.",
+            "tier2_pattern": "    def is_open(self):\n        return self.<saved_value> >= 3",
+            "tier3_walkthrough": "Change line 5 to:\n        return self.keys >= 3"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return"
+          ]
+        },
+        {
+          "id": "trial-64-04-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Double Jump in 3D",
+          "storyPrompt": "The hero must double jump over Null's moat! Save the hero's spot as one `(x, y, z)` group in `self.pos`, and make each `jump` lift only the `z` number.",
+          "objective": "Inside `Hero3D`, add `jump(self, height)` that splits `self.pos` into `x, y, z` and saves `(x, y, z + height)` back into `self.pos`. Create `h = Hero3D((4, 2, 0))`, call `h.jump(height)` two times, and print `h.pos`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d",
+            "tuples"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-04-03",
+          "starterCode": {
+            "explorer": "class Hero3D:\n    def __init__(self, pos):\n        self.pos = pos\n    def jump(self, height):\n        x, y, z = self.pos\n        self.pos = (x, y, ???)\n\nheight = 5\nh = Hero3D((4, 2, 0))\nh.jump(height)\nh.jump(height)\nprint(h.pos)\n",
+            "standard": "class Hero3D:\n    def __init__(self, pos):\n        self.pos = pos\n\nheight = 5\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Hero3D:\n    def __init__(self, pos):\n        self.pos = pos\n    def jump(self, height):\n        x, y, z = self.pos\n        self.pos = (x, y, z + height)\n\nheight = 5\nh = Hero3D((4, 2, 0))\nh.jump(height)\nh.jump(height)\nprint(h.pos)\n",
+          "testCode": "assert h.pos == (4, 2, 10), f\"Expected h.pos to be (4, 2, 10) after two jumps, got {h.pos!r}\"\n_h = Hero3D((1, 1, 1))\n_h.jump(2)\nassert _h.pos == (1, 1, 3), \"jump(height) should add height to z only\"\n_exp_out = '(4, 2, 10)'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Inside `jump()`, split `self.pos` into `x, y, z`, then save a new group in `self.pos` where only `z` gets bigger.",
+            "tier2_pattern": "    def jump(self, height):\n        x, y, z = self.pos\n        self.pos = (<new_x>, <new_y>, <new_z>)\n\nh = Hero3D(<start_pos>)\nh.jump(height)\nh.jump(height)\nprint(h.pos)",
+            "tier3_walkthrough": "Add inside `Hero3D`:\n    def jump(self, height):\n        x, y, z = self.pos\n        self.pos = (x, y, z + height)\nThen write:\nh = Hero3D((4, 2, 0))\nh.jump(height)\nh.jump(height)\nprint(h.pos)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "tuple"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "height": 3
+              },
+              "expectOutput": "(4, 2, 6)"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-04-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Toughest Guard First",
+          "storyPrompt": "Lord Null sends his glitch guards to block the way. Sort them from most to least `\"hp\"` so the hero knows which guard is toughest.",
+          "objective": "Sort `guards` from biggest to smallest `\"hp\"` into `order` using `sorted()` and a `lambda`, then print `order[0][\"name\"]`.",
+          "concepts": [
+            "sorting_lambdas",
+            "dictionaries"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-04-04",
+          "starterCode": {
+            "explorer": "guards = [{\"name\": \"Glitch\", \"hp\": 40}, {\"name\": \"Bug\", \"hp\": 15}, {\"name\": \"Crash\", \"hp\": 70}]\norder = sorted(guards, key=lambda g: g[\"hp\"], reverse=???)\nprint(order[0][\"name\"])\n",
+            "standard": "guards = [{\"name\": \"Glitch\", \"hp\": 40}, {\"name\": \"Bug\", \"hp\": 15}, {\"name\": \"Crash\", \"hp\": 70}]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "guards = [{\"name\": \"Glitch\", \"hp\": 40}, {\"name\": \"Bug\", \"hp\": 15}, {\"name\": \"Crash\", \"hp\": 70}]\norder = sorted(guards, key=lambda g: g[\"hp\"], reverse=True)\nprint(order[0][\"name\"])\n",
+          "testCode": "assert [g[\"name\"] for g in order] == [\"Crash\", \"Glitch\", \"Bug\"], f\"Expected order to go Crash, Glitch, Bug, got {order!r}\"\n_exp_out = 'Crash'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Call `sorted(guards, ...)` with a `lambda` that picks each guard's `\"hp\"`, and add `reverse=True`. Then print the first guard's `\"name\"`.",
+            "tier2_pattern": "order = sorted(guards, key=lambda g: g[\"<hp_key>\"], reverse=<flag>)\nprint(order[0][\"<name_key>\"])",
+            "tier3_walkthrough": "Add:\norder = sorted(guards, key=lambda g: g[\"hp\"], reverse=True)\nprint(order[0][\"name\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "lambda",
+            "dict",
+            "call:sorted"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "guards": [
+                  {
+                    "name": "Lag",
+                    "hp": 5
+                  },
+                  {
+                    "name": "Freeze",
+                    "hp": 88
+                  }
+                ]
+              },
+              "expectOutput": "Freeze"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-04-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Count Null's Glitches",
+          "storyPrompt": "Lord Null hid broken codes among the good ones. Use a `try`/`except ValueError` safety net to count how many codes are not numbers.",
+          "objective": "Loop through `codes`. Inside `try`, turn each code into a number with `int()`. Inside `except ValueError`, add `1` to `glitches` using `+=`. Then print `glitches`.",
+          "concepts": [
+            "error_handling",
+            "for_loops",
+            "type_conversion"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-04-05",
+          "starterCode": {
+            "explorer": "codes = [\"7\", \"oops\", \"3\", \"null\"]\nglitches = 0\nfor c in codes:\n    try:\n        value = int(c)\n    except ValueError:\n        glitches += ???\nprint(glitches)\n",
+            "standard": "codes = [\"7\", \"oops\", \"3\", \"null\"]\nglitches = 0\n",
+            "challenge": ""
+          },
+          "referenceSolution": "codes = [\"7\", \"oops\", \"3\", \"null\"]\nglitches = 0\nfor c in codes:\n    try:\n        value = int(c)\n    except ValueError:\n        glitches += 1\nprint(glitches)\n",
+          "testCode": "assert glitches == 2, f\"Expected glitches to be 2, got {glitches!r}\"\n_exp_out = '2'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Loop over `codes` with `for`. Put the `int()` line inside `try:`, and inside `except ValueError:` add 1 to `glitches` with `+=`.",
+            "tier2_pattern": "for c in codes:\n    try:\n        value = int(<code>)\n    except <error_type>:\n        glitches += <amount>\nprint(glitches)",
+            "tier3_walkthrough": "Add:\nfor c in codes:\n    try:\n        value = int(c)\n    except ValueError:\n        glitches += 1\nprint(glitches)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "try",
+            "except",
+            "for",
+            "aug_assign",
+            "int_call"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "codes": [
+                  "1",
+                  "2"
+                ]
+              },
+              "expectOutput": "0",
+              "expectVars": {
+                "glitches": 0
+              }
+            },
+            {
+              "overrides": {
+                "codes": [
+                  "x",
+                  "y",
+                  "5"
+                ]
+              },
+              "expectOutput": "2",
+              "expectVars": {
+                "glitches": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-64-04-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Keep Only Good Shards",
+          "storyPrompt": "The last crown shards are mixed with Null's junk. Use a `try`/`except ValueError` safety net to keep only the shards that turn into real numbers.",
+          "objective": "Loop through `shards`. Inside `try`, turn each shard into a number with `int()` and add it to the list `good` with `.append(...)`. Inside `except ValueError`, skip it with `pass`. Then print `good`.",
+          "concepts": [
+            "error_handling",
+            "for_loops",
+            "lists",
+            "type_conversion"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-04-05",
+          "starterCode": {
+            "explorer": "shards = [\"16\", \"glitch\", \"48\"]\ngood = []\nfor s in shards:\n    try:\n        good.append(int(???))\n    except ValueError:\n        pass\nprint(good)\n",
+            "standard": "shards = [\"16\", \"glitch\", \"48\"]\ngood = []\n",
+            "challenge": ""
+          },
+          "referenceSolution": "shards = [\"16\", \"glitch\", \"48\"]\ngood = []\nfor s in shards:\n    try:\n        good.append(int(s))\n    except ValueError:\n        pass\nprint(good)\n",
+          "testCode": "assert good == [16, 48], f\"Expected good to be [16, 48], got {good!r}\"\n_exp_out = '[16, 48]'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Loop over `shards` with `for`. Inside `try:`, add `int(...)` of the shard to `good` with `.append(...)`. Inside `except ValueError:`, use `pass` to skip the junk.",
+            "tier2_pattern": "for s in shards:\n    try:\n        good.append(int(<item>))\n    except <error_type>:\n        pass\nprint(good)",
+            "tier3_walkthrough": "Add:\nfor s in shards:\n    try:\n        good.append(int(s))\n    except ValueError:\n        pass\nprint(good)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "try",
+            "except",
+            "for",
+            "int_call",
+            "method_call:append"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "shards": [
+                  "5",
+                  "x",
+                  "x",
+                  "9"
+                ]
+              },
+              "expectOutput": "[5, 9]",
+              "expectVars": {
+                "good": [
+                  5,
+                  9
+                ]
+              }
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -2473,7 +4095,8 @@
             "text": "We did it! Every era is complete! Step through the portal to celebrate your 64-Bit Victory!"
           }
         ]
-      }
+      },
+      "skillRunesRequired": 2
     }
   ]
 }

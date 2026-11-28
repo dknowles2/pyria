@@ -191,11 +191,11 @@
     {"id": "bonus-realm-32-01-highlands", "type": "bonus_trial", "x": 21, "y": 43, "label": "Secret Rune: Terracrest's Tuple Riddle!", "refId": "trial-32-01-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-32-01-highlands-a", "type": "easter_egg", "x": 34, "y": 43, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Blockstone Highlands Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Blockstone Highlands?!'", "shardReward": 20},
     {"id": "egg-realm-32-01-highlands-b", "type": "easter_egg", "x": 27, "y": 5, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Blockstone Highlands Bit!", "message": "Pip dances around a crystal humming with Earth magic!", "shardReward": 20},
-    {"id": "rune-32-01-r1", "type": "skill_rune", "x": 22, "y": 37, "label": "trial-32-01-r1", "refId": "trial-32-01-r1", "spriteKey": "statue", "requiredTrialId": "trial-32-01-01"},
-    {"id": "rune-32-01-r2", "type": "skill_rune", "x": 49, "y": 36, "label": "trial-32-01-r2", "refId": "trial-32-01-r2", "spriteKey": "statue", "requiredTrialId": "trial-32-01-02"},
-    {"id": "rune-32-01-r3", "type": "skill_rune", "x": 44, "y": 22, "label": "trial-32-01-r3", "refId": "trial-32-01-r3", "spriteKey": "statue", "requiredTrialId": "trial-32-01-03"},
-    {"id": "rune-32-01-r4", "type": "skill_rune", "x": 32, "y": 26, "label": "trial-32-01-r4", "refId": "trial-32-01-r4", "spriteKey": "statue", "requiredTrialId": "trial-32-01-03b"},
-    {"id": "rune-32-01-r5", "type": "skill_rune", "x": 20, "y": 22, "label": "trial-32-01-r5", "refId": "trial-32-01-r5", "spriteKey": "statue", "requiredTrialId": "trial-32-01-04"},
-    {"id": "rune-32-01-r6", "type": "skill_rune", "x": 11, "y": 18, "label": "trial-32-01-r6", "refId": "trial-32-01-r6", "spriteKey": "statue", "requiredTrialId": "trial-32-01-05"}
+    {"id": "rune-32-01-r1", "type": "skill_rune", "x": 22, "y": 37, "label": "Skill Rune: Split the Camp Spot", "refId": "trial-32-01-r1", "spriteKey": "statue", "requiredTrialId": "trial-32-01-01"},
+    {"id": "rune-32-01-r2", "type": "skill_rune", "x": 49, "y": 36, "label": "Skill Rune: The Flag Reader Jams", "refId": "trial-32-01-r2", "spriteKey": "statue", "requiredTrialId": "trial-32-01-02"},
+    {"id": "rune-32-01-r3", "type": "skill_rune", "x": 44, "y": 22, "label": "Skill Rune: Drop the Stone Block", "refId": "trial-32-01-r3", "spriteKey": "statue", "requiredTrialId": "trial-32-01-03"},
+    {"id": "rune-32-01-r4", "type": "skill_rune", "x": 32, "y": 26, "label": "Skill Rune: Number the Path Stones", "refId": "trial-32-01-r4", "spriteKey": "statue", "requiredTrialId": "trial-32-01-03b"},
+    {"id": "rune-32-01-r5", "type": "skill_rune", "x": 20, "y": 22, "label": "Skill Rune: Find the Lowest Landing", "refId": "trial-32-01-r5", "spriteKey": "statue", "requiredTrialId": "trial-32-01-04"},
+    {"id": "rune-32-01-r6", "type": "skill_rune", "x": 11, "y": 18, "label": "Skill Rune: Count the Tall Cliffs", "refId": "trial-32-01-r6", "spriteKey": "statue", "requiredTrialId": "trial-32-01-05"}
   ]
 }

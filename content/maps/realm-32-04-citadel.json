@@ -192,11 +192,11 @@
     {"id": "bonus-realm-32-04-citadel", "type": "bonus_trial", "x": 22, "y": 43, "label": "Secret Rune: Vortex's 32-Bit Crown Riddle!", "refId": "trial-32-04-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-32-04-citadel-a", "type": "easter_egg", "x": 15, "y": 8, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Null's Polygon Citadel Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Null's Polygon Citadel?!'", "shardReward": 20},
     {"id": "egg-realm-32-04-citadel-b", "type": "easter_egg", "x": 48, "y": 42, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Null's Polygon Citadel Bit!", "message": "Pip dances around a crystal humming with Gravity magic!", "shardReward": 20},
-    {"id": "rune-32-04-r1", "type": "skill_rune", "x": 12, "y": 29, "label": "trial-32-04-r1", "refId": "trial-32-04-r1", "spriteKey": "statue", "requiredTrialId": "trial-32-04-02"},
-    {"id": "rune-32-04-r2", "type": "skill_rune", "x": 15, "y": 18, "label": "trial-32-04-r2", "refId": "trial-32-04-r2", "spriteKey": "statue", "requiredTrialId": "trial-32-04-03"},
-    {"id": "rune-32-04-r3", "type": "skill_rune", "x": 35, "y": 22, "label": "trial-32-04-r3", "refId": "trial-32-04-r3", "spriteKey": "statue", "requiredTrialId": "trial-32-04-03b"},
-    {"id": "rune-32-04-r4", "type": "skill_rune", "x": 39, "y": 26, "label": "trial-32-04-r4", "refId": "trial-32-04-r4", "spriteKey": "statue", "requiredTrialId": "trial-32-04-04"},
-    {"id": "rune-32-04-r5", "type": "skill_rune", "x": 51, "y": 29, "label": "trial-32-04-r5", "refId": "trial-32-04-r5", "spriteKey": "statue", "requiredTrialId": "trial-32-04-04b"},
-    {"id": "rune-32-04-r6", "type": "skill_rune", "x": 55, "y": 29, "label": "trial-32-04-r6", "refId": "trial-32-04-r6", "spriteKey": "statue", "requiredTrialId": "trial-32-04-05"}
+    {"id": "rune-32-04-r1", "type": "skill_rune", "x": 12, "y": 29, "label": "Skill Rune: The Slipping Pass", "refId": "trial-32-04-r1", "spriteKey": "statue", "requiredTrialId": "trial-32-04-02"},
+    {"id": "rune-32-04-r2", "type": "skill_rune", "x": 15, "y": 18, "label": "Skill Rune: The Code Reader Shield", "refId": "trial-32-04-r2", "spriteKey": "statue", "requiredTrialId": "trial-32-04-03"},
+    {"id": "rune-32-04-r3", "type": "skill_rune", "x": 35, "y": 22, "label": "Skill Rune: Split the Shards Evenly", "refId": "trial-32-04-r3", "spriteKey": "statue", "requiredTrialId": "trial-32-04-03b"},
+    {"id": "rune-32-04-r4", "type": "skill_rune", "x": 39, "y": 26, "label": "Skill Rune: The Fair Share Spell", "refId": "trial-32-04-r4", "spriteKey": "statue", "requiredTrialId": "trial-32-04-04"},
+    {"id": "rune-32-04-r5", "type": "skill_rune", "x": 51, "y": 29, "label": "Skill Rune: Fill the Cube Room", "refId": "trial-32-04-r5", "spriteKey": "statue", "requiredTrialId": "trial-32-04-04b"},
+    {"id": "rune-32-04-r6", "type": "skill_rune", "x": 55, "y": 29, "label": "Skill Rune: How Far to the Core?", "refId": "trial-32-04-r6", "spriteKey": "statue", "requiredTrialId": "trial-32-04-05"}
   ]
 }

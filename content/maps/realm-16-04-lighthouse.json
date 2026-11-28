@@ -191,11 +191,11 @@
     {"id": "bonus-realm-16-04-lighthouse", "type": "bonus_trial", "x": 16, "y": 42, "label": "Secret Rune: Tempest's Act I Riddle!", "refId": "trial-16-04-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-16-04-lighthouse-a", "type": "easter_egg", "x": 17, "y": 17, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Maelstrom Lighthouse Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Maelstrom Lighthouse?!'", "shardReward": 20},
     {"id": "egg-realm-16-04-lighthouse-b", "type": "easter_egg", "x": 40, "y": 33, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Maelstrom Lighthouse Bit!", "message": "Pip dances around a crystal humming with Storm magic!", "shardReward": 20},
-    {"id": "rune-16-04-r1", "type": "skill_rune", "x": 9, "y": 34, "label": "trial-16-04-r1", "refId": "trial-16-04-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-04-01"},
-    {"id": "rune-16-04-r2", "type": "skill_rune", "x": 13, "y": 17, "label": "trial-16-04-r2", "refId": "trial-16-04-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-04-02"},
-    {"id": "rune-16-04-r3", "type": "skill_rune", "x": 20, "y": 6, "label": "trial-16-04-r3", "refId": "trial-16-04-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-04-03"},
-    {"id": "rune-16-04-r4", "type": "skill_rune", "x": 36, "y": 14, "label": "trial-16-04-r4", "refId": "trial-16-04-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-04-04"},
-    {"id": "rune-16-04-r5", "type": "skill_rune", "x": 39, "y": 25, "label": "trial-16-04-r5", "refId": "trial-16-04-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-04-04b"},
-    {"id": "rune-16-04-r6", "type": "skill_rune", "x": 41, "y": 30, "label": "trial-16-04-r6", "refId": "trial-16-04-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-04-05"}
+    {"id": "rune-16-04-r1", "type": "skill_rune", "x": 9, "y": 34, "label": "Skill Rune: Keep the Gentle Winds", "refId": "trial-16-04-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-04-01"},
+    {"id": "rune-16-04-r2", "type": "skill_rune", "x": 13, "y": 17, "label": "Skill Rune: The Lamp Collector Jams", "refId": "trial-16-04-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-04-02"},
+    {"id": "rune-16-04-r3", "type": "skill_rune", "x": 20, "y": 6, "label": "Skill Rune: Top Up the Lamp Oil", "refId": "trial-16-04-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-04-03"},
+    {"id": "rune-16-04-r4", "type": "skill_rune", "x": 36, "y": 14, "label": "Skill Rune: Lit and Dark Windows", "refId": "trial-16-04-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-04-04"},
+    {"id": "rune-16-04-r5", "type": "skill_rune", "x": 39, "y": 25, "label": "Skill Rune: Switch the Sign On", "refId": "trial-16-04-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-04-04b"},
+    {"id": "rune-16-04-r6", "type": "skill_rune", "x": 41, "y": 30, "label": "Skill Rune: Read the Ship Log", "refId": "trial-16-04-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-04-05"}
   ]
 }

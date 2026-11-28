@@ -190,11 +190,11 @@
     {"id": "bonus-realm-16-02-market", "type": "bonus_trial", "x": 16, "y": 42, "label": "Secret Rune: Gullwing's `in` Check!", "refId": "trial-16-02-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-16-02-market-a", "type": "easter_egg", "x": 17, "y": 17, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Driftwood Market Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Driftwood Market?!'", "shardReward": 20},
     {"id": "egg-realm-16-02-market-b", "type": "easter_egg", "x": 40, "y": 33, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Driftwood Market Bit!", "message": "Pip dances around a crystal humming with Wind magic!", "shardReward": 20},
-    {"id": "rune-16-02-r1", "type": "skill_rune", "x": 9, "y": 34, "label": "trial-16-02-r1", "refId": "trial-16-02-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-02-01"},
-    {"id": "rune-16-02-r2", "type": "skill_rune", "x": 13, "y": 17, "label": "trial-16-02-r2", "refId": "trial-16-02-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-02-02"},
-    {"id": "rune-16-02-r3", "type": "skill_rune", "x": 20, "y": 6, "label": "trial-16-02-r3", "refId": "trial-16-02-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-02-03"},
-    {"id": "rune-16-02-r4", "type": "skill_rune", "x": 36, "y": 14, "label": "trial-16-02-r4", "refId": "trial-16-02-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-02-04"},
-    {"id": "rune-16-02-r5", "type": "skill_rune", "x": 41, "y": 30, "label": "trial-16-02-r5", "refId": "trial-16-02-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-02-05"},
-    {"id": "rune-16-02-r6", "type": "skill_rune", "x": 40, "y": 27, "label": "trial-16-02-r6", "refId": "trial-16-02-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-02-05"}
+    {"id": "rune-16-02-r1", "type": "skill_rune", "x": 9, "y": 34, "label": "Skill Rune: Call Out the Sails", "refId": "trial-16-02-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-02-01"},
+    {"id": "rune-16-02-r2", "type": "skill_rune", "x": 13, "y": 17, "label": "Skill Rune: The Net Loop Falls Over", "refId": "trial-16-02-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-02-02"},
+    {"id": "rune-16-02-r3", "type": "skill_rune", "x": 20, "y": 6, "label": "Skill Rune: Fill the Coin Purse", "refId": "trial-16-02-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-02-03"},
+    {"id": "rune-16-02-r4", "type": "skill_rune", "x": 36, "y": 14, "label": "Skill Rune: Handle With Care", "refId": "trial-16-02-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-02-04"},
+    {"id": "rune-16-02-r5", "type": "skill_rune", "x": 41, "y": 30, "label": "Skill Rune: Heave the Anchor", "refId": "trial-16-02-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-02-05"},
+    {"id": "rune-16-02-r6", "type": "skill_rune", "x": 40, "y": 27, "label": "Skill Rune: Number the Rafts", "refId": "trial-16-02-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-02-05"}
   ]
 }

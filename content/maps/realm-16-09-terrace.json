@@ -191,11 +191,11 @@
     {"id": "bonus-realm-16-09-terrace", "type": "bonus_trial", "x": 18, "y": 43, "label": "Secret Rune: Cinderel's Key Check!", "refId": "trial-16-09-bonus", "spriteKey": "torch"},
     {"id": "egg-realm-16-09-terrace-a", "type": "easter_egg", "x": 32, "y": 43, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Sulfur Terrace Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Sulfur Terrace?!'", "shardReward": 20},
     {"id": "egg-realm-16-09-terrace-b", "type": "easter_egg", "x": 24, "y": 5, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Sulfur Terrace Bit!", "message": "Pip dances around a crystal humming with Fire magic!", "shardReward": 20},
-    {"id": "rune-16-09-r1", "type": "skill_rune", "x": 19, "y": 37, "label": "trial-16-09-r1", "refId": "trial-16-09-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-09-01"},
-    {"id": "rune-16-09-r2", "type": "skill_rune", "x": 48, "y": 36, "label": "trial-16-09-r2", "refId": "trial-16-09-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-09-02"},
-    {"id": "rune-16-09-r3", "type": "skill_rune", "x": 46, "y": 28, "label": "trial-16-09-r3", "refId": "trial-16-09-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-09-02b"},
-    {"id": "rune-16-09-r4", "type": "skill_rune", "x": 42, "y": 22, "label": "trial-16-09-r4", "refId": "trial-16-09-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-09-03"},
-    {"id": "rune-16-09-r5", "type": "skill_rune", "x": 22, "y": 22, "label": "trial-16-09-r5", "refId": "trial-16-09-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-09-04"},
-    {"id": "rune-16-09-r6", "type": "skill_rune", "x": 12, "y": 18, "label": "trial-16-09-r6", "refId": "trial-16-09-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-09-05"}
+    {"id": "rune-16-09-r1", "type": "skill_rune", "x": 19, "y": 37, "label": "Skill Rune: Read the Pool Heat", "refId": "trial-16-09-r1", "spriteKey": "statue", "requiredTrialId": "trial-16-09-01"},
+    {"id": "rune-16-09-r2", "type": "skill_rune", "x": 48, "y": 36, "label": "Skill Rune: The Broken Salt Jar", "refId": "trial-16-09-r2", "spriteKey": "statue", "requiredTrialId": "trial-16-09-02"},
+    {"id": "rune-16-09-r3", "type": "skill_rune", "x": 46, "y": 28, "label": "Skill Rune: Cinderel's Gold Badge", "refId": "trial-16-09-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-09-02b"},
+    {"id": "rune-16-09-r4", "type": "skill_rune", "x": 42, "y": 22, "label": "Skill Rune: A New Jar on the Shelf", "refId": "trial-16-09-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-09-03"},
+    {"id": "rune-16-09-r5", "type": "skill_rune", "x": 22, "y": 22, "label": "Skill Rune: Use Up Some Ash", "refId": "trial-16-09-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-09-04"},
+    {"id": "rune-16-09-r6", "type": "skill_rune", "x": 12, "y": 18, "label": "Skill Rune: Bram's Price Book", "refId": "trial-16-09-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-09-05"}
   ]
 }

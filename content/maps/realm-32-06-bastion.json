@@ -191,11 +191,11 @@
     {"id": "bonus-realm-32-06-bastion", "type": "bonus_trial", "x": 18, "y": 43, "label": "Secret Rune: Aegis's Exception Riddle!", "refId": "trial-32-06-bonus", "spriteKey": "torch", "requiredTrialId": "trial-32-06-01"},
     {"id": "egg-32-06-a", "type": "easter_egg", "x": 32, "y": 43, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Sky-Forge Foundry Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Sky-Forge Foundry?!'", "shardReward": 20},
     {"id": "egg-32-06-b", "type": "easter_egg", "x": 24, "y": 5, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Sky-Forge Foundry Bit!", "message": "Pip dances around a crystal humming with Fire magic!", "shardReward": 20},
-    {"id": "rune-32-06-r1", "type": "skill_rune", "x": 19, "y": 37, "label": "trial-32-06-r1", "refId": "trial-32-06-r1", "spriteKey": "statue", "requiredTrialId": "trial-32-06-01"},
-    {"id": "rune-32-06-r2", "type": "skill_rune", "x": 48, "y": 36, "label": "trial-32-06-r2", "refId": "trial-32-06-r2", "spriteKey": "statue", "requiredTrialId": "trial-32-06-02"},
-    {"id": "rune-32-06-r3", "type": "skill_rune", "x": 42, "y": 22, "label": "trial-32-06-r3", "refId": "trial-32-06-r3", "spriteKey": "statue", "requiredTrialId": "trial-32-06-03"},
-    {"id": "rune-32-06-r4", "type": "skill_rune", "x": 22, "y": 22, "label": "trial-32-06-r4", "refId": "trial-32-06-r4", "spriteKey": "statue", "requiredTrialId": "trial-32-06-04"},
-    {"id": "rune-32-06-r5", "type": "skill_rune", "x": 12, "y": 18, "label": "trial-32-06-r5", "refId": "trial-32-06-r5", "spriteKey": "statue", "requiredTrialId": "trial-32-06-05"},
-    {"id": "rune-32-06-r6", "type": "skill_rune", "x": 21, "y": 10, "label": "trial-32-06-r6", "refId": "trial-32-06-r6", "spriteKey": "statue", "requiredTrialId": "trial-32-06-06"}
+    {"id": "rune-32-06-r1", "type": "skill_rune", "x": 19, "y": 37, "label": "Skill Rune: Is It a Number?", "refId": "trial-32-06-r1", "spriteKey": "statue", "requiredTrialId": "trial-32-06-01"},
+    {"id": "rune-32-06-r2", "type": "skill_rune", "x": 48, "y": 36, "label": "Skill Rune: The Cracked Except Line", "refId": "trial-32-06-r2", "spriteKey": "statue", "requiredTrialId": "trial-32-06-02"},
+    {"id": "rune-32-06-r3", "type": "skill_rune", "x": 42, "y": 22, "label": "Skill Rune: Count the Arrows Safely", "refId": "trial-32-06-r3", "spriteKey": "statue", "requiredTrialId": "trial-32-06-03"},
+    {"id": "rune-32-06-r4", "type": "skill_rune", "x": 22, "y": 22, "label": "Skill Rune: Share the Bread", "refId": "trial-32-06-r4", "spriteKey": "statue", "requiredTrialId": "trial-32-06-04"},
+    {"id": "rune-32-06-r5", "type": "skill_rune", "x": 12, "y": 18, "label": "Skill Rune: Find the Right Shield", "refId": "trial-32-06-r5", "spriteKey": "statue", "requiredTrialId": "trial-32-06-05"},
+    {"id": "rune-32-06-r6", "type": "skill_rune", "x": 21, "y": 10, "label": "Skill Rune: Keep the Good Numbers", "refId": "trial-32-06-r6", "spriteKey": "statue", "requiredTrialId": "trial-32-06-06"}
   ]
 }

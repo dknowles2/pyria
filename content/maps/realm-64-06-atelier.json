@@ -191,11 +191,11 @@
     {"id": "bonus-realm-64-06-atelier", "type": "bonus_trial", "x": 15, "y": 42, "label": "Secret Rune: Verify's Off-by-One Riddle!", "refId": "trial-64-06-bonus", "spriteKey": "torch", "requiredTrialId": "trial-64-06-01"},
     {"id": "egg-64-06-a", "type": "easter_egg", "x": 57, "y": 31, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Star-Mesh Observatory Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Star-Mesh Observatory?!'", "shardReward": 20},
     {"id": "egg-64-06-b", "type": "easter_egg", "x": 6, "y": 24, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Star-Mesh Observatory Bit!", "message": "Pip dances around a crystal humming with Starlight magic!", "shardReward": 20},
-    {"id": "rune-64-06-r1", "type": "skill_rune", "x": 16, "y": 36, "label": "trial-64-06-r1", "refId": "trial-64-06-r1", "spriteKey": "statue", "requiredTrialId": "trial-64-06-01"},
-    {"id": "rune-64-06-r2", "type": "skill_rune", "x": 37, "y": 34, "label": "trial-64-06-r2", "refId": "trial-64-06-r2", "spriteKey": "statue", "requiredTrialId": "trial-64-06-02"},
-    {"id": "rune-64-06-r3", "type": "skill_rune", "x": 54, "y": 31, "label": "trial-64-06-r3", "refId": "trial-64-06-r3", "spriteKey": "statue", "requiredTrialId": "trial-64-06-03"},
-    {"id": "rune-64-06-r4", "type": "skill_rune", "x": 46, "y": 17, "label": "trial-64-06-r4", "refId": "trial-64-06-r4", "spriteKey": "statue", "requiredTrialId": "trial-64-06-04"},
-    {"id": "rune-64-06-r5", "type": "skill_rune", "x": 25, "y": 22, "label": "trial-64-06-r5", "refId": "trial-64-06-r5", "spriteKey": "statue", "requiredTrialId": "trial-64-06-05"},
-    {"id": "rune-64-06-r6", "type": "skill_rune", "x": 18, "y": 16, "label": "trial-64-06-r6", "refId": "trial-64-06-r6", "spriteKey": "statue", "requiredTrialId": "trial-64-06-06"}
+    {"id": "rune-64-06-r1", "type": "skill_rune", "x": 16, "y": 36, "label": "Skill Rune: The Wrong Smallest Gear", "refId": "trial-64-06-r1", "spriteKey": "statue", "requiredTrialId": "trial-64-06-01"},
+    {"id": "rune-64-06-r2", "type": "skill_rune", "x": 37, "y": 34, "label": "Skill Rune: The Hot Pipe Counter", "refId": "trial-64-06-r2", "spriteKey": "statue", "requiredTrialId": "trial-64-06-02"},
+    {"id": "rune-64-06-r3", "type": "skill_rune", "x": 54, "y": 31, "label": "Skill Rune: Test the Tripler", "refId": "trial-64-06-r3", "spriteKey": "statue", "requiredTrialId": "trial-64-06-03"},
+    {"id": "rune-64-06-r4", "type": "skill_rune", "x": 46, "y": 17, "label": "Skill Rune: Strong or Weak", "refId": "trial-64-06-r4", "spriteKey": "statue", "requiredTrialId": "trial-64-06-04"},
+    {"id": "rune-64-06-r5", "type": "skill_rune", "x": 25, "y": 22, "label": "Skill Rune: Guard the Empty Score List", "refId": "trial-64-06-r5", "spriteKey": "statue", "requiredTrialId": "trial-64-06-05"},
+    {"id": "rune-64-06-r6", "type": "skill_rune", "x": 18, "y": 16, "label": "Skill Rune: Test the Power Cap", "refId": "trial-64-06-r6", "spriteKey": "statue", "requiredTrialId": "trial-64-06-06"}
   ]
 }

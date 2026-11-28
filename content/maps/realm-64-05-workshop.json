@@ -191,11 +191,11 @@
     {"id": "bonus-realm-64-05-workshop", "type": "bonus_trial", "x": 22, "y": 43, "label": "Secret Rune: Vector's Polymorphism Riddle!", "refId": "trial-64-05-bonus", "spriteKey": "torch", "requiredTrialId": "trial-64-05-01"},
     {"id": "egg-64-05-a", "type": "easter_egg", "x": 15, "y": 8, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Poly-Forge Arena Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Poly-Forge Arena?!'", "shardReward": 20},
     {"id": "egg-64-05-b", "type": "easter_egg", "x": 48, "y": 42, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Poly-Forge Arena Bit!", "message": "Pip dances around a crystal humming with Stone magic!", "shardReward": 20},
-    {"id": "rune-64-05-r1", "type": "skill_rune", "x": 22, "y": 37, "label": "trial-64-05-r1", "refId": "trial-64-05-r1", "spriteKey": "statue", "requiredTrialId": "trial-64-05-01"},
-    {"id": "rune-64-05-r2", "type": "skill_rune", "x": 12, "y": 29, "label": "trial-64-05-r2", "refId": "trial-64-05-r2", "spriteKey": "statue", "requiredTrialId": "trial-64-05-02"},
-    {"id": "rune-64-05-r3", "type": "skill_rune", "x": 15, "y": 18, "label": "trial-64-05-r3", "refId": "trial-64-05-r3", "spriteKey": "statue", "requiredTrialId": "trial-64-05-03"},
-    {"id": "rune-64-05-r4", "type": "skill_rune", "x": 39, "y": 26, "label": "trial-64-05-r4", "refId": "trial-64-05-r4", "spriteKey": "statue", "requiredTrialId": "trial-64-05-04"},
-    {"id": "rune-64-05-r5", "type": "skill_rune", "x": 55, "y": 29, "label": "trial-64-05-r5", "refId": "trial-64-05-r5", "spriteKey": "statue", "requiredTrialId": "trial-64-05-05"},
-    {"id": "rune-64-05-r6", "type": "skill_rune", "x": 49, "y": 20, "label": "trial-64-05-r6", "refId": "trial-64-05-r6", "spriteKey": "statue", "requiredTrialId": "trial-64-05-06"}
+    {"id": "rune-64-05-r1", "type": "skill_rune", "x": 22, "y": 37, "label": "Skill Rune: Paint the Arena Shapes", "refId": "trial-64-05-r1", "spriteKey": "statue", "requiredTrialId": "trial-64-05-01"},
+    {"id": "rune-64-05-r2", "type": "skill_rune", "x": 12, "y": 29, "label": "Skill Rune: The Tower Height Bug", "refId": "trial-64-05-r2", "spriteKey": "statue", "requiredTrialId": "trial-64-05-02"},
+    {"id": "rune-64-05-r3", "type": "skill_rune", "x": 15, "y": 18, "label": "Skill Rune: Measure a Cube", "refId": "trial-64-05-r3", "spriteKey": "statue", "requiredTrialId": "trial-64-05-03"},
+    {"id": "rune-64-05-r4", "type": "skill_rune", "x": 39, "y": 26, "label": "Skill Rune: Count the Tower Floors", "refId": "trial-64-05-r4", "spriteKey": "statue", "requiredTrialId": "trial-64-05-04"},
+    {"id": "rune-64-05-r5", "type": "skill_rune", "x": 55, "y": 29, "label": "Skill Rune: Power Up the Props", "refId": "trial-64-05-r5", "spriteKey": "statue", "requiredTrialId": "trial-64-05-05"},
+    {"id": "rune-64-05-r6", "type": "skill_rune", "x": 49, "y": 20, "label": "Skill Rune: Flying Arena Prop", "refId": "trial-64-05-r6", "spriteKey": "statue", "requiredTrialId": "trial-64-05-06"}
   ]
 }
