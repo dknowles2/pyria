@@ -16,14 +16,12 @@
         "element": "Sky",
         "rescueDialogue": "Thank you! Welcome to the 64-Bit world. Your Dragon blueprints let us soar across Polygon Valley again!"
       },
-      "miniVisualUpgrade": "Bits 33-38 Restored: Bright green 3D hills, deep blue skies, and spinning 3D gems.",
+      "miniVisualUpgrade": "Bits 33-36 Restored: Bright green 3D hills, deep blue skies, and spinning 3D gems.",
       "bitsRestored": [
         33,
         34,
         35,
-        36,
-        37,
-        38
+        36
       ],
       "storyIntro": "Pyria leaps into 3D! Green hills stretch toward a faraway castle. Use Python classes to build and control 3D objects in Polygon Valley.",
       "storyOutro": "Polywing glides across the valley and opens the workshop doors to the Mesh Workshop.",
@@ -619,7 +617,7 @@
         "element": "Glass",
         "rescueDialogue": "Thank you! Now your objects can change themselves and say what they are holding. Take Bits 37-40!"
       },
-      "miniVisualUpgrade": "Bits 39-43 Restored: Glass workshop lamps and slowly turning 3D parts on the bench.",
+      "miniVisualUpgrade": "Bits 37-40 Restored: Glass workshop lamps and slowly turning 3D parts on the bench.",
       "storyIntro": "Down the valley path sits Facet's Mesh Workshop, where every 3D part can be adjusted. Here an action changes the object it belongs to, and `__str__` lets an object say what it is holding in plain words.",
       "storyOutro": "Facet polishes one last pane and opens the long steps up to Beacon Terrace.",
       "primaryConcepts": [
@@ -739,65 +737,79 @@
           ]
         },
         {
-          "id": "trial-64-01-05",
+          "id": "trial-64-07-05",
           "trialType": "code",
-          "title": "Track a Hero With a 3D Camera",
-          "storyPrompt": "In 3D games, one object can hold another object inside it. Give `Camera` a `target` object (`self.target`) so it can read the target's `z` position and add an `offset`.",
-          "objective": "Create `Entity` saving `self.z` and `Camera` saving `self.target` and `self.offset` (starting at `5` if not given), with `view_z(self)` returning `self.target.z + self.offset`. Create `hero = Entity(10)` and `cam = Camera(hero)`, then print `cam.view_z()`.",
+          "title": "Stop the Dial at Full",
+          "storyPrompt": "Facet's furnace dial must never read past 100, however hard you crank it. An action can check before it changes its own value, so the object protects itself instead of trusting whoever calls it.",
+          "objective": "Create `class Dial:` starting `self.heat` at `0`, with `crank(self, amount)` that adds `amount` to `self.heat` only while `self.heat` stays `100` or under, and leaves it alone otherwise. Build `d`, crank it by `60` twice, then print `d.heat`.",
           "concepts": [
             "classes_intro",
+            "conditionals_if",
             "world_scripting_3d"
           ],
           "shardReward": 190,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Entity:\n    def __init__(self, z):\n        self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n    def view_z(self):\n        return self.target.___ + self.___\n\nhero = Entity(10)\ncam = Camera(hero)\nprint(cam.view_z())\n",
-            "standard": "class Entity:\n    def __init__(self, z):\n        self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n",
+            "explorer": "class Dial:\n    def __init__(self):\n        self.heat = 0\n    def crank(self, amount):\n        if self.heat + amount <= ???:\n            self.heat += amount\n\nd = Dial()\nd.crank(60)\nd.crank(60)\nprint(d.heat)\n",
+            "standard": "# Define class Dial starting heat at 0, with crank(self, amount) that refuses to pass 100\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Entity:\n    def __init__(self, z):\n        self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n    def view_z(self):\n        return self.target.z + self.offset\n\nhero = Entity(10)\ncam = Camera(hero)\nprint(cam.view_z())\n",
-          "testCode": "assert cam.view_z() == 15 and Camera(Entity(20), 3).view_z() == 23 and OUTPUT.strip() == \"15\"",
+          "referenceSolution": "class Dial:\n    def __init__(self):\n        self.heat = 0\n    def crank(self, amount):\n        if self.heat + amount <= 100:\n            self.heat += amount\n\nd = Dial()\nd.crank(60)\nd.crank(60)\nprint(d.heat)\n",
+          "testCode": "assert d.heat == 60, f'Expected d.heat to stay at 60, got {d.heat!r}'\n_d2 = Dial()\n_d2.crank(100)\nassert _d2.heat == 100, 'Exactly 100 should be allowed.'\n_d3 = Dial()\n_d3.crank(101)\nassert _d3.heat == 0, 'Going past 100 should leave the dial alone.'\nassert OUTPUT.strip() == '60', f\"Expected '60', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Inside `Camera`, add a `view_z(self)` action that reads `.z` from `self.target` and adds `self.offset`.",
-            "tier2_pattern": "    def view_z(self):\n        return self.target.<coord> + self.<shift>\n\nhero = Entity(<z_val>)\ncam = Camera(<target>)\nprint(cam.view_z())",
-            "tier3_walkthrough": "Add `view_z(self)` returning `self.target.z + self.offset`, then create `hero = Entity(10)`, `cam = Camera(hero)`, and run `print(cam.view_z())`."
+            "tier1_nudge": "Pip guards the dial: 'Work out where the crank would land before you store it, and only store it if that is still allowed.'",
+            "tier2_pattern": "    def crank(self, <amount>):\n        if self.heat + <amount> <= <limit>:\n            self.heat += <amount>",
+            "tier3_walkthrough": "Write:\nclass Dial:\n    def __init__(self):\n        self.heat = 0\n    def crank(self, amount):\n        if self.heat + amount <= 100:\n            self.heat += amount\n\nd = Dial()\nd.crank(60)\nd.crank(60)\nprint(d.heat)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "if",
+            "aug_assign",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-07-06",
+          "trialType": "code",
+          "title": "An Action That Works Something Out",
+          "storyPrompt": "Not every action changes the object. Facet's pressure gauge keeps a raw reading, and an action turns that reading into a percentage whenever anyone asks, without touching the stored value.",
+          "objective": "Create `class Gauge:` whose `__init__(self, filled)` saves `self.filled`, with `percent(self)` returning `self.filled * 10`. Build `g` from `start`, print `g.percent()`, then print `g.filled` to show it is unchanged.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 195,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Gauge:\n    def __init__(self, filled):\n        self.filled = filled\n    def percent(self):\n        return self.filled * ???\n\nstart = 7\ng = Gauge(start)\nprint(g.percent())\nprint(g.filled)\n",
+            "standard": "# Define class Gauge saving filled, with percent(self) returning filled * 10\nstart = 7\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Gauge:\n    def __init__(self, filled):\n        self.filled = filled\n    def percent(self):\n        return self.filled * 10\n\nstart = 7\ng = Gauge(start)\nprint(g.percent())\nprint(g.filled)\n",
+          "testCode": "assert g.percent() == 70, f'Expected 70, got {g.percent()!r}'\nassert g.filled == 7, 'The stored reading should be left exactly as it was.'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['70', '7'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip reads the dial twice: 'The action works the percentage out from what the gauge holds, and stores nothing back.'",
+            "tier2_pattern": "    def percent(self):\n        return self.<name> * <times>",
+            "tier3_walkthrough": "Write:\nclass Gauge:\n    def __init__(self, filled):\n        self.filled = filled\n    def percent(self):\n        return self.filled * 10\n\ng = Gauge(start)\nprint(g.percent())\nprint(g.filled)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "class",
             "self_attr",
             "def",
-            "return"
+            "return",
+            "call:print"
           ],
-          "introChoice": {
-            "title": "An Object Holding Another Object",
-            "prompt": "One class can store another object inside itself! Here `Camera` saves `self.target = target` (an `Entity` object), so `view_z()` can read `self.target.z`.",
-            "question": "What does `cam.view_z()` return below?",
-            "codeSnippet": "class Entity:\n    def __init__(self, z): self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n    def view_z(self):\n        return self.target.z + self.offset\n\nhero = Entity(10)\ncam = Camera(hero)\nprint(cam.view_z())",
-            "choices": [
-              {
-                "id": "a",
-                "label": "AttributeError",
-                "explanation": "`hero` is an `Entity` with `self.z`, so `self.target.z` works cleanly."
+          "variants": [
+            {
+              "overrides": {
+                "start": 3
               },
-              {
-                "id": "b",
-                "label": "10",
-                "explanation": "`self.target.z` is `10`, and `view_z()` also adds `self.offset` (`5`) to get `15`."
-              },
-              {
-                "id": "c",
-                "label": "5",
-                "explanation": "`5` is only `self.offset`. Don't forget to add `self.target.z` (`10`)."
-              },
-              {
-                "id": "d",
-                "label": "15",
-                "explanation": "Right! `self.target` is `hero` (`hero.z` is `10`) and `self.offset` starts at `5`, so `10 + 5 = 15`."
-              }
-            ],
-            "correctChoiceId": "d"
-          }
+              "expectOutput": "30\n3"
+            }
+          ]
         },
         {
           "id": "trial-64-07-04",
@@ -926,94 +938,6 @@
           "skillRuneFor": "trial-64-07-01"
         },
         {
-          "id": "trial-64-01-r5",
-          "trialType": "code",
-          "title": "Skill Rune: Tower Lookout",
-          "storyPrompt": "A lookout tower can keep a star inside it as `self.target`. Then the tower can read the star's height and tell how far above the tower that star shines.",
-          "objective": "Inside `Tower`, add `gap_above(self)` returning `self.target.z - self.height`. Create `north = Star(star_z)` and `tower = Tower(north)`, then print `tower.gap_above()`.",
-          "concepts": [
-            "classes_intro",
-            "world_scripting_3d"
-          ],
-          "shardReward": 70,
-          "unlockId": null,
-          "skillRuneFor": "trial-64-01-05",
-          "starterCode": {
-            "explorer": "class Star:\n    def __init__(self, z):\n        self.z = z\n\nclass Tower:\n    def __init__(self, target, height=8):\n        self.target = target\n        self.height = height\n    def gap_above(self):\n        return self.target.??? - self.height\n\nstar_z = 20\nnorth = Star(star_z)\ntower = Tower(north)\nprint(tower.gap_above())\n",
-            "standard": "class Star:\n    def __init__(self, z):\n        self.z = z\n\nclass Tower:\n    def __init__(self, target, height=8):\n        self.target = target\n        self.height = height\n\nstar_z = 20\n",
-            "challenge": ""
-          },
-          "referenceSolution": "class Star:\n    def __init__(self, z):\n        self.z = z\n\nclass Tower:\n    def __init__(self, target, height=8):\n        self.target = target\n        self.height = height\n    def gap_above(self):\n        return self.target.z - self.height\n\nstar_z = 20\nnorth = Star(star_z)\ntower = Tower(north)\nprint(tower.gap_above())\n",
-          "testCode": "assert tower.gap_above() == 12, f\"Expected tower.gap_above() to be 12, got {tower.gap_above()!r}\"\nassert Tower(Star(50), 10).gap_above() == 40, \"gap_above() should take self.height away from self.target.z\"\n_exp_out = '12'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
-          "hints": {
-            "tier1_nudge": "Inside `Tower`, add a `gap_above` action that reads `.z` from the star saved in `self.target`, then takes away `self.height`.",
-            "tier2_pattern": "    def gap_above(self):\n        return self.target.<coord> - self.<tower_value>\n\nnorth = Star(<z_input>)\ntower = Tower(<target>)\nprint(tower.gap_above())",
-            "tier3_walkthrough": "Add inside `Tower`:\n    def gap_above(self):\n        return self.target.z - self.height\nThen write:\nnorth = Star(star_z)\ntower = Tower(north)\nprint(tower.gap_above())"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "return"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "star_z": 30
-              },
-              "expectOutput": "22"
-            },
-            {
-              "overrides": {
-                "star_z": 8
-              },
-              "expectOutput": "0"
-            }
-          ]
-        },
-        {
-          "id": "trial-64-01-r6",
-          "trialType": "code",
-          "title": "Skill Rune: Lift the Glass Pane",
-          "storyPrompt": "A frame on Facet's bench holds a glass pane. The frame saves the pane as `self.pane`, so when the frame lifts, it can raise the pane's `z` too.",
-          "objective": "Inside `Frame`, add `lift(self, amount)` that adds `amount` to `self.pane.z`. Create `pane = Pane(3)` and `frame = Frame(pane)`, call `frame.lift(amount)`, and print `pane.z`.",
-          "concepts": [
-            "classes_intro",
-            "world_scripting_3d"
-          ],
-          "shardReward": 70,
-          "unlockId": null,
-          "skillRuneFor": "trial-64-01-05",
-          "starterCode": {
-            "explorer": "class Pane:\n    def __init__(self, z):\n        self.z = z\n\nclass Frame:\n    def __init__(self, pane):\n        self.pane = pane\n    def lift(self, amount):\n        self.pane.z = self.pane.z + ???\n\namount = 7\npane = Pane(3)\nframe = Frame(pane)\nframe.lift(amount)\nprint(pane.z)\n",
-            "standard": "class Pane:\n    def __init__(self, z):\n        self.z = z\n\nclass Frame:\n    def __init__(self, pane):\n        self.pane = pane\n\namount = 7\npane = Pane(3)\n",
-            "challenge": ""
-          },
-          "referenceSolution": "class Pane:\n    def __init__(self, z):\n        self.z = z\n\nclass Frame:\n    def __init__(self, pane):\n        self.pane = pane\n    def lift(self, amount):\n        self.pane.z = self.pane.z + amount\n\namount = 7\npane = Pane(3)\nframe = Frame(pane)\nframe.lift(amount)\nprint(pane.z)\n",
-          "testCode": "assert pane.z == 10, f'Expected pane.z to be 10 after the lift, got {pane.z!r}'\n_p = Pane(0)\nFrame(_p).lift(5)\nassert _p.z == 5, 'lift(amount) should add amount to self.pane.z'\nassert OUTPUT.strip() == '10', f\"Expected '10', got {OUTPUT.strip()!r}\"\n",
-          "hints": {
-            "tier1_nudge": "Pip looks through the frame: 'The frame is holding the pane. Reach through `self.pane` to change the pane's own height.'",
-            "tier2_pattern": "    def lift(self, amount):\n        self.pane.z = self.pane.z + <amount>\n\npane = Pane(<start_z>)\nframe = Frame(<the_pane>)",
-            "tier3_walkthrough": "Add inside `Frame`:\n    def lift(self, amount):\n        self.pane.z = self.pane.z + amount\nThen write:\nframe = Frame(pane)\nframe.lift(amount)\nprint(pane.z)"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "amount": 20
-              },
-              "expectOutput": "23"
-            }
-          ]
-        },
-        {
           "id": "trial-64-07-r1",
           "trialType": "code",
           "title": "Skill Rune: Wind the Glass Spindle",
@@ -1128,6 +1052,80 @@
             }
           ],
           "skillRuneFor": "trial-64-07-03"
+        },
+        {
+          "id": "trial-64-07-r4",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Bellows Never Fill",
+          "storyPrompt": "The workshop bellows always report empty. The action works out the new air but drops it into a fresh box instead of onto the bellows.",
+          "objective": "Fix `pump` so the new air is saved onto the bellows and `b.air` prints `6`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "bugSummary": "`air = self.air + 6` makes a new box inside the action, so the bellows never change.",
+          "starterCode": {
+            "explorer": "class Bellows:\n    def __init__(self):\n        self.air = 0\n    def pump(self):\n        air = self.air + 6\n\nb = Bellows()\nb.pump()\nprint(b.air)\n",
+            "standard": "class Bellows:\n    def __init__(self):\n        self.air = 0\n    def pump(self):\n        air = self.air + 6\n\nb = Bellows()\nb.pump()\nprint(b.air)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Bellows:\n    def __init__(self):\n        self.air = 0\n    def pump(self):\n        air = self.air + 6\n\nb = Bellows()\nb.pump()\nprint(b.air)\n"
+          },
+          "referenceSolution": "class Bellows:\n    def __init__(self):\n        self.air = 0\n    def pump(self):\n        self.air = self.air + 6\n\nb = Bellows()\nb.pump()\nprint(b.air)\n",
+          "testCode": "assert b.air == 6, f'Expected b.air to be 6, got {b.air!r}'\n_b2 = Bellows()\n_b2.pump()\n_b2.pump()\nassert _b2.air == 12, 'Each pump should build on the air already stored.'\nassert OUTPUT.strip() == '6', f\"Expected '6', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip squeezes the bellows: 'The left side of the `=` has to name the bellows, not a plain new box.'",
+            "tier2_pattern": "    def pump(self):\n        self.<name> = self.<name> + <amount>",
+            "tier3_walkthrough": "Update the line inside `pump` to:\n        self.air = self.air + 6"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def"
+          ],
+          "skillRuneFor": "trial-64-07-02"
+        },
+        {
+          "id": "trial-64-07-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Do Not Overfill the Flask",
+          "storyPrompt": "A glass flask on the bench holds at most 50 drops. Give it a pouring action that refuses to overfill it.",
+          "objective": "Create `class Flask:` starting `self.drops` at `0`, with `pour(self, amount)` adding `amount` only while `self.drops` stays `50` or under. Build `f`, pour `30` twice, then print `f.drops`.",
+          "concepts": [
+            "classes_intro",
+            "conditionals_if",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Flask:\n    def __init__(self):\n        self.drops = 0\n    def pour(self, amount):\n        if self.drops + amount <= ???:\n            self.drops += amount\n\nf = Flask()\nf.pour(30)\nf.pour(30)\nprint(f.drops)\n",
+            "standard": "# Define class Flask starting drops at 0, with pour(self, amount) that refuses to pass 50\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Flask:\n    def __init__(self):\n        self.drops = 0\n    def pour(self, amount):\n        if self.drops + amount <= 50:\n            self.drops += amount\n\nf = Flask()\nf.pour(30)\nf.pour(30)\nprint(f.drops)\n",
+          "testCode": "assert f.drops == 30, f'Expected f.drops to stay at 30, got {f.drops!r}'\n_f2 = Flask()\n_f2.pour(50)\nassert _f2.drops == 50, 'Exactly 50 should be allowed.'\nassert OUTPUT.strip() == '30', f\"Expected '30', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip steadies the flask: 'Check where the pour would land before storing it, and only store it if the flask can still take it.'",
+            "tier2_pattern": "    def pour(self, <amount>):\n        if self.drops + <amount> <= <limit>:\n            self.drops += <amount>",
+            "tier3_walkthrough": "Write:\n    def pour(self, amount):\n        if self.drops + amount <= 50:\n            self.drops += amount"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "if",
+            "aug_assign",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "30"
+            }
+          ],
+          "skillRuneFor": "trial-64-07-05"
         }
       ],
       "cutscenes": {
@@ -1181,11 +1179,10 @@
       },
       "skillRunesRequired": 2,
       "bitsRestored": [
+        37,
+        38,
         39,
-        40,
-        41,
-        42,
-        43
+        40
       ]
     },
     {
@@ -1199,7 +1196,7 @@
         "element": "Signal",
         "rescueDialogue": "Great sweeping! One list can hold a whole row of objects, and one loop can read them all. Take Bits 41-44!"
       },
-      "miniVisualUpgrade": "Bits 44-48 Restored: A long terrace of signal beacons blinking back on, one by one.",
+      "miniVisualUpgrade": "Bits 41-44 Restored: A long terrace of signal beacons blinking back on, one by one.",
       "storyIntro": "Above the workshop runs Beacon Terrace, a long wall of signal pods. Dragon Cluster keeps them all in one list, so here you learn to walk a row of objects and read a value off each one.",
       "storyOutro": "Cluster lights the whole terrace and points the way on to Stonelight Courtyard.",
       "primaryConcepts": [
@@ -1785,16 +1782,1224 @@
       },
       "skillRunesRequired": 2,
       "bitsRestored": [
-        44,
+        41,
+        42,
+        43,
+        44
+      ]
+    },
+    {
+      "id": "realm-64-09-mounting",
+      "number": 4,
+      "name": "Mounting Bay",
+      "dragon": {
+        "id": "dragon-mount",
+        "name": "Mount",
+        "title": "Holder of Parts",
+        "element": "Brass",
+        "rescueDialogue": "Thank you! Now one of your objects can carry another, and reach right through it. Take Bits 45-48!"
+      },
+      "miniVisualUpgrade": "Bits 45-48 Restored: Brass rigs and sockets swing back into place along the bay.",
+      "bitsRestored": [
         45,
         46,
         47,
         48
-      ]
+      ],
+      "storyIntro": "Past the hive road opens the Mounting Bay, where nothing stands alone: lamps sit in sockets, panes sit in frames, cameras sit on rigs. Dragon Mount shows you how one object can keep another whole object inside it.",
+      "storyOutro": "Mount swings the great rig aside and opens the way up to the Hive Gallery.",
+      "primaryConcepts": [
+        "classes_intro",
+        "world_scripting_3d"
+      ],
+      "difficultyOverride": {
+        "mode": "standard",
+        "showRawTracebacks": true
+      },
+      "trials": [
+        {
+          "id": "trial-64-09-01",
+          "trialType": "multiple_choice",
+          "title": "One Object Inside Another",
+          "storyPrompt": "In Mount's bay nothing stands alone: lamps sit in sockets, panes sit in frames, cameras sit on rigs. An object can keep another whole object inside it, and then one extra dot reaches past the holder to the thing it holds.",
+          "objective": "Predict what the socket reports for the bulb it is holding.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 175,
+          "unlockId": null,
+          "codeSnippet": "class Bulb:\n    def __init__(self, watts):\n        self.watts = watts\n\nclass Socket:\n    def __init__(self, bulb):\n        self.bulb = bulb\n    def reading(self):\n        return self.bulb.watts\n\ns = Socket(Bulb(60))\nprint(s.reading())",
+          "choices": [
+            {
+              "id": "a",
+              "label": "60",
+              "explanation": "Spot on! `self.bulb` is the whole bulb, and the second dot reads the `watts` stored on it."
+            },
+            {
+              "id": "b",
+              "label": "Bulb",
+              "explanation": "That is the blueprint's name. The dots reach past it to the number inside the bulb."
+            },
+            {
+              "id": "c",
+              "label": "0",
+              "explanation": "Nothing sets the watts to `0`. The `60` passed into `Bulb(60)` is what is saved."
+            },
+            {
+              "id": "d",
+              "label": "An error stops the program",
+              "explanation": "Keeping an object inside another object is completely normal."
+            }
+          ],
+          "correctChoiceId": "a",
+          "hints": {
+            "tier1_nudge": "Pip follows the two dots in turn: 'The first dot gets the bulb out of the socket. What does the second one get?'",
+            "tier2_pattern": "`self.bulb` hands back the whole bulb object. Adding `.watts` then reads the number saved on that bulb.",
+            "tier3_walkthrough": "Tap Option A (`60`): `self.bulb.watts` reaches through the socket to the bulb's own number."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-09-02",
+          "trialType": "fix_bug",
+          "title": "The Socket Reports the Whole Bulb",
+          "storyPrompt": "Mount's socket prints something like `<Bulb object at 0x...>` instead of a number. The action hands back the whole bulb when it should hand back the number stored on it.",
+          "objective": "Fix `reading` so it hands back the bulb's watts and prints `60`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 180,
+          "unlockId": null,
+          "bugSummary": "`return self.bulb` hands back the bulb itself. One more dot is needed to reach the number inside it.",
+          "starterCode": {
+            "explorer": "class Bulb:\n    def __init__(self, watts):\n        self.watts = watts\n\nclass Socket:\n    def __init__(self, bulb):\n        self.bulb = bulb\n    def reading(self):\n        return self.bulb\n\ns = Socket(Bulb(60))\nprint(s.reading())\n",
+            "standard": "class Bulb:\n    def __init__(self, watts):\n        self.watts = watts\n\nclass Socket:\n    def __init__(self, bulb):\n        self.bulb = bulb\n    def reading(self):\n        return self.bulb\n\ns = Socket(Bulb(60))\nprint(s.reading())\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Bulb:\n    def __init__(self, watts):\n        self.watts = watts\n\nclass Socket:\n    def __init__(self, bulb):\n        self.bulb = bulb\n    def reading(self):\n        return self.bulb\n\ns = Socket(Bulb(60))\nprint(s.reading())\n"
+          },
+          "referenceSolution": "class Bulb:\n    def __init__(self, watts):\n        self.watts = watts\n\nclass Socket:\n    def __init__(self, bulb):\n        self.bulb = bulb\n    def reading(self):\n        return self.bulb.watts\n\ns = Socket(Bulb(60))\nprint(s.reading())\n",
+          "testCode": "assert s.reading() == 60, f'Expected 60, got {s.reading()!r}'\nassert Socket(Bulb(5)).reading() == 5, 'It should read whatever bulb is fitted.'\nassert OUTPUT.strip() == '60', f\"Expected '60', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip looks past the socket: 'You have the bulb. Now reach inside it for the number.'",
+            "tier2_pattern": "    def reading(self):\n        return self.<held_object>.<saved_name>",
+            "tier3_walkthrough": "Change the line inside `reading` to:\n        return self.bulb.watts"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return"
+          ]
+        },
+        {
+          "id": "trial-64-09-03",
+          "trialType": "code",
+          "title": "Fit a Lamp Into a Mount",
+          "storyPrompt": "Build the holder yourself. A `Lamp` keeps its own brightness, and a `Mount` keeps a whole lamp, so the mount can report what it is carrying.",
+          "objective": "Create `class Mount:` whose `__init__(self, lamp)` saves `self.lamp`, with `glow(self)` returning the lamp's `bright`. Build `m` from `Lamp(40)`, then print `m.glow()`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 185,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Mount:\n    def __init__(self, lamp):\n        self.lamp = ???\n    def glow(self):\n        return self.lamp.bright\n\nm = Mount(Lamp(40))\nprint(m.glow())\n",
+            "standard": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\n# Define class Mount holding a lamp, with glow(self) returning the lamp's bright\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Mount:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def glow(self):\n        return self.lamp.bright\n\nm = Mount(Lamp(40))\nprint(m.glow())\n",
+          "testCode": "assert m.glow() == 40, f'Expected 40, got {m.glow()!r}'\nassert Mount(Lamp(7)).glow() == 7, 'The mount should report whatever lamp it holds.'\nassert OUTPUT.strip() == '40', f\"Expected '40', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip fits the lamp in: 'The setup line saves the whole lamp onto the mount. The action then reaches through it with a second dot.'",
+            "tier2_pattern": "class Mount:\n    def __init__(self, <lamp>):\n        self.<lamp> = <lamp>\n    def glow(self):\n        return self.<lamp>.<saved_name>",
+            "tier3_walkthrough": "Write:\nclass Mount:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def glow(self):\n        return self.lamp.bright\n\nm = Mount(Lamp(40))\nprint(m.glow())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-01-05",
+          "trialType": "code",
+          "title": "Track a Hero With a 3D Camera",
+          "storyPrompt": "In 3D games, one object can hold another object inside it. Give `Camera` a `target` object (`self.target`) so it can read the target's `z` position and add an `offset`.",
+          "objective": "Create `Entity` saving `self.z` and `Camera` saving `self.target` and `self.offset` (starting at `5` if not given), with `view_z(self)` returning `self.target.z + self.offset`. Create `hero = Entity(10)` and `cam = Camera(hero)`, then print `cam.view_z()`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 190,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Entity:\n    def __init__(self, z):\n        self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n    def view_z(self):\n        return self.target.___ + self.___\n\nhero = Entity(10)\ncam = Camera(hero)\nprint(cam.view_z())\n",
+            "standard": "class Entity:\n    def __init__(self, z):\n        self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Entity:\n    def __init__(self, z):\n        self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n    def view_z(self):\n        return self.target.z + self.offset\n\nhero = Entity(10)\ncam = Camera(hero)\nprint(cam.view_z())\n",
+          "testCode": "assert cam.view_z() == 15 and Camera(Entity(20), 3).view_z() == 23 and OUTPUT.strip() == \"15\"",
+          "hints": {
+            "tier1_nudge": "Inside `Camera`, add a `view_z(self)` action that reads `.z` from `self.target` and adds `self.offset`.",
+            "tier2_pattern": "    def view_z(self):\n        return self.target.<coord> + self.<shift>\n\nhero = Entity(<z_val>)\ncam = Camera(<target>)\nprint(cam.view_z())",
+            "tier3_walkthrough": "Add `view_z(self)` returning `self.target.z + self.offset`, then create `hero = Entity(10)`, `cam = Camera(hero)`, and run `print(cam.view_z())`."
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return"
+          ],
+          "introChoice": {
+            "title": "An Object Holding Another Object",
+            "prompt": "One class can store another object inside itself! Here `Camera` saves `self.target = target` (an `Entity` object), so `view_z()` can read `self.target.z`.",
+            "question": "What does `cam.view_z()` return below?",
+            "codeSnippet": "class Entity:\n    def __init__(self, z): self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n    def view_z(self):\n        return self.target.z + self.offset\n\nhero = Entity(10)\ncam = Camera(hero)\nprint(cam.view_z())",
+            "choices": [
+              {
+                "id": "a",
+                "label": "AttributeError",
+                "explanation": "`hero` is an `Entity` with `self.z`, so `self.target.z` works cleanly."
+              },
+              {
+                "id": "b",
+                "label": "10",
+                "explanation": "`self.target.z` is `10`, and `view_z()` also adds `self.offset` (`5`) to get `15`."
+              },
+              {
+                "id": "c",
+                "label": "5",
+                "explanation": "`5` is only `self.offset`. Don't forget to add `self.target.z` (`10`)."
+              },
+              {
+                "id": "d",
+                "label": "15",
+                "explanation": "Right! `self.target` is `hero` (`hero.z` is `10`) and `self.offset` starts at `5`, so `10 + 5 = 15`."
+              }
+            ],
+            "correctChoiceId": "d"
+          }
+        },
+        {
+          "id": "trial-64-09-04",
+          "trialType": "code",
+          "title": "Reach Through and Change It",
+          "storyPrompt": "A holder can do more than read the thing it holds. It can change it. Give the rig an action that raises the height of the camera it is carrying.",
+          "objective": "Create `class Rig:` whose `__init__(self, cam)` saves `self.cam`, with `raise_by(self, amount)` adding `amount` to the camera's `z`. Build `c = Camera(10)` and `r = Rig(c)`, call `r.raise_by(amount)`, then print `c.z`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 200,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Camera:\n    def __init__(self, z):\n        self.z = z\n\nclass Rig:\n    def __init__(self, cam):\n        self.cam = cam\n    def raise_by(self, amount):\n        self.cam.z = self.cam.z + ???\n\namount = 6\nc = Camera(10)\nr = Rig(c)\nr.raise_by(amount)\nprint(c.z)\n",
+            "standard": "class Camera:\n    def __init__(self, z):\n        self.z = z\n\nclass Rig:\n    def __init__(self, cam):\n        self.cam = cam\n\namount = 6\nc = Camera(10)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Camera:\n    def __init__(self, z):\n        self.z = z\n\nclass Rig:\n    def __init__(self, cam):\n        self.cam = cam\n    def raise_by(self, amount):\n        self.cam.z = self.cam.z + amount\n\namount = 6\nc = Camera(10)\nr = Rig(c)\nr.raise_by(amount)\nprint(c.z)\n",
+          "testCode": "assert c.z == 16, f'Expected c.z to be 16 after the raise, got {c.z!r}'\n_cam = Camera(0)\nRig(_cam).raise_by(4)\nassert _cam.z == 4, 'raise_by should change the camera the rig holds.'\nassert OUTPUT.strip() == '16', f\"Expected '16', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip turns the rig handle: 'Reach through `self.cam` to the camera's own height, and store a bigger one back there.'",
+            "tier2_pattern": "    def raise_by(self, <amount>):\n        self.<held>.z = self.<held>.z + <amount>",
+            "tier3_walkthrough": "Write:\n    def raise_by(self, amount):\n        self.cam.z = self.cam.z + amount\n\nr = Rig(c)\nr.raise_by(amount)\nprint(c.z)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "amount": 20
+              },
+              "expectOutput": "30"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-09-05",
+          "trialType": "code",
+          "title": "Steady Mount's Great Rig (Boss)",
+          "storyPrompt": "Lord Null has jammed the bay's great rig. Build a rig that carries a lamp, can brighten the lamp it holds, and reports the lamp's reading, and Mount goes free.",
+          "objective": "Create `class Rig:` whose `__init__(self, lamp)` saves `self.lamp`, with `boost(self, amount)` adding `amount` to the lamp's `bright`, and `reading(self)` returning the lamp's `bright`. Build `lamp = Lamp(30)` and `rig = Rig(lamp)`, call `rig.boost(25)`, then print `rig.reading()`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 215,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Rig:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def boost(self, amount):\n        self.lamp.bright = self.lamp.bright + ???\n    def reading(self):\n        return self.lamp.bright\n\nlamp = Lamp(30)\nrig = Rig(lamp)\nrig.boost(25)\nprint(rig.reading())\n",
+            "standard": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Rig:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def boost(self, amount):\n        self.lamp.bright = self.lamp.bright + amount\n    def reading(self):\n        return self.lamp.bright\n\nlamp = Lamp(30)\nrig = Rig(lamp)\nrig.boost(25)\nprint(rig.reading())\n",
+          "testCode": "assert lamp.bright == 55, f'Expected the lamp itself to reach 55, got {lamp.bright!r}'\nassert rig.reading() == 55, f'Expected rig.reading() to be 55, got {rig.reading()!r}'\n_l = Lamp(1)\n_r = Rig(_l)\n_r.boost(2)\nassert _l.bright == 3, 'boost should change the lamp the rig holds.'\nassert OUTPUT.strip() == '55', f\"Expected '55', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip checks both ends of the rig: 'One action reaches through and changes the lamp. The other reaches through and reads it. Both go via `self.lamp`.'",
+            "tier2_pattern": "class Rig:\n    def __init__(self, <lamp>):\n        self.<lamp> = <lamp>\n    def boost(self, <amount>):\n        self.<lamp>.bright = self.<lamp>.bright + <amount>\n    def reading(self):\n        return self.<lamp>.bright",
+            "tier3_walkthrough": "Write:\nclass Rig:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def boost(self, amount):\n        self.lamp.bright = self.lamp.bright + amount\n    def reading(self):\n        return self.lamp.bright\n\nlamp = Lamp(30)\nrig = Rig(lamp)\nrig.boost(25)\nprint(rig.reading())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-09-bonus",
+          "trialType": "multiple_choice",
+          "title": "Secret Rune: Mount's Two-Dot Riddle",
+          "storyPrompt": "A brass rune hums on the bay wall. It asks what you get when you stop after only one dot.",
+          "objective": "Choose what `print(s.bulb)` shows.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 195,
+          "unlockId": null,
+          "codeSnippet": "class Bulb:\n    def __init__(self, watts):\n        self.watts = watts\n\nclass Socket:\n    def __init__(self, bulb):\n        self.bulb = bulb\n\ns = Socket(Bulb(60))\nprint(s.bulb)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "60",
+              "explanation": "That is `s.bulb.watts`. Stopping after one dot hands back the bulb itself, not its number."
+            },
+            {
+              "id": "b",
+              "label": "A messy label for the bulb object",
+              "explanation": "Spot on! One dot gets the whole bulb, and printing an object with no `__str__` shows a technical label."
+            },
+            {
+              "id": "c",
+              "label": "Socket",
+              "explanation": "That is the holder's blueprint name. The dot reaches past it to what the socket holds."
+            },
+            {
+              "id": "d",
+              "label": "An error stops the program",
+              "explanation": "It runs cleanly. Printing an object is allowed; it just does not read nicely."
+            }
+          ],
+          "correctChoiceId": "b",
+          "hints": {
+            "tier1_nudge": "Pip stops halfway: 'Count the dots. How far have you actually reached?'",
+            "tier2_pattern": "One dot hands back the whole held object. Only a second dot reaches a value saved on it.",
+            "tier3_walkthrough": "Tap Option B: `s.bulb` is the bulb object itself, so `print` shows its default label rather than `60`."
+          },
+          "difficultyOverride": null,
+          "isBonus": true,
+          "bonusKitReward": {
+            "name": "Mount's Brass Crest (+1 Hint)",
+            "description": "Hidden treasure from the Mounting Bay!",
+            "unlockId": "bonus-trial-64-09",
+            "equipLayer": "tunic",
+            "equipKey": "amber"
+          }
+        },
+        {
+          "id": "trial-64-09-r1",
+          "trialType": "code",
+          "title": "Skill Rune: Read the Fitted Gem",
+          "storyPrompt": "A clasp in the bay holds one gem. Finish the action so the clasp reports the gem's value rather than the gem itself.",
+          "objective": "Inside `Clasp`, finish `worth(self)` so it hands back the gem's `value`, then print `c.worth()`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\nclass Clasp:\n    def __init__(self, gem):\n        self.gem = gem\n    def worth(self):\n        return self.gem.???\n\nc = Clasp(Gem(12))\nprint(c.worth())\n",
+            "standard": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\nclass Clasp:\n    def __init__(self, gem):\n        self.gem = gem\n\nc = Clasp(Gem(12))\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\nclass Clasp:\n    def __init__(self, gem):\n        self.gem = gem\n    def worth(self):\n        return self.gem.value\n\nc = Clasp(Gem(12))\nprint(c.worth())\n",
+          "testCode": "assert c.worth() == 12, f'Expected 12, got {c.worth()!r}'\nassert Clasp(Gem(3)).worth() == 3, 'It should read whatever gem is fitted.'\nassert OUTPUT.strip() == '12', f\"Expected '12', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip peers into the clasp: 'The first dot gets the gem. Add a second to reach the number on it.'",
+            "tier2_pattern": "    def worth(self):\n        return self.<held>.<saved_name>",
+            "tier3_walkthrough": "Write:\n    def worth(self):\n        return self.gem.value"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "12"
+            }
+          ],
+          "skillRuneFor": "trial-64-09-01"
+        },
+        {
+          "id": "trial-64-09-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Holder Hands Back the Wrong Thing",
+          "storyPrompt": "The bay's hook reports a messy label instead of a weight. Its action hands back the whole crate rather than the number stored on it.",
+          "objective": "Fix `load` so it hands back the crate's weight and prints `25`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "bugSummary": "`return self.crate` hands back the crate itself. A second dot is needed for the number inside it.",
+          "starterCode": {
+            "explorer": "class Crate:\n    def __init__(self, weight):\n        self.weight = weight\n\nclass Hook:\n    def __init__(self, crate):\n        self.crate = crate\n    def load(self):\n        return self.crate\n\nh = Hook(Crate(25))\nprint(h.load())\n",
+            "standard": "class Crate:\n    def __init__(self, weight):\n        self.weight = weight\n\nclass Hook:\n    def __init__(self, crate):\n        self.crate = crate\n    def load(self):\n        return self.crate\n\nh = Hook(Crate(25))\nprint(h.load())\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Crate:\n    def __init__(self, weight):\n        self.weight = weight\n\nclass Hook:\n    def __init__(self, crate):\n        self.crate = crate\n    def load(self):\n        return self.crate\n\nh = Hook(Crate(25))\nprint(h.load())\n"
+          },
+          "referenceSolution": "class Crate:\n    def __init__(self, weight):\n        self.weight = weight\n\nclass Hook:\n    def __init__(self, crate):\n        self.crate = crate\n    def load(self):\n        return self.crate.weight\n\nh = Hook(Crate(25))\nprint(h.load())\n",
+          "testCode": "assert h.load() == 25, f'Expected 25, got {h.load()!r}'\nassert OUTPUT.strip() == '25', f\"Expected '25', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip follows the chain down: 'You have the crate in hand. Reach inside it for the weight.'",
+            "tier2_pattern": "    def load(self):\n        return self.<held>.<saved_name>",
+            "tier3_walkthrough": "Change the line inside `load` to:\n        return self.crate.weight"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return"
+          ],
+          "skillRuneFor": "trial-64-09-02"
+        },
+        {
+          "id": "trial-64-09-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Build a Bracket for a Bell",
+          "storyPrompt": "Build the holder yourself: a bracket that keeps a whole bell and can report how loud it rings.",
+          "objective": "Create `class Bracket:` whose `__init__(self, bell)` saves `self.bell`, with `ring(self)` returning the bell's `loud`. Build `b` from `Bell(70)`, then print `b.ring()`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Bell:\n    def __init__(self, loud):\n        self.loud = loud\n\nclass Bracket:\n    def __init__(self, bell):\n        self.bell = ???\n    def ring(self):\n        return self.bell.loud\n\nb = Bracket(Bell(70))\nprint(b.ring())\n",
+            "standard": "class Bell:\n    def __init__(self, loud):\n        self.loud = loud\n\n# Define class Bracket holding a bell, with ring(self) returning the bell's loud\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Bell:\n    def __init__(self, loud):\n        self.loud = loud\n\nclass Bracket:\n    def __init__(self, bell):\n        self.bell = bell\n    def ring(self):\n        return self.bell.loud\n\nb = Bracket(Bell(70))\nprint(b.ring())\n",
+          "testCode": "assert b.ring() == 70, f'Expected 70, got {b.ring()!r}'\nassert Bracket(Bell(2)).ring() == 2, 'The bracket should report whatever bell it holds.'\nassert OUTPUT.strip() == '70', f\"Expected '70', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip hangs the bell: 'Save the whole bell in the setup line, then reach through it in the action.'",
+            "tier2_pattern": "class Bracket:\n    def __init__(self, <bell>):\n        self.<bell> = <bell>\n    def ring(self):\n        return self.<bell>.<saved_name>",
+            "tier3_walkthrough": "Write:\nclass Bracket:\n    def __init__(self, bell):\n        self.bell = bell\n    def ring(self):\n        return self.bell.loud"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "70"
+            }
+          ],
+          "skillRuneFor": "trial-64-09-03"
+        },
+        {
+          "id": "trial-64-09-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Wind the Held Spool",
+          "storyPrompt": "A winder in the bay holds a spool of wire. Give the winder an action that adds turns to the spool it is holding.",
+          "objective": "Inside `Winder`, add `wind(self, turns)` adding `turns` to the spool's `wound`. Build `sp = Spool(5)` and `w = Winder(sp)`, call `w.wind(turns)`, then print `sp.wound`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Spool:\n    def __init__(self, wound):\n        self.wound = wound\n\nclass Winder:\n    def __init__(self, spool):\n        self.spool = spool\n    def wind(self, turns):\n        self.spool.wound = self.spool.wound + ???\n\nturns = 4\nsp = Spool(5)\nw = Winder(sp)\nw.wind(turns)\nprint(sp.wound)\n",
+            "standard": "class Spool:\n    def __init__(self, wound):\n        self.wound = wound\n\nclass Winder:\n    def __init__(self, spool):\n        self.spool = spool\n\nturns = 4\nsp = Spool(5)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Spool:\n    def __init__(self, wound):\n        self.wound = wound\n\nclass Winder:\n    def __init__(self, spool):\n        self.spool = spool\n    def wind(self, turns):\n        self.spool.wound = self.spool.wound + turns\n\nturns = 4\nsp = Spool(5)\nw = Winder(sp)\nw.wind(turns)\nprint(sp.wound)\n",
+          "testCode": "assert sp.wound == 9, f'Expected sp.wound to be 9, got {sp.wound!r}'\n_s = Spool(0)\nWinder(_s).wind(3)\nassert _s.wound == 3, 'wind should change the spool the winder holds.'\nassert OUTPUT.strip() == '9', f\"Expected '9', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip turns the handle: 'Reach through `self.spool` to the spool's own count, and store a bigger one back there.'",
+            "tier2_pattern": "    def wind(self, <turns>):\n        self.<held>.wound = self.<held>.wound + <turns>",
+            "tier3_walkthrough": "Write:\n    def wind(self, turns):\n        self.spool.wound = self.spool.wound + turns"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "turns": 20
+              },
+              "expectOutput": "25"
+            }
+          ],
+          "skillRuneFor": "trial-64-09-04"
+        },
+        {
+          "id": "trial-64-01-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Tower Lookout",
+          "storyPrompt": "A lookout tower can keep a star inside it as `self.target`. Then the tower can read the star's height and tell how far above the tower that star shines.",
+          "objective": "Inside `Tower`, add `gap_above(self)` returning `self.target.z - self.height`. Create `north = Star(star_z)` and `tower = Tower(north)`, then print `tower.gap_above()`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-01-05",
+          "starterCode": {
+            "explorer": "class Star:\n    def __init__(self, z):\n        self.z = z\n\nclass Tower:\n    def __init__(self, target, height=8):\n        self.target = target\n        self.height = height\n    def gap_above(self):\n        return self.target.??? - self.height\n\nstar_z = 20\nnorth = Star(star_z)\ntower = Tower(north)\nprint(tower.gap_above())\n",
+            "standard": "class Star:\n    def __init__(self, z):\n        self.z = z\n\nclass Tower:\n    def __init__(self, target, height=8):\n        self.target = target\n        self.height = height\n\nstar_z = 20\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Star:\n    def __init__(self, z):\n        self.z = z\n\nclass Tower:\n    def __init__(self, target, height=8):\n        self.target = target\n        self.height = height\n    def gap_above(self):\n        return self.target.z - self.height\n\nstar_z = 20\nnorth = Star(star_z)\ntower = Tower(north)\nprint(tower.gap_above())\n",
+          "testCode": "assert tower.gap_above() == 12, f\"Expected tower.gap_above() to be 12, got {tower.gap_above()!r}\"\nassert Tower(Star(50), 10).gap_above() == 40, \"gap_above() should take self.height away from self.target.z\"\n_exp_out = '12'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Inside `Tower`, add a `gap_above` action that reads `.z` from the star saved in `self.target`, then takes away `self.height`.",
+            "tier2_pattern": "    def gap_above(self):\n        return self.target.<coord> - self.<tower_value>\n\nnorth = Star(<z_input>)\ntower = Tower(<target>)\nprint(tower.gap_above())",
+            "tier3_walkthrough": "Add inside `Tower`:\n    def gap_above(self):\n        return self.target.z - self.height\nThen write:\nnorth = Star(star_z)\ntower = Tower(north)\nprint(tower.gap_above())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "star_z": 30
+              },
+              "expectOutput": "22"
+            },
+            {
+              "overrides": {
+                "star_z": 8
+              },
+              "expectOutput": "0"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-01-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Lift the Glass Pane",
+          "storyPrompt": "A frame in Mount's bay holds a glass pane. The frame saves the pane as `self.pane`, so when the frame lifts, it can raise the pane's `z` too.",
+          "objective": "Inside `Frame`, add `lift(self, amount)` that adds `amount` to `self.pane.z`. Create `pane = Pane(3)` and `frame = Frame(pane)`, call `frame.lift(amount)`, and print `pane.z`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-01-05",
+          "starterCode": {
+            "explorer": "class Pane:\n    def __init__(self, z):\n        self.z = z\n\nclass Frame:\n    def __init__(self, pane):\n        self.pane = pane\n    def lift(self, amount):\n        self.pane.z = self.pane.z + ???\n\namount = 7\npane = Pane(3)\nframe = Frame(pane)\nframe.lift(amount)\nprint(pane.z)\n",
+            "standard": "class Pane:\n    def __init__(self, z):\n        self.z = z\n\nclass Frame:\n    def __init__(self, pane):\n        self.pane = pane\n\namount = 7\npane = Pane(3)\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Pane:\n    def __init__(self, z):\n        self.z = z\n\nclass Frame:\n    def __init__(self, pane):\n        self.pane = pane\n    def lift(self, amount):\n        self.pane.z = self.pane.z + amount\n\namount = 7\npane = Pane(3)\nframe = Frame(pane)\nframe.lift(amount)\nprint(pane.z)\n",
+          "testCode": "assert pane.z == 10, f'Expected pane.z to be 10 after the lift, got {pane.z!r}'\n_p = Pane(0)\nFrame(_p).lift(5)\nassert _p.z == 5, 'lift(amount) should add amount to self.pane.z'\nassert OUTPUT.strip() == '10', f\"Expected '10', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip looks through the frame: 'The frame is holding the pane. Reach through `self.pane` to change the pane's own height.'",
+            "tier2_pattern": "    def lift(self, amount):\n        self.pane.z = self.pane.z + <amount>\n\npane = Pane(<start_z>)\nframe = Frame(<the_pane>)",
+            "tier3_walkthrough": "Add inside `Frame`:\n    def lift(self, amount):\n        self.pane.z = self.pane.z + amount\nThen write:\nframe = Frame(pane)\nframe.lift(amount)\nprint(pane.z)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "amount": 20
+              },
+              "expectOutput": "23"
+            }
+          ]
+        }
+      ],
+      "skillRunesRequired": 2,
+      "cutscenes": {
+        "bossTrialId": "trial-64-09-05",
+        "preBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "glitch",
+            "text": "Welcome to the Mounting Bay, {heroName}! My vault will keep Mount locked up for good!"
+          },
+          {
+            "speaker": "Mount",
+            "spriteKey": "spark",
+            "side": "right",
+            "vfx": "vault_glow",
+            "text": "Stay sharp, {heroName}! Use what you learned in the Mounting Bay to break Null's lock."
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "none",
+            "text": "Chirp! Ready to put your Python skills to work, {heroName}? Let's rescue Mount!"
+          }
+        ],
+        "postBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "shatter",
+            "text": "You broke my lock in the Mounting Bay? Wait until you reach the Hive Gallery, {heroName}!"
+          },
+          {
+            "speaker": "Mount",
+            "spriteKey": "spark",
+            "side": "right",
+            "vfx": "bit_restore",
+            "text": "I'm free, {heroName}! Watch every rig in the bay swing back into place!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "celebrate",
+            "text": "Mount is free! Head through the portal to the Hive Gallery."
+          }
+        ]
+      }
+    },
+    {
+      "id": "realm-64-10-hive",
+      "number": 5,
+      "name": "Hive Gallery",
+      "dragon": {
+        "id": "dragon-hive",
+        "name": "Hive",
+        "title": "Keeper of the Whole Swarm",
+        "element": "Amber",
+        "rescueDialogue": "Great keeping! One object can hold a whole list of others, count them and grow. Take Bits 49-52!"
+      },
+      "miniVisualUpgrade": "Bits 49-52 Restored: Amber hive walls glow as the swarm pours back in.",
+      "bitsRestored": [
+        49,
+        50,
+        51,
+        52
+      ],
+      "storyIntro": "Above the bay hums the Hive Gallery. Each hive here keeps its own swarm, so dragon Hive teaches the two ideas joined: an object whose own data is a list of other objects.",
+      "storyOutro": "Hive lifts the swarm clear of the gallery and points the way on to Poly-Forge Arena.",
+      "primaryConcepts": [
+        "classes_intro",
+        "list_iteration",
+        "world_scripting_3d"
+      ],
+      "difficultyOverride": {
+        "mode": "standard",
+        "showRawTracebacks": true
+      },
+      "trials": [
+        {
+          "id": "trial-64-10-01",
+          "trialType": "multiple_choice",
+          "title": "An Object Holding a Whole List",
+          "storyPrompt": "Hive's gallery is full of hives, and each hive keeps its own swarm. An object's data can be a list of other objects, so `self.bees` is a list and everything you know about lists works on it.",
+          "objective": "Predict how many bees the hive reports.",
+          "concepts": [
+            "classes_intro",
+            "lists",
+            "world_scripting_3d"
+          ],
+          "shardReward": 180,
+          "unlockId": null,
+          "codeSnippet": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def count(self):\n        return len(self.bees)\n\nh = Hive([Bee(3), Bee(5)])\nprint(h.count())",
+          "choices": [
+            {
+              "id": "a",
+              "label": "8",
+              "explanation": "That is the two honey numbers added together. `count` measures how many bees there are."
+            },
+            {
+              "id": "b",
+              "label": "1",
+              "explanation": "That would be one hive. The count is of the bees inside it."
+            },
+            {
+              "id": "c",
+              "label": "2",
+              "explanation": "Spot on! `self.bees` is a list of two bees, so `len(self.bees)` is `2`."
+            },
+            {
+              "id": "d",
+              "label": "Bee",
+              "explanation": "That is the blueprint's name. `len(...)` hands back a number."
+            }
+          ],
+          "correctChoiceId": "c",
+          "hints": {
+            "tier1_nudge": "Pip peers into the hive: '`self.bees` is a list like any other. What does `len(...)` tell you about a list?'",
+            "tier2_pattern": "`Hive([Bee(3), Bee(5)])` saves a two-item list onto the hive, and `len(self.bees)` counts the items in it.",
+            "tier3_walkthrough": "Tap Option C (`2`): the list holds two bees, however much honey each one has."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-10-02",
+          "trialType": "fix_bug",
+          "title": "The Hive Counts Itself",
+          "storyPrompt": "The hive reports a `TypeError` instead of a number. The action measures the hive rather than the list of bees stored inside it.",
+          "objective": "Fix `count` so it counts the bees in the hive and prints `3`.",
+          "concepts": [
+            "classes_intro",
+            "lists",
+            "world_scripting_3d"
+          ],
+          "shardReward": 185,
+          "unlockId": null,
+          "bugSummary": "`len(self)` tries to measure the hive object. The list to measure is `self.bees`.",
+          "starterCode": {
+            "explorer": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def count(self):\n        return len(self)\n\nh = Hive([Bee(1), Bee(2), Bee(4)])\nprint(h.count())\n",
+            "standard": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def count(self):\n        return len(self)\n\nh = Hive([Bee(1), Bee(2), Bee(4)])\nprint(h.count())\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def count(self):\n        return len(self)\n\nh = Hive([Bee(1), Bee(2), Bee(4)])\nprint(h.count())\n"
+          },
+          "referenceSolution": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def count(self):\n        return len(self.bees)\n\nh = Hive([Bee(1), Bee(2), Bee(4)])\nprint(h.count())\n",
+          "testCode": "assert h.count() == 3, f'Expected 3, got {h.count()!r}'\nassert Hive([Bee(1)]).count() == 1, 'It should count whatever swarm the hive holds.'\nassert OUTPUT.strip() == '3', f\"Expected '3', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip taps the hive, then the bees: 'You cannot measure the hive itself. Measure the list it is keeping.'",
+            "tier2_pattern": "    def count(self):\n        return len(self.<list_name>)",
+            "tier3_walkthrough": "Change the line inside `count` to:\n        return len(self.bees)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "call:len"
+          ]
+        },
+        {
+          "id": "trial-64-10-03",
+          "trialType": "code",
+          "title": "Build a Hive Around a Swarm",
+          "storyPrompt": "Build the holder yourself. A `Hive` takes a whole list of bees in its setup line and keeps it as its own data.",
+          "objective": "Create `class Hive:` whose `__init__(self, bees)` saves `self.bees`, with `count(self)` returning how many bees there are. Build `h` from a list of three bees, then print `h.count()`.",
+          "concepts": [
+            "classes_intro",
+            "lists",
+            "world_scripting_3d"
+          ],
+          "shardReward": 190,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = ???\n    def count(self):\n        return len(self.bees)\n\nh = Hive([Bee(2), Bee(6), Bee(1)])\nprint(h.count())\n",
+            "standard": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\n# Define class Hive holding a list of bees, with count(self) returning how many\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def count(self):\n        return len(self.bees)\n\nh = Hive([Bee(2), Bee(6), Bee(1)])\nprint(h.count())\n",
+          "testCode": "assert h.count() == 3, f'Expected 3, got {h.count()!r}'\nassert Hive([]).count() == 0, 'An empty hive should count zero.'\nassert OUTPUT.strip() == '3', f\"Expected '3', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip hands you the whole swarm at once: 'The setup line takes the list as one input and saves it onto the hive.'",
+            "tier2_pattern": "class Hive:\n    def __init__(self, <bees>):\n        self.<bees> = <bees>\n    def count(self):\n        return len(self.<bees>)",
+            "tier3_walkthrough": "Write:\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def count(self):\n        return len(self.bees)\n\nh = Hive([Bee(2), Bee(6), Bee(1)])\nprint(h.count())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "call:len"
+          ]
+        },
+        {
+          "id": "trial-64-10-04",
+          "trialType": "code",
+          "title": "Total the Hive's Honey",
+          "storyPrompt": "A hive should be able to answer questions about its whole swarm. Walk the list inside an action and add up what every bee is carrying.",
+          "objective": "Create `class Hive:` saving `self.bees`, with `honey(self)` that loops over `self.bees` adding each bee's `honey` and returns the total. Build `h` from three bees, then print `h.honey()`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "world_scripting_3d"
+          ],
+          "shardReward": 195,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.???\n        return total\n\nh = Hive([Bee(3), Bee(5), Bee(2)])\nprint(h.honey())\n",
+            "standard": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\n# Define class Hive saving bees, with honey(self) totalling every bee's honey\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.honey\n        return total\n\nh = Hive([Bee(3), Bee(5), Bee(2)])\nprint(h.honey())\n",
+          "testCode": "assert h.honey() == 10, f'Expected 10, got {h.honey()!r}'\nassert Hive([]).honey() == 0, 'An empty hive should total zero.'\nassert OUTPUT.strip() == '10', f\"Expected '10', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip opens the hive and counts: 'The loop lives inside the action, walking `self.bees` one bee at a time.'",
+            "tier2_pattern": "    def honey(self):\n        total = <start>\n        for <bee> in self.<list_name>:\n            total += <bee>.<saved_name>\n        return total",
+            "tier3_walkthrough": "Write:\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.honey\n        return total"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "for",
+            "aug_assign",
+            "return"
+          ]
+        },
+        {
+          "id": "trial-64-10-05",
+          "trialType": "code",
+          "title": "Let a New Bee Join",
+          "storyPrompt": "A swarm grows. Give the hive an action that takes a whole bee and puts it onto the end of the list the hive is already keeping, using the `.append()` you met long ago.",
+          "objective": "Create `class Hive:` saving `self.bees`, with `join(self, bee)` adding `bee` onto the end of `self.bees`, and `count(self)` returning how many bees there are. Build `h` with one bee, call `h.join(Bee(4))`, then print `h.count()`.",
+          "concepts": [
+            "classes_intro",
+            "lists",
+            "world_scripting_3d"
+          ],
+          "shardReward": 205,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(???)\n    def count(self):\n        return len(self.bees)\n\nh = Hive([Bee(2)])\nh.join(Bee(4))\nprint(h.count())\n",
+            "standard": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\n# Define class Hive with join(self, bee) and count(self)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(bee)\n    def count(self):\n        return len(self.bees)\n\nh = Hive([Bee(2)])\nh.join(Bee(4))\nprint(h.count())\n",
+          "testCode": "assert h.count() == 2, f'Expected 2 after one bee joins, got {h.count()!r}'\n_h = Hive([])\n_h.join(Bee(1))\n_h.join(Bee(1))\nassert _h.count() == 2, 'Each join should add one bee.'\nassert OUTPUT.strip() == '2', f\"Expected '2', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip guides the new bee in: 'The action is handed a whole bee. Put it onto the end of the list the hive is keeping.'",
+            "tier2_pattern": "    def join(self, <bee>):\n        self.<list_name>.append(<bee>)",
+            "tier3_walkthrough": "Write:\n    def join(self, bee):\n        self.bees.append(bee)\n    def count(self):\n        return len(self.bees)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "method_call:append",
+            "return"
+          ]
+        },
+        {
+          "id": "trial-64-10-06",
+          "trialType": "code",
+          "title": "Wake Hive's Great Gallery (Boss)",
+          "storyPrompt": "Lord Null has scattered the gallery's swarm. Build a hive that can take in new bees and report the honey of the whole swarm, and Hive goes free.",
+          "objective": "Create `class Hive:` saving `self.bees`, with `join(self, bee)` appending `bee` to `self.bees` and `honey(self)` returning the total of every bee's `honey`. Build `h` from two bees, call `h.join(Bee(6))`, then print `h.honey()`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "world_scripting_3d"
+          ],
+          "shardReward": 220,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(bee)\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += ???\n        return total\n\nh = Hive([Bee(3), Bee(5)])\nh.join(Bee(6))\nprint(h.honey())\n",
+            "standard": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(bee)\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.honey\n        return total\n\nh = Hive([Bee(3), Bee(5)])\nh.join(Bee(6))\nprint(h.honey())\n",
+          "testCode": "assert h.honey() == 14, f'Expected 14, got {h.honey()!r}'\nassert len(h.bees) == 3, 'The joined bee should be kept in the hive.'\n_h = Hive([])\n_h.join(Bee(9))\nassert _h.honey() == 9, 'A hive built empty should still take bees and total them.'\nassert OUTPUT.strip() == '14', f\"Expected '14', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip rebuilds the swarm: 'One action grows the list, the other walks it. Both reach the same `self.bees`.'",
+            "tier2_pattern": "    def join(self, <bee>):\n        self.<list_name>.append(<bee>)\n    def honey(self):\n        total = <start>\n        for <bee> in self.<list_name>:\n            total += <bee>.<saved_name>\n        return total",
+            "tier3_walkthrough": "Write:\n    def join(self, bee):\n        self.bees.append(bee)\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.honey\n        return total"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "method_call:append",
+            "for",
+            "aug_assign",
+            "return"
+          ]
+        },
+        {
+          "id": "trial-64-10-bonus",
+          "trialType": "multiple_choice",
+          "title": "Secret Rune: Hive's Growing Swarm Riddle",
+          "storyPrompt": "An amber rune glows in the gallery. It asks what the hive reports after a bee joins it.",
+          "objective": "Choose what the code prints.",
+          "concepts": [
+            "classes_intro",
+            "lists",
+            "world_scripting_3d"
+          ],
+          "shardReward": 200,
+          "unlockId": null,
+          "codeSnippet": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(bee)\n    def count(self):\n        return len(self.bees)\n\nh = Hive([Bee(1), Bee(2)])\nh.join(Bee(3))\nprint(h.count())",
+          "choices": [
+            {
+              "id": "a",
+              "label": "2",
+              "explanation": "That was the count before the new bee joined."
+            },
+            {
+              "id": "b",
+              "label": "6",
+              "explanation": "That is the three honey numbers added up. `count` measures how many bees there are."
+            },
+            {
+              "id": "c",
+              "label": "1",
+              "explanation": "Only one bee joined, but the hive already held two."
+            },
+            {
+              "id": "d",
+              "label": "3",
+              "explanation": "Spot on! Two bees were there and `join` appended a third, so the count is `3`."
+            }
+          ],
+          "correctChoiceId": "d",
+          "hints": {
+            "tier1_nudge": "Pip counts the swarm before and after: 'Start from how many the hive was built with, then see what `join` does to the list.'",
+            "tier2_pattern": "`Hive([...])` starts with two bees, and `join` appends one more onto the same list. `count` then measures that list.",
+            "tier3_walkthrough": "Tap Option D (`3`): two bees plus the one that joined."
+          },
+          "difficultyOverride": null,
+          "isBonus": true,
+          "bonusKitReward": {
+            "name": "Hive's Amber Crest (+1 Hint)",
+            "description": "Hidden treasure from the Hive Gallery!",
+            "unlockId": "bonus-trial-64-10",
+            "equipLayer": "tunic",
+            "equipKey": "navy"
+          }
+        },
+        {
+          "id": "trial-64-10-r1",
+          "trialType": "code",
+          "title": "Skill Rune: Count the Nest's Eggs",
+          "storyPrompt": "A nest in the gallery keeps a whole clutch of eggs. Finish the action so the nest reports how many it holds.",
+          "objective": "Inside `Nest`, finish `count(self)` so it hands back how many eggs are in `self.eggs`, then print `n.count()`.",
+          "concepts": [
+            "classes_intro",
+            "lists",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Egg:\n    def __init__(self, size):\n        self.size = size\n\nclass Nest:\n    def __init__(self, eggs):\n        self.eggs = eggs\n    def count(self):\n        return len(self.???)\n\nn = Nest([Egg(2), Egg(4), Egg(6), Egg(8)])\nprint(n.count())\n",
+            "standard": "class Egg:\n    def __init__(self, size):\n        self.size = size\n\nclass Nest:\n    def __init__(self, eggs):\n        self.eggs = eggs\n\nn = Nest([Egg(2), Egg(4), Egg(6), Egg(8)])\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Egg:\n    def __init__(self, size):\n        self.size = size\n\nclass Nest:\n    def __init__(self, eggs):\n        self.eggs = eggs\n    def count(self):\n        return len(self.eggs)\n\nn = Nest([Egg(2), Egg(4), Egg(6), Egg(8)])\nprint(n.count())\n",
+          "testCode": "assert n.count() == 4, f'Expected 4, got {n.count()!r}'\nassert Nest([]).count() == 0, 'An empty nest should count zero.'\nassert OUTPUT.strip() == '4', f\"Expected '4', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip looks into the nest: 'Measure the list the nest is keeping, not the nest itself.'",
+            "tier2_pattern": "    def count(self):\n        return len(self.<list_name>)",
+            "tier3_walkthrough": "Write:\n    def count(self):\n        return len(self.eggs)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "call:len"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "4"
+            }
+          ],
+          "skillRuneFor": "trial-64-10-01"
+        },
+        {
+          "id": "trial-64-10-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Rack Measures Itself",
+          "storyPrompt": "The gallery's jar rack crashes with a `TypeError`. Its action measures the rack instead of the list of jars inside it.",
+          "objective": "Fix `count` so it counts the jars and prints `2`.",
+          "concepts": [
+            "classes_intro",
+            "lists",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "bugSummary": "`len(self)` tries to measure the rack object. The list to measure is `self.jars`.",
+          "starterCode": {
+            "explorer": "class Jar:\n    def __init__(self, full):\n        self.full = full\n\nclass Rack:\n    def __init__(self, jars):\n        self.jars = jars\n    def count(self):\n        return len(self)\n\nr = Rack([Jar(1), Jar(0)])\nprint(r.count())\n",
+            "standard": "class Jar:\n    def __init__(self, full):\n        self.full = full\n\nclass Rack:\n    def __init__(self, jars):\n        self.jars = jars\n    def count(self):\n        return len(self)\n\nr = Rack([Jar(1), Jar(0)])\nprint(r.count())\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Jar:\n    def __init__(self, full):\n        self.full = full\n\nclass Rack:\n    def __init__(self, jars):\n        self.jars = jars\n    def count(self):\n        return len(self)\n\nr = Rack([Jar(1), Jar(0)])\nprint(r.count())\n"
+          },
+          "referenceSolution": "class Jar:\n    def __init__(self, full):\n        self.full = full\n\nclass Rack:\n    def __init__(self, jars):\n        self.jars = jars\n    def count(self):\n        return len(self.jars)\n\nr = Rack([Jar(1), Jar(0)])\nprint(r.count())\n",
+          "testCode": "assert r.count() == 2, f'Expected 2, got {r.count()!r}'\nassert OUTPUT.strip() == '2', f\"Expected '2', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip points past the rack: 'The rack is not a list. The jars are.'",
+            "tier2_pattern": "    def count(self):\n        return len(self.<list_name>)",
+            "tier3_walkthrough": "Change the line inside `count` to:\n        return len(self.jars)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "call:len"
+          ],
+          "skillRuneFor": "trial-64-10-02"
+        },
+        {
+          "id": "trial-64-10-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Build a Crate of Shards",
+          "storyPrompt": "Build the holder yourself: a crate that takes a whole list of shards and reports how many it carries.",
+          "objective": "Create `class Crate:` whose `__init__(self, shards)` saves `self.shards`, with `count(self)` returning how many there are. Build `c` from three shards, then print `c.count()`.",
+          "concepts": [
+            "classes_intro",
+            "lists",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = ???\n    def count(self):\n        return len(self.shards)\n\nc = Crate([Shard(1), Shard(2), Shard(3)])\nprint(c.count())\n",
+            "standard": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\n# Define class Crate holding a list of shards, with count(self)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def count(self):\n        return len(self.shards)\n\nc = Crate([Shard(1), Shard(2), Shard(3)])\nprint(c.count())\n",
+          "testCode": "assert c.count() == 3, f'Expected 3, got {c.count()!r}'\nassert Crate([]).count() == 0, 'An empty crate should count zero.'\nassert OUTPUT.strip() == '3', f\"Expected '3', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip loads the crate: 'The setup line takes the whole list as one input and saves it onto the crate.'",
+            "tier2_pattern": "class Crate:\n    def __init__(self, <shards>):\n        self.<shards> = <shards>\n    def count(self):\n        return len(self.<shards>)",
+            "tier3_walkthrough": "Write:\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def count(self):\n        return len(self.shards)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "call:len"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "3"
+            }
+          ],
+          "skillRuneFor": "trial-64-10-03"
+        },
+        {
+          "id": "trial-64-10-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Weigh the Whole Crate",
+          "storyPrompt": "The crate should answer for everything inside it. Walk its list in an action and add up every shard's glow.",
+          "objective": "Inside `Crate`, add `total(self)` looping over `self.shards` adding each shard's `glow`, and return the total. Print `c.total()`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def total(self):\n        total = 0\n        for s in self.shards:\n            total += s.???\n        return total\n\nc = Crate([Shard(4), Shard(6)])\nprint(c.total())\n",
+            "standard": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n\nc = Crate([Shard(4), Shard(6)])\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def total(self):\n        total = 0\n        for s in self.shards:\n            total += s.glow\n        return total\n\nc = Crate([Shard(4), Shard(6)])\nprint(c.total())\n",
+          "testCode": "assert c.total() == 10, f'Expected 10, got {c.total()!r}'\nassert Crate([]).total() == 0, 'An empty crate should total zero.'\nassert OUTPUT.strip() == '10', f\"Expected '10', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip counts along the crate: 'The loop lives inside the action and walks `self.shards`.'",
+            "tier2_pattern": "    def total(self):\n        total = <start>\n        for <shard> in self.<list_name>:\n            total += <shard>.<saved_name>\n        return total",
+            "tier3_walkthrough": "Write:\n    def total(self):\n        total = 0\n        for s in self.shards:\n            total += s.glow\n        return total"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "for",
+            "aug_assign",
+            "return"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "10"
+            }
+          ],
+          "skillRuneFor": "trial-64-10-04"
+        },
+        {
+          "id": "trial-64-10-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Add a Shard to the Crate",
+          "storyPrompt": "More shards keep turning up. Give the crate an action that takes a whole shard and puts it on the end of the list it already holds.",
+          "objective": "Inside `Crate`, add `store(self, shard)` appending `shard` to `self.shards`. Call `c.store(Shard(9))`, then print `c.count()`.",
+          "concepts": [
+            "classes_intro",
+            "lists",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def store(self, shard):\n        self.shards.append(???)\n    def count(self):\n        return len(self.shards)\n\nc = Crate([Shard(1)])\nc.store(Shard(9))\nprint(c.count())\n",
+            "standard": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def count(self):\n        return len(self.shards)\n\nc = Crate([Shard(1)])\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def store(self, shard):\n        self.shards.append(shard)\n    def count(self):\n        return len(self.shards)\n\nc = Crate([Shard(1)])\nc.store(Shard(9))\nprint(c.count())\n",
+          "testCode": "assert c.count() == 2, f'Expected 2 after storing one shard, got {c.count()!r}'\n_c = Crate([])\n_c.store(Shard(1))\n_c.store(Shard(1))\nassert _c.count() == 2, 'Each store should add one shard.'\nassert OUTPUT.strip() == '2', f\"Expected '2', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip slides the shard in: 'The action is handed a whole shard. Put it onto the end of the crate's own list.'",
+            "tier2_pattern": "    def store(self, <shard>):\n        self.<list_name>.append(<shard>)",
+            "tier3_walkthrough": "Write:\n    def store(self, shard):\n        self.shards.append(shard)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "method_call:append",
+            "return"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "2"
+            }
+          ],
+          "skillRuneFor": "trial-64-10-05"
+        },
+        {
+          "id": "trial-64-10-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Count the Bright Shards Only",
+          "storyPrompt": "The crate should also answer narrower questions. Walk its list and count only the shards glowing at `5` or more.",
+          "objective": "Inside `Crate`, add `bright(self)` counting the shards in `self.shards` whose `glow` is `limit` or more, and return the count. Print `c.bright()`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "conditionals_if",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nlimit = 5\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def bright(self):\n        found = 0\n        for s in self.shards:\n            if s.glow >= ???:\n                found += 1\n        return found\n\nc = Crate([Shard(2), Shard(7), Shard(9)])\nprint(c.bright())\n",
+            "standard": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nlimit = 5\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n\nc = Crate([Shard(2), Shard(7), Shard(9)])\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nlimit = 5\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def bright(self):\n        found = 0\n        for s in self.shards:\n            if s.glow >= limit:\n                found += 1\n        return found\n\nc = Crate([Shard(2), Shard(7), Shard(9)])\nprint(c.bright())\n",
+          "testCode": "assert c.bright() == 2, f'Expected 2, got {c.bright()!r}'\nassert OUTPUT.strip() == '2', f\"Expected '2', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip sorts the bright from the dim: 'Walk the crate's own list, and only add one when the shard is bright enough.'",
+            "tier2_pattern": "    def bright(self):\n        found = <start>\n        for <shard> in self.<list_name>:\n            if <shard>.<saved_name> >= limit:\n                found += 1\n        return found",
+            "tier3_walkthrough": "Write:\n    def bright(self):\n        found = 0\n        for s in self.shards:\n            if s.glow >= limit:\n                found += 1\n        return found"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "for",
+            "if",
+            "compare",
+            "return"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "limit": 8
+              },
+              "expectOutput": "1"
+            }
+          ],
+          "skillRuneFor": "trial-64-10-04"
+        }
+      ],
+      "skillRunesRequired": 2,
+      "cutscenes": {
+        "bossTrialId": "trial-64-10-06",
+        "preBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "glitch",
+            "text": "Welcome to the Hive Gallery, {heroName}! My vault will keep Hive locked up for good!"
+          },
+          {
+            "speaker": "Hive",
+            "spriteKey": "glacier",
+            "side": "right",
+            "vfx": "vault_glow",
+            "text": "Stay sharp, {heroName}! Use what you learned in the Hive Gallery to break Null's lock."
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "none",
+            "text": "Chirp! Ready to put your Python skills to work, {heroName}? Let's rescue Hive!"
+          }
+        ],
+        "postBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "shatter",
+            "text": "You broke my lock in the Hive Gallery? Wait until you reach Poly-Forge Arena, {heroName}!"
+          },
+          {
+            "speaker": "Hive",
+            "spriteKey": "glacier",
+            "side": "right",
+            "vfx": "bit_restore",
+            "text": "I'm free, {heroName}! Look how the whole swarm pours back into the gallery!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "celebrate",
+            "text": "Hive is free! Head through the portal to Poly-Forge Arena."
+          }
+        ]
+      }
     },
     {
       "id": "realm-64-05-workshop",
-      "number": 4,
+      "number": 6,
       "name": "Poly-Forge Arena",
       "dragon": {
         "id": "dragon-vector",
@@ -1803,13 +3008,12 @@
         "element": "Light",
         "rescueDialogue": "Great building! Your 3D scenes and shape loops brought the whole arena back to life. Next up is the Clockwork Testing Lab!"
       },
-      "miniVisualUpgrade": "Bits 49-53 Restored: Bright 3D light beams and moving 3D statues come to life in the arena.",
+      "miniVisualUpgrade": "Bits 53-56 Restored: Bright 3D light beams and moving 3D statues come to life in the arena.",
       "bitsRestored": [
-        49,
-        50,
-        51,
-        52,
-        53
+        53,
+        54,
+        55,
+        56
       ],
       "storyIntro": "In Poly-Forge Arena, light dragon Vector shows how 3D games group objects inside scenes and update different shape types with one shared loop.",
       "storyOutro": "Vector lights up the bridge leading to Stonelight Courtyard.",
@@ -1830,7 +3034,7 @@
             "classes_intro",
             "world_scripting_3d"
           ],
-          "shardReward": 180,
+          "shardReward": 185,
           "unlockId": null,
           "codeSnippet": "class Cube:\n    def draw(self): return \"BOX\"\nclass Cone:\n    def draw(self): return \"TIP\"\n\nshapes = [Cube(), Cone()]\nprint([s.draw() for s in shapes])",
           "choices": [
@@ -2097,7 +3301,7 @@
             "classes_intro",
             "world_scripting_3d"
           ],
-          "shardReward": 220,
+          "shardReward": 225,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Gear:\n    def __init__(self, power): self.power = power\n\nclass Engine:\n    def __init__(self, parts): self.parts = parts\n    def total_power(self):\n        return sum(p.power for p in self.parts)\n\nif Engine([Gear(20), Gear(44)]).total_power() == 64:\n    print(\"VECTOR FREE!\")\n",
@@ -2130,7 +3334,7 @@
           "concepts": [
             "world_scripting_3d"
           ],
-          "shardReward": 200,
+          "shardReward": 205,
           "unlockId": null,
           "choices": [
             {
@@ -2488,7 +3692,7 @@
     },
     {
       "id": "realm-64-02-courtyard",
-      "number": 5,
+      "number": 7,
       "name": "Stonelight Courtyard",
       "dragon": {
         "id": "dragon-vertex",
@@ -2497,13 +3701,12 @@
         "element": "Stone",
         "rescueDialogue": "Great work! Inheritance lets you share powers across whole families of dragons. Take Bits 45-48!"
       },
-      "miniVisualUpgrade": "Bits 54-58 Restored: Smooth 3D castle arches, lit torches, and a bubbling stone fountain.",
+      "miniVisualUpgrade": "Bits 57-60 Restored: Smooth 3D castle arches, lit torches, and a bubbling stone fountain.",
       "bitsRestored": [
-        54,
-        55,
-        56,
         57,
-        58
+        58,
+        59,
+        60
       ],
       "storyIntro": "Inside the 3D castle courtyard, stone dragon Vertex teaches **class inheritance**: building child classes that reuse everything from a parent class.",
       "storyOutro": "Vertex opens the grand gate leading into Null's 64-Bit Sanctum.",
@@ -2526,7 +3729,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 175,
+          "shardReward": 190,
           "unlockId": null,
           "codeSnippet": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass FireDragon(Dragon):\n    def breath(self):\n        return f\"{self.name}: FIRE!\"\n\nprint(FireDragon(\"Vertex\").breath())",
           "choices": [
@@ -2569,7 +3772,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 185,
+          "shardReward": 195,
           "unlockId": null,
           "bugSummary": "Calling `IceDragon().roar()` crashes with an `AttributeError` because `IceDragon` does not inherit from `Dragon`.",
           "starterCode": {
@@ -2601,7 +3804,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 190,
+          "shardReward": 200,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Dragon:\n    def power(self):\n        return 20\n\nclass BossDragon(Dragon):\n    def power(self):\n        return 100\n",
@@ -2693,7 +3896,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 195,
+          "shardReward": 205,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(name)\n        self.altitude = altitude\n",
@@ -2787,7 +3990,7 @@
             "classes_intro",
             "list_comprehensions"
           ],
-          "shardReward": 200,
+          "shardReward": 215,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Torch:\n    def tick(self):\n        return \"flicker\"\nclass Fountain:\n    def tick(self):\n        return \"splash\"\nobjs = [Torch(), Fountain()]\nout = [o.tick() for o in objs]\n",
@@ -2848,7 +4051,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 215,
+          "shardReward": 230,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Mesh:\n    def __init__(self, verts):\n        self.verts = verts\nclass CastleMesh(Mesh):\n    def double_verts(self):\n        return self.verts * 2\nif CastleMesh(32).double_verts() == 64:\n    \n",
@@ -2880,7 +4083,7 @@
           "concepts": [
             "world_scripting_3d"
           ],
-          "shardReward": 195,
+          "shardReward": 210,
           "unlockId": null,
           "codeSnippet": "super().__init__(name)",
           "choices": [
@@ -3224,7 +4427,7 @@
     },
     {
       "id": "realm-64-04-sanctum",
-      "number": 6,
+      "number": 8,
       "name": "Null's 64-Bit Sanctum",
       "dragon": {
         "id": "dragon-aurelion",
@@ -3233,10 +4436,8 @@
         "element": "Crown",
         "rescueDialogue": "All 64 bits are back! You beat Lord Null across the 8-Bit, 16-Bit, 32-Bit, and 64-Bit worlds. You are the Grand Code-Tamer of Pyria!"
       },
-      "miniVisualUpgrade": "Bits 59-64 Restored: Grand 64-Bit Victory! A golden crown glow and sky fireworks light up all of Pyria.",
+      "miniVisualUpgrade": "Bits 61-64 Restored: Grand 64-Bit Victory! A golden crown glow and sky fireworks light up all of Pyria.",
       "bitsRestored": [
-        59,
-        60,
         61,
         62,
         63,
