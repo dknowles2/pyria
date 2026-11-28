@@ -1,7 +1,13 @@
 // Crisp HTML5 Canvas Overworld Engine for Pyria (8-Bit, 16-Bit, 32-Bit Isometric 2.5D, 64-Bit N64 3D)
 
 import { audio } from './audio.js?v=20261127i';
-import { pickN64Entity, renderIsometric32Bit, renderN643D, pickEntityAtScreenPoint } from './renderer3d.js?v=20261127v';
+import {
+  getTileElevation,
+  pickN64Entity,
+  renderIsometric32Bit,
+  renderN643D,
+  pickEntityAtScreenPoint,
+} from './renderer3d.js?v=20261127v';
 
 const BASE_TILE_PX = 16;
 const RENDER_SCALE = 3; // 48x48 screen px per 16x16 map tile
@@ -1773,6 +1779,580 @@ export class WorldEngine {
     ctx.restore();
   }
 
+  getIso32MinimapMetrics(dynamicOverrides) {
+    const W = this.map.width;
+    const H = this.map.height;
+    let maxElev = 1.5;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const g = this.getEffectiveGroundTile(x, y, dynamicOverrides);
+        const e = getTileElevation(this.map, x, y, g);
+        if (e > maxElev) maxElev = e;
+      }
+    }
+    maxElev = Math.min(6, maxElev);
+    const mHW = Math.max(2.1, Math.min(4.6, 204 / Math.max(1, W + H)));
+    const mHH = mHW * 0.5;
+    const elevStep = Math.max(1.8, Math.min(3.4, mHH * 1.4));
+    const slabBaseH = Math.max(4, Math.round(elevStep * 1.6));
+    const topHeadroom = Math.ceil(maxElev * elevStep) + 6;
+    const isoW = Math.ceil((W + H) * mHW);
+    const isoH = Math.ceil((W + H) * mHH + topHeadroom + slabBaseH + 4);
+    const originX = H * mHW;
+    const originY = topHeadroom;
+    return { mHW, mHH, elevStep, slabBaseH, isoW, isoH, originX, originY };
+  }
+
+  ensureIso32MinimapCache(dynamicOverrides, completed, metrics) {
+    const cacheKey = `${this.map.id}:32bit:${[...completed].sort().join(',')}`;
+    if (this.minimapCanvas && this.minimapCacheKey === cacheKey) {
+      return this.minimapCanvas;
+    }
+
+    const { mHW, mHH, elevStep, slabBaseH, isoW, isoH, originX, originY } = metrics;
+    const dpr = 2;
+    const off = document.createElement('canvas');
+    off.width = Math.max(1, Math.ceil(isoW * dpr));
+    off.height = Math.max(1, Math.ceil(isoH * dpr));
+    const octx = off.getContext('2d');
+    octx.save();
+    octx.scale(dpr, dpr);
+
+    const shadeHex = (hex, factor) => {
+      if (!hex || hex[0] !== '#') return hex || '#334155';
+      const n = hex.length === 4
+        ? `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}`
+        : hex;
+      let r = parseInt(n.slice(1, 3), 16);
+      let g = parseInt(n.slice(3, 5), 16);
+      let b = parseInt(n.slice(5, 7), 16);
+      if (factor >= 1) {
+        const t = Math.min(0.45, factor - 1);
+        r = Math.round(r + (255 - r) * t);
+        g = Math.round(g + (252 - g) * t);
+        b = Math.round(b + (240 - b) * t * 0.85);
+      } else {
+        const t = Math.max(0, Math.min(0.85, 1 - factor));
+        r = Math.round(r * (1 - t) + 14 * t);
+        g = Math.round(g * (1 - t) + 20 * t);
+        b = Math.round(b * (1 - t) + 38 * t);
+      }
+      return `rgb(${r},${g},${b})`;
+    };
+
+    const W = this.map.width;
+    const H = this.map.height;
+
+    // Precompute elevation grid so we can draw crisp terraced cliff walls & shorelines
+    const groundGrid = new Array(H);
+    const decorGrid = new Array(H);
+    const elevGrid = new Array(H);
+    for (let y = 0; y < H; y++) {
+      groundGrid[y] = new Array(W);
+      decorGrid[y] = new Array(W);
+      elevGrid[y] = new Array(W);
+      for (let x = 0; x < W; x++) {
+        const g = this.getEffectiveGroundTile(x, y, dynamicOverrides);
+        groundGrid[y][x] = g;
+        decorGrid[y][x] = this.getEffectiveDecorTile(x, y, dynamicOverrides);
+        elevGrid[y][x] = getTileElevation(this.map, x, y, g);
+      }
+    }
+
+    const drawMiniDiamond = (cx, cy, hw, hh, fill) => {
+      octx.beginPath();
+      octx.moveTo(cx, cy - hh);
+      octx.lineTo(cx + hw, cy);
+      octx.lineTo(cx, cy + hh);
+      octx.lineTo(cx - hw, cy);
+      octx.closePath();
+      octx.fillStyle = fill;
+      octx.fill();
+    };
+
+    const drawMiniPrism = (cx, cy, hw, hh, wallH, topCol, leftCol, rightCol, turfL = null, turfR = null) => {
+      // Left (south-west) wall
+      if (wallH > 0.2) {
+        octx.beginPath();
+        octx.moveTo(cx - hw, cy);
+        octx.lineTo(cx, cy + hh);
+        octx.lineTo(cx, cy + hh + wallH);
+        octx.lineTo(cx - hw, cy + wallH);
+        octx.closePath();
+        octx.fillStyle = leftCol;
+        octx.fill();
+
+        // Right (south-east) wall
+        octx.beginPath();
+        octx.moveTo(cx + hw, cy);
+        octx.lineTo(cx, cy + hh);
+        octx.lineTo(cx, cy + hh + wallH);
+        octx.lineTo(cx + hw, cy + wallH);
+        octx.closePath();
+        octx.fillStyle = rightCol;
+        octx.fill();
+
+        if (turfL && turfR) {
+          const lip = Math.min(wallH, Math.max(1.1, elevStep * 0.45));
+          octx.beginPath();
+          octx.moveTo(cx - hw, cy);
+          octx.lineTo(cx, cy + hh);
+          octx.lineTo(cx, cy + hh + lip);
+          octx.lineTo(cx - hw, cy + lip);
+          octx.closePath();
+          octx.fillStyle = turfL;
+          octx.fill();
+
+          octx.beginPath();
+          octx.moveTo(cx + hw, cy);
+          octx.lineTo(cx, cy + hh);
+          octx.lineTo(cx, cy + hh + lip);
+          octx.lineTo(cx + hw, cy + lip);
+          octx.closePath();
+          octx.fillStyle = turfR;
+          octx.fill();
+        }
+      }
+      drawMiniDiamond(cx, cy, hw, hh, topCol);
+    };
+
+    const isEarthy = (t) => t === 'grass' || t === 'grass_flower' || t === 'flower_bed' || t === 'dirt_path';
+    const isWallDecor = (t) =>
+      t === 'stone_wall' ||
+      t === 'ice_wall' ||
+      t === 'obsidian_wall' ||
+      t === 'mossy_gate_closed' ||
+      t === 'column' ||
+      t === 'crystal_pillar';
+
+    // Painter's order: back-to-front isometric render
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const g = groundGrid[y][x];
+        const d = decorGrid[y][x];
+        const e = elevGrid[y][x];
+        const cx = originX + (x + 0.5 - (y + 0.5)) * mHW;
+        const cy = originY + (x + 0.5 + (y + 0.5)) * mHH - e * elevStep;
+
+        const southElev = y + 1 < H ? elevGrid[y + 1][x] : -slabBaseH / elevStep;
+        const eastElev = x + 1 < W ? elevGrid[y][x + 1] : -slabBaseH / elevStep;
+        const minAdj = Math.min(southElev, eastElev);
+        const wallH = Math.max(0, (e - minAdj) * elevStep);
+
+        const baseHex = MINIMAP_COLORS[g] || '#334155';
+        const heightBoost = 0.92 + Math.min(0.32, e * 0.085);
+        const topCol = g === 'water'
+          ? '#22b8f0'
+          : g === 'lava'
+            ? '#f97316'
+            : shadeHex(baseHex, heightBoost);
+
+        let leftCol;
+        let rightCol;
+        let turfL = null;
+        let turfR = null;
+        if (isEarthy(g)) {
+          leftCol = '#6d4c3d';
+          rightCol = '#473026';
+          if (g !== 'dirt_path') {
+            turfL = shadeHex(baseHex, 0.78);
+            turfR = shadeHex(baseHex, 0.56);
+          }
+        } else if (g === 'water') {
+          leftCol = '#0369a1';
+          rightCol = '#0c4a6e';
+        } else {
+          leftCol = shadeHex(baseHex, 0.68);
+          rightCol = shadeHex(baseHex, 0.46);
+        }
+
+        drawMiniPrism(cx, cy, mHW + 0.25, mHH + 0.15, wallH, topCol, leftCol, rightCol, turfL, turfR);
+
+        // Crisp sunlit cliff-edge highlight when elevated above north/west or south/east neighbors
+        if (e > 0.2 && (southElev < e - 0.15 || eastElev < e - 0.15)) {
+          octx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+          octx.lineWidth = 0.55;
+          octx.beginPath();
+          octx.moveTo(cx - mHW, cy);
+          octx.lineTo(cx, cy + mHH);
+          octx.lineTo(cx + mHW, cy);
+          octx.stroke();
+        }
+
+        // Shoreline foam on water tiles next to higher land
+        if (g === 'water') {
+          const nLand = y > 0 && groundGrid[y - 1][x] !== 'water' && groundGrid[y - 1][x] !== 'bridge_wood';
+          const wLand = x > 0 && groundGrid[y][x - 1] !== 'water' && groundGrid[y][x - 1] !== 'bridge_wood';
+          if (nLand || wLand) {
+            octx.strokeStyle = 'rgba(186, 230, 253, 0.72)';
+            octx.lineWidth = 0.7;
+            octx.beginPath();
+            if (nLand) {
+              octx.moveTo(cx, cy - mHH);
+              octx.lineTo(cx + mHW, cy);
+            }
+            if (wLand) {
+              octx.moveTo(cx, cy - mHH);
+              octx.lineTo(cx - mHW, cy);
+            }
+            octx.stroke();
+          }
+        }
+
+        // Miniature 3D extruded decor props on top of the diamond
+        if (d && MINIMAP_COLORS[d]) {
+          if (d === 'tree' || d === 'pine_tree') {
+            const ph = Math.max(2.6, mHW * 1.15);
+            const pw = mHW * 0.72;
+            octx.beginPath();
+            octx.moveTo(cx, cy - ph);
+            octx.lineTo(cx - pw, cy + 0.4);
+            octx.lineTo(cx, cy + mHH * 0.7);
+            octx.closePath();
+            octx.fillStyle = d === 'pine_tree' ? '#22c55e' : '#34a853';
+            octx.fill();
+            octx.beginPath();
+            octx.moveTo(cx, cy - ph);
+            octx.lineTo(cx + pw, cy + 0.4);
+            octx.lineTo(cx, cy + mHH * 0.7);
+            octx.closePath();
+            octx.fillStyle = d === 'pine_tree' ? '#14532d' : '#1b4332';
+            octx.fill();
+          } else if (isWallDecor(d)) {
+            const wh = Math.max(2.6, elevStep * 1.25);
+            const dCol = MINIMAP_COLORS[d];
+            drawMiniPrism(
+              cx,
+              cy - wh,
+              mHW * 0.88,
+              mHH * 0.88,
+              wh,
+              shadeHex(dCol, 1.18),
+              shadeHex(dCol, 0.72),
+              shadeHex(dCol, 0.48)
+            );
+          } else {
+            const bh = Math.max(1.4, elevStep * 0.65);
+            const dCol = MINIMAP_COLORS[d];
+            drawMiniPrism(
+              cx,
+              cy - bh,
+              mHW * 0.62,
+              mHH * 0.62,
+              bh,
+              shadeHex(dCol, 1.15),
+              shadeHex(dCol, 0.75),
+              shadeHex(dCol, 0.52)
+            );
+          }
+        }
+      }
+    }
+
+    octx.restore();
+    this.minimapCanvas = off;
+    this.minimapCacheKey = cacheKey;
+    return off;
+  }
+
+  renderIso32Minimap(ctx, dynamicOverrides, completed, openedChests) {
+    const metrics = this.getIso32MinimapMetrics(dynamicOverrides);
+    const { mHW, mHH, elevStep, isoW, isoH, originX, originY } = metrics;
+    const padX = 8;
+    const padTop = 18;
+    const padBot = 7;
+    const boxW = isoW + padX * 2;
+    const boxH = isoH + padTop + padBot;
+    const boxX = this.canvas.width - boxW - 14;
+    const boxY = 14;
+
+    this.minimapRect = { x: boxX, y: boxY, w: boxW, h: boxH };
+    this.minimapMarkers = [];
+
+    const mx = boxX + padX;
+    const my = boxY + padTop;
+
+    const projectTile = (tx, ty, elevOverride = null) => {
+      const gx = Math.min(this.map.width - 1, Math.max(0, Math.floor(tx)));
+      const gy = Math.min(this.map.height - 1, Math.max(0, Math.floor(ty)));
+      const g = this.getEffectiveGroundTile(gx, gy, dynamicOverrides);
+      const elev = elevOverride !== null ? elevOverride : getTileElevation(this.map, gx, gy, g);
+      return {
+        x: mx + originX + (tx - ty) * mHW,
+        y: my + originY + (tx + ty) * mHH - elev * elevStep,
+      };
+    };
+
+    ctx.save();
+
+    // 1. Sleek 32-Bit PS1 Tactical Beveled Frame (chamfered dark indigo-slate + cyan rim)
+    const cut = 7;
+    const traceChamfer = (x, y, w, h, c) => {
+      ctx.beginPath();
+      ctx.moveTo(x + c, y);
+      ctx.lineTo(x + w - c, y);
+      ctx.lineTo(x + w, y + c);
+      ctx.lineTo(x + w, y + h - c);
+      ctx.lineTo(x + w - c, y + h);
+      ctx.lineTo(x + c, y + h);
+      ctx.lineTo(x, y + h - c);
+      ctx.lineTo(x, y + c);
+      ctx.closePath();
+    };
+
+    // Soft drop shadow
+    traceChamfer(boxX + 3, boxY + 4, boxW, boxH, cut);
+    ctx.fillStyle = 'rgba(4, 8, 20, 0.56)';
+    ctx.fill();
+
+    // Metallic dark slate interior gradient
+    traceChamfer(boxX, boxY, boxW, boxH, cut);
+    const bgGrad = ctx.createLinearGradient(boxX, boxY, boxX, boxY + boxH);
+    bgGrad.addColorStop(0, 'rgba(15, 23, 46, 0.94)');
+    bgGrad.addColorStop(0.5, 'rgba(11, 18, 36, 0.92)');
+    bgGrad.addColorStop(1, 'rgba(7, 12, 26, 0.96)');
+    ctx.fillStyle = bgGrad;
+    ctx.fill();
+
+    // Outer metallic cyan-steel bevel
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Inner bevel line
+    traceChamfer(boxX + 2.5, boxY + 2.5, boxW - 5, boxH - 5, Math.max(3, cut - 2));
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Header bar separator + 32-BIT ISO tactical label + isometric North compass
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
+    ctx.fillRect(boxX + cut, boxY + 2, boxW - cut * 2, 13);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+    ctx.fillRect(boxX + 4, boxY + 15, boxW - 8, 1);
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = 'bold 8.5px monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('◆ 32-BIT ISO MAP', boxX + 9, boxY + 9);
+
+    // Compact Isometric North compass indicator (top-right of header: -Y points up-right)
+    const compX = boxX + boxW - 18;
+    const compY = boxY + 9;
+    ctx.strokeStyle = 'rgba(186, 230, 253, 0.8)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(compX - 4, compY + 2);
+    ctx.lineTo(compX + 2, compY - 2);
+    ctx.stroke();
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 8px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('N', compX + 4, compY);
+
+    // 2. Cached 2x crisp Isometric 2.5D Terraced Terrain Diorama
+    const terrain = this.ensureIso32MinimapCache(dynamicOverrides, completed, metrics);
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(terrain, mx, my, isoW, isoH);
+    ctx.restore();
+
+    // Subtle PS1 tactical glass sheen
+    const sheen = ctx.createLinearGradient(mx, my, mx + isoW, my + isoH);
+    sheen.addColorStop(0, 'rgba(186, 230, 253, 0.08)');
+    sheen.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
+    sheen.addColorStop(1, 'rgba(8, 15, 32, 0.18)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(mx, my, isoW, isoH);
+
+    // 3. Accurate 32-Bit Isometric Camera Viewfinder Brackets centered on Hero
+    const heroPt = projectTile(this.hero.x, this.hero.y);
+    const halfViewW = (this.canvas.width * 0.5) * (mHW / 30);
+    const halfViewH = (this.canvas.height * 0.5) * (mHH / 15);
+    const vx0 = Math.max(mx + 1, heroPt.x - halfViewW);
+    const vy0 = Math.max(my + 1, heroPt.y - halfViewH);
+    const vx1 = Math.min(mx + isoW - 1, heroPt.x + halfViewW);
+    const vy1 = Math.min(my + isoH - 1, heroPt.y + halfViewH);
+    const brk = 6;
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.78)';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    // Top-left bracket
+    ctx.moveTo(vx0, vy0 + brk);
+    ctx.lineTo(vx0, vy0);
+    ctx.lineTo(vx0 + brk, vy0);
+    // Top-right bracket
+    ctx.moveTo(vx1 - brk, vy0);
+    ctx.lineTo(vx1, vy0);
+    ctx.lineTo(vx1, vy0 + brk);
+    // Bottom-right bracket
+    ctx.moveTo(vx1, vy1 - brk);
+    ctx.lineTo(vx1, vy1);
+    ctx.lineTo(vx1 - brk, vy1);
+    // Bottom-left bracket
+    ctx.moveTo(vx0 + brk, vy1);
+    ctx.lineTo(vx0, vy1);
+    ctx.lineTo(vx0, vy1 - brk);
+    ctx.stroke();
+
+    // 4. Active elevation-aware Auto-Path trail on the isometric diorama
+    if (this.autoPath && this.autoPath.waypoints.length > 0) {
+      ctx.save();
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([3, 2]);
+      ctx.beginPath();
+      ctx.moveTo(heroPt.x, heroPt.y);
+      for (let i = this.autoPath.index; i < this.autoPath.waypoints.length; i++) {
+        const wp = this.autoPath.waypoints[i];
+        const pt = projectTile(wp.x, wp.y);
+        ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 5. Elevation-projected Entity Markers (with click-to-autopath hit registration)
+    const foundEggs = new Set(this.save.foundEasterEggs || []);
+    const pulse = 0.5 + 0.5 * Math.sin(this.time * 6);
+    for (const ent of this.map.entities || []) {
+      const pt = projectTile(ent.x + 0.5, ent.y + 0.5);
+      const ex = Math.round(pt.x);
+      const ey = Math.round(pt.y);
+
+      if (ent.type === 'bonus_trial') {
+        if (completed.has(ent.refId)) {
+          ctx.fillStyle = '#c084fc';
+          ctx.beginPath();
+          ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          this.minimapMarkers.push({ x: ex, y: ey, entity: ent });
+        }
+        continue;
+      }
+      if (ent.type === 'easter_egg') {
+        if (foundEggs.has(ent.id)) {
+          ctx.fillStyle = '#c084fc';
+          ctx.fillRect(ex - 2, ey - 2, 4, 4);
+        }
+        continue;
+      }
+
+      if (ent.type === 'trial') {
+        this.minimapMarkers.push({ x: ex, y: ey, entity: ent });
+        const isDone = completed.has(ent.refId);
+        if (isDone) {
+          ctx.fillStyle = '#10b981';
+          ctx.beginPath();
+          ctx.arc(ex, ey, 4.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#052016';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 7px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('✓', ex, ey + 0.5);
+        } else {
+          ctx.fillStyle = `rgba(250, 204, 21, ${(0.25 + 0.35 * pulse).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(ex, ey, 7.2 + pulse * 2.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.arc(ex, ey, 5.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#0b1020';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          ctx.fillStyle = '#0b1020';
+          ctx.font = '900 8.5px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('!', ex, ey + 0.5);
+        }
+      } else if (ent.type === 'chest' && !openedChests.has(ent.id)) {
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.moveTo(ex, ey - 3.2);
+        ctx.lineTo(ex + 3.4, ey);
+        ctx.lineTo(ex, ey + 3.2);
+        ctx.lineTo(ex - 3.4, ey);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#0b1020';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+      } else if (ent.type === 'vault') {
+        this.minimapMarkers.push({ x: ex, y: ey, entity: ent });
+        ctx.fillStyle = `rgba(239, 68, 68, ${(0.75 + 0.25 * pulse).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(ex, ey, 4.8 + pulse * 1.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fef2f2';
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+      } else if (ent.type === 'portal') {
+        this.minimapMarkers.push({ x: ex, y: ey, entity: ent });
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.32)';
+        ctx.beginPath();
+        ctx.arc(ex, ey, 5 + pulse * 1.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(ex, ey, 3.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 6. Trailing Pip beacon + Hero isometric-heading chevron
+    const pipPt = projectTile(this.pip.x, this.pip.y);
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath();
+    ctx.arc(pipPt.x, pipPt.y, 2.0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    const hx = heroPt.x;
+    const hy = heroPt.y;
+    ctx.fillStyle = `rgba(56, 189, 248, ${(0.42 + 0.4 * pulse).toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(hx, hy, 5.2 + pulse * 1.3, 0, Math.PI * 2);
+    ctx.fill();
+
+    let fx = this.hero.moveX || 0;
+    let fy = this.hero.moveY || 0;
+    if (Math.hypot(fx, fy) < 0.05) {
+      const dirVec = { right: [1, 0], left: [-1, 0], down: [0, 1], up: [0, -1] }[this.hero.dir] || [0, 1];
+      fx = dirVec[0];
+      fy = dirVec[1];
+    }
+    const isoHeading = Math.atan2((fx + fy) * 0.5, fx - fy);
+    ctx.save();
+    ctx.translate(hx, hy);
+    ctx.rotate(isoHeading);
+    ctx.beginPath();
+    ctx.moveTo(5.0, 0);
+    ctx.lineTo(-3.4, -3.5);
+    ctx.lineTo(-1.5, 0);
+    ctx.lineTo(-3.4, 3.5);
+    ctx.closePath();
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
   ensureMinimapTerrainCache(dynamicOverrides, completed) {
     const is64 = this.eraKey === '64bit';
     const isRich = this.eraKey !== '8bit';
@@ -1978,6 +2558,11 @@ export class WorldEngine {
     if (this.canvas.width < 420 || this.canvas.height < 280) {
       this.minimapRect = null;
       this.minimapMarkers = [];
+      return;
+    }
+
+    if (this.eraKey === '32bit') {
+      this.renderIso32Minimap(ctx, dynamicOverrides, completed, openedChests);
       return;
     }
 

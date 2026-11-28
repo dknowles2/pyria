@@ -53,6 +53,7 @@ function createMockCtx() {
     translate(x, y) { assertFinite(x, y); },
     rotate(a) { assertFinite(a); },
     scale(x, y) { assertFinite(x, y); },
+    setLineDash() {},
     clip() {},
     beginPath() {},
     closePath() {},
@@ -342,4 +343,62 @@ test('32-bit and 64-bit modal portraits, previews, and cutscene sprites render i
   assert.equal(sm.drawNpc(smCtx, 'bram', '32bit', 0, 0, 48, 48), true);
   assert.equal(sm.drawNpc(smCtx, 'pebble', '64bit', 0, 0, 64, 64, { direction: 'left' }), true);
   assert.ok(smCtx.ops.length > 120);
+});
+
+test('32-bit isometric minimap renders elevated terrain diorama, viewfinder, and clickable markers', () => {
+  const map = loadMap('realm-32-01-highlands.json');
+  const prevDoc = globalThis.document;
+  globalThis.document = {
+    createElement: () => ({ width: 0, height: 0, getContext: () => createMockCtx() }),
+  };
+  try {
+    const fakeWorld = {
+      map,
+      eraKey: '32bit',
+      canvas: { width: 960, height: 600 },
+      hero: { x: 6.5, y: 6.5, dir: 'right', moveX: 1, moveY: 0 },
+      pip: { x: 5.7, y: 6.5, dir: 'right' },
+      save: { foundEasterEggs: [] },
+      time: 1.5,
+      minimapCanvas: null,
+      minimapCacheKey: null,
+      minimapRect: null,
+      minimapMarkers: [],
+      autoPath: { index: 0, waypoints: [{ x: 7.5, y: 6.5 }, { x: 8.5, y: 6.5 }] },
+      getEffectiveGroundTile(x, y, overrides) {
+        const ov = overrides.get(`${x},${y}`);
+        if (ov && ov.layer === 'ground') return ov.tile;
+        return this.map.layers.ground[y]?.[x] || 'grass';
+      },
+      getEffectiveDecorTile(x, y, overrides) {
+        const ov = overrides.get(`${x},${y}`);
+        if (ov && ov.layer === 'decor') return ov.tile;
+        return this.map.layers.decor[y]?.[x] || null;
+      },
+      getIso32MinimapMetrics: WorldEngine.prototype.getIso32MinimapMetrics,
+      ensureIso32MinimapCache: WorldEngine.prototype.ensureIso32MinimapCache,
+      renderIso32Minimap: WorldEngine.prototype.renderIso32Minimap,
+    };
+
+    const ctx = createMockCtx();
+    WorldEngine.prototype.renderMinimap.call(fakeWorld, ctx, new Map(), new Set(), new Set(), 0, 0);
+
+    assert.ok(fakeWorld.minimapRect, 'sets minimapRect');
+    assert.ok(fakeWorld.minimapRect.w > 100 && fakeWorld.minimapRect.h > 70, 'minimap has expected diorama dimensions');
+    assert.ok(fakeWorld.minimapCanvas, 'caches 2x offscreen 32-bit isometric diorama');
+    assert.ok(fakeWorld.minimapMarkers.length >= 2, 'registers clickable trial & vault markers in isometric coordinates');
+    for (const mk of fakeWorld.minimapMarkers) {
+      assert.ok(
+        mk.x >= fakeWorld.minimapRect.x && mk.x <= fakeWorld.minimapRect.x + fakeWorld.minimapRect.w,
+        'marker x lies inside minimap bounds'
+      );
+      assert.ok(
+        mk.y >= fakeWorld.minimapRect.y && mk.y <= fakeWorld.minimapRect.y + fakeWorld.minimapRect.h,
+        'marker y lies inside minimap bounds'
+      );
+    }
+    assert.ok(ctx.ops.length > 60, 'draws frame, diorama, viewfinder, path, markers, Pip, and hero chevron');
+  } finally {
+    globalThis.document = prevDoc;
+  }
 });
