@@ -309,13 +309,13 @@
             "choices": [
               {
                 "id": "a",
-                "label": "4 then 9",
-                "explanation": "Right! On turn 1, `z` is `4`. On turn 2, `z` is `9`."
+                "label": "1 then 3",
+                "explanation": "Those are the `x` values! The loop prints `z`, the third number of each tuple."
               },
               {
                 "id": "b",
-                "label": "1 then 3",
-                "explanation": "Those are the `x` values! The loop prints `z`, the third number of each tuple."
+                "label": "4 then 9",
+                "explanation": "Right! On turn 1, `z` is `4`. On turn 2, `z` is `9`."
               },
               {
                 "id": "c",
@@ -328,7 +328,7 @@
                 "explanation": "The loop prints each `z` on its own line (`4`, then `9`) instead of adding them together."
               }
             ],
-            "correctChoiceId": "a"
+            "correctChoiceId": "b"
           }
         },
         {
@@ -1879,8 +1879,8 @@
             "choices": [
               {
                 "id": "a",
-                "label": "2",
-                "explanation": "Each of the 2 values of `x` (`0, 1`) pairs with both values of `y` (`0, 1`), giving `2 * 2` pairs."
+                "label": "4",
+                "explanation": "Spot on! `2 * 2 = 4` pairs: `[(0, 0), (0, 1), (1, 0), (1, 1)]`."
               },
               {
                 "id": "b",
@@ -1889,8 +1889,8 @@
               },
               {
                 "id": "c",
-                "label": "4",
-                "explanation": "Spot on! `2 * 2 = 4` pairs: `[(0, 0), (0, 1), (1, 0), (1, 1)]`."
+                "label": "2",
+                "explanation": "Each of the 2 values of `x` (`0, 1`) pairs with both values of `y` (`0, 1`), giving `2 * 2` pairs."
               },
               {
                 "id": "d",
@@ -1898,7 +1898,7 @@
                 "explanation": "`range(2)` has 2 numbers (`0` and `1`), so `2 * 2 = 4` pairs."
               }
             ],
-            "correctChoiceId": "c"
+            "correctChoiceId": "a"
           }
         },
         {
@@ -2559,8 +2559,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "2",
-              "explanation": "Crystal clear! The extra `\"red\"` vanishes, leaving `{\"red\", \"blue\"}`, which is 2 items."
+              "label": "Error",
+              "explanation": "Turning a list into a set with `set()` is built right into Python."
             },
             {
               "id": "b",
@@ -2574,15 +2574,15 @@
             },
             {
               "id": "d",
-              "label": "Error",
-              "explanation": "Turning a list into a set with `set()` is built right into Python."
+              "label": "2",
+              "explanation": "Crystal clear! The extra `\"red\"` vanishes, leaving `{\"red\", \"blue\"}`, which is 2 items."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip holds up the matching shard: 'A set refuses to keep two copies of the same thing, so count how many different colors there are.'",
             "tier2_pattern": "`set(...)` drops every repeat, and `len(...)` counts how many items are left.",
-            "tier3_walkthrough": "Tap Option A (`2`): the repeated `\"red\"` turns into one, leaving two different colors."
+            "tier3_walkthrough": "Tap Option D (`2`): the repeated `\"red\"` turns into one, leaving two different colors."
           },
           "difficultyOverride": null
         },
@@ -2641,13 +2641,13 @@
               },
               {
                 "id": "b",
-                "label": "2",
-                "explanation": "Spot on! The set keeps `\"cyan\"` and `\"gold\"`, so the count is `2`."
+                "label": "1",
+                "explanation": "Only exact repeats are dropped. `\"gold\"` is still a different colour from `\"cyan\"`."
               },
               {
                 "id": "c",
-                "label": "1",
-                "explanation": "Only exact repeats are dropped. `\"gold\"` is still a different colour from `\"cyan\"`."
+                "label": "2",
+                "explanation": "Spot on! The set keeps `\"cyan\"` and `\"gold\"`, so the count is `2`."
               },
               {
                 "id": "d",
@@ -2655,7 +2655,7 @@
                 "explanation": "`len(...)` gives back a number, not the colours themselves."
               }
             ],
-            "correctChoiceId": "b"
+            "correctChoiceId": "c"
           }
         },
         {
@@ -3358,13 +3358,13 @@
             },
             {
               "id": "b",
-              "label": "12",
-              "explanation": "Spot on! `rooms[\"hall\"]` gets the hall dictionary, and `[\"gems\"]` grabs `12`."
+              "label": "True",
+              "explanation": "`True` is stored under `\"lit\"`, while `\"gems\"` holds `12`."
             },
             {
               "id": "c",
-              "label": "True",
-              "explanation": "`True` is stored under `\"lit\"`, while `\"gems\"` holds `12`."
+              "label": "12",
+              "explanation": "Spot on! `rooms[\"hall\"]` gets the hall dictionary, and `[\"gems\"]` grabs `12`."
             },
             {
               "id": "d",
@@ -3372,11 +3372,11 @@
               "explanation": "That is `rooms[\"hall\"]`. Adding `[\"gems\"]` steps one level deeper to get `12`."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Pip points at the two brackets: 'Step into the outer room dictionary first, then look up the second key inside it.'",
             "tier2_pattern": "The first lookup picks one room out of `rooms`; the second picks a key inside that room.",
-            "tier3_walkthrough": "Tap Option B (`12`): the first lookup gets the hall dictionary, and the second reads `12` from `\"gems\"`."
+            "tier3_walkthrough": "Tap Option C (`12`): the first lookup gets the hall dictionary, and the second reads `12` from `\"gems\"`."
           },
           "difficultyOverride": null
         },
@@ -4040,8 +4040,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "40",
-              "explanation": "Spot on! The two lookups reach the inner value, and `= 40` stores a new number there."
+              "label": "KeyError",
+              "explanation": "Both keys (`\"west\"` and `\"gold\"`) already exist, so storing a value works cleanly."
             },
             {
               "id": "b",
@@ -4055,15 +4055,15 @@
             },
             {
               "id": "d",
-              "label": "KeyError",
-              "explanation": "Both keys (`\"west\"` and `\"gold\"`) already exist, so storing a value works cleanly."
+              "label": "40",
+              "explanation": "Spot on! The two lookups reach the inner value, and `= 40` stores a new number there."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip opens the inner drawer: 'The two lookups point at one spot in the records. Does `=` add to what is there, or swap it out?'",
             "tier2_pattern": "`vault[\"west\"][\"gold\"]` names one inner value. A plain `=` stores a brand new number in that spot, while `+=` would add to the old one.",
-            "tier3_walkthrough": "Tap Option A (`40`): `=` replaces the old `10`, so the inner gold count reads `40`."
+            "tier3_walkthrough": "Tap Option D (`40`): `=` replaces the old `10`, so the inner gold count reads `40`."
           },
           "difficultyOverride": null
         },
@@ -4183,16 +4183,16 @@
               },
               {
                 "id": "c",
-                "label": "35",
-                "explanation": "Nice! `25 + 10` updates `vault[\"west\"][\"gold\"]` to `35`."
+                "label": "KeyError",
+                "explanation": "Both keys (`\"west\"` and `\"gold\"`) exist, so it updates cleanly."
               },
               {
                 "id": "d",
-                "label": "KeyError",
-                "explanation": "Both keys (`\"west\"` and `\"gold\"`) exist, so it updates cleanly."
+                "label": "35",
+                "explanation": "Nice! `25 + 10` updates `vault[\"west\"][\"gold\"]` to `35`."
               }
             ],
-            "correctChoiceId": "c"
+            "correctChoiceId": "d"
           }
         },
         {
@@ -4796,8 +4796,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "BLOCKED",
-              "explanation": "Spot on! `int(\"boom\")` causes a `ValueError`, so Python jumps straight to `except ValueError:` and prints `BLOCKED`."
+              "label": "Crash with ValueError",
+              "explanation": "`except ValueError:` catches the error so your code does not crash."
             },
             {
               "id": "b",
@@ -4811,15 +4811,15 @@
             },
             {
               "id": "d",
-              "label": "Crash with ValueError",
-              "explanation": "`except ValueError:` catches the error so your code does not crash."
+              "label": "BLOCKED",
+              "explanation": "Spot on! `int(\"boom\")` causes a `ValueError`, so Python jumps straight to `except ValueError:` and prints `BLOCKED`."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip points at the `try` block: 'Can Python turn a word like `\"boom\"` into a whole number? Think about where Python jumps when that fails.'",
             "tier2_pattern": "When a risky line inside `try:` fails with a matching error, Python skips the rest of `try:` and runs the `except` block.",
-            "tier3_walkthrough": "Tap Option A (`BLOCKED`): `int(\"boom\")` causes a `ValueError`, so Python skips `print(n)` and runs the `except` block."
+            "tier3_walkthrough": "Tap Option D (`BLOCKED`): `int(\"boom\")` causes a `ValueError`, so Python skips `print(n)` and runs the `except` block."
           },
           "difficultyOverride": null
         },
@@ -5674,8 +5674,8 @@
             "choices": [
               {
                 "id": "a",
-                "label": "15",
-                "explanation": "Spot on! `\"10\"` adds `10`, `\"null\"` is safely skipped by `except ValueError: pass`, and `\"5\"` adds `5` for `15`."
+                "label": "It crashes with ValueError",
+                "explanation": "Because `except ValueError:` catches the error from `int(\"null\")`, the loop finishes without crashing."
               },
               {
                 "id": "b",
@@ -5689,11 +5689,11 @@
               },
               {
                 "id": "d",
-                "label": "It crashes with ValueError",
-                "explanation": "Because `except ValueError:` catches the error from `int(\"null\")`, the loop finishes without crashing."
+                "label": "15",
+                "explanation": "Spot on! `\"10\"` adds `10`, `\"null\"` is safely skipped by `except ValueError: pass`, and `\"5\"` adds `5` for `15`."
               }
             ],
-            "correctChoiceId": "a"
+            "correctChoiceId": "d"
           }
         },
         {
