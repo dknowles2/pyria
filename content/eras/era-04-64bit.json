@@ -16,19 +16,15 @@
         "element": "Sky",
         "rescueDialogue": "Thank you! Welcome to the 64-Bit world. Your Dragon blueprints let us soar across Polygon Valley again!"
       },
-      "miniVisualUpgrade": "Bits 33-40 Restored: Bright green 3D hills, deep blue skies, and spinning 3D gems.",
+      "miniVisualUpgrade": "Bits 33-36 Restored: Bright green 3D hills, deep blue skies, and spinning 3D gems.",
       "bitsRestored": [
         33,
         34,
         35,
-        36,
-        37,
-        38,
-        39,
-        40
+        36
       ],
       "storyIntro": "Pyria leaps into 3D! Green hills stretch toward a faraway castle. Use Python classes to build and control 3D objects in Polygon Valley.",
-      "storyOutro": "Polywing glides across the valley and opens the giant stone gates to Stonelight Courtyard.",
+      "storyOutro": "Polywing glides across the valley and opens the workshop doors to the Mesh Workshop.",
       "primaryConcepts": [
         "classes_intro",
         "world_scripting_3d"
@@ -41,46 +37,125 @@
         {
           "id": "trial-64-01-01",
           "trialType": "multiple_choice",
-          "title": "Classes in a 3D World",
-          "storyPrompt": "You already used classes to build game blueprints. Now use them for 3D characters! Notice how `Hero3D` saves three numbers at once: `self.x, self.y, self.z = x, y, z`.",
-          "objective": "Read the code and pick what it prints.",
+          "title": "Meet Your First Blueprint",
+          "storyPrompt": "Pyria leaps into 3D, and the valley is full of things that are all built the same way: gems, trees, towers. A `class` is a blueprint for one kind of thing. `__init__` is the setup line that runs every time you build one, and `self` means the exact one being built right now.",
+          "objective": "Predict what the code prints after one gem is built from the blueprint.",
           "concepts": [
             "classes_intro",
-            "world_scripting_3d",
-            "tuples"
+            "world_scripting_3d"
           ],
           "shardReward": 160,
           "unlockId": null,
-          "codeSnippet": "class Hero3D:\n    def __init__(self, x, y, z):\n        self.x, self.y, self.z = x, y, z\n    def jump(self):\n        self.z = self.z + 5\n\nh = Hero3D(1, 2, 0)\nh.jump()\nprint(h.z)",
+          "codeSnippet": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\ng = Gem(7)\nprint(g.value)",
           "choices": [
             {
               "id": "a",
-              "label": "2",
-              "explanation": "`2` is stored in `h.y`, not `h.z`."
+              "label": "Gem",
+              "explanation": "That is the blueprint's name. `g.value` reaches inside the gem that was built from it."
             },
             {
               "id": "b",
-              "label": "0",
-              "explanation": "`h.z` starts at `0`, but `h.jump()` adds 5 to it."
+              "label": "7",
+              "explanation": "Spot on! `Gem(7)` builds a gem and `__init__` saves `7` onto it, so `g.value` is `7`."
             },
             {
               "id": "c",
-              "label": "5",
-              "explanation": "Right! `h.jump()` adds 5 to `self.z`, changing it from `0` to `5`."
+              "label": "value",
+              "explanation": "There are no quotes around `value`, so Python reads the number stored there instead."
             },
             {
               "id": "d",
-              "label": "Error",
-              "explanation": "This code has no bugs. `Hero3D` sets up `x`, `y`, `z` and `jump()` updates `z`."
+              "label": "0",
+              "explanation": "Nothing sets the value to `0`. The `7` passed into `Gem(7)` is what gets saved."
             }
           ],
-          "correctChoiceId": "c",
+          "correctChoiceId": "b",
           "hints": {
-            "tier1_nudge": "Check what `h.z` starts at when `Hero3D(1, 2, 0)` runs, then see what `h.jump()` does to `self.z`.",
-            "tier2_pattern": "`x`, `y`, and `z` match `1`, `2`, and `0` in order. Calling `jump()` adds `5` to `self.z`.",
-            "tier3_walkthrough": "Tap Option C (`5`). `h.z` starts at `0`, and `h.jump()` adds `5` to make `5`."
+            "tier1_nudge": "Pip peers at the new gem: 'Follow the `7`. It goes into `Gem(...)`, through the setup line, and onto the gem itself.'",
+            "tier2_pattern": "`Gem(7)` runs `__init__` with `value` set to `7`, and `self.value = value` saves it onto that gem. `g.value` reads it back.",
+            "tier3_walkthrough": "Tap Option B (`7`): `__init__` saves the `7` onto the new gem, so `g.value` prints `7`."
           },
           "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-01-01b",
+          "trialType": "code",
+          "title": "Build a Gem and Read It Back",
+          "storyPrompt": "The `Gem` blueprint is already written below. Build one gem from it, then read its value back out with a dot.",
+          "objective": "Using the `Gem` blueprint, create the variable `g` holding a gem built from `start`, then print `g.value`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 165,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\nstart = 12\ng = Gem(???)\nprint(g.value)\n",
+            "standard": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\nstart = 12\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\nstart = 12\ng = Gem(start)\nprint(g.value)\n",
+          "testCode": "assert isinstance(g, Gem), 'Build `g` from the Gem blueprint.'\nassert g.value == 12, f'Expected g.value to be 12, got {g.value!r}'\nassert OUTPUT.strip() == '12', f\"Expected '12', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip taps the blueprint: 'Call the blueprint by name with round brackets to build one, then reach inside it with a dot.'",
+            "tier2_pattern": "g = Gem(<number>)\nprint(g.<saved_name>)",
+            "tier3_walkthrough": "Add:\ng = Gem(start)\nprint(g.value)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "assign",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "start": 40
+              },
+              "expectOutput": "40"
+            }
+          ]
+        },
+        {
+          "id": "trial-64-01-01c",
+          "trialType": "code",
+          "title": "A Blueprint That Saves Two Things",
+          "storyPrompt": "A blueprint can save as many things as you like. Give `Star` a setup line that saves both a name and a glow level onto each star it builds.",
+          "objective": "Create `class Star:` whose `__init__(self, name, glow)` saves `self.name` and `self.glow`. Build `s` from `label` and `power`, then print `s.name` and `s.glow` on one line.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 170,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Star:\n    def __init__(self, name, glow):\n        self.name = ???\n        self.glow = ???\n\nlabel = \"Vega\"\npower = 8\ns = Star(label, power)\nprint(s.name, s.glow)\n",
+            "standard": "# Define class Star with __init__(self, name, glow) saving both onto self\nlabel = \"Vega\"\npower = 8\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Star:\n    def __init__(self, name, glow):\n        self.name = name\n        self.glow = glow\n\nlabel = \"Vega\"\npower = 8\ns = Star(label, power)\nprint(s.name, s.glow)\n",
+          "testCode": "assert s.name == 'Vega' and s.glow == 8, f'Got name={s.name!r}, glow={s.glow!r}'\nassert Star('Rigel', 3).glow == 3, 'The blueprint should save whatever glow it is given.'\nassert OUTPUT.strip() == 'Vega 8', f\"Expected 'Vega 8', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip holds up two labels: 'The setup line takes both names as inputs, and each one gets saved onto `self` on its own line.'",
+            "tier2_pattern": "class Star:\n    def __init__(self, <first>, <second>):\n        self.<first> = <first>\n        self.<second> = <second>",
+            "tier3_walkthrough": "Write:\nclass Star:\n    def __init__(self, name, glow):\n        self.name = name\n        self.glow = glow\n\ns = Star(label, power)\nprint(s.name, s.glow)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "label": "Rigel",
+                "power": 3
+              },
+              "expectOutput": "Rigel 3"
+            }
+          ]
         },
         {
           "id": "trial-64-01-02",
@@ -92,7 +167,7 @@
             "classes_intro",
             "world_scripting_3d"
           ],
-          "shardReward": 170,
+          "shardReward": 175,
           "unlockId": null,
           "bugSummary": "Calling `p.move(3, 0)` crashes with a `TypeError` because `move` is missing `self`.",
           "starterCode": {
@@ -125,7 +200,7 @@
             "world_scripting_3d",
             "tuples"
           ],
-          "shardReward": 175,
+          "shardReward": 185,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Gem3D:\n    def __init__(self, x, y, z, value):\n        self.x, self.y, self.z, self.value = x, y, z, value\n    def coords(self):\n        return (self.x, self.y, self.z)\n",
@@ -146,129 +221,6 @@
             "def",
             "return"
           ]
-        },
-        {
-          "id": "trial-64-01-04",
-          "trialType": "code",
-          "title": "Custom Printing with __str__",
-          "storyPrompt": "Normally, `print()` on a custom object shows a messy technical label. Adding `__str__(self)` inside a class lets you choose the exact friendly text that `print()` shows.",
-          "objective": "Add `__str__(self)` to `Dragon` so it returns `f\"{self.name} ({self.elem})\"`, then print `Dragon(\"Polywing\", \"Sky\")`.",
-          "concepts": [
-            "classes_intro",
-            "world_scripting_3d"
-          ],
-          "shardReward": 180,
-          "unlockId": null,
-          "starterCode": {
-            "explorer": "class Dragon:\n    def __init__(self, name, elem):\n        self.name = name\n        self.elem = elem\n    def __str__(self):\n        return f\"{self.name} ({self.elem})\"\n",
-            "standard": "class Dragon:\n    def __init__(self, name, elem):\n        self.name = name\n        self.elem = elem\n",
-            "challenge": "# Challenge: write your solution from scratch\n"
-          },
-          "referenceSolution": "class Dragon:\n    def __init__(self, name, elem):\n        self.name = name\n        self.elem = elem\n    def __str__(self):\n        return f\"{self.name} ({self.elem})\"\nprint(Dragon(\"Polywing\", \"Sky\"))\n",
-          "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = str(Dragon(\"Polywing\", \"Sky\"))\n_exp = 'Polywing (Sky)'\nassert isinstance(_val, str), f\"Expected str(Dragon('Polywing', 'Sky')) to be a string, got {_val!r}\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in str(Dragon('Polywing', 'Sky')) ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = str(Dragon(\"Pip\", \"Fire\"))\n_exp = 'Pip (Fire)'\nassert isinstance(_val, str), f\"Expected str(Dragon('Pip', 'Fire')) to be a string, got {_val!r}\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in str(Dragon('Pip', 'Fire')) ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'Polywing (Sky)'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in output ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
-          "hints": {
-            "tier1_nudge": "Add `def __str__(self):` inside `Dragon` and return an f-string combining `self.name` and `self.elem` in parentheses.",
-            "tier2_pattern": "    def __str__(self):\n        return f\"{<name_field>} ({<elem_field>})\"\nprint(Dragon(<name>, <elem>))",
-            "tier3_walkthrough": "Add `__str__` to `Dragon` and print it:\n    def __str__(self):\n        return f\"{self.name} ({self.elem})\"\nprint(Dragon(\"Polywing\", \"Sky\"))"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "return",
-            "fstring"
-          ],
-          "introChoice": {
-            "title": "Custom Printing with __str__",
-            "prompt": "Normally, `print(my_object)` shows a confusing label like `<Dragon object at 0x...>`. Adding `def __str__(self):` tells Python the friendly text to show whenever you `print()` that object.",
-            "question": "What does `print(Dragon(\"Polywing\", \"Sky\"))` show?",
-            "codeSnippet": "class Dragon:\n    def __init__(self, name, elem):\n        self.name = name\n        self.elem = elem\n    def __str__(self):\n        return f\"{self.name} ({self.elem})\"\n\nprint(Dragon(\"Polywing\", \"Sky\"))",
-            "choices": [
-              {
-                "id": "a",
-                "label": "Polywing (Sky)",
-                "explanation": "Right! `print()` automatically runs `__str__(self)` and displays `Polywing (Sky)`."
-              },
-              {
-                "id": "b",
-                "label": "<Dragon object>",
-                "explanation": "Because `Dragon` has `__str__`, Python uses its returned text instead of the default label."
-              },
-              {
-                "id": "c",
-                "label": "Polywing Sky",
-                "explanation": "Look closely at the f-string in `__str__`: it puts parentheses around `{self.elem}`, giving `Polywing (Sky)`."
-              },
-              {
-                "id": "d",
-                "label": "Nothing, because you didn't call __str__()",
-                "explanation": "You never need to call `__str__()` yourself. `print()` runs it for you automatically."
-              }
-            ],
-            "correctChoiceId": "a"
-          }
-        },
-        {
-          "id": "trial-64-01-05",
-          "trialType": "code",
-          "title": "Track a Hero With a 3D Camera",
-          "storyPrompt": "In 3D games, one object can hold another object inside it. Give `Camera` a `target` object (`self.target`) so it can read the target's `z` position and add an `offset`.",
-          "objective": "Create `Entity` saving `self.z` and `Camera` saving `self.target` and `self.offset` (starting at `5` if not given), with `view_z(self)` returning `self.target.z + self.offset`. Create `hero = Entity(10)` and `cam = Camera(hero)`, then print `cam.view_z()`.",
-          "concepts": [
-            "classes_intro",
-            "world_scripting_3d"
-          ],
-          "shardReward": 185,
-          "unlockId": null,
-          "starterCode": {
-            "explorer": "class Entity:\n    def __init__(self, z):\n        self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n    def view_z(self):\n        return self.target.___ + self.___\n\nhero = Entity(10)\ncam = Camera(hero)\nprint(cam.view_z())\n",
-            "standard": "class Entity:\n    def __init__(self, z):\n        self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n",
-            "challenge": "# Challenge: write your solution from scratch\n"
-          },
-          "referenceSolution": "class Entity:\n    def __init__(self, z):\n        self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n    def view_z(self):\n        return self.target.z + self.offset\n\nhero = Entity(10)\ncam = Camera(hero)\nprint(cam.view_z())\n",
-          "testCode": "assert cam.view_z() == 15 and Camera(Entity(20), 3).view_z() == 23 and OUTPUT.strip() == \"15\"",
-          "hints": {
-            "tier1_nudge": "Inside `Camera`, add a `view_z(self)` action that reads `.z` from `self.target` and adds `self.offset`.",
-            "tier2_pattern": "    def view_z(self):\n        return self.target.<coord> + self.<shift>\n\nhero = Entity(<z_val>)\ncam = Camera(<target>)\nprint(cam.view_z())",
-            "tier3_walkthrough": "Add `view_z(self)` returning `self.target.z + self.offset`, then create `hero = Entity(10)`, `cam = Camera(hero)`, and run `print(cam.view_z())`."
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "return"
-          ],
-          "introChoice": {
-            "title": "An Object Holding Another Object",
-            "prompt": "One class can store another object inside itself! Here `Camera` saves `self.target = target` (an `Entity` object), so `view_z()` can read `self.target.z`.",
-            "question": "What does `cam.view_z()` return below?",
-            "codeSnippet": "class Entity:\n    def __init__(self, z): self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n    def view_z(self):\n        return self.target.z + self.offset\n\nhero = Entity(10)\ncam = Camera(hero)\nprint(cam.view_z())",
-            "choices": [
-              {
-                "id": "a",
-                "label": "AttributeError",
-                "explanation": "`hero` is an `Entity` with `self.z`, so `self.target.z` works cleanly."
-              },
-              {
-                "id": "b",
-                "label": "10",
-                "explanation": "`self.target.z` is `10`, and `view_z()` also adds `self.offset` (`5`) to get `15`."
-              },
-              {
-                "id": "c",
-                "label": "5",
-                "explanation": "`5` is only `self.offset`. Don't forget to add `self.target.z` (`10`)."
-              },
-              {
-                "id": "d",
-                "label": "15",
-                "explanation": "Right! `self.target` is `hero` (`hero.z` is `10`) and `self.offset` starts at `5`, so `10 + 5 = 15`."
-              }
-            ],
-            "correctChoiceId": "d"
-          }
         },
         {
           "id": "trial-64-01-06",
@@ -480,6 +432,518 @@
           ]
         },
         {
+          "id": "trial-64-01-r7",
+          "trialType": "code",
+          "title": "Skill Rune: Build a Valley Tree",
+          "storyPrompt": "A `Tree` blueprint already stands in the valley. Grow one from it and read its height back out.",
+          "objective": "Using the `Tree` blueprint, create the variable `t` holding a tree built from `tall`, then print `t.height`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Tree:\n    def __init__(self, height):\n        self.height = height\n\ntall = 9\nt = Tree(???)\nprint(t.height)\n",
+            "standard": "class Tree:\n    def __init__(self, height):\n        self.height = height\n\ntall = 9\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Tree:\n    def __init__(self, height):\n        self.height = height\n\ntall = 9\nt = Tree(tall)\nprint(t.height)\n",
+          "testCode": "assert isinstance(t, Tree), 'Build `t` from the Tree blueprint.'\nassert t.height == 9, f'Expected t.height to be 9, got {t.height!r}'\nassert OUTPUT.strip() == '9', f\"Expected '9', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip plants a sapling: 'Call the blueprint with round brackets to grow one, then read inside it with a dot.'",
+            "tier2_pattern": "t = Tree(<number>)\nprint(t.<saved_name>)",
+            "tier3_walkthrough": "Write:\nt = Tree(tall)\nprint(t.height)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "assign",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "tall": 24
+              },
+              "expectOutput": "24"
+            }
+          ],
+          "skillRuneFor": "trial-64-01-01b"
+        },
+        {
+          "id": "trial-64-01-r8",
+          "trialType": "code",
+          "title": "Skill Rune: Name a Valley Gate",
+          "storyPrompt": "Each gate in the valley has a name and a width. Write the blueprint that saves both onto every gate it builds.",
+          "objective": "Create `class Gate:` whose `__init__(self, name, width)` saves `self.name` and `self.width`. Build `g` from `sign` and `span`, then print `g.name` and `g.width` on one line.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Gate:\n    def __init__(self, name, width):\n        self.name = ???\n        self.width = ???\n\nsign = \"North\"\nspan = 6\ng = Gate(sign, span)\nprint(g.name, g.width)\n",
+            "standard": "# Define class Gate with __init__(self, name, width) saving both onto self\nsign = \"North\"\nspan = 6\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Gate:\n    def __init__(self, name, width):\n        self.name = name\n        self.width = width\n\nsign = \"North\"\nspan = 6\ng = Gate(sign, span)\nprint(g.name, g.width)\n",
+          "testCode": "assert g.name == 'North' and g.width == 6, f'Got name={g.name!r}, width={g.width!r}'\nassert Gate('East', 2).width == 2, 'The blueprint should save whatever width it is given.'\nassert OUTPUT.strip() == 'North 6', f\"Expected 'North 6', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip measures the gateway: 'Two inputs on the setup line, and each one saved onto `self` on its own line.'",
+            "tier2_pattern": "class Gate:\n    def __init__(self, <first>, <second>):\n        self.<first> = <first>\n        self.<second> = <second>",
+            "tier3_walkthrough": "Write:\nclass Gate:\n    def __init__(self, name, width):\n        self.name = name\n        self.width = width\n\ng = Gate(sign, span)\nprint(g.name, g.width)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "sign": "East",
+                "span": 2
+              },
+              "expectOutput": "East 2"
+            }
+          ],
+          "skillRuneFor": "trial-64-01-01c"
+        },
+        {
+          "id": "trial-64-01-r9",
+          "trialType": "code",
+          "title": "Skill Rune: Stamp a Stone Marker",
+          "storyPrompt": "Markers along the valley path carry a word and a number of steps. Build the blueprint, then read the step count back out on its own.",
+          "objective": "Create `class Marker:` whose `__init__(self, word, steps)` saves `self.word` and `self.steps`. Build `m` from `text` and `count`, then print `m.steps`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Marker:\n    def __init__(self, word, steps):\n        self.word = ???\n        self.steps = ???\n\ntext = \"Climb\"\ncount = 40\nm = Marker(text, count)\nprint(m.steps)\n",
+            "standard": "# Define class Marker with __init__(self, word, steps) saving both onto self\ntext = \"Climb\"\ncount = 40\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Marker:\n    def __init__(self, word, steps):\n        self.word = word\n        self.steps = steps\n\ntext = \"Climb\"\ncount = 40\nm = Marker(text, count)\nprint(m.steps)\n",
+          "testCode": "assert m.word == 'Climb' and m.steps == 40, f'Got word={m.word!r}, steps={m.steps!r}'\nassert OUTPUT.strip() == '40', f\"Expected '40', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip reads the marker: 'Save both inputs in the setup line, then print only the one the task asks for.'",
+            "tier2_pattern": "class Marker:\n    def __init__(self, <word>, <steps>):\n        self.<word> = <word>\n        self.<steps> = <steps>\nprint(m.<steps>)",
+            "tier3_walkthrough": "Write:\nclass Marker:\n    def __init__(self, word, steps):\n        self.word = word\n        self.steps = steps\n\nm = Marker(text, count)\nprint(m.steps)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "text": "Rest",
+                "count": 7
+              },
+              "expectOutput": "7"
+            }
+          ],
+          "skillRuneFor": "trial-64-01-01c"
+        }
+      ],
+      "cutscenes": {
+        "bossTrialId": "trial-64-01-06",
+        "preBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "glitch",
+            "text": "Welcome to Polygon Valley, {heroName}. My vault will keep Polywing locked away for good!"
+          },
+          {
+            "speaker": "Polywing",
+            "spriteKey": "bramble",
+            "side": "right",
+            "vfx": "vault_glow",
+            "text": "Stay focused, {heroName}. Use what you learned about classes to break Lord Null's lock!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "none",
+            "text": "Ready to put those 3D classes to work, {heroName}? Let's free Polywing!"
+          }
+        ],
+        "postBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "shatter",
+            "text": "You broke my lock in Polygon Valley? Wait until you reach the Mesh Workshop, {heroName}!"
+          },
+          {
+            "speaker": "Polywing",
+            "spriteKey": "bramble",
+            "side": "right",
+            "vfx": "bit_restore",
+            "text": "I'm free, {heroName}! Look how the 3D hills and skies are coming back to life!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "celebrate",
+            "text": "Polywing is free! Head through the portal to the Mesh Workshop."
+          }
+        ]
+      },
+      "skillRunesRequired": 2
+    },
+    {
+      "id": "realm-64-07-mesh",
+      "number": 2,
+      "name": "Mesh Workshop",
+      "dragon": {
+        "id": "dragon-facet",
+        "name": "Facet",
+        "title": "Shaper of 3D Parts",
+        "element": "Glass",
+        "rescueDialogue": "Thank you! Now your objects can change themselves and say what they are holding. Take Bits 37-40!"
+      },
+      "miniVisualUpgrade": "Bits 37-40 Restored: Glass workshop lamps and slowly turning 3D parts on the bench.",
+      "storyIntro": "Down the valley path sits Facet's Mesh Workshop, where every 3D part can be adjusted. Here an action changes the object it belongs to, and `__str__` lets an object say what it is holding in plain words.",
+      "storyOutro": "Facet polishes one last pane and opens the long steps up to Beacon Terrace.",
+      "primaryConcepts": [
+        "classes_intro",
+        "world_scripting_3d"
+      ],
+      "difficultyOverride": {
+        "mode": "standard",
+        "showRawTracebacks": true
+      },
+      "trials": [
+        {
+          "id": "trial-64-07-01",
+          "trialType": "multiple_choice",
+          "title": "An Action That Changes Its Own Thing",
+          "storyPrompt": "In Facet's workshop every part can be adjusted. An action inside a class can read what the object is holding and store a new value back onto it, so calling the action twice keeps building on the last result.",
+          "objective": "Predict what the lamp's level is after the action runs twice.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 165,
+          "unlockId": null,
+          "codeSnippet": "class Lamp:\n    def __init__(self):\n        self.level = 1\n    def brighten(self):\n        self.level = self.level + 2\n\nl = Lamp()\nl.brighten()\nl.brighten()\nprint(l.level)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "2",
+              "explanation": "`2` is how much each call adds, not the level it reaches."
+            },
+            {
+              "id": "b",
+              "label": "3",
+              "explanation": "That is the level after one call. `brighten()` is called twice."
+            },
+            {
+              "id": "c",
+              "label": "1",
+              "explanation": "`1` is the starting level, before either call to `brighten()`."
+            },
+            {
+              "id": "d",
+              "label": "5",
+              "explanation": "Spot on! It starts at `1`, and each call adds `2`, so two calls reach `5`."
+            }
+          ],
+          "correctChoiceId": "d",
+          "hints": {
+            "tier1_nudge": "Pip clicks the switch twice: 'Each call reads the level it is already holding and saves a bigger one back. Start at `1` and work forwards.'",
+            "tier2_pattern": "`self.level = self.level + 2` saves a new level onto the lamp every time. Track the level through both calls.",
+            "tier3_walkthrough": "Tap Option D (`5`): `1` becomes `3` on the first call and `5` on the second."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-07-02",
+          "trialType": "fix_bug",
+          "title": "The Workshop Fan Never Speeds Up",
+          "storyPrompt": "Facet's cooling fan reports a speed of `0` no matter how often it spins up. The action works out the new speed but saves it into a fresh box instead of onto the fan.",
+          "objective": "Fix `spin` so the new speed is saved onto the fan and `f.speed` prints `3`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 175,
+          "unlockId": null,
+          "bugSummary": "`speed = self.speed + 3` makes a brand new box inside the action, so the fan itself never changes.",
+          "starterCode": {
+            "explorer": "class Fan:\n    def __init__(self):\n        self.speed = 0\n    def spin(self):\n        speed = self.speed + 3\n\nf = Fan()\nf.spin()\nprint(f.speed)\n",
+            "standard": "class Fan:\n    def __init__(self):\n        self.speed = 0\n    def spin(self):\n        speed = self.speed + 3\n\nf = Fan()\nf.spin()\nprint(f.speed)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Fan:\n    def __init__(self):\n        self.speed = 0\n    def spin(self):\n        speed = self.speed + 3\n\nf = Fan()\nf.spin()\nprint(f.speed)\n"
+          },
+          "referenceSolution": "class Fan:\n    def __init__(self):\n        self.speed = 0\n    def spin(self):\n        self.speed = self.speed + 3\n\nf = Fan()\nf.spin()\nprint(f.speed)\n",
+          "testCode": "assert f.speed == 3, f'Expected f.speed to be 3, got {f.speed!r}'\n_f2 = Fan()\n_f2.spin()\n_f2.spin()\nassert _f2.speed == 6, 'Each spin should add to the speed already stored.'\nassert OUTPUT.strip() == '3', f\"Expected '3', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip points inside the action: 'The left side of the `=` has to name the fan, not a plain new box.'",
+            "tier2_pattern": "    def spin(self):\n        self.<name> = self.<name> + <amount>",
+            "tier3_walkthrough": "Update the line inside `spin` to:\n        self.speed = self.speed + 3"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def"
+          ]
+        },
+        {
+          "id": "trial-64-07-03",
+          "trialType": "code",
+          "title": "Raise the Workshop Crane",
+          "storyPrompt": "The crane that lifts 3D parts starts on the floor. Give it an action that raises it by however much you ask, using `+=` to add onto the height it already holds.",
+          "objective": "Create `class Crane:` starting `self.height` at `0`, with `lift(self, amount)` adding `amount` to `self.height` using `+=`. Build `c`, call `c.lift(4)` and `c.lift(6)`, then print `c.height`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 180,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Crane:\n    def __init__(self):\n        self.height = 0\n    def lift(self, amount):\n        self.height += ???\n\nc = Crane()\nc.lift(4)\nc.lift(6)\nprint(c.height)\n",
+            "standard": "# Define class Crane starting height at 0, with lift(self, amount) adding to it\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Crane:\n    def __init__(self):\n        self.height = 0\n    def lift(self, amount):\n        self.height += amount\n\nc = Crane()\nc.lift(4)\nc.lift(6)\nprint(c.height)\n",
+          "testCode": "assert c.height == 10, f'Expected c.height to be 10, got {c.height!r}'\n_c2 = Crane()\n_c2.lift(7)\nassert _c2.height == 7, 'A fresh crane starts at 0 and lifts by whatever it is given.'\nassert OUTPUT.strip() == '10', f\"Expected '10', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip watches the hook rise: 'The crane starts at zero in the setup line, and the action adds onto whatever height it is already holding.'",
+            "tier2_pattern": "class Crane:\n    def __init__(self):\n        self.height = <start>\n    def lift(self, <amount>):\n        self.height += <amount>",
+            "tier3_walkthrough": "Write:\nclass Crane:\n    def __init__(self):\n        self.height = 0\n    def lift(self, amount):\n        self.height += amount\n\nc = Crane()\nc.lift(4)\nc.lift(6)\nprint(c.height)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "aug_assign",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-01-04",
+          "trialType": "code",
+          "title": "Custom Printing with __str__",
+          "storyPrompt": "Normally, `print()` on a custom object shows a messy technical label. Adding `__str__(self)` inside a class lets you choose the exact friendly text that `print()` shows.",
+          "objective": "Add `__str__(self)` to `Dragon` so it returns `f\"{self.name} ({self.elem})\"`, then print `Dragon(\"Facet\", \"Glass\")`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 185,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Dragon:\n    def __init__(self, name, elem):\n        self.name = name\n        self.elem = elem\n    def __str__(self):\n        return f\"{self.name} ({self.elem})\"\n",
+            "standard": "class Dragon:\n    def __init__(self, name, elem):\n        self.name = name\n        self.elem = elem\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Dragon:\n    def __init__(self, name, elem):\n        self.name = name\n        self.elem = elem\n    def __str__(self):\n        return f\"{self.name} ({self.elem})\"\nprint(Dragon(\"Facet\", \"Glass\"))\n",
+          "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = str(Dragon(\"Facet\", \"Glass\"))\n_exp = 'Facet (Glass)'\nassert isinstance(_val, str), f\"Expected str(Dragon('Facet', 'Glass')) to be a string, got {_val!r}\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in str(Dragon('Facet', 'Glass')) ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = str(Dragon(\"Pip\", \"Fire\"))\n_exp = 'Pip (Fire)'\nassert isinstance(_val, str), f\"Expected str(Dragon('Pip', 'Fire')) to be a string, got {_val!r}\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in str(Dragon('Pip', 'Fire')) ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'Facet (Glass)'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in output ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Add `def __str__(self):` inside `Dragon` and return an f-string combining `self.name` and `self.elem` in parentheses.",
+            "tier2_pattern": "    def __str__(self):\n        return f\"{<name_field>} ({<elem_field>})\"\nprint(Dragon(<name>, <elem>))",
+            "tier3_walkthrough": "Add `__str__` to `Dragon` and print it:\n    def __str__(self):\n        return f\"{self.name} ({self.elem})\"\nprint(Dragon(\"Facet\", \"Glass\"))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return",
+            "fstring"
+          ],
+          "introChoice": {
+            "title": "Custom Printing with __str__",
+            "prompt": "Normally, `print(my_object)` shows a confusing label like `<Dragon object at 0x...>`. Adding `def __str__(self):` tells Python the friendly text to show whenever you `print()` that object.",
+            "question": "What does `print(Dragon(\"Polywing\", \"Sky\"))` show?",
+            "codeSnippet": "class Dragon:\n    def __init__(self, name, elem):\n        self.name = name\n        self.elem = elem\n    def __str__(self):\n        return f\"{self.name} ({self.elem})\"\n\nprint(Dragon(\"Polywing\", \"Sky\"))",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Polywing (Sky)",
+                "explanation": "Right! `print()` automatically runs `__str__(self)` and displays `Polywing (Sky)`."
+              },
+              {
+                "id": "b",
+                "label": "<Dragon object>",
+                "explanation": "Because `Dragon` has `__str__`, Python uses its returned text instead of the default label."
+              },
+              {
+                "id": "c",
+                "label": "Polywing Sky",
+                "explanation": "Look closely at the f-string in `__str__`: it puts parentheses around `{self.elem}`, giving `Polywing (Sky)`."
+              },
+              {
+                "id": "d",
+                "label": "Nothing, because you didn't call __str__()",
+                "explanation": "You never need to call `__str__()` yourself. `print()` runs it for you automatically."
+              }
+            ],
+            "correctChoiceId": "a"
+          }
+        },
+        {
+          "id": "trial-64-01-05",
+          "trialType": "code",
+          "title": "Track a Hero With a 3D Camera",
+          "storyPrompt": "In 3D games, one object can hold another object inside it. Give `Camera` a `target` object (`self.target`) so it can read the target's `z` position and add an `offset`.",
+          "objective": "Create `Entity` saving `self.z` and `Camera` saving `self.target` and `self.offset` (starting at `5` if not given), with `view_z(self)` returning `self.target.z + self.offset`. Create `hero = Entity(10)` and `cam = Camera(hero)`, then print `cam.view_z()`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 190,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Entity:\n    def __init__(self, z):\n        self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n    def view_z(self):\n        return self.target.___ + self.___\n\nhero = Entity(10)\ncam = Camera(hero)\nprint(cam.view_z())\n",
+            "standard": "class Entity:\n    def __init__(self, z):\n        self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Entity:\n    def __init__(self, z):\n        self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n    def view_z(self):\n        return self.target.z + self.offset\n\nhero = Entity(10)\ncam = Camera(hero)\nprint(cam.view_z())\n",
+          "testCode": "assert cam.view_z() == 15 and Camera(Entity(20), 3).view_z() == 23 and OUTPUT.strip() == \"15\"",
+          "hints": {
+            "tier1_nudge": "Inside `Camera`, add a `view_z(self)` action that reads `.z` from `self.target` and adds `self.offset`.",
+            "tier2_pattern": "    def view_z(self):\n        return self.target.<coord> + self.<shift>\n\nhero = Entity(<z_val>)\ncam = Camera(<target>)\nprint(cam.view_z())",
+            "tier3_walkthrough": "Add `view_z(self)` returning `self.target.z + self.offset`, then create `hero = Entity(10)`, `cam = Camera(hero)`, and run `print(cam.view_z())`."
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "return"
+          ],
+          "introChoice": {
+            "title": "An Object Holding Another Object",
+            "prompt": "One class can store another object inside itself! Here `Camera` saves `self.target = target` (an `Entity` object), so `view_z()` can read `self.target.z`.",
+            "question": "What does `cam.view_z()` return below?",
+            "codeSnippet": "class Entity:\n    def __init__(self, z): self.z = z\n\nclass Camera:\n    def __init__(self, target, offset=5):\n        self.target = target\n        self.offset = offset\n    def view_z(self):\n        return self.target.z + self.offset\n\nhero = Entity(10)\ncam = Camera(hero)\nprint(cam.view_z())",
+            "choices": [
+              {
+                "id": "a",
+                "label": "AttributeError",
+                "explanation": "`hero` is an `Entity` with `self.z`, so `self.target.z` works cleanly."
+              },
+              {
+                "id": "b",
+                "label": "10",
+                "explanation": "`self.target.z` is `10`, and `view_z()` also adds `self.offset` (`5`) to get `15`."
+              },
+              {
+                "id": "c",
+                "label": "5",
+                "explanation": "`5` is only `self.offset`. Don't forget to add `self.target.z` (`10`)."
+              },
+              {
+                "id": "d",
+                "label": "15",
+                "explanation": "Right! `self.target` is `hero` (`hero.z` is `10`) and `self.offset` starts at `5`, so `10 + 5 = 15`."
+              }
+            ],
+            "correctChoiceId": "d"
+          }
+        },
+        {
+          "id": "trial-64-07-04",
+          "trialType": "code",
+          "title": "Fire Facet's Glass Kiln (Boss)",
+          "storyPrompt": "Facet's kiln has to reach full heat and say so in plain words before Lord Null's lock will break. Build a kiln that heats up step by step and prints a friendly label of its own.",
+          "objective": "Create `class Kiln:` starting `self.heat` at `0`, with `stoke(self, amount)` adding `amount` to `self.heat`, and `__str__(self)` returning `f\"Kiln at {self.heat}\"`. Build `k`, stoke it by `30` and then `20`, and print `k`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 205,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += amount\n    def __str__(self):\n        return f\"Kiln at {???}\"\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nprint(k)\n",
+            "standard": "",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += amount\n    def __str__(self):\n        return f\"Kiln at {self.heat}\"\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nprint(k)\n",
+          "testCode": "assert k.heat == 50, f'Expected k.heat to be 50, got {k.heat!r}'\nassert str(k) == 'Kiln at 50', f\"Expected str(k) to be 'Kiln at 50', got {str(k)!r}\"\n_k2 = Kiln()\n_k2.stoke(5)\nassert str(_k2) == 'Kiln at 5', 'The label should read whatever heat the kiln holds.'\nassert OUTPUT.strip() == 'Kiln at 50', f\"Expected 'Kiln at 50', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip checks the dial and the label: 'One action adds heat onto the kiln, and `__str__` hands back the words `print()` should show.'",
+            "tier2_pattern": "class Kiln:\n    def __init__(self):\n        self.heat = <start>\n    def stoke(self, <amount>):\n        self.heat += <amount>\n    def __str__(self):\n        return f\"Kiln at {self.<name>}\"",
+            "tier3_walkthrough": "Write:\nclass Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += amount\n    def __str__(self):\n        return f\"Kiln at {self.heat}\"\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nprint(k)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "aug_assign",
+            "fstring",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-07-bonus",
+          "trialType": "multiple_choice",
+          "title": "Secret Rune: Facet's Workshop Riddle",
+          "storyPrompt": "A glass rune glints on the workshop bench. It asks what happens when an action forgets the word `self`.",
+          "objective": "Choose what `print(b.size)` shows after the action runs.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 185,
+          "unlockId": null,
+          "codeSnippet": "class Block:\n    def __init__(self):\n        self.size = 2\n    def grow(self):\n        size = self.size + 5\n\nb = Block()\nb.grow()\nprint(b.size)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "7",
+              "explanation": "That would be the answer if the action had saved the result back with `self.size = ...`."
+            },
+            {
+              "id": "b",
+              "label": "5",
+              "explanation": "`5` is the amount the action adds, and it is never stored anywhere."
+            },
+            {
+              "id": "c",
+              "label": "2",
+              "explanation": "Spot on! Without `self.`, the action fills a fresh box that vanishes, so the block keeps its `2`."
+            },
+            {
+              "id": "d",
+              "label": "An error stops the program",
+              "explanation": "It runs cleanly. The new box is simply forgotten when the action ends."
+            }
+          ],
+          "correctChoiceId": "c",
+          "hints": {
+            "tier1_nudge": "Pip looks for where the answer went: 'The action works out a number, but check whether anything saves it onto the block.'",
+            "tier2_pattern": "A plain name on the left of `=` inside an action makes a new box that disappears when the action finishes. Only `self.<name>` changes the object.",
+            "tier3_walkthrough": "Tap Option C (`2`): the result is never saved onto the block, so its size is unchanged."
+          },
+          "difficultyOverride": null,
+          "isBonus": true,
+          "bonusKitReward": {
+            "name": "Facet's Glass Crest (+1 Hint)",
+            "description": "Hidden treasure from the Mesh Workshop!",
+            "unlockId": "bonus-trial-64-07",
+            "equipLayer": "tunic",
+            "equipKey": "slate"
+          }
+        },
+        {
           "id": "trial-64-01-r4",
           "trialType": "code",
           "title": "Skill Rune: Gem Name Tag",
@@ -572,9 +1036,9 @@
         {
           "id": "trial-64-01-r6",
           "trialType": "code",
-          "title": "Skill Rune: Ride With Polywing",
-          "storyPrompt": "Polywing carries a hero on its back. The dragon saves the hero as `self.rider`, so when the dragon climbs, it can lift the hero's `z` too.",
-          "objective": "Inside `Dragon`, add `climb(self, lift)` that adds `lift` to `self.rider.z`. Create `hero = Hero3D(3)` and `polywing = Dragon(hero)`, call `polywing.climb(lift)`, and print `hero.z`.",
+          "title": "Skill Rune: Lift the Glass Pane",
+          "storyPrompt": "A frame on Facet's bench holds a glass pane. The frame saves the pane as `self.pane`, so when the frame lifts, it can raise the pane's `z` too.",
+          "objective": "Inside `Frame`, add `lift(self, amount)` that adds `amount` to `self.pane.z`. Create `pane = Pane(3)` and `frame = Frame(pane)`, call `frame.lift(amount)`, and print `pane.z`.",
           "concepts": [
             "classes_intro",
             "world_scripting_3d"
@@ -583,16 +1047,16 @@
           "unlockId": null,
           "skillRuneFor": "trial-64-01-05",
           "starterCode": {
-            "explorer": "class Hero3D:\n    def __init__(self, z):\n        self.z = z\n\nclass Dragon:\n    def __init__(self, rider):\n        self.rider = rider\n    def climb(self, lift):\n        self.rider.z = self.rider.z + ???\n\nlift = 7\nhero = Hero3D(3)\npolywing = Dragon(hero)\npolywing.climb(lift)\nprint(hero.z)\n",
-            "standard": "class Hero3D:\n    def __init__(self, z):\n        self.z = z\n\nclass Dragon:\n    def __init__(self, rider):\n        self.rider = rider\n\nlift = 7\n",
+            "explorer": "class Pane:\n    def __init__(self, z):\n        self.z = z\n\nclass Frame:\n    def __init__(self, pane):\n        self.pane = pane\n    def lift(self, amount):\n        self.pane.z = self.pane.z + ???\n\namount = 7\npane = Pane(3)\nframe = Frame(pane)\nframe.lift(amount)\nprint(pane.z)\n",
+            "standard": "class Pane:\n    def __init__(self, z):\n        self.z = z\n\nclass Frame:\n    def __init__(self, pane):\n        self.pane = pane\n\namount = 7\npane = Pane(3)\n",
             "challenge": ""
           },
-          "referenceSolution": "class Hero3D:\n    def __init__(self, z):\n        self.z = z\n\nclass Dragon:\n    def __init__(self, rider):\n        self.rider = rider\n    def climb(self, lift):\n        self.rider.z = self.rider.z + lift\n\nlift = 7\nhero = Hero3D(3)\npolywing = Dragon(hero)\npolywing.climb(lift)\nprint(hero.z)\n",
-          "testCode": "assert hero.z == 10, f\"Expected hero.z to be 10 after the climb, got {hero.z!r}\"\n_h = Hero3D(0)\nDragon(_h).climb(5)\nassert _h.z == 5, \"climb(lift) should add lift to self.rider.z\"\n_exp_out = '10'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "class Pane:\n    def __init__(self, z):\n        self.z = z\n\nclass Frame:\n    def __init__(self, pane):\n        self.pane = pane\n    def lift(self, amount):\n        self.pane.z = self.pane.z + amount\n\namount = 7\npane = Pane(3)\nframe = Frame(pane)\nframe.lift(amount)\nprint(pane.z)\n",
+          "testCode": "assert pane.z == 10, f'Expected pane.z to be 10 after the lift, got {pane.z!r}'\n_p = Pane(0)\nFrame(_p).lift(5)\nassert _p.z == 5, 'lift(amount) should add amount to self.pane.z'\nassert OUTPUT.strip() == '10', f\"Expected '10', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Inside `Dragon`, add a `climb` action that changes `.z` on the hero saved in `self.rider`. Then make the hero and the dragon, climb, and print the hero's height.",
-            "tier2_pattern": "    def climb(self, lift):\n        self.rider.z = self.rider.z + <amount>\n\nhero = Hero3D(<start_z>)\npolywing = Dragon(<rider>)\npolywing.climb(lift)\nprint(<value>)",
-            "tier3_walkthrough": "Add inside `Dragon`:\n    def climb(self, lift):\n        self.rider.z = self.rider.z + lift\nThen write:\nhero = Hero3D(3)\npolywing = Dragon(hero)\npolywing.climb(lift)\nprint(hero.z)"
+            "tier1_nudge": "Pip looks through the frame: 'The frame is holding the pane. Reach through `self.pane` to change the pane's own height.'",
+            "tier2_pattern": "    def lift(self, amount):\n        self.pane.z = self.pane.z + <amount>\n\npane = Pane(<start_z>)\nframe = Frame(<the_pane>)",
+            "tier3_walkthrough": "Add inside `Frame`:\n    def lift(self, amount):\n        self.pane.z = self.pane.z + amount\nThen write:\nframe = Frame(pane)\nframe.lift(amount)\nprint(pane.z)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -604,42 +1068,152 @@
           "variants": [
             {
               "overrides": {
-                "lift": 12
+                "amount": 20
               },
-              "expectOutput": "15"
-            },
-            {
-              "overrides": {
-                "lift": 0
-              },
-              "expectOutput": "3"
+              "expectOutput": "23"
             }
           ]
+        },
+        {
+          "id": "trial-64-07-r1",
+          "trialType": "code",
+          "title": "Skill Rune: Wind the Glass Spindle",
+          "storyPrompt": "The spindle on Facet's bench holds a turn count. Give it an action that winds it on by two every time it runs.",
+          "objective": "Create `class Spindle:` whose `__init__(self, turns)` saves `self.turns`, with `wind(self)` setting `self.turns` to `self.turns + 2`. Build `s` from `first`, call `s.wind()` twice, then print `s.turns`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Spindle:\n    def __init__(self, turns):\n        self.turns = turns\n    def wind(self):\n        self.turns = self.turns + ???\n\nfirst = 0\ns = Spindle(first)\ns.wind()\ns.wind()\nprint(s.turns)\n",
+            "standard": "# Define class Spindle saving turns, with wind(self) adding 2 each time\nfirst = 0\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Spindle:\n    def __init__(self, turns):\n        self.turns = turns\n    def wind(self):\n        self.turns = self.turns + 2\n\nfirst = 0\ns = Spindle(first)\ns.wind()\ns.wind()\nprint(s.turns)\n",
+          "testCode": "assert s.turns == 4, f'Expected s.turns to be 4, got {s.turns!r}'\n_s2 = Spindle(0)\n_s2.wind()\nassert _s2.turns == 2, 'One wind should leave the spindle on 2.'\nassert OUTPUT.strip() == '4', f\"Expected '4', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip turns the handle twice: 'The action reads the turn count the spindle already holds and saves a bigger one back onto it.'",
+            "tier2_pattern": "    def wind(self):\n        self.<name> = self.<name> + <amount>",
+            "tier3_walkthrough": "Write:\nclass Spindle:\n    def __init__(self, turns):\n        self.turns = turns\n    def wind(self):\n        self.turns = self.turns + 2\n\ns = Spindle(first)\ns.wind()\ns.wind()\nprint(s.turns)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "first": 10
+              },
+              "expectOutput": "14"
+            }
+          ],
+          "skillRuneFor": "trial-64-07-01"
+        },
+        {
+          "id": "trial-64-07-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Polish Wheel Stays Dull",
+          "storyPrompt": "Facet's polish wheel always reports `0` shine. The action works the new shine out but never saves it onto the wheel itself.",
+          "objective": "Fix `polish` so the new shine is saved onto the wheel and `w.shine` prints `4`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "bugSummary": "`shine = self.shine + 4` fills a fresh box inside the action, so the wheel never changes.",
+          "starterCode": {
+            "explorer": "class Wheel:\n    def __init__(self):\n        self.shine = 0\n    def polish(self):\n        shine = self.shine + 4\n\nw = Wheel()\nw.polish()\nprint(w.shine)\n",
+            "standard": "class Wheel:\n    def __init__(self):\n        self.shine = 0\n    def polish(self):\n        shine = self.shine + 4\n\nw = Wheel()\nw.polish()\nprint(w.shine)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Wheel:\n    def __init__(self):\n        self.shine = 0\n    def polish(self):\n        shine = self.shine + 4\n\nw = Wheel()\nw.polish()\nprint(w.shine)\n"
+          },
+          "referenceSolution": "class Wheel:\n    def __init__(self):\n        self.shine = 0\n    def polish(self):\n        self.shine = self.shine + 4\n\nw = Wheel()\nw.polish()\nprint(w.shine)\n",
+          "testCode": "assert w.shine == 4, f'Expected w.shine to be 4, got {w.shine!r}'\n_w2 = Wheel()\n_w2.polish()\n_w2.polish()\nassert _w2.shine == 8, 'Each polish should build on the shine already stored.'\nassert OUTPUT.strip() == '4', f\"Expected '4', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip checks where the shine went: 'The left side of the `=` has to name the wheel, not a plain new box.'",
+            "tier2_pattern": "    def polish(self):\n        self.<name> = self.<name> + <amount>",
+            "tier3_walkthrough": "Update the line inside `polish` to:\n        self.shine = self.shine + 4"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def"
+          ],
+          "skillRuneFor": "trial-64-07-02"
+        },
+        {
+          "id": "trial-64-07-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Stack the Glass Panes",
+          "storyPrompt": "Panes pile up on the workshop rack. Give the rack an action that adds however many panes you hand it, using `+=` onto the count it already holds.",
+          "objective": "Create `class Rack:` starting `self.panes` at `0`, with `add(self, many)` adding `many` to `self.panes` using `+=`. Build `r`, call `r.add(first)` and `r.add(second)`, then print `r.panes`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Rack:\n    def __init__(self):\n        self.panes = 0\n    def add(self, many):\n        self.panes += ???\n\nfirst = 5\nsecond = 3\nr = Rack()\nr.add(first)\nr.add(second)\nprint(r.panes)\n",
+            "standard": "# Define class Rack starting panes at 0, with add(self, many) adding to it\nfirst = 5\nsecond = 3\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Rack:\n    def __init__(self):\n        self.panes = 0\n    def add(self, many):\n        self.panes += many\n\nfirst = 5\nsecond = 3\nr = Rack()\nr.add(first)\nr.add(second)\nprint(r.panes)\n",
+          "testCode": "assert r.panes == 8, f'Expected r.panes to be 8, got {r.panes!r}'\n_r2 = Rack()\n_r2.add(11)\nassert _r2.panes == 11, 'A fresh rack starts empty and adds whatever it is given.'\nassert OUTPUT.strip() == '8', f\"Expected '8', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip counts the stack: 'The rack starts empty in the setup line, and the action adds onto whatever is already there.'",
+            "tier2_pattern": "    def add(self, <many>):\n        self.<name> += <many>",
+            "tier3_walkthrough": "Write:\nclass Rack:\n    def __init__(self):\n        self.panes = 0\n    def add(self, many):\n        self.panes += many\n\nr = Rack()\nr.add(first)\nr.add(second)\nprint(r.panes)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "aug_assign",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "first": 20,
+                "second": 1
+              },
+              "expectOutput": "21"
+            }
+          ],
+          "skillRuneFor": "trial-64-07-03"
         }
       ],
       "cutscenes": {
-        "bossTrialId": "trial-64-01-06",
+        "bossTrialId": "trial-64-07-04",
         "preBoss": [
           {
             "speaker": "Lord Null",
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "glitch",
-            "text": "Welcome to Polygon Valley, {heroName}. My vault will keep Polywing locked away for good!"
+            "text": "Welcome to the Mesh Workshop, {heroName}! My vault will keep Facet locked up for good!"
           },
           {
-            "speaker": "Polywing",
-            "spriteKey": "bramble",
+            "speaker": "Facet",
+            "spriteKey": "gale",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "Stay focused, {heroName}. Use what you learned about classes to break Lord Null's lock!"
+            "text": "Stay sharp, {heroName}! Use what you learned in the Mesh Workshop to break Null's lock."
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Ready to put those 3D classes to work, {heroName}? Let's free Polywing!"
+            "text": "Chirp! Ready to put your Python skills to work, {heroName}? Let's rescue Facet!"
           }
         ],
         "postBoss": [
@@ -648,43 +1222,648 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "shatter",
-            "text": "You broke my lock in Polygon Valley? Wait until you reach Stonelight Courtyard, {heroName}!"
+            "text": "You broke my lock in the Mesh Workshop? Wait until you reach Beacon Terrace, {heroName}!"
           },
           {
-            "speaker": "Polywing",
-            "spriteKey": "bramble",
+            "speaker": "Facet",
+            "spriteKey": "gale",
             "side": "right",
             "vfx": "bit_restore",
-            "text": "I'm free, {heroName}! Look how the 3D hills and skies are coming back to life!"
+            "text": "I'm free, {heroName}! Watch the workshop lamps come back on across the bench!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "celebrate",
-            "text": "Polywing is free! Head through the portal to Stonelight Courtyard."
+            "text": "Facet is free! Head through the portal to Beacon Terrace."
           }
         ]
       },
-      "skillRunesRequired": 2
+      "skillRunesRequired": 2,
+      "bitsRestored": [
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "id": "realm-64-08-terrace",
+      "number": 3,
+      "name": "Beacon Terrace",
+      "dragon": {
+        "id": "dragon-cluster",
+        "name": "Cluster",
+        "title": "Keeper of the Many",
+        "element": "Signal",
+        "rescueDialogue": "Great sweeping! One list can hold a whole row of objects, and one loop can read them all. Take Bits 41-44!"
+      },
+      "miniVisualUpgrade": "Bits 41-44 Restored: A long terrace of signal beacons blinking back on, one by one.",
+      "storyIntro": "Above the workshop runs Beacon Terrace, a long wall of signal pods. Dragon Cluster keeps them all in one list, so here you learn to walk a row of objects and read a value off each one.",
+      "storyOutro": "Cluster lights the whole terrace and points the way on to Stonelight Courtyard.",
+      "primaryConcepts": [
+        "classes_intro",
+        "list_iteration",
+        "world_scripting_3d"
+      ],
+      "difficultyOverride": {
+        "mode": "standard",
+        "showRawTracebacks": true
+      },
+      "trials": [
+        {
+          "id": "trial-64-08-01",
+          "trialType": "multiple_choice",
+          "title": "A Whole Row of Objects",
+          "storyPrompt": "Cluster's terrace is lined with beacons, and they all come from one blueprint. A list can hold objects just as easily as it holds numbers. Pick one out with its position number, then reach inside it with a dot.",
+          "objective": "Predict what the code prints for the second beacon in the row.",
+          "concepts": [
+            "classes_intro",
+            "lists",
+            "world_scripting_3d"
+          ],
+          "shardReward": 170,
+          "unlockId": null,
+          "codeSnippet": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(4), Beacon(9)]\nprint(row[1].power)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "4",
+              "explanation": "That is `row[0].power`. Position `1` is the second beacon in the row."
+            },
+            {
+              "id": "b",
+              "label": "2",
+              "explanation": "That is how many beacons are in the row, which is `len(row)`."
+            },
+            {
+              "id": "c",
+              "label": "9",
+              "explanation": "Spot on! `row[1]` picks the second beacon, and `.power` reads the number inside it."
+            },
+            {
+              "id": "d",
+              "label": "Beacon",
+              "explanation": "That is the blueprint's name. The dot reaches past it to the number stored on that beacon."
+            }
+          ],
+          "correctChoiceId": "c",
+          "hints": {
+            "tier1_nudge": "Pip walks the row counting from zero: 'The brackets choose which beacon, and the dot reaches inside the one you chose.'",
+            "tier2_pattern": "`row[1]` is the second beacon, because positions start at `0`. Adding `.power` reads the number saved on it.",
+            "tier3_walkthrough": "Tap Option C (`9`): `row[1]` is `Beacon(9)`, so `.power` is `9`."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-08-02",
+          "trialType": "fix_bug",
+          "title": "The Beacon Total Crashes",
+          "storyPrompt": "Cluster's signal total stops with a `TypeError`. The loop is adding the whole beacon to the running total instead of the number stored inside it.",
+          "objective": "Fix the loop so it adds each beacon's power and prints `13`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "world_scripting_3d"
+          ],
+          "shardReward": 175,
+          "unlockId": null,
+          "bugSummary": "`total += b` tries to add a beacon to a number. The loop needs the number stored on the beacon.",
+          "starterCode": {
+            "explorer": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(4), Beacon(9)]\ntotal = 0\nfor b in row:\n    total += b\nprint(total)\n",
+            "standard": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(4), Beacon(9)]\ntotal = 0\nfor b in row:\n    total += b\nprint(total)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(4), Beacon(9)]\ntotal = 0\nfor b in row:\n    total += b\nprint(total)\n"
+          },
+          "referenceSolution": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(4), Beacon(9)]\ntotal = 0\nfor b in row:\n    total += b.power\nprint(total)\n",
+          "testCode": "assert total == 13, f'Expected total to be 13, got {total!r}'\nassert OUTPUT.strip() == '13', f\"Expected '13', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip holds up a beacon: 'You cannot add a whole beacon to a number. Reach inside it first.'",
+            "tier2_pattern": "for b in row:\n    total += b.<saved_name>",
+            "tier3_walkthrough": "Change the line inside the loop to:\n    total += b.power"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "for",
+            "aug_assign",
+            "self_attr"
+          ]
+        },
+        {
+          "id": "trial-64-08-03",
+          "trialType": "code",
+          "title": "Add Up the Beacon Row",
+          "storyPrompt": "Cluster needs the terrace's total signal strength before the next sweep. Walk the whole row and add up what every beacon is holding.",
+          "objective": "Loop over `row` and add each beacon's `power` into the variable `total`, then print `total`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "world_scripting_3d"
+          ],
+          "shardReward": 180,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(4), Beacon(9), Beacon(2)]\ntotal = 0\nfor b in row:\n    total += ???\nprint(total)\n",
+            "standard": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(4), Beacon(9), Beacon(2)]\ntotal = 0\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(4), Beacon(9), Beacon(2)]\ntotal = 0\nfor b in row:\n    total += b.power\nprint(total)\n",
+          "testCode": "assert total == 15, f'Expected total to be 15, got {total!r}'\nassert OUTPUT.strip() == '15', f\"Expected '15', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip sweeps along the row: 'One beacon per turn of the loop. Add the number inside each one onto the running total.'",
+            "tier2_pattern": "for <beacon> in row:\n    total += <beacon>.<saved_name>\nprint(total)",
+            "tier3_walkthrough": "Add:\nfor b in row:\n    total += b.power\nprint(total)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "for",
+            "aug_assign",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-08-04",
+          "trialType": "code",
+          "title": "Count the Bright Beacons",
+          "storyPrompt": "Only beacons at `4` or above are bright enough to signal across the valley. Count how many of those the terrace has.",
+          "objective": "Loop over `row` and count how many beacons have `power` of `4` or more in the variable `bright`, then print `bright`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "conditionals_if",
+            "world_scripting_3d"
+          ],
+          "shardReward": 185,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(4), Beacon(9), Beacon(2)]\nbright = 0\nfor b in row:\n    if b.power >= ???:\n        bright += 1\nprint(bright)\n",
+            "standard": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(4), Beacon(9), Beacon(2)]\nbright = 0\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(4), Beacon(9), Beacon(2)]\nbright = 0\nfor b in row:\n    if b.power >= 4:\n        bright += 1\nprint(bright)\n",
+          "testCode": "assert bright == 2, f'Expected bright to be 2, got {bright!r}'\nassert OUTPUT.strip() == '2', f\"Expected '2', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip squints down the row: 'Check each beacon as you pass it, and only add one to the count when it is bright enough.'",
+            "tier2_pattern": "for <beacon> in row:\n    if <beacon>.<saved_name> >= <limit>:\n        bright += 1",
+            "tier3_walkthrough": "Add:\nfor b in row:\n    if b.power >= 4:\n        bright += 1\nprint(bright)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "for",
+            "if",
+            "compare",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-08-05",
+          "trialType": "code",
+          "title": "Write a Beacon Label",
+          "storyPrompt": "The terrace map needs a readable tag for any beacon you hand it. A plain function can take a whole object as its input and read the values inside it.",
+          "objective": "Create `class Beacon:` whose `__init__(self, name, power)` saves both, and a function `label(b)` returning `f\"{b.name}: {b.power}\"`. Print `label(Beacon(\"North\", 9))`.",
+          "concepts": [
+            "classes_intro",
+            "functions_def",
+            "functions_return",
+            "f_strings",
+            "world_scripting_3d"
+          ],
+          "shardReward": 195,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Beacon:\n    def __init__(self, name, power):\n        self.name = name\n        self.power = power\n\ndef label(b):\n    return f\"{b.name}: {???}\"\n\nprint(label(Beacon(\"North\", 9)))\n",
+            "standard": "# Define class Beacon saving name and power, then a function label(b) returning the tag\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Beacon:\n    def __init__(self, name, power):\n        self.name = name\n        self.power = power\n\ndef label(b):\n    return f\"{b.name}: {b.power}\"\n\nprint(label(Beacon(\"North\", 9)))\n",
+          "testCode": "assert label(Beacon('North', 9)) == 'North: 9', f\"Expected 'North: 9', got {label(Beacon('North', 9))!r}\"\nassert label(Beacon('South', 2)) == 'South: 2', 'The label should read whatever beacon it is given.'\nassert OUTPUT.strip() == 'North: 9', f\"Expected 'North: 9', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip hands you one beacon: 'The function takes the beacon itself, so inside it you can read both values off `b` with dots.'",
+            "tier2_pattern": "def label(b):\n    return f\"{b.<name_part>}: {b.<power_part>}\"",
+            "tier3_walkthrough": "Write:\ndef label(b):\n    return f\"{b.name}: {b.power}\"\n\nprint(label(Beacon(\"North\", 9)))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "return",
+            "fstring",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-08-06",
+          "trialType": "code",
+          "title": "Light Cluster's Beacon Terrace (Boss)",
+          "storyPrompt": "Lord Null dimmed the whole terrace. Sweep the row once, adding up every beacon's power and counting the strong ones, and Cluster's lock will break.",
+          "objective": "Loop over `row` once. Add every beacon's `power` into `total`, and count the beacons with `power` of `6` or more in `strong`. Print `total`, then print `strong`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "conditionals_if",
+            "world_scripting_3d"
+          ],
+          "shardReward": 210,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(6), Beacon(3), Beacon(9)]\ntotal = 0\nstrong = 0\nfor b in row:\n    total += ???\n    if b.power >= 6:\n        strong += ???\nprint(total)\nprint(strong)\n",
+            "standard": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(6), Beacon(3), Beacon(9)]\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(6), Beacon(3), Beacon(9)]\ntotal = 0\nstrong = 0\nfor b in row:\n    total += b.power\n    if b.power >= 6:\n        strong += 1\nprint(total)\nprint(strong)\n",
+          "testCode": "assert total == 18, f'Expected total to be 18, got {total!r}'\nassert strong == 2, f'Expected strong to be 2, got {strong!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['18', '2'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip walks the terrace once: 'One sweep can do two jobs. Add to the total every turn, and add to the count only when the beacon is strong enough.'",
+            "tier2_pattern": "for <beacon> in row:\n    total += <beacon>.<saved_name>\n    if <beacon>.<saved_name> >= <limit>:\n        strong += 1",
+            "tier3_walkthrough": "Write:\ntotal = 0\nstrong = 0\nfor b in row:\n    total += b.power\n    if b.power >= 6:\n        strong += 1\nprint(total)\nprint(strong)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "for",
+            "if",
+            "aug_assign",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-08-bonus",
+          "trialType": "multiple_choice",
+          "title": "Secret Rune: Cluster's Row Riddle",
+          "storyPrompt": "A signal rune hums at the end of the terrace. It asks you to read two beacons out of one row and add them up.",
+          "objective": "Choose what the code prints.",
+          "concepts": [
+            "classes_intro",
+            "lists",
+            "world_scripting_3d"
+          ],
+          "shardReward": 190,
+          "unlockId": null,
+          "codeSnippet": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(5), Beacon(8)]\nprint(row[0].power + row[1].power)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "2",
+              "explanation": "That is how many beacons are in the row, not the total of their powers."
+            },
+            {
+              "id": "b",
+              "label": "13",
+              "explanation": "Spot on! `row[0].power` is `5` and `row[1].power` is `8`, so the sum is `13`."
+            },
+            {
+              "id": "c",
+              "label": "58",
+              "explanation": "The `+` adds the two numbers rather than writing them side by side as text."
+            },
+            {
+              "id": "d",
+              "label": "An error stops the program",
+              "explanation": "Both positions exist and both beacons hold a number, so the sum works cleanly."
+            }
+          ],
+          "correctChoiceId": "b",
+          "hints": {
+            "tier1_nudge": "Pip points at each beacon in turn: 'Read the number out of each one first, then add the two numbers.'",
+            "tier2_pattern": "Work out `row[0].power` and `row[1].power` on their own, then add them. Both are whole numbers, so `+` adds them.",
+            "tier3_walkthrough": "Tap Option B (`13`): `5 + 8` is `13`."
+          },
+          "difficultyOverride": null,
+          "isBonus": true,
+          "bonusKitReward": {
+            "name": "Cluster's Signal Crest (+1 Hint)",
+            "description": "Hidden treasure from Beacon Terrace!",
+            "unlockId": "bonus-trial-64-08",
+            "equipLayer": "tunic",
+            "equipKey": "crimson"
+          }
+        },
+        {
+          "id": "trial-64-08-r1",
+          "trialType": "code",
+          "title": "Skill Rune: Read the Third Pod",
+          "storyPrompt": "Signal pods sit in a line along the terrace wall. Pick the third one out of the list and read its charge.",
+          "objective": "Print the `charge` of the pod at position `slot` in `line`.",
+          "concepts": [
+            "classes_intro",
+            "lists",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nslot = 2\nline = [Pod(2), Pod(5), Pod(8)]\nprint(line[???].charge)\n",
+            "standard": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nslot = 2\nline = [Pod(2), Pod(5), Pod(8)]\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nslot = 2\nline = [Pod(2), Pod(5), Pod(8)]\nprint(line[slot].charge)\n",
+          "testCode": "assert OUTPUT.strip() == '8', f\"Expected '8', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip counts along the wall from zero: 'The brackets pick which pod, and the dot reads the number inside it.'",
+            "tier2_pattern": "print(line[<position>].<saved_name>)",
+            "tier3_walkthrough": "Write:\nprint(line[slot].charge)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "slot": 0
+              },
+              "expectOutput": "2"
+            }
+          ],
+          "skillRuneFor": "trial-64-08-01"
+        },
+        {
+          "id": "trial-64-08-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Pod Tally Crashes",
+          "storyPrompt": "The pod tally stops with a `TypeError`. The loop adds each whole pod to the running total instead of the charge stored inside it.",
+          "objective": "Fix the loop so it adds each pod's charge and prints `7`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "bugSummary": "`total += p` tries to add a pod to a number. The loop needs the number stored on the pod.",
+          "starterCode": {
+            "explorer": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nline = [Pod(3), Pod(4)]\ntotal = 0\nfor p in line:\n    total += p\nprint(total)\n",
+            "standard": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nline = [Pod(3), Pod(4)]\ntotal = 0\nfor p in line:\n    total += p\nprint(total)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nline = [Pod(3), Pod(4)]\ntotal = 0\nfor p in line:\n    total += p\nprint(total)\n"
+          },
+          "referenceSolution": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nline = [Pod(3), Pod(4)]\ntotal = 0\nfor p in line:\n    total += p.charge\nprint(total)\n",
+          "testCode": "assert total == 7, f'Expected total to be 7, got {total!r}'\nassert OUTPUT.strip() == '7', f\"Expected '7', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip lifts one pod: 'You cannot add a whole pod to a number. Reach inside it first with a dot.'",
+            "tier2_pattern": "for p in line:\n    total += p.<saved_name>",
+            "tier3_walkthrough": "Change the line inside the loop to:\n    total += p.charge"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "for",
+            "aug_assign",
+            "self_attr"
+          ],
+          "skillRuneFor": "trial-64-08-02"
+        },
+        {
+          "id": "trial-64-08-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Total the Pod Line",
+          "storyPrompt": "The terrace dial already shows a reading. Sweep the pod line and add every pod's charge onto what the dial started with.",
+          "objective": "Set `total` to `start`, then loop over `line` adding each pod's `charge` into `total`, and print `total`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nstart = 0\nline = [Pod(6), Pod(1), Pod(4)]\ntotal = start\nfor p in line:\n    total += ???\nprint(total)\n",
+            "standard": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nstart = 0\nline = [Pod(6), Pod(1), Pod(4)]\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nstart = 0\nline = [Pod(6), Pod(1), Pod(4)]\ntotal = start\nfor p in line:\n    total += p.charge\nprint(total)\n",
+          "testCode": "assert total == 11, f'Expected total to be 11, got {total!r}'\nassert OUTPUT.strip() == '11', f\"Expected '11', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip sets the dial: 'Begin from the reading already there, then add one pod's charge per turn of the loop.'",
+            "tier2_pattern": "total = start\nfor <pod> in line:\n    total += <pod>.<saved_name>\nprint(total)",
+            "tier3_walkthrough": "Write:\ntotal = start\nfor p in line:\n    total += p.charge\nprint(total)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "for",
+            "aug_assign",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "start": 10
+              },
+              "expectOutput": "21"
+            }
+          ],
+          "skillRuneFor": "trial-64-08-03"
+        },
+        {
+          "id": "trial-64-08-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Count the Hot Pods",
+          "storyPrompt": "Any pod at or above the safety limit is running hot. Count how many of those the line is holding.",
+          "objective": "Loop over `line` and count the pods whose `charge` is `limit` or more in the variable `hot`, then print `hot`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "conditionals_if",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nlimit = 5\nline = [Pod(3), Pod(7), Pod(9)]\nhot = 0\nfor p in line:\n    if p.charge >= ???:\n        hot += 1\nprint(hot)\n",
+            "standard": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nlimit = 5\nline = [Pod(3), Pod(7), Pod(9)]\nhot = 0\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nlimit = 5\nline = [Pod(3), Pod(7), Pod(9)]\nhot = 0\nfor p in line:\n    if p.charge >= limit:\n        hot += 1\nprint(hot)\n",
+          "testCode": "assert hot == 2, f'Expected hot to be 2, got {hot!r}'\nassert OUTPUT.strip() == '2', f\"Expected '2', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip checks each pod against the dial: 'Compare every pod's charge with the limit, and only add one when it reaches it.'",
+            "tier2_pattern": "for <pod> in line:\n    if <pod>.<saved_name> >= limit:\n        hot += 1",
+            "tier3_walkthrough": "Write:\nfor p in line:\n    if p.charge >= limit:\n        hot += 1\nprint(hot)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "for",
+            "if",
+            "compare",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "limit": 8
+              },
+              "expectOutput": "1"
+            }
+          ],
+          "skillRuneFor": "trial-64-08-04"
+        },
+        {
+          "id": "trial-64-08-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Tag a Signal Pod",
+          "storyPrompt": "The terrace log needs a readable tag for any pod handed to it. Write a function that takes the pod itself and reads both values off it.",
+          "objective": "Create `class Pod:` whose `__init__(self, code, charge)` saves both, and a function `tag(p)` returning `f\"{p.code}={p.charge}\"`. Print `tag(Pod(name, amount))`.",
+          "concepts": [
+            "classes_intro",
+            "functions_def",
+            "functions_return",
+            "f_strings",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Pod:\n    def __init__(self, code, charge):\n        self.code = code\n        self.charge = charge\n\ndef tag(p):\n    return f\"{p.code}={???}\"\n\nname = \"A1\"\namount = 6\nprint(tag(Pod(name, amount)))\n",
+            "standard": "# Define class Pod saving code and charge, then a function tag(p) returning the label\nname = \"A1\"\namount = 6\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Pod:\n    def __init__(self, code, charge):\n        self.code = code\n        self.charge = charge\n\ndef tag(p):\n    return f\"{p.code}={p.charge}\"\n\nname = \"A1\"\namount = 6\nprint(tag(Pod(name, amount)))\n",
+          "testCode": "assert tag(Pod('A1', 6)) == 'A1=6', f\"Expected 'A1=6', got {tag(Pod('A1', 6))!r}\"\nassert tag(Pod('B2', 1)) == 'B2=1', 'The tag should read whatever pod it is given.'\nassert OUTPUT.strip() == 'A1=6', f\"Expected 'A1=6', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip hands you one pod: 'The function takes the pod itself, so read both values off `p` with dots inside the text.'",
+            "tier2_pattern": "def tag(p):\n    return f\"{p.<code_part>}={p.<charge_part>}\"",
+            "tier3_walkthrough": "Write:\ndef tag(p):\n    return f\"{p.code}={p.charge}\"\n\nprint(tag(Pod(\"A1\", 6)))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "return",
+            "fstring",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "name": "B2",
+                "amount": 1
+              },
+              "expectOutput": "B2=1"
+            }
+          ],
+          "skillRuneFor": "trial-64-08-05"
+        },
+        {
+          "id": "trial-64-08-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Find the Strongest Pod",
+          "storyPrompt": "Cluster wants the highest charge on the line, not a count. Sweep the pods and keep the biggest charge you have seen.",
+          "objective": "Set `best` to `floor`, then loop over `line` storing any larger `charge` in `best`, and print `best`.",
+          "concepts": [
+            "classes_intro",
+            "list_iteration",
+            "conditionals_if",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nfloor = 0\nline = [Pod(3), Pod(9), Pod(5)]\nbest = floor\nfor p in line:\n    if p.charge > best:\n        best = ???\nprint(best)\n",
+            "standard": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nfloor = 0\nline = [Pod(3), Pod(9), Pod(5)]\nbest = floor\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Pod:\n    def __init__(self, charge):\n        self.charge = charge\n\nfloor = 0\nline = [Pod(3), Pod(9), Pod(5)]\nbest = floor\nfor p in line:\n    if p.charge > best:\n        best = p.charge\nprint(best)\n",
+          "testCode": "assert best == 9, f'Expected best to be 9, got {best!r}'\nassert OUTPUT.strip() == '9', f\"Expected '9', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip holds up the leader: 'Compare each pod's charge with the best so far, and when it wins, keep that charge instead.'",
+            "tier2_pattern": "for <pod> in line:\n    if <pod>.<saved_name> > best:\n        best = <pod>.<saved_name>",
+            "tier3_walkthrough": "Write:\nfor p in line:\n    if p.charge > best:\n        best = p.charge\nprint(best)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "for",
+            "if",
+            "compare",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "floor": 20
+              },
+              "expectOutput": "20"
+            }
+          ],
+          "skillRuneFor": "trial-64-08-04"
+        }
+      ],
+      "cutscenes": {
+        "bossTrialId": "trial-64-08-06",
+        "preBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "glitch",
+            "text": "Welcome to Beacon Terrace, {heroName}! My vault will keep Cluster locked up for good!"
+          },
+          {
+            "speaker": "Cluster",
+            "spriteKey": "mire",
+            "side": "right",
+            "vfx": "vault_glow",
+            "text": "Stay sharp, {heroName}! Use what you learned in Beacon Terrace to break Null's lock."
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "none",
+            "text": "Chirp! Ready to put your Python skills to work, {heroName}? Let's rescue Cluster!"
+          }
+        ],
+        "postBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "shatter",
+            "text": "You broke my lock in Beacon Terrace? Wait until you reach Stonelight Courtyard, {heroName}!"
+          },
+          {
+            "speaker": "Cluster",
+            "spriteKey": "mire",
+            "side": "right",
+            "vfx": "bit_restore",
+            "text": "I'm free, {heroName}! Look along the terrace as every beacon blinks back on!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "celebrate",
+            "text": "Cluster is free! Head through the portal to Stonelight Courtyard."
+          }
+        ]
+      },
+      "skillRunesRequired": 2,
+      "bitsRestored": [
+        41,
+        42,
+        43,
+        44
+      ]
     },
     {
       "id": "realm-64-02-courtyard",
-      "number": 2,
+      "number": 4,
       "name": "Stonelight Courtyard",
       "dragon": {
         "id": "dragon-vertex",
         "name": "Vertex",
         "title": "Builder of the Castle",
         "element": "Stone",
-        "rescueDialogue": "Great work! Inheritance lets you share powers across whole families of dragons. Take Bits 41-48!"
+        "rescueDialogue": "Great work! Inheritance lets you share powers across whole families of dragons. Take Bits 45-48!"
       },
-      "miniVisualUpgrade": "Bits 41-48 Restored: Smooth 3D castle arches, lit torches, and a bubbling stone fountain.",
+      "miniVisualUpgrade": "Bits 45-48 Restored: Smooth 3D castle arches, lit torches, and a bubbling stone fountain.",
       "bitsRestored": [
-        41,
-        42,
-        43,
-        44,
         45,
         46,
         47,
@@ -1410,7 +2589,7 @@
     },
     {
       "id": "realm-64-05-workshop",
-      "number": 3,
+      "number": 5,
       "name": "Poly-Forge Arena",
       "dragon": {
         "id": "dragon-vector",
@@ -2043,7 +3222,7 @@
     },
     {
       "id": "realm-64-06-atelier",
-      "number": 4,
+      "number": 6,
       "name": "Clockwork Testing Lab",
       "dragon": {
         "id": "dragon-verify",
@@ -2671,7 +3850,7 @@
     },
     {
       "id": "realm-64-03-observatory",
-      "number": 5,
+      "number": 7,
       "name": "Star-Mesh Observatory",
       "dragon": {
         "id": "dragon-quasar",
@@ -3474,7 +4653,7 @@
     },
     {
       "id": "realm-64-04-sanctum",
-      "number": 6,
+      "number": 8,
       "name": "Null's 64-Bit Sanctum",
       "dragon": {
         "id": "dragon-aurelion",
