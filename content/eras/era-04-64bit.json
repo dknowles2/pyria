@@ -17,6 +17,16 @@
         "rescueDialogue": "Thank you! Welcome to the 64-Bit world. Your Dragon blueprints let us soar across Polygon Valley again!"
       },
       "miniVisualUpgrade": "Bits 33-40 Restored: Bright green 3D hills, deep blue skies, and spinning 3D gems.",
+      "bitsRestored": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
       "storyIntro": "Pyria leaps into 3D! Green hills stretch toward a faraway castle. Use Python classes to build and control 3D objects in Polygon Valley.",
       "storyOutro": "Polywing glides across the valley and opens the giant stone gates to Stonelight Courtyard.",
       "primaryConcepts": [
@@ -45,8 +55,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "5",
-              "explanation": "Right! `h.jump()` adds 5 to `self.z`, changing it from `0` to `5`."
+              "label": "2",
+              "explanation": "`2` is stored in `h.y`, not `h.z`."
             },
             {
               "id": "b",
@@ -55,8 +65,8 @@
             },
             {
               "id": "c",
-              "label": "2",
-              "explanation": "`2` is stored in `h.y`, not `h.z`."
+              "label": "5",
+              "explanation": "Right! `h.jump()` adds 5 to `self.z`, changing it from `0` to `5`."
             },
             {
               "id": "d",
@@ -64,11 +74,11 @@
               "explanation": "This code has no bugs. `Hero3D` sets up `x`, `y`, `z` and `jump()` updates `z`."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Check what `h.z` starts at when `Hero3D(1, 2, 0)` runs, then see what `h.jump()` does to `self.z`.",
             "tier2_pattern": "`x`, `y`, and `z` match `1`, `2`, and `0` in order. Calling `jump()` adds `5` to `self.z`.",
-            "tier3_walkthrough": "Tap Option A (`5`). `h.z` starts at `0`, and `h.jump()` adds `5` to make `5`."
+            "tier3_walkthrough": "Tap Option C (`5`). `h.z` starts at `0`, and `h.jump()` adds `5` to make `5`."
           },
           "difficultyOverride": null
         },
@@ -670,6 +680,16 @@
         "rescueDialogue": "Great work! Inheritance lets you share powers across whole families of dragons. Take Bits 41-48!"
       },
       "miniVisualUpgrade": "Bits 41-48 Restored: Smooth 3D castle arches, lit torches, and a bubbling stone fountain.",
+      "bitsRestored": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
       "storyIntro": "Inside the 3D castle courtyard, stone dragon Vertex teaches **class inheritance**: building child classes that reuse everything from a parent class.",
       "storyOutro": "Vertex opens the grand gate leading into Poly-Forge Arena.",
       "primaryConcepts": [
@@ -697,8 +717,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "Vertex: FIRE!",
-              "explanation": "Right! `FireDragon` reuses `__init__` from `Dragon` to save `self.name`, then `breath()` returns `Vertex: FIRE!`."
+              "label": "Error",
+              "explanation": "Child classes automatically get `__init__` from their parent class."
             },
             {
               "id": "b",
@@ -707,8 +727,8 @@
             },
             {
               "id": "c",
-              "label": "Error",
-              "explanation": "Child classes automatically get `__init__` from their parent class."
+              "label": "Vertex: FIRE!",
+              "explanation": "Right! `FireDragon` reuses `__init__` from `Dragon` to save `self.name`, then `breath()` returns `Vertex: FIRE!`."
             },
             {
               "id": "d",
@@ -716,11 +736,11 @@
               "explanation": "Check the f-string in `breath()`: it includes `{self.name}: ` before `FIRE!`."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Check what `self.name` gets set to when `FireDragon(\"Vertex\")` runs, then look at what `breath()` returns.",
             "tier2_pattern": "`FireDragon` inherits `__init__` from `Dragon`, so `self.name` becomes `\"Vertex\"`. Plug that into `f\"{self.name}: FIRE!\"`.",
-            "tier3_walkthrough": "Tap Option A (`Vertex: FIRE!`). `self.name` is `\"Vertex\"`, so `breath()` returns `\"Vertex: FIRE!\"`."
+            "tier3_walkthrough": "Tap Option C (`Vertex: FIRE!`). `self.name` is `\"Vertex\"`, so `breath()` returns `\"Vertex: FIRE!\"`."
           },
           "difficultyOverride": null
         },
@@ -1052,8 +1072,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "Call an action from its parent class",
-              "explanation": "Right! `super()` lets a child class reuse its parent's setup or actions."
+              "label": "Create a loop",
+              "explanation": "`super()` does not create a loop."
             },
             {
               "id": "b",
@@ -1067,15 +1087,15 @@
             },
             {
               "id": "d",
-              "label": "Create a loop",
-              "explanation": "`super()` does not create a loop."
+              "label": "Call an action from its parent class",
+              "explanation": "Right! `super()` lets a child class reuse its parent's setup or actions."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Think about why `SkyDragon` called `super().__init__(name)` inside its own `__init__`.",
             "tier2_pattern": "`super()` reaches up to the parent class so the child class can run one of its actions.",
-            "tier3_walkthrough": "Tap Option A (`Call an action from its parent class`). `super()` lets a child class run code from its parent."
+            "tier3_walkthrough": "Tap Option D (`Call an action from its parent class`). `super()` lets a child class run code from its parent."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -1399,7 +1419,13 @@
         "element": "Light",
         "rescueDialogue": "Great building! Your 3D scenes and shape loops brought the whole arena back to life. Next up is the Clockwork Testing Lab!"
       },
-      "miniVisualUpgrade": "64-Bit Upgrade: Bright 3D light beams and moving 3D statues come to life in the arena.",
+      "miniVisualUpgrade": "Bits 49-52 Restored: Bright 3D light beams and moving 3D statues come to life in the arena.",
+      "bitsRestored": [
+        49,
+        50,
+        51,
+        52
+      ],
       "storyIntro": "In Poly-Forge Arena, light dragon Vector shows how 3D games group objects inside scenes and update different shape types with one shared loop.",
       "storyOutro": "Vector lights up the bridge leading to the Clockwork Testing Lab.",
       "primaryConcepts": [
@@ -1664,8 +1690,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "One loop can call the same action name on different types of objects",
-              "explanation": "Right! One game loop can call `.update()` or `.draw()` on every object in the scene."
+              "label": "It only works with whole numbers",
+              "explanation": "This idea is made for custom classes and objects, not just numbers."
             },
             {
               "id": "b",
@@ -1674,8 +1700,8 @@
             },
             {
               "id": "c",
-              "label": "It only works with whole numbers",
-              "explanation": "This idea is made for custom classes and objects, not just numbers."
+              "label": "One loop can call the same action name on different types of objects",
+              "explanation": "Right! One game loop can call `.update()` or `.draw()` on every object in the scene."
             },
             {
               "id": "d",
@@ -1683,11 +1709,11 @@
               "explanation": "Shared actions can still return any value they want."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Think back to `[o.tick() for o in objs]` running on both `Torch` and `Fountain`.",
             "tier2_pattern": "When every object has the same action name, you don't need separate loops for each class.",
-            "tier3_walkthrough": "Tap Option A (`One loop can call the same action name on different types of objects`)."
+            "tier3_walkthrough": "Tap Option C (`One loop can call the same action name on different types of objects`)."
           },
           "difficultyOverride": null
         },
@@ -2026,7 +2052,13 @@
         "element": "Lightning",
         "rescueDialogue": "Every check passed! You hunt bugs like a real 64-Bit Code-Tamer. Step through to Star-Mesh Observatory!"
       },
-      "miniVisualUpgrade": "64-Bit Upgrade: Bright green check lights blink across the lab's spinning gears.",
+      "miniVisualUpgrade": "Bits 53-56 Restored: Bright green check lights blink across the lab's spinning gears.",
+      "bitsRestored": [
+        53,
+        54,
+        55,
+        56
+      ],
       "storyIntro": "In the Clockwork Testing Lab, lightning dragon Verify shows how programmers catch bugs early with `assert` self-tests and tricky edge cases.",
       "storyOutro": "Verify's green lights flash on, opening the portal to Star-Mesh Observatory.",
       "primaryConcepts": [
@@ -2293,13 +2325,13 @@
           "choices": [
             {
               "id": "a",
-              "label": "range(1, 5) stops right before 5 (visiting 1, 2, 3, 4)",
-              "explanation": "Right! `range(start, stop)` stops one before `stop`, so you need `range(1, 6)` to include `5`."
+              "label": "sum() ignores odd numbers",
+              "explanation": "`sum()` adds every number you give it. It was `range(1, 5)` that stopped at `4`."
             },
             {
               "id": "b",
-              "label": "sum() ignores odd numbers",
-              "explanation": "`sum()` adds every number you give it. It was `range(1, 5)` that stopped at `4`."
+              "label": "range(1, 5) stops right before 5 (visiting 1, 2, 3, 4)",
+              "explanation": "Right! `range(start, stop)` stops one before `stop`, so you need `range(1, 6)` to include `5`."
             },
             {
               "id": "c",
@@ -2312,11 +2344,11 @@
               "explanation": "Python can add `5` just fine. You only need `range(1, 6)`."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "b",
           "hints": {
             "tier1_nudge": "Think about which numbers `range(start, stop)` actually counts.",
             "tier2_pattern": "`range(start, stop)` starts at `start` and stops one number before `stop`.",
-            "tier3_walkthrough": "Tap Option A (`range(1, 5) stops right before 5 (visiting 1, 2, 3, 4)`)."
+            "tier3_walkthrough": "Tap Option B (`range(1, 5) stops right before 5 (visiting 1, 2, 3, 4)`)."
           },
           "difficultyOverride": null
         },
@@ -2646,9 +2678,15 @@
         "name": "Quasar",
         "title": "Guide of the Star-Mesh",
         "element": "Starlight",
-        "rescueDialogue": "Great job! Sorting with `lambda` and checking your work with `assert` makes you a true Code-Tamer. Take Bits 49-56!"
+        "rescueDialogue": "Great job! Sorting with `lambda` and checking your work with `assert` makes you a true Code-Tamer. Take Bits 57-60!"
       },
-      "miniVisualUpgrade": "Bits 49-56 Restored: A spinning 3D star dome and bright starlight beams.",
+      "miniVisualUpgrade": "Bits 57-60 Restored: A spinning 3D star dome and bright starlight beams.",
+      "bitsRestored": [
+        57,
+        58,
+        59,
+        60
+      ],
       "storyIntro": "At the top of the castle sits Star-Mesh Observatory! Sort 3D stars by depth (`z`) with tiny one-line `lambda` rules and catch Lord Null's sneakiest bugs with `assert`.",
       "storyOutro": "Quasar aims the observatory telescope straight at Null's 64-Bit Sanctum.",
       "primaryConcepts": [
@@ -2676,13 +2714,13 @@
           "choices": [
             {
               "id": "a",
-              "label": "B",
-              "explanation": "Right! `B` has the smaller `z` (`2`), so `sorted()` puts `B` first."
+              "label": "A",
+              "explanation": "`A` has `z` equal to `9`, which is bigger than `2`, so `B` comes first."
             },
             {
               "id": "b",
-              "label": "A",
-              "explanation": "`A` has `z` equal to `9`, which is bigger than `2`, so `B` comes first."
+              "label": "B",
+              "explanation": "Right! `B` has the smaller `z` (`2`), so `sorted()` puts `B` first."
             },
             {
               "id": "c",
@@ -2695,11 +2733,11 @@
               "explanation": "This code works cleanly. `lambda` is a tiny one-line rule for `sorted()`."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "b",
           "hints": {
             "tier1_nudge": "Compare the `\"z\"` numbers of star `A` and star `B`. By default, `sorted()` puts the smallest number first.",
             "tier2_pattern": "Star `A` has `z` of `9`, and star `B` has `z` of `2`. `ordered[0][\"n\"]` gets the name of the first star in the sorted list.",
-            "tier3_walkthrough": "Tap Option A (`B`). `2` is smaller than `9`, so `B` is first at `ordered[0]`."
+            "tier3_walkthrough": "Tap Option B (`B`). `2` is smaller than `9`, so `B` is first at `ordered[0]`."
           },
           "difficultyOverride": null
         },
@@ -2739,8 +2777,8 @@
             "choices": [
               {
                 "id": "a",
-                "label": "It prints False and then Done",
-                "explanation": "`assert` doesn't print `False` and keep going. It stops the program with an `AssertionError`."
+                "label": "It raises an AssertionError and stops",
+                "explanation": "Right! Because `2 + 2 == 5` is `False`, `assert` stops right there with an `AssertionError`."
               },
               {
                 "id": "b",
@@ -2754,11 +2792,11 @@
               },
               {
                 "id": "d",
-                "label": "It raises an AssertionError and stops",
-                "explanation": "Right! Because `2 + 2 == 5` is `False`, `assert` stops right there with an `AssertionError`."
+                "label": "It prints False and then Done",
+                "explanation": "`assert` doesn't print `False` and keep going. It stops the program with an `AssertionError`."
               }
             ],
-            "correctChoiceId": "d"
+            "correctChoiceId": "a"
           }
         },
         {
@@ -3445,7 +3483,13 @@
         "element": "Crown",
         "rescueDialogue": "All 64 bits are back! You beat Lord Null across the 8-Bit, 16-Bit, 32-Bit, and 64-Bit worlds. You are the Grand Code-Tamer of Pyria!"
       },
-      "miniVisualUpgrade": "Bit 64 Restored: Grand 64-Bit Victory! A golden crown glow and sky fireworks light up all of Pyria.",
+      "miniVisualUpgrade": "Bits 61-64 Restored: Grand 64-Bit Victory! A golden crown glow and sky fireworks light up all of Pyria.",
+      "bitsRestored": [
+        61,
+        62,
+        63,
+        64
+      ],
       "storyIntro": "At the top of the 64-Bit Sanctum stands Lord Null's final fortress! Combine classes, inheritance, 3D positions, error shields, and sorting to free Aurelion.",
       "storyOutro": "Aurelion's golden roar rings across all four eras! Lord Null's Glitch Storm is over, and the 64-Bit Crown is yours!",
       "primaryConcepts": [
@@ -3478,8 +3522,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "64",
-              "explanation": "Right! `b.v` is `16` for the first bit and `48` for the second, and `16 + 48 = 64`."
+              "label": "Error",
+              "explanation": "This code is valid Python. `sum()` adds up `b.v` for every `b` in `bits`."
             },
             {
               "id": "b",
@@ -3493,15 +3537,15 @@
             },
             {
               "id": "d",
-              "label": "Error",
-              "explanation": "This code is valid Python. `sum()` adds up `b.v` for every `b` in `bits`."
+              "label": "64",
+              "explanation": "Right! `b.v` is `16` for the first bit and `48` for the second, and `16 + 48 = 64`."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Look at the `.v` value saved inside each `Bit` object in `bits`, then add them up with `sum()`.",
             "tier2_pattern": "`bits` holds `Bit(16)` and `Bit(48)`. `sum(b.v for b in bits)` adds `16` and `48`.",
-            "tier3_walkthrough": "Tap Option A (`64`). `16 + 48` equals `64`."
+            "tier3_walkthrough": "Tap Option D (`64`). `16 + 48` equals `64`."
           },
           "difficultyOverride": null
         },
@@ -3721,13 +3765,13 @@
           "choices": [
             {
               "id": "a",
-              "label": "64",
-              "explanation": "Right! `2 ** 6` means multiplying `2` by itself six times, which equals `64`."
+              "label": "32",
+              "explanation": "`32` is `2 ** 5`, one power smaller."
             },
             {
               "id": "b",
-              "label": "32",
-              "explanation": "`32` is `2 ** 5`, one power smaller."
+              "label": "64",
+              "explanation": "Right! `2 ** 6` means multiplying `2` by itself six times, which equals `64`."
             },
             {
               "id": "c",
@@ -3740,11 +3784,11 @@
               "explanation": "Remember: `**` raises to a power, it does not multiply `2 * 6`."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "b",
           "hints": {
             "tier1_nudge": "`**` means multiplying `2` by itself `6` times.",
             "tier2_pattern": "Count by doubling: 2, 4, 8, 16, 32, ... one more double gives the 6th power.",
-            "tier3_walkthrough": "Tap Option A (`64`). Multiplying `2` by itself 6 times gives `64`."
+            "tier3_walkthrough": "Tap Option B (`64`). Multiplying `2` by itself 6 times gives `64`."
           },
           "difficultyOverride": null,
           "isBonus": true,

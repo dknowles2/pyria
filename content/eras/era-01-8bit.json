@@ -17,6 +17,9 @@
         "rescueDialogue": "Thank you, Code-Tamer! My pixel wings are buzzing again! Here, take the First Bit and watch the grass come alive!"
       },
       "miniVisualUpgrade": "Bit 1 Restored: Swaying meadow grass and bright fireflies appear.",
+      "bitsRestored": [
+        1
+      ],
       "storyIntro": "Lord Null has drained Pyria down to flat 8-bit pixels! In Whispering Meadow, tiny lightning dragon Spark is trapped in a locked cage. Pip nudges your spellbook: time to cast your first Python commands.",
       "storyOutro": "With a happy crackle, Spark bursts free and restores Bit 1! The meadow grass begins to sway in the breeze, and Bram waves from his Workshop.",
       "primaryConcepts": [
@@ -707,6 +710,9 @@
         "rescueDialogue": "You solved the ruins without breaking a single tile! Take Bit 2 and feel the ground gain depth!"
       },
       "miniVisualUpgrade": "Bit 2 Restored: Shaded cliff edges, cracked ruin bricks, and floating dust pixels.",
+      "bitsRestored": [
+        2
+      ],
       "storyIntro": "Beyond the meadow lie the Mossy Ruins, where stone dragon Pebble sleeps under a heavy archway. Elder Ada shows you a Python superpower: variables! They are labeled boxes that store numbers and words so you can reuse them, update them, and do math with them.",
       "storyOutro": "Pebble stretches his stony wings and restores Bit 2! The flat walls of Pyria gain sharp shadows and mossy stone.",
       "primaryConcepts": [
@@ -1776,6 +1782,9 @@
         "rescueDialogue": "You stood strong against the magma locks! Take Bit 3 and let the caverns glow with warm firelight!"
       },
       "miniVisualUpgrade": "Bit 3 Restored: Warm glowing torchlight and rising ember pixels.",
+      "bitsRestored": [
+        3
+      ],
       "storyIntro": "Deep beneath the ruins glows Cinder Cavern. Flame dragon Emberwing is chained above a bubbling lava pool. Only `True`/`False` logic and `if` statements can cool the locks.",
       "storyOutro": "Emberwing soars upward, filling the cavern with golden firelight and restoring Bit 3! The lava glows with bright animated colors.",
       "primaryConcepts": [
@@ -2688,6 +2697,9 @@
         "rescueDialogue": "Cool work, Code-Tamer! You picked the exact right branch. Take Bit 4 and let the frost crystals sparkle!"
       },
       "miniVisualUpgrade": "Bit 4 Restored: Falling pixel snowflakes and icy tile shine.",
+      "bitsRestored": [
+        4
+      ],
       "storyIntro": "An icy canyon chills the northern edge of the 8-Bit Flatlands. Ice dragon Glacier needs you to master `<=`, `>=`, and `if`, `elif`, and `else` so you can pick the right path every time!",
       "storyOutro": "Glacier glides out of the crystal vault and restores Bit 4! Soft pixel snow drifts across the hollow.",
       "primaryConcepts": [
@@ -3683,6 +3695,9 @@
         "rescueDialogue": "You untangled the forest echoes cleanly! Take Bit 5 and hear the woods sing again!"
       },
       "miniVisualUpgrade": "Bit 5 Restored: Layered treetop shadows and floating leaf sprites.",
+      "bitsRestored": [
+        5
+      ],
       "storyIntro": "In Echo Woods, the old trees only open their paths when the right checks line up. Forest dragon Bramble needs you to master `and`, `or`, and `not` so the woods can hear you clearly.",
       "storyOutro": "Bramble leaps through the pixel treetops and restores Bit 5! Sunlight shines across the forest floor.",
       "primaryConcepts": [
@@ -4617,6 +4632,9 @@
         "rescueDialogue": "Your air math kept us both afloat! Take Bit 6 and watch the waters ripple!"
       },
       "miniVisualUpgrade": "Bit 6 Restored: Animated water tiles and rising bubble pixels.",
+      "bitsRestored": [
+        6
+      ],
       "storyIntro": "Flooded halls lie beneath Echo Woods. Water dragon Mire is trapped inside an underwater bell-chamber where math and multi-branch logic control the air valves.",
       "storyOutro": "Mire surges up in a fountain of pixel bubbles and restores Bit 6! Every pond and stream in Pyria now sparkles.",
       "primaryConcepts": [
@@ -5575,6 +5593,9 @@
         "rescueDialogue": "Loops make you unstoppable, Code-Tamer! Take Bit 7 and watch the skies above Pyria clear!"
       },
       "miniVisualUpgrade": "Bit 7 Restored: Drifting pixel clouds and wind-streak trails.",
+      "bitsRestored": [
+        7
+      ],
       "storyIntro": "Atop the jagged Obsidian Keep, wind dragon Gale is bound by five spinning storm turbines. Writing the same command again and again is too slow: time for Python `for` loops!",
       "storyOutro": "Gale sends a happy tailwind across the sky and restores Bit 7! Real Python error messages now appear alongside Pip's hints so you can fix bugs like a pro.",
       "primaryConcepts": [
@@ -6355,6 +6376,9 @@
         "rescueDialogue": "All eight Bits are whole! Hold tight, Code-Tamer: Pyria is upgrading into the 16-Bit Era!"
       },
       "miniVisualUpgrade": "Bit 8 Restored: Era Upgrade! The whole world flashes with starlight and upgrades from 8-Bit pixels to bright 16-Bit pixel art!",
+      "bitsRestored": [
+        8
+      ],
       "storyIntro": "Lord Null waits inside his floating Pixel Citadel, holding the eighth dragon Nova behind an 8-Bit Barrier. Combine variables, math, `if` statements, and loops to break it!",
       "storyOutro": "Nova's starlight unites all eight rescued dragons! Lord Null retreats across the sea as Pyria blooms into 16-Bit color. Welcome to the Sunken Isles!",
       "primaryConcepts": [

@@ -372,6 +372,15 @@
         "miniVisualUpgrade": {
           "type": "string"
         },
+        "bitsRestored": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "description": "The Bits this realm restores, shown to the player on rescue. Stated per realm because it cannot be derived from the realm's position: the 8-bit era restores one Bit per realm, the 32-bit era two, the 64-bit era four or eight, and the 16-bit era's Act III and IV realms restore none (an empty list)."
+        },
         "storyIntro": {
           "type": "string"
         },

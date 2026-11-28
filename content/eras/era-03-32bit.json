@@ -14,11 +14,15 @@
         "name": "Terracrest",
         "title": "Builder of Stone Steps",
         "element": "Earth",
-        "rescueDialogue": "Great work! You learned how (x, y, z) coordinates work. Take Bit 17 and watch the stone terraces rise!"
+        "rescueDialogue": "Great work! You learned how (x, y, z) coordinates work. Take Bits 17 and 18 and watch the stone terraces rise!"
       },
-      "miniVisualUpgrade": "Bits 17-20 Restored: Tall stone cliffs and flowing 3D waterfalls.",
+      "miniVisualUpgrade": "Bits 17-18 Restored: Tall stone cliffs and flowing 3D waterfalls.",
+      "bitsRestored": [
+        17,
+        18
+      ],
       "storyIntro": "Pyria shifts into a bright 3D block world! Now every spot on the map has a height `z` along with `(x, y)`. Welcome to Blockstone Highlands!",
-      "storyOutro": "Terracrest lifts the stone drawbridge, opening the sky road to Sky-Forge Foundry!",
+      "storyOutro": "Terracrest lifts the stone drawbridge, opening the climb up to Stepstone Ridge!",
       "primaryConcepts": [
         "tuples",
         "coords_3d"
@@ -114,6 +118,54 @@
           ]
         },
         {
+          "id": "trial-32-01-02b",
+          "trialType": "code",
+          "title": "Split a Spot Into Three Boxes",
+          "storyPrompt": "A spot in Blockstone Highlands is stored as one locked group of three numbers. Python can split that group into three named boxes in a single line: `x, y, z = spot`.",
+          "objective": "Split `spot` into the variables `x`, `y` and `z`, then print `x`, `y` and `z` on one line.",
+          "concepts": [
+            "tuples",
+            "coords_3d"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "spot = (6, 2, 9)\nx, y, z = ???\nprint(x, y, z)\n",
+            "standard": "spot = (6, 2, 9)\n",
+            "challenge": ""
+          },
+          "referenceSolution": "spot = (6, 2, 9)\nx, y, z = spot\nprint(x, y, z)\n",
+          "testCode": "assert x == 6 and y == 2 and z == 9, f'Got x={x}, y={y}, z={z}'\nassert OUTPUT.strip() == '6 2 9', f\"Expected '6 2 9', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip lines up three empty boxes: 'Put three names on the left of the `=` and the locked group on the right.'",
+            "tier2_pattern": "<first>, <second>, <third> = <group>\nprint(<first>, <second>, <third>)",
+            "tier3_walkthrough": "Add:\nx, y, z = spot\nprint(x, y, z)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "tuple",
+            "assign",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "spot": [
+                  1,
+                  4,
+                  7
+                ]
+              },
+              "expectOutput": "1 4 7",
+              "expectVars": {
+                "x": 1,
+                "y": 4,
+                "z": 7
+              }
+            }
+          ]
+        },
+        {
           "id": "trial-32-01-03",
           "trialType": "code",
           "title": "Climb One Terrace Higher",
@@ -156,114 +208,45 @@
           ]
         },
         {
-          "id": "trial-32-01-03b",
+          "id": "trial-32-01-05b",
           "trialType": "code",
-          "title": "Print Position and Height With enumerate()",
-          "storyPrompt": "Before finding the tallest cliff, try `enumerate()` on its own. It pairs each item in a list with its position number starting at `0`, so `for idx, h in enumerate(heights):` gives you both at once.",
-          "objective": "Loop over `heights` with `enumerate()` to unpack `idx` and `h`, and print `idx` and `h` on each turn.",
+          "title": "Build a Spot and Read Its Height",
+          "storyPrompt": "Terracrest needs a new marker stone. Build a locked group of three numbers from `x`, `y` and `height`, then read the third number back out with position `2`.",
+          "objective": "Create the variable `spot` holding `x`, `y` and `height` as a locked group, then print the number at position `2` of `spot`.",
           "concepts": [
             "tuples",
-            "coords_3d",
-            "for_loops"
-          ],
-          "shardReward": 60,
-          "unlockId": null,
-          "starterCode": {
-            "explorer": "heights = [4, 9]\nfor idx, h in enumerate(???):\n    print(idx, h)\n",
-            "standard": "heights = [4, 9]\n",
-            "challenge": ""
-          },
-          "referenceSolution": "heights = [4, 9]\nfor idx, h in enumerate(heights):\n    print(idx, h)\n",
-          "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['0 4', '1 9'], f'Got {lines!r}'\n",
-          "hints": {
-            "tier1_nudge": "Pip counts as he walks: '`enumerate(...)` gives you two things on each turn, so put two variable names in the `for` line.'",
-            "tier2_pattern": "for <index>, <value> in enumerate(<list>):\n    print(<index>, <value>)",
-            "tier3_walkthrough": "Add:\nfor idx, h in enumerate(heights):\n    print(idx, h)"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "for",
-            "call:enumerate",
-            "call:print"
-          ]
-        },
-        {
-          "id": "trial-32-01-04",
-          "trialType": "code",
-          "title": "Find the Tallest Terrace With enumerate()",
-          "storyPrompt": "Now put `enumerate()` to work on the highland cliffs! As your loop checks each `(idx, h)` pair, keep track of the tallest height in `best_h` and its position in `best_idx`.",
-          "objective": "Loop over `heights` with `enumerate()` unpacking `idx` and `h`. If `h` is greater than `best_h`, update `best_h` to `h` and `best_idx` to `idx`. After the loop, print `best_idx`.",
-          "concepts": [
-            "tuples",
-            "coords_3d",
-            "for_loops"
+            "coords_3d"
           ],
           "shardReward": 130,
           "unlockId": null,
           "starterCode": {
-            "explorer": "heights = [4, 9, 6]\nbest_idx = 0\nbest_h = 0\nfor idx, h in enumerate(___):\n    if h > best_h:\n        best_h = h\n        best_idx = ___\nprint(best_idx)\n",
-            "standard": "heights = [4, 9, 6]\nbest_idx = 0\nbest_h = 0\n# Use enumerate(heights) with tuple unpacking to find the index of the tallest terrace\n",
-            "challenge": "heights = [4, 9, 6]\nbest_idx = 0\nbest_h = 0\n"
+            "explorer": "x = 3\ny = 8\nheight = 12\nspot = (x, y, ???)\nprint(spot[2])\n",
+            "standard": "x = 3\ny = 8\nheight = 12\n",
+            "challenge": ""
           },
-          "referenceSolution": "heights = [4, 9, 6]\nbest_idx = 0\nbest_h = 0\nfor idx, h in enumerate(heights):\n    if h > best_h:\n        best_h = h\n        best_idx = idx\nprint(best_idx)\n",
-          "testCode": "exp = heights.index(max(heights))\nassert best_idx == exp and OUTPUT.strip() == str(exp)",
+          "referenceSolution": "x = 3\ny = 8\nheight = 12\nspot = (x, y, height)\nprint(spot[2])\n",
+          "testCode": "assert spot == (3, 8, 12), f'Expected (3, 8, 12), got {spot!r}'\nassert OUTPUT.strip() == '12', f\"Expected '12', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip tracks height and spot together: 'Unpack two names in the `for` line, and whenever you find a taller terrace, save both the new height and its position.'",
-            "tier2_pattern": "for <index>, <height> in enumerate(<list>):\n    if <height> > best_h:\n        best_h = <height>\n        best_idx = <index>\nprint(best_idx)",
-            "tier3_walkthrough": "Loop `for idx, h in enumerate(heights):`, and whenever `h > best_h`, update `best_h = h` and `best_idx = idx`, then `print(best_idx)`."
+            "tier1_nudge": "Pip stacks three numbers inside round brackets: 'Wrap the three names in `()` to lock them together, then look up one of them by position.'",
+            "tier2_pattern": "spot = (<x>, <y>, <height>)\nprint(spot[<position>])",
+            "tier3_walkthrough": "Add:\nspot = (x, y, height)\nprint(spot[2])"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "for",
-            "if",
             "tuple",
-            "call:enumerate"
+            "subscript",
+            "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "heights": [
-                  2,
-                  3,
-                  12,
-                  5
-                ]
+                "x": 1,
+                "y": 2,
+                "height": 30
               },
-              "expectOutput": "2",
-              "expectVars": {
-                "best_idx": 2
-              }
+              "expectOutput": "30"
             }
-          ],
-          "introChoice": {
-            "title": "Position and Item Together With enumerate()",
-            "prompt": "`enumerate(my_list)` pairs every item with its position number `(idx, item)`. Writing `for idx, h in enumerate(heights):` gives you both the position and the value in one loop.",
-            "question": "In `heights = [4, 9, 6]`, which `(idx, h)` pair has the highest `h`?",
-            "codeSnippet": "heights = [4, 9, 6]\nfor idx, h in enumerate(heights):\n    print(idx, h)",
-            "choices": [
-              {
-                "id": "a",
-                "label": "idx = 2, h = 9",
-                "explanation": "Remember `enumerate()` starts counting positions at `0`! So `4` is at `0`, `9` is at `1`, and `6` is at `2`."
-              },
-              {
-                "id": "b",
-                "label": "idx = 1, h = 9",
-                "explanation": "Nice! `enumerate([4, 9, 6])` gives `(0, 4)`, `(1, 9)`, and `(2, 6)`, so `9` is at position `1`."
-              },
-              {
-                "id": "c",
-                "label": "idx = 9, h = 1",
-                "explanation": "`enumerate()` always puts the position first and the item second: `(idx, h)`."
-              },
-              {
-                "id": "d",
-                "label": "idx = 0, h = 4",
-                "explanation": "`(0, 4)` is the first pair, but `9` at position `1` is taller."
-              }
-            ],
-            "correctChoiceId": "b"
-          }
+          ]
         },
         {
           "id": "trial-32-01-05",
@@ -326,13 +309,13 @@
             "choices": [
               {
                 "id": "a",
-                "label": "4 then 9",
-                "explanation": "Right! On turn 1, `z` is `4`. On turn 2, `z` is `9`."
+                "label": "1 then 3",
+                "explanation": "Those are the `x` values! The loop prints `z`, the third number of each tuple."
               },
               {
                 "id": "b",
-                "label": "1 then 3",
-                "explanation": "Those are the `x` values! The loop prints `z`, the third number of each tuple."
+                "label": "4 then 9",
+                "explanation": "Right! On turn 1, `z` is `4`. On turn 2, `z` is `9`."
               },
               {
                 "id": "c",
@@ -345,7 +328,7 @@
                 "explanation": "The loop prints each `z` on its own line (`4`, then `9`) instead of adding them together."
               }
             ],
-            "correctChoiceId": "a"
+            "correctChoiceId": "b"
           }
         },
         {
@@ -603,120 +586,6 @@
           ]
         },
         {
-          "id": "trial-32-01-r4",
-          "trialType": "code",
-          "title": "Skill Rune: Number the Path Stones",
-          "storyPrompt": "Pip wants to number the stepping stones on the mountain path. `enumerate()` hands you each stone along with its position number, starting at `0`.",
-          "objective": "Loop over `stones` with `enumerate()`, splitting each pair into `idx` and `stone`, and print `idx` and `stone` on each turn.",
-          "concepts": [
-            "tuples",
-            "for_loops"
-          ],
-          "shardReward": 60,
-          "unlockId": null,
-          "skillRuneFor": "trial-32-01-03b",
-          "starterCode": {
-            "explorer": "stones = [\"moss\", \"rock\", \"sand\"]\nfor idx, stone in ???(stones):\n    print(idx, stone)\n",
-            "standard": "stones = [\"moss\", \"rock\", \"sand\"]\n",
-            "challenge": ""
-          },
-          "referenceSolution": "stones = [\"moss\", \"rock\", \"sand\"]\nfor idx, stone in enumerate(stones):\n    print(idx, stone)\n",
-          "testCode": "_lines = [l.strip() for l in OUTPUT.strip().splitlines() if l.strip()]\nassert _lines == ['0 moss', '1 rock', '2 sand'], f\"Expected ['0 moss', '1 rock', '2 sand'], got {_lines!r}\"\n",
-          "hints": {
-            "tier1_nudge": "Pip lines up the stones: 'Wrap `stones` in `enumerate(...)` in the `for` line, and give the loop two names: one for the position and one for the stone.'",
-            "tier2_pattern": "for <idx>, <stone> in enumerate(<list>):\n    print(<idx>, <stone>)",
-            "tier3_walkthrough": "Write:\nfor idx, stone in enumerate(stones):\n    print(idx, stone)"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "for",
-            "call:enumerate",
-            "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "stones": [
-                  "ice"
-                ]
-              },
-              "expectOutput": "0 ice"
-            },
-            {
-              "overrides": {
-                "stones": [
-                  "clay",
-                  "mud"
-                ]
-              },
-              "expectOutput": "0 clay\n1 mud"
-            }
-          ]
-        },
-        {
-          "id": "trial-32-01-r5",
-          "trialType": "code",
-          "title": "Skill Rune: Find the Lowest Landing",
-          "storyPrompt": "Terracrest needs a low, soft spot to land. Use `enumerate()` to check each height in `drops`, and remember the lowest one and where it is.",
-          "objective": "Loop over `drops` with `enumerate()`, splitting each pair into `idx` and `h`. If `h` is less than `low_h`, update `low_h` to `h` and `low_idx` to `idx`. After the loop, print `low_idx`.",
-          "concepts": [
-            "tuples",
-            "for_loops",
-            "conditionals_if"
-          ],
-          "shardReward": 60,
-          "unlockId": null,
-          "skillRuneFor": "trial-32-01-04",
-          "starterCode": {
-            "explorer": "drops = [7, 3, 5]\nlow_idx = 0\nlow_h = 99\nfor idx, h in enumerate(drops):\n    if h ??? low_h:\n        low_h = h\n        low_idx = idx\nprint(low_idx)\n",
-            "standard": "drops = [7, 3, 5]\nlow_idx = 0\nlow_h = 99\n",
-            "challenge": ""
-          },
-          "referenceSolution": "drops = [7, 3, 5]\nlow_idx = 0\nlow_h = 99\nfor idx, h in enumerate(drops):\n    if h < low_h:\n        low_h = h\n        low_idx = idx\nprint(low_idx)\n",
-          "testCode": "assert low_h == 3, f'low_h should end as 3, got {low_h!r}'\nassert low_idx == 1, f'low_idx should end as 1, got {low_idx!r}'\n_exp = '1'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
-          "hints": {
-            "tier1_nudge": "Pip checks each landing: 'Inside the loop, use `<` to see if this height is lower than the lowest one so far. If it is, save both the height and its position.'",
-            "tier2_pattern": "for idx, h in enumerate(drops):\n    if h < <lowest_so_far>:\n        low_h = <height>\n        low_idx = <position>\nprint(low_idx)",
-            "tier3_walkthrough": "Write:\nfor idx, h in enumerate(drops):\n    if h < low_h:\n        low_h = h\n        low_idx = idx\nprint(low_idx)"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "for",
-            "if",
-            "call:enumerate"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "drops": [
-                  9,
-                  8,
-                  2,
-                  4
-                ]
-              },
-              "expectOutput": "2",
-              "expectVars": {
-                "low_idx": 2,
-                "low_h": 2
-              }
-            },
-            {
-              "overrides": {
-                "drops": [
-                  1,
-                  6
-                ]
-              },
-              "expectOutput": "0",
-              "expectVars": {
-                "low_idx": 0,
-                "low_h": 1
-              }
-            }
-          ]
-        },
-        {
           "id": "trial-32-01-r6",
           "trialType": "code",
           "title": "Skill Rune: Count the Tall Cliffs",
@@ -792,6 +661,94 @@
               }
             }
           ]
+        },
+        {
+          "id": "trial-32-01-r7",
+          "trialType": "code",
+          "title": "Skill Rune: Split the Lookout Spot",
+          "storyPrompt": "A lookout stone high on the cliff holds its spot as one locked group of three numbers. Split it into three named boxes, the same way you did at the camp.",
+          "objective": "Split `lookout` into the variables `x`, `y` and `z`, then print `z`.",
+          "concepts": [
+            "tuples",
+            "coords_3d"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-01-02b",
+          "starterCode": {
+            "explorer": "lookout = (4, 7, 11)\n???, ???, ??? = lookout\nprint(z)\n",
+            "standard": "lookout = (4, 7, 11)\n",
+            "challenge": ""
+          },
+          "referenceSolution": "lookout = (4, 7, 11)\nx, y, z = lookout\nprint(z)\n",
+          "testCode": "assert (x, y, z) == (4, 7, 11), 'Split `lookout` into x, y and z, in that order.'\nassert OUTPUT.strip() == '11', f\"Expected '11', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip points at the three numbers: 'Three names on the left of the `=`, the locked group on the right. The last name catches the height.'",
+            "tier2_pattern": "<first>, <second>, <third> = lookout\nprint(<third>)",
+            "tier3_walkthrough": "Write:\nx, y, z = lookout\nprint(z)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "tuple",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "lookout": [
+                  2,
+                  3,
+                  5
+                ]
+              },
+              "expectOutput": "5",
+              "expectVars": {
+                "z": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-01-r8",
+          "trialType": "code",
+          "title": "Skill Rune: Mark the East Ridge",
+          "storyPrompt": "Terracrest wants a marker stone on the east ridge. Build its spot from three numbers you already have, then read the height back out.",
+          "objective": "Create the variable `marker` holding `east`, `north` and `high` as a locked group, then print the number at position `2` of `marker`.",
+          "concepts": [
+            "tuples",
+            "coords_3d"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-01-05b",
+          "starterCode": {
+            "explorer": "east = 9\nnorth = 4\nhigh = 15\nmarker = (east, north, ???)\nprint(marker[2])\n",
+            "standard": "east = 9\nnorth = 4\nhigh = 15\n",
+            "challenge": ""
+          },
+          "referenceSolution": "east = 9\nnorth = 4\nhigh = 15\nmarker = (east, north, high)\nprint(marker[2])\n",
+          "testCode": "assert marker == (9, 4, 15), f'Expected (9, 4, 15), got {marker!r}'\nassert OUTPUT.strip() == '15', f\"Expected '15', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip stacks the three numbers: 'Round brackets lock them together, then square brackets read one back by position.'",
+            "tier2_pattern": "marker = (<east>, <north>, <high>)\nprint(marker[<position>])",
+            "tier3_walkthrough": "Write:\nmarker = (east, north, high)\nprint(marker[2])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "tuple",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "east": 1,
+                "north": 2,
+                "high": 40
+              },
+              "expectOutput": "40"
+            }
+          ]
         }
       ],
       "cutscenes": {
@@ -825,7 +782,7 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "shatter",
-            "text": "No way! Outcoded in Blockstone Highlands? Wait until you reach Sky-Forge Foundry, {heroName}!"
+            "text": "No way! Outcoded in Blockstone Highlands? Wait until you reach Stepstone Ridge, {heroName}!"
           },
           {
             "speaker": "Terracrest",
@@ -839,24 +796,830 @@
             "spriteKey": "pip",
             "side": "left",
             "vfx": "celebrate",
-            "text": "Yes! Terracrest is free! Head through the portal to Sky-Forge Foundry!"
+            "text": "Yes! Terracrest is free! Head through the portal to Stepstone Ridge!"
           }
         ]
       },
       "skillRunesRequired": 2
     },
     {
-      "id": "realm-32-02-foundry",
+      "id": "realm-32-07-stepstone",
       "number": 2,
+      "name": "Stepstone Ridge",
+      "dragon": {
+        "id": "dragon-tally",
+        "name": "Tally",
+        "title": "Keeper of Step Numbers",
+        "element": "Sand",
+        "rescueDialogue": "Great climbing! Now you can walk a list and know where you are at the same time. Take Bits 19 and 20 and watch the ridge light up!"
+      },
+      "miniVisualUpgrade": "Bits 19-20 Restored: Numbered stone steps glow one by one up the ridge.",
+      "bitsRestored": [
+        19,
+        20
+      ],
+      "storyIntro": "Above the Blockstone cliffs climbs the Stepstone Ridge! Dragon Tally counts every stone as she goes. Here you learn `enumerate()`, which walks a list and hands you each item together with its position number.",
+      "storyOutro": "Tally reaches the top step and points the way across to Sky-Forge Foundry!",
+      "primaryConcepts": [
+        "tuples",
+        "for_loops"
+      ],
+      "difficultyOverride": {
+        "mode": "standard",
+        "showRawTracebacks": true
+      },
+      "trials": [
+        {
+          "id": "trial-32-07-01",
+          "trialType": "multiple_choice",
+          "title": "Walking a List With Its Position Numbers",
+          "storyPrompt": "Tally the step dragon counts every stone as she climbs. `enumerate(...)` hands you two things on each turn of the loop: the position number, starting at `0`, and the item itself.",
+          "objective": "Predict what the loop prints for a list of three steps.",
+          "concepts": [
+            "tuples",
+            "for_loops"
+          ],
+          "shardReward": 115,
+          "unlockId": null,
+          "codeSnippet": "steps = [\"stone\", \"moss\", \"crack\"]\nfor pos, name in enumerate(steps):\n    print(pos, name)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "stone moss crack",
+              "explanation": "That is what printing only `name` would give. The loop prints `pos` first on every line."
+            },
+            {
+              "id": "b",
+              "label": "0 1 2",
+              "explanation": "That is what printing only `pos` would give. Each line prints the number and the step."
+            },
+            {
+              "id": "c",
+              "label": "1 stone / 2 moss / 3 crack",
+              "explanation": "Close! `enumerate(...)` starts counting at `0`, not `1`."
+            },
+            {
+              "id": "d",
+              "label": "0 stone / 1 moss / 2 crack",
+              "explanation": "Spot on! The count starts at `0`, and each line prints the position and then the step."
+            }
+          ],
+          "correctChoiceId": "d",
+          "hints": {
+            "tier1_nudge": "Pip climbs beside you: 'Two names in the `for` line means two things print on every turn. Where does Python start counting?'",
+            "tier2_pattern": "`enumerate(...)` pairs the first item with `0`, the second with `1`, and so on. Each loop turn prints the number and then the step.",
+            "tier3_walkthrough": "Tap Option D (`0 stone / 1 moss / 2 crack`): counting starts at `0`, so the three lines are `0 stone`, `1 moss` and `2 crack`."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-32-07-02",
+          "trialType": "fix_bug",
+          "title": "The Step Counter Prints Pairs",
+          "storyPrompt": "Tally's counter prints `(0, 'stone')` instead of a tidy number and name. The loop only gives one name to the two things `enumerate(...)` hands over.",
+          "objective": "Fix the loop so it prints the position number and the step name on each line.",
+          "concepts": [
+            "tuples",
+            "for_loops"
+          ],
+          "shardReward": 120,
+          "unlockId": null,
+          "bugSummary": "The `for` line has one name where it needs two, so the whole pair lands in `step` and prints with brackets.",
+          "starterCode": {
+            "explorer": "steps = [\"stone\", \"moss\"]\nfor step in enumerate(steps):\n    print(step)\n",
+            "standard": "steps = [\"stone\", \"moss\"]\nfor step in enumerate(steps):\n    print(step)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nsteps = [\"stone\", \"moss\"]\nfor step in enumerate(steps):\n    print(step)\n"
+          },
+          "referenceSolution": "steps = [\"stone\", \"moss\"]\nfor pos, step in enumerate(steps):\n    print(pos, step)\n",
+          "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['0 stone', '1 moss'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip points at the `for` line: '`enumerate(...)` gives two things on each turn. Right now only one name is there to catch them.'",
+            "tier2_pattern": "for <position>, <item> in enumerate(<list>):\n    print(<position>, <item>)",
+            "tier3_walkthrough": "Update to:\nfor pos, step in enumerate(steps):\n    print(pos, step)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:enumerate",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "steps": [
+                  "ledge"
+                ]
+              },
+              "expectOutput": "0 ledge"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-01-03b",
+          "trialType": "code",
+          "title": "Print Position and Height With enumerate()",
+          "storyPrompt": "Before finding the tallest cliff, try `enumerate()` on its own. It pairs each item in a list with its position number starting at `0`, so `for idx, h in enumerate(heights):` gives you both at once.",
+          "objective": "Loop over `heights` with `enumerate()` to unpack `idx` and `h`, and print `idx` and `h` on each turn.",
+          "concepts": [
+            "tuples",
+            "coords_3d",
+            "for_loops"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "heights = [4, 9]\nfor idx, h in enumerate(???):\n    print(idx, h)\n",
+            "standard": "heights = [4, 9]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "heights = [4, 9]\nfor idx, h in enumerate(heights):\n    print(idx, h)\n",
+          "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['0 4', '1 9'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip counts as he walks: '`enumerate(...)` gives you two things on each turn, so put two variable names in the `for` line.'",
+            "tier2_pattern": "for <index>, <value> in enumerate(<list>):\n    print(<index>, <value>)",
+            "tier3_walkthrough": "Add:\nfor idx, h in enumerate(heights):\n    print(idx, h)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:enumerate",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-32-07-03",
+          "trialType": "code",
+          "title": "Number Every Step on the Ridge",
+          "storyPrompt": "Climbers read the ridge from step 1, not step 0. Add `1` to the position number so the list reads the way a person counts.",
+          "objective": "Loop over `steps` with `enumerate()` and print one line per step reading the step number starting at `1`, then a dot, then the step name.",
+          "concepts": [
+            "tuples",
+            "for_loops",
+            "f_strings"
+          ],
+          "shardReward": 125,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "steps = [\"stone\", \"moss\", \"crack\"]\nfor pos, name in enumerate(steps):\n    print(f\"{pos + ???}. {name}\")\n",
+            "standard": "steps = [\"stone\", \"moss\", \"crack\"]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "steps = [\"stone\", \"moss\", \"crack\"]\nfor pos, name in enumerate(steps):\n    print(f\"{pos + 1}. {name}\")\n",
+          "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['1. stone', '2. moss', '3. crack'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip taps the first stone: 'The count starts at `0`, but climbers start at `1`. Nudge the number up inside the text.'",
+            "tier2_pattern": "for <position>, <name> in enumerate(<list>):\n    print(f\"{<position> + <shift>}. {<name>}\")",
+            "tier3_walkthrough": "Add:\nfor pos, name in enumerate(steps):\n    print(f\"{pos + 1}. {name}\")"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:enumerate",
+            "fstring"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "steps": [
+                  "ledge",
+                  "slab"
+                ]
+              },
+              "expectOutput": "1. ledge\n2. slab"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-07-03b",
+          "trialType": "code",
+          "title": "Start the Count at 1",
+          "storyPrompt": "There is a shortcut for counting from `1`. Writing `enumerate(steps, start=1)` tells Python to begin the numbering at `1` instead of `0`.",
+          "objective": "Loop over `steps` with `enumerate()` starting the count at `1`, and print the number and the step name on each line.",
+          "concepts": [
+            "tuples",
+            "for_loops"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "steps = [\"stone\", \"moss\"]\nfor pos, name in enumerate(steps, start=???):\n    print(pos, name)\n",
+            "standard": "steps = [\"stone\", \"moss\"]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "steps = [\"stone\", \"moss\"]\nfor pos, name in enumerate(steps, start=1):\n    print(pos, name)\n",
+          "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['1 stone', '2 moss'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip holds up one claw: 'You can tell `enumerate(...)` where to begin by adding `start=` inside its brackets.'",
+            "tier2_pattern": "for <position>, <name> in enumerate(<list>, start=<first_number>):\n    print(<position>, <name>)",
+            "tier3_walkthrough": "Add:\nfor pos, name in enumerate(steps, start=1):\n    print(pos, name)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:enumerate",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "steps": [
+                  "slab",
+                  "ledge",
+                  "crack"
+                ]
+              },
+              "expectOutput": "1 slab\n2 ledge\n3 crack"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-01-04",
+          "trialType": "code",
+          "title": "Find the Tallest Terrace With enumerate()",
+          "storyPrompt": "Now put `enumerate()` to work on the highland cliffs! As your loop checks each `(idx, h)` pair, keep track of the tallest height in `best_h` and its position in `best_idx`.",
+          "objective": "Loop over `heights` with `enumerate()` unpacking `idx` and `h`. If `h` is greater than `best_h`, update `best_h` to `h` and `best_idx` to `idx`. After the loop, print `best_idx`.",
+          "concepts": [
+            "tuples",
+            "coords_3d",
+            "for_loops"
+          ],
+          "shardReward": 130,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "heights = [4, 9, 6]\nbest_idx = 0\nbest_h = 0\nfor idx, h in enumerate(___):\n    if h > best_h:\n        best_h = h\n        best_idx = ___\nprint(best_idx)\n",
+            "standard": "heights = [4, 9, 6]\nbest_idx = 0\nbest_h = 0\n# Use enumerate(heights) with tuple unpacking to find the index of the tallest terrace\n",
+            "challenge": "heights = [4, 9, 6]\nbest_idx = 0\nbest_h = 0\n"
+          },
+          "referenceSolution": "heights = [4, 9, 6]\nbest_idx = 0\nbest_h = 0\nfor idx, h in enumerate(heights):\n    if h > best_h:\n        best_h = h\n        best_idx = idx\nprint(best_idx)\n",
+          "testCode": "exp = heights.index(max(heights))\nassert best_idx == exp and OUTPUT.strip() == str(exp)",
+          "hints": {
+            "tier1_nudge": "Pip tracks height and spot together: 'Unpack two names in the `for` line, and whenever you find a taller terrace, save both the new height and its position.'",
+            "tier2_pattern": "for <index>, <height> in enumerate(<list>):\n    if <height> > best_h:\n        best_h = <height>\n        best_idx = <index>\nprint(best_idx)",
+            "tier3_walkthrough": "Loop `for idx, h in enumerate(heights):`, and whenever `h > best_h`, update `best_h = h` and `best_idx = idx`, then `print(best_idx)`."
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "if",
+            "tuple",
+            "call:enumerate"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "heights": [
+                  2,
+                  3,
+                  12,
+                  5
+                ]
+              },
+              "expectOutput": "2",
+              "expectVars": {
+                "best_idx": 2
+              }
+            }
+          ],
+          "introChoice": {
+            "title": "Position and Item Together With enumerate()",
+            "prompt": "`enumerate(my_list)` pairs every item with its position number `(idx, item)`. Writing `for idx, h in enumerate(heights):` gives you both the position and the value in one loop.",
+            "question": "In `heights = [4, 9, 6]`, which `(idx, h)` pair has the highest `h`?",
+            "codeSnippet": "heights = [4, 9, 6]\nfor idx, h in enumerate(heights):\n    print(idx, h)",
+            "choices": [
+              {
+                "id": "a",
+                "label": "idx = 2, h = 9",
+                "explanation": "Remember `enumerate()` starts counting positions at `0`! So `4` is at `0`, `9` is at `1`, and `6` is at `2`."
+              },
+              {
+                "id": "b",
+                "label": "idx = 1, h = 9",
+                "explanation": "Nice! `enumerate([4, 9, 6])` gives `(0, 4)`, `(1, 9)`, and `(2, 6)`, so `9` is at position `1`."
+              },
+              {
+                "id": "c",
+                "label": "idx = 9, h = 1",
+                "explanation": "`enumerate()` always puts the position first and the item second: `(idx, h)`."
+              },
+              {
+                "id": "d",
+                "label": "idx = 0, h = 4",
+                "explanation": "`(0, 4)` is the first pair, but `9` at position `1` is taller."
+              }
+            ],
+            "correctChoiceId": "b"
+          }
+        },
+        {
+          "id": "trial-32-07-04",
+          "trialType": "code",
+          "title": "Find Which Step Is Loose",
+          "storyPrompt": "One stone on the ridge wobbles. Walk the list with `enumerate()` and remember the position number of the step that reads `\"loose\"`.",
+          "objective": "Loop over `steps` with `enumerate()` and store the position number of the step equal to `\"loose\"` in the variable `loose_at`, then print `loose_at`.",
+          "concepts": [
+            "tuples",
+            "for_loops",
+            "conditionals_if"
+          ],
+          "shardReward": 135,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "steps = [\"solid\", \"solid\", \"loose\", \"solid\"]\nloose_at = 0\nfor pos, name in enumerate(steps):\n    if name == ???:\n        loose_at = pos\nprint(loose_at)\n",
+            "standard": "steps = [\"solid\", \"solid\", \"loose\", \"solid\"]\nloose_at = 0\n",
+            "challenge": ""
+          },
+          "referenceSolution": "steps = [\"solid\", \"solid\", \"loose\", \"solid\"]\nloose_at = 0\nfor pos, name in enumerate(steps):\n    if name == \"loose\":\n        loose_at = pos\nprint(loose_at)\n",
+          "testCode": "assert loose_at == 2, f'Expected 2, got {loose_at!r}'\nassert OUTPUT.strip() == '2', f\"Expected '2', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip presses each stone in turn: 'Check the name on every turn, and when it matches, keep the position number you are holding.'",
+            "tier2_pattern": "for <position>, <name> in enumerate(<list>):\n    if <name> == \"<target>\":\n        loose_at = <position>",
+            "tier3_walkthrough": "Add:\nfor pos, name in enumerate(steps):\n    if name == \"loose\":\n        loose_at = pos\nprint(loose_at)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:enumerate",
+            "if",
+            "assign",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "steps": [
+                  "loose",
+                  "solid"
+                ]
+              },
+              "expectOutput": "0",
+              "expectVars": {
+                "loose_at": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-07-05",
+          "trialType": "code",
+          "title": "Climb Tally's Stepstone Ridge (Boss)",
+          "storyPrompt": "Lord Null jammed the top of the ridge. Add up every step height, and track the position number of the tallest step, to free Tally.",
+          "objective": "Loop over `heights` with `enumerate()`. Add every height into the variable `total`, and store the position number of the tallest height in the variable `best_at`. Print `total`, then print `best_at`.",
+          "concepts": [
+            "tuples",
+            "for_loops",
+            "conditionals_if"
+          ],
+          "shardReward": 155,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "heights = [2, 5, 3, 9, 4]\ntotal = 0\nbest_at = 0\nfor pos, h in enumerate(heights):\n    total += ???\n    if h > heights[best_at]:\n        best_at = ???\nprint(total)\nprint(best_at)\n",
+            "standard": "heights = [2, 5, 3, 9, 4]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "heights = [2, 5, 3, 9, 4]\ntotal = 0\nbest_at = 0\nfor pos, h in enumerate(heights):\n    total += h\n    if h > heights[best_at]:\n        best_at = pos\nprint(total)\nprint(best_at)\n",
+          "testCode": "assert total == 23, f'Expected total 23, got {total!r}'\nassert best_at == 3, f'Expected best_at 3, got {best_at!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['23', '3'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip counts and compares at the same time: 'One running total, and one remembered position number. Compare each height against the tallest one you have seen so far.'",
+            "tier2_pattern": "total = 0\nbest_at = 0\nfor <position>, <height> in enumerate(<list>):\n    total += <height>\n    if <height> > <list>[best_at]:\n        best_at = <position>",
+            "tier3_walkthrough": "Write:\ntotal = 0\nbest_at = 0\nfor pos, h in enumerate(heights):\n    total += h\n    if h > heights[best_at]:\n        best_at = pos\nprint(total)\nprint(best_at)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:enumerate",
+            "if",
+            "aug_assign",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "heights": [
+                  1,
+                  8,
+                  2
+                ]
+              },
+              "expectOutput": "11\n1",
+              "expectVars": {
+                "total": 11,
+                "best_at": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-07-bonus",
+          "trialType": "multiple_choice",
+          "title": "Secret Rune: Tally's Position Riddle",
+          "storyPrompt": "A hidden stone rune glows on the Stepstone Ridge. It asks about the very last position number in a list of three.",
+          "objective": "Choose the position number `enumerate()` gives to the last item of a three-item list.",
+          "concepts": [
+            "tuples",
+            "for_loops"
+          ],
+          "shardReward": 135,
+          "unlockId": null,
+          "codeSnippet": "for pos, name in enumerate([\"slab\", \"moss\", \"crack\"]):\n    print(pos, name)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "3",
+              "explanation": "Counting starts at `0`, so three items use the numbers `0`, `1` and `2`."
+            },
+            {
+              "id": "b",
+              "label": "1",
+              "explanation": "That is the position of the middle item, `\"moss\"`."
+            },
+            {
+              "id": "c",
+              "label": "2",
+              "explanation": "Spot on! The numbers run `0`, `1`, `2`, so the last of three items is `2`."
+            },
+            {
+              "id": "d",
+              "label": "0",
+              "explanation": "That is the position of the first item, `\"slab\"`."
+            }
+          ],
+          "correctChoiceId": "c",
+          "hints": {
+            "tier1_nudge": "Pip counts the stones out loud: 'Start from zero and step forward once for each item. Where do you land on the third one?'",
+            "tier2_pattern": "Three items get the numbers `0`, `1` and `2` in that order. The last number is always one less than how many items there are.",
+            "tier3_walkthrough": "Tap Option C (`2`): the three steps get `0`, `1` and `2`, so the last one is `2`."
+          },
+          "difficultyOverride": null,
+          "isBonus": true,
+          "bonusKitReward": {
+            "name": "Tally's Stepstone Crest (+1 Hint)",
+            "description": "Hidden treasure from the Stepstone Ridge!",
+            "unlockId": "bonus-trial-32-07",
+            "equipLayer": "tunic",
+            "equipKey": "slate"
+          }
+        },
+        {
+          "id": "trial-32-01-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Number the Path Stones",
+          "storyPrompt": "Pip wants to number the stepping stones on the mountain path. `enumerate()` hands you each stone along with its position number, starting at `0`.",
+          "objective": "Loop over `stones` with `enumerate()`, splitting each pair into `idx` and `stone`, and print `idx` and `stone` on each turn.",
+          "concepts": [
+            "tuples",
+            "for_loops"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-01-03b",
+          "starterCode": {
+            "explorer": "stones = [\"moss\", \"rock\", \"sand\"]\nfor idx, stone in ???(stones):\n    print(idx, stone)\n",
+            "standard": "stones = [\"moss\", \"rock\", \"sand\"]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "stones = [\"moss\", \"rock\", \"sand\"]\nfor idx, stone in enumerate(stones):\n    print(idx, stone)\n",
+          "testCode": "_lines = [l.strip() for l in OUTPUT.strip().splitlines() if l.strip()]\nassert _lines == ['0 moss', '1 rock', '2 sand'], f\"Expected ['0 moss', '1 rock', '2 sand'], got {_lines!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip lines up the stones: 'Wrap `stones` in `enumerate(...)` in the `for` line, and give the loop two names: one for the position and one for the stone.'",
+            "tier2_pattern": "for <idx>, <stone> in enumerate(<list>):\n    print(<idx>, <stone>)",
+            "tier3_walkthrough": "Write:\nfor idx, stone in enumerate(stones):\n    print(idx, stone)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:enumerate",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "stones": [
+                  "ice"
+                ]
+              },
+              "expectOutput": "0 ice"
+            },
+            {
+              "overrides": {
+                "stones": [
+                  "clay",
+                  "mud"
+                ]
+              },
+              "expectOutput": "0 clay\n1 mud"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-01-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Find the Lowest Landing",
+          "storyPrompt": "Tally needs a low, soft spot to land. Use `enumerate()` to check each height in `drops`, and remember the lowest one and where it is.",
+          "objective": "Loop over `drops` with `enumerate()`, splitting each pair into `idx` and `h`. If `h` is less than `low_h`, update `low_h` to `h` and `low_idx` to `idx`. After the loop, print `low_idx`.",
+          "concepts": [
+            "tuples",
+            "for_loops",
+            "conditionals_if"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-01-04",
+          "starterCode": {
+            "explorer": "drops = [7, 3, 5]\nlow_idx = 0\nlow_h = 99\nfor idx, h in enumerate(drops):\n    if h ??? low_h:\n        low_h = h\n        low_idx = idx\nprint(low_idx)\n",
+            "standard": "drops = [7, 3, 5]\nlow_idx = 0\nlow_h = 99\n",
+            "challenge": ""
+          },
+          "referenceSolution": "drops = [7, 3, 5]\nlow_idx = 0\nlow_h = 99\nfor idx, h in enumerate(drops):\n    if h < low_h:\n        low_h = h\n        low_idx = idx\nprint(low_idx)\n",
+          "testCode": "assert low_h == 3, f'low_h should end as 3, got {low_h!r}'\nassert low_idx == 1, f'low_idx should end as 1, got {low_idx!r}'\n_exp = '1'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip checks each landing: 'Inside the loop, use `<` to see if this height is lower than the lowest one so far. If it is, save both the height and its position.'",
+            "tier2_pattern": "for idx, h in enumerate(drops):\n    if h < <lowest_so_far>:\n        low_h = <height>\n        low_idx = <position>\nprint(low_idx)",
+            "tier3_walkthrough": "Write:\nfor idx, h in enumerate(drops):\n    if h < low_h:\n        low_h = h\n        low_idx = idx\nprint(low_idx)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "if",
+            "call:enumerate"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "drops": [
+                  9,
+                  8,
+                  2,
+                  4
+                ]
+              },
+              "expectOutput": "2",
+              "expectVars": {
+                "low_idx": 2,
+                "low_h": 2
+              }
+            },
+            {
+              "overrides": {
+                "drops": [
+                  1,
+                  6
+                ]
+              },
+              "expectOutput": "0",
+              "expectVars": {
+                "low_idx": 0,
+                "low_h": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-07-r1",
+          "trialType": "code",
+          "title": "Skill Rune: Count Tally's Tools",
+          "storyPrompt": "Tally keeps her climbing tools in a row. Walk the list and call out each tool with its position number, starting at `0`.",
+          "objective": "Loop over `tools` with `enumerate()` and print the position number and the tool name on each line.",
+          "concepts": [
+            "tuples",
+            "for_loops"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-07-01",
+          "starterCode": {
+            "explorer": "tools = [\"rope\", \"lamp\", \"pick\"]\nfor pos, name in enumerate(???):\n    print(pos, name)\n",
+            "standard": "tools = [\"rope\", \"lamp\", \"pick\"]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "tools = [\"rope\", \"lamp\", \"pick\"]\nfor pos, name in enumerate(tools):\n    print(pos, name)\n",
+          "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['0 rope', '1 lamp', '2 pick'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip taps each tool: 'Two names in the `for` line catch the number and the tool together.'",
+            "tier2_pattern": "for <position>, <name> in enumerate(<list>):\n    print(<position>, <name>)",
+            "tier3_walkthrough": "Write:\nfor pos, name in enumerate(tools):\n    print(pos, name)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:enumerate",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "tools": [
+                  "rope"
+                ]
+              },
+              "expectOutput": "0 rope"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-07-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Crate Counter Prints Pairs",
+          "storyPrompt": "The crate counter on the ridge prints `(0, 'ore')` instead of a tidy number and name. It has the same one-name problem as the step counter did.",
+          "objective": "Fix the loop so it prints the position number and the crate name on each line.",
+          "concepts": [
+            "tuples",
+            "for_loops"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-07-02",
+          "bugSummary": "The `for` line catches both values in one name, so the whole pair prints with brackets.",
+          "starterCode": {
+            "explorer": "crates = [\"ore\", \"coal\"]\nfor crate in enumerate(crates):\n    print(crate)\n",
+            "standard": "crates = [\"ore\", \"coal\"]\nfor crate in enumerate(crates):\n    print(crate)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\ncrates = [\"ore\", \"coal\"]\nfor crate in enumerate(crates):\n    print(crate)\n"
+          },
+          "referenceSolution": "crates = [\"ore\", \"coal\"]\nfor pos, crate in enumerate(crates):\n    print(pos, crate)\n",
+          "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['0 ore', '1 coal'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip counts on two claws: '`enumerate(...)` hands over two things. Give them two names.'",
+            "tier2_pattern": "for <position>, <crate> in enumerate(<list>):\n    print(<position>, <crate>)",
+            "tier3_walkthrough": "Update to:\nfor pos, crate in enumerate(crates):\n    print(pos, crate)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:enumerate",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "crates": [
+                  "slate"
+                ]
+              },
+              "expectOutput": "0 slate"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-07-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Number Tally's Jobs",
+          "storyPrompt": "Tally wrote her jobs for the day in a row, and she reads them starting at one. Number each job the way a person would count them.",
+          "objective": "Loop over `jobs` with `enumerate()` and print one line per job reading the job number starting at `1`, then a dot, then the job name.",
+          "concepts": [
+            "tuples",
+            "for_loops",
+            "f_strings"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-07-03",
+          "starterCode": {
+            "explorer": "jobs = [\"sweep\", \"mend\", \"stack\"]\nfor pos, job in enumerate(jobs):\n    print(f\"{pos + ???}. {job}\")\n",
+            "standard": "jobs = [\"sweep\", \"mend\", \"stack\"]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "jobs = [\"sweep\", \"mend\", \"stack\"]\nfor pos, job in enumerate(jobs):\n    print(f\"{pos + 1}. {job}\")\n",
+          "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['1. sweep', '2. mend', '3. stack'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip reads the list aloud: 'The count starts at `0`, so nudge it up by one inside the text.'",
+            "tier2_pattern": "for <position>, <job> in enumerate(<list>):\n    print(f\"{<position> + <shift>}. {<job>}\")",
+            "tier3_walkthrough": "Write:\nfor pos, job in enumerate(jobs):\n    print(f\"{pos + 1}. {job}\")"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:enumerate",
+            "fstring"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "jobs": [
+                  "mend",
+                  "stack"
+                ]
+              },
+              "expectOutput": "1. mend\n2. stack"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-07-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Spot the Cracked Plank",
+          "storyPrompt": "One plank on Tally's walkway is cracked. Walk the list and remember the position number of the cracked one.",
+          "objective": "Loop over `planks` with `enumerate()` and store the position number of the plank equal to `\"cracked\"` in the variable `cracked_at`, then print `cracked_at`.",
+          "concepts": [
+            "tuples",
+            "for_loops",
+            "conditionals_if"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-07-04",
+          "starterCode": {
+            "explorer": "planks = [\"good\", \"cracked\", \"good\"]\ncracked_at = 0\nfor pos, plank in enumerate(planks):\n    if plank == ???:\n        cracked_at = pos\nprint(cracked_at)\n",
+            "standard": "planks = [\"good\", \"cracked\", \"good\"]\ncracked_at = 0\n",
+            "challenge": ""
+          },
+          "referenceSolution": "planks = [\"good\", \"cracked\", \"good\"]\ncracked_at = 0\nfor pos, plank in enumerate(planks):\n    if plank == \"cracked\":\n        cracked_at = pos\nprint(cracked_at)\n",
+          "testCode": "assert cracked_at == 1, f'Expected 1, got {cracked_at!r}'\nassert OUTPUT.strip() == '1', f\"Expected '1', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip steps on each plank: 'Check the name every turn, and when it matches, keep the position number you are on.'",
+            "tier2_pattern": "for <position>, <plank> in enumerate(<list>):\n    if <plank> == \"<target>\":\n        cracked_at = <position>",
+            "tier3_walkthrough": "Write:\nfor pos, plank in enumerate(planks):\n    if plank == \"cracked\":\n        cracked_at = pos\nprint(cracked_at)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "call:enumerate",
+            "if",
+            "assign",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "planks": [
+                  "cracked",
+                  "good"
+                ]
+              },
+              "expectOutput": "0",
+              "expectVars": {
+                "cracked_at": 0
+              }
+            }
+          ]
+        }
+      ],
+      "skillRunesRequired": 2,
+      "cutscenes": {
+        "bossTrialId": "trial-32-07-05",
+        "preBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "glitch",
+            "text": "Welcome to Stepstone Ridge, {heroName}! My vault will keep Tally locked up for good!"
+          },
+          {
+            "speaker": "Tally",
+            "spriteKey": "bramble",
+            "side": "right",
+            "vfx": "vault_glow",
+            "text": "Stay sharp, {heroName}! Use what you learned in Stepstone Ridge to break Null's lock."
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "none",
+            "text": "Chirp! Ready to put your Python skills to work, {heroName}? Let's rescue Tally!"
+          }
+        ],
+        "postBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "shatter",
+            "text": "No way! Outcoded in Stepstone Ridge? Wait until you reach Sky-Forge Foundry, {heroName}!"
+          },
+          {
+            "speaker": "Tally",
+            "spriteKey": "bramble",
+            "side": "right",
+            "vfx": "bit_restore",
+            "text": "I'm free, {heroName}! Watch every step on the ridge light up with its own number!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "celebrate",
+            "text": "Yes! Tally is free! Head through the portal to Sky-Forge Foundry!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "realm-32-02-foundry",
+      "number": 3,
       "name": "Sky-Forge Foundry",
       "dragon": {
         "id": "dragon-anvilwing",
         "name": "Anvilwing",
         "title": "Smith of Floating Forges",
         "element": "Fire",
-        "rescueDialogue": "Great forging! One-line list loops build whole lists in a snap. Take Bits 21-24!"
+        "rescueDialogue": "Great forging! One-line list loops build whole lists in a snap. Take Bits 21 and 22!"
       },
-      "miniVisualUpgrade": "Bits 21-24 Restored: Floating anvil islands and glowing gold forge streams.",
+      "miniVisualUpgrade": "Bits 21-22 Restored: Floating anvil islands and glowing gold forge streams.",
+      "bitsRestored": [
+        21,
+        22
+      ],
       "storyIntro": "High above the clouds, floating stone islands hold Sky-Forge Foundry. Iron dragon Anvilwing needs your help with grid loops and one-line list builders!",
       "storyOutro": "Anvilwing hammers open the crystal chute leading down to Prism Caverns!",
       "primaryConcepts": [
@@ -1116,8 +1879,8 @@
             "choices": [
               {
                 "id": "a",
-                "label": "2",
-                "explanation": "Each of the 2 values of `x` (`0, 1`) pairs with both values of `y` (`0, 1`), giving `2 * 2` pairs."
+                "label": "4",
+                "explanation": "Spot on! `2 * 2 = 4` pairs: `[(0, 0), (0, 1), (1, 0), (1, 1)]`."
               },
               {
                 "id": "b",
@@ -1126,8 +1889,8 @@
               },
               {
                 "id": "c",
-                "label": "4",
-                "explanation": "Spot on! `2 * 2 = 4` pairs: `[(0, 0), (0, 1), (1, 0), (1, 1)]`."
+                "label": "2",
+                "explanation": "Each of the 2 values of `x` (`0, 1`) pairs with both values of `y` (`0, 1`), giving `2 * 2` pairs."
               },
               {
                 "id": "d",
@@ -1135,7 +1898,7 @@
                 "explanation": "`range(2)` has 2 numbers (`0` and `1`), so `2 * 2 = 4` pairs."
               }
             ],
-            "correctChoiceId": "c"
+            "correctChoiceId": "a"
           }
         },
         {
@@ -1757,20 +2520,23 @@
     },
     {
       "id": "realm-32-03-caverns",
-      "number": 3,
+      "number": 4,
       "name": "Prism Caverns",
       "dragon": {
         "id": "dragon-lumina",
         "name": "Lumina",
         "title": "Keeper of Crystal Light",
         "element": "Light",
-        "rescueDialogue": "Bright work! Sets and nested dictionaries light up every crystal tunnel. Take Bits 25-28!"
+        "rescueDialogue": "Bright work! Sets keep one of each colour and light up every crystal tunnel. Take Bits 23 and 24!"
       },
-      "miniVisualUpgrade": "Bits 25-28 Restored: Glowing crystal towers and bright prism bridges.",
-      "storyIntro": "Deep under the foundry sparkle the Prism Caverns! Here **sets** drop duplicate items on their own, and **nested dictionaries** map out glowing crystal caves.",
+      "miniVisualUpgrade": "Bits 23-24 Restored: Glowing crystal towers and bright prism bridges.",
+      "bitsRestored": [
+        23,
+        24
+      ],
+      "storyIntro": "Deep under the foundry sparkle the Prism Caverns! Here **sets** keep only one of each value, so repeats drop away on their own.",
       "storyOutro": "Lumina aims a bright crystal beam straight toward The Crystal Archives!",
       "primaryConcepts": [
-        "dictionaries_nested",
         "sets"
       ],
       "difficultyOverride": {
@@ -1785,17 +2551,16 @@
           "storyPrompt": "A **set** (`set(...)` or `{1, 2, 3}`) is a bag of items that only keeps unique values. Any repeats vanish on their own! Unlike a dictionary (`{key: value}`), a set holds single items with no `:` colons.",
           "objective": "Predict what `print(len(unique))` displays after `set()` is used on `[\"red\", \"blue\", \"red\"]`.",
           "concepts": [
-            "dictionaries_nested",
             "sets"
           ],
-          "shardReward": 130,
+          "shardReward": 125,
           "unlockId": null,
           "codeSnippet": "gems = [\"red\", \"blue\", \"red\"]\nunique = set(gems)\nprint(len(unique))",
           "choices": [
             {
               "id": "a",
-              "label": "2",
-              "explanation": "Crystal clear! The extra `\"red\"` vanishes, leaving `{\"red\", \"blue\"}`, which is 2 items."
+              "label": "Error",
+              "explanation": "Turning a list into a set with `set()` is built right into Python."
             },
             {
               "id": "b",
@@ -1809,83 +2574,85 @@
             },
             {
               "id": "d",
-              "label": "Error",
-              "explanation": "Turning a list into a set with `set()` is built right into Python."
+              "label": "2",
+              "explanation": "Crystal clear! The extra `\"red\"` vanishes, leaving `{\"red\", \"blue\"}`, which is 2 items."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip holds up the matching shard: 'A set refuses to keep two copies of the same thing, so count how many different colors there are.'",
             "tier2_pattern": "`set(...)` drops every repeat, and `len(...)` counts how many items are left.",
-            "tier3_walkthrough": "Tap Option A (`2`): the repeated `\"red\"` turns into one, leaving two different colors."
+            "tier3_walkthrough": "Tap Option D (`2`): the repeated `\"red\"` turns into one, leaving two different colors."
           },
           "difficultyOverride": null
         },
         {
-          "id": "trial-32-03-02",
+          "id": "trial-32-03-02b",
           "trialType": "fix_bug",
-          "title": "The Cavern Map Raises KeyError!",
-          "storyPrompt": "Lumina's nested room map crashes with a `KeyError` when checking the northern gate.",
-          "objective": "Fix the nested dictionary lookup so it prints `OPEN`.",
+          "title": "The Shard Counter Counts Repeats",
+          "storyPrompt": "Lumina's counter says you found three colors, but two of the shards are the same cyan. It counts the whole list instead of counting each color once.",
+          "objective": "Fix the count so it prints how many different colors are in `found`.",
           "concepts": [
-            "dictionaries_nested"
+            "sets"
           ],
-          "shardReward": 140,
+          "shardReward": 130,
           "unlockId": null,
-          "bugSummary": "Looking up the northern gate causes a `KeyError` because the inner key is spelled wrong.",
+          "bugSummary": "`len(found)` counts every shard, repeats included, so it prints `3` instead of `2`.",
           "starterCode": {
-            "explorer": "cavern = {\"gate\": {\"north\": \"OPEN\"}}\nprint(cavern[\"gate\"][\"norht\"])\n",
-            "standard": "cavern = {\"gate\": {\"north\": \"OPEN\"}}\nprint(cavern[\"gate\"][\"norht\"])\n",
-            "challenge": "# Challenge: find and fix the bug with no hints\ncavern = {\"gate\": {\"north\": \"OPEN\"}}\nprint(cavern[\"gate\"][\"norht\"])\n"
+            "explorer": "found = [\"cyan\", \"gold\", \"cyan\"]\nprint(len(found))\n",
+            "standard": "found = [\"cyan\", \"gold\", \"cyan\"]\nprint(len(found))\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nfound = [\"cyan\", \"gold\", \"cyan\"]\nprint(len(found))\n"
           },
-          "referenceSolution": "cavern = {\"gate\": {\"north\": \"OPEN\"}}\nprint(cavern[\"gate\"][\"north\"])\n",
-          "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'OPEN'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
+          "referenceSolution": "found = [\"cyan\", \"gold\", \"cyan\"]\nprint(len(set(found)))\n",
+          "testCode": "assert OUTPUT.strip() == '2', f\"Expected '2', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip checks the inner key letter by letter: 'Both keys have to match a real key in the dictionary. Compare the spelling against line 1.'",
-            "tier2_pattern": "print(<dict>[\"<outer_key>\"][\"<inner_key>\"])",
-            "tier3_walkthrough": "Update to:\ncavern = {\"gate\": {\"north\": \"OPEN\"}}\nprint(cavern[\"gate\"][\"north\"])"
+            "tier1_nudge": "Pip spreads the shards out: 'A set keeps only one of each colour. Turn the list into one before you count.'",
+            "tier2_pattern": "print(len(set(<list>)))",
+            "tier3_walkthrough": "Update to:\nfound = [\"cyan\", \"gold\", \"cyan\"]\nprint(len(set(found)))"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "dict"
+            "call:set",
+            "call:len",
+            "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "cavern": {
-                  "gate": {
-                    "north": "LOCKED"
-                  }
-                }
+                "found": [
+                  "rose",
+                  "rose",
+                  "rose"
+                ]
               },
-              "expectOutput": "LOCKED"
+              "expectOutput": "1"
             }
           ],
           "introChoice": {
-            "title": "Nested Dictionary Lookups",
-            "prompt": "A dictionary can hold another dictionary inside it! To reach the inner value, put two square-bracket lookups side by side: `cavern[\"gate\"][\"north\"]`.",
-            "question": "What does `cavern[\"gate\"][\"north\"]` give you?",
-            "codeSnippet": "cavern = {\"gate\": {\"north\": \"OPEN\"}}\nprint(cavern[\"gate\"][\"north\"])",
+            "title": "Counting Each Colour Once",
+            "prompt": "A `set` holds each value only once. Putting a list inside `set(...)` drops the repeats, so `len(set(found))` counts how many different values there are.",
+            "question": "What does `len(set([\"cyan\", \"gold\", \"cyan\"]))` give back?",
+            "codeSnippet": "found = [\"cyan\", \"gold\", \"cyan\"]\nprint(len(set(found)))",
             "choices": [
               {
                 "id": "a",
-                "label": "gate",
-                "explanation": "`\"gate\"` is the outer key, whose value is the inner dictionary `{\"north\": \"OPEN\"}`."
+                "label": "3",
+                "explanation": "That is `len(found)`. The set drops the repeated `\"cyan\"` first."
               },
               {
                 "id": "b",
-                "label": "{\"north\": \"OPEN\"}",
-                "explanation": "That is `cavern[\"gate\"]`. Adding `[\"north\"]` steps one level deeper to get `\"OPEN\"`."
+                "label": "1",
+                "explanation": "Only exact repeats are dropped. `\"gold\"` is still a different colour from `\"cyan\"`."
               },
               {
                 "id": "c",
-                "label": "OPEN",
-                "explanation": "Spot on! First `cavern[\"gate\"]` grabs the inner dictionary, then `[\"north\"]` gets `\"OPEN\"`."
+                "label": "2",
+                "explanation": "Spot on! The set keeps `\"cyan\"` and `\"gold\"`, so the count is `2`."
               },
               {
                 "id": "d",
-                "label": "KeyError",
-                "explanation": "Both keys (`\"gate\"` and `\"north\"`) exist and are spelled right, so it works cleanly."
+                "label": "cyan gold",
+                "explanation": "`len(...)` gives back a number, not the colours themselves."
               }
             ],
             "correctChoiceId": "c"
@@ -1900,7 +2667,7 @@
           "concepts": [
             "sets"
           ],
-          "shardReward": 145,
+          "shardReward": 135,
           "unlockId": null,
           "starterCode": {
             "explorer": "found = [\"cyan\", \"gold\", \"cyan\", \"violet\", \"gold\"]\nunique_count = len(set(found))\n",
@@ -2003,7 +2770,7 @@
           "concepts": [
             "sets"
           ],
-          "shardReward": 150,
+          "shardReward": 140,
           "unlockId": null,
           "starterCode": {
             "explorer": "a = {\"cyan\", \"gold\", \"ruby\"}\nb = {\"gold\", \"ruby\", \"jade\"}\ncommon = a & b\n",
@@ -2053,140 +2820,90 @@
           }
         },
         {
-          "id": "trial-32-03-04b",
+          "id": "trial-32-03-04c",
           "trialType": "code",
-          "title": "Read a Nested Vault Value",
-          "storyPrompt": "Let's practice nested dictionaries again! Put two square-bracket lookups side by side (`vault[\"east\"][\"gems\"]`) to grab the gem count inside the east room.",
-          "objective": "Create the variable `count` by reading `vault[\"east\"][\"gems\"]`, then print `count`.",
+          "title": "Find Colors Only You Have",
+          "storyPrompt": "Union `|` joins two sets and `&` keeps what both share. The `-` sign does the opposite: it keeps what the first set has and the second one does not.",
+          "objective": "Using `mine` and `theirs`, create the variable `only_mine` holding the colors that are in `mine` but not in `theirs`, then print how many there are.",
           "concepts": [
-            "dictionaries_nested"
+            "sets"
           ],
-          "shardReward": 60,
+          "shardReward": 145,
           "unlockId": null,
           "starterCode": {
-            "explorer": "vault = {\"east\": {\"gems\": 15}}\ncount = vault[\"east\"][\"???\"]\nprint(count)\n",
-            "standard": "vault = {\"east\": {\"gems\": 15}}\n",
+            "explorer": "mine = [\"cyan\", \"gold\", \"violet\"]\ntheirs = [\"gold\", \"rose\"]\nonly_mine = set(mine) ??? set(theirs)\nprint(len(only_mine))\n",
+            "standard": "mine = [\"cyan\", \"gold\", \"violet\"]\ntheirs = [\"gold\", \"rose\"]\n",
             "challenge": ""
           },
-          "referenceSolution": "vault = {\"east\": {\"gems\": 15}}\ncount = vault[\"east\"][\"gems\"]\nprint(count)\n",
-          "testCode": "assert count == 15\nassert OUTPUT.strip() == '15', f'Got {OUTPUT.strip()!r}'\n",
+          "referenceSolution": "mine = [\"cyan\", \"gold\", \"violet\"]\ntheirs = [\"gold\", \"rose\"]\nonly_mine = set(mine) - set(theirs)\nprint(len(only_mine))\n",
+          "testCode": "assert only_mine == {'cyan', 'violet'}, f'Got {only_mine!r}'\nassert OUTPUT.strip() == '2', f\"Expected '2', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip opens two lids in a row: 'Put two bracket lookups side by side: the outer key first, then the inner key.'",
-            "tier2_pattern": "count = <dict>[\"<outer_key>\"][\"<inner_key>\"]\nprint(count)",
-            "tier3_walkthrough": "Add:\ncount = vault[\"east\"][\"gems\"]\nprint(count)"
+            "tier1_nudge": "Pip holds the two shard bags apart: 'Take your own colours and subtract the ones the other bag also has.'",
+            "tier2_pattern": "only_mine = set(<first_list>) - set(<second_list>)\nprint(len(only_mine))",
+            "tier3_walkthrough": "Add:\nonly_mine = set(mine) - set(theirs)\nprint(len(only_mine))"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "assign",
-            "subscript",
+            "call:set",
+            "call:len",
             "call:print"
-          ]
-        },
-        {
-          "id": "trial-32-03-05",
-          "trialType": "code",
-          "title": "Read a Nested Room Map",
-          "storyPrompt": "Lumina's cave map `rooms` stores each room's details in an inner dictionary. Check where the `\"hall\"` leads next!",
-          "objective": "Create the variable `dest` by reading `\"next\"` inside `rooms[\"hall\"]`, then print `dest`.",
-          "concepts": [
-            "dictionaries_nested"
-          ],
-          "shardReward": 155,
-          "unlockId": null,
-          "starterCode": {
-            "explorer": "rooms = {\"hall\": {\"next\": \"vault\", \"gems\": 12}}\ndest = rooms[\"hall\"][\"next\"]\n",
-            "standard": "rooms = {\"hall\": {\"next\": \"vault\", \"gems\": 12}}\n# Read the hall's next room into dest, then print it\n",
-            "challenge": "# Challenge: write your solution from scratch\n"
-          },
-          "referenceSolution": "rooms = {\"hall\": {\"next\": \"vault\", \"gems\": 12}}\ndest = rooms[\"hall\"][\"next\"]\nprint(dest)\n",
-          "testCode": "assert dest == \"vault\", f\"Expected dest == 'vault', got {dest!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'vault'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
-          "hints": {
-            "tier1_nudge": "Pip follows the map: 'Use two lookups in a row: the room name first, then the key inside that room.'",
-            "tier2_pattern": "dest = <dict>[\"<room>\"][\"<key>\"]\nprint(dest)",
-            "tier3_walkthrough": "Write:\nrooms = {\"hall\": {\"next\": \"vault\", \"gems\": 12}}\ndest = rooms[\"hall\"][\"next\"]\nprint(dest)"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "dict"
           ],
           "variants": [
             {
               "overrides": {
-                "rooms": {
-                  "hall": {
-                    "next": "spire",
-                    "gems": 3
-                  }
-                }
+                "mine": [
+                  "a",
+                  "b"
+                ],
+                "theirs": [
+                  "b"
+                ]
               },
-              "expectOutput": "spire",
-              "expectVars": {
-                "dest": "spire"
-              }
+              "expectOutput": "1"
             }
           ]
         },
         {
-          "id": "trial-32-03-06",
+          "id": "trial-32-03-07",
           "trialType": "code",
-          "title": "Align Lumina's Crystal Map (Boss)",
-          "storyPrompt": "This is the final lock before Lumina! Three crystal nodes power the prism: `nodes = {\"A\": {\"power\": 25}, \"B\": {\"power\": 35}, \"C\": {\"power\": 40}}`. Pull `\"power\"` out of every node in `nodes.values()` and add them up.",
-          "objective": "Create `nodes = {\"A\": {\"power\": 25}, \"B\": {\"power\": 35}, \"C\": {\"power\": 40}}` and build `beam` by summing `[n[\"power\"] for n in nodes.values()]`. If `beam` equals `100`, print `\"LUMINA FREE!\"`.",
+          "title": "Light Lumina's Prism Lenses (Boss)",
+          "storyPrompt": "Two prism lenses must line up to free Lumina. Count the colors both lenses share, then count every color across the pair.",
+          "objective": "Using `left` and `right`, print how many colors both lists share, then print how many different colors the two lists have between them.",
           "concepts": [
-            "dictionaries_nested",
-            "list_comprehensions",
-            "dict_iteration"
+            "sets"
           ],
-          "shardReward": 170,
+          "shardReward": 165,
           "unlockId": null,
           "starterCode": {
-            "explorer": "nodes = {\"A\": {\"power\": 25}, \"B\": {\"power\": 35}, \"C\": {\"power\": 40}}\nbeam = sum(n[\"power\"] for n in nodes.values())\nif beam == 100:\n    \n",
-            "standard": "",
-            "challenge": "# Challenge: write your solution from scratch\n"
+            "explorer": "left = [\"cyan\", \"gold\", \"violet\", \"cyan\"]\nright = [\"gold\", \"rose\", \"violet\"]\nboth = set(left) ??? set(right)\nall_colors = set(left) ??? set(right)\nprint(len(both))\nprint(len(all_colors))\n",
+            "standard": "left = [\"cyan\", \"gold\", \"violet\", \"cyan\"]\nright = [\"gold\", \"rose\", \"violet\"]\n",
+            "challenge": ""
           },
-          "referenceSolution": "nodes = {\"A\": {\"power\": 25}, \"B\": {\"power\": 35}, \"C\": {\"power\": 40}}\nbeam = sum([n[\"power\"] for n in nodes.values()])\nif beam == 100:\n    print(\"LUMINA FREE!\")\n",
-          "testCode": "assert beam == 100, f\"Expected beam == 100, got {beam!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'LUMINA FREE!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
+          "referenceSolution": "left = [\"cyan\", \"gold\", \"violet\", \"cyan\"]\nright = [\"gold\", \"rose\", \"violet\"]\nboth = set(left) & set(right)\nall_colors = set(left) | set(right)\nprint(len(both))\nprint(len(all_colors))\n",
+          "testCode": "assert both == {'gold', 'violet'}, f'Got both={both!r}'\nassert all_colors == {'cyan', 'gold', 'violet', 'rose'}, f'Got all_colors={all_colors!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['2', '4'], f'Got {lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip lines up the crystals: 'Each value in the outer dictionary is its own small dictionary. Pull the power number out of each one in a list and add them up with `sum()`.'",
-            "tier2_pattern": "beam = sum([<node>[\"<key>\"] for <node> in <dict>.values()])\nif beam == <target>:\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nnodes = {\"A\": {\"power\": 25}, \"B\": {\"power\": 35}, \"C\": {\"power\": 40}}\nbeam = sum([n[\"power\"] for n in nodes.values()])\nif beam == 100:\n    print(\"LUMINA FREE!\")"
+            "tier1_nudge": "Pip raises both lenses to the light: 'One count is what the two lenses share. The other is everything they have together.'",
+            "tier2_pattern": "both = set(<left>) & set(<right>)\nall_colors = set(<left>) | set(<right>)\nprint(len(both))\nprint(len(all_colors))",
+            "tier3_walkthrough": "Write:\nboth = set(left) & set(right)\nall_colors = set(left) | set(right)\nprint(len(both))\nprint(len(all_colors))"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "list_comp",
-            "dict",
-            "call:sum",
-            "method_call:values"
+            "call:set",
+            "call:len",
+            "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "nodes": {
-                  "A": {
-                    "power": 60
-                  },
-                  "B": {
-                    "power": 40
-                  }
-                }
+                "left": [
+                  "a",
+                  "b"
+                ],
+                "right": [
+                  "b"
+                ]
               },
-              "expectOutput": "LUMINA FREE!",
-              "expectVars": {
-                "beam": 100
-              }
-            },
-            {
-              "overrides": {
-                "nodes": {
-                  "A": {
-                    "power": 10
-                  }
-                }
-              },
-              "expectOutput": "",
-              "expectVars": {
-                "beam": 10
-              }
+              "expectOutput": "1\n2"
             }
           ]
         },
@@ -2197,10 +2914,9 @@
           "storyPrompt": "You found a hidden crystal rune in Prism Caverns! Predict how many items are in the combined set `{1, 2} | {2, 3}`.",
           "objective": "Predict what `print(len({1, 2} | {2, 3}))` displays.",
           "concepts": [
-            "dictionaries_nested",
             "sets"
           ],
-          "shardReward": 150,
+          "shardReward": 140,
           "unlockId": null,
           "codeSnippet": "print(len({1, 2} | {2, 3}))",
           "choices": [
@@ -2240,50 +2956,6 @@
             "equipLayer": "tunic",
             "equipKey": "navy"
           }
-        },
-        {
-          "id": "trial-32-03-r1",
-          "trialType": "fix_bug",
-          "title": "Skill Rune: The Lake Map Typo",
-          "storyPrompt": "Lumina's map of the glowing lake crashes with a `KeyError`. Someone misspelled the outer key, so Python cannot find that part of the map.",
-          "objective": "Fix the nested dictionary lookup so it prints `blue`.",
-          "concepts": [
-            "dictionaries_nested"
-          ],
-          "shardReward": 60,
-          "unlockId": null,
-          "skillRuneFor": "trial-32-03-02",
-          "bugSummary": "The lookup causes a `KeyError` because the outer key is spelled wrong.",
-          "starterCode": {
-            "explorer": "# Compare the keys on line 2 with line 1\nlake = {\"boat\": {\"color\": \"blue\"}}\nprint(lake[\"baot\"][\"color\"])\n",
-            "standard": "lake = {\"boat\": {\"color\": \"blue\"}}\nprint(lake[\"baot\"][\"color\"])\n",
-            "challenge": "lake = {\"boat\": {\"color\": \"blue\"}}\nprint(lake[\"baot\"][\"color\"])\n"
-          },
-          "referenceSolution": "lake = {\"boat\": {\"color\": \"blue\"}}\nprint(lake[\"boat\"][\"color\"])\n",
-          "testCode": "_exp = 'blue'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
-          "hints": {
-            "tier1_nudge": "Pip checks the first key letter by letter: 'Both keys must match real keys in `lake`. Compare the outer key in the `print` line with line 1.'",
-            "tier2_pattern": "print(<dict>[\"<outer_key>\"][\"<inner_key>\"])",
-            "tier3_walkthrough": "Change `\"baot\"` to `\"boat\"`:\nprint(lake[\"boat\"][\"color\"])"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "dict",
-            "subscript",
-            "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "lake": {
-                  "boat": {
-                    "color": "red"
-                  }
-                }
-              },
-              "expectOutput": "red"
-            }
-          ]
         },
         {
           "id": "trial-32-03-r2",
@@ -2458,101 +3130,142 @@
           ]
         },
         {
-          "id": "trial-32-03-r5",
+          "id": "trial-32-03-r7",
           "trialType": "code",
-          "title": "Skill Rune: Fish in the Glow Pool",
-          "storyPrompt": "The cave map `cave` keeps each spot's details in an inner dictionary. Put two square-bracket lookups side by side to read how many fish live in the pool.",
-          "objective": "Create the variable `fish` by reading the `\"fish\"` value inside `cave[\"pool\"]`, then print `fish`.",
+          "title": "Skill Rune: Count the Lantern Colours",
+          "storyPrompt": "The cavern lanterns repeat colours all along the tunnel. Count how many different colours are burning.",
+          "objective": "Using `lanterns`, create the variable `colour_count` storing how many different colours there are, then print `colour_count`.",
           "concepts": [
-            "dictionaries_nested"
+            "sets"
           ],
           "shardReward": 60,
           "unlockId": null,
-          "skillRuneFor": "trial-32-03-04b",
+          "skillRuneFor": "trial-32-03-01",
           "starterCode": {
-            "explorer": "cave = {\"pool\": {\"fish\": 9, \"deep\": True}, \"ledge\": {\"fish\": 0, \"deep\": False}}\nfish = cave[\"pool\"][???]\nprint(fish)\n",
-            "standard": "cave = {\"pool\": {\"fish\": 9, \"deep\": True}, \"ledge\": {\"fish\": 0, \"deep\": False}}\n",
+            "explorer": "lanterns = [\"green\", \"blue\", \"green\", \"white\"]\ncolour_count = len(set(???))\nprint(colour_count)\n",
+            "standard": "lanterns = [\"green\", \"blue\", \"green\", \"white\"]\n",
             "challenge": ""
           },
-          "referenceSolution": "cave = {\"pool\": {\"fish\": 9, \"deep\": True}, \"ledge\": {\"fish\": 0, \"deep\": False}}\nfish = cave[\"pool\"][\"fish\"]\nprint(fish)\n",
-          "testCode": "assert fish == 9, f'fish should be 9, got {fish!r}'\n_exp = '9'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "referenceSolution": "lanterns = [\"green\", \"blue\", \"green\", \"white\"]\ncolour_count = len(set(lanterns))\nprint(colour_count)\n",
+          "testCode": "assert colour_count == 3, f'Expected 3, got {colour_count!r}'\nassert OUTPUT.strip() == '3', f\"Expected '3', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip peeks into the pool: 'First look up the spot with `cave[...]`, then put a second lookup right after it for the inner key.'",
-            "tier2_pattern": "fish = cave[\"<spot>\"][\"<key>\"]\nprint(fish)",
-            "tier3_walkthrough": "Write:\nfish = cave[\"pool\"][\"fish\"]\nprint(fish)"
+            "tier1_nudge": "Pip lines the lanterns up: 'A set keeps one of each colour. Count what is left after the repeats drop away.'",
+            "tier2_pattern": "colour_count = len(set(<list>))\nprint(colour_count)",
+            "tier3_walkthrough": "Write:\ncolour_count = len(set(lanterns))\nprint(colour_count)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "assign",
-            "subscript",
+            "call:set",
+            "call:len",
             "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "cave": {
-                  "pool": {
-                    "fish": 4,
-                    "deep": true
-                  }
-                }
+                "lanterns": [
+                  "red",
+                  "red"
+                ]
               },
-              "expectOutput": "4",
+              "expectOutput": "1",
               "expectVars": {
-                "fish": 4
+                "colour_count": 1
               }
             }
           ]
         },
         {
-          "id": "trial-32-03-r6",
-          "trialType": "code",
-          "title": "Skill Rune: Which Way Out?",
-          "storyPrompt": "Lumina's tunnel map `tunnels` stores where each tunnel leads. Pip is stuck in the nest and needs to know the way out.",
-          "objective": "Create the variable `way_out` by reading `\"exit\"` inside `tunnels[\"nest\"]`, then print `way_out`.",
+          "id": "trial-32-03-r8",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Gem Counter Counts Twice",
+          "storyPrompt": "The gem counter says three gems, but two of them are the same ruby. It is counting the whole pile instead of counting each kind once.",
+          "objective": "Fix the count so it prints how many different kinds of gem are in `gems`.",
           "concepts": [
-            "dictionaries_nested"
+            "sets"
           ],
           "shardReward": 60,
           "unlockId": null,
-          "skillRuneFor": "trial-32-03-05",
+          "skillRuneFor": "trial-32-03-02b",
+          "bugSummary": "`len(gems)` counts every gem, repeats included, so it prints `3` instead of `2`.",
           "starterCode": {
-            "explorer": "tunnels = {\"pool\": {\"exit\": \"bridge\", \"steps\": 4}, \"nest\": {\"exit\": \"spire\", \"steps\": 2}}\nway_out = tunnels[???][???]\nprint(way_out)\n",
-            "standard": "tunnels = {\"pool\": {\"exit\": \"bridge\", \"steps\": 4}, \"nest\": {\"exit\": \"spire\", \"steps\": 2}}\n",
-            "challenge": ""
+            "explorer": "gems = [\"ruby\", \"opal\", \"ruby\"]\nprint(len(gems))\n",
+            "standard": "gems = [\"ruby\", \"opal\", \"ruby\"]\nprint(len(gems))\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\ngems = [\"ruby\", \"opal\", \"ruby\"]\nprint(len(gems))\n"
           },
-          "referenceSolution": "tunnels = {\"pool\": {\"exit\": \"bridge\", \"steps\": 4}, \"nest\": {\"exit\": \"spire\", \"steps\": 2}}\nway_out = tunnels[\"nest\"][\"exit\"]\nprint(way_out)\n",
-          "testCode": "assert way_out == 'spire', f'way_out should be spire, got {way_out!r}'\n_exp = 'spire'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "referenceSolution": "gems = [\"ruby\", \"opal\", \"ruby\"]\nprint(len(set(gems)))\n",
+          "testCode": "assert OUTPUT.strip() == '2', f\"Expected '2', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip traces the tunnels: 'The outer key picks the tunnel and the inner key picks the detail. Look up `\"nest\"` first.'",
-            "tier2_pattern": "way_out = tunnels[\"<tunnel>\"][\"<detail>\"]\nprint(way_out)",
-            "tier3_walkthrough": "Write:\nway_out = tunnels[\"nest\"][\"exit\"]\nprint(way_out)"
+            "tier1_nudge": "Pip sorts the pile: 'Drop the repeats before counting, the same way the shard counter was fixed.'",
+            "tier2_pattern": "print(len(set(<list>)))",
+            "tier3_walkthrough": "Update to:\ngems = [\"ruby\", \"opal\", \"ruby\"]\nprint(len(set(gems)))"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "subscript",
+            "call:set",
+            "call:len",
             "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "tunnels": {
-                  "nest": {
-                    "exit": "gate",
-                    "steps": 1
-                  }
-                }
+                "gems": [
+                  "opal",
+                  "opal",
+                  "opal"
+                ]
               },
-              "expectOutput": "gate",
-              "expectVars": {
-                "way_out": "gate"
-              }
+              "expectOutput": "1"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-03-r9",
+          "trialType": "code",
+          "title": "Skill Rune: Crystals Only This Tunnel Has",
+          "storyPrompt": "Two tunnels grew their own crystals. Find the ones the north tunnel has that the south tunnel does not.",
+          "objective": "Using `north` and `south`, create the variable `only_north` holding the crystals that are in `north` but not in `south`, then print how many there are.",
+          "concepts": [
+            "sets"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-03-04c",
+          "starterCode": {
+            "explorer": "north = [\"quartz\", \"jade\", \"onyx\"]\nsouth = [\"jade\"]\nonly_north = set(north) ??? set(south)\nprint(len(only_north))\n",
+            "standard": "north = [\"quartz\", \"jade\", \"onyx\"]\nsouth = [\"jade\"]\n",
+            "challenge": ""
+          },
+          "referenceSolution": "north = [\"quartz\", \"jade\", \"onyx\"]\nsouth = [\"jade\"]\nonly_north = set(north) - set(south)\nprint(len(only_north))\n",
+          "testCode": "assert only_north == {'quartz', 'onyx'}, f'Got {only_north!r}'\nassert OUTPUT.strip() == '2', f\"Expected '2', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip holds the two baskets apart: 'Start from the north crystals and take away the ones the south tunnel also grew.'",
+            "tier2_pattern": "only_north = set(<first_list>) - set(<second_list>)\nprint(len(only_north))",
+            "tier3_walkthrough": "Write:\nonly_north = set(north) - set(south)\nprint(len(only_north))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "call:set",
+            "call:len",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "north": [
+                  "a",
+                  "b"
+                ],
+                "south": [
+                  "a"
+                ]
+              },
+              "expectOutput": "1"
             }
           ]
         }
       ],
       "cutscenes": {
-        "bossTrialId": "trial-32-03-06",
+        "bossTrialId": "trial-32-03-07",
         "preBoss": [
           {
             "speaker": "Lord Null",
@@ -2604,18 +3317,22 @@
     },
     {
       "id": "realm-32-05-archives",
-      "number": 4,
+      "number": 5,
       "name": "The Crystal Archives",
       "dragon": {
         "id": "dragon-chronis",
         "name": "Chronis",
         "title": "Keeper of Nested Maps",
         "element": "Crystal",
-        "rescueDialogue": "Nice work! Every hidden chamber in the Crystal Archives is mapped again. Take this 32-Bit Prism and head toward Shieldwall Bastion!"
+        "rescueDialogue": "Nice work! Every hidden chamber in the Crystal Archives can be read again. Take Bits 25 and 26, then head down to the Deepvault Archive!"
       },
-      "miniVisualUpgrade": "32-Bit Upgrade: Glowing crystal archive shelves and bright room reflections appear.",
-      "storyIntro": "Deep below Prism Caverns lie the Crystal Archives, where dragon Chronis guards Pyria's nested room maps! Practice nested dictionaries (dictionaries inside dictionaries) to unlock the archive doors.",
-      "storyOutro": "Chronis rises above the archive towers, lighting the way to Shieldwall Bastion!",
+      "miniVisualUpgrade": "Bits 25-26 Restored: Glowing crystal archive shelves and bright room reflections.",
+      "bitsRestored": [
+        25,
+        26
+      ],
+      "storyIntro": "Deep below Prism Caverns lie the Crystal Archives, where dragon Chronis guards Pyria's nested room maps! Practice reading a dictionary stored inside another dictionary to unlock the archive doors.",
+      "storyOutro": "Chronis rises above the archive towers, lighting the stair down to the Deepvault Archive!",
       "primaryConcepts": [
         "dictionaries_nested"
       ],
@@ -2630,7 +3347,7 @@
           "concepts": [
             "dictionaries_nested"
           ],
-          "shardReward": 135,
+          "shardReward": 130,
           "unlockId": null,
           "codeSnippet": "rooms = {\n    \"hall\": {\"gems\": 12, \"lit\": True},\n    \"vault\": {\"gems\": 40, \"lit\": False}\n}\nprint(rooms[\"hall\"][\"gems\"])",
           "choices": [
@@ -2641,13 +3358,13 @@
             },
             {
               "id": "b",
-              "label": "12",
-              "explanation": "Spot on! `rooms[\"hall\"]` gets the hall dictionary, and `[\"gems\"]` grabs `12`."
+              "label": "True",
+              "explanation": "`True` is stored under `\"lit\"`, while `\"gems\"` holds `12`."
             },
             {
               "id": "c",
-              "label": "True",
-              "explanation": "`True` is stored under `\"lit\"`, while `\"gems\"` holds `12`."
+              "label": "12",
+              "explanation": "Spot on! `rooms[\"hall\"]` gets the hall dictionary, and `[\"gems\"]` grabs `12`."
             },
             {
               "id": "d",
@@ -2655,11 +3372,11 @@
               "explanation": "That is `rooms[\"hall\"]`. Adding `[\"gems\"]` steps one level deeper to get `12`."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Pip points at the two brackets: 'Step into the outer room dictionary first, then look up the second key inside it.'",
             "tier2_pattern": "The first lookup picks one room out of `rooms`; the second picks a key inside that room.",
-            "tier3_walkthrough": "Tap Option B (`12`): the first lookup gets the hall dictionary, and the second reads `12` from `\"gems\"`."
+            "tier3_walkthrough": "Tap Option C (`12`): the first lookup gets the hall dictionary, and the second reads `12` from `\"gems\"`."
           },
           "difficultyOverride": null
         },
@@ -2672,7 +3389,7 @@
           "concepts": [
             "dictionaries_nested"
           ],
-          "shardReward": 145,
+          "shardReward": 135,
           "unlockId": null,
           "bugSummary": "The nested lookup causes a `KeyError` because the inner key is spelled wrong.",
           "starterCode": {
@@ -2703,7 +3420,7 @@
           "concepts": [
             "dictionaries_nested"
           ],
-          "shardReward": 150,
+          "shardReward": 140,
           "unlockId": null,
           "starterCode": {
             "explorer": "atlas = {\"north\": {\"boss\": \"Chronis\"}}\nguardian = atlas[\"north\"][\"???\"]\nprint(guardian)\n",
@@ -2725,92 +3442,77 @@
           ]
         },
         {
-          "id": "trial-32-05-04",
+          "id": "trial-32-03-04b",
           "trialType": "code",
-          "title": "Update a Value Inside a Nested Dict",
-          "storyPrompt": "You can also update a value inside a nested dictionary with `+=`! Add `10` gold to the west vault.",
-          "objective": "Increase `vault[\"west\"][\"gold\"]` by `10`, then print `vault[\"west\"][\"gold\"]`.",
+          "title": "Read a Nested Vault Value",
+          "storyPrompt": "Let's practice nested dictionaries again! Put two square-bracket lookups side by side (`vault[\"east\"][\"gems\"]`) to grab the gem count inside the east room.",
+          "objective": "Create the variable `count` by reading `vault[\"east\"][\"gems\"]`, then print `count`.",
           "concepts": [
             "dictionaries_nested"
           ],
-          "shardReward": 155,
+          "shardReward": 60,
           "unlockId": null,
           "starterCode": {
-            "explorer": "vault = {\"west\": {\"gold\": 25}}\nvault[\"west\"][\"gold\"] += ???\nprint(vault[\"west\"][\"gold\"])\n",
-            "standard": "vault = {\"west\": {\"gold\": 25}}\n",
+            "explorer": "vault = {\"east\": {\"gems\": 15}}\ncount = vault[\"east\"][\"???\"]\nprint(count)\n",
+            "standard": "vault = {\"east\": {\"gems\": 15}}\n",
             "challenge": ""
           },
-          "referenceSolution": "vault = {\"west\": {\"gold\": 25}}\nvault[\"west\"][\"gold\"] += 10\nprint(vault[\"west\"][\"gold\"])\n",
-          "testCode": "assert vault['west']['gold'] == 35\nassert OUTPUT.strip() == '35', f'Got {OUTPUT.strip()!r}'\n",
+          "referenceSolution": "vault = {\"east\": {\"gems\": 15}}\ncount = vault[\"east\"][\"gems\"]\nprint(count)\n",
+          "testCode": "assert count == 15\nassert OUTPUT.strip() == '15', f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip tops up the west vault: 'Put both keys side by side, then use `+=` to add to the number stored there.'",
-            "tier2_pattern": "<dict>[\"<room>\"][\"<key>\"] += <amount>\nprint(<dict>[\"<room>\"][\"<key>\"])",
-            "tier3_walkthrough": "Add:\nvault[\"west\"][\"gold\"] += 10\nprint(vault[\"west\"][\"gold\"])"
+            "tier1_nudge": "Pip opens two lids in a row: 'Put two bracket lookups side by side: the outer key first, then the inner key.'",
+            "tier2_pattern": "count = <dict>[\"<outer_key>\"][\"<inner_key>\"]\nprint(count)",
+            "tier3_walkthrough": "Add:\ncount = vault[\"east\"][\"gems\"]\nprint(count)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
+            "assign",
             "subscript",
             "call:print"
-          ],
-          "introChoice": {
-            "title": "Updating Inside a Nested Dictionary",
-            "prompt": "Just like updating a regular dictionary, chaining two keys with `+=` updates the inner value directly: `vault[\"west\"][\"gold\"] += 10`.",
-            "question": "What does `print(vault[\"west\"][\"gold\"])` display after `+= 10`?",
-            "codeSnippet": "vault = {\"west\": {\"gold\": 25}}\nvault[\"west\"][\"gold\"] += 10\nprint(vault[\"west\"][\"gold\"])",
-            "choices": [
-              {
-                "id": "a",
-                "label": "25",
-                "explanation": "`+= 10` changes the inner value from `25` to `35`."
-              },
-              {
-                "id": "b",
-                "label": "10",
-                "explanation": "`+= 10` adds 10 to `25` instead of replacing it with `10`."
-              },
-              {
-                "id": "c",
-                "label": "35",
-                "explanation": "Nice! `25 + 10` updates `vault[\"west\"][\"gold\"]` to `35`."
-              },
-              {
-                "id": "d",
-                "label": "KeyError",
-                "explanation": "Both keys (`\"west\"` and `\"gold\"`) exist, so it updates cleanly."
-              }
-            ],
-            "correctChoiceId": "c"
-          }
+          ]
         },
         {
-          "id": "trial-32-05-05",
+          "id": "trial-32-03-05",
           "trialType": "code",
-          "title": "Add an Inner Key to a Nested Dict",
-          "storyPrompt": "The east corridor is dark! You can add a brand-new key inside an inner dictionary just by assigning a value to it.",
-          "objective": "Store `True` at `rooms[\"east\"][\"lit\"]`, then print `rooms[\"east\"][\"lit\"]`.",
+          "title": "Read a Deeper Room Map",
+          "storyPrompt": "Chronis's room map `rooms` stores each room's details in an inner dictionary. Check where the `\"hall\"` leads next!",
+          "objective": "Create the variable `dest` by reading `\"next\"` inside `rooms[\"hall\"]`, then print `dest`.",
           "concepts": [
-            "dictionaries_nested",
-            "booleans"
+            "dictionaries_nested"
           ],
-          "shardReward": 160,
+          "shardReward": 145,
           "unlockId": null,
           "starterCode": {
-            "explorer": "rooms = {\"east\": {\"gems\": 5}}\nrooms[\"east\"][\"lit\"] = ???\nprint(rooms[\"east\"][\"lit\"])\n",
-            "standard": "rooms = {\"east\": {\"gems\": 5}}\n",
-            "challenge": ""
+            "explorer": "rooms = {\"hall\": {\"next\": \"vault\", \"gems\": 12}}\ndest = rooms[\"hall\"][\"next\"]\n",
+            "standard": "rooms = {\"hall\": {\"next\": \"vault\", \"gems\": 12}}\n# Read the hall's next room into dest, then print it\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "rooms = {\"east\": {\"gems\": 5}}\nrooms[\"east\"][\"lit\"] = True\nprint(rooms[\"east\"][\"lit\"])\n",
-          "testCode": "assert rooms['east']['lit'] is True\nassert OUTPUT.strip() == 'True', f'Got {OUTPUT.strip()!r}'\n",
+          "referenceSolution": "rooms = {\"hall\": {\"next\": \"vault\", \"gems\": 12}}\ndest = rooms[\"hall\"][\"next\"]\nprint(dest)\n",
+          "testCode": "assert dest == \"vault\", f\"Expected dest == 'vault', got {dest!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'vault'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip lights the east hallway: 'Assigning to an inner key that does not exist yet creates it. Remember `True` starts with a capital letter and has no quotes.'",
-            "tier2_pattern": "<dict>[\"<room>\"][\"<new_key>\"] = <value>\nprint(<dict>[\"<room>\"][\"<new_key>\"])",
-            "tier3_walkthrough": "Add:\nrooms[\"east\"][\"lit\"] = True\nprint(rooms[\"east\"][\"lit\"])"
+            "tier1_nudge": "Pip follows the map: 'Use two lookups in a row: the room name first, then the key inside that room.'",
+            "tier2_pattern": "dest = <dict>[\"<room>\"][\"<key>\"]\nprint(dest)",
+            "tier3_walkthrough": "Write:\nrooms = {\"hall\": {\"next\": \"vault\", \"gems\": 12}}\ndest = rooms[\"hall\"][\"next\"]\nprint(dest)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "subscript",
-            "bool",
-            "call:print"
+            "dict"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "rooms": {
+                  "hall": {
+                    "next": "spire",
+                    "gems": 3
+                  }
+                }
+              },
+              "expectOutput": "spire",
+              "expectVars": {
+                "dest": "spire"
+              }
+            }
           ]
         },
         {
@@ -2824,7 +3526,7 @@
             "for_loops",
             "dict_iteration"
           ],
-          "shardReward": 165,
+          "shardReward": 150,
           "unlockId": null,
           "starterCode": {
             "explorer": "rooms = {\"A\": {\"gems\": 10}, \"B\": {\"gems\": 25}}\ntotal = 0\nfor r in rooms.values():\n    total += r[\"???\"]\nprint(total)\n",
@@ -2846,110 +3548,67 @@
           ]
         },
         {
-          "id": "trial-32-05-06b",
+          "id": "trial-32-03-06",
           "trialType": "code",
-          "title": "Loop Keys and Values With .items()",
-          "storyPrompt": "`.values()` only gives you the room dictionaries, but the archive book needs each room's name too! `.items()` hands over both on every turn as a `(key, value)` pair, which you can unpack into two variables right in the `for` line.",
-          "objective": "Loop over `rooms` with `.items()`, unpacking each pair into `name` and `room`, and print `name` and `room[\"gems\"]` on each turn.",
+          "title": "Map Every Chamber in the Archives (Chronis Boss)",
+          "storyPrompt": "Chronis needs a full count of the archive chambers. Add up the gems in every room of the nested map to open the last archive door.",
+          "objective": "Create `nodes = {\"A\": {\"power\": 25}, \"B\": {\"power\": 35}, \"C\": {\"power\": 40}}` and build `beam` by summing `[n[\"power\"] for n in nodes.values()]`. If `beam` equals `100`, print `\"LUMINA FREE!\"`.",
           "concepts": [
             "dictionaries_nested",
-            "dict_iteration",
-            "for_loops"
+            "list_comprehensions",
+            "dict_iteration"
           ],
-          "shardReward": 60,
+          "shardReward": 170,
           "unlockId": null,
           "starterCode": {
-            "explorer": "rooms = {\"hall\": {\"gems\": 12}, \"vault\": {\"gems\": 40}}\nfor name, room in rooms.???():\n    print(name, room[\"gems\"])\n",
-            "standard": "rooms = {\"hall\": {\"gems\": 12}, \"vault\": {\"gems\": 40}}\n",
-            "challenge": ""
+            "explorer": "nodes = {\"A\": {\"power\": 25}, \"B\": {\"power\": 35}, \"C\": {\"power\": 40}}\nbeam = sum(n[\"power\"] for n in nodes.values())\nif beam == 100:\n    \n",
+            "standard": "",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "rooms = {\"hall\": {\"gems\": 12}, \"vault\": {\"gems\": 40}}\nfor name, room in rooms.items():\n    print(name, room[\"gems\"])\n",
-          "testCode": "_lines = [l.strip() for l in OUTPUT.strip().splitlines() if l.strip()]\nassert _lines == ['hall 12', 'vault 40'], f\"Expected ['hall 12', 'vault 40'], got {_lines!r}\"\n",
+          "referenceSolution": "nodes = {\"A\": {\"power\": 25}, \"B\": {\"power\": 35}, \"C\": {\"power\": 40}}\nbeam = sum([n[\"power\"] for n in nodes.values()])\nif beam == 100:\n    print(\"LUMINA FREE!\")\n",
+          "testCode": "assert beam == 100, f\"Expected beam == 100, got {beam!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'LUMINA FREE!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip points to the `for` line: 'Use the dictionary command that hands over both the key and the value together as a pair.'",
-            "tier2_pattern": "for <name>, <room> in <dict>.items():\n    print(<name>, <room>[\"<key>\"])",
-            "tier3_walkthrough": "Add:\nfor name, room in rooms.items():\n    print(name, room[\"gems\"])"
+            "tier1_nudge": "Pip lines up the crystals: 'Each value in the outer dictionary is its own small dictionary. Pull the power number out of each one in a list and add them up with `sum()`.'",
+            "tier2_pattern": "beam = sum([<node>[\"<key>\"] for <node> in <dict>.values()])\nif beam == <target>:\n    print(\"<message>\")",
+            "tier3_walkthrough": "Write:\nnodes = {\"A\": {\"power\": 25}, \"B\": {\"power\": 35}, \"C\": {\"power\": 40}}\nbeam = sum([n[\"power\"] for n in nodes.values()])\nif beam == 100:\n    print(\"LUMINA FREE!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "for",
-            "method_call:items",
-            "subscript",
-            "call:print"
+            "list_comp",
+            "dict",
+            "call:sum",
+            "method_call:values"
           ],
           "variants": [
             {
               "overrides": {
-                "rooms": {
-                  "crypt": {
-                    "gems": 7
+                "nodes": {
+                  "A": {
+                    "power": 60
+                  },
+                  "B": {
+                    "power": 40
                   }
                 }
               },
-              "expectOutput": "crypt 7"
-            }
-          ],
-          "introChoice": {
-            "title": "Keys and Values Together With .items()",
-            "prompt": "`.keys()` gives you just the keys and `.values()` gives you just the values. `.items()` gives you both at once: each turn hands over a `(key, value)` pair that you unpack into two variables in the `for` line.",
-            "question": "What does this loop print?",
-            "codeSnippet": "gems = {\"ruby\": 4, \"opal\": 6}\nfor name, count in gems.items():\n    print(name, count)",
-            "choices": [
-              {
-                "id": "a",
-                "label": "ruby then opal",
-                "explanation": "That is what `.keys()` would give you. `.items()` brings the value along too."
-              },
-              {
-                "id": "b",
-                "label": "4 then 6",
-                "explanation": "That is what `.values()` would give you. `.items()` brings the key along too."
-              },
-              {
-                "id": "c",
-                "label": "ruby 4 then opal 6",
-                "explanation": "Spot on! Each turn unpacks one pair, so `name` holds the key and `count` holds its value, printed together on one line."
-              },
-              {
-                "id": "d",
-                "label": "An error because a for loop cannot unpack two variables",
-                "explanation": "A `(key, value)` pair is a tuple, so unpacking it in the `for` line works cleanly."
+              "expectOutput": "LUMINA FREE!",
+              "expectVars": {
+                "beam": 100
               }
-            ],
-            "correctChoiceId": "c"
-          }
-        },
-        {
-          "id": "trial-32-05-07",
-          "trialType": "code",
-          "title": "Unlock Chronis's Crystal Archive (Boss)",
-          "storyPrompt": "Chronis's vault only counts gems from rooms that are open! Loop through `rooms.values()`, check each room's `\"open\"` flag, and add its `\"gems\"` when it is `True`.",
-          "objective": "Create `total = 0` and loop over `rooms.values()`. If `r[\"open\"]` is `True`, add `r[\"gems\"]` to `total`. After the loop, if `total` equals `50`, print `\"CHRONIS FREE!\"`.",
-          "concepts": [
-            "dictionaries_nested",
-            "for_loops",
-            "conditionals_if"
-          ],
-          "shardReward": 175,
-          "unlockId": null,
-          "starterCode": {
-            "explorer": "rooms = {\"A\": {\"gems\": 20, \"open\": True}, \"B\": {\"gems\": 99, \"open\": False}, \"C\": {\"gems\": 30, \"open\": True}}\ntotal = 0\nfor r in rooms.values():\n    if r[\"open\"]:\n        total += r[\"gems\"]\nif total == 50:\n    print(\"CHRONIS FREE!\")\n",
-            "standard": "rooms = {\"A\": {\"gems\": 20, \"open\": True}, \"B\": {\"gems\": 99, \"open\": False}, \"C\": {\"gems\": 30, \"open\": True}}\n",
-            "challenge": ""
-          },
-          "referenceSolution": "rooms = {\"A\": {\"gems\": 20, \"open\": True}, \"B\": {\"gems\": 99, \"open\": False}, \"C\": {\"gems\": 30, \"open\": True}}\ntotal = 0\nfor r in rooms.values():\n    if r[\"open\"]:\n        total += r[\"gems\"]\nif total == 50:\n    print(\"CHRONIS FREE!\")\n",
-          "testCode": "assert total == 50\nassert OUTPUT.strip() == 'CHRONIS FREE!', f'Got {OUTPUT.strip()!r}'\n",
-          "hints": {
-            "tier1_nudge": "Pip checks each door before counting: 'Test the room's flag inside the loop and add its gems only when the door is open, then check the total after the loop.'",
-            "tier2_pattern": "total = 0\nfor <room> in <dict>.values():\n    if <room>[\"<flag>\"]:\n        total += <room>[\"<key>\"]\nif total == <target>:\n    print(\"<message>\")",
-            "tier3_walkthrough": "Add:\ntotal = 0\nfor r in rooms.values():\n    if r[\"open\"]:\n        total += r[\"gems\"]\nif total == 50:\n    print(\"CHRONIS FREE!\")"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "for",
-            "if",
-            "subscript",
-            "call:print"
+            },
+            {
+              "overrides": {
+                "nodes": {
+                  "A": {
+                    "power": 10
+                  }
+                }
+              },
+              "expectOutput": "",
+              "expectVars": {
+                "beam": 10
+              }
+            }
           ]
         },
         {
@@ -2962,7 +3621,7 @@
           "concepts": [
             "dictionaries_nested"
           ],
-          "shardReward": 155,
+          "shardReward": 145,
           "unlockId": null,
           "codeSnippet": "atlas = {\"east\": {\"a\": 1, \"b\": 2, \"c\": 3}}\nprint(len(atlas[\"east\"]))",
           "choices": [
@@ -2994,6 +3653,99 @@
             "tier3_walkthrough": "Tap Option B (`3`): `len()` checks the inner dictionary, which holds three keys (`a`, `b`, and `c`)."
           },
           "difficultyOverride": null
+        },
+        {
+          "id": "trial-32-03-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Fish in the Glow Pool",
+          "storyPrompt": "The cave map `cave` keeps each spot's details in an inner dictionary. Put two square-bracket lookups side by side to read how many fish live in the pool.",
+          "objective": "Create the variable `fish` by reading the `\"fish\"` value inside `cave[\"pool\"]`, then print `fish`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-03-04b",
+          "starterCode": {
+            "explorer": "cave = {\"pool\": {\"fish\": 9, \"deep\": True}, \"ledge\": {\"fish\": 0, \"deep\": False}}\nfish = cave[\"pool\"][???]\nprint(fish)\n",
+            "standard": "cave = {\"pool\": {\"fish\": 9, \"deep\": True}, \"ledge\": {\"fish\": 0, \"deep\": False}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "cave = {\"pool\": {\"fish\": 9, \"deep\": True}, \"ledge\": {\"fish\": 0, \"deep\": False}}\nfish = cave[\"pool\"][\"fish\"]\nprint(fish)\n",
+          "testCode": "assert fish == 9, f'fish should be 9, got {fish!r}'\n_exp = '9'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip peeks into the pool: 'First look up the spot with `cave[...]`, then put a second lookup right after it for the inner key.'",
+            "tier2_pattern": "fish = cave[\"<spot>\"][\"<key>\"]\nprint(fish)",
+            "tier3_walkthrough": "Write:\nfish = cave[\"pool\"][\"fish\"]\nprint(fish)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "assign",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "cave": {
+                  "pool": {
+                    "fish": 4,
+                    "deep": true
+                  }
+                }
+              },
+              "expectOutput": "4",
+              "expectVars": {
+                "fish": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-03-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Which Way Out?",
+          "storyPrompt": "Chronis keeps an old tunnel map `tunnels` filed in the archives, storing where each tunnel leads. Pip is stuck in the nest and needs to know the way out.",
+          "objective": "Create the variable `way_out` by reading `\"exit\"` inside `tunnels[\"nest\"]`, then print `way_out`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-03-05",
+          "starterCode": {
+            "explorer": "tunnels = {\"pool\": {\"exit\": \"bridge\", \"steps\": 4}, \"nest\": {\"exit\": \"spire\", \"steps\": 2}}\nway_out = tunnels[???][???]\nprint(way_out)\n",
+            "standard": "tunnels = {\"pool\": {\"exit\": \"bridge\", \"steps\": 4}, \"nest\": {\"exit\": \"spire\", \"steps\": 2}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "tunnels = {\"pool\": {\"exit\": \"bridge\", \"steps\": 4}, \"nest\": {\"exit\": \"spire\", \"steps\": 2}}\nway_out = tunnels[\"nest\"][\"exit\"]\nprint(way_out)\n",
+          "testCode": "assert way_out == 'spire', f'way_out should be spire, got {way_out!r}'\n_exp = 'spire'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip traces the tunnels: 'The outer key picks the tunnel and the inner key picks the detail. Look up `\"nest\"` first.'",
+            "tier2_pattern": "way_out = tunnels[\"<tunnel>\"][\"<detail>\"]\nprint(way_out)",
+            "tier3_walkthrough": "Write:\nway_out = tunnels[\"nest\"][\"exit\"]\nprint(way_out)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "tunnels": {
+                  "nest": {
+                    "exit": "gate",
+                    "steps": 1
+                  }
+                }
+              },
+              "expectOutput": "gate",
+              "expectVars": {
+                "way_out": "gate"
+              }
+            }
+          ]
         },
         {
           "id": "trial-32-05-r1",
@@ -3083,6 +3835,638 @@
               "expectVars": {
                 "title": "Star Chart"
               }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-05-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Count Every Candle",
+          "storyPrompt": "Chronis lights candles in each reading room. Loop over `rooms.values()` to get each inner room dictionary, and add up its `\"candles\"`.",
+          "objective": "Loop over `rooms.values()`, adding each room's `\"candles\"` value into `lit`, then print `lit`.",
+          "concepts": [
+            "dictionaries_nested",
+            "for_loops",
+            "dict_iteration"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-05-06",
+          "starterCode": {
+            "explorer": "rooms = {\"study\": {\"candles\": 6}, \"hall\": {\"candles\": 10}, \"attic\": {\"candles\": 3}}\nlit = 0\nfor r in rooms.values():\n    lit += r[???]\nprint(lit)\n",
+            "standard": "rooms = {\"study\": {\"candles\": 6}, \"hall\": {\"candles\": 10}, \"attic\": {\"candles\": 3}}\nlit = 0\n",
+            "challenge": ""
+          },
+          "referenceSolution": "rooms = {\"study\": {\"candles\": 6}, \"hall\": {\"candles\": 10}, \"attic\": {\"candles\": 3}}\nlit = 0\nfor r in rooms.values():\n    lit += r[\"candles\"]\nprint(lit)\n",
+          "testCode": "assert lit == 19, f'lit should be 19, got {lit!r}'\n_exp = '19'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip walks the halls: 'Each turn of `for r in rooms.values():` gives you one room. Read its `\"candles\"` and add it to `lit` with `+=`.'",
+            "tier2_pattern": "for <room> in rooms.values():\n    lit += <room>[\"<key>\"]\nprint(lit)",
+            "tier3_walkthrough": "Write:\nfor r in rooms.values():\n    lit += r[\"candles\"]\nprint(lit)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "method_call:values",
+            "aug_assign",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "rooms": {
+                  "cellar": {
+                    "candles": 2
+                  }
+                }
+              },
+              "expectOutput": "2",
+              "expectVars": {
+                "lit": 2
+              }
+            },
+            {
+              "overrides": {
+                "rooms": {
+                  "a": {
+                    "candles": 5
+                  },
+                  "b": {
+                    "candles": 5
+                  }
+                }
+              },
+              "expectOutput": "10",
+              "expectVars": {
+                "lit": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-32-05-r7",
+          "trialType": "code",
+          "title": "Skill Rune: Read the Lamp Room Map",
+          "storyPrompt": "The archive map holds a room inside a room. Reach the inner value with two lookups side by side.",
+          "objective": "Print the value stored under `\"lamps\"` inside the `\"south\"` room of `archive`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-05-01",
+          "starterCode": {
+            "explorer": "archive = {\"south\": {\"lamps\": 12}}\nprint(archive[\"south\"][???])\n",
+            "standard": "archive = {\"south\": {\"lamps\": 12}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "archive = {\"south\": {\"lamps\": 12}}\nprint(archive[\"south\"][\"lamps\"])\n",
+          "testCode": "assert OUTPUT.strip() == '12', f\"Expected '12', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip opens the outer door first: 'One lookup reaches the room, and a second one reaches what is inside it.'",
+            "tier2_pattern": "print(<dict>[\"<room>\"][\"<key>\"])",
+            "tier3_walkthrough": "Write:\nprint(archive[\"south\"][\"lamps\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "dict",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "archive": {
+                  "south": {
+                    "lamps": 40
+                  }
+                }
+              },
+              "expectOutput": "40"
+            }
+          ]
+        }
+      ],
+      "cutscenes": {
+        "bossTrialId": "trial-32-03-06",
+        "preBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "glitch",
+            "text": "Stop right there, {heroName}! You will not unlock Chronis's vault in the Crystal Archives!"
+          },
+          {
+            "speaker": "Chronis",
+            "spriteKey": "mire",
+            "side": "right",
+            "vfx": "vault_glow",
+            "text": "You practiced every piece, {heroName}! Put it all together and break Lord Null's lock."
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "none",
+            "text": "Chirp! We've got this, {heroName}. Let's rescue Chronis!"
+          }
+        ],
+        "postBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "shatter",
+            "text": "My Crystal Archives lock broke? Returning `None`... I'm out of here!"
+          },
+          {
+            "speaker": "Chronis",
+            "spriteKey": "mire",
+            "side": "right",
+            "vfx": "bit_restore",
+            "text": "Thank you, {heroName}! My scales shine again, and the portal to the Deepvault Archive is open!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "celebrate",
+            "text": "Yes! Chronis is free! Onward to the Deepvault Archive!"
+          }
+        ]
+      },
+      "skillRunesRequired": 2
+    },
+    {
+      "id": "realm-32-08-deepvault",
+      "number": 6,
+      "name": "Deepvault Archive",
+      "dragon": {
+        "id": "dragon-scribe",
+        "name": "Scribe",
+        "title": "Keeper of Changing Maps",
+        "element": "Ink",
+        "rescueDialogue": "Thank you! Reading a room map is one thing, but you can change one now too. Take Bits 27 and 28!"
+      },
+      "miniVisualUpgrade": "Bits 27-28 Restored: Ink-blue record shelves glow deep under the archives.",
+      "bitsRestored": [
+        27,
+        28
+      ],
+      "storyIntro": "Below the Crystal Archives waits the Deepvault Archive, where dragon Scribe keeps the records that still change. Here you update inner values, add brand new rooms, and walk a room map with `.items()`.",
+      "storyOutro": "Scribe stamps the new records and swings open the stair to Shieldwall Bastion!",
+      "primaryConcepts": [
+        "dictionaries_nested"
+      ],
+      "difficultyOverride": {
+        "mode": "standard",
+        "showRawTracebacks": true
+      },
+      "trials": [
+        {
+          "id": "trial-32-08-01",
+          "trialType": "multiple_choice",
+          "title": "Changing What Is Inside a Nested Dictionary",
+          "storyPrompt": "Scribe keeps the deep vault records. Reading an inner value takes two lookups side by side, and storing a new one works exactly the same way, with an `=` on the end.",
+          "objective": "Predict what prints after the inner gold count is replaced.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 135,
+          "unlockId": null,
+          "codeSnippet": "vault = {\"west\": {\"gold\": 10}}\nvault[\"west\"][\"gold\"] = 40\nprint(vault[\"west\"][\"gold\"])",
+          "choices": [
+            {
+              "id": "a",
+              "label": "KeyError",
+              "explanation": "Both keys (`\"west\"` and `\"gold\"`) already exist, so storing a value works cleanly."
+            },
+            {
+              "id": "b",
+              "label": "10",
+              "explanation": "That was the old number. The line below replaced it with `40`."
+            },
+            {
+              "id": "c",
+              "label": "50",
+              "explanation": "`=` replaces the value instead of adding to it. `+= 40` would have given `50`."
+            },
+            {
+              "id": "d",
+              "label": "40",
+              "explanation": "Spot on! The two lookups reach the inner value, and `= 40` stores a new number there."
+            }
+          ],
+          "correctChoiceId": "d",
+          "hints": {
+            "tier1_nudge": "Pip opens the inner drawer: 'The two lookups point at one spot in the records. Does `=` add to what is there, or swap it out?'",
+            "tier2_pattern": "`vault[\"west\"][\"gold\"]` names one inner value. A plain `=` stores a brand new number in that spot, while `+=` would add to the old one.",
+            "tier3_walkthrough": "Tap Option D (`40`): `=` replaces the old `10`, so the inner gold count reads `40`."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-32-03-02",
+          "trialType": "fix_bug",
+          "title": "The Cavern Map Raises KeyError!",
+          "storyPrompt": "Scribe's nested room map crashes with a `KeyError` when checking the northern gate.",
+          "objective": "Fix the nested dictionary lookup so it prints `OPEN`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 140,
+          "unlockId": null,
+          "bugSummary": "Looking up the northern gate causes a `KeyError` because the inner key is spelled wrong.",
+          "starterCode": {
+            "explorer": "cavern = {\"gate\": {\"north\": \"OPEN\"}}\nprint(cavern[\"gate\"][\"norht\"])\n",
+            "standard": "cavern = {\"gate\": {\"north\": \"OPEN\"}}\nprint(cavern[\"gate\"][\"norht\"])\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\ncavern = {\"gate\": {\"north\": \"OPEN\"}}\nprint(cavern[\"gate\"][\"norht\"])\n"
+          },
+          "referenceSolution": "cavern = {\"gate\": {\"north\": \"OPEN\"}}\nprint(cavern[\"gate\"][\"north\"])\n",
+          "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'OPEN'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip checks the inner key letter by letter: 'Both keys have to match a real key in the dictionary. Compare the spelling against line 1.'",
+            "tier2_pattern": "print(<dict>[\"<outer_key>\"][\"<inner_key>\"])",
+            "tier3_walkthrough": "Update to:\ncavern = {\"gate\": {\"north\": \"OPEN\"}}\nprint(cavern[\"gate\"][\"north\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "dict"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "cavern": {
+                  "gate": {
+                    "north": "LOCKED"
+                  }
+                }
+              },
+              "expectOutput": "LOCKED"
+            }
+          ],
+          "introChoice": {
+            "title": "Nested Dictionary Lookups",
+            "prompt": "A dictionary can hold another dictionary inside it! To reach the inner value, put two square-bracket lookups side by side: `cavern[\"gate\"][\"north\"]`.",
+            "question": "What does `cavern[\"gate\"][\"north\"]` give you?",
+            "codeSnippet": "cavern = {\"gate\": {\"north\": \"OPEN\"}}\nprint(cavern[\"gate\"][\"north\"])",
+            "choices": [
+              {
+                "id": "a",
+                "label": "gate",
+                "explanation": "`\"gate\"` is the outer key, whose value is the inner dictionary `{\"north\": \"OPEN\"}`."
+              },
+              {
+                "id": "b",
+                "label": "{\"north\": \"OPEN\"}",
+                "explanation": "That is `cavern[\"gate\"]`. Adding `[\"north\"]` steps one level deeper to get `\"OPEN\"`."
+              },
+              {
+                "id": "c",
+                "label": "OPEN",
+                "explanation": "Spot on! First `cavern[\"gate\"]` grabs the inner dictionary, then `[\"north\"]` gets `\"OPEN\"`."
+              },
+              {
+                "id": "d",
+                "label": "KeyError",
+                "explanation": "Both keys (`\"gate\"` and `\"north\"`) exist and are spelled right, so it works cleanly."
+              }
+            ],
+            "correctChoiceId": "c"
+          }
+        },
+        {
+          "id": "trial-32-05-04",
+          "trialType": "code",
+          "title": "Update a Value Inside a Nested Dict",
+          "storyPrompt": "You can also update a value inside a nested dictionary with `+=`! Add `10` gold to the west vault.",
+          "objective": "Increase `vault[\"west\"][\"gold\"]` by `10`, then print `vault[\"west\"][\"gold\"]`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 145,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "vault = {\"west\": {\"gold\": 25}}\nvault[\"west\"][\"gold\"] += ???\nprint(vault[\"west\"][\"gold\"])\n",
+            "standard": "vault = {\"west\": {\"gold\": 25}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "vault = {\"west\": {\"gold\": 25}}\nvault[\"west\"][\"gold\"] += 10\nprint(vault[\"west\"][\"gold\"])\n",
+          "testCode": "assert vault['west']['gold'] == 35\nassert OUTPUT.strip() == '35', f'Got {OUTPUT.strip()!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip tops up the west vault: 'Put both keys side by side, then use `+=` to add to the number stored there.'",
+            "tier2_pattern": "<dict>[\"<room>\"][\"<key>\"] += <amount>\nprint(<dict>[\"<room>\"][\"<key>\"])",
+            "tier3_walkthrough": "Add:\nvault[\"west\"][\"gold\"] += 10\nprint(vault[\"west\"][\"gold\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "subscript",
+            "call:print"
+          ],
+          "introChoice": {
+            "title": "Updating Inside a Nested Dictionary",
+            "prompt": "Just like updating a regular dictionary, chaining two keys with `+=` updates the inner value directly: `vault[\"west\"][\"gold\"] += 10`.",
+            "question": "What does `print(vault[\"west\"][\"gold\"])` display after `+= 10`?",
+            "codeSnippet": "vault = {\"west\": {\"gold\": 25}}\nvault[\"west\"][\"gold\"] += 10\nprint(vault[\"west\"][\"gold\"])",
+            "choices": [
+              {
+                "id": "a",
+                "label": "25",
+                "explanation": "`+= 10` changes the inner value from `25` to `35`."
+              },
+              {
+                "id": "b",
+                "label": "10",
+                "explanation": "`+= 10` adds 10 to `25` instead of replacing it with `10`."
+              },
+              {
+                "id": "c",
+                "label": "KeyError",
+                "explanation": "Both keys (`\"west\"` and `\"gold\"`) exist, so it updates cleanly."
+              },
+              {
+                "id": "d",
+                "label": "35",
+                "explanation": "Nice! `25 + 10` updates `vault[\"west\"][\"gold\"]` to `35`."
+              }
+            ],
+            "correctChoiceId": "d"
+          }
+        },
+        {
+          "id": "trial-32-05-05",
+          "trialType": "code",
+          "title": "Add an Inner Key to a Nested Dict",
+          "storyPrompt": "The east corridor is dark! You can add a brand-new key inside an inner dictionary just by assigning a value to it.",
+          "objective": "Store `True` at `rooms[\"east\"][\"lit\"]`, then print `rooms[\"east\"][\"lit\"]`.",
+          "concepts": [
+            "dictionaries_nested",
+            "booleans"
+          ],
+          "shardReward": 150,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "rooms = {\"east\": {\"gems\": 5}}\nrooms[\"east\"][\"lit\"] = ???\nprint(rooms[\"east\"][\"lit\"])\n",
+            "standard": "rooms = {\"east\": {\"gems\": 5}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "rooms = {\"east\": {\"gems\": 5}}\nrooms[\"east\"][\"lit\"] = True\nprint(rooms[\"east\"][\"lit\"])\n",
+          "testCode": "assert rooms['east']['lit'] is True\nassert OUTPUT.strip() == 'True', f'Got {OUTPUT.strip()!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip lights the east hallway: 'Assigning to an inner key that does not exist yet creates it. Remember `True` starts with a capital letter and has no quotes.'",
+            "tier2_pattern": "<dict>[\"<room>\"][\"<new_key>\"] = <value>\nprint(<dict>[\"<room>\"][\"<new_key>\"])",
+            "tier3_walkthrough": "Add:\nrooms[\"east\"][\"lit\"] = True\nprint(rooms[\"east\"][\"lit\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "subscript",
+            "bool",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-32-08-02",
+          "trialType": "code",
+          "title": "Add a Whole New Room",
+          "storyPrompt": "The deep vault just opened an east chamber. A nested dictionary can gain a whole new room by storing another dictionary under a brand new key.",
+          "objective": "Add the key `\"east\"` to `vault` holding a dictionary with `\"gold\"` set to `25`. Print how many rooms `vault` holds, then print the east room's gold.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 155,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "vault = {\"west\": {\"gold\": 10}}\nvault[\"east\"] = {\"gold\": ???}\nprint(len(vault))\nprint(vault[\"east\"][\"gold\"])\n",
+            "standard": "vault = {\"west\": {\"gold\": 10}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "vault = {\"west\": {\"gold\": 10}}\nvault[\"east\"] = {\"gold\": 25}\nprint(len(vault))\nprint(vault[\"east\"][\"gold\"])\n",
+          "testCode": "assert vault == {'west': {'gold': 10}, 'east': {'gold': 25}}, f'Got {vault!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['2', '25'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip unrolls a fresh record sheet: 'Store a whole dictionary under the new room name, the same way you would store a number.'",
+            "tier2_pattern": "vault[\"<new_room>\"] = {\"<key>\": <value>}\nprint(len(vault))\nprint(vault[\"<new_room>\"][\"<key>\"])",
+            "tier3_walkthrough": "Add:\nvault[\"east\"] = {\"gold\": 25}\nprint(len(vault))\nprint(vault[\"east\"][\"gold\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "dict",
+            "subscript",
+            "call:len",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "vault": {
+                  "west": {
+                    "gold": 1
+                  }
+                }
+              },
+              "expectOutput": "2\n25"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-05-06b",
+          "trialType": "code",
+          "title": "Loop Keys and Values With .items()",
+          "storyPrompt": "`.values()` only gives you the room dictionaries, but the archive book needs each room's name too! `.items()` hands over both on every turn as a `(key, value)` pair, which you can unpack into two variables right in the `for` line.",
+          "objective": "Loop over `rooms` with `.items()`, unpacking each pair into `name` and `room`, and print `name` and `room[\"gems\"]` on each turn.",
+          "concepts": [
+            "dictionaries_nested",
+            "dict_iteration",
+            "for_loops"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "rooms = {\"hall\": {\"gems\": 12}, \"vault\": {\"gems\": 40}}\nfor name, room in rooms.???():\n    print(name, room[\"gems\"])\n",
+            "standard": "rooms = {\"hall\": {\"gems\": 12}, \"vault\": {\"gems\": 40}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "rooms = {\"hall\": {\"gems\": 12}, \"vault\": {\"gems\": 40}}\nfor name, room in rooms.items():\n    print(name, room[\"gems\"])\n",
+          "testCode": "_lines = [l.strip() for l in OUTPUT.strip().splitlines() if l.strip()]\nassert _lines == ['hall 12', 'vault 40'], f\"Expected ['hall 12', 'vault 40'], got {_lines!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip points to the `for` line: 'Use the dictionary command that hands over both the key and the value together as a pair.'",
+            "tier2_pattern": "for <name>, <room> in <dict>.items():\n    print(<name>, <room>[\"<key>\"])",
+            "tier3_walkthrough": "Add:\nfor name, room in rooms.items():\n    print(name, room[\"gems\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "method_call:items",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "rooms": {
+                  "crypt": {
+                    "gems": 7
+                  }
+                }
+              },
+              "expectOutput": "crypt 7"
+            }
+          ],
+          "introChoice": {
+            "title": "Keys and Values Together With .items()",
+            "prompt": "`.keys()` gives you just the keys and `.values()` gives you just the values. `.items()` gives you both at once: each turn hands over a `(key, value)` pair that you unpack into two variables in the `for` line.",
+            "question": "What does this loop print?",
+            "codeSnippet": "gems = {\"ruby\": 4, \"opal\": 6}\nfor name, count in gems.items():\n    print(name, count)",
+            "choices": [
+              {
+                "id": "a",
+                "label": "ruby then opal",
+                "explanation": "That is what `.keys()` would give you. `.items()` brings the value along too."
+              },
+              {
+                "id": "b",
+                "label": "4 then 6",
+                "explanation": "That is what `.values()` would give you. `.items()` brings the key along too."
+              },
+              {
+                "id": "c",
+                "label": "ruby 4 then opal 6",
+                "explanation": "Spot on! Each turn unpacks one pair, so `name` holds the key and `count` holds its value, printed together on one line."
+              },
+              {
+                "id": "d",
+                "label": "An error because a for loop cannot unpack two variables",
+                "explanation": "A `(key, value)` pair is a tuple, so unpacking it in the `for` line works cleanly."
+              }
+            ],
+            "correctChoiceId": "c"
+          }
+        },
+        {
+          "id": "trial-32-05-07",
+          "trialType": "code",
+          "title": "Seal Scribe's Deepvault (Boss)",
+          "storyPrompt": "Scribe's deep records are scrambled. Walk the room map, fix what each room holds, and seal the deepvault to break Null's lock.",
+          "objective": "Create `total = 0` and loop over `rooms.values()`. If `r[\"open\"]` is `True`, add `r[\"gems\"]` to `total`. After the loop, if `total` equals `50`, print `\"CHRONIS FREE!\"`.",
+          "concepts": [
+            "dictionaries_nested",
+            "for_loops",
+            "conditionals_if"
+          ],
+          "shardReward": 175,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "rooms = {\"A\": {\"gems\": 20, \"open\": True}, \"B\": {\"gems\": 99, \"open\": False}, \"C\": {\"gems\": 30, \"open\": True}}\ntotal = 0\nfor r in rooms.values():\n    if r[\"open\"]:\n        total += r[\"gems\"]\nif total == 50:\n    print(\"CHRONIS FREE!\")\n",
+            "standard": "rooms = {\"A\": {\"gems\": 20, \"open\": True}, \"B\": {\"gems\": 99, \"open\": False}, \"C\": {\"gems\": 30, \"open\": True}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "rooms = {\"A\": {\"gems\": 20, \"open\": True}, \"B\": {\"gems\": 99, \"open\": False}, \"C\": {\"gems\": 30, \"open\": True}}\ntotal = 0\nfor r in rooms.values():\n    if r[\"open\"]:\n        total += r[\"gems\"]\nif total == 50:\n    print(\"CHRONIS FREE!\")\n",
+          "testCode": "assert total == 50\nassert OUTPUT.strip() == 'CHRONIS FREE!', f'Got {OUTPUT.strip()!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip checks each door before counting: 'Test the room's flag inside the loop and add its gems only when the door is open, then check the total after the loop.'",
+            "tier2_pattern": "total = 0\nfor <room> in <dict>.values():\n    if <room>[\"<flag>\"]:\n        total += <room>[\"<key>\"]\nif total == <target>:\n    print(\"<message>\")",
+            "tier3_walkthrough": "Add:\ntotal = 0\nfor r in rooms.values():\n    if r[\"open\"]:\n        total += r[\"gems\"]\nif total == 50:\n    print(\"CHRONIS FREE!\")"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "for",
+            "if",
+            "subscript",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-32-08-bonus",
+          "trialType": "multiple_choice",
+          "title": "Secret Rune: Scribe's Key Riddle",
+          "storyPrompt": "An ink rune hides among the deep vault shelves. It asks what happens when you store a value under an inner key that was not there before.",
+          "objective": "Choose how many keys the west room holds after a brand new inner key is stored.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 150,
+          "unlockId": null,
+          "codeSnippet": "vault = {\"west\": {\"gold\": 10}}\nvault[\"west\"][\"silver\"] = 5\nprint(len(vault[\"west\"]))",
+          "choices": [
+            {
+              "id": "a",
+              "label": "1",
+              "explanation": "The west room started with one key, and `\"silver\"` was just added alongside it."
+            },
+            {
+              "id": "b",
+              "label": "KeyError",
+              "explanation": "Storing a value creates a key that was missing. Only reading a missing key stops the program."
+            },
+            {
+              "id": "c",
+              "label": "5",
+              "explanation": "That is the value stored under `\"silver\"`, not the number of keys."
+            },
+            {
+              "id": "d",
+              "label": "2",
+              "explanation": "Spot on! The west room now holds `\"gold\"` and `\"silver\"`, so the count is `2`."
+            }
+          ],
+          "correctChoiceId": "d",
+          "hints": {
+            "tier1_nudge": "Pip checks the shelf before and after: 'Storing a value under a name that is missing does not stop the program. What does it do instead?'",
+            "tier2_pattern": "Reading a missing key stops the program with a `KeyError`, but storing one creates it. Count the keys the west room holds afterwards.",
+            "tier3_walkthrough": "Tap Option D (`2`): storing `\"silver\"` creates it, so the west room holds `\"gold\"` and `\"silver\"`."
+          },
+          "difficultyOverride": null,
+          "isBonus": true,
+          "bonusKitReward": {
+            "name": "Scribe's Deepvault Crest (+1 Hint)",
+            "description": "Hidden treasure from the Deepvault Archive!",
+            "unlockId": "bonus-trial-32-08",
+            "equipLayer": "tunic",
+            "equipKey": "crimson"
+          }
+        },
+        {
+          "id": "trial-32-03-r1",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Lake Map Typo",
+          "storyPrompt": "Scribe's filed map of the glowing lake crashes with a `KeyError`. Someone misspelled the outer key, so Python cannot find that part of the map.",
+          "objective": "Fix the nested dictionary lookup so it prints `blue`.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-03-02",
+          "bugSummary": "The lookup causes a `KeyError` because the outer key is spelled wrong.",
+          "starterCode": {
+            "explorer": "# Compare the keys on line 2 with line 1\nlake = {\"boat\": {\"color\": \"blue\"}}\nprint(lake[\"baot\"][\"color\"])\n",
+            "standard": "lake = {\"boat\": {\"color\": \"blue\"}}\nprint(lake[\"baot\"][\"color\"])\n",
+            "challenge": "lake = {\"boat\": {\"color\": \"blue\"}}\nprint(lake[\"baot\"][\"color\"])\n"
+          },
+          "referenceSolution": "lake = {\"boat\": {\"color\": \"blue\"}}\nprint(lake[\"boat\"][\"color\"])\n",
+          "testCode": "_exp = 'blue'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "hints": {
+            "tier1_nudge": "Pip checks the first key letter by letter: 'Both keys must match real keys in `lake`. Compare the outer key in the `print` line with line 1.'",
+            "tier2_pattern": "print(<dict>[\"<outer_key>\"][\"<inner_key>\"])",
+            "tier3_walkthrough": "Change `\"baot\"` to `\"boat\"`:\nprint(lake[\"boat\"][\"color\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "dict",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "lake": {
+                  "boat": {
+                    "color": "red"
+                  }
+                }
+              },
+              "expectOutput": "red"
             }
           ]
         },
@@ -3190,76 +4574,10 @@
           ]
         },
         {
-          "id": "trial-32-05-r5",
-          "trialType": "code",
-          "title": "Skill Rune: Count Every Candle",
-          "storyPrompt": "Chronis lights candles in each reading room. Loop over `rooms.values()` to get each inner room dictionary, and add up its `\"candles\"`.",
-          "objective": "Loop over `rooms.values()`, adding each room's `\"candles\"` value into `lit`, then print `lit`.",
-          "concepts": [
-            "dictionaries_nested",
-            "for_loops",
-            "dict_iteration"
-          ],
-          "shardReward": 60,
-          "unlockId": null,
-          "skillRuneFor": "trial-32-05-06",
-          "starterCode": {
-            "explorer": "rooms = {\"study\": {\"candles\": 6}, \"hall\": {\"candles\": 10}, \"attic\": {\"candles\": 3}}\nlit = 0\nfor r in rooms.values():\n    lit += r[???]\nprint(lit)\n",
-            "standard": "rooms = {\"study\": {\"candles\": 6}, \"hall\": {\"candles\": 10}, \"attic\": {\"candles\": 3}}\nlit = 0\n",
-            "challenge": ""
-          },
-          "referenceSolution": "rooms = {\"study\": {\"candles\": 6}, \"hall\": {\"candles\": 10}, \"attic\": {\"candles\": 3}}\nlit = 0\nfor r in rooms.values():\n    lit += r[\"candles\"]\nprint(lit)\n",
-          "testCode": "assert lit == 19, f'lit should be 19, got {lit!r}'\n_exp = '19'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
-          "hints": {
-            "tier1_nudge": "Pip walks the halls: 'Each turn of `for r in rooms.values():` gives you one room. Read its `\"candles\"` and add it to `lit` with `+=`.'",
-            "tier2_pattern": "for <room> in rooms.values():\n    lit += <room>[\"<key>\"]\nprint(lit)",
-            "tier3_walkthrough": "Write:\nfor r in rooms.values():\n    lit += r[\"candles\"]\nprint(lit)"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "for",
-            "method_call:values",
-            "aug_assign",
-            "subscript",
-            "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "rooms": {
-                  "cellar": {
-                    "candles": 2
-                  }
-                }
-              },
-              "expectOutput": "2",
-              "expectVars": {
-                "lit": 2
-              }
-            },
-            {
-              "overrides": {
-                "rooms": {
-                  "a": {
-                    "candles": 5
-                  },
-                  "b": {
-                    "candles": 5
-                  }
-                }
-              },
-              "expectOutput": "10",
-              "expectVars": {
-                "lit": 10
-              }
-            }
-          ]
-        },
-        {
           "id": "trial-32-05-r6",
           "trialType": "code",
           "title": "Skill Rune: Read Out Every Wing",
-          "storyPrompt": "Chronis wants a list of every archive wing and how many scrolls it holds. `.items()` hands you each wing's name and its inner dictionary together.",
+          "storyPrompt": "Scribe wants a list of every archive wing and how many scrolls it holds. `.items()` hands you each wing's name and its inner dictionary together.",
           "objective": "Loop over `wings` with `.items()`, splitting each pair into `wing` and `info`, and print `wing` and `info[\"scrolls\"]` on each turn.",
           "concepts": [
             "dictionaries_nested",
@@ -3300,8 +4618,96 @@
               "expectOutput": "west 1"
             }
           ]
+        },
+        {
+          "id": "trial-32-08-r1",
+          "trialType": "code",
+          "title": "Skill Rune: Reset the Ink Count",
+          "storyPrompt": "Scribe refilled the ink in the north room. Store the new count in place of the old one, then read it back.",
+          "objective": "Store `30` under `\"ink\"` inside the `\"north\"` room of `vault`, then print that value.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-08-01",
+          "starterCode": {
+            "explorer": "vault = {\"north\": {\"ink\": 6}}\nvault[\"north\"][\"ink\"] = ???\nprint(vault[\"north\"][\"ink\"])\n",
+            "standard": "vault = {\"north\": {\"ink\": 6}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "vault = {\"north\": {\"ink\": 6}}\nvault[\"north\"][\"ink\"] = 30\nprint(vault[\"north\"][\"ink\"])\n",
+          "testCode": "assert vault == {'north': {'ink': 30}}, f'Got {vault!r}'\nassert OUTPUT.strip() == '30', f\"Expected '30', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip swaps the ink pot: 'Point at the inner value with two lookups, then store the new number there with a single `=`.'",
+            "tier2_pattern": "<dict>[\"<room>\"][\"<key>\"] = <new_value>\nprint(<dict>[\"<room>\"][\"<key>\"])",
+            "tier3_walkthrough": "Write:\nvault[\"north\"][\"ink\"] = 30\nprint(vault[\"north\"][\"ink\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "dict",
+            "subscript",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "vault": {
+                  "north": {
+                    "ink": 1
+                  }
+                }
+              },
+              "expectOutput": "30"
+            }
+          ]
+        },
+        {
+          "id": "trial-32-08-r2",
+          "trialType": "code",
+          "title": "Skill Rune: Open the South Reading Room",
+          "storyPrompt": "The deepvault just cleared out a south reading room. Give it a room of its own in the records.",
+          "objective": "Add the key `\"south\"` to `records` holding a dictionary with `\"desks\"` set to `8`. Print how many rooms `records` holds, then print the south room's desks.",
+          "concepts": [
+            "dictionaries_nested"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "skillRuneFor": "trial-32-08-02",
+          "starterCode": {
+            "explorer": "records = {\"north\": {\"desks\": 3}}\nrecords[\"south\"] = {\"desks\": ???}\nprint(len(records))\nprint(records[\"south\"][\"desks\"])\n",
+            "standard": "records = {\"north\": {\"desks\": 3}}\n",
+            "challenge": ""
+          },
+          "referenceSolution": "records = {\"north\": {\"desks\": 3}}\nrecords[\"south\"] = {\"desks\": 8}\nprint(len(records))\nprint(records[\"south\"][\"desks\"])\n",
+          "testCode": "assert records == {'north': {'desks': 3}, 'south': {'desks': 8}}, f'Got {records!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['2', '8'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip writes a fresh page: 'Store a whole dictionary under the new room name, then count the rooms.'",
+            "tier2_pattern": "<dict>[\"<new_room>\"] = {\"<key>\": <value>}\nprint(len(<dict>))\nprint(<dict>[\"<new_room>\"][\"<key>\"])",
+            "tier3_walkthrough": "Write:\nrecords[\"south\"] = {\"desks\": 8}\nprint(len(records))\nprint(records[\"south\"][\"desks\"])"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "dict",
+            "subscript",
+            "call:len",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "records": {
+                  "north": {
+                    "desks": 1
+                  }
+                }
+              },
+              "expectOutput": "2\n8"
+            }
+          ]
         }
       ],
+      "skillRunesRequired": 2,
       "cutscenes": {
         "bossTrialId": "trial-32-05-07",
         "preBoss": [
@@ -3310,21 +4716,21 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "glitch",
-            "text": "Stop right there, {heroName}! You will not unlock Chronis's vault in the Crystal Archives!"
+            "text": "Welcome to Deepvault Archive, {heroName}! My vault will keep Scribe locked up for good!"
           },
           {
-            "speaker": "Chronis",
-            "spriteKey": "mire",
+            "speaker": "Scribe",
+            "spriteKey": "spark",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "You practiced every piece, {heroName}! Put it all together and break Lord Null's lock."
+            "text": "Stay sharp, {heroName}! Use what you learned in Deepvault Archive to break Null's lock."
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Chirp! We've got this, {heroName}. Let's rescue Chronis!"
+            "text": "Chirp! Ready to put your Python skills to work, {heroName}? Let's rescue Scribe!"
           }
         ],
         "postBoss": [
@@ -3333,29 +4739,28 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "shatter",
-            "text": "My Crystal Archives lock broke? Returning `None`... I'm out of here!"
+            "text": "No way! Outcoded in Deepvault Archive? Wait until you reach Shieldwall Bastion, {heroName}!"
           },
           {
-            "speaker": "Chronis",
-            "spriteKey": "mire",
+            "speaker": "Scribe",
+            "spriteKey": "spark",
             "side": "right",
             "vfx": "bit_restore",
-            "text": "Thank you, {heroName}! My scales shine again, and the portal to Shieldwall Bastion is open!"
+            "text": "I'm free, {heroName}! Watch the deep shelves fill back up with glowing records!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "celebrate",
-            "text": "Yes! Chronis is free! Onward to Shieldwall Bastion!"
+            "text": "Yes! Scribe is free! Head through the portal to Shieldwall Bastion!"
           }
         ]
-      },
-      "skillRunesRequired": 2
+      }
     },
     {
       "id": "realm-32-06-bastion",
-      "number": 5,
+      "number": 7,
       "name": "Shieldwall Bastion",
       "dragon": {
         "id": "dragon-aegis",
@@ -3364,7 +4769,11 @@
         "element": "Prism",
         "rescueDialogue": "Strong work! Your try/except shields blocked every glitch. Take this Prism Shield into Null's Polygon Citadel!"
       },
-      "miniVisualUpgrade": "32-Bit Upgrade: Glowing prism shields guard the fortress walls.",
+      "miniVisualUpgrade": "Bits 29-30 Restored: Glowing prism shields guard the fortress walls.",
+      "bitsRestored": [
+        29,
+        30
+      ],
       "storyIntro": "Before heading to Null's Polygon Citadel, train at Shieldwall Bastion with guardian dragon Aegis! Learn `try / except` safety nets so bad text, dividing by zero, and missing keys never crash your spells.",
       "storyOutro": "Aegis spreads his prism wings and opens the grand gate to Null's Polygon Citadel!",
       "primaryConcepts": [
@@ -3387,8 +4796,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "BLOCKED",
-              "explanation": "Spot on! `int(\"boom\")` causes a `ValueError`, so Python jumps straight to `except ValueError:` and prints `BLOCKED`."
+              "label": "Crash with ValueError",
+              "explanation": "`except ValueError:` catches the error so your code does not crash."
             },
             {
               "id": "b",
@@ -3402,15 +4811,15 @@
             },
             {
               "id": "d",
-              "label": "Crash with ValueError",
-              "explanation": "`except ValueError:` catches the error so your code does not crash."
+              "label": "BLOCKED",
+              "explanation": "Spot on! `int(\"boom\")` causes a `ValueError`, so Python jumps straight to `except ValueError:` and prints `BLOCKED`."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip points at the `try` block: 'Can Python turn a word like `\"boom\"` into a whole number? Think about where Python jumps when that fails.'",
             "tier2_pattern": "When a risky line inside `try:` fails with a matching error, Python skips the rest of `try:` and runs the `except` block.",
-            "tier3_walkthrough": "Tap Option A (`BLOCKED`): `int(\"boom\")` causes a `ValueError`, so Python skips `print(n)` and runs the `except` block."
+            "tier3_walkthrough": "Tap Option D (`BLOCKED`): `int(\"boom\")` causes a `ValueError`, so Python skips `print(n)` and runs the `except` block."
           },
           "difficultyOverride": null
         },
@@ -3423,7 +4832,7 @@
           "concepts": [
             "error_handling"
           ],
-          "shardReward": 150,
+          "shardReward": 145,
           "unlockId": null,
           "bugSummary": "A missing colon after `try` stops Python from running the block.",
           "starterCode": {
@@ -3475,6 +4884,49 @@
           }
         },
         {
+          "id": "trial-32-06-02b",
+          "trialType": "code",
+          "title": "Catch One Bad Number",
+          "storyPrompt": "Practice a safety net on its own. `int(\"seven\")` stops the program, so wrap it in `try` and let `except ValueError` set a safe number instead.",
+          "objective": "Try to store `int(raw)` in the variable `count`. If that fails with a `ValueError`, store `0` in `count` instead. Then print `count`.",
+          "concepts": [
+            "error_handling",
+            "type_conversion"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "raw = \"seven\"\ntry:\n    count = int(raw)\nexcept ValueError:\n    count = ???\nprint(count)\n",
+            "standard": "raw = \"seven\"\n",
+            "challenge": ""
+          },
+          "referenceSolution": "raw = \"seven\"\ntry:\n    count = int(raw)\nexcept ValueError:\n    count = 0\nprint(count)\n",
+          "testCode": "assert count == 0, f'Expected 0, got {count!r}'\nassert OUTPUT.strip() == '0', f\"Expected '0', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip holds up the shield: 'Put the risky `int(...)` under `try`, and give `except ValueError` a safe number to fall back on.'",
+            "tier2_pattern": "try:\n    count = int(<text>)\nexcept ValueError:\n    count = <safe_number>\nprint(count)",
+            "tier3_walkthrough": "Add:\ntry:\n    count = int(raw)\nexcept ValueError:\n    count = 0\nprint(count)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "try",
+            "except",
+            "int_call",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "raw": "12"
+              },
+              "expectOutput": "12",
+              "expectVars": {
+                "count": 12
+              }
+            }
+          ]
+        },
+        {
           "id": "trial-32-06-03",
           "trialType": "code",
           "title": "Catch a Bad Number (ValueError)",
@@ -3484,7 +4936,7 @@
             "error_handling",
             "type_conversion"
           ],
-          "shardReward": 155,
+          "shardReward": 150,
           "unlockId": null,
           "starterCode": {
             "explorer": "raw = \"bad\"\ntry:\n    val = int(raw)\nexcept ValueError:\n    val = ???\nprint(val)\n",
@@ -3526,7 +4978,7 @@
           "concepts": [
             "error_handling"
           ],
-          "shardReward": 160,
+          "shardReward": 155,
           "unlockId": null,
           "starterCode": {
             "explorer": "a = 20\nb = 0\ntry:\n    ans = a // b\nexcept ZeroDivisionError:\n    ans = ???\nprint(ans)\n",
@@ -3570,7 +5022,7 @@
             "error_handling",
             "dictionaries"
           ],
-          "shardReward": 165,
+          "shardReward": 160,
           "unlockId": null,
           "starterCode": {
             "explorer": "rooms = {\"north\": \"OPEN\"}\nname = \"south\"\ntry:\n    status = rooms[name]\nexcept KeyError:\n    status = \"???\"\nprint(status)\n",
@@ -3642,7 +5094,7 @@
             "error_handling",
             "for_loops"
           ],
-          "shardReward": 170,
+          "shardReward": 165,
           "unlockId": null,
           "starterCode": {
             "explorer": "items = [\"5\", \"oops\", \"15\"]\ntotal = 0\nfor x in items:\n    try:\n        total += int(x)\n    except ValueError:\n        continue\nprint(total)\n",
@@ -3677,7 +5129,7 @@
             "functions_return",
             "for_loops"
           ],
-          "shardReward": 180,
+          "shardReward": 182,
           "unlockId": null,
           "starterCode": {
             "explorer": "raw = [\"10\", \"null\", \"30\"]\ndef safe_parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\npower = sum(safe_parse(s) for s in raw)\nif power == 40:\n    print(\"AEGIS FREE!\")\n",
@@ -3710,7 +5162,7 @@
           "concepts": [
             "error_handling"
           ],
-          "shardReward": 160,
+          "shardReward": 162,
           "unlockId": null,
           "choices": [
             {
@@ -4097,7 +5549,7 @@
     },
     {
       "id": "realm-32-04-citadel",
-      "number": 6,
+      "number": 8,
       "name": "Null's Polygon Citadel",
       "dragon": {
         "id": "dragon-vortex",
@@ -4106,7 +5558,11 @@
         "element": "Gravity",
         "rescueDialogue": "All 32 Bits are back! Hold on tight: Pyria is jumping into full 64-Bit Nintendo 64 3D!"
       },
-      "miniVisualUpgrade": "Bit 32 Restored: 64-Bit Era Unlocked! The 3D block tiles burst into a full free-roam chunky 3D world!",
+      "miniVisualUpgrade": "Bits 31-32 Restored: 64-Bit Era Unlocked! The 3D block tiles burst into a full free-roam chunky 3D world!",
+      "bitsRestored": [
+        31,
+        32
+      ],
       "storyIntro": "Lord Null's Polygon Citadel floats in glowing wireframe space! Use your `try / except` shields and everything you learned in the 32-Bit Era to rescue Vortex!",
       "storyOutro": "Vortex spins open a swirling 3D portal. Welcome to the 64-Bit Nintendo 64 Era!",
       "primaryConcepts": [
@@ -4218,8 +5674,8 @@
             "choices": [
               {
                 "id": "a",
-                "label": "15",
-                "explanation": "Spot on! `\"10\"` adds `10`, `\"null\"` is safely skipped by `except ValueError: pass`, and `\"5\"` adds `5` for `15`."
+                "label": "It crashes with ValueError",
+                "explanation": "Because `except ValueError:` catches the error from `int(\"null\")`, the loop finishes without crashing."
               },
               {
                 "id": "b",
@@ -4233,11 +5689,11 @@
               },
               {
                 "id": "d",
-                "label": "It crashes with ValueError",
-                "explanation": "Because `except ValueError:` catches the error from `int(\"null\")`, the loop finishes without crashing."
+                "label": "15",
+                "explanation": "Spot on! `\"10\"` adds `10`, `\"null\"` is safely skipped by `except ValueError: pass`, and `\"5\"` adds `5` for `15`."
               }
             ],
-            "correctChoiceId": "a"
+            "correctChoiceId": "d"
           }
         },
         {

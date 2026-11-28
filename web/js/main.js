@@ -230,6 +230,25 @@ function getRealm(realmId) {
   return state.era?.realms?.[0] || null;
 }
 
+/**
+ * How a realm's restored Bits read to the player: "Bit 7", "Bits 19-20", or
+ * null for a realm that restores none.
+ *
+ * Each realm carries its own numbers in `bitsRestored` (content/eras/*.json)
+ * because they cannot be worked out from its position: the 8-bit era restores
+ * one Bit per realm, the 32-bit era two, the 64-bit era four or eight, and the
+ * 16-bit era's Act III and IV realms restore none at all. This used to read
+ * `realm.number`, so every era counted from "Bit 1" again and disagreed with the
+ * realm's own upgrade note and its dragon's dialogue.
+ */
+function bitLabel(realm) {
+  const bits = (Array.isArray(realm?.bitsRestored) ? realm.bitsRestored : [])
+    .filter((b) => Number.isFinite(b));
+  if (bits.length === 0) return null;
+  if (bits.length === 1) return `Bit ${bits[0]}`;
+  return `Bits ${bits[0]}-${bits[bits.length - 1]}`;
+}
+
 function getTrial(trialId) {
   for (const era of getAllLoadedEras()) {
     for (const realm of era.realms || []) {
@@ -1722,7 +1741,10 @@ async function handleEntityInteractInner(entity) {
       const dragonFree = Boolean(dragon && rescued.has(dragon.id));
       let msg = realm?.storyIntro || npc.personality;
       if (dragonFree) {
-        msg = `Wonderful work, ${save.heroName}! ${dragon.name} is free and Bit ${realm.number} is restored! Step through the glowing exit Portal to continue your quest through Pyria!`;
+        const freedBits = bitLabel(realm);
+        msg = freedBits
+          ? `Wonderful work, ${save.heroName}! ${dragon.name} is free and ${freedBits} is restored! Step through the glowing exit Portal to continue your quest through Pyria!`
+          : `Wonderful work, ${save.heroName}! ${dragon.name} is free! Step through the glowing exit Portal to continue your quest through Pyria!`;
       } else if (solvedCount > 0 && nextTrial) {
         msg = `You've conquered ${solvedCount} of ${realmTrials.length} Trials in ${realm?.name}, ${save.heroName}! Follow the gold ! marker on your minimap to find "${nextTrial.title}".`;
       } else if (solvedCount >= realmTrials.length && realmTrials.length > 0 && dragon) {
@@ -1957,14 +1979,14 @@ async function handleEntityInteractInner(entity) {
       state.world.setPaused(true);
       audio.playVaultShatter();
       audio.playDragonRescue();
-      const bitNum = realm?.number ?? save.rescuedDragons.length + 1;
+      const bits = bitLabel(realm);
       const dragonName = realm?.dragon?.name || 'the Dragon';
       const dragonTitle = realm?.dragon?.title || 'Dragon Guardian';
       const upgradeNote = realm?.miniVisualUpgrade || 'Portal unlocked!';
 
       await playCutscene({
         id: `${realm.id}:postBoss`,
-        title: `✨ BIT ${bitNum} RESTORED`,
+        title: bits ? `✨ ${bits.toUpperCase()} RESTORED` : '✨ WORLD UPGRADE RESTORED',
         subtitle: `${dragonName} — ${dragonTitle}`,
         beats: postBossBeats,
         save,
@@ -1982,7 +2004,9 @@ async function handleEntityInteractInner(entity) {
       if (!save.seenCutscenes.includes(postBossKey)) {
         save.seenCutscenes.push(postBossKey);
       }
-      showToast(`✨ Bit ${bitNum} Restored! ${dragonName} is free! ${upgradeNote}`);
+      showToast(bits
+        ? `✨ ${bits} Restored! ${dragonName} is free! ${upgradeNote}`
+        : `✨ ${dragonName} is free! ${upgradeNote}`);
       maybeShowGuestCloudNudge(save);
       await refreshLiveContent();
       updateHud();
@@ -1999,10 +2023,12 @@ async function handleEntityInteractInner(entity) {
       onConfirm: async () => {
         if (!alreadyRescued) {
           save.rescuedDragons.push(entity.refId);
-          const bitNum = realm?.number ?? save.rescuedDragons.length;
+          const bits = bitLabel(realm);
           const dragonName = realm?.dragon?.name || 'the Dragon';
           const upgradeNote = realm?.miniVisualUpgrade || 'Portal unlocked!';
-          showToast(`✨ Bit ${bitNum} Restored! ${dragonName} is free! ${upgradeNote}`);
+          showToast(bits
+            ? `✨ ${bits} Restored! ${dragonName} is free! ${upgradeNote}`
+            : `✨ ${dragonName} is free! ${upgradeNote}`);
           maybeShowGuestCloudNudge(save);
           await refreshLiveContent();
           updateHud();
