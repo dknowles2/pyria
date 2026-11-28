@@ -80,7 +80,7 @@
           "id": "trial-01-02",
           "trialType": "fix_bug",
           "title": "The Silenced Meadow Greeting",
-          "storyPrompt": "Lord Null broke the meadow greeting! Lines that start with `#` are notes for humans, so Python skips them. When you press Run, Python hits an error before Spark can hear you. Look closely at the spell and fix it!",
+          "storyPrompt": "Lord Null broke the meadow greeting! When you press Run, Python hits an error before Spark can hear you. Lines that start with `#` are notes for humans, so Python skips them. Look closely at the spell and fix it!",
           "objective": "Fix the broken `say()` spell so it outputs: Wake up, Spark!",
           "concepts": [
             "function_calls",
@@ -111,7 +111,7 @@
           "id": "trial-01-03",
           "trialType": "code",
           "title": "Your First say() Spell",
-          "storyPrompt": "Now it is your turn to type a Python spell from scratch! You can wrap text in double quotes (`\"...\"`) or single quotes (`'...'`), as long as both ends match. Click the code box below, type `say(\"Hello, Pyria!\")`, and press Run.",
+          "storyPrompt": "Now it is your turn to type a Python spell from scratch! Click the code box below, type `say(\"Hello, Pyria!\")`, and press Run.",
           "objective": "Use `say()` to display the exact message: Hello, Pyria!",
           "concepts": [
             "function_calls",
@@ -141,7 +141,7 @@
           "id": "trial-01-03b",
           "trialType": "code",
           "title": "Send a Meadow Signal",
-          "storyPrompt": "Great job on your first `say()` spell! Practice makes it stick. Cast `say()` one more time with matching quotes and parentheses to send a signal across the grass: `Spark is near!`",
+          "storyPrompt": "Great job on your first `say()` spell! Practice makes it stick. You can wrap text in double quotes (`\"...\"`) or single quotes (`'...'`), as long as both ends match. Cast `say()` one more time to send a signal across the grass: `Spark is near!`",
           "objective": "Use `say()` to display the exact message: Spark is near!",
           "concepts": [
             "function_calls",
@@ -268,7 +268,7 @@
               {
                 "id": "a",
                 "label": "Fire + fly",
-                "explanation": "Careful! The `+` is outside the quotes, so Python uses it as glue instead of printing the `+` symbol."
+                "explanation": "Careful! The `+` is outside the quotes, so Python uses it as glue instead of showing the `+` symbol."
               },
               {
                 "id": "b",
@@ -323,7 +323,7 @@
           "id": "trial-01-05c",
           "trialType": "fix_bug",
           "title": "The Squished Meadow Banner",
-          "storyPrompt": "Lord Null stole the space out of the festival banner, so it prints `PyriaRocks` instead of `Pyria Rocks`! Add a space inside one of the quoted strings so the two words separate cleanly.",
+          "storyPrompt": "Lord Null stole the space out of the festival banner, so it says `PyriaRocks` instead of `Pyria Rocks`! Add a space inside one of the quoted strings so the two words separate cleanly.",
           "objective": "Fix the glued strings so `say()` outputs: Pyria Rocks",
           "concepts": [
             "strings",
@@ -331,7 +331,7 @@
           ],
           "shardReward": 30,
           "unlockId": null,
-          "bugSummary": "The banner prints PyriaRocks with no space between the two words.",
+          "bugSummary": "The banner says PyriaRocks with no space between the two words.",
           "starterCode": {
             "explorer": "# Add a space inside one of the strings!\nsay(\"Pyria\" + \"Rocks\")\n",
             "standard": "say(\"Pyria\" + \"Rocks\")\n",
@@ -355,7 +355,7 @@
           "trialType": "code",
           "title": "Unseal Spark's Lightning Vault",
           "storyPrompt": "You reached Spark's Lightning Vault! Use both spells you learned in Whispering Meadow: shout the ready signal on line 1, then glue two strings together on line 2 to open the vault!",
-          "objective": "Line 1: use `shout()` with `Spark ready!` (`shout()` prints it in all caps). Line 2: use `say()` with `+` to join `\"Open\"` and `\"the vault!\"` with a space between them.",
+          "objective": "Line 1: use `shout()` with `Spark ready!` (`shout()` turns it into all caps). Line 2: use `say()` with `+` to join `\"Open\"` and `\"the vault!\"` with a space between them.",
           "concepts": [
             "function_calls",
             "strings",
@@ -408,7 +408,7 @@
             {
               "id": "a",
               "label": "Pyria + !",
-              "explanation": "Close! The `+` is outside the quotes, so Python uses it to glue the two strings together instead of printing `+`."
+              "explanation": "Close! The `+` is outside the quotes, so Python uses it to glue the two strings together instead of showing `+`."
             },
             {
               "id": "b",
@@ -753,7 +753,7 @@
             {
               "id": "d",
               "label": "Error",
-              "explanation": "It's valid Python! `stones = 6` creates the box, and `say(stones)` prints what's inside."
+              "explanation": "It's valid Python! `stones = 6` creates the box, and `say(stones)` shows what's inside."
             }
           ],
           "correctChoiceId": "b",
@@ -776,16 +776,16 @@
           ],
           "shardReward": 35,
           "unlockId": null,
-          "bugSummary": "The bridge counter prints the word 'stones' instead of the number 6.",
+          "bugSummary": "The bridge counter says the word 'stones' instead of the number 6.",
           "starterCode": {
             "explorer": "# Look closely at line 2!\nstones = 6\nsay(\"stones\")\n",
-            "standard": "# Why does this print the word instead of 6?\nstones = 6\nsay(\"stones\")\n",
+            "standard": "# Why does this say the word instead of 6?\nstones = 6\nsay(\"stones\")\n",
             "challenge": "stones = 6\nsay(\"stones\")\n"
           },
           "referenceSolution": "stones = 6\nsay(stones)\n",
           "testCode": "assert stones == 6\nassert OUTPUT.strip() == '6', f'Expected 6, got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip grins: \"Without quotes, Python opens the variable box instead of printing its name.\"",
+            "tier1_nudge": "Pip grins: \"Without quotes, Python opens the variable box instead of saying its name.\"",
             "tier2_pattern": "Pass the variable name without quotes: say(<variable>)",
             "tier3_walkthrough": "Line 2 should read:\nsay(stones)"
           },
@@ -866,12 +866,12 @@
               {
                 "id": "c",
                 "label": "hero = Pip",
-                "explanation": "Line 1 quietly stores `\"Pip\"` in `hero`. Line 2 only prints the quoted word `hero`."
+                "explanation": "Line 1 quietly stores `\"Pip\"` in `hero`. Line 2 only says the quoted word `hero`."
               },
               {
                 "id": "d",
                 "label": "Error",
-                "explanation": "It's valid Python! It just prints the word `hero` because of the quotes."
+                "explanation": "It's valid Python! It just says the word `hero` because of the quotes."
               }
             ],
             "correctChoiceId": "a"
@@ -890,7 +890,7 @@
           ],
           "shardReward": 35,
           "unlockId": null,
-          "bugSummary": "The spell prints the word 'pet' instead of the dragon name stored inside `pet`.",
+          "bugSummary": "The spell says the word 'pet' instead of the dragon name stored inside `pet`.",
           "starterCode": {
             "explorer": "# Remove the quotes around pet on line 2!\npet = \"Spark\"\nsay(\"pet\")\n",
             "standard": "pet = \"Spark\"\nsay(\"pet\")\n",
@@ -1133,7 +1133,7 @@
               {
                 "id": "d",
                 "label": "total",
-                "explanation": "There are no quotes around `total`, so Python prints the number inside `total` (`7`)."
+                "explanation": "There are no quotes around `total`, so Python says the number inside `total` (`7`)."
               }
             ],
             "correctChoiceId": "c"
@@ -2991,7 +2991,7 @@
             "challenge": ""
           },
           "referenceSolution": "shards = 20 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\nelif shards >= 10:\n    badge = \"BRONZE\"\nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
-          "testCode": "assert shards == 25, f\"Expected 25 shards, got {shards!r}\"\nassert isinstance(badge, str) and badge.strip().upper() == 'BRONZE', f\"Expected badge to be 'BRONZE', got {badge!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was said yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('BRONZE'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('BRONZE')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'BRONZE', got {_got!r} (check your spelling!)\"\n",
+          "testCode": "assert shards == 25, f\"Expected 25 shards, got {shards!r}\"\nassert isinstance(badge, str) and badge.strip().upper() == 'BRONZE', f\"Expected badge to be 'BRONZE', got {badge!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('BRONZE'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('BRONZE')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'BRONZE', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip sparkles: \"Python stops at the first `True` branch, so 25 will reach your new `elif` right before `else:`.\"",
             "tier2_pattern": "elif shards >= 10:\n    badge = \"<label>\"",
@@ -4098,7 +4098,7 @@
               {
                 "id": "d",
                 "label": "not AWAKE",
-                "explanation": "`not` only flips the Boolean condition; it does not change the printed text."
+                "explanation": "`not` only flips the Boolean condition; it does not change the text inside `say()`."
               }
             ],
             "correctChoiceId": "c"
@@ -5770,7 +5770,7 @@
           "referenceSolution": "word = \"GALE\"\nfor letter in word:\n    say(letter)\n",
           "testCode": "_want = ['G', 'A', 'L', 'E']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip points at the name after `for`: \"Pass that name to `say()` with no quotes, so Python opens the box on every turn.\"",
+            "tier1_nudge": "Pip points at the name after `for`: \"Put that name inside `say()` with no quotes, so Python opens the box on every turn.\"",
             "tier2_pattern": "for <letter_name> in word:\n    say(<letter_name>)",
             "tier3_walkthrough": "Write:\nfor letter in word:\n    say(letter)"
           },
@@ -6646,7 +6646,7 @@
           "id": "trial-08-04",
           "trialType": "code",
           "title": "Dual-Key Security Lock (and)",
-          "storyPrompt": "The Inner Sanctum door needs both `bits_ready == 7` and `has_key` to be `True`. Write an `if` check using `and` to set `door = \"OPEN\"` and say `\"ACCESS GRANTED\"`!",
+          "storyPrompt": "The Inner Sanctum door needs `bits_ready` to equal 7 and `has_key` to be `True`. Use `and` to check both rules and unlock the door!",
           "objective": "If `bits_ready` equals 7 and `has_key` is `True`, update the variable `door` to `'OPEN'` and say `'ACCESS GRANTED'`.",
           "concepts": [
             "boolean_logic",
