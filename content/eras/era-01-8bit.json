@@ -80,7 +80,7 @@
           "id": "trial-01-02",
           "trialType": "fix_bug",
           "title": "The Silenced Meadow Greeting",
-          "storyPrompt": "Lord Null broke the meadow greeting! When you press Run, Python hits an error before Spark can hear you. Look closely at the spell and fix it!",
+          "storyPrompt": "Lord Null broke the meadow greeting! Lines that start with `#` are notes for humans, so Python skips them. When you press Run, Python hits an error before Spark can hear you. Look closely at the spell and fix it!",
           "objective": "Fix the broken `say()` spell so it outputs: Wake up, Spark!",
           "concepts": [
             "function_calls",
@@ -111,7 +111,7 @@
           "id": "trial-01-03",
           "trialType": "code",
           "title": "Your First say() Spell",
-          "storyPrompt": "Now it is your turn to type a Python spell from scratch! Click the code box below, type `say(\"Hello, Pyria!\")`, and press Run.",
+          "storyPrompt": "Now it is your turn to type a Python spell from scratch! You can wrap text in double quotes (`\"...\"`) or single quotes (`'...'`), as long as both ends match. Click the code box below, type `say(\"Hello, Pyria!\")`, and press Run.",
           "objective": "Use `say()` to display the exact message: Hello, Pyria!",
           "concepts": [
             "function_calls",
@@ -924,7 +924,7 @@
           "id": "trial-02-02d",
           "trialType": "code",
           "title": "Glue Two String Variables!",
-          "storyPrompt": "Just like adding two number boxes, you can glue two **string** variable boxes together with `+` and store the combined text in a new variable! Remember: no quotes around variable names.",
+          "storyPrompt": "You can glue two **string** variable boxes together with `+` and store the combined text in a new variable! Variable names cannot have spaces, so Python programmers join words with an underscore like `part_a`. Remember: no quotes around variable names.",
           "objective": "Glue `part_a` and `part_b` together with `+` into the variable `place`, then call `say()` with `place`.",
           "concepts": [
             "variables",
@@ -996,7 +996,7 @@
         {
           "id": "trial-02-03",
           "trialType": "code",
-          "title": "Your First Variable Box",
+          "title": "A Number Inside a Variable Box!",
           "storyPrompt": "Now create your own variable box from scratch! Put the number `10` inside a box called `gems` (`gems = 10`), then call `say(gems)` to open the stone gate!",
           "objective": "Create the variable `gems` storing 10, then call `say()` with `gems`.",
           "concepts": [
@@ -1070,7 +1070,7 @@
           "id": "trial-02-03b",
           "trialType": "code",
           "title": "Add Two Variable Boxes",
-          "storyPrompt": "Before we glue numbers onto text, let's practice simple math with variables! Add `left_gems` (8) and `right_gems` (5) together, store the sum in `total_gems`, and call `say(total_gems)`.",
+          "storyPrompt": "Now let's practice simple math with number boxes! Add `left_gems` (8) and `right_gems` (5) together, store the sum in `total_gems`, and call `say(total_gems)`.",
           "objective": "Add `left_gems` and `right_gems`, store the sum in the variable `total_gems`, then call `say()` with `total_gems`.",
           "concepts": [
             "variables",
@@ -2603,12 +2603,12 @@
           "unlockId": null,
           "skillRuneFor": "trial-03-05",
           "starterCode": {
-            "explorer": "torches = 8\nif torches > 5:\n    tunnel = \"BRIGHT\"\n    shout(\"I can see!\")\nelse:\n    \n",
-            "standard": "torches = 8\nif torches > 5:\n    tunnel = \"BRIGHT\"\n    shout(\"I can see!\")\n",
+            "explorer": "torches = 3\nif torches > 5:\n    tunnel = \"BRIGHT\"\n    shout(\"I can see!\")\nelse:\n    \n",
+            "standard": "torches = 3\nif torches > 5:\n    tunnel = \"BRIGHT\"\n    shout(\"I can see!\")\n",
             "challenge": ""
           },
-          "referenceSolution": "torches = 8\nif torches > 5:\n    tunnel = \"BRIGHT\"\n    shout(\"I can see!\")\nelse:\n    tunnel = \"DARK\"\n",
-          "testCode": "_want_tunnel = 'BRIGHT'\nassert tunnel == _want_tunnel, f\"Expected `tunnel` to be {_want_tunnel!r}, got {tunnel!r}\"\n_want = 'I CAN SEE!'\n_got = OUTPUT.strip()\nassert _got, \"Nothing was said yet! Make sure you call shout(...).\"\nif _got != _want and _got.replace(' ', '') == _want.replace(' ', ''):\n    assert False, f\"Almost! Check the spaces between words (got {_got!r}).\"\nassert _got == _want, f\"Expected {_want!r}, got {_got!r} (check your spelling and capital letters!)\"\n",
+          "referenceSolution": "torches = 3\nif torches > 5:\n    tunnel = \"BRIGHT\"\n    shout(\"I can see!\")\nelse:\n    tunnel = \"DARK\"\n",
+          "testCode": "_want_tunnel = 'DARK'\nassert tunnel == _want_tunnel, f\"Expected `tunnel` to be {_want_tunnel!r}, got {tunnel!r}\"\nassert OUTPUT.strip() == '', f\"When torches is 3, the if branch should not shout (got {OUTPUT.strip()!r}).\"\n",
           "hints": {
             "tier1_nudge": "Pip points below the `if` block: \"Start `else:` at 0 spaces, then indent the next line 4 spaces to fill the `tunnel` box.\"",
             "tier2_pattern": "else:\n    tunnel = \"<value>\"",
@@ -2624,11 +2624,11 @@
           "variants": [
             {
               "overrides": {
-                "torches": 2
+                "torches": 8
               },
-              "expectOutput": "",
+              "expectOutput": "I CAN SEE!",
               "expectVars": {
-                "tunnel": "DARK"
+                "tunnel": "BRIGHT"
               }
             }
           ]
@@ -2986,14 +2986,14 @@
           "shardReward": 50,
           "unlockId": null,
           "starterCode": {
-            "explorer": "shards = 50 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\nelif shards >= 10:\n    \nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
-            "standard": "shards = 50 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\n# Add your elif branch for shards >= 10 here:\n\nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
+            "explorer": "shards = 20 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\nelif shards >= 10:\n    \nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
+            "standard": "shards = 20 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\n# Add your elif branch for shards >= 10 here:\n\nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
             "challenge": ""
           },
-          "referenceSolution": "shards = 50 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\nelif shards >= 10:\n    badge = \"BRONZE\"\nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
-          "testCode": "assert shards == 55, f\"Expected 55 shards, got {shards!r}\"\nassert isinstance(badge, str) and badge.strip().upper() == 'SILVER', f\"Expected badge to be 'SILVER', got {badge!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('SILVER'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('SILVER')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'SILVER', got {_got!r} (check your spelling!)\"\n",
+          "referenceSolution": "shards = 20 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\nelif shards >= 10:\n    badge = \"BRONZE\"\nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
+          "testCode": "assert shards == 25, f\"Expected 25 shards, got {shards!r}\"\nassert isinstance(badge, str) and badge.strip().upper() == 'BRONZE', f\"Expected badge to be 'BRONZE', got {badge!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was said yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('BRONZE'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('BRONZE')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'BRONZE', got {_got!r} (check your spelling!)\"\n",
           "hints": {
-            "tier1_nudge": "Pip sparkles: \"Python stops at the first `True` branch, so 55 matches `SILVER`, and your new `elif` goes right before `else:`.\"",
+            "tier1_nudge": "Pip sparkles: \"Python stops at the first `True` branch, so 25 will reach your new `elif` right before `else:`.\"",
             "tier2_pattern": "elif shards >= 10:\n    badge = \"<label>\"",
             "tier3_walkthrough": "Complete the branches:\nelif shards >= 10:\n    badge = \"BRONZE\""
           },
@@ -3015,9 +3015,9 @@
             },
             {
               "overrides": {
-                "shards": 20
+                "shards": 55
               },
-              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert _norm(OUTPUT.strip()) == _norm('BRONZE')\nassert isinstance(badge, str) and badge.strip().upper() == 'BRONZE'\n"
+              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert _norm(OUTPUT.strip()) == _norm('SILVER')\nassert isinstance(badge, str) and badge.strip().upper() == 'SILVER'\n"
             },
             {
               "overrides": {
@@ -3120,7 +3120,7 @@
           "unlockId": null,
           "starterCode": {
             "explorer": "hill = 15\nif hill >= 20:\n    sled = \"FAST\"\nelif hill >= ???:\n    sled = \"STEADY\"\nelse:\n    sled = ???\nsay(sled)\n",
-            "standard": "hill = 15\n# 1. if hill is at least 20, sled is \"FAST\"\n# 2. elif hill is at least 10, sled is \"STEADY\"\n# 3. else, sled is \"SLOW\"\n# 4. print sled\n",
+            "standard": "hill = 15\n# 1. if hill is at least 20, sled is \"FAST\"\n# 2. elif hill is at least 10, sled is \"STEADY\"\n# 3. else, sled is \"SLOW\"\n# 4. say sled\n",
             "challenge": ""
           },
           "referenceSolution": "hill = 15\nif hill >= 20:\n    sled = \"FAST\"\nelif hill >= 10:\n    sled = \"STEADY\"\nelse:\n    sled = \"SLOW\"\nsay(sled)\n",
@@ -3753,7 +3753,7 @@
           "id": "trial-05-02",
           "trialType": "fix_bug",
           "title": "The Capital And Trap",
-          "storyPrompt": "Lord Null messed up the tree gate! Python crashes with an error before it can check the key and the torch. Python's special words must be spelled exactly right, with the same capital and small letters.",
+          "storyPrompt": "Lord Null messed up the tree gate! Python crashes with an error before it can check the key and the torch. Python's special words must be spelled exactly right, with the same capital and small letters. Notice `if can_enter:` at the bottom: because `can_enter` already holds `True` or `False`, you do not need `== True`.",
           "objective": "Fix the broken check so `can_enter` becomes `True` and Python says `Enter!`.",
           "concepts": [
             "boolean_logic",
@@ -4838,7 +4838,7 @@
           "id": "trial-06-03b",
           "trialType": "code",
           "title": "Either Hatch Sensor (or)",
-          "storyPrompt": "Practice `or` with two number comparisons before adding math! If `left_depth` is greater than 20 or `right_depth` is greater than 20, update the variable `alert` to `'ON'` and say `alert`.",
+          "storyPrompt": "Two depth sensors watch the flooded hatch! Practice `or` with two number comparisons before adding math: if either side gets deeper than 20, turn on the alert.",
           "objective": "If `left_depth` is greater than 20 or `right_depth` is greater than 20, update the variable `alert` to `'ON'` and say `alert`.",
           "concepts": [
             "variables",
@@ -4999,7 +4999,7 @@
           "unlockId": null,
           "starterCode": {
             "explorer": "# Which check does Python try first?\nair = 50 - 5\nif air >= 20:\n    gauge = \"HALF\"\nelif air >= 40:\n    gauge = \"FULL\"\nelse:\n    gauge = \"LOW\"\nsay(gauge)\n",
-            "standard": "# Why does a full tank print HALF?\nair = 50 - 5\nif air >= 20:\n    gauge = \"HALF\"\nelif air >= 40:\n    gauge = \"FULL\"\nelse:\n    gauge = \"LOW\"\nsay(gauge)\n",
+            "standard": "# Why does a full tank say HALF?\nair = 50 - 5\nif air >= 20:\n    gauge = \"HALF\"\nelif air >= 40:\n    gauge = \"FULL\"\nelse:\n    gauge = \"LOW\"\nsay(gauge)\n",
             "challenge": "air = 50 - 5\nif air >= 20:\n    gauge = \"HALF\"\nelif air >= 40:\n    gauge = \"FULL\"\nelse:\n    gauge = \"LOW\"\nsay(gauge)\n"
           },
           "referenceSolution": "air = 50 - 5\nif air >= 40:\n    gauge = \"FULL\"\nelif air >= 20:\n    gauge = \"HALF\"\nelse:\n    gauge = \"LOW\"\nsay(gauge)\n",
@@ -5693,7 +5693,7 @@
           "shardReward": 35,
           "unlockId": null,
           "starterCode": {
-            "explorer": "# Indent the print line by 4 spaces!\nfor letter in \"AIR\":\nsay(\"Wind!\")\n",
+            "explorer": "# Indent the say line by 4 spaces!\nfor letter in \"AIR\":\nsay(\"Wind!\")\n",
             "standard": "# Fix the indentation inside the loop\nfor letter in \"AIR\":\nsay(\"Wind!\")\n",
             "challenge": "for letter in \"AIR\":\nsay(\"Wind!\")\n"
           },
@@ -5753,7 +5753,7 @@
           "id": "trial-07-03b",
           "trialType": "code",
           "title": "Peek at the Loop Variable",
-          "storyPrompt": "The name right after `for` is the **loop variable**. On each turn, it holds the next letter of the word. Print it to watch the loop walk through `GALE` one letter at a time.",
+          "storyPrompt": "The name right after `for` is the **loop variable**. On each turn, it holds the next letter of the word. Say it to watch the loop walk through `GALE` one letter at a time.",
           "objective": "Write a `for` loop over `word` that says the loop variable on each turn, so each letter of `GALE` shows up on its own line.",
           "concepts": [
             "for_loops",
@@ -5770,7 +5770,7 @@
           "referenceSolution": "word = \"GALE\"\nfor letter in word:\n    say(letter)\n",
           "testCode": "_want = ['G', 'A', 'L', 'E']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip points at the name after `for`: \"Print that name with no quotes, so Python opens the box on every turn.\"",
+            "tier1_nudge": "Pip points at the name after `for`: \"Pass that name to `say()` with no quotes, so Python opens the box on every turn.\"",
             "tier2_pattern": "for <letter_name> in word:\n    say(<letter_name>)",
             "tier3_walkthrough": "Write:\nfor letter in word:\n    say(letter)"
           },
@@ -5861,8 +5861,8 @@
           "id": "trial-07-04b",
           "trialType": "code",
           "title": "Charge Up With += in a Loop",
-          "storyPrompt": "Now use a loop to build up a total! Start `charge` at 0, then add 5 on every turn of the loop. Print `charge` once after the loop, at 0 spaces, so it only says the final total.",
-          "objective": "Start the variable `charge` at 0. Loop over `wind` and add 5 to `charge` on each turn. Print `charge` once after the loop.",
+          "storyPrompt": "Now use a loop to build up a total! Start `charge` at 0, then add 5 on every turn of the loop. Say `charge` once after the loop, at 0 spaces, so it only says the final total.",
+          "objective": "Start the variable `charge` at 0. Loop over `wind` and add 5 to `charge` on each turn. Say `charge` once after the loop.",
           "concepts": [
             "for_loops",
             "variables",
@@ -5902,7 +5902,7 @@
           ],
           "introChoice": {
             "title": "Adding Shortcut (+=)",
-            "prompt": "Adding to a running total is so common that Python has a shortcut: `charge += 5` means the exact same thing as `charge = charge + 5`!",
+            "prompt": "Adding to a running total is so common that Python has a shortcut: `charge += 5` means the exact same thing as `charge = charge + 5`! Notice `say(charge)` sits at 0 spaces after the loop, so it only runs once at the end instead of on every turn.",
             "question": "What does `charge` equal after this loop?",
             "codeSnippet": "charge = 0\nfor letter in \"SKY\":\n    charge += 5\nsay(charge)",
             "choices": [
@@ -5935,7 +5935,7 @@
           "trialType": "code",
           "title": "Count the Rune Letters",
           "storyPrompt": "A loop can count things for you! Start `count` at 0 and add 1 on every turn. When the loop ends, `count` holds how many letters the storm rune has.",
-          "objective": "Start the variable `count` at 0. Loop over `rune`, adding 1 to `count` on each turn with `+=`. Print `count` once after the loop.",
+          "objective": "Start the variable `count` at 0. Loop over `rune`, adding 1 to `count` on each turn with `+=`. Say `count` once after the loop.",
           "concepts": [
             "for_loops",
             "variables",
@@ -6530,7 +6530,7 @@
           "trialType": "code",
           "title": "Build Nova's Star Password",
           "storyPrompt": "You can build new text inside a loop! Start `password` as empty text (`\"\"`, a pair of quotes with nothing inside). On each turn, glue the letter and then a `*` onto the end of `password`.",
-          "objective": "Start the variable `password` as empty text. Loop over `name`, and on each turn glue the letter and then `'*'` onto the end of `password`. Print `password` once after the loop.",
+          "objective": "Start the variable `password` as empty text. Loop over `name`, and on each turn glue the letter and then `'*'` onto the end of `password`. Say `password` once after the loop.",
           "concepts": [
             "for_loops",
             "strings",
@@ -6645,8 +6645,8 @@
         {
           "id": "trial-08-04",
           "trialType": "code",
-          "title": "Dual-Key Security Lock (and / or)",
-          "storyPrompt": "The Inner Sanctum door needs both `bits_ready == 7` and `has_key == True`. Write an `if` check using `and` to set `door = \"OPEN\"` and say `\"ACCESS GRANTED\"`!",
+          "title": "Dual-Key Security Lock (and)",
+          "storyPrompt": "The Inner Sanctum door needs both `bits_ready == 7` and `has_key` to be `True`. Write an `if` check using `and` to set `door = \"OPEN\"` and say `\"ACCESS GRANTED\"`!",
           "objective": "If `bits_ready` equals 7 and `has_key` is `True`, update the variable `door` to `'OPEN'` and say `'ACCESS GRANTED'`.",
           "concepts": [
             "boolean_logic",
@@ -6698,7 +6698,7 @@
           "trialType": "code",
           "title": "Count the Star Letters (or)",
           "storyPrompt": "Count how many letters in `STARLIGHT` are an `A` or an `I`. Use `or` inside the `if` check, and write a full comparison on each side of `or`.",
-          "objective": "Start the variable `found` at 0. Loop over `word`: if a letter equals `'A'` or equals `'I'`, add 1 to `found`. Print `found` once after the loop.",
+          "objective": "Start the variable `found` at 0. Loop over `word`: if a letter equals `'A'` or equals `'I'`, add 1 to `found`. Say `found` once after the loop.",
           "concepts": [
             "for_loops",
             "boolean_logic",
@@ -6772,7 +6772,7 @@
           "referenceSolution": "conduits = \"1101\"\nenergy = 0\nfor c in conduits:\n    if c == \"1\":\n        energy += 10\n    else:\n        energy += 5\nsay(energy)\n",
           "testCode": "_want = 35\nassert energy == _want, f'Expected energy == {_want!r}, got {energy!r}'\n_want = '35'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip glows: \"Inside the loop, use `if` and `else` to pick how much to add. Print once after the loop.\"",
+            "tier1_nudge": "Pip glows: \"Inside the loop, use `if` and `else` to pick how much to add. Say `energy` once after the loop.\"",
             "tier2_pattern": "for c in conduits:\n    if c == \"<on_bit>\":\n        energy += <big>\n    else:\n        energy += <small>\nsay(energy)",
             "tier3_walkthrough": "Write:\nfor c in conduits:\n    if c == \"1\":\n        energy += 10\n    else:\n        energy += 5\nsay(energy)"
           },
@@ -6867,7 +6867,7 @@
           "trialType": "code",
           "title": "Secret Rune: Nova's Starlight Multiplier",
           "storyPrompt": "A secret star rune floats above the citadel! Each `*` in `stars` is one star, and every star doubles Nova's power. Use a loop to find the final power and unlock Nova's 8-Bit Crown Charm!",
-          "objective": "Start with `power` at 1. Loop over `stars`, multiplying `power` by 2 on each turn. Print `power` after the loop.",
+          "objective": "Start with `power` at 1. Loop over `stars`, multiplying `power` by 2 on each turn. Say `power` after the loop.",
           "concepts": [
             "for_loops",
             "basic_math",
@@ -6883,7 +6883,7 @@
           "referenceSolution": "stars = \"****\"\npower = 1\nfor star in stars:\n    power = power * 2\nsay(power)\n",
           "testCode": "_want = 16\nassert power == _want, f'Expected power == {_want!r}, got {power!r}'\n_want = '16'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip twinkles: \"Inside the loop, update `power` using its old value times 2. Print once after the loop.\"",
+            "tier1_nudge": "Pip twinkles: \"Inside the loop, update `power` using its old value times 2. Say `power` once after the loop.\"",
             "tier2_pattern": "for star in stars:\n    power = power * <factor>\nsay(power)",
             "tier3_walkthrough": "Write:\nfor star in stars:\n    power = power * 2\nsay(power)"
           },
