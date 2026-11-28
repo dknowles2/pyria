@@ -29,6 +29,7 @@ Pyria is primarily for **kids around 10 years old**. All player-facing text—in
 - A trial's `concepts` tags are player-visible (trial modal pills, weekly parent digest), so each one must be **demonstrated by that trial's own code**. `npm run test:content` enforces this; do not derive tags from `requiredConstructs`.
 - A realm's boss is `realm.cutscenes.bossTrialId`. Never infer it from a trial id's suffix.
 - Shard rewards rise across a realm, the boss tops its realm, boss rewards never fall as realms advance, and lettered drill trials (`-04b`) stay near the era's floor.
+- Every realm has 6 **Skill Runes** (trials with `skillRuneFor`), and its boss stays locked until `skillRunesRequired` of them are solved. A rune repeats one earlier lesson in the same realm, teaches nothing new, and its map marker sits near that lesson. `npm run test:content` enforces the structure and realm fit; see section 11 of `.agents/rules/lesson-authoring.md`.
 
 ## Keep `README.md`, the Main Website (`site/`), and Screenshots Accurate
 

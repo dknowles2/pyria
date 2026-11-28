@@ -109,17 +109,53 @@ Each trial has a marker in `content/maps/<realm>.json` carrying a player-visible
 - `assets/world/maps_bundle.js` is a derived copy of the maps read only by `assets/world/preview.html`; the game fetches `content/maps` directly. `assets/tilesets/build_tilesets.py` now bundles only two of the 36 maps, so regenerating it would discard the rest. Patch it in place, or leave it.
 
 ## 11. Skill Runes (Repetition Before the Boss)
-Every realm has **6 Skill Runes**: optional practice challenges on the realm map. A realm's boss trial stays locked until the player has solved `realm.skillRunesRequired` of them (2 everywhere today).
+Every realm has **6 Skill Runes**: optional practice challenges on the realm map that each repeat one earlier lesson's skill in a new situation. A realm's boss trial stays locked until the player has solved `realm.skillRunesRequired` of them (2 everywhere today). The secret bonus rune is separate: it still opens after the boss and is never a Skill Rune.
 
-- **A Skill Rune is a trial with `skillRuneFor`**, the id of the earlier lesson it repeats. Its id ends in `-r<number>` (`trial-04-r1`, `trial-16-03-r2`), its title starts with `Skill Rune: `, and it sits at the end of the realm's `trials` list, after the bonus.
-- **It teaches nothing new.** Same skill as its source lesson, new situation: different story, names, values, and output. No `introChoice`, no `multiple_choice`. `npm run test:content` fails a rune that uses anything the player had not seen by the time its source lesson was solved.
-- **About the same difficulty as the source lesson**, at the era's drill floor for shards (35, 45, 60, 70 for eras 1-4).
-- **Map marker:** one `skill_rune` entity per rune in `content/maps/<realm>.json`, with `refId` = the rune, `requiredTrialId` = its source lesson, `label` = the rune's title, on a free walkable tile near the source lesson's marker. The marker unlocks when the source lesson is solved.
-- The game logic lives in `web/js/skillRunes.js` (boss lock, rune counts) and is shared by `main.js` and `world.js`. The secret bonus rune is separate: it still opens after the boss and does not count as a Skill Rune.
+Everything marked **(enforced)** below fails `npm run test:content`. `scripts/validate-content.test.mjs` breaks each rule on a copy of the content to prove the check still fires, so if you change one of these rules, change its test too.
+
+### Structure
+| Field / place | Rule |
+| :--- | :--- |
+| `skillRuneFor` | The id of the regular lesson in the **same realm** that the rune repeats: never the boss, the bonus, or another rune. **(enforced)** |
+| `id` | `<boss id prefix>-r<n>` (`trial-04-r1`, `trial-16-03-r2`), numbered `r1`..`r6` in list order. **(enforced)** |
+| Position | All 6 runes sit together at the **end** of the realm's `trials` list, after the bonus. **(enforced)** |
+| `title` | Starts with `Skill Rune: ` and repeats no other title in the realm. **(enforced)** |
+| `trialType` | At least **4 `code`** and at most **2 `fix_bug`** per realm. No `multiple_choice`. **(enforced)** |
+| `introChoice` | Never. A rune teaches nothing new. **(enforced)** |
+| `unlockId` | `null`. **(enforced)** |
+| `variants` | `code` runes need at least one, so a hard-coded answer fails. **(enforced)** |
+| `bugSummary` | Required on `fix_bug` runes. **(enforced)** |
+| `shardReward` | Exactly the era's drill floor: 35, 45, 60, 70 for eras 1-4, and below the realm boss. **(enforced)** |
+| `realm.skillRunesRequired` | A whole number from 1 to the realm's rune count. **(enforced)** |
+
+### Fit for the realm
+A rune is only appropriate for its realm if a player who has just solved its source lesson can do it, and doing it practises that lesson's skill.
+- **It practises its source lesson's skill:** its `concepts` share at least one tag with the source lesson. **(enforced)**
+- **It tags only what the player has met:** every `concepts` tag was already taught by a required lesson by the time the source lesson is solved. **(enforced)**
+- **It uses only Python the player has seen:** every building block in its code (statement and value kinds, operators, built-in commands, list and text actions) appeared in a required lesson up to and including the source lesson. Bonus trials don't count, because players can skip them. Functions, classes, and class actions the rune defines itself are fine. So 8-bit runes use `say()` and `shout()`, never `print()`; no rune uses `range()`, `%`, or `.upper()` before its era teaches them. **(enforced)**
+- **Its starter code doesn't already pass:** `starterCode.standard`, and for `fix_bug` runes also `starterCode.challenge`. **(enforced)**
+- **About the same difficulty as the source lesson.** This is practice, not a boss. Keep the same number of steps, and add at most one small, already-known step.
+- **Same skill, new situation:** a different story, variable names, values, and output from the source lesson. Use this realm's places and characters (its dragon, Pip, Bram, Lord Null). When two runes repeat the same lesson, make them clearly different tasks.
+- **Fix-the-bug runes** use a bug the player has already learned to fix (missing colon, missing indent, `=` vs `==`, missing quotes, a wrong comparison sign, branches in the wrong order, and so on).
+- Everything else in rules 0-7 applies as usual: plain English, scaffolded `standard` starters, condition-first objectives, three progressive hint tiers, concepts backed by code.
+
+### Map marker
+One `skill_rune` entity per rune in `content/maps/<realm>.json`:
+```json
+{"id": "rune-04-r1", "type": "skill_rune", "x": 21, "y": 37, "label": "Skill Rune: Feed the Penguin", "refId": "trial-04-r1", "spriteKey": "statue", "requiredTrialId": "trial-04-01"}
+```
+- `refId` is the rune, `requiredTrialId` is its source lesson (the marker unlocks when that lesson is solved), and `label` copies the rune's title. **(enforced)**
+- It sits on a free walkable tile that no other entity shares. **(enforced)**
+- It is within **6 tiles** of its source lesson's marker, at least **4 tiles** from the spawn point (so a new player's first prompt is a lesson, not a locked rune), and at least **2.5 tiles** from every other marker. **(enforced)**
+- It can be **reached from spawn once the lessons up to and including its source are solved**: the check walks the map with each lesson gate's dynamic tiles open or shut accordingly. **(enforced)**
+- Edit maps as text (rule 10) and patch `assets/world/maps_bundle.js` in place.
+
+### Game code
+`web/js/skillRunes.js` holds the rules (rune counts, the boss lock, rune unlocking) and is shared by `main.js` (boss gate, HUD `Runes: n/2`, prompts, Pip's tips) and `world.js` (markers, minimap, Walk to Next). `renderer3d.js` and `n64Renderer.js` draw the markers in the 32-bit and 64-bit eras. Keep realm lesson counts that players see (the HUD, Elder Ada, the Secret Rune lock) on `getCoreTrials()`, which leaves out the bonus and the runes.
 
 ## 12. Verification
 - After editing any lesson file, always run:
-  - `npm run test:content` (validates schema, maps, reference solutions, `requiredConstructs`, `variants`, and concept backing)
+  - `npm run test:content` (validates schema, maps, reference solutions, `requiredConstructs`, `variants`, concept backing, and the Skill Rune rules in section 11)
   - `npm run test:text` (rule 0 over the content JSON, the maps, `web/js`, and `web/index.html`)
   - `npm run build:assets` (rebuilds `dist/assets/`)
 - After editing anything under `web/js`, also run:

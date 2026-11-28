@@ -12,7 +12,8 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
-const CONTENT_DIR = path.join(ROOT, 'content');
+// PYRIA_CONTENT_DIR lets scripts/validate-content.test.mjs check a modified copy of content/.
+const CONTENT_DIR = process.env.PYRIA_CONTENT_DIR ? path.resolve(process.env.PYRIA_CONTENT_DIR) : path.join(ROOT, 'content');
 
 const VALID_TRIAL_TYPES = new Set(['code', 'multiple_choice', 'fix_bug']);
 // Skill Runes: optional repetition challenges on the realm map. Each one repeats an
@@ -20,6 +21,21 @@ const VALID_TRIAL_TYPES = new Set(['code', 'multiple_choice', 'fix_bug']);
 // has solved `skillRunesRequired` of them.
 const SKILL_RUNES_PER_REALM = 6;
 const SKILL_RUNE_ID = /-r\d+$/;
+const SKILL_RUNE_TITLE_PREFIX = 'Skill Rune: ';
+const SKILL_RUNE_MIN_CODE = 4; // per realm: at least 4 "write the code" runes...
+const SKILL_RUNE_MAX_FIX = 2; // ...and at most 2 "fix the bug" runes
+// Runes are drills: they pay each era's drill floor (lesson-authoring rule 8).
+const SKILL_RUNE_SHARD_REWARD = {
+  'era-01-8bit': 35,
+  'era-02-16bit': 45,
+  'era-03-32bit': 60,
+  'era-04-64bit': 70,
+};
+// Where a rune's map marker may sit
+const SKILL_RUNE_MAX_TILES_FROM_SOURCE = 6;
+const SKILL_RUNE_MIN_TILES_FROM_SPAWN = 4;
+const SKILL_RUNE_MIN_TILES_FROM_OTHERS = 2.5;
+const SOLID_ENTITY_TYPES = new Set(['npc', 'workshop', 'chest', 'vault']);
 const VALID_SIMPLE_CONSTRUCTS = new Set([
   'if', 'elif', 'else', 'for', 'while', 'while_true', 'break', 'continue',
   'def', 'return', 'class', 'try', 'except', 'with', 'list_comp', 'gen_exp', 'lambda',
@@ -46,6 +62,49 @@ function check(condition, message) {
   if (!condition) {
     errors.push(message);
   }
+}
+
+/**
+ * Tiles the hero can walk to from spawn when exactly the trials in `solved` are done:
+ * collision layer, solid entities, and each trial gate's dynamic tiles in their locked or unlocked state.
+ */
+function reachableTiles(map, solved) {
+  const W = map.width;
+  const H = map.height;
+  const col = map.layers.collision;
+  const dyn = new Map();
+  for (const e of map.entities || []) {
+    for (const t of (e && e.dynamicTiles) || []) dyn.set(`${t.x},${t.y}`, { ref: e.refId, t });
+  }
+  const solid = new Set(
+    (map.entities || []).filter((e) => e && SOLID_ENTITY_TYPES.has(e.type)).map((e) => `${e.x},${e.y}`)
+  );
+  const blocked = (x, y) => {
+    if (x < 0 || y < 0 || x >= W || y >= H) return true;
+    const key = `${x},${y}`;
+    if (dyn.has(key)) {
+      const { ref, t } = dyn.get(key);
+      return (solved.has(ref) ? t.collisionWhenUnlocked : t.collisionWhenLocked) === 1;
+    }
+    if (col[y]?.[x] === 1) return true;
+    return solid.has(key);
+  };
+  const start = `${map.spawn.x},${map.spawn.y}`;
+  const seen = new Set([start]);
+  const queue = [[map.spawn.x, map.spawn.y]];
+  while (queue.length) {
+    const [x, y] = queue.shift();
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx;
+      const ny = y + dy;
+      const key = `${nx},${ny}`;
+      if (!seen.has(key) && !blocked(nx, ny)) {
+        seen.add(key);
+        queue.push([nx, ny]);
+      }
+    }
+  }
+  return seen;
 }
 
 function isPlainObject(value) {
@@ -123,6 +182,10 @@ function main() {
   const seenTrialIds = new Set();
   const allTrials = [];
   const skillRunesByRealm = new Map();
+  const coreLessonsByRealm = new Map();
+  // Concepts the player has met by the time each regular lesson is solved (bonus trials are optional).
+  const conceptsTaught = new Set();
+  const conceptsTaughtAfter = new Map();
   let totalRealms = 0;
   let totalTrials = 0;
 
@@ -273,6 +336,21 @@ function main() {
           }
         }
 
+        const isRuneTrial = typeof trial.skillRuneFor === 'string';
+        const isBonusTrial = Boolean(trial.isBonus || trial.id.endsWith('-bonus'));
+        if (!isRuneTrial && !isBonusTrial) {
+          for (const c of trialConcepts || []) conceptsTaught.add(c);
+          conceptsTaughtAfter.set(trial.id, new Set(conceptsTaught));
+        }
+        const introCode = isPlainObject(trial.introChoice) ? trial.introChoice : {};
+        const teachCode = [
+          trial.referenceSolution,
+          trial.codeSnippet,
+          introCode.codeSnippet,
+          ...[...(Array.isArray(trial.choices) ? trial.choices : []), ...(Array.isArray(introCode.choices) ? introCode.choices : [])]
+            .map((c) => (isPlainObject(c) ? c.code : null)),
+        ].filter((c) => typeof c === 'string' && c.trim());
+
         allTrials.push({
           eraId,
           id: trial.id,
@@ -280,6 +358,9 @@ function main() {
           isBoss: trial.id === realmBossTrialId,
           isBonus: Boolean(trial.isBonus || trial.id.endsWith('-bonus')),
           skillRuneFor: typeof trial.skillRuneFor === 'string' ? trial.skillRuneFor : null,
+          teachCode,
+          starterStandard: isPlainObject(trial.starterCode) && typeof trial.starterCode.standard === 'string' ? trial.starterCode.standard : '',
+          starterChallenge: isPlainObject(trial.starterCode) && typeof trial.starterCode.challenge === 'string' ? trial.starterCode.challenge : '',
           concepts: trialConcepts || [],
           codeSnippet: typeof trial.codeSnippet === 'string' ? trial.codeSnippet : '',
           referenceSolution: typeof trial.referenceSolution === 'string' ? trial.referenceSolution : '',
@@ -294,6 +375,33 @@ function main() {
       const byId = new Map(realmTrials.map((t) => [t.id, t]));
       const runes = realmTrials.filter((t) => t.skillRuneFor !== undefined);
       skillRunesByRealm.set(realm.id, runes.map((t) => ({ id: t.id, source: t.skillRuneFor, title: t.title })));
+      coreLessonsByRealm.set(
+        realm.id,
+        realmTrials.filter((t) => !t.isBonus && t.skillRuneFor === undefined).map((t) => t.id)
+      );
+      // Structure: runes come last, numbered r1..rN, with mostly "write the code" runes
+      const firstRuneIdx = realmTrials.findIndex((t) => t.skillRuneFor !== undefined);
+      if (firstRuneIdx >= 0) {
+        check(
+          realmTrials.slice(firstRuneIdx).every((t) => t.skillRuneFor !== undefined),
+          `Realm "${realm.id}": Skill Runes must sit together at the end of the trials list, after the bonus`
+        );
+      }
+      runes.forEach((rune, i) => {
+        check(
+          String(rune.id).endsWith(`-r${i + 1}`),
+          `Realm "${realm.id}": Skill Runes must be numbered r1..r${runes.length} in order ("${rune.id}" is number ${i + 1})`
+        );
+      });
+      const codeRunes = runes.filter((t) => t.trialType === 'code').length;
+      const fixRunes = runes.filter((t) => t.trialType === 'fix_bug').length;
+      check(
+        codeRunes >= SKILL_RUNE_MIN_CODE && fixRunes <= SKILL_RUNE_MAX_FIX && codeRunes + fixRunes === runes.length,
+        `Realm "${realm.id}" Skill Runes need at least ${SKILL_RUNE_MIN_CODE} code and at most ${SKILL_RUNE_MAX_FIX} fix_bug runes, and no other types (has ${codeRunes} code, ${fixRunes} fix_bug)`
+      );
+      const runeTitles = new Set();
+      const otherTitles = new Set(realmTrials.filter((t) => t.skillRuneFor === undefined).map((t) => t.title));
+      const bossReward = byId.get(realmBossTrialId)?.shardReward;
       check(
         runes.length === SKILL_RUNES_PER_REALM,
         `Realm "${realm.id}" has ${runes.length} Skill Runes, expected ${SKILL_RUNES_PER_REALM}`
@@ -308,10 +416,53 @@ function main() {
         check(!rune.isBonus, `Skill Rune "${rune.id}" must not also be a bonus trial`);
         check(rune.id !== realmBossTrialId, `Skill Rune "${rune.id}" must not be the realm boss`);
         check(Boolean(source), `Skill Rune "${rune.id}" skillRuneFor "${rune.skillRuneFor}" is not a trial in realm "${realm.id}"`);
+        // Structure
+        check(
+          typeof rune.title === 'string' && rune.title.startsWith(SKILL_RUNE_TITLE_PREFIX),
+          `Skill Rune "${rune.id}" title must start with "${SKILL_RUNE_TITLE_PREFIX}"`
+        );
+        check(
+          !runeTitles.has(rune.title) && !otherTitles.has(rune.title),
+          `Skill Rune "${rune.id}" title "${rune.title}" repeats another title in realm "${realm.id}"`
+        );
+        runeTitles.add(rune.title);
+        check(rune.introChoice === undefined, `Skill Rune "${rune.id}" must not have an introChoice: runes teach nothing new`);
+        check(rune.unlockId === null, `Skill Rune "${rune.id}" unlockId must be null`);
+        if (rune.trialType === 'code') {
+          check(
+            Array.isArray(rune.variants) && rune.variants.length > 0,
+            `Skill Rune "${rune.id}" is a code rune and needs at least one variant so a hard-coded answer fails`
+          );
+        }
+        if (rune.trialType === 'fix_bug') {
+          check(typeof rune.bugSummary === 'string' && rune.bugSummary.trim(), `Skill Rune "${rune.id}" is a fix_bug rune and needs a bugSummary`);
+        }
+        const floor = SKILL_RUNE_SHARD_REWARD[eraId];
+        check(
+          floor === undefined || rune.shardReward === floor,
+          `Skill Rune "${rune.id}" shardReward must be ${floor}, the ${eraId} drill floor`
+        );
+        check(
+          !Number.isInteger(bossReward) || rune.shardReward < bossReward,
+          `Skill Rune "${rune.id}" must pay less than the realm boss (${bossReward})`
+        );
         if (source) {
           check(
             source.id !== realmBossTrialId && !source.isBonus && source.skillRuneFor === undefined,
             `Skill Rune "${rune.id}" must repeat a regular lesson, not "${source.id}"`
+          );
+          // Realm fit: practise the source lesson's skill, using only concepts taught so far
+          const runeConcepts = Array.isArray(rune.concepts) ? rune.concepts : [];
+          const sourceConcepts = new Set(Array.isArray(source.concepts) ? source.concepts : []);
+          check(
+            runeConcepts.some((c) => sourceConcepts.has(c)),
+            `Skill Rune "${rune.id}" must share at least one concept with the lesson it repeats ("${source.id}": ${[...sourceConcepts].join(', ')})`
+          );
+          const taught = conceptsTaughtAfter.get(source.id) || new Set();
+          const untaught = runeConcepts.filter((c) => !taught.has(c));
+          check(
+            untaught.length === 0,
+            `Skill Rune "${rune.id}" tags concepts not taught by the time "${source.id}" is solved: ${untaught.join(', ')}`
           );
           check(
             realmTrials.indexOf(source) < realmTrials.indexOf(rune),
@@ -425,6 +576,40 @@ function main() {
       check(Array.isArray(row) && row[m.x] === 0, `Map ${file}: Skill Rune marker "${m.id}" sits on a blocked tile`);
       const sharing = (map.entities || []).filter((e) => isPlainObject(e) && e !== m && e.x === m.x && e.y === m.y);
       check(sharing.length === 0, `Map ${file}: Skill Rune marker "${m.id}" shares its tile with "${sharing[0]?.id}"`);
+
+      // Realm fit on the map: near its lesson, clear of the arrival spot and other markers, and reachable
+      const sourceMarker = (map.entities || []).find((e) => isPlainObject(e) && e.type === 'trial' && e.refId === rune.source);
+      check(Boolean(sourceMarker), `Map ${file}: no trial marker for "${rune.source}", the lesson Skill Rune "${rune.id}" repeats`);
+      if (sourceMarker) {
+        const d = Math.hypot(m.x - sourceMarker.x, m.y - sourceMarker.y);
+        check(
+          d <= SKILL_RUNE_MAX_TILES_FROM_SOURCE,
+          `Map ${file}: Skill Rune marker "${m.id}" is ${d.toFixed(1)} tiles from its lesson's marker (max ${SKILL_RUNE_MAX_TILES_FROM_SOURCE})`
+        );
+      }
+      if (isPlainObject(map.spawn)) {
+        const ds = Math.hypot(m.x - map.spawn.x, m.y - map.spawn.y);
+        check(
+          ds >= SKILL_RUNE_MIN_TILES_FROM_SPAWN,
+          `Map ${file}: Skill Rune marker "${m.id}" is ${ds.toFixed(1)} tiles from spawn (min ${SKILL_RUNE_MIN_TILES_FROM_SPAWN}), so a new player would meet it before their first lesson`
+        );
+      }
+      const crowd = (map.entities || []).find(
+        (e) => isPlainObject(e) && e !== m && Math.hypot(e.x - m.x, e.y - m.y) < SKILL_RUNE_MIN_TILES_FROM_OTHERS
+      );
+      check(
+        !crowd,
+        `Map ${file}: Skill Rune marker "${m.id}" is within ${SKILL_RUNE_MIN_TILES_FROM_OTHERS} tiles of "${crowd?.id}"`
+      );
+      const core = coreLessonsByRealm.get(expectedRealmId) || [];
+      const k = core.indexOf(rune.source);
+      if (k >= 0 && isPlainObject(map.spawn) && Array.isArray(layers?.collision)) {
+        const reach = reachableTiles(map, new Set(core.slice(0, k + 1)));
+        check(
+          reach.has(`${m.x},${m.y}`),
+          `Map ${file}: Skill Rune marker "${m.id}" cannot be reached once the lessons up to "${rune.source}" are solved`
+        );
+      }
     }
     for (const e of runeEntities) {
       check(
@@ -457,6 +642,48 @@ coding = 0
 cheat_passed = []
 seen_features = set()
 seen_after = {}
+fine_seen = set()
+fine_after = {}
+
+def fine_features(code):
+    """Every Python building block a piece of code uses: statement and value kinds, operators,
+    built-in commands and actions. Names the code defines itself (its own functions, classes,
+    and class actions) are not new pieces to the player."""
+    try:
+        tree = ast.parse(code or "")
+    except SyntaxError:
+        return set()
+    own = {n.name for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
+    f = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and (
+            (isinstance(n.func, ast.Name) and n.func.id in own) or (isinstance(n.func, ast.Attribute) and n.func.attr in own)
+        ):
+            f.add("Call")
+            continue
+        name = type(n).__name__
+        if name in ("Module", "Expr", "Load", "Store", "Del", "Name"):
+            continue
+        f.add(name)
+        if isinstance(n, (ast.BinOp, ast.AugAssign, ast.BoolOp, ast.UnaryOp)):
+            f.add("op:" + type(n.op).__name__)
+        elif isinstance(n, ast.Compare):
+            for o in n.ops:
+                f.add("op:" + type(o).__name__)
+        elif isinstance(n, ast.Call):
+            if isinstance(n.func, ast.Name):
+                f.add("call:" + n.func.id)
+            elif isinstance(n.func, ast.Attribute):
+                f.add("method:" + n.func.attr)
+        elif isinstance(n, ast.Constant):
+            f.add("const:" + type(n.value).__name__)
+    return f
+
+def fine_teach(t):
+    out = set()
+    for c in t.get("teachCode") or []:
+        out |= fine_features(c)
+    return out
 
 def _calls(tree, names):
     for n in ast.walk(tree):
@@ -666,11 +893,11 @@ for t in trials:
     feats = extract_features(code_for_feats)
     if t.get("skillRuneFor"):
         # A Skill Rune unlocks right after the lesson it repeats, so it may only use
-        # what the player had seen by then.
-        known = seen_after.get(t["skillRuneFor"], seen_features)
-        new_feats = sorted(feats - known)
+        # the Python pieces the player had seen in a required lesson by then.
+        known = fine_after.get(t["skillRuneFor"], fine_seen)
+        new_feats = sorted(fine_teach(t) - known)
         if new_feats:
-            errs.append(f"Trial {tid}: Skill Rune uses features not yet taught by {t['skillRuneFor']}: {', '.join(new_feats)}")
+            errs.append(f"Trial {tid}: Skill Rune uses Python not yet taught by {t['skillRuneFor']}: {', '.join(new_feats)}")
     elif t["isBoss"] or t["isBonus"]:
         new_feats = sorted(feats - seen_features)
         if new_feats:
@@ -680,6 +907,9 @@ for t in trials:
         seen_features |= feats
     if not t.get("skillRuneFor"):
         seen_after[t["id"]] = frozenset(seen_features)
+        if not t["isBonus"]:
+            fine_seen |= fine_teach(t)
+        fine_after[t["id"]] = frozenset(fine_seen)
 
     if t["trialType"] not in ("code", "fix_bug") or not code.strip() or not t["testCode"].strip():
         continue
@@ -723,6 +953,21 @@ for t in trials:
     except Exception as e:
         errs.append(f"Trial {tid} referenceSolution failed: {type(e).__name__}: {e}")
         continue
+
+    if t.get("skillRuneFor"):
+        # A rune's starter code must not already pass (lesson-authoring rule 4).
+        tiers = [("standard", t.get("starterStandard") or "")]
+        if t["trialType"] == "fix_bug":
+            tiers.append(("challenge", t.get("starterChallenge") or ""))
+        for tier, starter in tiers:
+            if not starter.strip():
+                continue
+            try:
+                s_ok, _, _ = run_trial_code(starter, t["testCode"], t.get("requiredConstructs") or [], t.get("variants") or [])
+            except BaseException:
+                s_ok = False
+            if s_ok:
+                errs.append(f"Trial {tid}: Skill Rune starterCode.{tier} already passes before the player edits it")
 
     if check_cheats:
         cheat_lines = []
