@@ -109,7 +109,12 @@ async function handleApiConfig(
   });
 }
 
-async function handleApi(request: Request, env: Env, url: URL): Promise<Response> {
+async function handleApi(
+  request: Request,
+  env: Env,
+  url: URL,
+  ctx?: ExecutionContext
+): Promise<Response> {
   const method = request.method.toUpperCase();
   const pathname = url.pathname;
   const db = new PyriaD1(env);
@@ -193,7 +198,7 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
 
   // Parent & Admin Console API (/api/console/*)
   if (pathname.startsWith('/api/console/')) {
-    return handleConsoleRequest(request, env, db, auth, url);
+    return handleConsoleRequest(request, env, db, auth, url, ctx);
   }
 
   // Admin Digest Preview API (POST /api/admin/digest/preview)
@@ -555,7 +560,7 @@ async function serveStaticWithHeaders(
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const normalizedPath = normalizePathname(url.pathname);
     if (normalizedPath === null) {
@@ -563,7 +568,7 @@ export default {
     }
     try {
       if (normalizedPath.startsWith('/api/')) {
-        return await handleApi(request, env, url);
+        return await handleApi(request, env, url, ctx);
       }
       return await serveStaticWithHeaders(request, env, normalizedPath);
     } catch (err) {
