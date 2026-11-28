@@ -1,6 +1,6 @@
 # Pyria: Return of the Bits
 
-**Pyria** is a browser-based Python-learning RPG designed for a 10-year-old adventurer. Lord Null has drained the magical world of Pyria down to flat 8-bit pixels and caged its guardian dragons inside **Logic Vaults**. As the young **Code-Tamer**—joined by **Pip**, a tiny glitch-hatchling dragon sidekick—you write real Python 3 (running safely in-browser via **Pyodide** WebAssembly) to solve dungeon trials, rescue **36 Dragon Guardians**, earn **Byte Shards**, uncover hidden bonus rounds and Easter eggs, and watch the entire game evolve across video game history:
+**Pyria** is a browser-based Python-learning RPG designed for a 10-year-old adventurer. Lord Null has drained the magical world of Pyria down to flat 8-bit pixels and caged its guardian dragons inside **Logic Vaults**. As the young **Code-Tamer**—joined by **Pip**, a tiny glitch-hatchling dragon sidekick—you write real Python 3 (running safely in-browser via **Pyodide** WebAssembly) to solve dungeon trials, rescue **38 Dragon Guardians**, earn **Byte Shards**, uncover hidden bonus rounds and Easter eggs, and watch the entire game evolve across video game history:
 
 **8-Bit NES → 16-Bit SNES → 32-Bit PS1/GBA Isometric 2.5D → 64-Bit Nintendo 64 3D** *(with concept roadmap through 128-Bit, HD, and Modern 4K Sandbox!)*
 
@@ -16,7 +16,7 @@
 
 ---
 
-## The 4 Playable Eras & 36 Realms (`500+ Trials`)
+## The 4 Playable Eras & 38 Realms (`550+ Trials`)
 
 Every single Realm follows a **slow-growth scaffolded cadence** so new concepts never feel like a cliff:
 1. **Multiple Choice (`Predict & Choose`)** — Read real Python and predict the output or spot valid syntax first.
@@ -57,17 +57,19 @@ Every single Realm follows a **slow-growth scaffolded cadence** so new concepts 
 
 ---
 
-### Era 3: The 32-Bit Era — *The Isometric Frontier* (PS1 / GBA 2.5D · 6 Realms)
+### Era 3: The 32-Bit Era — *The 3D Block Frontier* (PS1 / GBA 2.5D · 8 Realms)
 *Pyria tilts into an **Isometric 2.5D Diorama** with sculpted 3D avatars, elevated terrain terraces (`elevation` heightmaps), an angled 32-bit isometric minimap, and crystalline 32-bit synth music:*
 
 | # | Realm | Dragon Guardian | Python Focus |
 | :-: | :--- | :--- | :--- |
 | **1** | **Blockstone Highlands** | **Terracrest** *(Earth)* | Tuples `(x, y, z)`, tuple unpacking, 3D elevation math |
-| **2** | **Sky-Forge Foundry** | **Anvilwing** *(Fire)* | List comprehensions (`[x * 2 for x in ... if ...]`), generator expressions & 2D/3D coordinate grids |
-| **3** | **Prism Caverns** | **Lumina** *(Light)* | Sets (`set()`, `&` intersection, `|` union) & nested dictionary maps |
-| **4** | **The Crystal Archives** | **Chronis** *(Crystal)* | Nested dictionaries (`rooms["hall"]["gems"]`), updating & adding inner keys, `.values()` / `.items()` loops |
-| **5** | **Shieldwall Bastion** | **Aegis** *(Prism)* | Error shields: `try` / `except ValueError` / `KeyError` / `ZeroDivisionError` with safe fallbacks |
-| **6** | **Null's Polygon Citadel** | **Vortex** *(Gravity)* | Error handling (`try` / `except`), safe parsers, 3D distance & **32-Bit Finale → Upgrades to 64-Bit N64 3D!** |
+| **2** | **Stepstone Ridge** | **Tally** *(Sand)* | `enumerate()`: walking a list with each item's position number, counting from 0 or 1 |
+| **3** | **Sky-Forge Foundry** | **Anvilwing** *(Fire)* | List comprehensions (`[x * 2 for x in ... if ...]`), generator expressions & 2D/3D coordinate grids |
+| **4** | **Prism Caverns** | **Lumina** *(Light)* | Sets: `set()` to drop repeats, `&` intersection, `|` union, `-` difference |
+| **5** | **The Crystal Archives** | **Chronis** *(Crystal)* | Reading nested dictionaries (`rooms["hall"]["gems"]`) and looping over a room map |
+| **6** | **Deepvault Archive** | **Scribe** *(Ink)* | Changing nested dictionaries: updating inner values, adding rooms & `.items()` loops |
+| **7** | **Shieldwall Bastion** | **Aegis** *(Prism)* | Error shields: `try` / `except ValueError` / `KeyError` / `ZeroDivisionError` with safe fallbacks |
+| **8** | **Null's Polygon Citadel** | **Vortex** *(Gravity)* | Error handling (`try` / `except`), safe parsers, 3D distance & **32-Bit Finale → Upgrades to 64-Bit N64 3D!** |
 
 | Blockstone Highlands | Sky-Forge Foundry | Prism Caverns | Null's Polygon Citadel |
 | :---: | :---: | :---: | :---: |
@@ -128,7 +130,7 @@ pyria/
 │   ├── catalog.json           # Python character creation & Byte Shard unlockables
 │   ├── schema.json            # JSON Schema + Python OUTPUT test harness convention
 │   ├── eras/                  # era-01-8bit (8R), era-02-16bit (16R), era-03-32bit (6R), era-04-64bit (6R)
-│   └── maps/                  # 36 playable 64x48 Realm tilemaps (with 3D elevation layers for 32/64-Bit)
+│   └── maps/                  # 38 playable 64x48 Realm tilemaps (with 3D elevation layers for 32/64-Bit)
 ├── assets/            # Visual art, screenshots, pixel-art generators & previewers
 │   ├── screenshots/           # Live 8-Bit, 16-Bit, 32-Bit, 64-Bit & /builder screenshots
 │   ├── concept-art/           # 7-Era progression renders, 32-Bit biomes & sprite dimension specs

@@ -68,6 +68,9 @@
         "rescueDialogue": "Great job! Lists can hold a whole school of treasures at once. Take Bit 9. The reef is glowing again!"
       },
       "miniVisualUpgrade": "Bit 9 Restored: Layered 16-bit blue lagoon water with swaying coral.",
+      "bitsRestored": [
+        9
+      ],
       "storyIntro": "Your ship lands on the sunny beaches of Coral Shallows in crisp 16-bit detail. Sea dragon Ripple is tangled in a list of glowing reef crystals.",
       "storyOutro": "Ripple leaps through the waves and restores Bit 9. The Tideglass Archipelago opens its ocean paths to your crew.",
       "primaryConcepts": [
@@ -951,6 +954,9 @@
         "rescueDialogue": "Every crate is accounted for! Take Bit 10 and watch the harbor banners fly!"
       },
       "miniVisualUpgrade": "Bit 10 Restored: Animated cloth market awnings and bobbing wooden piers.",
+      "bitsRestored": [
+        10
+      ],
       "storyIntro": "Floating stalls bob on the tide at Driftwood Market. Sea-breeze dragon Gullwing is trapped beneath scrambled cargo lists.",
       "storyOutro": "Gullwing soars above the masts, restoring Bit 10 as colorful flags unfurl across the harbor.",
       "primaryConcepts": [
@@ -1666,6 +1672,9 @@
         "rescueDialogue": "Great work! You sorted the pearls by position and value. Take Bit 11!"
       },
       "miniVisualUpgrade": "Bit 11 Restored: Glowing water light ripples across the cave ceilings.",
+      "bitsRestored": [
+        11
+      ],
       "storyIntro": "Inside the glowing sea-caves of Pearl Grotto, crystal-shelled dragon Nacre waits behind locked pearl chests.",
       "storyOutro": "Nacre's bright pearl glow fills the grotto and restores Bit 11.",
       "primaryConcepts": [
@@ -2693,6 +2702,9 @@
         "rescueDialogue": "The lighthouse lens is lit and Act I is yours! Onward to the Clockwork Spire!"
       },
       "miniVisualUpgrade": "Bit 12 Restored: Sweeping 16-bit lighthouse searchlight beam and crashing foam waves.",
+      "bitsRestored": [
+        12
+      ],
       "storyIntro": "A swirling whirlpool guards Maelstrom Lighthouse. Storm dragon Tempest needs filtered beacon lists to cut through the fog.",
       "storyOutro": "Tempest calms the whirlpool, restores Bit 12, and clears the path to the towering Clockwork Spire.",
       "primaryConcepts": [
@@ -3484,6 +3496,9 @@
         "rescueDialogue": "Your while-loop kept the gears turning without jamming! Take Bit 13!"
       },
       "miniVisualUpgrade": "Bit 13 Restored: Interlocking animated brass gears and golden steam vents.",
+      "bitsRestored": [
+        13
+      ],
       "storyIntro": "Giant bronze gears groan outside the Clockwork Spire. Mechanical dragon Sprocket needs careful while-loops to wind the main spring.",
       "storyOutro": "Sprocket clicks free from the gear-cage and restores Bit 13.",
       "primaryConcepts": [
@@ -4117,6 +4132,9 @@
         "rescueDialogue": "Right on the beat! Take Bit 14!"
       },
       "miniVisualUpgrade": "Bit 14 Restored: Swinging 16-bit pendulum shadows and sunlit dust motes.",
+      "bitsRestored": [
+        14
+      ],
       "storyIntro": "Swinging brass pendulums cross the narrow walkways of Pendulum Halls. Dragon Tock is frozen mid-chime until your loops time the gaps.",
       "storyOutro": "Tock chimes a victorious chord and restores Bit 14.",
       "primaryConcepts": [
@@ -4918,6 +4936,9 @@
         "rescueDialogue": "Perfect valve pressure! Take Bit 15!"
       },
       "miniVisualUpgrade": "Bit 15 Restored: Glowing furnace embers and billowing 16-bit steam clouds.",
+      "bitsRestored": [
+        15
+      ],
       "storyIntro": "Roaring boilers power the Steam Foundry, where dragon Piston's cage is locked by pressure gauges.",
       "storyOutro": "Piston vents a happy puff of steam and restores Bit 15.",
       "primaryConcepts": [
@@ -5560,6 +5581,9 @@
         "rescueDialogue": "The Spire chimes again! Act II is complete, and the Alchemist's Caldera awaits!"
       },
       "miniVisualUpgrade": "Bit 16 (Act II Crest) Restored: Rotating star-chart ceiling and golden clock-hand reflections.",
+      "bitsRestored": [
+        16
+      ],
       "storyIntro": "At the top of Clockwork Spire sits the Grand Chronometer, where dragon Aether is locked behind ticking function puzzles.",
       "storyOutro": "Aether restarts the Spire's star-clock and opens the bridge to the volcanic Alchemist's Caldera.",
       "primaryConcepts": [
@@ -6286,6 +6310,7 @@
         "rescueDialogue": "You mastered your first dictionary recipes! The Caldera warms to your code!"
       },
       "miniVisualUpgrade": "Act III Upgrade 1: Bubbling hot springs with rising golden steam.",
+      "bitsRestored": [],
       "storyIntro": "Steaming pools ring the Alchemist's Caldera. Dragon Cinderel needs Python dictionaries to label every potion ingredient.",
       "storyOutro": "Cinderel glides across the warm air, lighting the path to the Crystal Alembic.",
       "primaryConcepts": [
@@ -7025,6 +7050,7 @@
         "rescueDialogue": "Every beam is lined up and bright! Shine on, hero!"
       },
       "miniVisualUpgrade": "Act III Upgrade 2: Rainbow light beams across crystal floor tiles.",
+      "bitsRestored": [],
       "storyIntro": "Towering glass tubes fill the Crystal Alembic, where dragon Prism waits for clean f-strings and dictionary totals.",
       "storyOutro": "Prism scatters a rainbow across the lab and unlocks the Potion Vault.",
       "primaryConcepts": [
@@ -7726,6 +7752,7 @@
         "rescueDialogue": "Keys and values in perfect balance! My recipe book is whole again!"
       },
       "miniVisualUpgrade": "Act III Upgrade 3: Glowing labeled potion shelves and floating rune-tags.",
+      "bitsRestored": [],
       "storyIntro": "Hundreds of glowing flasks line the Potion Vault. Dragon Elixir needs lists of dictionaries to organize every recipe.",
       "storyOutro": "Elixir seals the vault's leaks and opens the magma lift to the Caldera's core.",
       "primaryConcepts": [
@@ -8468,6 +8495,7 @@
         "rescueDialogue": "Forged in functions and dictionaries! Ride the updraft to the Shattered Skyway!"
       },
       "miniVisualUpgrade": "Act III Crest Restored: Flowing 16-bit magma rivers and glowing obsidian bridges.",
+      "bitsRestored": [],
       "storyIntro": "In the blazing Magma Core, dragon Crucible is locked behind a lava engine that pairs custom functions with recipe dictionaries.",
       "storyOutro": "Crucible cools a spiral staircase of dark stone leading high into the clouds of Act IV.",
       "primaryConcepts": [
@@ -9179,6 +9207,7 @@
         "rescueDialogue": "Grid cleared, airships ready! Nested loops make sky-charts a breeze!"
       },
       "miniVisualUpgrade": "Act IV Upgrade 1: Layered clouds drifting beneath floating wooden docks.",
+      "bitsRestored": [],
       "storyIntro": "Skyships creak at the floating Cloud Dock. Dragon Nimbus needs nested loops to scan every row and column of the skyway grid.",
       "storyOutro": "Nimbus launches the starlight skiff toward the Starlight Bridge.",
       "primaryConcepts": [
@@ -9934,6 +9963,7 @@
         "rescueDialogue": "Blazing fast! Every star tile is locked in and shining!"
       },
       "miniVisualUpgrade": "Act IV Upgrade 2: Glowing star bridges and shooting stars.",
+      "bitsRestored": [],
       "storyIntro": "Suspended between clouds, Starlight Bridge flickers in and out of sight. Dragon Comet uses Python classes to build sturdy star tiles.",
       "storyOutro": "Comet streaks across the skyway, locking the bridge solid to Storm Bastion.",
       "primaryConcepts": [
@@ -10620,6 +10650,7 @@
         "rescueDialogue": "You built a true Python class! Now nothing can stop you at Null's Throne!"
       },
       "miniVisualUpgrade": "Act IV Upgrade 3: Bright storm clouds and crackling sky-spire lightning.",
+      "bitsRestored": [],
       "storyIntro": "Lightning crackles around Storm Bastion, the final fortress before Lord Null. Dragon Fulmin needs lists of objects to charge the storm shields.",
       "storyOutro": "Fulmin shatters the bastion gates, revealing Lord Null's 16-Bit Throne.",
       "primaryConcepts": [
@@ -11213,6 +11244,7 @@
         "rescueDialogue": "All sixteen dragons fly free! Feel the horizon bend: the 3D Era of Pyria is waking up!"
       },
       "miniVisualUpgrade": "16-Bit Era Complete: 3D Horizon Unlocked! The skyway lifts into full 3D view as all 24 rescued dragons circle above Pyria.",
+      "bitsRestored": [],
       "storyIntro": "Lord Null stands atop his 16-Bit Throne with prism dragon Zenith caged in a swirling wall of glitches. Bring every 16-Bit Python skill to the final test!",
       "storyOutro": "Zenith breaks free in a burst of rainbow light! Lord Null vanishes into a 3D rift, and Pyria gets ready for its next big leap.",
       "primaryConcepts": [

@@ -17,6 +17,16 @@
         "rescueDialogue": "Thank you! Welcome to the 64-Bit world. Your Dragon blueprints let us soar across Polygon Valley again!"
       },
       "miniVisualUpgrade": "Bits 33-40 Restored: Bright green 3D hills, deep blue skies, and spinning 3D gems.",
+      "bitsRestored": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
       "storyIntro": "Pyria leaps into 3D! Green hills stretch toward a faraway castle. Use Python classes to build and control 3D objects in Polygon Valley.",
       "storyOutro": "Polywing glides across the valley and opens the giant stone gates to Stonelight Courtyard.",
       "primaryConcepts": [
@@ -670,6 +680,16 @@
         "rescueDialogue": "Great work! Inheritance lets you share powers across whole families of dragons. Take Bits 41-48!"
       },
       "miniVisualUpgrade": "Bits 41-48 Restored: Smooth 3D castle arches, lit torches, and a bubbling stone fountain.",
+      "bitsRestored": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
       "storyIntro": "Inside the 3D castle courtyard, stone dragon Vertex teaches **class inheritance**: building child classes that reuse everything from a parent class.",
       "storyOutro": "Vertex opens the grand gate leading into Poly-Forge Arena.",
       "primaryConcepts": [
@@ -1399,7 +1419,13 @@
         "element": "Light",
         "rescueDialogue": "Great building! Your 3D scenes and shape loops brought the whole arena back to life. Next up is the Clockwork Testing Lab!"
       },
-      "miniVisualUpgrade": "64-Bit Upgrade: Bright 3D light beams and moving 3D statues come to life in the arena.",
+      "miniVisualUpgrade": "Bits 49-52 Restored: Bright 3D light beams and moving 3D statues come to life in the arena.",
+      "bitsRestored": [
+        49,
+        50,
+        51,
+        52
+      ],
       "storyIntro": "In Poly-Forge Arena, light dragon Vector shows how 3D games group objects inside scenes and update different shape types with one shared loop.",
       "storyOutro": "Vector lights up the bridge leading to the Clockwork Testing Lab.",
       "primaryConcepts": [
@@ -2026,7 +2052,13 @@
         "element": "Lightning",
         "rescueDialogue": "Every check passed! You hunt bugs like a real 64-Bit Code-Tamer. Step through to Star-Mesh Observatory!"
       },
-      "miniVisualUpgrade": "64-Bit Upgrade: Bright green check lights blink across the lab's spinning gears.",
+      "miniVisualUpgrade": "Bits 53-56 Restored: Bright green check lights blink across the lab's spinning gears.",
+      "bitsRestored": [
+        53,
+        54,
+        55,
+        56
+      ],
       "storyIntro": "In the Clockwork Testing Lab, lightning dragon Verify shows how programmers catch bugs early with `assert` self-tests and tricky edge cases.",
       "storyOutro": "Verify's green lights flash on, opening the portal to Star-Mesh Observatory.",
       "primaryConcepts": [
@@ -2646,9 +2678,15 @@
         "name": "Quasar",
         "title": "Guide of the Star-Mesh",
         "element": "Starlight",
-        "rescueDialogue": "Great job! Sorting with `lambda` and checking your work with `assert` makes you a true Code-Tamer. Take Bits 49-56!"
+        "rescueDialogue": "Great job! Sorting with `lambda` and checking your work with `assert` makes you a true Code-Tamer. Take Bits 57-60!"
       },
-      "miniVisualUpgrade": "Bits 49-56 Restored: A spinning 3D star dome and bright starlight beams.",
+      "miniVisualUpgrade": "Bits 57-60 Restored: A spinning 3D star dome and bright starlight beams.",
+      "bitsRestored": [
+        57,
+        58,
+        59,
+        60
+      ],
       "storyIntro": "At the top of the castle sits Star-Mesh Observatory! Sort 3D stars by depth (`z`) with tiny one-line `lambda` rules and catch Lord Null's sneakiest bugs with `assert`.",
       "storyOutro": "Quasar aims the observatory telescope straight at Null's 64-Bit Sanctum.",
       "primaryConcepts": [
@@ -3445,7 +3483,13 @@
         "element": "Crown",
         "rescueDialogue": "All 64 bits are back! You beat Lord Null across the 8-Bit, 16-Bit, 32-Bit, and 64-Bit worlds. You are the Grand Code-Tamer of Pyria!"
       },
-      "miniVisualUpgrade": "Bit 64 Restored: Grand 64-Bit Victory! A golden crown glow and sky fireworks light up all of Pyria.",
+      "miniVisualUpgrade": "Bits 61-64 Restored: Grand 64-Bit Victory! A golden crown glow and sky fireworks light up all of Pyria.",
+      "bitsRestored": [
+        61,
+        62,
+        63,
+        64
+      ],
       "storyIntro": "At the top of the 64-Bit Sanctum stands Lord Null's final fortress! Combine classes, inheritance, 3D positions, error shields, and sorting to free Aurelion.",
       "storyOutro": "Aurelion's golden roar rings across all four eras! Lord Null's Glitch Storm is over, and the 64-Bit Crown is yours!",
       "primaryConcepts": [
