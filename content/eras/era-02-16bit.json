@@ -219,8 +219,8 @@
             "choices": [
               {
                 "id": "a",
-                "label": "4",
-                "explanation": "Spot on! The list holds 4 items, so `len(shells)` gives back `4`."
+                "label": "shells",
+                "explanation": "There are no quotes around `shells`, so Python counts the items inside the list."
               },
               {
                 "id": "b",
@@ -229,8 +229,8 @@
               },
               {
                 "id": "c",
-                "label": "shells",
-                "explanation": "There are no quotes around `shells`, so Python counts the items inside the list."
+                "label": "4",
+                "explanation": "Spot on! The list holds 4 items, so `len(shells)` gives back `4`."
               },
               {
                 "id": "d",
@@ -238,7 +238,7 @@
                 "explanation": "`len()` counts the items. To grab the first item, you would use `shells[0]`."
               }
             ],
-            "correctChoiceId": "a"
+            "correctChoiceId": "c"
           }
         },
         {
@@ -342,8 +342,8 @@
             "choices": [
               {
                 "id": "a",
-                "label": "amber",
-                "explanation": "Yes! Position `-1` jumps straight to the last item in the list (`\"amber\"`)."
+                "label": "IndexError",
+                "explanation": "Negative positions are completely allowed in Python. `-1` means the last item."
               },
               {
                 "id": "b",
@@ -357,11 +357,11 @@
               },
               {
                 "id": "d",
-                "label": "IndexError",
-                "explanation": "Negative positions are completely allowed in Python. `-1` means the last item."
+                "label": "amber",
+                "explanation": "Yes! Position `-1` jumps straight to the last item in the list (`\"amber\"`)."
               }
             ],
-            "correctChoiceId": "a"
+            "correctChoiceId": "d"
           }
         },
         {
@@ -497,13 +497,13 @@
               },
               {
                 "id": "b",
-                "label": "[\"sand\", \"coral\", \"sand\"]",
-                "explanation": "Spot on! Position `1` is the middle slot, so `\"broken\"` gets swapped for `\"coral\"`."
+                "label": "[\"sand\", \"broken\", \"coral\"]",
+                "explanation": "The last slot is position `2` (or `-1`), while position `1` is the middle slot."
               },
               {
                 "id": "c",
-                "label": "[\"sand\", \"broken\", \"coral\"]",
-                "explanation": "The last slot is position `2` (or `-1`), while position `1` is the middle slot."
+                "label": "[\"sand\", \"coral\", \"sand\"]",
+                "explanation": "Spot on! Position `1` is the middle slot, so `\"broken\"` gets swapped for `\"coral\"`."
               },
               {
                 "id": "d",
@@ -511,7 +511,7 @@
                 "explanation": "Assigning `tiles[1] = ...` replaces the item at position 1 instead of adding a 4th item."
               }
             ],
-            "correctChoiceId": "b"
+            "correctChoiceId": "c"
           }
         },
         {
@@ -1311,8 +1311,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "True",
-              "explanation": "Right! `in` checks if an item is inside a list and gives back `True`."
+              "label": "map",
+              "explanation": "`in` answers a yes/no question with `True` or `False`."
             },
             {
               "id": "b",
@@ -1326,15 +1326,15 @@
             },
             {
               "id": "d",
-              "label": "map",
-              "explanation": "`in` answers a yes/no question with `True` or `False`."
+              "label": "True",
+              "explanation": "Right! `in` checks if an item is inside a list and gives back `True`."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip checks the crate list: '`in` asks a yes/no question, so what kind of value does it give back?'",
             "tier2_pattern": "`\"map\"` really is one of the three items, and `in` answers with `True` or `False`.",
-            "tier3_walkthrough": "Tap Option A (`True`): `\"map\"` is in the list, and `in` answers `True` or `False`, never a position number."
+            "tier3_walkthrough": "Tap Option D (`True`): `\"map\"` is in the list, and `in` answers `True` or `False`, never a position number."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -1710,13 +1710,13 @@
             },
             {
               "id": "b",
-              "label": "45",
-              "explanation": "Right! `max()` finds the biggest number in the list."
+              "label": "86",
+              "explanation": "`86` is `sum(pearls)`."
             },
             {
               "id": "c",
-              "label": "86",
-              "explanation": "`86` is `sum(pearls)`."
+              "label": "45",
+              "explanation": "Right! `max()` finds the biggest number in the list."
             },
             {
               "id": "d",
@@ -1724,11 +1724,11 @@
               "explanation": "`3` is `len(pearls)`."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Pip weighs the three pearls: '`max()` hunts for the biggest number in the list.'",
             "tier2_pattern": "Compare 12, 45, and 29: `max()` gives back the largest, `min()` the smallest, and `sum()` the total.",
-            "tier3_walkthrough": "Tap Option B (`45`): it is the biggest of 12, 45, and 29."
+            "tier3_walkthrough": "Tap Option C (`45`): it is the biggest of 12, 45, and 29."
           },
           "difficultyOverride": null
         },
@@ -2316,8 +2316,8 @@
             },
             {
               "id": "b",
-              "label": "3",
-              "explanation": "Nice work! `min()` picks the smallest number in the list."
+              "label": "19",
+              "explanation": "`19` is the total (`sum`), not the smallest."
             },
             {
               "id": "c",
@@ -2326,15 +2326,15 @@
             },
             {
               "id": "d",
-              "label": "19",
-              "explanation": "`19` is the total (`sum`), not the smallest."
+              "label": "3",
+              "explanation": "Nice work! `min()` picks the smallest number in the list."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip lines up 9, 3, and 7: '`min()` hunts for the smallest number, the opposite of `max()`.'",
             "tier2_pattern": "Compare 9, 3, and 7: `min()` gives back the smallest, `max()` the largest, and `sum()` the total.",
-            "tier3_walkthrough": "Tap Option B (`3`): it is the smallest of 9, 3, and 7."
+            "tier3_walkthrough": "Tap Option D (`3`): it is the smallest of 9, 3, and 7."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -3788,8 +3788,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "Changing x so the condition turns False",
-              "explanation": "Spot on! Updating the variable guarantees the loop finishes."
+              "label": "Using a comment",
+              "explanation": "Python ignores comments."
             },
             {
               "id": "b",
@@ -3798,8 +3798,8 @@
             },
             {
               "id": "c",
-              "label": "Using a comment",
-              "explanation": "Python ignores comments."
+              "label": "Changing x so the condition turns False",
+              "explanation": "Spot on! Updating the variable guarantees the loop finishes."
             },
             {
               "id": "d",
@@ -3807,11 +3807,11 @@
               "explanation": "When `x` hits 0, `x > 0` becomes `False` and stops the loop."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Pip points inside the loop body: 'For the condition to ever turn False, something in the loop has to change the variable it tests.'",
             "tier2_pattern": "A `while` loop re-checks its condition every turn, so only a change to the tested variable can end it.",
-            "tier3_walkthrough": "Tap Option A (changing `x` so the condition turns False): `x = x - 1` is what eventually makes `x > 0` False."
+            "tier3_walkthrough": "Tap Option C (changing `x` so the condition turns False): `x = x - 1` is what eventually makes `x > 0` False."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -4516,8 +4516,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "0 times",
-              "explanation": "Spot on! Since the condition starts `False`, the loop body never runs."
+              "label": "Error",
+              "explanation": "It is completely valid Python."
             },
             {
               "id": "b",
@@ -4531,15 +4531,15 @@
             },
             {
               "id": "d",
-              "label": "Error",
-              "explanation": "It is completely valid Python."
+              "label": "0 times",
+              "explanation": "Spot on! Since the condition starts `False`, the loop body never runs."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip checks the gate before stepping through: 'A `while` loop tests its condition before the first turn, not after it.'",
             "tier2_pattern": "Because the condition is tested first, a condition that starts out `False` never lets the body run at all.",
-            "tier3_walkthrough": "Tap Option A (`0 times`): the condition is checked before the first turn, so the body never runs and `count` stays 0."
+            "tier3_walkthrough": "Tap Option D (`0 times`): the condition is checked before the first turn, so the body never runs and `count` stays 0."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -4970,13 +4970,13 @@
             },
             {
               "id": "b",
-              "label": "DING! printed twice (on two lines)",
-              "explanation": "Spot on! Defining `ring_bell()` teaches Python the spell, and calling `ring_bell()` twice runs its indented body twice."
+              "label": "Nothing prints",
+              "explanation": "A function does not run just from `def`, but we did call `ring_bell()` right after."
             },
             {
               "id": "c",
-              "label": "Nothing prints",
-              "explanation": "A function does not run just from `def`, but we did call `ring_bell()` right after."
+              "label": "DING! printed twice (on two lines)",
+              "explanation": "Spot on! Defining `ring_bell()` teaches Python the spell, and calling `ring_bell()` twice runs its indented body twice."
             },
             {
               "id": "d",
@@ -4984,11 +4984,11 @@
               "explanation": "The code is valid: `def name():` followed by an indented body."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Count how many times `ring_bell()` is called after the `def` block.",
             "tier2_pattern": "Each call to `ring_bell()` runs the indented `print(...)` inside `def ring_bell():`.",
-            "tier3_walkthrough": "Tap Option B (`DING! printed twice`): `ring_bell()` is called twice, so `DING!` prints on two lines."
+            "tier3_walkthrough": "Tap Option C (`DING! printed twice`): `ring_bell()` is called twice, so `DING!` prints on two lines."
           },
           "difficultyOverride": null
         },
@@ -5248,8 +5248,8 @@
             },
             {
               "id": "b",
-              "label": "17",
-              "explanation": "Full steam ahead! `add(3, 4)` returns `7`, and `7 + 10 = 17`."
+              "label": "10",
+              "explanation": "`add(3, 4)` returns `7`, and then `10` is added to it."
             },
             {
               "id": "c",
@@ -5258,15 +5258,15 @@
             },
             {
               "id": "d",
-              "label": "10",
-              "explanation": "`add(3, 4)` returns `7`, and then `10` is added to it."
+              "label": "17",
+              "explanation": "Full steam ahead! `add(3, 4)` returns `7`, and `7 + 10 = 17`."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip works from the inside out: 'Python finishes the function call first, then adds `10` to whatever came back.'",
             "tier2_pattern": "Work out what `add(3, 4)` hands back first, then add 10 to that result.",
-            "tier3_walkthrough": "Tap Option B (`17`): `add(3, 4)` returns 7, and 7 + 10 is 17."
+            "tier3_walkthrough": "Tap Option D (`17`): `add(3, 4)` returns 7, and 7 + 10 is 17."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -5742,13 +5742,13 @@
               },
               {
                 "id": "b",
-                "label": "9",
-                "explanation": "`add_one` is called twice: once on `8` (giving `9`), then again on `9` (giving `10`)."
+                "label": "10",
+                "explanation": "Spot on! Inner `add_one(8)` gives back `9`, and outer `add_one(9)` gives back `10`."
               },
               {
                 "id": "c",
-                "label": "10",
-                "explanation": "Spot on! Inner `add_one(8)` gives back `9`, and outer `add_one(9)` gives back `10`."
+                "label": "9",
+                "explanation": "`add_one` is called twice: once on `8` (giving `9`), then again on `9` (giving `10`)."
               },
               {
                 "id": "d",
@@ -5756,7 +5756,7 @@
                 "explanation": "Nesting function calls is completely valid in Python. It works from the inside out."
               }
             ],
-            "correctChoiceId": "c"
+            "correctChoiceId": "b"
           }
         },
         {
@@ -5900,13 +5900,13 @@
             "choices": [
               {
                 "id": "a",
-                "label": "12",
-                "explanation": "The function returns the answer to the comparison `n >= 10`, not the number itself."
+                "label": "True",
+                "explanation": "Yes! `12 >= 10` is `True`, so `is_strong(12)` returns `True`."
               },
               {
                 "id": "b",
-                "label": "True",
-                "explanation": "Yes! `12 >= 10` is `True`, so `is_strong(12)` returns `True`."
+                "label": "12",
+                "explanation": "The function returns the answer to the comparison `n >= 10`, not the number itself."
               },
               {
                 "id": "c",
@@ -5919,7 +5919,7 @@
                 "explanation": "`10` is the limit in the comparison. The function gives back `True` or `False`."
               }
             ],
-            "correctChoiceId": "b"
+            "correctChoiceId": "a"
           }
         },
         {
@@ -6686,8 +6686,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "True",
-              "explanation": "Nice work! `in` checks if a key is in the dictionary."
+              "label": "20",
+              "explanation": "`in` gives back `True` or `False`, not the value `20`."
             },
             {
               "id": "b",
@@ -6696,8 +6696,8 @@
             },
             {
               "id": "c",
-              "label": "20",
-              "explanation": "`in` gives back `True` or `False`, not the value `20`."
+              "label": "True",
+              "explanation": "Nice work! `in` checks if a key is in the dictionary."
             },
             {
               "id": "d",
@@ -6705,11 +6705,11 @@
               "explanation": "Checking a key with `in` is completely valid Python."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Pip rattles the lids: 'Used on a dictionary, `in` searches the keys and answers with a yes/no value.'",
             "tier2_pattern": "`in` checks the dictionary's keys and hands back `True` or `False`, not the value stored there.",
-            "tier3_walkthrough": "Tap Option A (`True`): `\"ash\"` is one of the keys, so `in` answers `True`."
+            "tier3_walkthrough": "Tap Option C (`True`): `\"ash\"` is one of the keys, so `in` answers `True`."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -7276,8 +7276,8 @@
             "choices": [
               {
                 "id": "a",
-                "label": "10",
-                "explanation": "Spot on! `gems.values()` gives `4` and `6`, and `sum()` totals them to `10`."
+                "label": "TypeError",
+                "explanation": "All the values are numbers (`4` and `6`), so `sum(gems.values())` works cleanly."
               },
               {
                 "id": "b",
@@ -7291,11 +7291,11 @@
               },
               {
                 "id": "d",
-                "label": "TypeError",
-                "explanation": "All the values are numbers (`4` and `6`), so `sum(gems.values())` works cleanly."
+                "label": "10",
+                "explanation": "Spot on! `gems.values()` gives `4` and `6`, and `sum()` totals them to `10`."
               }
             ],
-            "correctChoiceId": "a"
+            "correctChoiceId": "d"
           }
         },
         {
@@ -7393,8 +7393,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "2+3=5",
-              "explanation": "Nice work! You can even do math right inside `{...}`."
+              "label": "2+3={2+3}",
+              "explanation": "The `f` makes Python work out `{2+3}`."
             },
             {
               "id": "b",
@@ -7403,8 +7403,8 @@
             },
             {
               "id": "c",
-              "label": "2+3={2+3}",
-              "explanation": "The `f` makes Python work out `{2+3}`."
+              "label": "2+3=5",
+              "explanation": "Nice work! You can even do math right inside `{...}`."
             },
             {
               "id": "d",
@@ -7412,11 +7412,11 @@
               "explanation": "Doing math inside `{...}` is completely valid Python."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Pip checks the braces: 'Only what sits inside `{...}` gets worked out. The text outside is printed just as typed.'",
             "tier2_pattern": "The part before the braces is plain text; the part inside the braces is calculated.",
-            "tier3_walkthrough": "Tap Option A (`2+3=5`): the text prints as-is and `{2+3}` is worked out to `5`."
+            "tier3_walkthrough": "Tap Option C (`2+3=5`): the text prints as-is and `{2+3}` is worked out to `5`."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -8059,8 +8059,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "3",
-              "explanation": "Spot on! There are 3 dictionaries inside the list."
+              "label": "Error",
+              "explanation": "Calling `len()` on a list of dictionaries is completely valid."
             },
             {
               "id": "b",
@@ -8074,15 +8074,15 @@
             },
             {
               "id": "d",
-              "label": "Error",
-              "explanation": "Calling `len()` on a list of dictionaries is completely valid."
+              "label": "3",
+              "explanation": "Spot on! There are 3 dictionaries inside the list."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip counts the containers, not what is inside them: '`len()` on a list counts its items. Here each item happens to be a dictionary.'",
             "tier2_pattern": "`len()` counts the items in the outer list; what is stored inside each one does not change the count.",
-            "tier3_walkthrough": "Tap Option A (`3`): the list holds three dictionaries, so `len()` is 3."
+            "tier3_walkthrough": "Tap Option D (`3`): the list holds three dictionaries, so `len()` is 3."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -8669,8 +8669,8 @@
             "choices": [
               {
                 "id": "a",
-                "label": "2",
-                "explanation": "Spot on! `\"gold\"` appears twice in `ore`, so `counts[\"gold\"]` goes `0 -> 1 -> 2`."
+                "label": "3",
+                "explanation": "There are 3 items total, but `\"iron\"` is counted under its own key `counts[\"iron\"]`."
               },
               {
                 "id": "b",
@@ -8679,8 +8679,8 @@
               },
               {
                 "id": "c",
-                "label": "3",
-                "explanation": "There are 3 items total, but `\"iron\"` is counted under its own key `counts[\"iron\"]`."
+                "label": "2",
+                "explanation": "Spot on! `\"gold\"` appears twice in `ore`, so `counts[\"gold\"]` goes `0 -> 1 -> 2`."
               },
               {
                 "id": "d",
@@ -8688,7 +8688,7 @@
                 "explanation": "`.get(x, 0)` safely gives back `0` the first time a new key is seen, with no KeyError."
               }
             ],
-            "correctChoiceId": "a"
+            "correctChoiceId": "c"
           }
         },
         {
@@ -8814,8 +8814,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "['a', 'b']",
-              "explanation": "Act III Complete! `.keys()` gives all the dictionary keys."
+              "label": "Error",
+              "explanation": "Turning `.keys()` into a list is completely valid Python."
             },
             {
               "id": "b",
@@ -8829,15 +8829,15 @@
             },
             {
               "id": "d",
-              "label": "Error",
-              "explanation": "Turning `.keys()` into a list is completely valid Python."
+              "label": "['a', 'b']",
+              "explanation": "Act III Complete! `.keys()` gives all the dictionary keys."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip lifts the lids off: '`.keys()` hands over the labels on the compartments, and `list(...)` lays them out in order.'",
             "tier2_pattern": "`.keys()` gives the key names; `.values()` gives what is stored under them.",
-            "tier3_walkthrough": "Tap Option A (`['a', 'b']`): `.keys()` gives the key names, and `list(...)` collects them into a list."
+            "tier3_walkthrough": "Tap Option D (`['a', 'b']`): `.keys()` gives the key names, and `list(...)` collects them into a list."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -9544,8 +9544,8 @@
           "choices": [
             {
               "id": "a",
-              "label": "7",
-              "explanation": "Spot on! Row `1` is `[7, 8]`, and position `0` of that row is `7`."
+              "label": "8",
+              "explanation": "`grid[1][1]` is `8`."
             },
             {
               "id": "b",
@@ -9559,15 +9559,15 @@
             },
             {
               "id": "d",
-              "label": "8",
-              "explanation": "`grid[1][1]` is `8`."
+              "label": "7",
+              "explanation": "Spot on! Row `1` is `[7, 8]`, and position `0` of that row is `7`."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip reads the grid address left to right: 'The first position picks the row, and the second picks a spot inside that row.'",
             "tier2_pattern": "The first position selects one inner list; the second position then picks an item out of it.",
-            "tier3_walkthrough": "Tap Option A (`7`): `grid[1]` is the second row `[7, 8]`, and position `0` of that row is `7`."
+            "tier3_walkthrough": "Tap Option D (`7`): `grid[1]` is the second row `[7, 8]`, and position `0` of that row is `7`."
           },
           "difficultyOverride": null,
           "isBonus": true,
@@ -9995,8 +9995,8 @@
             },
             {
               "id": "b",
-              "label": "Star",
-              "explanation": "Yes! `Dragon()` creates a new object `d` from the `Dragon` blueprint, and `d.kind` reads its `kind` value: `\"Star\"`."
+              "label": "AttributeError",
+              "explanation": "`kind` is defined right inside `class Dragon:`, so every `Dragon()` object has `.kind`."
             },
             {
               "id": "c",
@@ -10005,15 +10005,15 @@
             },
             {
               "id": "d",
-              "label": "AttributeError",
-              "explanation": "`kind` is defined right inside `class Dragon:`, so every `Dragon()` object has `.kind`."
+              "label": "Star",
+              "explanation": "Yes! `Dragon()` creates a new object `d` from the `Dragon` blueprint, and `d.kind` reads its `kind` value: `\"Star\"`."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Calling `Dragon()` builds an object `d`, and the dot in `d.kind` reads the `kind` value inside it.",
             "tier2_pattern": "`d = Dragon()` makes a new object; `d.kind` looks up `kind` from the `Dragon` blueprint.",
-            "tier3_walkthrough": "Tap Option B (`Star`): `kind` is set to `\"Star\"` inside `Dragon`, so `print(d.kind)` prints `Star`."
+            "tier3_walkthrough": "Tap Option D (`Star`): `kind` is set to `\"Star\"` inside `Dragon`, so `print(d.kind)` prints `Star`."
           },
           "difficultyOverride": null
         },
@@ -10677,13 +10677,13 @@
           "choices": [
             {
               "id": "a",
-              "label": "35",
-              "explanation": "Spot on! `10 + 25 = 35`."
+              "label": "10",
+              "explanation": "It adds both dragons' power."
             },
             {
               "id": "b",
-              "label": "10",
-              "explanation": "It adds both dragons' power."
+              "label": "35",
+              "explanation": "Spot on! `10 + 25 = 35`."
             },
             {
               "id": "c",
@@ -10696,11 +10696,11 @@
               "explanation": "Lists can hold objects just like numbers."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "b",
           "hints": {
             "tier1_nudge": "Pip lines up the squad: 'Pick an object out of the list with brackets, then reach inside it with a dot. Read it left to right.'",
             "tier2_pattern": "The brackets pick one object from the list; the dot then reads that object's stored value.",
-            "tier3_walkthrough": "Tap Option A (`35`): `squad[0].p` is 10 and `squad[1].p` is 25, so the sum is 35."
+            "tier3_walkthrough": "Tap Option B (`35`): `squad[0].p` is 10 and `squad[1].p` is 25, so the sum is 35."
           },
           "difficultyOverride": null
         },
