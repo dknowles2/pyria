@@ -1,6 +1,6 @@
 # Pyria: Return of the Bits
 
-**Pyria** is a browser-based Python-learning RPG designed for a 10-year-old adventurer. Lord Null has drained the magical world of Pyria down to flat 8-bit pixels and caged its guardian dragons inside **Logic Vaults**. As the young **Code-Tamer**—joined by **Pip**, a tiny glitch-hatchling dragon sidekick—you write real Python 3 (running safely in-browser via **Pyodide** WebAssembly) to solve dungeon trials, rescue **42 Dragon Guardians**, earn **Byte Shards**, uncover hidden bonus rounds and Easter eggs, and watch the entire game evolve across video game history:
+**Pyria** is a browser-based Python-learning RPG designed for a 10-year-old adventurer. Lord Null has drained the magical world of Pyria down to flat 8-bit pixels and caged its guardian dragons inside **Logic Vaults**. As the young **Code-Tamer**—joined by **Pip**, a tiny glitch-hatchling dragon sidekick—you write real Python 3 (running safely in-browser via **Pyodide** WebAssembly) to solve dungeon trials, rescue **44 Dragon Guardians**, earn **Byte Shards**, uncover hidden bonus rounds and Easter eggs, and watch the entire game evolve across video game history:
 
 **8-Bit NES → 16-Bit SNES → 32-Bit PS1/GBA Isometric 2.5D → 64-Bit Nintendo 64 3D** *(with concept roadmap through 128-Bit, HD, and Modern 4K Sandbox!)*
 
@@ -16,7 +16,7 @@
 
 ---
 
-## The 4 Playable Eras & 42 Realms (`600+ Trials`)
+## The 4 Playable Eras & 44 Realms (`625+ Trials`)
 
 Every single Realm follows a **slow-growth scaffolded cadence** so new concepts never feel like a cliff:
 1. **Multiple Choice (`Predict & Choose`)** — Read real Python and predict the output or spot valid syntax first.
@@ -77,7 +77,7 @@ Every single Realm follows a **slow-growth scaffolded cadence** so new concepts 
 
 ---
 
-### Era 4: The 64-Bit Era — *The Nintendo 64 Realm of Polygons* (N64 3D · 10 Realms)
+### Era 4: The 64-Bit Era — *The Nintendo 64 Realm of Polygons* (N64 3D · 12 Realms)
 *Pyria bursts into **WebGL Nintendo 64 textured 3D** with sculpted 3D characters, 3D N64 HUD portraits, an N64 3D elevation-relief radar minimap, a 3rd-person follow camera, distance fog, and N64 orchestral synth music:*
 
 | # | Realm | Dragon Guardian | Python Focus |
@@ -90,8 +90,10 @@ Every single Realm follows a **slow-growth scaffolded cadence** so new concepts 
 | **6** | **Scale Court** | **Scale** *(Iron)* | An action handed another object of the same kind: comparing two, handing back a winner & same-object versus matching |
 | **7** | **Crest Hall** | **Crest** *(Silver)* | Data the blueprint shares versus data each object owns |
 | **8** | **Poly-Forge Arena** | **Vector** *(Light)* | Shared `.tick()` / `.draw()` action names, a `Scene` holding entities, `__str__` labels & 3D volume actions |
-| **9** | **Stonelight Courtyard** | **Vertex** *(Stone)* | Class Inheritance (`class Sub(Parent):`), `super().__init__()` & replacing a parent action |
-| **10** | **Null's 64-Bit Sanctum** | **Aurelion** *(Crown)* | **64-Bit Boss Gauntlet** combining Classes, 3D Paths & Error Shields to claim the **64-Bit Crown!** |
+| **9** | **Signal Gate** | **Latch** *(Copper)* | An object that tracks its own state, and actions that read it before deciding or refusing |
+| **10** | **Stonelight Courtyard** | **Vertex** *(Stone)* | Class Inheritance (`class Sub(Parent):`) & replacing a parent action |
+| **11** | **Keystone Arch** | **Keystone** *(Granite)* | `super().__init__()`: letting the parent set up first, then adding the child's own |
+| **12** | **Null's 64-Bit Sanctum** | **Aurelion** *(Crown)* | **64-Bit Boss Gauntlet** combining Classes, 3D Paths & Error Shields to claim the **64-Bit Crown!** |
 
 ---
 
@@ -134,7 +136,7 @@ pyria/
 │   ├── catalog.json           # Python character creation & Byte Shard unlockables
 │   ├── schema.json            # JSON Schema + Python OUTPUT test harness convention
 │   ├── eras/                  # era-01-8bit (8R), era-02-16bit (16R), era-03-32bit (6R), era-04-64bit (6R)
-│   └── maps/                  # 42 playable 64x48 Realm tilemaps (with 3D elevation layers for 32/64-Bit)
+│   └── maps/                  # 44 playable 64x48 Realm tilemaps (with 3D elevation layers for 32/64-Bit)
 ├── assets/            # Visual art, screenshots, pixel-art generators & previewers
 │   ├── screenshots/           # Live 8-Bit, 16-Bit, 32-Bit, 64-Bit & /builder screenshots
 │   ├── concept-art/           # 7-Era progression renders, 32-Bit biomes & sprite dimension specs

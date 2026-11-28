@@ -16,11 +16,10 @@
         "element": "Sky",
         "rescueDialogue": "Thank you! Welcome to the 64-Bit world. Your Dragon blueprints let us soar across Polygon Valley again!"
       },
-      "miniVisualUpgrade": "Bits 33-35 Restored: Bright green 3D hills, deep blue skies, and spinning 3D gems.",
+      "miniVisualUpgrade": "Bits 33-34 Restored: Bright green 3D hills, deep blue skies, and spinning 3D gems.",
       "bitsRestored": [
         33,
-        34,
-        35
+        34
       ],
       "storyIntro": "Pyria leaps into 3D! Green hills stretch toward a faraway castle. Use Python classes to build and control 3D objects in Polygon Valley.",
       "storyOutro": "Polywing glides across the valley and opens the workshop doors to the Mesh Workshop.",
@@ -616,7 +615,7 @@
         "element": "Glass",
         "rescueDialogue": "Thank you! Now your objects can change themselves and say what they are holding. Take Bits 37-40!"
       },
-      "miniVisualUpgrade": "Bits 36-38 Restored: Glass workshop lamps and slowly turning 3D parts on the bench.",
+      "miniVisualUpgrade": "Bits 35-36 Restored: Glass workshop lamps and slowly turning 3D parts on the bench.",
       "storyIntro": "Down the valley path sits Facet's Mesh Workshop, where every 3D part can be adjusted. Here an action changes the object it belongs to, and `__str__` lets an object say what it is holding in plain words.",
       "storyOutro": "Facet polishes one last pane and opens the long steps up to Beacon Terrace.",
       "primaryConcepts": [
@@ -1178,9 +1177,8 @@
       },
       "skillRunesRequired": 2,
       "bitsRestored": [
-        36,
-        37,
-        38
+        35,
+        36
       ]
     },
     {
@@ -1194,7 +1192,7 @@
         "element": "Signal",
         "rescueDialogue": "Great sweeping! One list can hold a whole row of objects, and one loop can read them all. Take Bits 41-44!"
       },
-      "miniVisualUpgrade": "Bits 39-41 Restored: A long terrace of signal beacons blinking back on, one by one.",
+      "miniVisualUpgrade": "Bits 37-38 Restored: A long terrace of signal beacons blinking back on, one by one.",
       "storyIntro": "Above the workshop runs Beacon Terrace, a long wall of signal pods. Dragon Cluster keeps them all in one list, so here you learn to walk a row of objects and read a value off each one.",
       "storyOutro": "Cluster lights the whole terrace and points the way on to Stonelight Courtyard.",
       "primaryConcepts": [
@@ -1780,9 +1778,8 @@
       },
       "skillRunesRequired": 2,
       "bitsRestored": [
-        39,
-        40,
-        41
+        37,
+        38
       ]
     },
     {
@@ -1796,11 +1793,10 @@
         "element": "Brass",
         "rescueDialogue": "Thank you! Now one of your objects can carry another, and reach right through it. Take Bits 45-48!"
       },
-      "miniVisualUpgrade": "Bits 42-44 Restored: Brass rigs and sockets swing back into place along the bay.",
+      "miniVisualUpgrade": "Bits 39-40 Restored: Brass rigs and sockets swing back into place along the bay.",
       "bitsRestored": [
-        42,
-        43,
-        44
+        39,
+        40
       ],
       "storyIntro": "Past the hive road opens the Mounting Bay, where nothing stands alone: lamps sit in sockets, panes sit in frames, cameras sit on rigs. Dragon Mount shows you how one object can keep another whole object inside it.",
       "storyOutro": "Mount swings the great rig aside and opens the way up to the Hive Gallery.",
@@ -2411,11 +2407,11 @@
         "element": "Amber",
         "rescueDialogue": "Great keeping! One object can hold a whole list of others, count them and grow. Take Bits 49-52!"
       },
-      "miniVisualUpgrade": "Bits 45-47 Restored: Amber hive walls glow as the swarm pours back in.",
+      "miniVisualUpgrade": "Bits 41-43 Restored: Amber hive walls glow as the swarm pours back in.",
       "bitsRestored": [
-        45,
-        46,
-        47
+        41,
+        42,
+        43
       ],
       "storyIntro": "Above the bay hums the Hive Gallery. Each hive here keeps its own swarm, so dragon Hive teaches the two ideas joined: an object whose own data is a list of other objects.",
       "storyOutro": "Hive lifts the swarm clear of the gallery and points the way on to Scale Court.",
@@ -3003,7 +2999,7 @@
         "element": "Iron",
         "rescueDialogue": "Well weighed! Now one of your objects can be handed another of its own kind and judge between them. Take Bits 48-50!"
       },
-      "miniVisualUpgrade": "Bits 48-50 Restored: Iron beams and weighing pans swing level again across the court.",
+      "miniVisualUpgrade": "Bits 44-46 Restored: Iron beams and weighing pans swing level again across the court.",
       "storyIntro": "Beyond the hive stands Scale Court, where everything is weighed against something else. Dragon Scale teaches an action that is handed a second object of the same blueprint, so an object can judge between itself and another.",
       "storyOutro": "Scale levels the great beam and opens the doors into Crest Hall.",
       "primaryConcepts": [
@@ -3583,9 +3579,9 @@
         ]
       },
       "bitsRestored": [
-        48,
-        49,
-        50
+        44,
+        45,
+        46
       ]
     },
     {
@@ -3599,7 +3595,7 @@
         "element": "Silver",
         "rescueDialogue": "Thank you! Some data belongs to every object at once, and some to each one alone. Take Bits 51-53!"
       },
-      "miniVisualUpgrade": "Bits 51-53 Restored: Silver banners unfurl the length of the hall, every one bearing the same crest.",
+      "miniVisualUpgrade": "Bits 47-49 Restored: Silver banners unfurl the length of the hall, every one bearing the same crest.",
       "storyIntro": "Crest Hall hangs a banner for every realm in Pyria. They all carry one crest, yet each keeps its own name, so dragon Crest shows you which data belongs to the blueprint and which to each object.",
       "storyOutro": "Crest raises the hall banner and opens the gates to Poly-Forge Arena.",
       "primaryConcepts": [
@@ -4131,9 +4127,9 @@
         ]
       },
       "bitsRestored": [
-        51,
-        52,
-        53
+        47,
+        48,
+        49
       ]
     },
     {
@@ -4147,14 +4143,14 @@
         "element": "Light",
         "rescueDialogue": "Great building! Your 3D scenes and shape loops brought the whole arena back to life. Next up is the Clockwork Testing Lab!"
       },
-      "miniVisualUpgrade": "Bits 54-56 Restored: Bright 3D light beams and moving 3D statues come to life in the arena.",
+      "miniVisualUpgrade": "Bits 50-52 Restored: Bright 3D light beams and moving 3D statues come to life in the arena.",
       "bitsRestored": [
-        54,
-        55,
-        56
+        50,
+        51,
+        52
       ],
       "storyIntro": "In Poly-Forge Arena, light dragon Vector shows how 3D games group objects inside scenes and update different shape types with one shared loop.",
-      "storyOutro": "Vector lights up the bridge leading to Stonelight Courtyard.",
+      "storyOutro": "Vector lights up the bridge leading to Signal Gate.",
       "primaryConcepts": [
         "classes_intro",
         "class_inheritance",
@@ -4815,22 +4811,576 @@
             "spriteKey": "nova",
             "side": "right",
             "vfx": "bit_restore",
-            "text": "Thank you, {heroName}! My scales are bright again. The portal to Stonelight Courtyard is open!"
+            "text": "Thank you, {heroName}! My scales are bright again. The portal to Signal Gate is open!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "celebrate",
-            "text": "Vector is free! Onward to Stonelight Courtyard!"
+            "text": "Vector is free! Onward to Signal Gate!"
           }
         ]
       },
       "skillRunesRequired": 2
     },
     {
-      "id": "realm-64-02-courtyard",
+      "id": "realm-64-13-signal",
       "number": 9,
+      "name": "Signal Gate",
+      "dragon": {
+        "id": "dragon-latch",
+        "name": "Latch",
+        "title": "Keeper of the Open and Shut",
+        "element": "Copper",
+        "rescueDialogue": "Well worked! An object can remember where it is in a job, and refuse what it is not ready for. Take Bits 53-55!"
+      },
+      "miniVisualUpgrade": "Bits 53-55 Restored: Copper signal arms swing through their stages along the gate road.",
+      "storyIntro": "Past the arena stands the Signal Gate, and a gate is never open or shut by accident: it remembers which it is. Dragon Latch shows you an object that holds its own state, and actions that read that state before deciding what to do.",
+      "storyOutro": "Latch throws the great signal and clears the road to Stonelight Courtyard.",
+      "primaryConcepts": [
+        "classes_intro",
+        "conditionals_elif_else"
+      ],
+      "difficultyOverride": {
+        "mode": "standard",
+        "showRawTracebacks": true
+      },
+      "trials": [
+        {
+          "id": "trial-64-13-01",
+          "trialType": "multiple_choice",
+          "title": "An Object That Remembers Where It Is",
+          "storyPrompt": "Latch guards the Signal Gate, and a gate is never just open or shut by accident: it remembers which it is. An object can hold a word describing its own state, and an action can swap that word for another.",
+          "objective": "Predict what the gate reports after both calls.",
+          "concepts": [
+            "classes_intro"
+          ],
+          "shardReward": 200,
+          "unlockId": null,
+          "codeSnippet": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n    def open_up(self):\n        self.state = \"open\"\n    def shut_it(self):\n        self.state = \"shut\"\n\ng = Gate()\ng.open_up()\ng.shut_it()\nprint(g.state)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "open",
+              "explanation": "`open_up()` did set it to `\"open\"`, but `shut_it()` runs afterwards and changes it back."
+            },
+            {
+              "id": "b",
+              "label": "shut",
+              "explanation": "Spot on! The last action to run is `shut_it()`, so the gate ends up back at `\"shut\"`."
+            },
+            {
+              "id": "c",
+              "label": "shutopen",
+              "explanation": "Each action replaces the stored word. Nothing joins them together."
+            },
+            {
+              "id": "d",
+              "label": "An error stops the program",
+              "explanation": "Storing a word on the object and swapping it later is completely normal."
+            }
+          ],
+          "correctChoiceId": "b",
+          "hints": {
+            "tier1_nudge": "Pip works the gate twice: 'Follow the stored word from the setup line through both actions, in the order they run.'",
+            "tier2_pattern": "`self.state` starts at `\"shut\"`, `open_up()` replaces it with `\"open\"`, then `shut_it()` replaces it again. The last change wins.",
+            "tier3_walkthrough": "Tap Option B (`shut`): the second action undoes the first."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-13-02",
+          "trialType": "fix_bug",
+          "title": "The Gate Opens When It Is Already Open",
+          "storyPrompt": "Latch's counter says the gate was opened twice when it only opened once. The action swaps the state without first checking what state the gate is already in.",
+          "objective": "Fix `open_up` so it only opens, and counts, when the gate is shut. The gate should report `1`.",
+          "concepts": [
+            "classes_intro",
+            "conditionals_if"
+          ],
+          "shardReward": 205,
+          "unlockId": null,
+          "bugSummary": "`open_up` changes the state and counts every time it is called, even when the gate is already open.",
+          "starterCode": {
+            "explorer": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def open_up(self):\n        self.state = \"open\"\n        self.opened += 1\n\ng = Gate()\ng.open_up()\ng.open_up()\nprint(g.opened)\n",
+            "standard": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def open_up(self):\n        self.state = \"open\"\n        self.opened += 1\n\ng = Gate()\ng.open_up()\ng.open_up()\nprint(g.opened)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def open_up(self):\n        self.state = \"open\"\n        self.opened += 1\n\ng = Gate()\ng.open_up()\ng.open_up()\nprint(g.opened)\n"
+          },
+          "referenceSolution": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def open_up(self):\n        if self.state == \"shut\":\n            self.state = \"open\"\n            self.opened += 1\n\ng = Gate()\ng.open_up()\ng.open_up()\nprint(g.opened)\n",
+          "testCode": "assert g.opened == 1, f'Expected the gate to count one opening, got {g.opened!r}'\nassert g.state == 'open', 'The gate should end up open.'\nassert OUTPUT.strip() == '1', f\"Expected '1', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip rattles the open gate: 'The action should look at the state it is already in before changing anything.'",
+            "tier2_pattern": "    def open_up(self):\n        if self.state == \"<expected_state>\":\n            self.state = \"open\"\n            self.opened += 1",
+            "tier3_walkthrough": "Guard the action:\n    def open_up(self):\n        if self.state == \"shut\":\n            self.state = \"open\"\n            self.opened += 1"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "if",
+            "compare"
+          ]
+        },
+        {
+          "id": "trial-64-13-03",
+          "trialType": "code",
+          "title": "Build a Lamp That Flips",
+          "storyPrompt": "Write the simplest state of all: two words, and one action that swaps between them. The lamp decides what to become by reading what it already is.",
+          "objective": "Create `class Lamp:` starting `self.state` at `\"off\"`, with `flip(self)` setting `self.state` to `\"on\"` when it is `\"off\"` and to `\"off\"` otherwise. Build `l`, flip it three times, then print `l.state`.",
+          "concepts": [
+            "classes_intro",
+            "conditionals_if"
+          ],
+          "shardReward": 210,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Lamp:\n    def __init__(self):\n        self.state = \"off\"\n    def flip(self):\n        if self.state == \"off\":\n            self.state = ???\n        else:\n            self.state = \"off\"\n\nl = Lamp()\nl.flip()\nl.flip()\nl.flip()\nprint(l.state)\n",
+            "standard": "# Define class Lamp starting state at \"off\", with flip(self) swapping it\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Lamp:\n    def __init__(self):\n        self.state = \"off\"\n    def flip(self):\n        if self.state == \"off\":\n            self.state = \"on\"\n        else:\n            self.state = \"off\"\n\nl = Lamp()\nl.flip()\nl.flip()\nl.flip()\nprint(l.state)\n",
+          "testCode": "assert l.state == 'on', f\"Expected 'on' after three flips, got {l.state!r}\"\n_m = Lamp()\n_m.flip()\n_m.flip()\nassert _m.state == 'off', 'Two flips should return the lamp to off.'\nassert OUTPUT.strip() == 'on', f\"Expected 'on', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip clicks the switch: 'The action reads the word the lamp is holding, then stores the other one.'",
+            "tier2_pattern": "    def flip(self):\n        if self.state == \"<one>\":\n            self.state = \"<other>\"\n        else:\n            self.state = \"<one>\"",
+            "tier3_walkthrough": "Write:\n    def flip(self):\n        if self.state == \"off\":\n            self.state = \"on\"\n        else:\n            self.state = \"off\""
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "if",
+            "else"
+          ]
+        },
+        {
+          "id": "trial-64-13-04",
+          "trialType": "code",
+          "title": "An Action That Refuses",
+          "storyPrompt": "A rocket must not launch before it is fuelled. Give it an action that checks its own state first and simply refuses when the state is wrong, so the object protects itself.",
+          "objective": "Create `class Rocket:` starting `self.state` at `\"empty\"`, with `fuel_up(self)` setting it to `\"ready\"`, and `launch(self)` returning `\"UP\"` only when the state is `\"ready\"` and `\"WAIT\"` otherwise. Print `r.launch()`, then fuel it and print `r.launch()`.",
+          "concepts": [
+            "classes_intro",
+            "conditionals_if"
+          ],
+          "shardReward": 220,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Rocket:\n    def __init__(self):\n        self.state = \"empty\"\n    def fuel_up(self):\n        self.state = \"ready\"\n    def launch(self):\n        if self.state == \"ready\":\n            return \"UP\"\n        return ???\n\nr = Rocket()\nprint(r.launch())\nr.fuel_up()\nprint(r.launch())\n",
+            "standard": "# Define class Rocket with a state, fuel_up(self) and launch(self)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Rocket:\n    def __init__(self):\n        self.state = \"empty\"\n    def fuel_up(self):\n        self.state = \"ready\"\n    def launch(self):\n        if self.state == \"ready\":\n            return \"UP\"\n        return \"WAIT\"\n\nr = Rocket()\nprint(r.launch())\nr.fuel_up()\nprint(r.launch())\n",
+          "testCode": "assert Rocket().launch() == 'WAIT', 'An unfuelled rocket should refuse.'\n_r = Rocket()\n_r.fuel_up()\nassert _r.launch() == 'UP', 'A fuelled rocket should launch.'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['WAIT', 'UP'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip checks the fuel gauge first: 'The action looks at the rocket's own state before it answers.'",
+            "tier2_pattern": "    def launch(self):\n        if self.state == \"<needed>\":\n            return \"UP\"\n        return \"<refusal>\"",
+            "tier3_walkthrough": "Write:\n    def launch(self):\n        if self.state == \"ready\":\n            return \"UP\"\n        return \"WAIT\""
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "if",
+            "return"
+          ]
+        },
+        {
+          "id": "trial-64-13-05",
+          "trialType": "code",
+          "title": "Walk Through Three States",
+          "storyPrompt": "Real gates do not jump straight from shut to open. Latch's gate passes through `\"moving\"` on the way, and one action steps it to whichever state comes next.",
+          "objective": "Create `class Gate:` starting `self.state` at `\"shut\"`, with `step(self)` moving `\"shut\"` to `\"moving\"`, `\"moving\"` to `\"open\"`, and leaving `\"open\"` alone. Build `g`, step it three times, then print `g.state`.",
+          "concepts": [
+            "classes_intro",
+            "conditionals_elif_else"
+          ],
+          "shardReward": 230,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = ???\n\ng = Gate()\ng.step()\ng.step()\ng.step()\nprint(g.state)\n",
+            "standard": "# Define class Gate stepping shut -> moving -> open, and staying open\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = \"open\"\n\ng = Gate()\ng.step()\ng.step()\ng.step()\nprint(g.state)\n",
+          "testCode": "assert g.state == 'open', f\"Expected 'open', got {g.state!r}\"\n_g = Gate()\n_g.step()\nassert _g.state == 'moving', 'One step should reach moving.'\n_h = Gate()\n_h.step()\n_h.step()\n_h.step()\n_h.step()\nassert _h.state == 'open', 'Extra steps should leave an open gate alone.'\nassert OUTPUT.strip() == 'open', f\"Expected 'open', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip walks the gate through: 'Each state knows only which one comes next. The last one has nowhere left to go.'",
+            "tier2_pattern": "    def step(self):\n        if self.state == \"<first>\":\n            self.state = \"<second>\"\n        elif self.state == \"<second>\":\n            self.state = \"<third>\"",
+            "tier3_walkthrough": "Write:\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = \"open\""
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "if",
+            "elif"
+          ]
+        },
+        {
+          "id": "trial-64-13-06",
+          "trialType": "code",
+          "title": "Throw Latch's Great Signal (Boss)",
+          "storyPrompt": "Lord Null has jammed the Signal Gate halfway. Build a gate that steps through its states, counts only the openings that really happen, and refuses to signal until it is fully open.",
+          "objective": "Create `class Gate:` starting `self.state` at `\"shut\"` and `self.opened` at `0`, with `step(self)` moving `\"shut\"` to `\"moving\"` and `\"moving\"` to `\"open\"` while adding `1` to `self.opened`, and `signal(self)` returning `\"CLEAR\"` when the state is `\"open\"` and `\"HOLD\"` otherwise. Step `g` twice, then print `g.signal()` and `g.opened` on separate lines.",
+          "concepts": [
+            "classes_intro",
+            "conditionals_elif_else"
+          ],
+          "shardReward": 240,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = \"open\"\n            self.opened += ???\n    def signal(self):\n        if self.state == \"open\":\n            return \"CLEAR\"\n        return \"HOLD\"\n\ng = Gate()\ng.step()\ng.step()\nprint(g.signal())\nprint(g.opened)\n",
+            "standard": "",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = \"open\"\n            self.opened += 1\n    def signal(self):\n        if self.state == \"open\":\n            return \"CLEAR\"\n        return \"HOLD\"\n\ng = Gate()\ng.step()\ng.step()\nprint(g.signal())\nprint(g.opened)\n",
+          "testCode": "assert g.state == 'open' and g.opened == 1, f'Expected one real opening, got state={g.state!r} opened={g.opened!r}'\n_g = Gate()\n_g.step()\nassert _g.signal() == 'HOLD', 'A half-moved gate should hold.'\n_h = Gate()\n_h.step()\n_h.step()\n_h.step()\nassert _h.opened == 1, 'Extra steps should not count again.'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['CLEAR', '1'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip throws the great lever: 'The counter only rises on the step that truly opens the gate, and the signal only clears once it is open.'",
+            "tier2_pattern": "    def step(self):\n        if self.state == \"<first>\":\n            self.state = \"<second>\"\n        elif self.state == \"<second>\":\n            self.state = \"<third>\"\n            self.opened += <one>\n    def signal(self):\n        if self.state == \"<third>\":\n            return \"CLEAR\"\n        return \"HOLD\"",
+            "tier3_walkthrough": "Write the two actions as shown, then:\ng = Gate()\ng.step()\ng.step()\nprint(g.signal())\nprint(g.opened)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "if",
+            "elif",
+            "aug_assign",
+            "return"
+          ]
+        },
+        {
+          "id": "trial-64-13-bonus",
+          "trialType": "multiple_choice",
+          "title": "Secret Rune: Latch's Half-Open Riddle",
+          "storyPrompt": "A copper rune glows on the gatepost. It asks what a guarded action answers while the gate is still moving.",
+          "objective": "Choose what the code prints.",
+          "concepts": [
+            "classes_intro",
+            "conditionals_if"
+          ],
+          "shardReward": 220,
+          "unlockId": null,
+          "codeSnippet": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n    def signal(self):\n        if self.state == \"open\":\n            return \"CLEAR\"\n        return \"HOLD\"\n\ng = Gate()\ng.step()\nprint(g.signal())",
+          "choices": [
+            {
+              "id": "a",
+              "label": "CLEAR",
+              "explanation": "The gate only reached `\"moving\"`. The signal clears at `\"open\"`."
+            },
+            {
+              "id": "b",
+              "label": "moving",
+              "explanation": "`signal` hands back one of its own two words, not the state itself."
+            },
+            {
+              "id": "c",
+              "label": "HOLD",
+              "explanation": "Spot on! One step reaches `\"moving\"`, which is not `\"open\"`, so the guard refuses."
+            },
+            {
+              "id": "d",
+              "label": "An error stops the program",
+              "explanation": "It runs cleanly. The guard simply takes its other branch."
+            }
+          ],
+          "correctChoiceId": "c",
+          "hints": {
+            "tier1_nudge": "Pip stops the gate halfway: 'Work out which state one step reaches, then check what the guard is looking for.'",
+            "tier2_pattern": "`step()` moves `\"shut\"` to `\"moving\"` and stops there. `signal` only returns `\"CLEAR\"` when the state is exactly `\"open\"`.",
+            "tier3_walkthrough": "Tap Option C (`HOLD`): the gate is moving, not open."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-13-r1",
+          "trialType": "code",
+          "title": "Skill Rune: The Valve Remembers",
+          "storyPrompt": "A valve on the gate holds its own state. Open it, then close it, and report where it ends up.",
+          "objective": "Call `v.open_up()` then `v.close_it()`, and print `v.state`.",
+          "concepts": [
+            "classes_intro"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Valve:\n    def __init__(self):\n        self.state = \"closed\"\n    def open_up(self):\n        self.state = \"open\"\n    def close_it(self):\n        self.state = \"closed\"\n\nv = Valve()\nv.open_up()\nv.???()\nprint(v.state)\n",
+            "standard": "class Valve:\n    def __init__(self):\n        self.state = \"closed\"\n    def open_up(self):\n        self.state = \"open\"\n    def close_it(self):\n        self.state = \"closed\"\n\nv = Valve()\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Valve:\n    def __init__(self):\n        self.state = \"closed\"\n    def open_up(self):\n        self.state = \"open\"\n    def close_it(self):\n        self.state = \"closed\"\n\nv = Valve()\nv.open_up()\nv.close_it()\nprint(v.state)\n",
+          "testCode": "assert v.state == 'closed', f\"Expected 'closed', got {v.state!r}\"\nassert OUTPUT.strip() == 'closed', f\"Expected 'closed', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip works the valve both ways: 'Each action replaces the stored word. The last one to run decides.'",
+            "tier2_pattern": "v.open_up()\nv.<closing_action>()\nprint(v.state)",
+            "tier3_walkthrough": "Write:\nv.open_up()\nv.close_it()\nprint(v.state)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "closed"
+            }
+          ],
+          "skillRuneFor": "trial-64-13-01"
+        },
+        {
+          "id": "trial-64-13-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Alarm Rings Twice",
+          "storyPrompt": "The alarm counter says it armed twice when it only armed once. The action arms and counts without checking whether it is already armed.",
+          "objective": "Fix `arm` so it only arms, and counts, when the alarm is `\"off\"`. It should print `1`.",
+          "concepts": [
+            "classes_intro",
+            "conditionals_if"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "bugSummary": "`arm` changes the state and counts every call, even when the alarm is already armed.",
+          "starterCode": {
+            "explorer": "class Alarm:\n    def __init__(self):\n        self.state = \"off\"\n        self.armed = 0\n    def arm(self):\n        self.state = \"on\"\n        self.armed += 1\n\na = Alarm()\na.arm()\na.arm()\nprint(a.armed)\n",
+            "standard": "class Alarm:\n    def __init__(self):\n        self.state = \"off\"\n        self.armed = 0\n    def arm(self):\n        self.state = \"on\"\n        self.armed += 1\n\na = Alarm()\na.arm()\na.arm()\nprint(a.armed)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Alarm:\n    def __init__(self):\n        self.state = \"off\"\n        self.armed = 0\n    def arm(self):\n        self.state = \"on\"\n        self.armed += 1\n\na = Alarm()\na.arm()\na.arm()\nprint(a.armed)\n"
+          },
+          "referenceSolution": "class Alarm:\n    def __init__(self):\n        self.state = \"off\"\n        self.armed = 0\n    def arm(self):\n        if self.state == \"off\":\n            self.state = \"on\"\n            self.armed += 1\n\na = Alarm()\na.arm()\na.arm()\nprint(a.armed)\n",
+          "testCode": "assert a.armed == 1 and a.state == 'on', f'Expected one arming, got {a.armed!r}'\nassert OUTPUT.strip() == '1', f\"Expected '1', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip presses the button twice: 'Look at the state the alarm is already in before changing anything.'",
+            "tier2_pattern": "    def arm(self):\n        if self.state == \"<expected>\":\n            self.state = \"on\"\n            self.armed += 1",
+            "tier3_walkthrough": "Guard the action:\n    def arm(self):\n        if self.state == \"off\":\n            self.state = \"on\"\n            self.armed += 1"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "if",
+            "compare"
+          ],
+          "skillRuneFor": "trial-64-13-02"
+        },
+        {
+          "id": "trial-64-13-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Build a Switch That Toggles",
+          "storyPrompt": "Write the two-word state yourself: a switch that swaps between `\"down\"` and `\"up\"` every time it is thrown.",
+          "objective": "Create `class Switch:` starting `self.state` at `\"down\"`, with `throw(self)` swapping it to `\"up\"` and back. Throw it three times, then print `s.state`.",
+          "concepts": [
+            "classes_intro",
+            "conditionals_if"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Switch:\n    def __init__(self):\n        self.state = \"down\"\n    def throw(self):\n        if self.state == \"down\":\n            self.state = ???\n        else:\n            self.state = \"down\"\n\ns = Switch()\ns.throw()\ns.throw()\ns.throw()\nprint(s.state)\n",
+            "standard": "# Define class Switch starting state at \"down\", with throw(self) swapping it\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Switch:\n    def __init__(self):\n        self.state = \"down\"\n    def throw(self):\n        if self.state == \"down\":\n            self.state = \"up\"\n        else:\n            self.state = \"down\"\n\ns = Switch()\ns.throw()\ns.throw()\ns.throw()\nprint(s.state)\n",
+          "testCode": "assert s.state == 'up', f\"Expected 'up' after three throws, got {s.state!r}\"\n_t = Switch()\n_t.throw()\n_t.throw()\nassert _t.state == 'down', 'Two throws should come back to down.'\nassert OUTPUT.strip() == 'up', f\"Expected 'up', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip throws the switch: 'Read the word it is holding, then store the other one.'",
+            "tier2_pattern": "    def throw(self):\n        if self.state == \"<one>\":\n            self.state = \"<other>\"\n        else:\n            self.state = \"<one>\"",
+            "tier3_walkthrough": "Write:\n    def throw(self):\n        if self.state == \"down\":\n            self.state = \"up\"\n        else:\n            self.state = \"down\""
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "if",
+            "else"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "up"
+            }
+          ],
+          "skillRuneFor": "trial-64-13-03"
+        },
+        {
+          "id": "trial-64-13-r4",
+          "trialType": "code",
+          "title": "Skill Rune: The Bridge That Will Not Lower",
+          "storyPrompt": "A bridge refuses to lower until it is unlocked. Give it an action that checks its own state and refuses otherwise.",
+          "objective": "Create `class Bridge:` starting `self.state` at `\"locked\"`, with `unlock(self)` setting it to `\"free\"`, and `lower(self)` returning `\"DOWN\"` only when the state is `\"free\"` and `\"STUCK\"` otherwise. Print `b.lower()`, unlock it, then print `b.lower()`.",
+          "concepts": [
+            "classes_intro",
+            "conditionals_if"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Bridge:\n    def __init__(self):\n        self.state = \"locked\"\n    def unlock(self):\n        self.state = \"free\"\n    def lower(self):\n        if self.state == \"free\":\n            return \"DOWN\"\n        return ???\n\nb = Bridge()\nprint(b.lower())\nb.unlock()\nprint(b.lower())\n",
+            "standard": "# Define class Bridge with a state, unlock(self) and lower(self)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Bridge:\n    def __init__(self):\n        self.state = \"locked\"\n    def unlock(self):\n        self.state = \"free\"\n    def lower(self):\n        if self.state == \"free\":\n            return \"DOWN\"\n        return \"STUCK\"\n\nb = Bridge()\nprint(b.lower())\nb.unlock()\nprint(b.lower())\n",
+          "testCode": "assert Bridge().lower() == 'STUCK', 'A locked bridge should refuse.'\n_b = Bridge()\n_b.unlock()\nassert _b.lower() == 'DOWN', 'An unlocked bridge should lower.'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['STUCK', 'DOWN'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip checks the lock first: 'The action reads the bridge's own state before it answers.'",
+            "tier2_pattern": "    def lower(self):\n        if self.state == \"<needed>\":\n            return \"DOWN\"\n        return \"<refusal>\"",
+            "tier3_walkthrough": "Write:\n    def lower(self):\n        if self.state == \"free\":\n            return \"DOWN\"\n        return \"STUCK\""
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "if",
+            "return"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "STUCK\nDOWN"
+            }
+          ],
+          "skillRuneFor": "trial-64-13-04"
+        },
+        {
+          "id": "trial-64-13-r5",
+          "trialType": "code",
+          "title": "Skill Rune: Three Stages of the Kiln Door",
+          "storyPrompt": "The kiln door passes through `\"warming\"` on its way from `\"cold\"` to `\"hot\"`. One action steps it to whichever stage comes next.",
+          "objective": "Create `class Door:` starting `self.state` at `\"cold\"`, with `step(self)` moving `\"cold\"` to `\"warming\"`, `\"warming\"` to `\"hot\"`, and leaving `\"hot\"` alone. Step it three times, then print `d.state`.",
+          "concepts": [
+            "classes_intro",
+            "conditionals_elif_else"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Door:\n    def __init__(self):\n        self.state = \"cold\"\n    def step(self):\n        if self.state == \"cold\":\n            self.state = \"warming\"\n        elif self.state == \"warming\":\n            self.state = ???\n\nd = Door()\nd.step()\nd.step()\nd.step()\nprint(d.state)\n",
+            "standard": "# Define class Door stepping cold -> warming -> hot, and staying hot\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Door:\n    def __init__(self):\n        self.state = \"cold\"\n    def step(self):\n        if self.state == \"cold\":\n            self.state = \"warming\"\n        elif self.state == \"warming\":\n            self.state = \"hot\"\n\nd = Door()\nd.step()\nd.step()\nd.step()\nprint(d.state)\n",
+          "testCode": "assert d.state == 'hot', f\"Expected 'hot', got {d.state!r}\"\n_d = Door()\n_d.step()\nassert _d.state == 'warming', 'One step should reach warming.'\nassert OUTPUT.strip() == 'hot', f\"Expected 'hot', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip watches the door heat: 'Each stage knows only the next one. The last stage has nowhere to go.'",
+            "tier2_pattern": "    def step(self):\n        if self.state == \"<first>\":\n            self.state = \"<second>\"\n        elif self.state == \"<second>\":\n            self.state = \"<third>\"",
+            "tier3_walkthrough": "Write:\n    def step(self):\n        if self.state == \"cold\":\n            self.state = \"warming\"\n        elif self.state == \"warming\":\n            self.state = \"hot\""
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "if",
+            "elif"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "hot"
+            }
+          ],
+          "skillRuneFor": "trial-64-13-05"
+        },
+        {
+          "id": "trial-64-13-r6",
+          "trialType": "code",
+          "title": "Skill Rune: The Lift Needs Power First",
+          "storyPrompt": "The signal lift will not rise without power. Guard its action so it refuses while the power is still off.",
+          "objective": "Create `class Lift:` starting `self.state` at `\"dark\"`, with `power_on(self)` setting it to `\"live\"`, and `rise(self)` returning `\"RISING\"` only when the state is `\"live\"` and `\"DEAD\"` otherwise. Print `k.rise()`, power it on, then print `k.rise()`.",
+          "concepts": [
+            "classes_intro",
+            "conditionals_if"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Lift:\n    def __init__(self):\n        self.state = \"dark\"\n    def power_on(self):\n        self.state = \"live\"\n    def rise(self):\n        if self.state == ???:\n            return \"RISING\"\n        return \"DEAD\"\n\nk = Lift()\nprint(k.rise())\nk.power_on()\nprint(k.rise())\n",
+            "standard": "# Define class Lift with a state, power_on(self) and rise(self)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Lift:\n    def __init__(self):\n        self.state = \"dark\"\n    def power_on(self):\n        self.state = \"live\"\n    def rise(self):\n        if self.state == \"live\":\n            return \"RISING\"\n        return \"DEAD\"\n\nk = Lift()\nprint(k.rise())\nk.power_on()\nprint(k.rise())\n",
+          "testCode": "assert Lift().rise() == 'DEAD', 'An unpowered lift should refuse.'\n_k = Lift()\n_k.power_on()\nassert _k.rise() == 'RISING', 'A powered lift should rise.'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['DEAD', 'RISING'], f'Got {lines!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pip checks for power: 'The action compares the lift's own state against the one it needs.'",
+            "tier2_pattern": "    def rise(self):\n        if self.state == \"<needed>\":\n            return \"RISING\"\n        return \"DEAD\"",
+            "tier3_walkthrough": "Write:\n    def rise(self):\n        if self.state == \"live\":\n            return \"RISING\"\n        return \"DEAD\""
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "if",
+            "return"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "DEAD\nRISING"
+            }
+          ],
+          "skillRuneFor": "trial-64-13-04"
+        }
+      ],
+      "skillRunesRequired": 2,
+      "cutscenes": {
+        "bossTrialId": "trial-64-13-06",
+        "preBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "glitch",
+            "text": "Welcome to the Signal Gate, {heroName}! My vault will keep Latch locked up for good!"
+          },
+          {
+            "speaker": "Latch",
+            "spriteKey": "mire",
+            "side": "right",
+            "vfx": "vault_glow",
+            "text": "Stay sharp, {heroName}! Use what you learned in the Signal Gate to break Null's lock."
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "none",
+            "text": "Chirp! Ready to put your Python skills to work, {heroName}? Let's rescue Latch!"
+          }
+        ],
+        "postBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "shatter",
+            "text": "You broke my lock in the Signal Gate? Wait until you reach Stonelight Courtyard, {heroName}!"
+          },
+          {
+            "speaker": "Latch",
+            "spriteKey": "mire",
+            "side": "right",
+            "vfx": "bit_restore",
+            "text": "I'm free, {heroName}! Watch every signal arm along the road swing clear!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "celebrate",
+            "text": "Latch is free! Head through the portal to Stonelight Courtyard."
+          }
+        ]
+      },
+      "bitsRestored": [
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "id": "realm-64-02-courtyard",
+      "number": 10,
       "name": "Stonelight Courtyard",
       "dragon": {
         "id": "dragon-vertex",
@@ -4839,15 +5389,14 @@
         "element": "Stone",
         "rescueDialogue": "Great work! Inheritance lets you share powers across whole families of dragons. Take Bits 45-48!"
       },
-      "miniVisualUpgrade": "Bits 57-60 Restored: Smooth 3D castle arches, lit torches, and a bubbling stone fountain.",
+      "miniVisualUpgrade": "Bits 56-58 Restored: Smooth 3D castle arches, lit torches, and a bubbling stone fountain.",
       "bitsRestored": [
+        56,
         57,
-        58,
-        59,
-        60
+        58
       ],
       "storyIntro": "Inside the 3D castle courtyard, stone dragon Vertex teaches **class inheritance**: building child classes that reuse everything from a parent class.",
-      "storyOutro": "Vertex opens the grand gate leading into Null's 64-Bit Sanctum.",
+      "storyOutro": "Vertex opens the grand gate leading into Keystone Arch.",
       "primaryConcepts": [
         "class_inheritance",
         "world_scripting_3d"
@@ -4867,7 +5416,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 200,
+          "shardReward": 205,
           "unlockId": null,
           "codeSnippet": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass FireDragon(Dragon):\n    def breath(self):\n        return f\"{self.name}: FIRE!\"\n\nprint(FireDragon(\"Vertex\").breath())",
           "choices": [
@@ -4910,7 +5459,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 205,
+          "shardReward": 210,
           "unlockId": null,
           "bugSummary": "Calling `IceDragon().roar()` crashes with an `AttributeError` because `IceDragon` does not inherit from `Dragon`.",
           "starterCode": {
@@ -4942,7 +5491,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 210,
+          "shardReward": 215,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Dragon:\n    def power(self):\n        return 20\n\nclass BossDragon(Dragon):\n    def power(self):\n        return 100\n",
@@ -5025,99 +5574,6 @@
           ]
         },
         {
-          "id": "trial-64-02-04",
-          "trialType": "code",
-          "title": "Run Parent Setup With super().__init__()",
-          "storyPrompt": "When a child class has its own `__init__`, it can call `super().__init__(name)` to run the parent's setup first, then save extra values of its own.",
-          "objective": "Create `SkyDragon(Dragon)` whose `__init__(self, name, altitude)` calls `super().__init__(name)` and saves `self.altitude = altitude`, then print `SkyDragon(\"Gale\", 50).altitude`.",
-          "concepts": [
-            "class_inheritance",
-            "world_scripting_3d"
-          ],
-          "shardReward": 215,
-          "unlockId": null,
-          "starterCode": {
-            "explorer": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(name)\n        self.altitude = altitude\n",
-            "standard": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\n",
-            "challenge": "# Challenge: write your solution from scratch\n"
-          },
-          "referenceSolution": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(name)\n        self.altitude = altitude\nprint(SkyDragon(\"Gale\", 50).altitude)\n",
-          "testCode": "assert issubclass(SkyDragon, Dragon) and SkyDragon(\"Gale\", 50).altitude == 50 and SkyDragon(\"Pip\", 10).name == \"Pip\" and OUTPUT.strip() == \"50\"",
-          "hints": {
-            "tier1_nudge": "Inside `SkyDragon.__init__`, call `super().__init__(...)` with the dragon's name, then save `altitude` on `self`.",
-            "tier2_pattern": "class SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(<parent_input>)\n        self.altitude = <alt_input>\nprint(SkyDragon(<name>, <alt>).altitude)",
-            "tier3_walkthrough": "Write:\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(name)\n        self.altitude = altitude\nprint(SkyDragon(\"Gale\", 50).altitude)"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "call:super"
-          ],
-          "introChoice": {
-            "title": "Calling the Parent With super().__init__()",
-            "prompt": "When a child class writes its own `__init__`, it replaces the parent's `__init__`. Calling `super().__init__(name)` runs the parent's setup first so you keep `self.name` and still add new values like `self.altitude`.",
-            "question": "After `g = SkyDragon(\"Gale\", 50)`, what are `g.name` and `g.altitude`?",
-            "codeSnippet": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(name)\n        self.altitude = altitude",
-            "choices": [
-              {
-                "id": "a",
-                "label": "TypeError: super() needs self",
-                "explanation": "In Python 3, `super().__init__(name)` passes `self` automatically, so you don't pass `self`."
-              },
-              {
-                "id": "b",
-                "label": "Only g.altitude exists (g.name is missing)",
-                "explanation": "That would happen without `super().__init__(name)`. Calling `super()` runs `Dragon`'s setup too."
-              },
-              {
-                "id": "c",
-                "label": "Only g.name exists (g.altitude is missing)",
-                "explanation": "Right after `super().__init__(name)`, line 8 saves `self.altitude = altitude`."
-              },
-              {
-                "id": "d",
-                "label": "g.name is \"Gale\" and g.altitude is 50",
-                "explanation": "Right! `super().__init__(name)` lets `Dragon` save `self.name`, and then `SkyDragon` saves `self.altitude`."
-              }
-            ],
-            "correctChoiceId": "d"
-          }
-        },
-        {
-          "id": "trial-64-02-04b",
-          "trialType": "code",
-          "title": "Extend __init__ With super()",
-          "storyPrompt": "Try `super().__init__()` one more time for a deep-sea dragon! Let `Dragon` save `name`, and let `SeaDragon` save `depth`.",
-          "objective": "Create `SeaDragon(Dragon)` whose `__init__(self, name, depth)` calls `super().__init__(name)` and saves `self.depth = depth`, then print `SeaDragon(\"Mire\", 30).depth`.",
-          "concepts": [
-            "class_inheritance",
-            "world_scripting_3d"
-          ],
-          "shardReward": 70,
-          "unlockId": null,
-          "starterCode": {
-            "explorer": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SeaDragon(Dragon):\n    def __init__(self, name, depth):\n        super().__init__(???)\n        self.depth = depth\n\nprint(SeaDragon(\"Mire\", 30).depth)\n",
-            "standard": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\n",
-            "challenge": ""
-          },
-          "referenceSolution": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SeaDragon(Dragon):\n    def __init__(self, name, depth):\n        super().__init__(name)\n        self.depth = depth\n\nprint(SeaDragon(\"Mire\", 30).depth)\n",
-          "testCode": "sd = SeaDragon('Mire', 30)\nassert issubclass(SeaDragon, Dragon) and sd.name == 'Mire' and sd.depth == 30\nassert OUTPUT.strip() == '30', f'Got {OUTPUT.strip()!r}'\n",
-          "hints": {
-            "tier1_nudge": "Pass `name` up to `Dragon` using `super().__init__(...)`, then store `depth` in `self.depth`.",
-            "tier2_pattern": "class SeaDragon(<parent>):\n    def __init__(self, name, depth):\n        super().__init__(<name_input>)\n        self.depth = <depth_input>\n\nprint(SeaDragon(<name>, <depth>).depth)",
-            "tier3_walkthrough": "Add:\nclass SeaDragon(Dragon):\n    def __init__(self, name, depth):\n        super().__init__(name)\n        self.depth = depth\n\nprint(SeaDragon(\"Mire\", 30).depth)"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "def",
-            "call:super",
-            "call:print"
-          ]
-        },
-        {
           "id": "trial-64-02-05",
           "trialType": "code",
           "title": "Update Different Objects in One Loop",
@@ -5189,7 +5645,7 @@
             "class_inheritance",
             "world_scripting_3d"
           ],
-          "shardReward": 240,
+          "shardReward": 245,
           "unlockId": null,
           "starterCode": {
             "explorer": "class Mesh:\n    def __init__(self, verts):\n        self.verts = verts\nclass CastleMesh(Mesh):\n    def double_verts(self):\n        return self.verts * 2\nif CastleMesh(32).double_verts() == 64:\n    \n",
@@ -5215,52 +5671,45 @@
         {
           "id": "trial-64-02-bonus",
           "trialType": "multiple_choice",
-          "title": "Secret Rune: Vertex's super() Riddle",
-          "storyPrompt": "A stone rune in Stonelight Courtyard tests what you remember about `super()`.",
-          "objective": "Pick what `super()` lets a child class do.",
+          "title": "Secret Rune: Vertex's Inherited Action Riddle",
+          "storyPrompt": "A stone rune glows in the courtyard. It asks what a child class can do before it has written anything of its own.",
+          "objective": "Choose what the code prints.",
           "concepts": [
+            "class_inheritance",
             "world_scripting_3d"
           ],
           "shardReward": 220,
           "unlockId": null,
-          "codeSnippet": "super().__init__(name)",
+          "codeSnippet": "class Dragon:\n    def roar(self):\n        return \"ROAR\"\n\nclass IceDragon(Dragon):\n    pass\n\ni = IceDragon()\nprint(i.roar())",
           "choices": [
             {
               "id": "a",
-              "label": "Create a loop",
-              "explanation": "`super()` does not create a loop."
+              "label": "ROAR",
+              "explanation": "Spot on! `IceDragon` wrote nothing of its own, so it uses every action its parent has."
             },
             {
               "id": "b",
-              "label": "Delete the parent class",
-              "explanation": "`super()` calls the parent class; it never deletes anything."
+              "label": "Nothing, because IceDragon is empty",
+              "explanation": "An empty child still gets all the parent's actions for free."
             },
             {
               "id": "c",
-              "label": "Make the program faster",
-              "explanation": "`super()` is for reusing parent class code, not speed."
+              "label": "ICE",
+              "explanation": "Nothing in the code produces `\"ICE\"`. The inherited action returns `\"ROAR\"`."
             },
             {
               "id": "d",
-              "label": "Call an action from its parent class",
-              "explanation": "Right! `super()` lets a child class reuse its parent's setup or actions."
+              "label": "Stops with an error, because roar is not in IceDragon",
+              "explanation": "Putting `Dragon` in the brackets is what hands `roar` down to the child."
             }
           ],
-          "correctChoiceId": "d",
+          "correctChoiceId": "a",
           "hints": {
-            "tier1_nudge": "Think about why `SkyDragon` called `super().__init__(name)` inside its own `__init__`.",
-            "tier2_pattern": "`super()` reaches up to the parent class so the child class can run one of its actions.",
-            "tier3_walkthrough": "Tap Option D (`Call an action from its parent class`). `super()` lets a child class run code from its parent."
+            "tier1_nudge": "Pip looks at the brackets after the child's name: 'That is what connects it to the parent. What does it get from being connected?'",
+            "tier2_pattern": "`class IceDragon(Dragon):` means every action on `Dragon` is available on an `IceDragon`, even one that adds nothing.",
+            "tier3_walkthrough": "Tap Option A (`ROAR`): the child inherits `roar` and runs the parent's version."
           },
-          "difficultyOverride": null,
-          "isBonus": true,
-          "bonusKitReward": {
-            "name": "Vertex's Stonelight Shield (+1 Hint)",
-            "description": "Hidden treasure from Stonelight Courtyard.",
-            "unlockId": "bonus-trial-64-02",
-            "equipLayer": "tunic",
-            "equipKey": "amber"
-          }
+          "difficultyOverride": null
         },
         {
           "id": "trial-64-02-r1",
@@ -5379,6 +5828,637 @@
           ]
         },
         {
+          "id": "trial-64-02-r6",
+          "trialType": "code",
+          "title": "Skill Rune: Bolt and Coil Boost",
+          "storyPrompt": "Bolts and coils are different classes, but both have a `boost` action. Send the same `lift` to both in one short list loop, and each one boosts it in its own way.",
+          "objective": "With `Bolt` (returning `n * 2`) and `Coil` (returning `n + 1`), create `parts = [Bolt(), Coil()]`. Collect `p.boost(lift)` for each `p` in `parts` into `out` using a one-line list loop `[... for ... in ...]`, and print `out`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d",
+            "list_comprehensions"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "skillRuneFor": "trial-64-02-05",
+          "starterCode": {
+            "explorer": "class Bolt:\n    def boost(self, n):\n        return n * 2\n\nclass Coil:\n    def boost(self, n):\n        return n + 1\n\nlift = 5\nparts = [Bolt(), Coil()]\nout = [p.boost(lift) for p in ???]\nprint(out)\n",
+            "standard": "class Bolt:\n    def boost(self, n):\n        return n * 2\n\nclass Coil:\n    def boost(self, n):\n        return n + 1\n\nlift = 5\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Bolt:\n    def boost(self, n):\n        return n * 2\n\nclass Coil:\n    def boost(self, n):\n        return n + 1\n\nlift = 5\nparts = [Bolt(), Coil()]\nout = [p.boost(lift) for p in parts]\nprint(out)\n",
+          "testCode": "assert Bolt().boost(4) == 8 and Coil().boost(4) == 5, \"Check that Bolt.boost and Coil.boost return the right numbers\"\nassert out == [10, 6], f\"Expected out to be [10, 6], got {out!r}\"\n_exp_out = '[10, 6]'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Put a `Bolt()` and a `Coil()` in a list called `parts`, then use a one-line list loop that calls `.boost(lift)` on each part.",
+            "tier2_pattern": "parts = [<first_part>, <second_part>]\nout = [<boost_call> for p in <list_name>]\nprint(out)",
+            "tier3_walkthrough": "Add:\nparts = [Bolt(), Coil()]\nout = [p.boost(lift) for p in parts]\nprint(out)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "return",
+            "list_comp"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "lift": 3
+              },
+              "expectOutput": "[6, 4]",
+              "expectVars": {
+                "out": [
+                  6,
+                  4
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "trial-64-02-r7",
+          "trialType": "code",
+          "title": "Skill Rune: The Child That Adds Nothing",
+          "storyPrompt": "A child class connected to a parent already has everything the parent can do, even before it writes a line of its own. Connect the child and call the inherited action.",
+          "objective": "Create `class Sky(Dragon):` that adds nothing of its own, build `s = Sky()`, then print `s.roar()`.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Dragon:\n    def roar(self):\n        return \"ROAR\"\n\nclass Sky(???):\n    pass\n\ns = Sky()\nprint(s.roar())\n",
+            "standard": "class Dragon:\n    def roar(self):\n        return \"ROAR\"\n\n# Define class Sky connected to Dragon, adding nothing\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Dragon:\n    def roar(self):\n        return \"ROAR\"\n\nclass Sky(Dragon):\n    pass\n\ns = Sky()\nprint(s.roar())\n",
+          "testCode": "assert isinstance(s, Dragon), 'Sky should be connected to Dragon.'\nassert s.roar() == 'ROAR', 'The child should use the action it inherits.'\nassert OUTPUT.strip() == 'ROAR', f\"Expected 'ROAR', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip points at the brackets: 'Put the parent's name in the brackets after the child's name, and the child gets its actions.'",
+            "tier2_pattern": "class Sky(<ParentName>):\n    pass",
+            "tier3_walkthrough": "Write:\nclass Sky(Dragon):\n    pass\n\ns = Sky()\nprint(s.roar())"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "ROAR"
+            }
+          ],
+          "skillRuneFor": "trial-64-02-01"
+        },
+        {
+          "id": "trial-64-02-r8",
+          "trialType": "code",
+          "title": "Skill Rune: One Loop, Two Kinds of Prop",
+          "storyPrompt": "A torch and a fountain are both props, and each replaces the parent `tick()` with its own. That means one loop can drive every prop without caring which kind it is.",
+          "objective": "Loop over `props` calling `tick()` on each, adding what it returns into `total`, then print `total`.",
+          "concepts": [
+            "class_inheritance",
+            "list_iteration",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Prop:\n    def tick(self):\n        return 1\n\nclass Torch(Prop):\n    def tick(self):\n        return 2\n\nclass Fountain(Prop):\n    def tick(self):\n        return 5\n\nprops = [Torch(), Fountain(), Torch()]\ntotal = 0\nfor p in props:\n    total += p.???()\nprint(total)\n",
+            "standard": "class Prop:\n    def tick(self):\n        return 1\n\nclass Torch(Prop):\n    def tick(self):\n        return 2\n\nclass Fountain(Prop):\n    def tick(self):\n        return 5\n\nprops = [Torch(), Fountain(), Torch()]\ntotal = 0\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Prop:\n    def tick(self):\n        return 1\n\nclass Torch(Prop):\n    def tick(self):\n        return 2\n\nclass Fountain(Prop):\n    def tick(self):\n        return 5\n\nprops = [Torch(), Fountain(), Torch()]\ntotal = 0\nfor p in props:\n    total += p.tick()\nprint(total)\n",
+          "testCode": "assert total == 9, f'Expected 9, got {total!r}'\nassert OUTPUT.strip() == '9', f\"Expected '9', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip walks the row of props: 'Each child replaced the parent action with its own, but they all answer to the same name, so one loop is enough.'",
+            "tier2_pattern": "for <prop> in props:\n    total += <prop>.<shared_action>()",
+            "tier3_walkthrough": "Write:\nfor p in props:\n    total += p.tick()\nprint(total)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "for",
+            "aug_assign",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "9"
+            }
+          ],
+          "skillRuneFor": "trial-64-02-05"
+        }
+      ],
+      "cutscenes": {
+        "bossTrialId": "trial-64-02-06",
+        "preBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "glitch",
+            "text": "You made it to Stonelight Courtyard, {heroName}, but Vertex is staying locked inside this vault!"
+          },
+          {
+            "speaker": "Vertex",
+            "spriteKey": "pebble",
+            "side": "right",
+            "vfx": "vault_glow",
+            "text": "You've got this, {heroName}. Put parent and child classes together to crack Lord Null's lock!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "none",
+            "text": "Let's use inheritance to free Vertex, {heroName}!"
+          }
+        ],
+        "postBoss": [
+          {
+            "speaker": "Lord Null",
+            "spriteKey": "lord_null",
+            "side": "right",
+            "vfx": "shatter",
+            "text": "My courtyard lock broke? You won't get past Keystone Arch, {heroName}!"
+          },
+          {
+            "speaker": "Vertex",
+            "spriteKey": "pebble",
+            "side": "right",
+            "vfx": "bit_restore",
+            "text": "I'm free, {heroName}! The courtyard arches and torches are shining again!"
+          },
+          {
+            "speaker": "Pip",
+            "spriteKey": "pip",
+            "side": "left",
+            "vfx": "celebrate",
+            "text": "Vertex is free! Step through the portal to Keystone Arch."
+          }
+        ]
+      },
+      "skillRunesRequired": 2
+    },
+    {
+      "id": "realm-64-14-keystone",
+      "number": 11,
+      "name": "Keystone Arch",
+      "dragon": {
+        "id": "dragon-keystone",
+        "name": "Keystone",
+        "title": "Binder of Parent and Child",
+        "element": "Granite",
+        "rescueDialogue": "Thank you! A child class can let its parent set up first, then add its own on top. Take Bits 59-61!"
+      },
+      "miniVisualUpgrade": "Bits 59-61 Restored: Granite arches close overhead, every keystone locked back into place.",
+      "storyIntro": "The last road before the sanctum runs under Keystone Arch. Dragon Keystone teaches the call back up to the parent: when a child writes its own setup, `super().__init__(...)` runs the parent's first so nothing it saved goes missing.",
+      "storyOutro": "Keystone locks the final arch and opens the way to Null's 64-Bit Sanctum.",
+      "primaryConcepts": [
+        "class_inheritance",
+        "world_scripting_3d"
+      ],
+      "difficultyOverride": {
+        "mode": "standard",
+        "showRawTracebacks": true
+      },
+      "trials": [
+        {
+          "id": "trial-64-14-01",
+          "trialType": "multiple_choice",
+          "title": "Letting the Parent Set Up First",
+          "storyPrompt": "Keystone binds parent to child. When a child class writes its own `__init__`, the parent's setup no longer runs on its own, so anything the parent saved goes missing. `super().__init__(...)` calls the parent's setup first, and then the child can add its own data on top.",
+          "objective": "Predict what the code prints.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 210,
+          "unlockId": null,
+          "codeSnippet": "class Block:\n    def __init__(self, weight):\n        self.weight = weight\n\nclass Keystone(Block):\n    def __init__(self, weight, carved):\n        super().__init__(weight)\n        self.carved = carved\n\nk = Keystone(40, True)\nprint(k.weight, k.carved)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "40 True",
+              "explanation": "Spot on! `super().__init__(weight)` runs the parent's setup, then the child saves `carved` of its own."
+            },
+            {
+              "id": "b",
+              "label": "True 40",
+              "explanation": "The print asks for `weight` first, and that is the number the parent saved."
+            },
+            {
+              "id": "c",
+              "label": "40",
+              "explanation": "Both values print, because the child added its own on top of the parent's."
+            },
+            {
+              "id": "d",
+              "label": "An error stops the program",
+              "explanation": "Nothing is missing here: the parent's setup was called, so `weight` exists."
+            }
+          ],
+          "correctChoiceId": "a",
+          "hints": {
+            "tier1_nudge": "Pip traces the setup in order: 'First the parent's setup runs and saves one value. Then the child saves another. Both end up on the same keystone.'",
+            "tier2_pattern": "`super().__init__(weight)` hands `weight` up to `Block`, which saves it. Then `self.carved = carved` adds the child's own value.",
+            "tier3_walkthrough": "Tap Option A (`40 True`): the parent's value and the child's value, in the order they are printed."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-14-02",
+          "trialType": "fix_bug",
+          "title": "The Carved Stone Has Lost Its Weight",
+          "storyPrompt": "Keystone's carved stone crashes with an `AttributeError` when its weight is read. The child wrote its own setup line and never called the parent's, so the weight was never saved.",
+          "objective": "Fix `Carved` so the parent's setup runs first, and the stone prints `30`.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 215,
+          "unlockId": null,
+          "bugSummary": "`Carved.__init__` saves only `pattern`. Without `super().__init__(weight)` the parent never saves `self.weight`.",
+          "starterCode": {
+            "explorer": "class Stone:\n    def __init__(self, weight):\n        self.weight = weight\n\nclass Carved(Stone):\n    def __init__(self, weight, pattern):\n        self.pattern = pattern\n\nc = Carved(30, \"spiral\")\nprint(c.weight)\n",
+            "standard": "class Stone:\n    def __init__(self, weight):\n        self.weight = weight\n\nclass Carved(Stone):\n    def __init__(self, weight, pattern):\n        self.pattern = pattern\n\nc = Carved(30, \"spiral\")\nprint(c.weight)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Stone:\n    def __init__(self, weight):\n        self.weight = weight\n\nclass Carved(Stone):\n    def __init__(self, weight, pattern):\n        self.pattern = pattern\n\nc = Carved(30, \"spiral\")\nprint(c.weight)\n"
+          },
+          "referenceSolution": "class Stone:\n    def __init__(self, weight):\n        self.weight = weight\n\nclass Carved(Stone):\n    def __init__(self, weight, pattern):\n        super().__init__(weight)\n        self.pattern = pattern\n\nc = Carved(30, \"spiral\")\nprint(c.weight)\n",
+          "testCode": "assert c.weight == 30, f'Expected c.weight to be 30, got {c.weight!r}'\nassert c.pattern == 'spiral', 'The child should still save its own pattern.'\nassert OUTPUT.strip() == '30', f\"Expected '30', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip looks for the missing weight: 'The child's setup replaced the parent's. Call the parent's first, and hand it the value it needs.'",
+            "tier2_pattern": "    def __init__(self, weight, pattern):\n        super().__init__(<value_the_parent_needs>)\n        self.pattern = pattern",
+            "tier3_walkthrough": "Add the parent call at the top of `Carved.__init__`:\n        super().__init__(weight)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "call:super"
+          ]
+        },
+        {
+          "id": "trial-64-02-04",
+          "trialType": "code",
+          "title": "Run Parent Setup With super().__init__()",
+          "storyPrompt": "When a child class has its own `__init__`, it can call `super().__init__(name)` to run the parent's setup first, then save extra values of its own.",
+          "objective": "Create `SkyDragon(Dragon)` whose `__init__(self, name, altitude)` calls `super().__init__(name)` and saves `self.altitude = altitude`, then print `SkyDragon(\"Gale\", 50).altitude`.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 220,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(name)\n        self.altitude = altitude\n",
+            "standard": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(name)\n        self.altitude = altitude\nprint(SkyDragon(\"Gale\", 50).altitude)\n",
+          "testCode": "assert issubclass(SkyDragon, Dragon) and SkyDragon(\"Gale\", 50).altitude == 50 and SkyDragon(\"Pip\", 10).name == \"Pip\" and OUTPUT.strip() == \"50\"",
+          "hints": {
+            "tier1_nudge": "Inside `SkyDragon.__init__`, call `super().__init__(...)` with the dragon's name, then save `altitude` on `self`.",
+            "tier2_pattern": "class SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(<parent_input>)\n        self.altitude = <alt_input>\nprint(SkyDragon(<name>, <alt>).altitude)",
+            "tier3_walkthrough": "Write:\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(name)\n        self.altitude = altitude\nprint(SkyDragon(\"Gale\", 50).altitude)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "call:super"
+          ],
+          "introChoice": {
+            "title": "Calling the Parent With super().__init__()",
+            "prompt": "When a child class writes its own `__init__`, it replaces the parent's `__init__`. Calling `super().__init__(name)` runs the parent's setup first so you keep `self.name` and still add new values like `self.altitude`.",
+            "question": "After `g = SkyDragon(\"Gale\", 50)`, what are `g.name` and `g.altitude`?",
+            "codeSnippet": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(name)\n        self.altitude = altitude",
+            "choices": [
+              {
+                "id": "a",
+                "label": "TypeError: super() needs self",
+                "explanation": "In Python 3, `super().__init__(name)` passes `self` automatically, so you don't pass `self`."
+              },
+              {
+                "id": "b",
+                "label": "Only g.altitude exists (g.name is missing)",
+                "explanation": "That would happen without `super().__init__(name)`. Calling `super()` runs `Dragon`'s setup too."
+              },
+              {
+                "id": "c",
+                "label": "Only g.name exists (g.altitude is missing)",
+                "explanation": "Right after `super().__init__(name)`, line 8 saves `self.altitude = altitude`."
+              },
+              {
+                "id": "d",
+                "label": "g.name is \"Gale\" and g.altitude is 50",
+                "explanation": "Right! `super().__init__(name)` lets `Dragon` save `self.name`, and then `SkyDragon` saves `self.altitude`."
+              }
+            ],
+            "correctChoiceId": "d"
+          }
+        },
+        {
+          "id": "trial-64-02-04b",
+          "trialType": "code",
+          "title": "Extend __init__ With super()",
+          "storyPrompt": "Try `super().__init__()` one more time for a deep-sea dragon! Let `Dragon` save `name`, and let `SeaDragon` save `depth`.",
+          "objective": "Create `SeaDragon(Dragon)` whose `__init__(self, name, depth)` calls `super().__init__(name)` and saves `self.depth = depth`, then print `SeaDragon(\"Mire\", 30).depth`.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SeaDragon(Dragon):\n    def __init__(self, name, depth):\n        super().__init__(???)\n        self.depth = depth\n\nprint(SeaDragon(\"Mire\", 30).depth)\n",
+            "standard": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\n",
+            "challenge": ""
+          },
+          "referenceSolution": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SeaDragon(Dragon):\n    def __init__(self, name, depth):\n        super().__init__(name)\n        self.depth = depth\n\nprint(SeaDragon(\"Mire\", 30).depth)\n",
+          "testCode": "sd = SeaDragon('Mire', 30)\nassert issubclass(SeaDragon, Dragon) and sd.name == 'Mire' and sd.depth == 30\nassert OUTPUT.strip() == '30', f'Got {OUTPUT.strip()!r}'\n",
+          "hints": {
+            "tier1_nudge": "Pass `name` up to `Dragon` using `super().__init__(...)`, then store `depth` in `self.depth`.",
+            "tier2_pattern": "class SeaDragon(<parent>):\n    def __init__(self, name, depth):\n        super().__init__(<name_input>)\n        self.depth = <depth_input>\n\nprint(SeaDragon(<name>, <depth>).depth)",
+            "tier3_walkthrough": "Add:\nclass SeaDragon(Dragon):\n    def __init__(self, name, depth):\n        super().__init__(name)\n        self.depth = depth\n\nprint(SeaDragon(\"Mire\", 30).depth)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "def",
+            "call:super",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-14-03",
+          "trialType": "code",
+          "title": "Build a Child That Adds Its Own",
+          "storyPrompt": "Write the pattern yourself. An arch keeps a span, and a stone arch keeps a span and the stone it is cut from, letting the parent save the span.",
+          "objective": "Create `class Arch:` saving `self.span`, and `class StoneArch(Arch):` whose `__init__(self, span, rock)` calls the parent's setup with `span` and then saves `self.rock`. Build `a = StoneArch(12, \"granite\")`, then print `a.span` and `a.rock` on one line.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 235,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass StoneArch(Arch):\n    def __init__(self, span, rock):\n        super().__init__(???)\n        self.rock = rock\n\na = StoneArch(12, \"granite\")\nprint(a.span, a.rock)\n",
+            "standard": "# Define class Arch saving span, then StoneArch(Arch) adding rock on top\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass StoneArch(Arch):\n    def __init__(self, span, rock):\n        super().__init__(span)\n        self.rock = rock\n\na = StoneArch(12, \"granite\")\nprint(a.span, a.rock)\n",
+          "testCode": "assert a.span == 12 and a.rock == 'granite', f'Got span={a.span!r}, rock={a.rock!r}'\nassert StoneArch(3, 'slate').span == 3, 'The parent should save whatever span it is handed.'\nassert OUTPUT.strip() == '12 granite', f\"Expected '12 granite', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip sets the parent stone first: 'Hand the span up to the parent, then save the child's own value underneath.'",
+            "tier2_pattern": "class StoneArch(Arch):\n    def __init__(self, <span>, <rock>):\n        super().__init__(<span>)\n        self.<rock> = <rock>",
+            "tier3_walkthrough": "Write:\nclass StoneArch(Arch):\n    def __init__(self, span, rock):\n        super().__init__(span)\n        self.rock = rock"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "call:super",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-14-04",
+          "trialType": "code",
+          "title": "Seal Keystone's Great Arch (Boss)",
+          "storyPrompt": "Lord Null has pulled the keystone from the great arch. Build a child class that lets the parent save the span, adds a carving of its own, and reports both in one line to free Keystone.",
+          "objective": "Create `class Arch:` saving `self.span`, and `class Keystone(Arch):` whose `__init__(self, span, mark)` calls the parent's setup with `span`, saves `self.mark`, and has `plaque(self)` returning `f\"{self.mark} arch of {self.span}\"`. Build `k = Keystone(20, \"Dragon\")`, then print `k.plaque()`.",
+          "concepts": [
+            "class_inheritance",
+            "f_strings",
+            "world_scripting_3d"
+          ],
+          "shardReward": 250,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(span)\n        self.mark = mark\n    def plaque(self):\n        return f\"{self.mark} arch of {???}\"\n\nk = Keystone(20, \"Dragon\")\nprint(k.plaque())\n",
+            "standard": "",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(span)\n        self.mark = mark\n    def plaque(self):\n        return f\"{self.mark} arch of {self.span}\"\n\nk = Keystone(20, \"Dragon\")\nprint(k.plaque())\n",
+          "testCode": "assert k.span == 20 and k.mark == 'Dragon', 'Both the parent and child values should be saved.'\nassert k.plaque() == 'Dragon arch of 20', f\"Expected 'Dragon arch of 20', got {k.plaque()!r}\"\nassert Keystone(5, 'Pip').plaque() == 'Pip arch of 5', 'The plaque should read whatever arch it is on.'\nassert OUTPUT.strip() == 'Dragon arch of 20', f\"Expected 'Dragon arch of 20', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip lifts the keystone into place: 'The parent saves the span, the child saves the mark, and the action reads both through `self`.'",
+            "tier2_pattern": "class Keystone(Arch):\n    def __init__(self, <span>, <mark>):\n        super().__init__(<span>)\n        self.<mark> = <mark>\n    def plaque(self):\n        return f\"{self.<mark>} arch of {self.<span>}\"",
+            "tier3_walkthrough": "Write:\nclass Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(span)\n        self.mark = mark\n    def plaque(self):\n        return f\"{self.mark} arch of {self.span}\""
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "call:super",
+            "fstring",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-14-bonus",
+          "trialType": "multiple_choice",
+          "title": "Secret Rune: Keystone's Missing Parent Riddle",
+          "storyPrompt": "A granite rune is set into the arch. It asks what happens when a child writes its own setup and never calls the parent's.",
+          "objective": "Choose what the code does.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 230,
+          "unlockId": null,
+          "codeSnippet": "class Stone:\n    def __init__(self, weight):\n        self.weight = weight\n\nclass Carved(Stone):\n    def __init__(self, weight, pattern):\n        self.pattern = pattern\n\nc = Carved(30, \"spiral\")\nprint(c.weight)",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Prints 30",
+              "explanation": "Nothing ever saved the weight. The child's setup replaced the parent's instead of calling it."
+            },
+            {
+              "id": "b",
+              "label": "Prints spiral",
+              "explanation": "`c.weight` is asked for, not `c.pattern`."
+            },
+            {
+              "id": "c",
+              "label": "Prints nothing and carries on",
+              "explanation": "Reading a value that was never saved does not pass silently."
+            },
+            {
+              "id": "d",
+              "label": "Stops with an error, because weight was never saved",
+              "explanation": "Spot on! Without `super().__init__(weight)` the parent never ran, so there is no `weight` to read."
+            }
+          ],
+          "correctChoiceId": "d",
+          "hints": {
+            "tier1_nudge": "Pip hunts for the weight: 'Follow the `30`. Which setup line was supposed to save it, and did that line ever run?'",
+            "tier2_pattern": "A child writing its own `__init__` replaces the parent's. Only `super().__init__(...)` runs the parent's as well.",
+            "tier3_walkthrough": "Tap Option D: the parent's setup never ran, so `c.weight` does not exist and reading it stops the program."
+          },
+          "difficultyOverride": null
+        },
+        {
+          "id": "trial-64-14-r1",
+          "trialType": "code",
+          "title": "Skill Rune: A Tile With a Glaze",
+          "storyPrompt": "A glazed tile keeps everything a plain tile keeps, plus its glaze. Let the parent save the size.",
+          "objective": "Create `class Tile:` saving `self.size`, and `class Glazed(Tile):` whose `__init__(self, size, glaze)` calls the parent's setup with `size` and saves `self.glaze`. Build `g = Glazed(4, \"blue\")`, then print `g.size` and `g.glaze` on one line.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Tile:\n    def __init__(self, size):\n        self.size = size\n\nclass Glazed(Tile):\n    def __init__(self, size, glaze):\n        super().__init__(???)\n        self.glaze = glaze\n\ng = Glazed(4, \"blue\")\nprint(g.size, g.glaze)\n",
+            "standard": "# Define class Tile saving size, then Glazed(Tile) adding glaze on top\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Tile:\n    def __init__(self, size):\n        self.size = size\n\nclass Glazed(Tile):\n    def __init__(self, size, glaze):\n        super().__init__(size)\n        self.glaze = glaze\n\ng = Glazed(4, \"blue\")\nprint(g.size, g.glaze)\n",
+          "testCode": "assert g.size == 4 and g.glaze == 'blue', f'Got size={g.size!r}, glaze={g.glaze!r}'\nassert OUTPUT.strip() == '4 blue', f\"Expected '4 blue', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip hands the size upwards: 'The parent saves the size, the child saves the glaze.'",
+            "tier2_pattern": "        super().__init__(<value_the_parent_needs>)\n        self.<glaze> = <glaze>",
+            "tier3_walkthrough": "Write:\n        super().__init__(size)\n        self.glaze = glaze"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "call:super",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "4 blue"
+            }
+          ],
+          "skillRuneFor": "trial-64-14-01"
+        },
+        {
+          "id": "trial-64-14-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Iron Door Has No Height",
+          "storyPrompt": "The iron door crashes with an `AttributeError` when its height is read. Its setup line replaced the parent's and never called it.",
+          "objective": "Fix `Iron` so the parent's setup runs first, and the door prints `7`.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "bugSummary": "`Iron.__init__` saves only `bars`. Without `super().__init__(height)` the parent never saves `self.height`.",
+          "starterCode": {
+            "explorer": "class Door:\n    def __init__(self, height):\n        self.height = height\n\nclass Iron(Door):\n    def __init__(self, height, bars):\n        self.bars = bars\n\nd = Iron(7, 5)\nprint(d.height)\n",
+            "standard": "class Door:\n    def __init__(self, height):\n        self.height = height\n\nclass Iron(Door):\n    def __init__(self, height, bars):\n        self.bars = bars\n\nd = Iron(7, 5)\nprint(d.height)\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nclass Door:\n    def __init__(self, height):\n        self.height = height\n\nclass Iron(Door):\n    def __init__(self, height, bars):\n        self.bars = bars\n\nd = Iron(7, 5)\nprint(d.height)\n"
+          },
+          "referenceSolution": "class Door:\n    def __init__(self, height):\n        self.height = height\n\nclass Iron(Door):\n    def __init__(self, height, bars):\n        super().__init__(height)\n        self.bars = bars\n\nd = Iron(7, 5)\nprint(d.height)\n",
+          "testCode": "assert d.height == 7 and d.bars == 5, 'Both values should be saved.'\nassert OUTPUT.strip() == '7', f\"Expected '7', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip looks for the missing height: 'Call the parent's setup at the top, handing it the value it needs.'",
+            "tier2_pattern": "        super().__init__(<value_the_parent_needs>)",
+            "tier3_walkthrough": "Add at the top of `Iron.__init__`:\n        super().__init__(height)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "def",
+            "call:super"
+          ],
+          "skillRuneFor": "trial-64-14-02"
+        },
+        {
+          "id": "trial-64-14-r3",
+          "trialType": "code",
+          "title": "Skill Rune: A Lamp With a Shade",
+          "storyPrompt": "A shaded lamp keeps the lamp's brightness and a shade colour of its own.",
+          "objective": "Create `class Lamp:` saving `self.bright`, and `class Shaded(Lamp):` whose `__init__(self, bright, shade)` calls the parent's setup with `bright` and saves `self.shade`. Build `s = Shaded(9, \"red\")`, then print `s.bright` and `s.shade` on one line.",
+          "concepts": [
+            "class_inheritance",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Shaded(Lamp):\n    def __init__(self, bright, shade):\n        super().__init__(???)\n        self.shade = shade\n\ns = Shaded(9, \"red\")\nprint(s.bright, s.shade)\n",
+            "standard": "# Define class Lamp saving bright, then Shaded(Lamp) adding shade on top\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Shaded(Lamp):\n    def __init__(self, bright, shade):\n        super().__init__(bright)\n        self.shade = shade\n\ns = Shaded(9, \"red\")\nprint(s.bright, s.shade)\n",
+          "testCode": "assert s.bright == 9 and s.shade == 'red', f'Got bright={s.bright!r}, shade={s.shade!r}'\nassert OUTPUT.strip() == '9 red', f\"Expected '9 red', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip fits the shade: 'Parent saves the brightness, child saves the shade.'",
+            "tier2_pattern": "        super().__init__(<bright>)\n        self.<shade> = <shade>",
+            "tier3_walkthrough": "Write:\n        super().__init__(bright)\n        self.shade = shade"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "call:super",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "9 red"
+            }
+          ],
+          "skillRuneFor": "trial-64-14-03"
+        },
+        {
+          "id": "trial-64-14-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Label the Banded Barrel",
+          "storyPrompt": "A banded barrel keeps the barrel's size and its band count, and can say both in one line.",
+          "objective": "Create `class Barrel:` saving `self.size`, and `class Banded(Barrel):` whose `__init__(self, size, bands)` calls the parent's setup with `size`, saves `self.bands`, and has `label(self)` returning `f\"{self.size} with {self.bands}\"`. Print `b.label()`.",
+          "concepts": [
+            "class_inheritance",
+            "f_strings",
+            "world_scripting_3d"
+          ],
+          "shardReward": 70,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Barrel:\n    def __init__(self, size):\n        self.size = size\n\nclass Banded(Barrel):\n    def __init__(self, size, bands):\n        super().__init__(size)\n        self.bands = bands\n    def label(self):\n        return f\"{self.size} with {???}\"\n\nb = Banded(6, 3)\nprint(b.label())\n",
+            "standard": "# Define class Barrel saving size, then Banded(Barrel) with bands and label(self)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Barrel:\n    def __init__(self, size):\n        self.size = size\n\nclass Banded(Barrel):\n    def __init__(self, size, bands):\n        super().__init__(size)\n        self.bands = bands\n    def label(self):\n        return f\"{self.size} with {self.bands}\"\n\nb = Banded(6, 3)\nprint(b.label())\n",
+          "testCode": "assert b.label() == '6 with 3', f\"Expected '6 with 3', got {b.label()!r}\"\nassert Banded(1, 9).label() == '1 with 9', 'The label should read whatever barrel it is on.'\nassert OUTPUT.strip() == '6 with 3', f\"Expected '6 with 3', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip reads the barrel: 'The parent's value and the child's are both reachable through `self`.'",
+            "tier2_pattern": "    def label(self):\n        return f\"{self.<parent_value>} with {self.<child_value>}\"",
+            "tier3_walkthrough": "Write:\n    def label(self):\n        return f\"{self.size} with {self.bands}\""
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "call:super",
+            "fstring",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {},
+              "expectOutput": "6 with 3"
+            }
+          ],
+          "skillRuneFor": "trial-64-14-03"
+        },
+        {
           "id": "trial-64-02-r4",
           "trialType": "code",
           "title": "Skill Rune: Hero on the Wall",
@@ -5462,79 +6542,32 @@
               "expectOutput": "Gold 90"
             }
           ]
-        },
-        {
-          "id": "trial-64-02-r6",
-          "trialType": "code",
-          "title": "Skill Rune: Bolt and Coil Boost",
-          "storyPrompt": "Bolts and coils are different classes, but both have a `boost` action. Send the same `lift` to both in one short list loop, and each one boosts it in its own way.",
-          "objective": "With `Bolt` (returning `n * 2`) and `Coil` (returning `n + 1`), create `parts = [Bolt(), Coil()]`. Collect `p.boost(lift)` for each `p` in `parts` into `out` using a one-line list loop `[... for ... in ...]`, and print `out`.",
-          "concepts": [
-            "classes_intro",
-            "world_scripting_3d",
-            "list_comprehensions"
-          ],
-          "shardReward": 70,
-          "unlockId": null,
-          "skillRuneFor": "trial-64-02-05",
-          "starterCode": {
-            "explorer": "class Bolt:\n    def boost(self, n):\n        return n * 2\n\nclass Coil:\n    def boost(self, n):\n        return n + 1\n\nlift = 5\nparts = [Bolt(), Coil()]\nout = [p.boost(lift) for p in ???]\nprint(out)\n",
-            "standard": "class Bolt:\n    def boost(self, n):\n        return n * 2\n\nclass Coil:\n    def boost(self, n):\n        return n + 1\n\nlift = 5\n",
-            "challenge": ""
-          },
-          "referenceSolution": "class Bolt:\n    def boost(self, n):\n        return n * 2\n\nclass Coil:\n    def boost(self, n):\n        return n + 1\n\nlift = 5\nparts = [Bolt(), Coil()]\nout = [p.boost(lift) for p in parts]\nprint(out)\n",
-          "testCode": "assert Bolt().boost(4) == 8 and Coil().boost(4) == 5, \"Check that Bolt.boost and Coil.boost return the right numbers\"\nassert out == [10, 6], f\"Expected out to be [10, 6], got {out!r}\"\n_exp_out = '[10, 6]'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
-          "hints": {
-            "tier1_nudge": "Put a `Bolt()` and a `Coil()` in a list called `parts`, then use a one-line list loop that calls `.boost(lift)` on each part.",
-            "tier2_pattern": "parts = [<first_part>, <second_part>]\nout = [<boost_call> for p in <list_name>]\nprint(out)",
-            "tier3_walkthrough": "Add:\nparts = [Bolt(), Coil()]\nout = [p.boost(lift) for p in parts]\nprint(out)"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "def",
-            "return",
-            "list_comp"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "lift": 3
-              },
-              "expectOutput": "[6, 4]",
-              "expectVars": {
-                "out": [
-                  6,
-                  4
-                ]
-              }
-            }
-          ]
         }
       ],
+      "skillRunesRequired": 2,
       "cutscenes": {
-        "bossTrialId": "trial-64-02-06",
+        "bossTrialId": "trial-64-14-04",
         "preBoss": [
           {
             "speaker": "Lord Null",
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "glitch",
-            "text": "You made it to Stonelight Courtyard, {heroName}, but Vertex is staying locked inside this vault!"
+            "text": "Welcome to Keystone Arch, {heroName}! My vault will keep Keystone locked up for good!"
           },
           {
-            "speaker": "Vertex",
-            "spriteKey": "pebble",
+            "speaker": "Keystone",
+            "spriteKey": "gale",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "You've got this, {heroName}. Put parent and child classes together to crack Lord Null's lock!"
+            "text": "Stay sharp, {heroName}! Use what you learned in Keystone Arch to break Null's lock."
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Let's use inheritance to free Vertex, {heroName}!"
+            "text": "Chirp! Ready to put your Python skills to work, {heroName}? Let's rescue Keystone!"
           }
         ],
         "postBoss": [
@@ -5543,29 +6576,33 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "shatter",
-            "text": "My courtyard lock broke? You won't get past Null's 64-Bit Sanctum, {heroName}!"
+            "text": "You broke my lock in Keystone Arch? Wait until you reach Null's 64-Bit Sanctum, {heroName}!"
           },
           {
-            "speaker": "Vertex",
-            "spriteKey": "pebble",
+            "speaker": "Keystone",
+            "spriteKey": "gale",
             "side": "right",
             "vfx": "bit_restore",
-            "text": "I'm free, {heroName}! The courtyard arches and torches are shining again!"
+            "text": "I'm free, {heroName}! Look up as every arch locks its keystone back into place!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "celebrate",
-            "text": "Vertex is free! Step through the portal to Null's 64-Bit Sanctum."
+            "text": "Keystone is free! Head through the portal to Null's 64-Bit Sanctum."
           }
         ]
       },
-      "skillRunesRequired": 2
+      "bitsRestored": [
+        59,
+        60,
+        61
+      ]
     },
     {
       "id": "realm-64-04-sanctum",
-      "number": 10,
+      "number": 12,
       "name": "Null's 64-Bit Sanctum",
       "dragon": {
         "id": "dragon-aurelion",
@@ -5574,9 +6611,8 @@
         "element": "Crown",
         "rescueDialogue": "All 64 bits are back! You beat Lord Null across the 8-Bit, 16-Bit, 32-Bit, and 64-Bit worlds. You are the Grand Code-Tamer of Pyria!"
       },
-      "miniVisualUpgrade": "Bits 61-64 Restored: Grand 64-Bit Victory! A golden crown glow and sky fireworks light up all of Pyria.",
+      "miniVisualUpgrade": "Bits 62-64 Restored: Grand 64-Bit Victory! A golden crown glow and sky fireworks light up all of Pyria.",
       "bitsRestored": [
-        61,
         62,
         63,
         64
