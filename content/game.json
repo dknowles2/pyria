@@ -130,7 +130,7 @@
       "id": "string_methods",
       "label": "Text Tricks",
       "minEra": "era-02-16bit",
-      "maxBasicRealm": 4,
+      "maxBasicRealm": 14,
       "description": "Changing text with tools like .replace(), .split(), and .upper()."
     },
     {
@@ -213,9 +213,9 @@
     {
       "id": "classes_intro",
       "label": "Intro to Classes",
-      "minEra": "era-02-16bit",
-      "maxBasicRealm": 16,
-      "description": "Making blueprints for dragons and gear using Python classes and __init__."
+      "minEra": "era-04-64bit",
+      "maxBasicRealm": 3,
+      "description": "Making blueprints for 3D objects with `class` and `__init__`, then giving them actions."
     },
     {
       "id": "f_strings",

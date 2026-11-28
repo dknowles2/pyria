@@ -26,6 +26,7 @@ Pyria is primarily for **kids around 10 years old**. All player-facing text—in
 
 ### Curriculum Integrity
 
+- **Pyria teaches programming, not just Python.** Every realm should advance a transferable programming idea (iteration, accumulation, abstraction, mapping, objects, failure handling, testing) or deliberately consolidate one. A realm whose only new content is Python API surface is a smell, and a Python idiom belongs near the idea it serves. See rule 1 of `.agents/rules/lesson-authoring.md`.
 - A trial's `concepts` tags are player-visible (trial modal pills, weekly parent digest), so each one must be **demonstrated by that trial's own code**. `npm run test:content` enforces this; do not derive tags from `requiredConstructs`.
 - A realm's boss is `realm.cutscenes.bossTrialId`. Never infer it from a trial id's suffix.
 - Shard rewards rise across a realm, the boss tops its realm, boss rewards never fall as realms advance, and lettered drill trials (`-04b`) stay near the era's floor.

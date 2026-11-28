@@ -37,6 +37,21 @@ All of it **must** read like plain, natural English written for a 10-year-old:
 Pip's hints and error translations live in `web/js/pyRunner.js`, and `web/js/pyRunner.test.mjs` asserts on their wording. Before rewording any of them, grep `web/js/*.test.mjs` for the phrase. Keep the concrete code shape a hint demonstrates (`def roar(self, ...)`, not an abstract description of it): the shape is the teaching, and a test pins it.
 
 ## 1. One Concept at a Time + Repetition Before Combining
+
+### Pyria teaches programming, not just Python
+Every realm advances on two axes, and the first one is the point of the game:
+
+- a **programming idea** a child could carry to any language: iteration, branching, accumulating a total, filtering, abstraction into a named helper, key-value mapping, objects bundling data with behaviour, inheritance, failure handling, testing, sorting by a rule;
+- a **Python idiom** that happens to be how Python spells it: `range()`, f-strings, comprehensions, `.get()`, `enumerate`, `__init__`, `__str__`, `lambda`.
+
+**A realm whose only new content is Python API surface is a smell.** `__str__` is the worked example: it asks a child to understand that Python looks for a specially-named action and calls it for them, which is Python trivia rather than a programming idea, and it sat in the middle of the class introduction until it moved to Poly-Forge Arena, the realm about different classes sharing one action name, where it has an idea to attach to. A realm of `.upper()`, `.lower()` and `.strip()` would be the same mistake; build it around cleaning and checking text you cannot trust, and the methods become the tools instead of the subject.
+
+A realm that adds **no** new programming idea is fine when it is deliberately consolidating one (rule 1's "repeat before combining"), and suspicious otherwise. Era finales and review realms are the good case.
+
+Watch the ordering too: a Python idiom should land near the idea it serves, not in whichever era had room. `.upper()` used to debut in a 32-bit data-structures realm because the 8-bit era dropped it, which taught a string method in an era about nested dictionaries and sets.
+
+The `concepts` vocabulary in `content/game.json` is named for Python features, so it cannot express several ideas the game does teach: accumulating a running total, filtering or searching, composition (one object holding another), polymorphism apart from inheritance, and state mutation versus rebinding (the `self.x =` bug). Do not read a realm's tags as proof it teaches no programming idea; read the lessons.
+
 - **Never introduce two brand-new concepts in the same trial** (e.g., never introduce `*` multiplication and `True`/`False` Booleans together, or variable addition and `str()` together). Teach each new concept in its own focused trial first.
 - **Repeat before combining**: Give players multiple low-stakes repetitions of core fundamentals (strings vs. variables, 4-space indentation, plain `if`, `==`, `<=`/`>=`, `for` loops) before combining them into multi-step or capstone trials. Aim for **8–10 main trials per Realm** in early eras.
 - Whenever a lesson introduces a **new Python concept, operator, method, data type, or syntax**, teach it via a multiple-choice question **before** asking the player to write code for it:

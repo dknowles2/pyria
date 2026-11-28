@@ -9964,11 +9964,11 @@
       },
       "miniVisualUpgrade": "Act IV Upgrade 2: Glowing star bridges and shooting stars.",
       "bitsRestored": [],
-      "storyIntro": "Suspended between clouds, Starlight Bridge flickers in and out of sight. Dragon Comet uses Python classes to build sturdy star tiles.",
+      "storyIntro": "Suspended between clouds, Starlight Bridge flickers in and out of sight. It only holds when the right word reaches it, and the words arriving from far beacons are messy. Dragon Comet shows you how to clean a piece of text and check it before you trust it.",
       "storyOutro": "Comet streaks across the skyway, locking the bridge solid to Storm Bastion.",
       "primaryConcepts": [
-        "classes_intro",
-        "functions_return"
+        "string_methods",
+        "conditionals_if"
       ],
       "difficultyOverride": {
         "mode": "standard",
@@ -9978,371 +9978,336 @@
         {
           "id": "trial-16-14-01",
           "trialType": "multiple_choice",
-          "title": "Meet Your First Class Blueprint",
-          "storyPrompt": "A `class` is a blueprint for building custom objects! See how a simple class can store a piece of data (`kind`), and how calling `Dragon()` builds an object from that blueprint so you can read `d.kind`.",
-          "objective": "Predict what `print(d.kind)` displays when `Dragon` defines `kind = \"Star\"`.",
+          "title": "The Signal With a Hidden Space",
+          "storyPrompt": "Starlight Bridge only appears when the right word reaches it. Comet's listener compares the word it heard against the word it wants. A space is a character just like a letter, so a word with a stray space on the end is not the same word.",
+          "objective": "Predict what the listener prints for the word it heard.",
           "concepts": [
-            "classes_intro"
+            "strings",
+            "conditionals_if",
+            "comparisons"
           ],
           "shardReward": 125,
           "unlockId": null,
-          "codeSnippet": "class Dragon:\n    kind = \"Star\"\n\nd = Dragon()\nprint(d.kind)",
+          "codeSnippet": "heard = \"OPEN \"\nif heard == \"OPEN\":\n    print(\"BRIDGE UP\")\nelse:\n    print(\"NO MATCH\")",
           "choices": [
             {
               "id": "a",
-              "label": "Dragon",
-              "explanation": "`d.kind` reads the `kind` value stored inside the object, not the class name."
+              "label": "BRIDGE UP",
+              "explanation": "So close! The two words look the same, but one of them has an extra space on the end."
             },
             {
               "id": "b",
-              "label": "AttributeError",
-              "explanation": "`kind` is defined right inside `class Dragon:`, so every `Dragon()` object has `.kind`."
+              "label": "NO MATCH",
+              "explanation": "Spot on! `\"OPEN \"` has a space on the end, so it is not equal to `\"OPEN\"`."
             },
             {
               "id": "c",
-              "label": "kind",
-              "explanation": "Without quotes around `kind`, Python looks up the value stored in `d.kind`."
+              "label": "OPEN",
+              "explanation": "The listener prints one of its own two messages, not the word it heard."
             },
             {
               "id": "d",
-              "label": "Star",
-              "explanation": "Yes! `Dragon()` creates a new object `d` from the `Dragon` blueprint, and `d.kind` reads its `kind` value: `\"Star\"`."
+              "label": "Both messages",
+              "explanation": "Only one branch of an `if` / `else` ever runs."
             }
           ],
-          "correctChoiceId": "d",
+          "correctChoiceId": "b",
           "hints": {
-            "tier1_nudge": "Calling `Dragon()` builds an object `d`, and the dot in `d.kind` reads the `kind` value inside it.",
-            "tier2_pattern": "`d = Dragon()` makes a new object; `d.kind` looks up `kind` from the `Dragon` blueprint.",
-            "tier3_walkthrough": "Tap Option D (`Star`): `kind` is set to `\"Star\"` inside `Dragon`, so `print(d.kind)` prints `Star`."
+            "tier1_nudge": "Pip counts the characters out loud: 'Look very closely at the end of the word it heard. Is anything there?'",
+            "tier2_pattern": "`==` is only true when the two pieces of text match exactly, character for character. A space counts as a character.",
+            "tier3_walkthrough": "Tap Option B (`NO MATCH`): the extra space makes `\"OPEN \"` different from `\"OPEN\"`, so the `else` branch runs."
           },
           "difficultyOverride": null
         },
         {
           "id": "trial-16-14-02",
           "trialType": "fix_bug",
-          "title": "Give Each Dragon Its Own Name (__init__ & self)",
-          "storyPrompt": "To give each dragon its own custom name when you create it, Python uses a special setup function called `__init__`. Its first input is always `self`, which means 'this brand-new object being built right now', so `self.name = name` saves the name onto it! Right now creating `Dragon(\"Comet\")` crashes with a `TypeError`.",
-          "objective": "Fix the broken `Dragon` class so creating `Dragon(\"Comet\")` stores its name and prints `Comet`.",
+          "title": "The Bridge Gate Will Not Open",
+          "storyPrompt": "The gate word is right, but the listener still refuses it. Spare spaces crept onto the end of the word. `.strip()` hands back the same text with the spaces at each end taken off.",
+          "objective": "Fix the check so spare spaces are removed before comparing, and it prints `BRIDGE UP`.",
           "concepts": [
-            "classes_intro"
+            "string_methods",
+            "conditionals_if"
           ],
           "shardReward": 130,
           "unlockId": null,
-          "bugSummary": "Creating `Dragon(\"Comet\")` crashes with a `TypeError` about the number of inputs.",
+          "bugSummary": "`heard` has a trailing space, so comparing it with `\"OPEN\"` is false until the spaces are stripped off.",
           "starterCode": {
-            "explorer": "class Dragon:\n    def __init__(name):\n        self.name = name\n\nd = Dragon(\"Comet\")\nprint(d.name)\n",
-            "standard": "class Dragon:\n    def __init__(name):\n        self.name = name\n\nd = Dragon(\"Comet\")\nprint(d.name)\n",
-            "challenge": "# Challenge: find and fix the bug with no hints\nclass Dragon:\n    def __init__(name):\n        self.name = name\n\nd = Dragon(\"Comet\")\nprint(d.name)\n"
+            "explorer": "heard = \"OPEN \"\nif heard == \"OPEN\":\n    print(\"BRIDGE UP\")\nelse:\n    print(\"NO MATCH\")\n",
+            "standard": "heard = \"OPEN \"\nif heard == \"OPEN\":\n    print(\"BRIDGE UP\")\nelse:\n    print(\"NO MATCH\")\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nheard = \"OPEN \"\nif heard == \"OPEN\":\n    print(\"BRIDGE UP\")\nelse:\n    print(\"NO MATCH\")\n"
           },
-          "referenceSolution": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nd = Dragon(\"Comet\")\nprint(d.name)\n",
-          "testCode": "assert d.name == \"Comet\", f\"Expected d.name == 'Comet', got {d.name!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'Comet'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
+          "referenceSolution": "heard = \"OPEN \"\nif heard.strip() == \"OPEN\":\n    print(\"BRIDGE UP\")\nelse:\n    print(\"NO MATCH\")\n",
+          "testCode": "assert OUTPUT.strip() == 'BRIDGE UP', f\"Expected 'BRIDGE UP', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Every function inside a class, including `__init__`, must take `self` as its very first input.",
-            "tier2_pattern": "class <Name>:\n    def __init__(<first_input>, <value>):\n        self.<field> = <value>",
-            "tier3_walkthrough": "Change `def __init__(name):` to `def __init__(self, name):` so Python can pass the new object as `self`."
+            "tier1_nudge": "Pip brushes the ends of the word: 'Take the spare spaces off the word before you compare it.'",
+            "tier2_pattern": "if <word>.strip() == \"<target>\":",
+            "tier3_walkthrough": "Update the check to:\nif heard.strip() == \"OPEN\":"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def"
+            "method_call:strip",
+            "if",
+            "call:print"
           ],
-          "introChoice": {
-            "title": "Why Every Class Action Needs self",
-            "prompt": "To give each object its own data, Python runs a special setup function called `__init__` whenever you create one. So `Dragon(\"Comet\")` below builds a new dragon and runs `__init__` to set it up. `__init__`'s first input is always `self` ('this brand-new object being built right now'), so `self.name = name` can save the name onto it.",
-            "question": "Which `__init__` line lets Python hand the new dragon in as `self`?",
-            "codeSnippet": "d = Dragon(\"Comet\")\nprint(d.name)",
-            "choices": [
-              {
-                "id": "a",
-                "label": "Option A",
-                "code": "def __init__(name):",
-                "explanation": "This is the bug waiting for you in Step 2! Python always passes the new object first, so with only one input slot there is no room for the name and `Dragon(\"Comet\")` stops with a TypeError."
+          "variants": [
+            {
+              "overrides": {
+                "heard": "  OPEN"
               },
-              {
-                "id": "b",
-                "label": "Option B",
-                "code": "def __init__(self, name):",
-                "explanation": "Spot on! `self` comes first, then `name`. Python hands the new dragon over as `self` automatically, so `self.name = name` saves `\"Comet\"` onto it."
-              },
-              {
-                "id": "c",
-                "label": "Option C",
-                "code": "def __init__(self):",
-                "explanation": "Close, but this one accepts no name at all! `Dragon(\"Comet\")` needs a second input slot to catch `\"Comet\"`."
-              },
-              {
-                "id": "d",
-                "label": "Option D",
-                "code": "def __init__(name, self):",
-                "explanation": "The order matters! Python always hands over the new object first, so `self` has to be the first input."
-              }
-            ],
-            "correctChoiceId": "b"
-          }
+              "expectOutput": "BRIDGE UP"
+            }
+          ]
         },
         {
           "id": "trial-16-14-03",
           "trialType": "code",
-          "title": "Create a Star Object",
-          "storyPrompt": "Build a `Star` blueprint so Comet can light up the bridge! Save each star's brightness in `__init__`, then create one and print it.",
-          "objective": "Define `class Star:` with `__init__(self, brightness)` saving `self.brightness = brightness`. Create `s = Star(99)` and print `s.brightness`.",
+          "title": "Match the Word Whatever the Capitals",
+          "storyPrompt": "Climbers call the password up in all sorts of ways: `Ice`, `ICE`, `ice`. `.lower()` hands back the same text with every letter made small, so one check can accept them all.",
+          "objective": "Create the variable `word` holding `spoken` with every letter made small, then print `MATCH` if `word` equals `\"ice\"` and `NO MATCH` otherwise.",
           "concepts": [
-            "classes_intro"
+            "string_methods",
+            "conditionals_if"
           ],
           "shardReward": 135,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Star:\n    def __init__(self, brightness):\n        self.brightness = brightness\n\ns = Star(99)\n",
-            "standard": "# Define class Star with __init__(self, brightness), create Star(99), print its brightness\n",
+            "explorer": "spoken = \"Ice\"\nword = spoken.???()\nif word == \"ice\":\n    print(\"MATCH\")\nelse:\n    print(\"NO MATCH\")\n",
+            "standard": "spoken = \"Ice\"\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Star:\n    def __init__(self, brightness):\n        self.brightness = brightness\n\ns = Star(99)\nprint(s.brightness)\n",
-          "testCode": "assert s.brightness == 99 and Star(42).brightness == 42 and OUTPUT.strip() == \"99\"",
+          "referenceSolution": "spoken = \"Ice\"\nword = spoken.lower()\nif word == \"ice\":\n    print(\"MATCH\")\nelse:\n    print(\"NO MATCH\")\n",
+          "testCode": "assert word == 'ice', f\"Expected word to be 'ice', got {word!r}\"\nassert OUTPUT.strip() == 'MATCH', f\"Expected 'MATCH', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip kindles a star: 'Store the value onto the object inside `__init__`, then read it back off the object with a dot.'",
-            "tier2_pattern": "class <Name>:\n    def __init__(self, <value>):\n        self.<field> = <value>\n\n<obj> = <Name>(<value>)\nprint(<obj>.<field>)",
-            "tier3_walkthrough": "Write:\nclass Star:\n    def __init__(self, brightness):\n        self.brightness = brightness\n\ns = Star(99)\nprint(s.brightness)"
+            "tier1_nudge": "Pip hears the same word three ways: 'Make every letter small first, then one comparison covers all of them.'",
+            "tier2_pattern": "word = <spoken>.lower()\nif word == \"<target>\":",
+            "tier3_walkthrough": "Write:\nword = spoken.lower()\nif word == \"ice\":\n    print(\"MATCH\")\nelse:\n    print(\"NO MATCH\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def"
+            "method_call:lower",
+            "if",
+            "else",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "spoken": "ICE"
+              },
+              "expectOutput": "MATCH"
+            }
           ]
         },
         {
           "id": "trial-16-14-03b",
           "trialType": "code",
-          "title": "Create a Gem Class (__init__ Practice)",
-          "storyPrompt": "One more `class` and `__init__` practice before adding custom actions! Build a `Gem` blueprint that remembers its color.",
-          "objective": "Define `class Gem:` with `__init__(self, color)` storing `self.color = color`. Create `g = Gem('blue')` and print `g.color`.",
+          "title": "Shout a Star Tag",
+          "storyPrompt": "The bridge lamps only read tags in big letters. `.upper()` hands back the same text with every letter made big, leaving the original untouched.",
+          "objective": "Create the variable `loud` holding `tag` with every letter made big, then print `loud`.",
           "concepts": [
-            "classes_intro"
+            "string_methods"
           ],
           "shardReward": 55,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Gem:\n    def __init__(self, color):\n        self.color = ???\n\ng = Gem(\"blue\")\nprint(g.color)\n",
-            "standard": "class Gem:\n",
-            "challenge": ""
+            "explorer": "tag = \"comet\"\nloud = tag.???()\nprint(loud)\n",
+            "standard": "tag = \"comet\"\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Gem:\n    def __init__(self, color):\n        self.color = color\n\ng = Gem(\"blue\")\nprint(g.color)\n",
-          "testCode": "assert g.color == 'blue'\nassert Gem('gold').color == 'gold'\nassert OUTPUT.strip() == 'blue', f'Got {OUTPUT.strip()!r}'\n",
+          "referenceSolution": "tag = \"comet\"\nloud = tag.upper()\nprint(loud)\n",
+          "testCode": "assert loud == 'COMET', f\"Expected 'COMET', got {loud!r}\"\nassert tag == 'comet', 'The original tag should be left as it was.'\nassert OUTPUT.strip() == 'COMET', f\"Expected 'COMET', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip chirps: 'Remember `self` comes first in the parentheses, before `color`, then save the value onto the object with a dot.'",
-            "tier2_pattern": "class Gem:\n    def __init__(self, <value>):\n        self.<field> = <value>\n\ng = Gem(\"<value>\")\nprint(g.<field>)",
-            "tier3_walkthrough": "Complete with:\n    def __init__(self, color):\n        self.color = color\n\ng = Gem(\"blue\")\nprint(g.color)"
+            "tier1_nudge": "Pip points at the lamp: 'There is a text action that makes every letter big. It hands back a new piece of text.'",
+            "tier2_pattern": "loud = <tag>.upper()\nprint(loud)",
+            "tier3_walkthrough": "Write:\nloud = tag.upper()\nprint(loud)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "def",
+            "method_call:upper",
             "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "tag": "nova"
+              },
+              "expectOutput": "NOVA"
+            }
           ]
         },
         {
           "id": "trial-16-14-04",
           "trialType": "code",
-          "title": "Add an Action to a Class",
-          "storyPrompt": "Give your `Dragon` blueprint its own roar! Add a function inside `class Dragon:` that reads `self.name` and returns a roar.",
-          "objective": "Add `def roar(self):` to `Dragon` so it returns `f\"{self.name} ROARS!\"`. Create `d = Dragon(\"Comet\")` and print `d.roar()`.",
+          "title": "Is the Star Code the Right Size?",
+          "storyPrompt": "Every star code on the bridge is exactly five characters long. `len()` counts the characters in a piece of text, just as it counts the items in a list, so you can check a code before trusting it.",
+          "objective": "Print `CODE OK` if `code` has exactly `5` characters, and `WRONG SIZE` otherwise.",
           "concepts": [
-            "classes_intro",
-            "functions_return"
+            "strings",
+            "conditionals_if"
           ],
           "shardReward": 140,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n    def roar(self):\n        return f\"{self.name} ROARS!\"\n\nd = Dragon(\"Comet\")\n",
-            "standard": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n",
+            "explorer": "code = \"SKY42\"\nif len(code) == ???:\n    print(\"CODE OK\")\nelse:\n    print(\"WRONG SIZE\")\n",
+            "standard": "code = \"SKY42\"\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n    def roar(self):\n        return f\"{self.name} ROARS!\"\n\nd = Dragon(\"Comet\")\nprint(d.roar())\n",
-          "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = d.roar()\n_exp = 'Comet ROARS!'\nassert isinstance(_val, str), f\"Expected d.roar() to be a string, got {_val!r}\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in d.roar() ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = Dragon(\"Pip\").roar()\n_exp = 'Pip ROARS!'\nassert isinstance(_val, str), f\"Expected Dragon('Pip').roar() to be a string, got {_val!r}\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in Dragon('Pip').roar() ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'Comet ROARS!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in output ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
+          "referenceSolution": "code = \"SKY42\"\nif len(code) == 5:\n    print(\"CODE OK\")\nelse:\n    print(\"WRONG SIZE\")\n",
+          "testCode": "assert OUTPUT.strip() == 'CODE OK', f\"Expected 'CODE OK', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip adds a roar: 'An action inside a class is just a `def` indented inside the class, and it reads the object's own data through `self`.'",
-            "tier2_pattern": "    def <action>(self):\n        return f\"{self.<field>} <text>\"\n\n<obj> = <Name>(\"<value>\")\nprint(<obj>.<action>())",
-            "tier3_walkthrough": "Write:\nclass Dragon:\n    def __init__(self, name):\n        self.name = name\n    def roar(self):\n        return f\"{self.name} ROARS!\"\n\nd = Dragon(\"Comet\")\nprint(d.roar())"
+            "tier1_nudge": "Pip counts along the code: 'Count the characters with `len(...)`, then compare that number with the size you want.'",
+            "tier2_pattern": "if len(<code>) == <size>:\n    print(\"CODE OK\")\nelse:\n    print(\"WRONG SIZE\")",
+            "tier3_walkthrough": "Write:\nif len(code) == 5:\n    print(\"CODE OK\")\nelse:\n    print(\"WRONG SIZE\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "return",
-            "fstring"
+            "call:len",
+            "if",
+            "else",
+            "call:print"
           ],
-          "introChoice": {
-            "title": "Adding an Action to a Class",
-            "prompt": "An action inside a class is just a function defined inside the class. Its first input is always `self`, which lets it read the object's own data like `self.name`.",
-            "question": "What does `d.roar()` give back below?",
-            "codeSnippet": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n    def roar(self):\n        return f\"{self.name} ROARS!\"\n\nd = Dragon(\"Comet\")\nprint(d.roar())",
-            "choices": [
-              {
-                "id": "a",
-                "label": "Comet ROARS!",
-                "explanation": "Awesome! Inside `roar(self)`, `self.name` looks up `\"Comet\"` on object `d` and returns `Comet ROARS!`."
+          "variants": [
+            {
+              "overrides": {
+                "code": "SKY"
               },
-              {
-                "id": "b",
-                "label": "self.name ROARS!",
-                "explanation": "Because it is an f-string (`f\"...\"`), `{self.name}` gets replaced with `\"Comet\"`."
-              },
-              {
-                "id": "c",
-                "label": "Dragon ROARS!",
-                "explanation": "`self.name` is the name passed into `Dragon(\"Comet\")`, which is `\"Comet\"`."
-              },
-              {
-                "id": "d",
-                "label": "TypeError: roar() needs an input",
-                "explanation": "Python passes `self` automatically when you call `d.roar()`, so no extra input is needed."
-              }
-            ],
-            "correctChoiceId": "a"
-          }
+              "expectOutput": "WRONG SIZE"
+            }
+          ]
         },
         {
           "id": "trial-16-14-05",
           "trialType": "code",
-          "title": "Update an Object's Data with an Action",
-          "storyPrompt": "Actions inside a class can also change an object's own stored values by updating `self.<name>` (like `self.power += amt`).",
-          "objective": "Build a `Dragon` class that stores `power` in `__init__` and has a `boost(self, amt)` action that adds `amt` to `self.power` using `+=`. Create a dragon with power 10, boost it by 15, and print its new power.",
+          "title": "Clean the Signal, Then Check the List",
+          "storyPrompt": "A signal arriving from outside cannot be trusted as it is. Clean it first, then check it against the words the bridge accepts. Doing it in that order means `  Fire ` and `fire` both get through.",
+          "objective": "Create `word` by taking the spare spaces off `raw` and making its letters small, then print `SIGNAL OK` if `word` is in `allowed` and `UNKNOWN SIGNAL` otherwise.",
           "concepts": [
-            "classes_intro"
+            "string_methods",
+            "lists",
+            "conditionals_if"
           ],
           "shardReward": 145,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Dragon:\n    def __init__(self, power):\n        self.power = power\n    def boost(self, amt):\n        self.power = self.power + amt\n\nd = Dragon(10)\nd.boost(15)\n",
-            "standard": "class Dragon:\n    def __init__(self, power):\n        self.power = power\n",
+            "explorer": "allowed = [\"ice\", \"fire\", \"sky\"]\nraw = \"  Fire \"\nword = raw.strip()\nword = word.???()\nif word in allowed:\n    print(\"SIGNAL OK\")\nelse:\n    print(\"UNKNOWN SIGNAL\")\n",
+            "standard": "allowed = [\"ice\", \"fire\", \"sky\"]\nraw = \"  Fire \"\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Dragon:\n    def __init__(self, power):\n        self.power = power\n    def boost(self, amt):\n        self.power += amt\n\nd = Dragon(10)\nd.boost(15)\nprint(d.power)\n",
-          "testCode": "assert d.power == 25 and OUTPUT.strip() == \"25\"\n_d2 = Dragon(5)\n_d2.boost(7)\nassert _d2.power == 12",
+          "referenceSolution": "allowed = [\"ice\", \"fire\", \"sky\"]\nraw = \"  Fire \"\nword = raw.strip()\nword = word.lower()\nif word in allowed:\n    print(\"SIGNAL OK\")\nelse:\n    print(\"UNKNOWN SIGNAL\")\n",
+          "testCode": "assert word == 'fire', f\"Expected word to be 'fire', got {word!r}\"\nassert OUTPUT.strip() == 'SIGNAL OK', f\"Expected 'SIGNAL OK', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip boosts the dragon: 'A class action can change the object's own data. Assign back onto `self` and the object keeps the new value.'",
-            "tier2_pattern": "    def <action>(self, <amount>):\n        self.<field> += <amount>\n\n<obj> = <Name>(<value>)\n<obj>.<action>(<amount>)\nprint(<obj>.<field>)",
-            "tier3_walkthrough": "Write:\nclass Dragon:\n    def __init__(self, power):\n        self.power = power\n    def boost(self, amt):\n        self.power = self.power + amt\n\nd = Dragon(10)\nd.boost(15)\nprint(d.power)"
+            "tier1_nudge": "Pip tidies the signal before reading it: 'Spaces off first, then letters small, and only then look for it in the list.'",
+            "tier2_pattern": "word = <raw>.strip()\nword = word.lower()\nif word in <allowed>:",
+            "tier3_walkthrough": "Write:\nword = raw.strip()\nword = word.lower()\nif word in allowed:\n    print(\"SIGNAL OK\")\nelse:\n    print(\"UNKNOWN SIGNAL\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "aug_assign"
+            "method_call:strip",
+            "method_call:lower",
+            "in_op",
+            "if",
+            "call:print"
           ],
-          "introChoice": {
-            "title": "Updating an Object's Data",
-            "prompt": "A class action can change the object's own data by assigning to `self.power = self.power + amt`. That change stays saved inside the object.",
-            "question": "What does `print(d.power)` print after calling `d.boost(15)`?",
-            "codeSnippet": "class Dragon:\n    def __init__(self, power):\n        self.power = power\n    def boost(self, amt):\n        self.power = self.power + amt\n\nd = Dragon(10)\nd.boost(15)\nprint(d.power)",
-            "choices": [
-              {
-                "id": "a",
-                "label": "15",
-                "explanation": "`boost()` adds `amt` (`15`) to the existing `self.power` (`10`) instead of replacing it."
+          "variants": [
+            {
+              "overrides": {
+                "raw": " ZAP "
               },
-              {
-                "id": "b",
-                "label": "10",
-                "explanation": "Because `boost()` updates `self.power`, the object remembers its new value (`25`)."
-              },
-              {
-                "id": "c",
-                "label": "25",
-                "explanation": "Spot on! `d.power` starts at `10`, and `d.boost(15)` updates `self.power` to `10 + 15 = 25`."
-              },
-              {
-                "id": "d",
-                "label": "None",
-                "explanation": "`d.boost(15)` returns `None`, but we are printing `d.power`, which is `25`."
-              }
-            ],
-            "correctChoiceId": "c"
-          }
+              "expectOutput": "UNKNOWN SIGNAL"
+            }
+          ]
         },
         {
           "id": "trial-16-14-06",
           "trialType": "code",
           "title": "Cross Starlight Bridge (Comet Boss)",
-          "storyPrompt": "Comet's Logic Vault tests whether the bridge has enough spans to cross! Build a `Bridge` class with a readiness check.",
-          "objective": "Define a `Bridge` class storing `spans` and an `is_ready(self)` action that returns `True` when `self.spans` is at least 5. Create `b = Bridge(6)`; if `b.is_ready()` is True, print `COMET FREE!`.",
+          "storyPrompt": "Lord Null is jamming the bridge with messy signals. Accept a signal only when it cleans up into one of the bridge words and is exactly three characters long, and Comet goes free.",
+          "objective": "Create `word` by taking the spare spaces off `raw` and making its letters small. If `word` is in `allowed` and `len(word)` is `3`, print `BRIDGE SOLID!`, and otherwise print `JAMMED`.",
           "concepts": [
-            "classes_intro",
-            "functions_return"
+            "string_methods",
+            "lists",
+            "boolean_logic",
+            "conditionals_if"
           ],
           "shardReward": 155,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Bridge:\n    def __init__(self, spans):\n        self.spans = spans\n    def is_ready(self):\n        return self.spans >= 5\n\nb = Bridge(6)\nif b.is_ready():\n    \n",
-            "standard": "",
+            "explorer": "allowed = [\"ice\", \"fire\", \"sky\"]\nraw = \"  SKY \"\nword = raw.strip()\nword = word.lower()\nif word in allowed and len(word) == ???:\n    print(\"BRIDGE SOLID!\")\nelse:\n    print(\"JAMMED\")\n",
+            "standard": "allowed = [\"ice\", \"fire\", \"sky\"]\nraw = \"  SKY \"\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Bridge:\n    def __init__(self, spans):\n        self.spans = spans\n    def is_ready(self):\n        return self.spans >= 5\n\nb = Bridge(6)\nif b.is_ready():\n    print(\"COMET FREE!\")\n",
-          "testCode": "assert b.is_ready() is True and Bridge(3).is_ready() is False, \"Check Bridge.is_ready() — it should return self.spans >= 5!\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'COMET FREE!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
+          "referenceSolution": "allowed = [\"ice\", \"fire\", \"sky\"]\nraw = \"  SKY \"\nword = raw.strip()\nword = word.lower()\nif word in allowed and len(word) == 3:\n    print(\"BRIDGE SOLID!\")\nelse:\n    print(\"JAMMED\")\n",
+          "testCode": "assert word == 'sky', f\"Expected word to be 'sky', got {word!r}\"\nassert OUTPUT.strip() == 'BRIDGE SOLID!', f\"Expected 'BRIDGE SOLID!', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip tests the bridge: 'Have the action return the comparison itself, then call that action straight inside an `if`.'",
-            "tier2_pattern": "class <Name>:\n    def __init__(self, <value>):\n        self.<field> = <value>\n    def <action>(self):\n        return self.<field> >= <target>\n\n<obj> = <Name>(<value>)\nif <obj>.<action>():\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nclass Bridge:\n    def __init__(self, spans):\n        self.spans = spans\n    def is_ready(self):\n        return self.spans >= 5\n\nb = Bridge(6)\nif b.is_ready():\n    print(\"COMET FREE!\")"
+            "tier1_nudge": "Pip holds up two tests at once: 'Clean the signal, then ask both questions in one check: is it a bridge word, and is it the right size?'",
+            "tier2_pattern": "word = <raw>.strip()\nword = word.lower()\nif word in <allowed> and len(word) == <size>:\n    print(\"BRIDGE SOLID!\")\nelse:\n    print(\"JAMMED\")",
+            "tier3_walkthrough": "Write:\nword = raw.strip()\nword = word.lower()\nif word in allowed and len(word) == 3:\n    print(\"BRIDGE SOLID!\")\nelse:\n    print(\"JAMMED\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "return",
-            "if"
+            "method_call:strip",
+            "method_call:lower",
+            "in_op",
+            "bool_op",
+            "call:len",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "raw": " FIRE "
+              },
+              "expectOutput": "JAMMED"
+            }
           ]
         },
         {
           "id": "trial-16-14-bonus",
           "trialType": "multiple_choice",
-          "title": "Secret Rune: Comet's Object Riddle",
-          "storyPrompt": "You found a hidden 16-Bit Rune along Starlight Bridge! Answer this class blueprint question to claim it.",
-          "objective": "Decide whether you can create two separate dragons from the same `Dragon` class.",
+          "title": "Secret Rune: Comet's Hidden Space Riddle",
+          "storyPrompt": "A star rune flickers above the bridge. It asks how many characters a word really has once you count the spaces around it.",
+          "objective": "Choose what `len(\"  hi  \")` gives back.",
           "concepts": [
-            "classes_intro",
-            "functions_return"
+            "strings"
           ],
           "shardReward": 140,
           "unlockId": null,
-          "codeSnippet": "a = Dragon(\"Spark\")\nb = Dragon(\"Comet\")",
+          "codeSnippet": "print(len(\"  hi  \"))",
           "choices": [
             {
               "id": "a",
-              "label": "Yes! Each object has its own data",
-              "explanation": "Spot on! A class is a blueprint, so you can build as many objects from it as you want."
+              "label": "2",
+              "explanation": "That counts only the letters. Spaces are characters too, and there are four of them here."
             },
             {
               "id": "b",
-              "label": "No, only one",
-              "explanation": "You can make hundreds of objects from one class."
+              "label": "4",
+              "explanation": "That is the number of spaces on its own. The letters count as well."
             },
             {
               "id": "c",
-              "label": "Only if they have the same name",
-              "explanation": "Each object stores its own `self.name`."
+              "label": "6",
+              "explanation": "Spot on! Two letters plus four spaces makes `6`, which is why cleaning text first matters."
             },
             {
               "id": "d",
-              "label": "Error",
-              "explanation": "Making multiple objects from one class is completely valid Python."
+              "label": "hi",
+              "explanation": "`len(...)` gives back a number, not the text itself."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "c",
           "hints": {
-            "tier1_nudge": "Pip stamps out two dragons: 'A class is a blueprint, not a single object. Each one you build keeps its own copy of the data.'",
-            "tier2_pattern": "Every call to the class builds a separate object with its own stored values.",
-            "tier3_walkthrough": "Tap Option A (yes, each object has its own data): one blueprint can build as many objects as you like."
+            "tier1_nudge": "Pip taps each character in turn, spaces included: 'Count everything between the quotes, not just the letters.'",
+            "tier2_pattern": "Count every character between the quotes: two spaces, `h`, `i`, then two more spaces. `len(...)` counts them all.",
+            "tier3_walkthrough": "Tap Option C (`6`): two letters and four spaces. `.strip()` would bring it down to `2`."
           },
           "difficultyOverride": null,
           "isBonus": true,
           "bonusKitReward": {
-            "name": "Comet's Starlight Cloak (+1 Hint)",
-            "description": "A hidden 16-Bit treasure from Starlight Bridge.",
-            "unlockId": "bonus-16-14",
+            "name": "Comet's Starlight Crest (+1 Hint)",
+            "description": "Hidden treasure from Starlight Bridge!",
+            "unlockId": "bonus-trial-16-14",
             "equipLayer": "tunic",
             "equipKey": "navy"
           }
@@ -10350,240 +10315,238 @@
         {
           "id": "trial-16-14-r1",
           "trialType": "code",
-          "title": "Skill Rune: How Far Can Comet Run?",
-          "storyPrompt": "Comet's `Dragon` blueprint says every dragon runs 5 tiles per step. Build a dragon object from the blueprint and read its `speed` with a dot.",
-          "objective": "Create `d = Dragon()`. Store `d.speed` times `steps` in `distance`, then print `distance`.",
+          "title": "Skill Rune: The Lantern Word",
+          "storyPrompt": "A lantern on the bridge lights only for the exact word `UP`. Compare what it heard against what it wants and say which way it goes.",
+          "objective": "Print `LIT` if `heard` is exactly `\"UP\"`, and `DARK` otherwise.",
           "concepts": [
-            "classes_intro",
-            "basic_math"
+            "strings",
+            "conditionals_if"
           ],
           "shardReward": 45,
           "unlockId": null,
-          "skillRuneFor": "trial-16-14-01",
           "starterCode": {
-            "explorer": "class Dragon:\n    speed = 5\n\nsteps = 3\nd = Dragon()\ndistance = d.??? * steps\nprint(distance)\n",
-            "standard": "class Dragon:\n    speed = 5\n\nsteps = 3\n",
-            "challenge": ""
+            "explorer": "heard = \"UP \"\nif heard == ???:\n    print(\"LIT\")\nelse:\n    print(\"DARK\")\n",
+            "standard": "heard = \"UP \"\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Dragon:\n    speed = 5\n\nsteps = 3\nd = Dragon()\ndistance = d.speed * steps\nprint(distance)\n",
-          "testCode": "assert isinstance(d, Dragon), \"Build d from the blueprint by calling Dragon().\"\nassert distance == 15, f\"distance should be 15, got {distance!r}\"\nassert OUTPUT.strip() == \"15\", f\"Print distance. Got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "heard = \"UP \"\nif heard == \"UP\":\n    print(\"LIT\")\nelse:\n    print(\"DARK\")\n",
+          "testCode": "assert OUTPUT.strip() == 'DARK', f\"Expected 'DARK', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip watches Comet run: 'Calling `Dragon()` builds an object. Put a dot after the object to read the speed stored in the blueprint.'",
-            "tier2_pattern": "d = <Blueprint>()\ndistance = d.<field> * steps\nprint(distance)",
-            "tier3_walkthrough": "Write:\nd = Dragon()\ndistance = d.speed * steps\nprint(distance)"
+            "tier1_nudge": "Pip inspects the word closely: 'Compare it with the exact word the lantern wants. Watch the end of it.'",
+            "tier2_pattern": "if <heard> == \"<target>\":\n    print(\"LIT\")\nelse:\n    print(\"DARK\")",
+            "tier3_walkthrough": "Write:\nif heard == \"UP\":\n    print(\"LIT\")\nelse:\n    print(\"DARK\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "call:Dragon",
-            "math_op",
+            "if",
+            "else",
             "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "steps": 4
+                "heard": "UP"
               },
-              "expectOutput": "20",
-              "expectVars": {
-                "distance": 20
-              }
+              "expectOutput": "LIT"
             }
-          ]
+          ],
+          "skillRuneFor": "trial-16-14-01"
         },
         {
           "id": "trial-16-14-r2",
           "trialType": "fix_bug",
-          "title": "Skill Rune: The Racing Dragon Will Not Hatch",
-          "storyPrompt": "Comet wants a racing dragon with its own speed. Right now, creating `Dragon(12)` crashes with a `TypeError` about the number of inputs.",
-          "objective": "Fix the `Dragon` class so creating `Dragon(12)` saves its speed and prints `12`.",
+          "title": "Skill Rune: The Rope Latch Sticks",
+          "storyPrompt": "The latch word is correct but the latch stays shut. Spare spaces are still on the word, so the comparison fails.",
+          "objective": "Fix the check so spare spaces come off before comparing, and it prints `LATCH OPEN`.",
           "concepts": [
-            "classes_intro"
+            "string_methods",
+            "conditionals_if"
           ],
           "shardReward": 45,
           "unlockId": null,
-          "skillRuneFor": "trial-16-14-02",
-          "bugSummary": "Creating `Dragon(12)` crashes with a `TypeError` about the number of inputs.",
+          "bugSummary": "`said` has spaces around it, so comparing it with `\"PULL\"` is false until they are stripped off.",
           "starterCode": {
-            "explorer": "class Dragon:\n    def __init__(speed):\n        self.speed = speed\n\nracer = Dragon(12)\nprint(racer.speed)\n",
-            "standard": "class Dragon:\n    def __init__(speed):\n        self.speed = speed\n\nracer = Dragon(12)\nprint(racer.speed)\n",
-            "challenge": "class Dragon:\n    def __init__(speed):\n        self.speed = speed\n\nracer = Dragon(12)\nprint(racer.speed)\n"
+            "explorer": "said = \" PULL \"\nif said == \"PULL\":\n    print(\"LATCH OPEN\")\nelse:\n    print(\"STUCK\")\n",
+            "standard": "said = \" PULL \"\nif said == \"PULL\":\n    print(\"LATCH OPEN\")\nelse:\n    print(\"STUCK\")\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nsaid = \" PULL \"\nif said == \"PULL\":\n    print(\"LATCH OPEN\")\nelse:\n    print(\"STUCK\")\n"
           },
-          "referenceSolution": "class Dragon:\n    def __init__(self, speed):\n        self.speed = speed\n\nracer = Dragon(12)\nprint(racer.speed)\n",
-          "testCode": "assert racer.speed == 12, f\"racer.speed should be 12, got {racer.speed!r}\"\nassert Dragon(3).speed == 3, \"Every new Dragon should save the speed it is given.\"\nassert OUTPUT.strip() == \"12\", f\"Expected 12, got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "said = \" PULL \"\nif said.strip() == \"PULL\":\n    print(\"LATCH OPEN\")\nelse:\n    print(\"STUCK\")\n",
+          "testCode": "assert OUTPUT.strip() == 'LATCH OPEN', f\"Expected 'LATCH OPEN', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip checks the setup line: 'The setup function `__init__` needs `self` as its very first input, before any other input.'",
-            "tier2_pattern": "class Dragon:\n    def __init__(<first_input>, <value>):\n        self.speed = <value>",
-            "tier3_walkthrough": "Change `def __init__(speed):` to `def __init__(self, speed):` so Python can pass in the new object as `self`."
+            "tier1_nudge": "Pip brushes both ends of the word: 'Take the spare spaces off before the comparison runs.'",
+            "tier2_pattern": "if <said>.strip() == \"<target>\":",
+            "tier3_walkthrough": "Update the check to:\nif said.strip() == \"PULL\":"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def"
-          ]
+            "method_call:strip",
+            "if",
+            "call:print"
+          ],
+          "skillRuneFor": "trial-16-14-02"
         },
         {
           "id": "trial-16-14-r3",
           "trialType": "code",
-          "title": "Skill Rune: Hatch a Baby Dragon",
-          "storyPrompt": "Baby dragons are hatching on Starlight Bridge. Build a `Dragon` blueprint that saves each baby's age when it is made.",
-          "objective": "Define `class Dragon:` with `__init__(self, age)` saving `self.age = age`. Create `baby = Dragon(years)` and print `baby.age`.",
+          "title": "Skill Rune: Any Way You Say Snow",
+          "storyPrompt": "Climbers shout the snow word in every mix of capitals. Make the letters small so one check accepts them all.",
+          "objective": "Create the variable `word` holding `called` with every letter made small, then print `SNOW GATE` if `word` equals `\"snow\"` and `NO GATE` otherwise.",
           "concepts": [
-            "classes_intro"
+            "string_methods",
+            "conditionals_if"
           ],
           "shardReward": 45,
           "unlockId": null,
-          "skillRuneFor": "trial-16-14-03",
           "starterCode": {
-            "explorer": "years = 2\nclass Dragon:\n    def __init__(self, age):\n        self.age = ???\n\nbaby = Dragon(years)\nprint(baby.age)\n",
-            "standard": "years = 2\n# Define class Dragon with __init__(self, age), create baby = Dragon(years), print its age\n",
-            "challenge": ""
+            "explorer": "called = \"SnOw\"\nword = called.???()\nif word == \"snow\":\n    print(\"SNOW GATE\")\nelse:\n    print(\"NO GATE\")\n",
+            "standard": "called = \"SnOw\"\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "years = 2\nclass Dragon:\n    def __init__(self, age):\n        self.age = age\n\nbaby = Dragon(years)\nprint(baby.age)\n",
-          "testCode": "assert baby.age == 2, f\"baby.age should be 2, got {baby.age!r}\"\nassert Dragon(9).age == 9, \"Every new Dragon should save the age it is given.\"\nassert OUTPUT.strip() == \"2\", f\"Print baby.age. Got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "called = \"SnOw\"\nword = called.lower()\nif word == \"snow\":\n    print(\"SNOW GATE\")\nelse:\n    print(\"NO GATE\")\n",
+          "testCode": "assert word == 'snow', f\"Expected word to be 'snow', got {word!r}\"\nassert OUTPUT.strip() == 'SNOW GATE', f\"Expected 'SNOW GATE', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip peeks into the nest: 'Save the age onto the new object inside `__init__`, then read it back off the object with a dot.'",
-            "tier2_pattern": "class <Name>:\n    def __init__(self, <value>):\n        self.<field> = <value>\n\nbaby = <Name>(years)\nprint(baby.<field>)",
-            "tier3_walkthrough": "Write:\nclass Dragon:\n    def __init__(self, age):\n        self.age = age\n\nbaby = Dragon(years)\nprint(baby.age)"
+            "tier1_nudge": "Pip hears it four ways: 'Make every letter small first, then a single comparison covers them all.'",
+            "tier2_pattern": "word = <called>.lower()\nif word == \"<target>\":",
+            "tier3_walkthrough": "Write:\nword = called.lower()\nif word == \"snow\":\n    print(\"SNOW GATE\")\nelse:\n    print(\"NO GATE\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "years": 7
-              },
-              "expectOutput": "7"
-            }
-          ]
-        },
-        {
-          "id": "trial-16-14-r4",
-          "trialType": "code",
-          "title": "Skill Rune: Name a Bridge Star",
-          "storyPrompt": "Comet gives a name to each star that lights the bridge. Build a `Star` blueprint that remembers the name it is given.",
-          "objective": "Define `class Star:` with `__init__(self, name)` storing `self.name = name`. Create `s = Star(label)` and print `s.name`.",
-          "concepts": [
-            "classes_intro"
-          ],
-          "shardReward": 45,
-          "unlockId": null,
-          "skillRuneFor": "trial-16-14-03b",
-          "starterCode": {
-            "explorer": "label = \"Vega\"\nclass Star:\n    def __init__(self, name):\n        self.name = ???\n\ns = Star(label)\nprint(s.name)\n",
-            "standard": "label = \"Vega\"\nclass Star:\n",
-            "challenge": ""
-          },
-          "referenceSolution": "label = \"Vega\"\nclass Star:\n    def __init__(self, name):\n        self.name = name\n\ns = Star(label)\nprint(s.name)\n",
-          "testCode": "assert s.name == \"Vega\", f\"s.name should be 'Vega', got {s.name!r}\"\nassert Star(\"Sirius\").name == \"Sirius\", \"Every new Star should save the name it is given.\"\nassert OUTPUT.strip() == \"Vega\", f\"Print s.name. Got {OUTPUT.strip()!r}\"\n",
-          "hints": {
-            "tier1_nudge": "Pip names a star: 'Remember `self` comes first in the setup function, then save the name onto the object with a dot.'",
-            "tier2_pattern": "class Star:\n    def __init__(self, <value>):\n        self.<field> = <value>\n\ns = Star(label)\nprint(s.<field>)",
-            "tier3_walkthrough": "Complete with:\n    def __init__(self, name):\n        self.name = name\n\ns = Star(label)\nprint(s.name)"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "def",
-            "self_attr",
+            "method_call:lower",
+            "if",
+            "else",
             "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "label": "Nova"
+                "called": "ice"
               },
-              "expectOutput": "Nova"
+              "expectOutput": "NO GATE"
             }
-          ]
+          ],
+          "skillRuneFor": "trial-16-14-03"
+        },
+        {
+          "id": "trial-16-14-r4",
+          "trialType": "code",
+          "title": "Skill Rune: Light Up the Pier Sign",
+          "storyPrompt": "The pier sign only shows big letters. Make a loud copy of the name without changing the original.",
+          "objective": "Create the variable `sign` holding `name` with every letter made big, then print `sign`.",
+          "concepts": [
+            "string_methods"
+          ],
+          "shardReward": 45,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "name = \"vega\"\nsign = name.???()\nprint(sign)\n",
+            "standard": "name = \"vega\"\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "name = \"vega\"\nsign = name.upper()\nprint(sign)\n",
+          "testCode": "assert sign == 'VEGA', f\"Expected 'VEGA', got {sign!r}\"\nassert name == 'vega', 'The original name should be left as it was.'\nassert OUTPUT.strip() == 'VEGA', f\"Expected 'VEGA', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip points at the sign: 'There is a text action that makes every letter big and hands back a new piece of text.'",
+            "tier2_pattern": "sign = <name>.upper()\nprint(sign)",
+            "tier3_walkthrough": "Write:\nsign = name.upper()\nprint(sign)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "method_call:upper",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "name": "rigel"
+              },
+              "expectOutput": "RIGEL"
+            }
+          ],
+          "skillRuneFor": "trial-16-14-03b"
         },
         {
           "id": "trial-16-14-r5",
           "trialType": "code",
-          "title": "Skill Rune: How Loud Is the Roar?",
-          "storyPrompt": "Comet's dragons roar louder as they grow. Add an action inside the `Dragon` blueprint that reads `self.volume` and sends back a roar message.",
-          "objective": "Add `def roar(self):` to `Dragon` so it returns `f\"ROAR level {self.volume}\"`. Create `d = Dragon(loud)` and print `d.roar()`.",
+          "title": "Skill Rune: Measure the Rope Tag",
+          "storyPrompt": "Every rope tag on the bridge is four characters long. Check this one before trusting it.",
+          "objective": "Print `TAG OK` if `tag` has exactly `4` characters, and `BAD TAG` otherwise.",
           "concepts": [
-            "classes_intro",
-            "functions_return",
-            "f_strings"
+            "strings",
+            "conditionals_if"
           ],
           "shardReward": 45,
           "unlockId": null,
-          "skillRuneFor": "trial-16-14-04",
           "starterCode": {
-            "explorer": "loud = 7\nclass Dragon:\n    def __init__(self, volume):\n        self.volume = volume\n    def roar(self):\n        return f\"ROAR level {self.???}\"\n\nd = Dragon(loud)\nprint(d.roar())\n",
-            "standard": "loud = 7\nclass Dragon:\n    def __init__(self, volume):\n        self.volume = volume\n",
-            "challenge": ""
+            "explorer": "tag = \"R7X2\"\nif len(tag) == ???:\n    print(\"TAG OK\")\nelse:\n    print(\"BAD TAG\")\n",
+            "standard": "tag = \"R7X2\"\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "loud = 7\nclass Dragon:\n    def __init__(self, volume):\n        self.volume = volume\n    def roar(self):\n        return f\"ROAR level {self.volume}\"\n\nd = Dragon(loud)\nprint(d.roar())\n",
-          "testCode": "_val = d.roar()\nassert isinstance(_val, str), f\"d.roar() should return text, got {_val!r}\"\nassert \"{\" not in _val, f\"The curly braces were kept as plain text in {_val!r}. Put the letter f right before the opening quote.\"\nassert _val == \"ROAR level 7\", f\"Expected 'ROAR level 7', got {_val!r}\"\nassert Dragon(2).roar() == \"ROAR level 2\", \"roar should use each dragon's own volume.\"\nassert OUTPUT.strip() == \"ROAR level 7\", f\"Print d.roar(). Got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "tag = \"R7X2\"\nif len(tag) == 4:\n    print(\"TAG OK\")\nelse:\n    print(\"BAD TAG\")\n",
+          "testCode": "assert OUTPUT.strip() == 'TAG OK', f\"Expected 'TAG OK', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip covers his ears: 'An action inside a class is a `def` indented inside the class. It reads the object's own volume through `self`.'",
-            "tier2_pattern": "    def roar(self):\n        return f\"ROAR level {self.<field>}\"\n\nd = Dragon(loud)\nprint(d.roar())",
-            "tier3_walkthrough": "Write:\n    def roar(self):\n        return f\"ROAR level {self.volume}\"\n\nd = Dragon(loud)\nprint(d.roar())"
+            "tier1_nudge": "Pip counts the characters: 'Count them with `len(...)`, then compare that number with the size a tag should be.'",
+            "tier2_pattern": "if len(<tag>) == <size>:\n    print(\"TAG OK\")\nelse:\n    print(\"BAD TAG\")",
+            "tier3_walkthrough": "Write:\nif len(tag) == 4:\n    print(\"TAG OK\")\nelse:\n    print(\"BAD TAG\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "return",
-            "fstring"
+            "call:len",
+            "if",
+            "else",
+            "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "loud": 10
+                "tag": "R7"
               },
-              "expectOutput": "ROAR level 10"
+              "expectOutput": "BAD TAG"
             }
-          ]
+          ],
+          "skillRuneFor": "trial-16-14-04"
         },
         {
           "id": "trial-16-14-r6",
           "trialType": "code",
-          "title": "Skill Rune: Charge a Dim Star",
-          "storyPrompt": "One star on the bridge is too dim. Give the `Star` blueprint a `boost` action that adds to the star's own light, then boost it twice.",
-          "objective": "Give `Star` a `boost(self, amt)` action that adds `amt` to `self.light` using `+=`. Create `s = Star(start)`, call `s.boost(gain)` two times, and print `s.light`.",
+          "title": "Skill Rune: Check the Beacon Colour",
+          "storyPrompt": "A colour arrives from a far beacon, messy as always. Clean it, then check it against the colours the bridge knows.",
+          "objective": "Create `shade` by taking the spare spaces off `sent` and making its letters small, then print `KNOWN` if `shade` is in `colours` and `STRANGE` otherwise.",
           "concepts": [
-            "classes_intro"
+            "string_methods",
+            "lists",
+            "conditionals_if"
           ],
           "shardReward": 45,
           "unlockId": null,
-          "skillRuneFor": "trial-16-14-05",
           "starterCode": {
-            "explorer": "start = 20\ngain = 15\nclass Star:\n    def __init__(self, light):\n        self.light = light\n    def boost(self, amt):\n        self.light += ???\n\ns = Star(start)\ns.boost(gain)\ns.boost(gain)\nprint(s.light)\n",
-            "standard": "start = 20\ngain = 15\nclass Star:\n    def __init__(self, light):\n        self.light = light\n",
-            "challenge": ""
+            "explorer": "colours = [\"gold\", \"blue\", \"rose\"]\nsent = \"  Blue \"\nshade = sent.strip()\nshade = shade.???()\nif shade in colours:\n    print(\"KNOWN\")\nelse:\n    print(\"STRANGE\")\n",
+            "standard": "colours = [\"gold\", \"blue\", \"rose\"]\nsent = \"  Blue \"\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "start = 20\ngain = 15\nclass Star:\n    def __init__(self, light):\n        self.light = light\n    def boost(self, amt):\n        self.light += amt\n\ns = Star(start)\ns.boost(gain)\ns.boost(gain)\nprint(s.light)\n",
-          "testCode": "assert s.light == 50, f\"After two boosts of 15, s.light should be 50, got {s.light!r}\"\n_s2 = Star(1)\n_s2.boost(4)\nassert _s2.light == 5, \"boost should add amt onto the star's own light.\"\nassert OUTPUT.strip() == \"50\", f\"Print s.light. Got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "colours = [\"gold\", \"blue\", \"rose\"]\nsent = \"  Blue \"\nshade = sent.strip()\nshade = shade.lower()\nif shade in colours:\n    print(\"KNOWN\")\nelse:\n    print(\"STRANGE\")\n",
+          "testCode": "assert shade == 'blue', f\"Expected shade to be 'blue', got {shade!r}\"\nassert OUTPUT.strip() == 'KNOWN', f\"Expected 'KNOWN', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip feeds the star: 'An action can change the object's own data. Add onto `self.light` with `+=` and the star keeps the new value.'",
-            "tier2_pattern": "    def boost(self, <amount>):\n        self.<field> += <amount>\n\ns = Star(start)\ns.boost(gain)\ns.boost(gain)\nprint(s.<field>)",
-            "tier3_walkthrough": "Write:\n    def boost(self, amt):\n        self.light += amt\n\ns = Star(start)\ns.boost(gain)\ns.boost(gain)\nprint(s.light)"
+            "tier1_nudge": "Pip tidies the word before looking it up: 'Spaces off, letters small, and only then search the list.'",
+            "tier2_pattern": "shade = <sent>.strip()\nshade = shade.lower()\nif shade in <colours>:",
+            "tier3_walkthrough": "Write:\nshade = sent.strip()\nshade = shade.lower()\nif shade in colours:\n    print(\"KNOWN\")\nelse:\n    print(\"STRANGE\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "aug_assign"
+            "method_call:strip",
+            "method_call:lower",
+            "in_op",
+            "if",
+            "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "start": 0,
-                "gain": 10
+                "sent": " Teal "
               },
-              "expectOutput": "20"
+              "expectOutput": "STRANGE"
             }
-          ]
+          ],
+          "skillRuneFor": "trial-16-14-05"
         }
       ],
       "cutscenes": {
@@ -10651,11 +10614,12 @@
       },
       "miniVisualUpgrade": "Act IV Upgrade 3: Bright storm clouds and crackling sky-spire lightning.",
       "bitsRestored": [],
-      "storyIntro": "Lightning crackles around Storm Bastion, the final fortress before Lord Null. Dragon Fulmin needs lists of objects to charge the storm shields.",
+      "storyIntro": "Lightning crackles around Storm Bastion, the last fortress before Lord Null. Its shields run on a small program, and dragon Fulmin shows you how to build one out of parts: a helper that answers one question, a helper that answers a bigger one, and a loop that puts them to work.",
       "storyOutro": "Fulmin shatters the bastion gates, revealing Lord Null's 16-Bit Throne.",
       "primaryConcepts": [
-        "classes_intro",
-        "list_iteration"
+        "functions_def",
+        "functions_return",
+        "dictionaries"
       ],
       "difficultyOverride": {
         "mode": "standard",
@@ -10665,519 +10629,514 @@
         {
           "id": "trial-16-15-01",
           "trialType": "multiple_choice",
-          "title": "List of Dragon Objects",
-          "storyPrompt": "In Storm Bastion, you command a **squad**: a list of `Dragon` objects! What will the code below print?",
-          "objective": "Predict what `print(squad[0].p + squad[1].p)` displays for a list of two Dragon objects.",
+          "title": "Two Helpers, One Job",
+          "storyPrompt": "Fulmin's storm shields are run by a small program split into parts. One helper answers a single question, another uses that answer, and the last line puts them together. Reading a program by its parts is how you work out what it does without running it.",
+          "objective": "Predict what the program prints.",
           "concepts": [
-            "classes_intro"
+            "functions_def",
+            "functions_return",
+            "dictionaries"
           ],
           "shardReward": 130,
           "unlockId": null,
-          "codeSnippet": "class Dragon:\n    def __init__(self, p):\n        self.p = p\nsquad = [Dragon(10), Dragon(25)]\nprint(squad[0].p + squad[1].p)",
+          "codeSnippet": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    return towers[name]\n\ndef doubled(name):\n    return volts(name) * 2\n\nprint(doubled(\"east\"))",
           "choices": [
             {
               "id": "a",
-              "label": "10",
-              "explanation": "It adds both dragons' power."
+              "label": "25",
+              "explanation": "That is what `volts(\"east\")` hands back on its own, before `doubled` doubles it."
             },
             {
               "id": "b",
-              "label": "35",
-              "explanation": "Spot on! `10 + 25 = 35`."
+              "label": "80",
+              "explanation": "That doubles the north tower. The last line asks about `\"east\"`."
             },
             {
               "id": "c",
-              "label": "2",
-              "explanation": "That is `len(squad)`."
+              "label": "50",
+              "explanation": "Spot on! `volts(\"east\")` gives `25`, and `doubled` hands back `25 * 2`."
             },
             {
               "id": "d",
-              "label": "Error",
-              "explanation": "Lists can hold objects just like numbers."
+              "label": "east",
+              "explanation": "The helpers hand back numbers from the mapping, not the name they were given."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "c",
           "hints": {
-            "tier1_nudge": "Pip lines up the squad: 'Pick an object out of the list with brackets, then reach inside it with a dot. Read it left to right.'",
-            "tier2_pattern": "The brackets pick one object from the list; the dot then reads that object's stored value.",
-            "tier3_walkthrough": "Tap Option B (`35`): `squad[0].p` is 10 and `squad[1].p` is 25, so the sum is 35."
+            "tier1_nudge": "Pip traces the call from the bottom up: 'Start at the last line, find which helper it calls, then see which helper that one calls.'",
+            "tier2_pattern": "`doubled(\"east\")` calls `volts(\"east\")`, which looks `\"east\"` up in `towers`. Whatever comes back is doubled.",
+            "tier3_walkthrough": "Tap Option C (`50`): `volts(\"east\")` is `25`, and `doubled` returns `25 * 2`."
           },
           "difficultyOverride": null
         },
         {
           "id": "trial-16-15-02",
           "trialType": "fix_bug",
-          "title": "The Storm Tower Charge Fails",
-          "storyPrompt": "Calling `t.charge()` crashes with an error instead of raising the tower's volts to `30`.",
-          "objective": "Fix the `charge` action so charging the tower raises its voltage to `30` and prints `30`.",
+          "title": "The Shield Helper Hands Back Nothing",
+          "storyPrompt": "The shield report prints `None` instead of a number. The helper works the answer out but never hands it back, so the line that called it receives nothing.",
+          "objective": "Fix `volts` so it hands its answer back, and the program prints `40`.",
           "concepts": [
-            "classes_intro"
+            "functions_return",
+            "dictionaries"
           ],
           "shardReward": 135,
           "unlockId": null,
-          "bugSummary": "Calling `t.charge()` crashes instead of updating the tower's voltage.",
+          "bugSummary": "`volts` works out the number but has no `return`, so calling it gives back `None`.",
           "starterCode": {
-            "explorer": "class Tower:\n    def __init__(self, volts):\n        self.volts = volts\n    def charge(self):\n        volts = volts + 10\n\nt = Tower(20)\nt.charge()\nprint(t.volts)\n",
-            "standard": "class Tower:\n    def __init__(self, volts):\n        self.volts = volts\n    def charge(self):\n        volts = volts + 10\n\nt = Tower(20)\nt.charge()\nprint(t.volts)\n",
-            "challenge": "# Challenge: find and fix the bug with no hints\nclass Tower:\n    def __init__(self, volts):\n        self.volts = volts\n    def charge(self):\n        volts = volts + 10\n\nt = Tower(20)\nt.charge()\nprint(t.volts)\n"
+            "explorer": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    towers[name]\n\nprint(volts(\"north\"))\n",
+            "standard": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    towers[name]\n\nprint(volts(\"north\"))\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\ntowers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    towers[name]\n\nprint(volts(\"north\"))\n"
           },
-          "referenceSolution": "class Tower:\n    def __init__(self, volts):\n        self.volts = volts\n    def charge(self):\n        self.volts = self.volts + 10\n\nt = Tower(20)\nt.charge()\nprint(t.volts)\n",
-          "testCode": "assert t.volts == 30 and OUTPUT.strip() == \"30\"\n_t2 = Tower(5)\n_t2.charge()\nassert _t2.volts == 15",
+          "referenceSolution": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    return towers[name]\n\nprint(volts(\"north\"))\n",
+          "testCode": "assert volts('north') == 40, f'Expected volts(\"north\") to be 40, got {volts(\"north\")!r}'\nassert volts('south') == 15, 'The helper should look up whatever tower it is given.'\nassert OUTPUT.strip() == '40', f\"Expected '40', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip spots the missing dot: 'Inside a class action, a bare name creates a new temporary variable. Only `self.` reaches the object's own data.'",
-            "tier2_pattern": "    def <action>(self):\n        self.<field> = self.<field> + <amount>",
-            "tier3_walkthrough": "Update the code to:\nclass Tower:\n    def __init__(self, volts):\n        self.volts = volts\n    def charge(self):\n        self.volts = self.volts + 10\n\nt = Tower(20)\nt.charge()\nprint(t.volts)"
+            "tier1_nudge": "Pip follows the answer out of the helper: 'Looking a value up is not the same as handing it back. One word is missing.'",
+            "tier2_pattern": "def volts(name):\n    return <lookup>",
+            "tier3_walkthrough": "Add `return` inside `volts`:\n    return towers[name]"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def"
+            "def",
+            "return",
+            "call:print"
           ]
         },
         {
           "id": "trial-16-15-03",
           "trialType": "code",
-          "title": "Sum Squad Power",
-          "storyPrompt": "Fulmin's dragon squad is ready for battle! Loop over the list of `Dragon` objects and add up all of their power.",
-          "objective": "Loop over `squad = [Dragon(15), Dragon(20), Dragon(25)]`, add each dragon's `d.p` into `total`, and print `total`.",
+          "title": "Write the Lookup Helper",
+          "storyPrompt": "Start the shield program with its smallest part. One helper, one job: given a tower name, hand back the volts stored for it.",
+          "objective": "Create a function `volts(name)` that hands back the value stored under `name` in `towers`, then print `volts(\"south\")`.",
           "concepts": [
-            "classes_intro",
-            "list_iteration"
+            "functions_def",
+            "functions_return",
+            "dictionaries"
           ],
           "shardReward": 140,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Dragon:\n    def __init__(self, p):\n        self.p = p\nsquad = [Dragon(15), Dragon(20), Dragon(25)]\ntotal = 0\nfor d in squad:\n    total = total + d.p\n",
-            "standard": "class Dragon:\n    def __init__(self, p):\n        self.p = p\n\nsquad = [Dragon(15), Dragon(20), Dragon(25)]\ntotal = 0\n",
+            "explorer": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    return towers[???]\n\nprint(volts(\"south\"))\n",
+            "standard": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\n# Write a function volts(name) that hands back towers[name]\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Dragon:\n    def __init__(self, p):\n        self.p = p\nsquad = [Dragon(15), Dragon(20), Dragon(25)]\ntotal = 0\nfor d in squad:\n    total = total + d.p\nprint(total)\n",
-          "testCode": "assert total == 60 and OUTPUT.strip() == \"60\"",
+          "referenceSolution": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    return towers[name]\n\nprint(volts(\"south\"))\n",
+          "testCode": "assert volts('south') == 15, f'Expected 15, got {volts(\"south\")!r}'\nassert volts('north') == 40, 'The helper should work for any tower name it is given.'\nassert OUTPUT.strip() == '15', f\"Expected '15', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip tallies the squad: 'The loop variable is a whole dragon on each turn, so reach its power with a dot inside the loop.'",
-            "tier2_pattern": "for <dragon> in <squad>:\n    total = total + <dragon>.<field>\nprint(total)",
-            "tier3_walkthrough": "Write:\nclass Dragon:\n    def __init__(self, p):\n        self.p = p\nsquad = [Dragon(15), Dragon(20), Dragon(25)]\ntotal = 0\nfor d in squad:\n    total = total + d.p\nprint(total)"
+            "tier1_nudge": "Pip hands you one tower name: 'The helper takes the name as its input and looks that name up in the mapping.'",
+            "tier2_pattern": "def volts(name):\n    return <mapping>[<name>]\nprint(volts(\"<tower>\"))",
+            "tier3_walkthrough": "Write:\ndef volts(name):\n    return towers[name]\n\nprint(volts(\"south\"))"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
             "def",
-            "for"
+            "return",
+            "subscript",
+            "call:print"
           ]
         },
         {
           "id": "trial-16-15-04",
           "trialType": "code",
-          "title": "Filter Charged Coils",
-          "storyPrompt": "Only the strongest lightning coils are ready to fire! Loop over the `Coil` objects and count how many have enough power.",
-          "objective": "Loop over `[Coil(40), Coil(80), Coil(90)]`: if a coil's `power` is at least 50, add 1 to `ready`. Print `ready` after the loop.",
+          "title": "Write the Totalling Helper",
+          "storyPrompt": "The second part of the program answers a bigger question: how many volts has the whole bastion got? A loop inside the helper adds up every value in the mapping.",
+          "objective": "Create a function `total_volts()` that adds up every value in `towers` and hands the total back, then print `total_volts()`.",
           "concepts": [
-            "classes_intro",
-            "list_iteration"
+            "functions_def",
+            "functions_return",
+            "dictionaries"
           ],
           "shardReward": 145,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Coil:\n    def __init__(self, power):\n        self.power = power\ncoils = [Coil(40), Coil(80), Coil(90)]\nready = 0\nfor c in coils:\n    if c.power >= 50:\n        ready = ready + 1\n",
-            "standard": "class Coil:\n    def __init__(self, power):\n        self.power = power\n\ncoils = [Coil(40), Coil(80), Coil(90)]\nready = 0\n",
+            "explorer": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef total_volts():\n    total = 0\n    for name in towers:\n        total += towers[???]\n    return total\n\nprint(total_volts())\n",
+            "standard": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\n# Write total_volts() that loops over towers and hands back the sum of the values\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Coil:\n    def __init__(self, power):\n        self.power = power\ncoils = [Coil(40), Coil(80), Coil(90)]\nready = 0\nfor c in coils:\n    if c.power >= 50:\n        ready = ready + 1\nprint(ready)\n",
-          "testCode": "assert ready == 2 and OUTPUT.strip() == \"2\"",
+          "referenceSolution": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef total_volts():\n    total = 0\n    for name in towers:\n        total += towers[name]\n    return total\n\nprint(total_volts())\n",
+          "testCode": "assert total_volts() == 80, f'Expected 80, got {total_volts()!r}'\nassert OUTPUT.strip() == '80', f\"Expected '80', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip checks each coil in turn: 'Test the object's stored value in the `if`, and count only the turns that pass.'",
-            "tier2_pattern": "for <coil> in <coils>:\n    if <coil>.<field> >= <threshold>:\n        ready = ready + 1\nprint(ready)",
-            "tier3_walkthrough": "Write:\nclass Coil:\n    def __init__(self, power):\n        self.power = power\ncoils = [Coil(40), Coil(80), Coil(90)]\nready = 0\nfor c in coils:\n    if c.power >= 50:\n        ready = ready + 1\nprint(ready)"
+            "tier1_nudge": "Pip counts the towers one by one: 'Start a running total at zero inside the helper, add each tower's volts, and hand the total back at the end.'",
+            "tier2_pattern": "def total_volts():\n    total = <start>\n    for name in <mapping>:\n        total += <mapping>[name]\n    return total",
+            "tier3_walkthrough": "Write:\ndef total_volts():\n    total = 0\n    for name in towers:\n        total += towers[name]\n    return total\n\nprint(total_volts())"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
             "def",
+            "return",
             "for",
-            "if"
+            "aug_assign",
+            "call:print"
           ]
         },
         {
           "id": "trial-16-15-05",
           "trialType": "code",
-          "title": "Shield Info Helper",
-          "storyPrompt": "Give Fulmin's storm shields a clean label! Store both a name and HP inside a `Shield` class, then return them joined together.",
-          "objective": "Build a `Shield` class storing `name` and `hp`, plus an `info(self)` action returning `f\"{self.name}:{self.hp}\"`. Create `Shield(\"Storm\", 50)` and print its `.info()`.",
+          "title": "Put the Two Helpers Together",
+          "storyPrompt": "Now the parts become one program. A third helper uses the other two to say how much of the bastion's power one tower is holding.",
+          "objective": "Create a function `report(name)` that hands back `f\"{name}: {volts(name)} of {total_volts()}\"`, then print `report(\"north\")`.",
           "concepts": [
-            "classes_intro"
+            "functions_def",
+            "functions_return",
+            "f_strings",
+            "dictionaries"
           ],
           "shardReward": 150,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Shield:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n    def info(self):\n        return f\"{self.name}:{self.hp}\"\n",
-            "standard": "# Define class Shield storing name and hp, add info() returning \"name:hp\", then print it for a Storm shield with 50 HP\n",
+            "explorer": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    return towers[name]\n\ndef total_volts():\n    total = 0\n    for n in towers:\n        total += towers[n]\n    return total\n\ndef report(name):\n    return f\"{name}: {volts(name)} of {???}\"\n\nprint(report(\"north\"))\n",
+            "standard": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    return towers[name]\n\ndef total_volts():\n    total = 0\n    for n in towers:\n        total += towers[n]\n    return total\n\n# Write report(name) using both helpers\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Shield:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n    def info(self):\n        return f\"{self.name}:{self.hp}\"\nprint(Shield(\"Storm\", 50).info())\n",
-          "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = Shield(\"Storm\", 50).info()\n_exp = 'Storm:50'\nassert isinstance(_val, str), f\"Expected Shield('Storm', 50).info() to be a string, got {_val!r}\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in Shield('Storm', 50).info() ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = Shield(\"Oak\", 12).info()\n_exp = 'Oak:12'\nassert isinstance(_val, str), f\"Expected Shield('Oak', 12).info() to be a string, got {_val!r}\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in Shield('Oak', 12).info() ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'Storm:50'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in output ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
+          "referenceSolution": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    return towers[name]\n\ndef total_volts():\n    total = 0\n    for n in towers:\n        total += towers[n]\n    return total\n\ndef report(name):\n    return f\"{name}: {volts(name)} of {total_volts()}\"\n\nprint(report(\"north\"))\n",
+          "testCode": "assert report('north') == 'north: 40 of 80', f\"Expected 'north: 40 of 80', got {report('north')!r}\"\nassert report('south') == 'south: 15 of 80', 'The report should work for any tower.'\nassert OUTPUT.strip() == 'north: 40 of 80', f\"Expected 'north: 40 of 80', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip stamps the shield: 'Store both values onto the object in `__init__`, then have the action return them joined by a colon.'",
-            "tier2_pattern": "class <Name>:\n    def __init__(self, <a>, <b>):\n        self.<field_a> = <a>\n        self.<field_b> = <b>\n    def <action>(self):\n        return f\"{self.<field_a>}:{self.<field_b>}\"\n\nprint(<Name>(\"<value>\", <value>).<action>())",
-            "tier3_walkthrough": "Write:\nclass Shield:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n    def info(self):\n        return f\"{self.name}:{self.hp}\"\nprint(Shield(\"Storm\", 50).info())"
+            "tier1_nudge": "Pip lines the three helpers up: 'The new helper does no looking up of its own. It calls the two that already know how.'",
+            "tier2_pattern": "def report(name):\n    return f\"{name}: {<one_tower>} of {<every_tower>}\"",
+            "tier3_walkthrough": "Write:\ndef report(name):\n    return f\"{name}: {volts(name)} of {total_volts()}\"\n\nprint(report(\"north\"))"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
             "def",
             "return",
-            "fstring"
+            "fstring",
+            "call:print"
           ]
         },
         {
           "id": "trial-16-15-06",
           "trialType": "code",
           "title": "Breach Storm Bastion (Fulmin Boss)",
-          "storyPrompt": "Fulmin's Logic Vault is sealed by three storm bolts! Build a `Bolt` class, total their power in a loop, and break the lock.",
-          "objective": "Create a `Bolt` class storing `power`, build `bolts = [Bolt(30), Bolt(40), Bolt(30)]`, sum each bolt's power into `surge`, and if `surge` is at least 100, print `FULMIN FREE!`.",
+          "storyPrompt": "Lord Null has locked the bastion behind its own shield program. Build it from parts: a helper that reads one tower, a helper that adds them all up, and a loop that reports only the towers pulling their weight.",
+          "objective": "Create `volts(name)` handing back `towers[name]`, and `strong(name)` handing back `True` when `volts(name)` is `25` or more. Then loop over `towers` and print each name whose `strong(name)` is `True`.",
           "concepts": [
-            "classes_intro",
-            "list_iteration"
+            "functions_def",
+            "functions_return",
+            "dictionaries",
+            "conditionals_if"
           ],
           "shardReward": 160,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Bolt:\n    def __init__(self, power):\n        self.power = power\nbolts = [Bolt(30), Bolt(40), Bolt(30)]\nsurge = 0\nfor b in bolts:\n    surge = surge + b.power\nif surge >= 100:\n    \n",
-            "standard": "",
+            "explorer": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    return towers[name]\n\ndef strong(name):\n    return volts(name) >= ???\n\nfor name in towers:\n    if strong(name):\n        print(name)\n",
+            "standard": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Bolt:\n    def __init__(self, power):\n        self.power = power\nbolts = [Bolt(30), Bolt(40), Bolt(30)]\nsurge = 0\nfor b in bolts:\n    surge = surge + b.power\nif surge >= 100:\n    print(\"FULMIN FREE!\")\n",
-          "testCode": "assert surge == 100, f\"Expected surge == 100, got {surge!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'FULMIN FREE!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
+          "referenceSolution": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    return towers[name]\n\ndef strong(name):\n    return volts(name) >= 25\n\nfor name in towers:\n    if strong(name):\n        print(name)\n",
+          "testCode": "assert volts('east') == 25, 'volts(name) should hand back the volts for that tower.'\nassert strong('north') is True and strong('south') is False, 'strong(name) should be True from 25 volts up.'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['north', 'east'], f'Got {lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip gathers the bolts: 'Build the list of objects first, sum their stored power across them in a loop, then test the total after the loop at 0 spaces.'",
-            "tier2_pattern": "<list> = [<Name>(<value>), <Name>(<value>), <Name>(<value>)]\nsurge = 0\nfor <bolt> in <list>:\n    surge = surge + <bolt>.<field>\nif surge >= <target>:\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nclass Bolt:\n    def __init__(self, power):\n        self.power = power\nbolts = [Bolt(30), Bolt(40), Bolt(30)]\nsurge = 0\nfor b in bolts:\n    surge = surge + b.power\nif surge >= 100:\n    print(\"FULMIN FREE!\")"
+            "tier1_nudge": "Pip builds it in three pieces: 'One helper reads a tower, one answers yes or no about it, and the loop only prints the names that pass.'",
+            "tier2_pattern": "def volts(name):\n    return <mapping>[name]\n\ndef strong(name):\n    return volts(name) >= <limit>\n\nfor name in <mapping>:\n    if strong(name):\n        print(name)",
+            "tier3_walkthrough": "Write:\ndef volts(name):\n    return towers[name]\n\ndef strong(name):\n    return volts(name) >= 25\n\nfor name in towers:\n    if strong(name):\n        print(name)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
             "def",
+            "return",
             "for",
-            "if"
+            "if",
+            "compare",
+            "call:print"
           ]
         },
         {
           "id": "trial-16-15-bonus",
           "trialType": "multiple_choice",
-          "title": "Secret Rune: Fulmin's Self Riddle",
-          "storyPrompt": "You found a hidden 16-Bit Rune crackling inside Storm Bastion! Answer this quick class question to claim it.",
-          "objective": "Choose the name Python uses inside a class action to refer to the current object.",
+          "title": "Secret Rune: Fulmin's Missing Return Riddle",
+          "storyPrompt": "A storm rune crackles on the bastion wall. It asks what a helper hands back when nobody tells it to hand anything back.",
+          "objective": "Choose what the program prints.",
           "concepts": [
-            "classes_intro"
+            "functions_def",
+            "functions_return"
           ],
           "shardReward": 145,
           "unlockId": null,
-          "codeSnippet": "class Bolt:\n    def zap(self):\n        return self.power",
+          "codeSnippet": "def charge(volts):\n    doubled = volts * 2\n\nprint(charge(20))",
           "choices": [
             {
               "id": "a",
-              "label": "self",
-              "explanation": "Spot on! `self` always refers to the current object."
+              "label": "40",
+              "explanation": "The helper works `40` out and stores it, but nothing hands it back to the `print`."
             },
             {
               "id": "b",
-              "label": "this",
-              "explanation": "JavaScript uses `this`, while Python uses `self`."
+              "label": "20",
+              "explanation": "`20` is the number going in. The helper never hands anything back out."
             },
             {
               "id": "c",
-              "label": "class",
-              "explanation": "`class` defines the blueprint, not the current object."
+              "label": "None",
+              "explanation": "Spot on! A helper with no `return` hands back `None`, whatever it worked out inside."
             },
             {
               "id": "d",
-              "label": "def",
-              "explanation": "`def` defines a function or class action."
+              "label": "An error stops the program",
+              "explanation": "It runs cleanly. Calling a helper that returns nothing is allowed."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "c",
           "hints": {
-            "tier1_nudge": "Pip points at the first input: 'Every class action's first input is the object it was called on, and Python has one standard name for it.'",
-            "tier2_pattern": "Python's name for the current object is the word written first in every class action's parentheses.",
-            "tier3_walkthrough": "Tap Option A (`self`): Python uses `self`, where some other languages use `this`."
+            "tier1_nudge": "Pip looks for the way out of the helper: 'It stores the answer in a box inside itself. Is there a line that sends it back?'",
+            "tier2_pattern": "Work out what the helper computes, then check whether any line hands that value back to the caller. Without one, Python hands back `None`.",
+            "tier3_walkthrough": "Tap Option C (`None`): the result is stored inside the helper and never returned."
           },
           "difficultyOverride": null,
           "isBonus": true,
           "bonusKitReward": {
-            "name": "Fulmin's Thunder Crest (+1 Hint)",
-            "description": "A hidden 16-Bit treasure from Storm Bastion.",
-            "unlockId": "bonus-16-15",
+            "name": "Fulmin's Storm Crest (+1 Hint)",
+            "description": "Hidden treasure from Storm Bastion!",
+            "unlockId": "bonus-trial-16-15",
             "equipLayer": "tunic",
-            "equipKey": "violet"
+            "equipKey": "amber"
           }
         },
         {
           "id": "trial-16-15-r1",
           "trialType": "code",
-          "title": "Skill Rune: Pick a Storm Gem",
-          "storyPrompt": "Fulmin keeps a row of storm gems, and each one is an object. Pick a gem out of the list with brackets, then read its stored value with a dot.",
-          "objective": "Given `gems` and `slot`, store the `shine` of the gem at position `slot` in `pick`, then print `pick`.",
+          "title": "Skill Rune: Follow the Two Helpers",
+          "storyPrompt": "Two helpers run the bastion's gear check: one reads a gear, the other triples what it reads. Finish the tripling helper so it uses the first one.",
+          "objective": "Create `teeth(name)` handing back `gears[name]`, and `tripled(name)` handing back `teeth(name) * 3`, then print `tripled(\"left\")`.",
           "concepts": [
-            "classes_intro",
-            "list_indexing"
+            "functions_def",
+            "functions_return",
+            "dictionaries"
           ],
           "shardReward": 45,
           "unlockId": null,
-          "skillRuneFor": "trial-16-15-01",
           "starterCode": {
-            "explorer": "class Gem:\n    def __init__(self, shine):\n        self.shine = shine\n\ngems = [Gem(5), Gem(12), Gem(8)]\nslot = 1\npick = gems[???].shine\nprint(pick)\n",
-            "standard": "class Gem:\n    def __init__(self, shine):\n        self.shine = shine\n\ngems = [Gem(5), Gem(12), Gem(8)]\nslot = 1\n",
-            "challenge": ""
+            "explorer": "gears = {\"left\": 12, \"right\": 30}\ndef teeth(name):\n    return gears[name]\n\ndef tripled(name):\n    return teeth(name) * ???\n\nprint(tripled(\"left\"))\n",
+            "standard": "gears = {\"left\": 12, \"right\": 30}\ndef teeth(name):\n    return gears[name]\n\n# Write tripled(name) using teeth(name)\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Gem:\n    def __init__(self, shine):\n        self.shine = shine\n\ngems = [Gem(5), Gem(12), Gem(8)]\nslot = 1\npick = gems[slot].shine\nprint(pick)\n",
-          "testCode": "assert pick == 12, f\"pick should be 12, the shine of the gem at position 1. Got {pick!r}\"\nassert OUTPUT.strip() == \"12\", f\"Print pick. Got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "gears = {\"left\": 12, \"right\": 30}\ndef teeth(name):\n    return gears[name]\n\ndef tripled(name):\n    return teeth(name) * 3\n\nprint(tripled(\"left\"))\n",
+          "testCode": "assert tripled('left') == 36, f'Expected 36, got {tripled(\"left\")!r}'\nassert tripled('right') == 90, 'The helper should triple whatever gear it is given.'\nassert OUTPUT.strip() == '36', f\"Expected '36', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip lines up the gems: 'The brackets pick one gem object from the list, and the dot after them reads that gem's stored shine.'",
-            "tier2_pattern": "pick = gems[<position>].<field>\nprint(pick)",
-            "tier3_walkthrough": "Write:\npick = gems[slot].shine\nprint(pick)"
+            "tier1_nudge": "Pip stacks the two helpers: 'The second helper does no looking up. It calls the first one and multiplies the answer.'",
+            "tier2_pattern": "def tripled(name):\n    return teeth(name) * <times>",
+            "tier3_walkthrough": "Write:\ndef tripled(name):\n    return teeth(name) * 3\n\nprint(tripled(\"left\"))"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
+            "def",
+            "return",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "gears": {
+                  "left": 5,
+                  "right": 1
+                }
+              },
+              "expectOutput": "15"
+            }
+          ],
+          "skillRuneFor": "trial-16-15-01"
+        },
+        {
+          "id": "trial-16-15-r2",
+          "trialType": "fix_bug",
+          "title": "Skill Rune: The Gear Reader Returns Nothing",
+          "storyPrompt": "The gear reader prints `None`. It finds the number but never hands it back to the line that called it.",
+          "objective": "Fix `teeth` so it hands its answer back, and the program prints `30`.",
+          "concepts": [
+            "functions_return",
+            "dictionaries"
+          ],
+          "shardReward": 45,
+          "unlockId": null,
+          "bugSummary": "`teeth` looks the gear up but has no `return`, so the call gives back `None`.",
+          "starterCode": {
+            "explorer": "gears = {\"left\": 12, \"right\": 30}\ndef teeth(name):\n    gears[name]\n\nprint(teeth(\"right\"))\n",
+            "standard": "gears = {\"left\": 12, \"right\": 30}\ndef teeth(name):\n    gears[name]\n\nprint(teeth(\"right\"))\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\ngears = {\"left\": 12, \"right\": 30}\ndef teeth(name):\n    gears[name]\n\nprint(teeth(\"right\"))\n"
+          },
+          "referenceSolution": "gears = {\"left\": 12, \"right\": 30}\ndef teeth(name):\n    return gears[name]\n\nprint(teeth(\"right\"))\n",
+          "testCode": "assert teeth('right') == 30, f'Expected 30, got {teeth(\"right\")!r}'\nassert OUTPUT.strip() == '30', f\"Expected '30', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip waits for the answer to come out: 'Finding the number is not the same as handing it back.'",
+            "tier2_pattern": "def teeth(name):\n    return <lookup>",
+            "tier3_walkthrough": "Add `return` inside `teeth`:\n    return gears[name]"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "def",
+            "return",
+            "call:print"
+          ],
+          "skillRuneFor": "trial-16-15-02"
+        },
+        {
+          "id": "trial-16-15-r3",
+          "trialType": "code",
+          "title": "Skill Rune: Read One Coil",
+          "storyPrompt": "Write the smallest helper the coil bank needs: given a coil name, hand back the charge stored for it.",
+          "objective": "Create a function `charge(name)` handing back the value stored under `name` in `coils`, then print `charge(\"blue\")`.",
+          "concepts": [
+            "functions_def",
+            "functions_return",
+            "dictionaries"
+          ],
+          "shardReward": 45,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(name):\n    return coils[???]\n\nprint(charge(\"blue\"))\n",
+            "standard": "coils = {\"blue\": 7, \"red\": 19}\n# Write charge(name) handing back coils[name]\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(name):\n    return coils[name]\n\nprint(charge(\"blue\"))\n",
+          "testCode": "assert charge('blue') == 7 and charge('red') == 19, 'The helper should work for any coil name.'\nassert OUTPUT.strip() == '7', f\"Expected '7', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip hands you one coil name: 'The helper takes the name and looks that name up in the mapping.'",
+            "tier2_pattern": "def charge(name):\n    return <mapping>[<name>]",
+            "tier3_walkthrough": "Write:\ndef charge(name):\n    return coils[name]\n\nprint(charge(\"blue\"))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "def",
+            "return",
             "subscript",
             "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "slot": 2
+                "coils": {
+                  "blue": 3,
+                  "red": 4
+                }
               },
-              "expectOutput": "8",
-              "expectVars": {
-                "pick": 8
-              }
-            },
-            {
-              "overrides": {
-                "slot": 0
-              },
-              "expectOutput": "5",
-              "expectVars": {
-                "pick": 5
-              }
+              "expectOutput": "3"
             }
-          ]
-        },
-        {
-          "id": "trial-16-15-r2",
-          "trialType": "fix_bug",
-          "title": "Skill Rune: The Gem That Will Not Glow",
-          "storyPrompt": "Fulmin's storm gem should get 5 points brighter when it is boosted. The program runs without crashing, but the gem still shows `10`.",
-          "objective": "Fix the `boost` action so the gem's own shine goes up to `15` and the program prints `15`.",
-          "concepts": [
-            "classes_intro"
           ],
-          "shardReward": 45,
-          "unlockId": null,
-          "skillRuneFor": "trial-16-15-02",
-          "bugSummary": "Calling `g.boost()` leaves the gem's shine at `10` instead of `15`.",
-          "starterCode": {
-            "explorer": "class Gem:\n    def __init__(self, shine):\n        self.shine = shine\n    def boost(self):\n        shine = self.shine + 5\n\ng = Gem(10)\ng.boost()\nprint(g.shine)\n",
-            "standard": "class Gem:\n    def __init__(self, shine):\n        self.shine = shine\n    def boost(self):\n        shine = self.shine + 5\n\ng = Gem(10)\ng.boost()\nprint(g.shine)\n",
-            "challenge": "class Gem:\n    def __init__(self, shine):\n        self.shine = shine\n    def boost(self):\n        shine = self.shine + 5\n\ng = Gem(10)\ng.boost()\nprint(g.shine)\n"
-          },
-          "referenceSolution": "class Gem:\n    def __init__(self, shine):\n        self.shine = shine\n    def boost(self):\n        self.shine = self.shine + 5\n\ng = Gem(10)\ng.boost()\nprint(g.shine)\n",
-          "testCode": "assert g.shine == 15, f\"g.shine should be 15 after the boost, got {g.shine!r}\"\n_g2 = Gem(1)\n_g2.boost()\nassert _g2.shine == 6, \"boost should add 5 to the gem's own shine.\"\nassert OUTPUT.strip() == \"15\", f\"Expected 15, got {OUTPUT.strip()!r}\"\n",
-          "hints": {
-            "tier1_nudge": "Pip spots the missing dot: 'Inside a class action, a bare name makes a new temporary variable that is thrown away. Only `self.` changes the object's own data.'",
-            "tier2_pattern": "    def boost(self):\n        self.<field> = self.<field> + <amount>",
-            "tier3_walkthrough": "Change `shine = self.shine + 5` to `self.shine = self.shine + 5`."
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def"
-          ]
-        },
-        {
-          "id": "trial-16-15-r3",
-          "trialType": "code",
-          "title": "Skill Rune: Total Tower Volts",
-          "storyPrompt": "Fulmin's three storm towers each hold some volts. Loop over the list of `Tower` objects and add up all their volts.",
-          "objective": "Loop over `towers`, add each tower's `volts` into `total`, then print `total`.",
-          "concepts": [
-            "classes_intro",
-            "list_iteration"
-          ],
-          "shardReward": 45,
-          "unlockId": null,
-          "skillRuneFor": "trial-16-15-03",
-          "starterCode": {
-            "explorer": "class Tower:\n    def __init__(self, volts):\n        self.volts = volts\n\nnorth = 20\neast = 35\nwest = 15\ntowers = [Tower(north), Tower(east), Tower(west)]\ntotal = 0\nfor t in towers:\n    total = total + t.???\nprint(total)\n",
-            "standard": "class Tower:\n    def __init__(self, volts):\n        self.volts = volts\n\nnorth = 20\neast = 35\nwest = 15\ntowers = [Tower(north), Tower(east), Tower(west)]\ntotal = 0\n",
-            "challenge": ""
-          },
-          "referenceSolution": "class Tower:\n    def __init__(self, volts):\n        self.volts = volts\n\nnorth = 20\neast = 35\nwest = 15\ntowers = [Tower(north), Tower(east), Tower(west)]\ntotal = 0\nfor t in towers:\n    total = total + t.volts\nprint(total)\n",
-          "testCode": "assert total == 70, f\"total should be 70, got {total!r}\"\nassert OUTPUT.strip() == \"70\", f\"Print total after the loop. Got {OUTPUT.strip()!r}\"\n",
-          "hints": {
-            "tier1_nudge": "Pip reads the meters: 'The loop variable is a whole tower on each turn, so reach its volts with a dot inside the loop.'",
-            "tier2_pattern": "for <tower> in towers:\n    total = total + <tower>.<field>\nprint(total)",
-            "tier3_walkthrough": "Write:\nfor t in towers:\n    total = total + t.volts\nprint(total)"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "for"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "north": 1,
-                "east": 2,
-                "west": 3
-              },
-              "expectOutput": "6",
-              "expectVars": {
-                "total": 6
-              }
-            }
-          ]
+          "skillRuneFor": "trial-16-15-03"
         },
         {
           "id": "trial-16-15-r4",
           "trialType": "code",
-          "title": "Skill Rune: Bright Enough to Guide",
-          "storyPrompt": "Fulmin needs bright stars to guide the storm ships home. Loop over the `Star` objects and count the ones with enough light.",
-          "objective": "Loop over `stars`: if a star's `light` is at least `need`, add 1 to `bright`. Print `bright` after the loop.",
+          "title": "Skill Rune: Add Up Every Coil",
+          "storyPrompt": "The bank needs one number for its whole charge. Loop over the mapping inside a helper and hand the total back.",
+          "objective": "Create a function `total_charge()` that adds up every value in `coils` and hands the total back, then print `total_charge()`.",
           "concepts": [
-            "classes_intro",
-            "list_iteration",
-            "conditionals_if"
+            "functions_def",
+            "functions_return",
+            "dictionaries"
           ],
           "shardReward": 45,
           "unlockId": null,
-          "skillRuneFor": "trial-16-15-04",
           "starterCode": {
-            "explorer": "class Star:\n    def __init__(self, light):\n        self.light = light\n\nstars = [Star(30), Star(60), Star(90), Star(45)]\nneed = 50\nbright = 0\nfor s in stars:\n    if s.light >= ???:\n        bright = bright + 1\nprint(bright)\n",
-            "standard": "class Star:\n    def __init__(self, light):\n        self.light = light\n\nstars = [Star(30), Star(60), Star(90), Star(45)]\nneed = 50\nbright = 0\n",
-            "challenge": ""
+            "explorer": "coils = {\"blue\": 7, \"red\": 19}\ndef total_charge():\n    total = 0\n    for name in coils:\n        total += coils[???]\n    return total\n\nprint(total_charge())\n",
+            "standard": "coils = {\"blue\": 7, \"red\": 19}\n# Write total_charge() looping over coils and handing back the sum\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Star:\n    def __init__(self, light):\n        self.light = light\n\nstars = [Star(30), Star(60), Star(90), Star(45)]\nneed = 50\nbright = 0\nfor s in stars:\n    if s.light >= need:\n        bright = bright + 1\nprint(bright)\n",
-          "testCode": "assert bright == 2, f\"bright should be 2, got {bright!r}\"\nassert OUTPUT.strip() == \"2\", f\"Print bright after the loop. Got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "coils = {\"blue\": 7, \"red\": 19}\ndef total_charge():\n    total = 0\n    for name in coils:\n        total += coils[name]\n    return total\n\nprint(total_charge())\n",
+          "testCode": "assert total_charge() == 26, f'Expected 26, got {total_charge()!r}'\nassert OUTPUT.strip() == '26', f\"Expected '26', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip checks each star in turn: 'Test the star's stored light in the `if`, and count only the turns that pass.'",
-            "tier2_pattern": "for <star> in stars:\n    if <star>.<field> >= <target>:\n        bright = bright + 1\nprint(bright)",
-            "tier3_walkthrough": "Write:\nfor s in stars:\n    if s.light >= need:\n        bright = bright + 1\nprint(bright)"
+            "tier1_nudge": "Pip counts the coils: 'Running total at zero, add each coil's charge, hand the total back at the end.'",
+            "tier2_pattern": "def total_charge():\n    total = <start>\n    for name in <mapping>:\n        total += <mapping>[name]\n    return total",
+            "tier3_walkthrough": "Write:\ndef total_charge():\n    total = 0\n    for name in coils:\n        total += coils[name]\n    return total\n\nprint(total_charge())"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
             "def",
+            "return",
             "for",
-            "if"
+            "aug_assign",
+            "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "need": 40
+                "coils": {
+                  "blue": 1,
+                  "red": 2
+                }
               },
-              "expectOutput": "3",
-              "expectVars": {
-                "bright": 3
-              }
-            },
-            {
-              "overrides": {
-                "need": 100
-              },
-              "expectOutput": "0",
-              "expectVars": {
-                "bright": 0
-              }
+              "expectOutput": "3"
             }
-          ]
+          ],
+          "skillRuneFor": "trial-16-15-04"
         },
         {
           "id": "trial-16-15-r5",
           "trialType": "code",
-          "title": "Skill Rune: Dragon Name Tag",
-          "storyPrompt": "Every dragon in Fulmin's squad gets a name tag. Store a name and a level inside a `Dragon` blueprint, then have an action send back both in one sentence.",
-          "objective": "Build a `Dragon` class storing `name` and `level`, plus a `name_tag(self)` action returning `f\"{self.name} is level {self.level}\"`. Create `Dragon(hero, rank)` and print its `.name_tag()`.",
+          "title": "Skill Rune: Label One Coil",
+          "storyPrompt": "The bank's label line uses both helpers at once: the charge of one coil, and the charge of all of them.",
+          "objective": "Create a function `label(name)` handing back `f\"{name}: {charge(name)} of {total_charge()}\"`, then print `label(\"red\")`.",
           "concepts": [
-            "classes_intro",
+            "functions_def",
             "functions_return",
-            "f_strings"
+            "f_strings",
+            "dictionaries"
           ],
           "shardReward": 45,
           "unlockId": null,
-          "skillRuneFor": "trial-16-15-05",
           "starterCode": {
-            "explorer": "hero = \"Fulmin\"\nrank = 9\nclass Dragon:\n    def __init__(self, name, level):\n        self.name = name\n        self.level = ???\n    def name_tag(self):\n        return f\"{self.name} is level {self.level}\"\n\nprint(Dragon(hero, rank).name_tag())\n",
-            "standard": "hero = \"Fulmin\"\nrank = 9\n# Define class Dragon storing name and level, add name_tag() returning \"name is level N\", then print it for Dragon(hero, rank)\n",
-            "challenge": ""
+            "explorer": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(name):\n    return coils[name]\n\ndef total_charge():\n    total = 0\n    for n in coils:\n        total += coils[n]\n    return total\n\ndef label(name):\n    return f\"{name}: {charge(name)} of {???}\"\n\nprint(label(\"red\"))\n",
+            "standard": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(name):\n    return coils[name]\n\ndef total_charge():\n    total = 0\n    for n in coils:\n        total += coils[n]\n    return total\n\n# Write label(name) using both helpers\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "hero = \"Fulmin\"\nrank = 9\nclass Dragon:\n    def __init__(self, name, level):\n        self.name = name\n        self.level = level\n    def name_tag(self):\n        return f\"{self.name} is level {self.level}\"\n\nprint(Dragon(hero, rank).name_tag())\n",
-          "testCode": "_val = Dragon(\"Ash\", 3).name_tag()\nassert isinstance(_val, str), f\"name_tag() should return text, got {_val!r}\"\nassert \"{\" not in _val, f\"The curly braces were kept as plain text in {_val!r}. Put the letter f right before the opening quote.\"\nassert _val == \"Ash is level 3\", f\"Dragon('Ash', 3).name_tag() should be 'Ash is level 3', got {_val!r}\"\nassert OUTPUT.strip() == \"Fulmin is level 9\", f\"Expected 'Fulmin is level 9', got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(name):\n    return coils[name]\n\ndef total_charge():\n    total = 0\n    for n in coils:\n        total += coils[n]\n    return total\n\ndef label(name):\n    return f\"{name}: {charge(name)} of {total_charge()}\"\n\nprint(label(\"red\"))\n",
+          "testCode": "assert label('red') == 'red: 19 of 26', f\"Expected 'red: 19 of 26', got {label('red')!r}\"\nassert label('blue') == 'blue: 7 of 26', 'The label should work for any coil.'\nassert OUTPUT.strip() == 'red: 19 of 26', f\"Expected 'red: 19 of 26', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip writes a name tag: 'Save both values onto the object in `__init__`, then have the action return them together in one f-string.'",
-            "tier2_pattern": "class Dragon:\n    def __init__(self, <a>, <b>):\n        self.<field_a> = <a>\n        self.<field_b> = <b>\n    def name_tag(self):\n        return f\"{self.<field_a>} is level {self.<field_b>}\"\n\nprint(Dragon(hero, rank).name_tag())",
-            "tier3_walkthrough": "Write:\nclass Dragon:\n    def __init__(self, name, level):\n        self.name = name\n        self.level = level\n    def name_tag(self):\n        return f\"{self.name} is level {self.level}\"\n\nprint(Dragon(hero, rank).name_tag())"
+            "tier1_nudge": "Pip reads the label aloud: 'The new helper calls the two that already know the answers.'",
+            "tier2_pattern": "def label(name):\n    return f\"{name}: {<one_coil>} of {<every_coil>}\"",
+            "tier3_walkthrough": "Write:\ndef label(name):\n    return f\"{name}: {charge(name)} of {total_charge()}\"\n\nprint(label(\"red\"))"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
             "def",
             "return",
-            "fstring"
+            "fstring",
+            "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "hero": "Spark",
-                "rank": 2
+                "coils": {
+                  "blue": 2,
+                  "red": 8
+                }
               },
-              "expectOutput": "Spark is level 2"
+              "expectOutput": "red: 8 of 10"
             }
-          ]
+          ],
+          "skillRuneFor": "trial-16-15-05"
         },
         {
           "id": "trial-16-15-r6",
           "trialType": "fix_bug",
-          "title": "Skill Rune: The Curly Brace Badge",
-          "storyPrompt": "Fulmin made a badge for each shield gem. It should say `ruby-3`, but it shows the curly braces and the names inside them instead.",
-          "objective": "Fix the `badge` action so `print(g.badge())` shows `ruby-3`.",
+          "title": "Skill Rune: The Badge Shows Curly Braces",
+          "storyPrompt": "The coil badge prints `{name} holds {charge(name)}` instead of the real words. The text is missing the letter that turns it into an f-string.",
+          "objective": "Fix the badge text so it prints `red holds 19`.",
           "concepts": [
-            "classes_intro",
-            "functions_return",
-            "f_strings"
+            "f_strings",
+            "functions_return"
           ],
           "shardReward": 45,
           "unlockId": null,
-          "skillRuneFor": "trial-16-15-05",
-          "bugSummary": "It prints `{self.color}-{self.size}` instead of `ruby-3`.",
+          "bugSummary": "Without the letter `f` before the opening quote, Python prints the curly braces exactly as written.",
           "starterCode": {
-            "explorer": "class Gem:\n    def __init__(self, color, size):\n        self.color = color\n        self.size = size\n    def badge(self):\n        return \"{self.color}-{self.size}\"\n\ng = Gem(\"ruby\", 3)\nprint(g.badge())\n",
-            "standard": "class Gem:\n    def __init__(self, color, size):\n        self.color = color\n        self.size = size\n    def badge(self):\n        return \"{self.color}-{self.size}\"\n\ng = Gem(\"ruby\", 3)\nprint(g.badge())\n",
-            "challenge": "class Gem:\n    def __init__(self, color, size):\n        self.color = color\n        self.size = size\n    def badge(self):\n        return \"{self.color}-{self.size}\"\n\ng = Gem(\"ruby\", 3)\nprint(g.badge())\n"
+            "explorer": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(name):\n    return coils[name]\n\ndef badge(name):\n    return \"{name} holds {charge(name)}\"\n\nprint(badge(\"red\"))\n",
+            "standard": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(name):\n    return coils[name]\n\ndef badge(name):\n    return \"{name} holds {charge(name)}\"\n\nprint(badge(\"red\"))\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\ncoils = {\"blue\": 7, \"red\": 19}\ndef charge(name):\n    return coils[name]\n\ndef badge(name):\n    return \"{name} holds {charge(name)}\"\n\nprint(badge(\"red\"))\n"
           },
-          "referenceSolution": "class Gem:\n    def __init__(self, color, size):\n        self.color = color\n        self.size = size\n    def badge(self):\n        return f\"{self.color}-{self.size}\"\n\ng = Gem(\"ruby\", 3)\nprint(g.badge())\n",
-          "testCode": "_val = g.badge()\nassert \"{\" not in _val, f\"The curly braces are still plain text in {_val!r}. Put the letter f right before the opening quote.\"\nassert _val == \"ruby-3\", f\"Expected 'ruby-3', got {_val!r}\"\nassert Gem(\"jade\", 5).badge() == \"jade-5\", \"badge should use each gem's own color and size.\"\nassert OUTPUT.strip() == \"ruby-3\", f\"Expected ruby-3, got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(name):\n    return coils[name]\n\ndef badge(name):\n    return f\"{name} holds {charge(name)}\"\n\nprint(badge(\"red\"))\n",
+          "testCode": "assert badge('red') == 'red holds 19', f\"Expected 'red holds 19', got {badge('red')!r}\"\nassert OUTPUT.strip() == 'red holds 19', f\"Expected 'red holds 19', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip points at the quote: 'Python only swaps values into the curly braces when the text is an f-string. Look at what comes right before the opening quote.'",
-            "tier2_pattern": "        return <letter>\"{self.<field_a>}-{self.<field_b>}\"",
-            "tier3_walkthrough": "Put the letter f before the opening quote:\n        return f\"{self.color}-{self.size}\""
+            "tier1_nudge": "Pip taps just before the opening quote: 'One letter there tells Python to fill in the curly braces.'",
+            "tier2_pattern": "return f\"{<name>} holds {<lookup>}\"",
+            "tier3_walkthrough": "Put an `f` before the opening quote:\n    return f\"{name} holds {charge(name)}\""
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
             "def",
             "return",
-            "fstring"
-          ]
+            "fstring",
+            "call:print"
+          ],
+          "skillRuneFor": "trial-16-15-05"
         }
       ],
       "cutscenes": {
@@ -11250,7 +11209,7 @@
       "primaryConcepts": [
         "functions_return",
         "dictionaries",
-        "classes_intro",
+        "string_methods",
         "nested_loops"
       ],
       "difficultyOverride": {
@@ -11265,10 +11224,9 @@
           "storyPrompt": "You reached Lord Null's 16-Bit Throne! Combine a list, a dictionary, and a loop: what will the code below print?",
           "objective": "Predict what `count` holds after the loop adds 1 for every bit whose `\"ok\"` value is `True`.",
           "concepts": [
-            "functions_return",
             "dictionaries",
-            "classes_intro",
-            "nested_loops"
+            "list_iteration",
+            "conditionals_if"
           ],
           "shardReward": 135,
           "unlockId": null,
@@ -11306,34 +11264,34 @@
         {
           "id": "trial-16-16-02",
           "trialType": "fix_bug",
-          "title": "Zenith's Throne Lock Returns None",
-          "storyPrompt": "Calling `lock.is_open()` prints `None` instead of `True`.",
-          "objective": "Fix the `is_open` action so it sends back `True` when `bits >= 16`.",
+          "title": "Zenith's Throne Lock Refuses the Word",
+          "storyPrompt": "The throne lock hears the right word but still refuses it. The listener makes the letters small, yet the spare spaces are still on the word, so the comparison fails.",
+          "objective": "Fix the listener so spare spaces come off as well, and it prints `LOCK OPEN`.",
           "concepts": [
-            "functions_return",
-            "classes_intro"
+            "string_methods",
+            "conditionals_if"
           ],
           "shardReward": 140,
           "unlockId": null,
-          "bugSummary": "Calling `lock.is_open()` prints `None` instead of `True`.",
+          "bugSummary": "`clean` only has its letters made small. The spaces around the word are still there, so it never equals `\"zenith\"`.",
           "starterCode": {
-            "explorer": "class ThroneLock:\n    def __init__(self, bits):\n        self.bits = bits\n    def is_open(self):\n        self.bits >= 16\n\nlock = ThroneLock(16)\nprint(lock.is_open())\n",
-            "standard": "class ThroneLock:\n    def __init__(self, bits):\n        self.bits = bits\n    def is_open(self):\n        self.bits >= 16\n\nlock = ThroneLock(16)\nprint(lock.is_open())\n",
-            "challenge": "# Challenge: find and fix the bug with no hints\nclass ThroneLock:\n    def __init__(self, bits):\n        self.bits = bits\n    def is_open(self):\n        self.bits >= 16\n\nlock = ThroneLock(16)\nprint(lock.is_open())\n"
+            "explorer": "word = \" ZENITH \"\nclean = word.lower()\nif clean == \"zenith\":\n    print(\"LOCK OPEN\")\nelse:\n    print(\"LOCKED\")\n",
+            "standard": "word = \" ZENITH \"\nclean = word.lower()\nif clean == \"zenith\":\n    print(\"LOCK OPEN\")\nelse:\n    print(\"LOCKED\")\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nword = \" ZENITH \"\nclean = word.lower()\nif clean == \"zenith\":\n    print(\"LOCK OPEN\")\nelse:\n    print(\"LOCKED\")\n"
           },
-          "referenceSolution": "class ThroneLock:\n    def __init__(self, bits):\n        self.bits = bits\n    def is_open(self):\n        return self.bits >= 16\n\nlock = ThroneLock(16)\nprint(lock.is_open())\n",
-          "testCode": "assert lock.is_open() is True and ThroneLock(8).is_open() is False and OUTPUT.strip() == \"True\"",
+          "referenceSolution": "word = \" ZENITH \"\nclean = word.strip()\nclean = clean.lower()\nif clean == \"zenith\":\n    print(\"LOCK OPEN\")\nelse:\n    print(\"LOCKED\")\n",
+          "testCode": "assert clean == 'zenith', f\"Expected clean to be 'zenith', got {clean!r}\"\nassert OUTPUT.strip() == 'LOCK OPEN', f\"Expected 'LOCK OPEN', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip peers at the last line of `is_open`: 'The comparison is worked out and then thrown away. A function with no `return` hands back `None`.'",
-            "tier2_pattern": "    def <action>(self):\n        return self.<field> >= <target>",
-            "tier3_walkthrough": "Update the code to:\nclass ThroneLock:\n    def __init__(self, bits):\n        self.bits = bits\n    def is_open(self):\n        return self.bits >= 16\n\nlock = ThroneLock(16)\nprint(lock.is_open())"
+            "tier1_nudge": "Pip brushes both ends of the word: 'Making the letters small does not remove spaces. One more step is needed first.'",
+            "tier2_pattern": "clean = <word>.strip()\nclean = clean.lower()",
+            "tier3_walkthrough": "Take the spaces off before making the letters small:\nclean = word.strip()\nclean = clean.lower()"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "return"
+            "method_call:strip",
+            "method_call:lower",
+            "if",
+            "call:print"
           ]
         },
         {
@@ -11435,64 +11393,84 @@
         {
           "id": "trial-16-16-05",
           "trialType": "code",
-          "title": "Forge the 16-Bit Prism Class",
-          "storyPrompt": "Forge a `Prism` blueprint that can double its own power! Build the class, upgrade a prism once, and print its new power.",
-          "objective": "Build a `Prism` class storing `power` and an `upgrade(self)` action that doubles `self.power`. Create `p = Prism(8)`, call `p.upgrade()`, and print `p.power`.",
+          "title": "Count Zenith's Seals With Two Helpers",
+          "storyPrompt": "Zenith's cage is held by four seals, each with its own strength. Split the job the way Storm Bastion taught: one helper reads a single seal, another adds every seal up.",
+          "objective": "Create `power(name)` handing back `seals[name]`, and `total_power()` adding up every value in `seals` and handing the total back. Print `power(\"fire\")`, then print `total_power()`.",
           "concepts": [
-            "classes_intro"
+            "functions_def",
+            "functions_return",
+            "dictionaries"
           ],
           "shardReward": 155,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Prism:\n    def __init__(self, power):\n        self.power = power\n    def upgrade(self):\n        self.power = self.power * 2\n\np = Prism(8)\np.upgrade()\n",
-            "standard": "# Define class Prism storing power with an upgrade() that doubles it, then create Prism(8), upgrade it, and print its power\n",
+            "explorer": "seals = {\"ice\": 3, \"fire\": 5, \"sky\": 2}\ndef power(name):\n    return seals[???]\n\ndef total_power():\n    total = 0\n    for name in seals:\n        total += power(name)\n    return total\n\nprint(power(\"fire\"))\nprint(total_power())\n",
+            "standard": "seals = {\"ice\": 3, \"fire\": 5, \"sky\": 2}\n# Write power(name) and total_power() using the seals mapping\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Prism:\n    def __init__(self, power):\n        self.power = power\n    def upgrade(self):\n        self.power = self.power * 2\n\np = Prism(8)\np.upgrade()\nprint(p.power)\n",
-          "testCode": "assert p.power == 16 and OUTPUT.strip() == \"16\"\n_p2 = Prism(5)\n_p2.upgrade()\nassert _p2.power == 10",
+          "referenceSolution": "seals = {\"ice\": 3, \"fire\": 5, \"sky\": 2}\ndef power(name):\n    return seals[name]\n\ndef total_power():\n    total = 0\n    for name in seals:\n        total += power(name)\n    return total\n\nprint(power(\"fire\"))\nprint(total_power())\n",
+          "testCode": "assert power('fire') == 5 and power('sky') == 2, 'power(name) should read any seal.'\nassert total_power() == 10, f'Expected total_power() to be 10, got {total_power()!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['5', '10'], f'Got {lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip forges the prism: 'The `upgrade` action changes the object's own value. Assign the doubled amount back onto `self.power`.'",
-            "tier2_pattern": "class <Name>:\n    def __init__(self, <value>):\n        self.<field> = <value>\n    def <action>(self):\n        self.<field> = self.<field> * <factor>\n\n<obj> = <Name>(<value>)\n<obj>.<action>()\nprint(<obj>.<field>)",
-            "tier3_walkthrough": "Write:\nclass Prism:\n    def __init__(self, power):\n        self.power = power\n    def upgrade(self):\n        self.power = self.power * 2\n\np = Prism(8)\np.upgrade()\nprint(p.power)"
+            "tier1_nudge": "Pip splits the job in two: 'The small helper reads one seal. The big helper calls the small one once per seal and keeps a running total.'",
+            "tier2_pattern": "def power(name):\n    return <mapping>[name]\n\ndef total_power():\n    total = <start>\n    for name in <mapping>:\n        total += power(name)\n    return total",
+            "tier3_walkthrough": "Write:\ndef power(name):\n    return seals[name]\n\ndef total_power():\n    total = 0\n    for name in seals:\n        total += power(name)\n    return total\n\nprint(power(\"fire\"))\nprint(total_power())"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def"
+            "def",
+            "return",
+            "for",
+            "aug_assign",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "seals": {
+                  "ice": 1,
+                  "fire": 2
+                }
+              },
+              "expectOutput": "2\n3"
+            }
           ]
         },
         {
           "id": "trial-16-16-06",
           "trialType": "code",
           "title": "Shatter the 16-Bit Throne (Era 2 Boss)",
-          "storyPrompt": "This is the final lock on Zenith's cage! Build the `EraCore` class to check all 16 bits and open the door to the 32-Bit Era.",
-          "objective": "Define an `EraCore` class storing `bits` and a `restore(self)` action: if `self.bits` is at least 16, return `\"32-BIT UNLOCKED!\"`; otherwise, return `\"LOCKED\"`. Create `EraCore(16)` and print its `.restore()` result.",
+          "storyPrompt": "This is it. Lord Null shouts a seal word through the glitch storm, messy as ever. Clean it, check it is a real seal, add up every seal's power, and only shatter the throne when both tests pass.",
+          "objective": "Create `power(name)` handing back `seals[name]`. Create `word` by taking the spare spaces off `spoken` and making its letters small, and `total` by adding every seal's power. If `word` is in `seals` and `total` is `10` or more, print `THRONE SHATTERED!`, and otherwise print `NULL HOLDS`.",
           "concepts": [
+            "functions_def",
             "functions_return",
-            "classes_intro"
+            "dictionaries",
+            "string_methods",
+            "conditionals_if"
           ],
           "shardReward": 165,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class EraCore:\n    def __init__(self, bits):\n        self.bits = bits\n    def restore(self):\n        if self.bits >= 16:\n            return \"32-BIT UNLOCKED!\"\n        return \"LOCKED\"\n",
-            "standard": "",
+            "explorer": "seals = {\"ice\": 3, \"fire\": 5, \"sky\": 2}\nspoken = \"  FIRE \"\n\ndef power(name):\n    return seals[name]\n\nword = spoken.strip()\nword = word.lower()\ntotal = 0\nfor name in seals:\n    total += power(name)\n\nif word in seals and total >= ???:\n    print(\"THRONE SHATTERED!\")\nelse:\n    print(\"NULL HOLDS\")\n",
+            "standard": "seals = {\"ice\": 3, \"fire\": 5, \"sky\": 2}\nspoken = \"  FIRE \"\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class EraCore:\n    def __init__(self, bits):\n        self.bits = bits\n    def restore(self):\n        if self.bits >= 16:\n            return \"32-BIT UNLOCKED!\"\n        return \"LOCKED\"\n\nprint(EraCore(16).restore())\n",
-          "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = EraCore(16).restore()\n_exp = '32-BIT UNLOCKED!'\nassert isinstance(_val, str), f\"Expected EraCore(16).restore() to be a string, got {_val!r}\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\nassert EraCore(8).restore() != \"32-BIT UNLOCKED!\", \"Expected EraCore(8).restore() to return 'LOCKED', not '32-BIT UNLOCKED!'\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = '32-BIT UNLOCKED!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
+          "referenceSolution": "seals = {\"ice\": 3, \"fire\": 5, \"sky\": 2}\nspoken = \"  FIRE \"\n\ndef power(name):\n    return seals[name]\n\nword = spoken.strip()\nword = word.lower()\ntotal = 0\nfor name in seals:\n    total += power(name)\n\nif word in seals and total >= 10:\n    print(\"THRONE SHATTERED!\")\nelse:\n    print(\"NULL HOLDS\")\n",
+          "testCode": "assert word == 'fire', f\"Expected word to be 'fire', got {word!r}\"\nassert total == 10, f'Expected total to be 10, got {total!r}'\nassert power('ice') == 3, 'power(name) should read any seal.'\nassert OUTPUT.strip() == 'THRONE SHATTERED!', f\"Expected 'THRONE SHATTERED!', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip faces the throne: 'Return one label when the bit count is high enough. A plain `return` after the `if` covers every other case.'",
-            "tier2_pattern": "class <Name>:\n    def __init__(self, <value>):\n        self.<field> = <value>\n    def <action>(self):\n        if self.<field> >= <target>:\n            return \"<unlocked_label>\"\n        return \"<locked_label>\"\n\nprint(<Name>(<value>).<action>())",
-            "tier3_walkthrough": "Write:\nclass EraCore:\n    def __init__(self, bits):\n        self.bits = bits\n    def restore(self):\n        if self.bits >= 16:\n            return \"32-BIT UNLOCKED!\"\n        return \"LOCKED\"\n\nprint(EraCore(16).restore())"
+            "tier1_nudge": "Pip holds up everything you learned: 'Clean the word, build the total with your helper, then ask both questions in one check.'",
+            "tier2_pattern": "word = <spoken>.strip()\nword = word.lower()\ntotal = 0\nfor name in <mapping>:\n    total += power(name)\nif word in <mapping> and total >= <limit>:",
+            "tier3_walkthrough": "Write:\ndef power(name):\n    return seals[name]\n\nword = spoken.strip()\nword = word.lower()\ntotal = 0\nfor name in seals:\n    total += power(name)\n\nif word in seals and total >= 10:\n    print(\"THRONE SHATTERED!\")\nelse:\n    print(\"NULL HOLDS\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
             "def",
             "return",
-            "if"
+            "for",
+            "method_call:strip",
+            "in_op",
+            "bool_op",
+            "call:print"
           ]
         },
         {
@@ -11502,10 +11480,7 @@
           "storyPrompt": "You found the final hidden 16-Bit Rune behind Lord Null's throne! Solve this power calculation to claim it.",
           "objective": "Predict what `2 ** 4` (2 to the 4th power) equals.",
           "concepts": [
-            "functions_return",
-            "dictionaries",
-            "classes_intro",
-            "nested_loops"
+            "basic_math"
           ],
           "shardReward": 150,
           "unlockId": null,
@@ -11615,37 +11590,36 @@
         {
           "id": "trial-16-16-r2",
           "trialType": "fix_bug",
-          "title": "Skill Rune: The Silent Bolt Label",
-          "storyPrompt": "Zenith's lightning bolt should report its power. Instead, printing `b.info()` shows `None`.",
-          "objective": "Fix the `info` action so `print(b.info())` shows `Bolt power: 40`.",
+          "title": "Skill Rune: The Crown Word Is Refused",
+          "storyPrompt": "The crown plate hears the right word but refuses it. Its letters are made small, yet the spare spaces are still there.",
+          "objective": "Fix the check so spare spaces come off as well, and it prints `CROWN LIT`.",
           "concepts": [
-            "classes_intro",
-            "functions_return",
-            "f_strings"
+            "string_methods",
+            "conditionals_if"
           ],
           "shardReward": 45,
           "unlockId": null,
-          "skillRuneFor": "trial-16-16-02",
-          "bugSummary": "Calling `b.info()` prints `None` instead of `Bolt power: 40`.",
+          "bugSummary": "`tidy` only has its letters made small, so the spaces around the word still break the comparison.",
           "starterCode": {
-            "explorer": "class Bolt:\n    def __init__(self, power):\n        self.power = power\n    def info(self):\n        f\"Bolt power: {self.power}\"\n\nb = Bolt(40)\nprint(b.info())\n",
-            "standard": "class Bolt:\n    def __init__(self, power):\n        self.power = power\n    def info(self):\n        f\"Bolt power: {self.power}\"\n\nb = Bolt(40)\nprint(b.info())\n",
-            "challenge": "class Bolt:\n    def __init__(self, power):\n        self.power = power\n    def info(self):\n        f\"Bolt power: {self.power}\"\n\nb = Bolt(40)\nprint(b.info())\n"
+            "explorer": "said = \" CROWN \"\ntidy = said.lower()\nif tidy == \"crown\":\n    print(\"CROWN LIT\")\nelse:\n    print(\"DARK\")\n",
+            "standard": "said = \" CROWN \"\ntidy = said.lower()\nif tidy == \"crown\":\n    print(\"CROWN LIT\")\nelse:\n    print(\"DARK\")\n",
+            "challenge": "# Challenge: find and fix the bug with no hints\nsaid = \" CROWN \"\ntidy = said.lower()\nif tidy == \"crown\":\n    print(\"CROWN LIT\")\nelse:\n    print(\"DARK\")\n"
           },
-          "referenceSolution": "class Bolt:\n    def __init__(self, power):\n        self.power = power\n    def info(self):\n        return f\"Bolt power: {self.power}\"\n\nb = Bolt(40)\nprint(b.info())\n",
-          "testCode": "_val = b.info()\nassert _val is not None, \"info() still gives back None. It needs to send the text back.\"\nassert _val == \"Bolt power: 40\", f\"Expected 'Bolt power: 40', got {_val!r}\"\nassert Bolt(7).info() == \"Bolt power: 7\", \"info should use each bolt's own power.\"\nassert OUTPUT.strip() == \"Bolt power: 40\", f\"Expected 'Bolt power: 40', got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "said = \" CROWN \"\ntidy = said.strip()\ntidy = tidy.lower()\nif tidy == \"crown\":\n    print(\"CROWN LIT\")\nelse:\n    print(\"DARK\")\n",
+          "testCode": "assert tidy == 'crown', f\"Expected tidy to be 'crown', got {tidy!r}\"\nassert OUTPUT.strip() == 'CROWN LIT', f\"Expected 'CROWN LIT', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip peers at the last line of `info`: 'The text is made and then thrown away. A function with no `return` hands back `None`.'",
-            "tier2_pattern": "    def info(self):\n        <keyword> f\"Bolt power: {self.power}\"",
-            "tier3_walkthrough": "Add `return` at the start of the last line:\n    def info(self):\n        return f\"Bolt power: {self.power}\""
+            "tier1_nudge": "Pip checks both ends of the word: 'Small letters are not enough while the spaces are still attached.'",
+            "tier2_pattern": "tidy = <said>.strip()\ntidy = tidy.lower()",
+            "tier3_walkthrough": "Take the spaces off first:\ntidy = said.strip()\ntidy = tidy.lower()"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "return"
-          ]
+            "method_call:strip",
+            "method_call:lower",
+            "if",
+            "call:print"
+          ],
+          "skillRuneFor": "trial-16-16-02"
         },
         {
           "id": "trial-16-16-r3",
@@ -11759,90 +11733,94 @@
         {
           "id": "trial-16-16-r5",
           "trialType": "code",
-          "title": "Skill Rune: Triple-Charge a Bolt",
-          "storyPrompt": "Zenith's cage needs a stronger lightning bolt. Give the `Bolt` blueprint a `charge` action that makes its own power three times bigger.",
-          "objective": "Build a `Bolt` class storing `power` and a `charge(self)` action that multiplies `self.power` by 3. Create `b = Bolt(start)`, call `b.charge()`, and print `b.power`.",
+          "title": "Skill Rune: Weigh Null's Glitch Shards",
+          "storyPrompt": "Null's shards each carry a weight. Write the small helper that reads one, then the bigger helper that adds them all up.",
+          "objective": "Create `weight(name)` handing back `shards[name]`, and `total_weight()` adding up every value in `shards`. Print `weight(\"red\")`, then print `total_weight()`.",
           "concepts": [
-            "classes_intro"
+            "functions_def",
+            "functions_return",
+            "dictionaries"
           ],
           "shardReward": 45,
           "unlockId": null,
-          "skillRuneFor": "trial-16-16-05",
           "starterCode": {
-            "explorer": "start = 7\nclass Bolt:\n    def __init__(self, power):\n        self.power = power\n    def charge(self):\n        self.power = self.power * ???\n\nb = Bolt(start)\nb.charge()\nprint(b.power)\n",
-            "standard": "start = 7\n# Define class Bolt storing power with a charge() that triples it, then create Bolt(start), charge it, and print its power\n",
-            "challenge": ""
+            "explorer": "shards = {\"red\": 6, \"blue\": 4}\ndef weight(name):\n    return shards[???]\n\ndef total_weight():\n    total = 0\n    for name in shards:\n        total += weight(name)\n    return total\n\nprint(weight(\"red\"))\nprint(total_weight())\n",
+            "standard": "shards = {\"red\": 6, \"blue\": 4}\n# Write weight(name) and total_weight()\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "start = 7\nclass Bolt:\n    def __init__(self, power):\n        self.power = power\n    def charge(self):\n        self.power = self.power * 3\n\nb = Bolt(start)\nb.charge()\nprint(b.power)\n",
-          "testCode": "assert b.power == 21, f\"b.power should be 21 after one charge, got {b.power!r}\"\n_b2 = Bolt(2)\n_b2.charge()\nassert _b2.power == 6, \"charge should make the bolt's own power 3 times bigger.\"\nassert OUTPUT.strip() == \"21\", f\"Print b.power. Got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "shards = {\"red\": 6, \"blue\": 4}\ndef weight(name):\n    return shards[name]\n\ndef total_weight():\n    total = 0\n    for name in shards:\n        total += weight(name)\n    return total\n\nprint(weight(\"red\"))\nprint(total_weight())\n",
+          "testCode": "assert weight('red') == 6 and weight('blue') == 4, 'weight(name) should read any shard.'\nassert total_weight() == 10, f'Expected 10, got {total_weight()!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['6', '10'], f'Got {lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip charges the bolt: 'The `charge` action changes the object's own value. Store the tripled amount back onto `self.power`.'",
-            "tier2_pattern": "class Bolt:\n    def __init__(self, <value>):\n        self.<field> = <value>\n    def charge(self):\n        self.<field> = self.<field> * <factor>\n\nb = Bolt(start)\nb.charge()\nprint(b.<field>)",
-            "tier3_walkthrough": "Write:\nclass Bolt:\n    def __init__(self, power):\n        self.power = power\n    def charge(self):\n        self.power = self.power * 3\n\nb = Bolt(start)\nb.charge()\nprint(b.power)"
+            "tier1_nudge": "Pip weighs one shard, then the pile: 'The big helper calls the small one once per shard and keeps a running total.'",
+            "tier2_pattern": "def weight(name):\n    return <mapping>[name]\n\ndef total_weight():\n    total = <start>\n    for name in <mapping>:\n        total += weight(name)\n    return total",
+            "tier3_walkthrough": "Write:\ndef weight(name):\n    return shards[name]\n\ndef total_weight():\n    total = 0\n    for name in shards:\n        total += weight(name)\n    return total"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def"
+            "def",
+            "return",
+            "for",
+            "aug_assign",
+            "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "start": 10
+                "shards": {
+                  "red": 1,
+                  "blue": 1
+                }
               },
-              "expectOutput": "30"
+              "expectOutput": "1\n2"
             }
-          ]
+          ],
+          "skillRuneFor": "trial-16-16-05"
         },
         {
           "id": "trial-16-16-r6",
           "trialType": "code",
-          "title": "Skill Rune: Star Upgrade Loop",
-          "storyPrompt": "Each upgrade doubles a star's light. Zenith asks you to upgrade one star several times in a row, so let a loop call the action again and again.",
-          "objective": "Build a `Star` class storing `light` and an `upgrade(self)` action that doubles `self.light`. Create `s = Star(3)`, call `s.upgrade()` once for each turn of `range(times)`, and print `s.light`.",
+          "title": "Skill Rune: Count the Throne Banners",
+          "storyPrompt": "The throne room hangs banners for each act. Write a helper that reads one act's banner count, and another that totals them.",
+          "objective": "Create `banners(name)` handing back `acts[name]`, and `total_banners()` adding up every value in `acts`. Print `banners(\"skyway\")`, then print `total_banners()`.",
           "concepts": [
-            "classes_intro",
-            "for_loops",
-            "range_function"
+            "functions_def",
+            "functions_return",
+            "dictionaries"
           ],
           "shardReward": 45,
           "unlockId": null,
-          "skillRuneFor": "trial-16-16-05",
           "starterCode": {
-            "explorer": "times = 3\nclass Star:\n    def __init__(self, light):\n        self.light = light\n    def upgrade(self):\n        self.light = self.light * 2\n\ns = Star(3)\nfor i in range(???):\n    s.upgrade()\nprint(s.light)\n",
-            "standard": "times = 3\n# Define class Star storing light with an upgrade() that doubles it, create Star(3), call upgrade() once for each turn of range(times), and print its light\n",
-            "challenge": ""
+            "explorer": "acts = {\"caldera\": 3, \"skyway\": 4}\ndef banners(name):\n    return acts[???]\n\ndef total_banners():\n    total = 0\n    for name in acts:\n        total += banners(name)\n    return total\n\nprint(banners(\"skyway\"))\nprint(total_banners())\n",
+            "standard": "acts = {\"caldera\": 3, \"skyway\": 4}\n# Write banners(name) and total_banners()\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "times = 3\nclass Star:\n    def __init__(self, light):\n        self.light = light\n    def upgrade(self):\n        self.light = self.light * 2\n\ns = Star(3)\nfor i in range(times):\n    s.upgrade()\nprint(s.light)\n",
-          "testCode": "assert s.light == 24, f\"3 doubled three times is 24, but s.light is {s.light!r}\"\n_s2 = Star(5)\n_s2.upgrade()\nassert _s2.light == 10, \"upgrade should double the star's own light once each time it is called.\"\nassert OUTPUT.strip() == \"24\", f\"Print s.light after the loop. Got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "acts = {\"caldera\": 3, \"skyway\": 4}\ndef banners(name):\n    return acts[name]\n\ndef total_banners():\n    total = 0\n    for name in acts:\n        total += banners(name)\n    return total\n\nprint(banners(\"skyway\"))\nprint(total_banners())\n",
+          "testCode": "assert banners('skyway') == 4 and banners('caldera') == 3, 'banners(name) should read any act.'\nassert total_banners() == 7, f'Expected 7, got {total_banners()!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['4', '7'], f'Got {lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip watches the star grow: 'Write `upgrade` so it doubles `self.light`, then call it inside a `for` loop over `range(times)` so it runs once per turn.'",
-            "tier2_pattern": "class Star:\n    def __init__(self, <value>):\n        self.<field> = <value>\n    def upgrade(self):\n        self.<field> = self.<field> * <factor>\n\ns = Star(3)\nfor <i> in range(times):\n    s.upgrade()\nprint(s.<field>)",
-            "tier3_walkthrough": "Write:\nclass Star:\n    def __init__(self, light):\n        self.light = light\n    def upgrade(self):\n        self.light = self.light * 2\n\ns = Star(3)\nfor i in range(times):\n    s.upgrade()\nprint(s.light)"
+            "tier1_nudge": "Pip counts one act's banners, then the lot: 'Same shape as the seals: a small helper, then a loop that calls it.'",
+            "tier2_pattern": "def banners(name):\n    return <mapping>[name]\n\ndef total_banners():\n    total = <start>\n    for name in <mapping>:\n        total += banners(name)\n    return total",
+            "tier3_walkthrough": "Write:\ndef banners(name):\n    return acts[name]\n\ndef total_banners():\n    total = 0\n    for name in acts:\n        total += banners(name)\n    return total"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "class",
-            "self_attr",
             "def",
+            "return",
             "for",
-            "call:range"
+            "aug_assign",
+            "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "times": 4
+                "acts": {
+                  "caldera": 2,
+                  "skyway": 2
+                }
               },
-              "expectOutput": "48"
-            },
-            {
-              "overrides": {
-                "times": 0
-              },
-              "expectOutput": "3"
+              "expectOutput": "2\n4"
             }
-          ]
+          ],
+          "skillRuneFor": "trial-16-16-05"
         }
       ],
       "cutscenes": {

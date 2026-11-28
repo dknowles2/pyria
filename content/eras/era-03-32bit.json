@@ -1905,7 +1905,7 @@
           "id": "trial-32-02-05",
           "trialType": "code",
           "title": "Shout the Rune Tags",
-          "storyPrompt": "The labels outside Anvilwing's vault need to be stamped in capital letters! You can use `.upper()` right at the front of a one-line list builder.",
+          "storyPrompt": "The labels outside Anvilwing's vault need stamping in capital letters. Put the `.upper()` you met on Starlight Bridge right at the front of a one-line list builder.",
           "objective": "Using `tags`, create the variable `loud` with a one-line list builder that turns each word into uppercase with `.upper()`, then print `loud`.",
           "concepts": [
             "list_comprehensions"
@@ -2366,7 +2366,7 @@
           "id": "trial-32-02-r5",
           "trialType": "code",
           "title": "Skill Rune: Stamp the Sword Names",
-          "storyPrompt": "Each new sword gets its name stamped in capital letters with a `\"!\"` at the end. You can use `.upper()` and `+` right at the front of a one-line list builder.",
+          "storyPrompt": "Each new sword gets its name stamped in capital letters with a `\"!\"` on the end. Put `.upper()` and `+` right at the front of a one-line list builder.",
           "objective": "Using `swords`, create the variable `stamped` with a one-line list builder that turns each name into uppercase with `.upper()` and adds `\"!\"` to the end, then print `stamped`.",
           "concepts": [
             "list_comprehensions",
