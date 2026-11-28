@@ -687,7 +687,9 @@ function updateHud() {
   const nextTrial = realmTrials.find((t) => !completed.has(t.id));
   let tip = 'Explore the realm! Press E or click nearby to interact.';
   if (nextTrial) {
-    tip = `Next Trial (${solvedInRealm}/${totalInRealm}): ${nextTrial.title}. Follow the gold ! marker on your minimap!`;
+    // Many titles already end in "!" or "?", so only add a period when the title has no ending mark.
+    const titleEnd = /[.!?]$/.test(nextTrial.title) ? '' : '.';
+    tip = `Next Trial (${solvedInRealm}/${totalInRealm}): ${nextTrial.title}${titleEnd} Follow the gold ! marker on your minimap!`;
   } else if (realmDragon && !rescued.has(realmDragon.id)) {
     tip = `All ${totalInRealm} Trials solved! Head to ${realmDragon.name}'s Logic Vault (red dot on minimap) to rescue ${realmDragon.name}!`;
   } else if (realmDragon && rescued.has(realmDragon.id)) {
