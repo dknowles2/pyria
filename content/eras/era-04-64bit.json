@@ -258,52 +258,52 @@
         {
           "id": "trial-64-01-bonus",
           "trialType": "multiple_choice",
-          "title": "Secret Rune: Polywing's __str__ Riddle",
-          "storyPrompt": "A hidden rune glows on the hillside in Polygon Valley. It tests how Python decides what text to show when you print an object.",
-          "objective": "Pick the special class action that controls what `print(obj)` displays.",
+          "title": "Secret Rune: Polywing's Blueprint Riddle",
+          "storyPrompt": "A hidden rune glows on a valley hillside. It asks what happens when you build two things from the same blueprint.",
+          "objective": "Choose what the code prints for the second gem.",
           "concepts": [
             "classes_intro",
             "world_scripting_3d"
           ],
           "shardReward": 180,
           "unlockId": null,
-          "codeSnippet": "class Hero:\n    def __str__(self):\n        return \"Code-Tamer\"",
+          "codeSnippet": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\na = Gem(4)\nb = Gem(9)\nprint(b.value)",
           "choices": [
             {
               "id": "a",
-              "label": "__str__",
-              "explanation": "Right! `__str__` returns the readable text that `print()` displays."
+              "label": "4",
+              "explanation": "That is `a.value`. Each gem keeps the number it was built with, and `b` was built with `9`."
             },
             {
               "id": "b",
-              "label": "__init__",
-              "explanation": "`__init__` runs when you first create the object, not when you print it."
+              "label": "13",
+              "explanation": "The two gems are separate. Nothing adds their values together."
             },
             {
               "id": "c",
-              "label": "__print__",
-              "explanation": "Python does not use `__print__`. It looks for `__str__`."
+              "label": "9",
+              "explanation": "Spot on! One blueprint can build many gems, and each one holds its own value."
             },
             {
               "id": "d",
-              "label": "__len__",
-              "explanation": "`__len__` controls what `len()` returns, not `print()`."
+              "label": "An error stops the program",
+              "explanation": "Building two gems from one blueprint is completely normal."
             }
           ],
-          "correctChoiceId": "a",
+          "correctChoiceId": "c",
           "hints": {
-            "tier1_nudge": "Look at the special name defined inside `class Hero:` in the code.",
-            "tier2_pattern": "Python converts an object to a string (`str`) whenever you pass it to `print()`.",
-            "tier3_walkthrough": "Tap Option A (`__str__`). Python calls `__str__` to get the text for `print()`."
+            "tier1_nudge": "Pip holds up both gems: 'They came from the same blueprint, but ask yourself whether they share one value or keep their own.'",
+            "tier2_pattern": "`Gem(4)` and `Gem(9)` each run the setup line separately, so each gem stores its own number. The riddle asks for `b`.",
+            "tier3_walkthrough": "Tap Option C (`9`): `b` was built with `9`, and it keeps that value whatever `a` holds."
           },
           "difficultyOverride": null,
           "isBonus": true,
           "bonusKitReward": {
-            "name": "Polywing's 64-Bit Wings (+1 Hint)",
-            "description": "Hidden treasure from Polygon Valley.",
+            "name": "Polywing's Valley Crest (+1 Hint)",
+            "description": "Hidden treasure from Polygon Valley!",
             "unlockId": "bonus-trial-64-01",
             "equipLayer": "tunic",
-            "equipKey": "violet"
+            "equipKey": "emerald"
           }
         },
         {
@@ -737,68 +737,6 @@
           ]
         },
         {
-          "id": "trial-64-01-04",
-          "trialType": "code",
-          "title": "Custom Printing with __str__",
-          "storyPrompt": "Normally, `print()` on a custom object shows a messy technical label. Adding `__str__(self)` inside a class lets you choose the exact friendly text that `print()` shows.",
-          "objective": "Add `__str__(self)` to `Dragon` so it returns `f\"{self.name} ({self.elem})\"`, then print `Dragon(\"Facet\", \"Glass\")`.",
-          "concepts": [
-            "classes_intro",
-            "world_scripting_3d"
-          ],
-          "shardReward": 185,
-          "unlockId": null,
-          "starterCode": {
-            "explorer": "class Dragon:\n    def __init__(self, name, elem):\n        self.name = name\n        self.elem = elem\n    def __str__(self):\n        return f\"{self.name} ({self.elem})\"\n",
-            "standard": "class Dragon:\n    def __init__(self, name, elem):\n        self.name = name\n        self.elem = elem\n",
-            "challenge": "# Challenge: write your solution from scratch\n"
-          },
-          "referenceSolution": "class Dragon:\n    def __init__(self, name, elem):\n        self.name = name\n        self.elem = elem\n    def __str__(self):\n        return f\"{self.name} ({self.elem})\"\nprint(Dragon(\"Facet\", \"Glass\"))\n",
-          "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = str(Dragon(\"Facet\", \"Glass\"))\n_exp = 'Facet (Glass)'\nassert isinstance(_val, str), f\"Expected str(Dragon('Facet', 'Glass')) to be a string, got {_val!r}\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in str(Dragon('Facet', 'Glass')) ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = str(Dragon(\"Pip\", \"Fire\"))\n_exp = 'Pip (Fire)'\nassert isinstance(_val, str), f\"Expected str(Dragon('Pip', 'Fire')) to be a string, got {_val!r}\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in str(Dragon('Pip', 'Fire')) ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'Facet (Glass)'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nassert \"{\" not in _val and \"}\" not in _val, f\"It looks like curly braces were kept literally in output ({_val!r})! Put the letter f right before the opening quote.\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
-          "hints": {
-            "tier1_nudge": "Add `def __str__(self):` inside `Dragon` and return an f-string combining `self.name` and `self.elem` in parentheses.",
-            "tier2_pattern": "    def __str__(self):\n        return f\"{<name_field>} ({<elem_field>})\"\nprint(Dragon(<name>, <elem>))",
-            "tier3_walkthrough": "Add `__str__` to `Dragon` and print it:\n    def __str__(self):\n        return f\"{self.name} ({self.elem})\"\nprint(Dragon(\"Facet\", \"Glass\"))"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "return",
-            "fstring"
-          ],
-          "introChoice": {
-            "title": "Custom Printing with __str__",
-            "prompt": "Normally, `print(my_object)` shows a confusing label like `<Dragon object at 0x...>`. Adding `def __str__(self):` tells Python the friendly text to show whenever you `print()` that object.",
-            "question": "What does `print(Dragon(\"Polywing\", \"Sky\"))` show?",
-            "codeSnippet": "class Dragon:\n    def __init__(self, name, elem):\n        self.name = name\n        self.elem = elem\n    def __str__(self):\n        return f\"{self.name} ({self.elem})\"\n\nprint(Dragon(\"Polywing\", \"Sky\"))",
-            "choices": [
-              {
-                "id": "a",
-                "label": "Polywing (Sky)",
-                "explanation": "Right! `print()` automatically runs `__str__(self)` and displays `Polywing (Sky)`."
-              },
-              {
-                "id": "b",
-                "label": "<Dragon object>",
-                "explanation": "Because `Dragon` has `__str__`, Python uses its returned text instead of the default label."
-              },
-              {
-                "id": "c",
-                "label": "Polywing Sky",
-                "explanation": "Look closely at the f-string in `__str__`: it puts parentheses around `{self.elem}`, giving `Polywing (Sky)`."
-              },
-              {
-                "id": "d",
-                "label": "Nothing, because you didn't call __str__()",
-                "explanation": "You never need to call `__str__()` yourself. `print()` runs it for you automatically."
-              }
-            ],
-            "correctChoiceId": "a"
-          }
-        },
-        {
           "id": "trial-64-01-05",
           "trialType": "code",
           "title": "Track a Hero With a 3D Camera",
@@ -863,32 +801,33 @@
           "id": "trial-64-07-04",
           "trialType": "code",
           "title": "Fire Facet's Glass Kiln (Boss)",
-          "storyPrompt": "Facet's kiln has to reach full heat and say so in plain words before Lord Null's lock will break. Build a kiln that heats up step by step and prints a friendly label of its own.",
-          "objective": "Create `class Kiln:` starting `self.heat` at `0`, with `stoke(self, amount)` adding `amount` to `self.heat`, and `__str__(self)` returning `f\"Kiln at {self.heat}\"`. Build `k`, stoke it by `30` and then `20`, and print `k`.",
+          "storyPrompt": "Facet's kiln has to reach full heat before Lord Null's lock will break. Build a kiln that remembers how hot it is and climbs higher every time you stoke it.",
+          "objective": "Create `class Kiln:` starting `self.heat` at `0`, with `stoke(self, amount)` adding `amount` to `self.heat`. Build `k`, stoke it by `30` and then `20`, and if `k.heat` is `50` or more, print `\"KILN READY!\"`.",
           "concepts": [
             "classes_intro",
+            "conditionals_if",
             "world_scripting_3d"
           ],
           "shardReward": 205,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += amount\n    def __str__(self):\n        return f\"Kiln at {???}\"\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nprint(k)\n",
+            "explorer": "class Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += ???\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nif k.heat >= 50:\n    \n",
             "standard": "",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += amount\n    def __str__(self):\n        return f\"Kiln at {self.heat}\"\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nprint(k)\n",
-          "testCode": "assert k.heat == 50, f'Expected k.heat to be 50, got {k.heat!r}'\nassert str(k) == 'Kiln at 50', f\"Expected str(k) to be 'Kiln at 50', got {str(k)!r}\"\n_k2 = Kiln()\n_k2.stoke(5)\nassert str(_k2) == 'Kiln at 5', 'The label should read whatever heat the kiln holds.'\nassert OUTPUT.strip() == 'Kiln at 50', f\"Expected 'Kiln at 50', got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "class Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += amount\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nif k.heat >= 50:\n    print(\"KILN READY!\")\n",
+          "testCode": "assert k.heat == 50, f'Expected k.heat to be 50, got {k.heat!r}'\n_k2 = Kiln()\n_k2.stoke(7)\nassert _k2.heat == 7, 'A fresh kiln starts cold and climbs by whatever it is stoked with.'\nassert OUTPUT.strip() == 'KILN READY!', f\"Expected 'KILN READY!', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip checks the dial and the label: 'One action adds heat onto the kiln, and `__str__` hands back the words `print()` should show.'",
-            "tier2_pattern": "class Kiln:\n    def __init__(self):\n        self.heat = <start>\n    def stoke(self, <amount>):\n        self.heat += <amount>\n    def __str__(self):\n        return f\"Kiln at {self.<name>}\"",
-            "tier3_walkthrough": "Write:\nclass Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += amount\n    def __str__(self):\n        return f\"Kiln at {self.heat}\"\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nprint(k)"
+            "tier1_nudge": "Pip watches the dial climb: 'Each stoke adds onto the heat the kiln already holds. Once it reaches full, say so.'",
+            "tier2_pattern": "class Kiln:\n    def __init__(self):\n        self.heat = <start>\n    def stoke(self, <amount>):\n        self.heat += <amount>\n\nif k.heat >= <full>:\n    print(\"<message>\")",
+            "tier3_walkthrough": "Write:\nclass Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += amount\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nif k.heat >= 50:\n    print(\"KILN READY!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "class",
             "self_attr",
             "aug_assign",
-            "fstring",
+            "if",
             "call:print"
           ]
         },
@@ -946,45 +885,43 @@
         {
           "id": "trial-64-01-r4",
           "trialType": "code",
-          "title": "Skill Rune: Gem Name Tag",
-          "storyPrompt": "Bram wants every gem in the valley to print a friendly label instead of a messy one. Add `__str__(self)` to `Gem` so `print()` shows its color and how much it is worth.",
-          "objective": "Add `__str__(self)` to `Gem` so it returns text like `Blue gem worth 12`, using `self.color` and `self.value`. Then print `Gem(gem_color, gem_value)`.",
+          "title": "Skill Rune: Tighten the Workshop Vice",
+          "storyPrompt": "The vice on Facet's bench holds a grip setting. Give it an action that tightens the grip by three every time it runs.",
+          "objective": "Create `class Vice:` whose `__init__(self, grip)` saves `self.grip`, with `tighten(self)` setting `self.grip` to `self.grip + 3`. Build `v` from `start`, call `v.tighten()` twice, then print `v.grip`.",
           "concepts": [
             "classes_intro",
-            "f_strings"
+            "world_scripting_3d"
           ],
           "shardReward": 70,
           "unlockId": null,
-          "skillRuneFor": "trial-64-01-04",
           "starterCode": {
-            "explorer": "class Gem:\n    def __init__(self, color, value):\n        self.color = color\n        self.value = value\n    def __str__(self):\n        return f\"{self.color} gem worth {self.???}\"\n\ngem_color = \"Blue\"\ngem_value = 12\nprint(Gem(gem_color, gem_value))\n",
-            "standard": "class Gem:\n    def __init__(self, color, value):\n        self.color = color\n        self.value = value\n\ngem_color = \"Blue\"\ngem_value = 12\n",
-            "challenge": ""
+            "explorer": "class Vice:\n    def __init__(self, grip):\n        self.grip = grip\n    def tighten(self):\n        self.grip = self.grip + ???\n\nstart = 1\nv = Vice(start)\nv.tighten()\nv.tighten()\nprint(v.grip)\n",
+            "standard": "# Define class Vice saving grip, with tighten(self) adding 3 each time\nstart = 1\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Gem:\n    def __init__(self, color, value):\n        self.color = color\n        self.value = value\n    def __str__(self):\n        return f\"{self.color} gem worth {self.value}\"\n\ngem_color = \"Blue\"\ngem_value = 12\nprint(Gem(gem_color, gem_value))\n",
-          "testCode": "_val = str(Gem(\"Red\", 5))\nassert \"{\" not in _val, \"Curly braces were printed! Put the letter f right before the opening quote.\"\nassert _val == \"Red gem worth 5\", f\"Expected str(Gem('Red', 5)) to be 'Red gem worth 5', got {_val!r}\"\n_exp_out = 'Blue gem worth 12'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "class Vice:\n    def __init__(self, grip):\n        self.grip = grip\n    def tighten(self):\n        self.grip = self.grip + 3\n\nstart = 1\nv = Vice(start)\nv.tighten()\nv.tighten()\nprint(v.grip)\n",
+          "testCode": "assert v.grip == 7, f'Expected v.grip to be 7, got {v.grip!r}'\n_v2 = Vice(0)\n_v2.tighten()\nassert _v2.grip == 3, 'One turn should add 3 to the grip.'\nassert OUTPUT.strip() == '7', f\"Expected '7', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Add `def __str__(self):` inside `Gem` and return an f-string that puts `self.color` and `self.value` into the label.",
-            "tier2_pattern": "    def __str__(self):\n        return f\"{<color_value>} gem worth {<worth_value>}\"\n\nprint(Gem(<color>, <worth>))",
-            "tier3_walkthrough": "Add inside `Gem`:\n    def __str__(self):\n        return f\"{self.color} gem worth {self.value}\"\nThen write:\nprint(Gem(gem_color, gem_value))"
+            "tier1_nudge": "Pip turns the handle twice: 'The action reads the grip the vice already holds and saves a tighter one back onto it.'",
+            "tier2_pattern": "    def tighten(self):\n        self.<name> = self.<name> + <amount>",
+            "tier3_walkthrough": "Write:\nclass Vice:\n    def __init__(self, grip):\n        self.grip = grip\n    def tighten(self):\n        self.grip = self.grip + 3\n\nv = Vice(start)\nv.tighten()\nv.tighten()\nprint(v.grip)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "class",
             "self_attr",
             "def",
-            "return",
-            "fstring"
+            "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "gem_color": "Green",
-                "gem_value": 40
+                "start": 10
               },
-              "expectOutput": "Green gem worth 40"
+              "expectOutput": "16"
             }
-          ]
+          ],
+          "skillRuneFor": "trial-64-07-01"
         },
         {
           "id": "trial-64-01-r5",
@@ -2817,6 +2754,38 @@
             "class",
             "def",
             "return",
+            "call:print"
+          ]
+        },
+        {
+          "id": "trial-64-01-04",
+          "trialType": "code",
+          "title": "Let a Shape Say Its Own Name",
+          "storyPrompt": "Printing one of your own objects normally shows a messy technical label. Python looks for an action named `__str__` and, if a class has one, prints whatever that action hands back. It is the same idea as the shared action names in this arena, except Python is the one doing the calling.",
+          "objective": "Add `__str__(self)` to `Shape` so it returns `f\"{self.name} ({self.sides} sides)\"`, then print `Shape(\"Cube\", 6)`.",
+          "concepts": [
+            "classes_intro",
+            "world_scripting_3d"
+          ],
+          "shardReward": 215,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "class Shape:\n    def __init__(self, name, sides):\n        self.name = name\n        self.sides = sides\n    def __str__(self):\n        return f\"{self.name} ({???} sides)\"\n\nprint(Shape(\"Cube\", 6))\n",
+            "standard": "class Shape:\n    def __init__(self, name, sides):\n        self.name = name\n        self.sides = sides\n",
+            "challenge": "# Challenge: write your solution from scratch\n"
+          },
+          "referenceSolution": "class Shape:\n    def __init__(self, name, sides):\n        self.name = name\n        self.sides = sides\n    def __str__(self):\n        return f\"{self.name} ({self.sides} sides)\"\n\nprint(Shape(\"Cube\", 6))\n",
+          "testCode": "assert str(Shape('Cube', 6)) == 'Cube (6 sides)', f\"Expected 'Cube (6 sides)', got {str(Shape('Cube', 6))!r}\"\nassert str(Shape('Prism', 5)) == 'Prism (5 sides)', 'The label should read whatever shape it is given.'\nassert OUTPUT.strip() == 'Cube (6 sides)', f\"Expected 'Cube (6 sides)', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip prints a shape and gets a mess: 'Give the class an action named `__str__` that hands back the words you want, and Python will use it.'",
+            "tier2_pattern": "    def __str__(self):\n        return f\"{self.<name_part>} ({self.<sides_part>} sides)\"",
+            "tier3_walkthrough": "Add inside `Shape`:\n    def __str__(self):\n        return f\"{self.name} ({self.sides} sides)\"\nThen write:\nprint(Shape(\"Cube\", 6))"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "class",
+            "self_attr",
+            "fstring",
             "call:print"
           ]
         },

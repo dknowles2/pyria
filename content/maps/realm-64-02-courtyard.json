@@ -192,11 +192,11 @@
     {"id": "bonus-realm-64-02-courtyard", "type": "bonus_trial", "x": 22, "y": 43, "label": "Secret Rune: Vertex's super() Riddle", "refId": "trial-64-02-bonus", "spriteKey": "torch", "requiredTrialId": "trial-64-02-01"},
     {"id": "egg-realm-64-02-courtyard-a", "type": "easter_egg", "x": 15, "y": 8, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Stonelight Courtyard Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Stonelight Courtyard?!'", "shardReward": 20},
     {"id": "egg-realm-64-02-courtyard-b", "type": "easter_egg", "x": 48, "y": 42, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Stonelight Courtyard Bit!", "message": "Pip dances around a crystal humming with Stone magic!", "shardReward": 20},
-    {"id": "rune-64-02-r1", "type": "skill_rune", "x": 12, "y": 29, "label": "Skill Rune: Player Can't Jump", "refId": "trial-64-02-r1", "spriteKey": "statue", "requiredTrialId": "trial-64-02-02"},
-    {"id": "rune-64-02-r2", "type": "skill_rune", "x": 15, "y": 18, "label": "Skill Rune: Triple-Light Prism", "refId": "trial-64-02-r2", "spriteKey": "statue", "requiredTrialId": "trial-64-02-03"},
-    {"id": "rune-64-02-r3", "type": "skill_rune", "x": 35, "y": 18, "label": "Skill Rune: Smoke or Fire", "refId": "trial-64-02-r3", "spriteKey": "statue", "requiredTrialId": "trial-64-02-03b"},
-    {"id": "rune-64-02-r4", "type": "skill_rune", "x": 39, "y": 26, "label": "Skill Rune: Hero on the Wall", "refId": "trial-64-02-r4", "spriteKey": "statue", "requiredTrialId": "trial-64-02-04"},
-    {"id": "rune-64-02-r5", "type": "skill_rune", "x": 50, "y": 30, "label": "Skill Rune: Gem With a Price", "refId": "trial-64-02-r5", "spriteKey": "statue", "requiredTrialId": "trial-64-02-04b"},
-    {"id": "rune-64-02-r6", "type": "skill_rune", "x": 55, "y": 29, "label": "Skill Rune: Bolt and Coil Boost", "refId": "trial-64-02-r6", "spriteKey": "statue", "requiredTrialId": "trial-64-02-05"}
+    {"id": "rune-64-02-r1", "type": "skill_rune", "x": 7, "y": 27, "label": "Skill Rune: Player Can't Jump", "refId": "trial-64-02-r1", "spriteKey": "statue", "requiredTrialId": "trial-64-02-02"},
+    {"id": "rune-64-02-r2", "type": "skill_rune", "x": 14, "y": 20, "label": "Skill Rune: Triple-Light Prism", "refId": "trial-64-02-r2", "spriteKey": "statue", "requiredTrialId": "trial-64-02-03"},
+    {"id": "rune-64-02-r3", "type": "skill_rune", "x": 30, "y": 20, "label": "Skill Rune: Smoke or Fire", "refId": "trial-64-02-r3", "spriteKey": "statue", "requiredTrialId": "trial-64-02-03b"},
+    {"id": "rune-64-02-r4", "type": "skill_rune", "x": 38, "y": 28, "label": "Skill Rune: Hero on the Wall", "refId": "trial-64-02-r4", "spriteKey": "statue", "requiredTrialId": "trial-64-02-04"},
+    {"id": "rune-64-02-r5", "type": "skill_rune", "x": 48, "y": 31, "label": "Skill Rune: Gem With a Price", "refId": "trial-64-02-r5", "spriteKey": "statue", "requiredTrialId": "trial-64-02-04b"},
+    {"id": "rune-64-02-r6", "type": "skill_rune", "x": 53, "y": 30, "label": "Skill Rune: Bolt and Coil Boost", "refId": "trial-64-02-r6", "spriteKey": "statue", "requiredTrialId": "trial-64-02-05"}
   ]
 }

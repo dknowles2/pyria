@@ -187,14 +187,14 @@
     {"id": "chest-realm-64-01-valley-4", "type": "chest", "x": 28, "y": 21, "label": "Polygon Valley Chest #4", "refId": null, "spriteKey": "chest_closed", "shardReward": 40, "requiredTrialId": "trial-64-01-01c"},
     {"id": "chest-realm-64-01-valley-5", "type": "chest", "x": 5, "y": 28, "label": "Polygon Valley Chest #5", "refId": null, "spriteKey": "chest_closed", "shardReward": 45, "requiredTrialId": "trial-64-01-02"},
     {"id": "chest-realm-64-01-valley-6", "type": "chest", "x": 6, "y": 5, "label": "Polygon Valley Chest #6", "refId": null, "spriteKey": "chest_closed", "shardReward": 50, "requiredTrialId": "trial-64-01-03"},
-    {"id": "bonus-realm-64-01-valley", "type": "bonus_trial", "x": 21, "y": 43, "label": "Secret Rune: Polywing's __str__ Riddle", "refId": "trial-64-01-bonus", "spriteKey": "torch", "requiredTrialId": "trial-64-01-01"},
+    {"id": "bonus-realm-64-01-valley", "type": "bonus_trial", "x": 21, "y": 43, "label": "Secret Rune: Polywing's Blueprint Riddle", "refId": "trial-64-01-bonus", "spriteKey": "torch", "requiredTrialId": "trial-64-01-01"},
     {"id": "egg-realm-64-01-valley-a", "type": "easter_egg", "x": 34, "y": 43, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Polygon Valley Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Polygon Valley?!'", "shardReward": 20},
     {"id": "egg-realm-64-01-valley-b", "type": "easter_egg", "x": 27, "y": 5, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Polygon Valley Bit!", "message": "Pip dances around a crystal humming with Sky magic!", "shardReward": 20},
-    {"id": "rune-64-01-r1", "type": "skill_rune", "x": 22, "y": 37, "label": "Skill Rune: Floating Prism", "refId": "trial-64-01-r1", "spriteKey": "statue", "requiredTrialId": "trial-64-01-01"},
-    {"id": "rune-64-01-r2", "type": "skill_rune", "x": 20, "y": 22, "label": "Skill Rune: The Stuck Watchtower", "refId": "trial-64-01-r2", "spriteKey": "statue", "requiredTrialId": "trial-64-01-02"},
-    {"id": "rune-64-01-r3", "type": "skill_rune", "x": 11, "y": 18, "label": "Skill Rune: Star Map Label", "refId": "trial-64-01-r3", "spriteKey": "statue", "requiredTrialId": "trial-64-01-03"},
-    {"id": "rune-64-01-r7", "type": "skill_rune", "x": 53, "y": 36, "label": "Skill Rune: Build a Valley Tree", "refId": "trial-64-01-r7", "spriteKey": "statue", "requiredTrialId": "trial-64-01-01b"},
-    {"id": "rune-64-01-r8", "type": "skill_rune", "x": 44, "y": 22, "label": "Skill Rune: Name a Valley Gate", "refId": "trial-64-01-r8", "spriteKey": "statue", "requiredTrialId": "trial-64-01-01c"},
-    {"id": "rune-64-01-r9", "type": "skill_rune", "x": 44, "y": 26, "label": "Skill Rune: Stamp a Stone Marker", "refId": "trial-64-01-r9", "spriteKey": "statue", "requiredTrialId": "trial-64-01-01c"}
+    {"id": "rune-64-01-r1", "type": "skill_rune", "x": 24, "y": 36, "label": "Skill Rune: Floating Prism", "refId": "trial-64-01-r1", "spriteKey": "statue", "requiredTrialId": "trial-64-01-01"},
+    {"id": "rune-64-01-r2", "type": "skill_rune", "x": 18, "y": 21, "label": "Skill Rune: The Stuck Watchtower", "refId": "trial-64-01-r2", "spriteKey": "statue", "requiredTrialId": "trial-64-01-02"},
+    {"id": "rune-64-01-r3", "type": "skill_rune", "x": 6, "y": 16, "label": "Skill Rune: Star Map Label", "refId": "trial-64-01-r3", "spriteKey": "statue", "requiredTrialId": "trial-64-01-03"},
+    {"id": "rune-64-01-r7", "type": "skill_rune", "x": 48, "y": 34, "label": "Skill Rune: Build a Valley Tree", "refId": "trial-64-01-r7", "spriteKey": "statue", "requiredTrialId": "trial-64-01-01b"},
+    {"id": "rune-64-01-r8", "type": "skill_rune", "x": 42, "y": 21, "label": "Skill Rune: Name a Valley Gate", "refId": "trial-64-01-r8", "spriteKey": "statue", "requiredTrialId": "trial-64-01-01c"},
+    {"id": "rune-64-01-r9", "type": "skill_rune", "x": 42, "y": 27, "label": "Skill Rune: Stamp a Stone Marker", "refId": "trial-64-01-r9", "spriteKey": "statue", "requiredTrialId": "trial-64-01-01c"}
   ]
 }

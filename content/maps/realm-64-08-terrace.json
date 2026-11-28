@@ -190,11 +190,11 @@
     {"id": "bonus-realm-64-08-terrace", "type": "bonus_trial", "x": 48, "y": 42, "label": "Secret Rune: Cluster's Row Riddle", "refId": "trial-64-08-bonus", "spriteKey": "torch", "requiredTrialId": "trial-64-08-01"},
     {"id": "egg-realm-64-08-terrace-a", "type": "easter_egg", "x": 6, "y": 31, "label": "Glitch Plaque", "refId": null, "spriteKey": "statue", "title": "Null's Beacon Terrace Memo", "message": "Lord Null scribbled: 'How did the Code-Tamer get past Beacon Terrace?!'", "shardReward": 20},
     {"id": "egg-realm-64-08-terrace-b", "type": "easter_egg", "x": 57, "y": 24, "label": "Glowing Bit Crystal", "refId": null, "spriteKey": "torch", "title": "Hidden Beacon Terrace Bit!", "message": "Pip dances around a crystal humming with Signal magic!", "shardReward": 20},
-    {"id": "rune-64-08-r1", "type": "skill_rune", "x": 47, "y": 36, "label": "Skill Rune: Read the Third Pod", "refId": "trial-64-08-r1", "spriteKey": "statue", "requiredTrialId": "trial-64-08-01"},
-    {"id": "rune-64-08-r2", "type": "skill_rune", "x": 26, "y": 34, "label": "Skill Rune: The Pod Tally Crashes", "refId": "trial-64-08-r2", "spriteKey": "statue", "requiredTrialId": "trial-64-08-02"},
-    {"id": "rune-64-08-r3", "type": "skill_rune", "x": 16, "y": 34, "label": "Skill Rune: Total the Pod Line", "refId": "trial-64-08-r3", "spriteKey": "statue", "requiredTrialId": "trial-64-08-03"},
-    {"id": "rune-64-08-r4", "type": "skill_rune", "x": 13, "y": 31, "label": "Skill Rune: Count the Hot Pods", "refId": "trial-64-08-r4", "spriteKey": "statue", "requiredTrialId": "trial-64-08-04"},
-    {"id": "rune-64-08-r5", "type": "skill_rune", "x": 17, "y": 22, "label": "Skill Rune: Tag a Signal Pod", "refId": "trial-64-08-r5", "spriteKey": "statue", "requiredTrialId": "trial-64-08-05"},
-    {"id": "rune-64-08-r6", "type": "skill_rune", "x": 9, "y": 31, "label": "Skill Rune: Find the Strongest Pod", "refId": "trial-64-08-r6", "spriteKey": "statue", "requiredTrialId": "trial-64-08-04"}
+    {"id": "rune-64-08-r1", "type": "skill_rune", "x": 45, "y": 35, "label": "Skill Rune: Read the Third Pod", "refId": "trial-64-08-r1", "spriteKey": "statue", "requiredTrialId": "trial-64-08-01"},
+    {"id": "rune-64-08-r2", "type": "skill_rune", "x": 24, "y": 33, "label": "Skill Rune: The Pod Tally Crashes", "refId": "trial-64-08-r2", "spriteKey": "statue", "requiredTrialId": "trial-64-08-02"},
+    {"id": "rune-64-08-r3", "type": "skill_rune", "x": 11, "y": 36, "label": "Skill Rune: Total the Pod Line", "refId": "trial-64-08-r3", "spriteKey": "statue", "requiredTrialId": "trial-64-08-03"},
+    {"id": "rune-64-08-r4", "type": "skill_rune", "x": 11, "y": 32, "label": "Skill Rune: Count the Hot Pods", "refId": "trial-64-08-r4", "spriteKey": "statue", "requiredTrialId": "trial-64-08-04"},
+    {"id": "rune-64-08-r5", "type": "skill_rune", "x": 12, "y": 24, "label": "Skill Rune: Tag a Signal Pod", "refId": "trial-64-08-r5", "spriteKey": "statue", "requiredTrialId": "trial-64-08-05"},
+    {"id": "rune-64-08-r6", "type": "skill_rune", "x": 14, "y": 29, "label": "Skill Rune: Find the Strongest Pod", "refId": "trial-64-08-r6", "spriteKey": "statue", "requiredTrialId": "trial-64-08-04"}
   ]
 }
