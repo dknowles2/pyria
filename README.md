@@ -11,22 +11,22 @@
 | **1. 8-Bit Era (NES 2D)** — *Whispering Meadow* | **2. 16-Bit Era (SNES 2D)** — *Coral Shallows* |
 | :---: | :---: |
 | ![8-Bit NES Gameplay](assets/screenshots/gameplay-8bit.png) | ![16-Bit SNES Gameplay](assets/screenshots/gameplay-16bit.png) |
-| **3. 32-Bit Era (PS1 / GBA Isometric 2.5D)** — *Blockstone Highlands* | **4. 64-Bit Era (Nintendo 64 Gouraud 3D)** — *Polygon Valley* |
+| **3. 32-Bit Era (PS1 / GBA Isometric 2.5D)** — *Blockstone Highlands* | **4. 64-Bit Era (Nintendo 64 Textured 3D)** — *Polygon Valley* |
 | ![32-Bit Isometric 2.5D Gameplay](assets/screenshots/gameplay-32bit-iso.png) | ![64-Bit Nintendo 64 3D Gameplay](assets/screenshots/gameplay-64bit-n64.png) |
 
 ---
 
-## The 4 Playable Eras & 36 Realms (`311 Trials`)
+## The 4 Playable Eras & 36 Realms (`300+ Trials`)
 
 Every single Realm follows a **slow-growth scaffolded cadence** so new concepts never feel like a cliff:
 1. **Multiple Choice (`Predict & Choose`)** — Read real Python and predict the output or spot valid syntax first.
 2. **Fix the Bug (`🐛`)** — Repair one targeted sabotage from Lord Null (missing quotes, colons `:`, 4-space indentation, `=` vs `==`, etc.).
-3. **Guided Coding Trials (4 steps)** — Build up gradually from Explorer/Standard/Challenge starters to the **Realm Boss Trial** with pre-boss and post-boss **Cutscenes**.
+3. **Guided Coding Trials** — Build up gradually from Explorer/Standard/Challenge starters to the **Realm Boss Trial** with pre-boss and post-boss **Cutscenes**.
 4. **Hidden Bonus Trial & 2 Easter Eggs** — Explore off the main path to unlock free Personal Kit gear and earn **+1 Bonus Hint** (unlocking Pip's Tier 4 Secret Solution Guide).
 
 ---
 
-### Era 1: The 8-Bit Era — *The Flatlands of Pixels* (NES · 8 Realms · 83 Trials)
+### Era 1: The 8-Bit Era — *The Flatlands of Pixels* (NES · 8 Realms)
 *Early Realms 1–3 use friendly `say()` and `shout()` training spells before graduating to real `print()` in Realm 4. Rescuing all 8 Dragons restores all 8 Bits and upgrades Pyria to 16-Bit SNES!*
 
 | # | Realm | Dragon Guardian | Python Focus | Mini World Upgrade |
@@ -44,7 +44,7 @@ Every single Realm follows a **slow-growth scaffolded cadence** so new concepts 
 
 ---
 
-### Era 2: The 16-Bit Era — *The Sunken Isles & Beyond* (SNES · 4 Acts · 16 Realms · 128 Trials)
+### Era 2: The 16-Bit Era — *The Sunken Isles & Beyond* (SNES · 4 Acts · 16 Realms)
 *Organized into 4 themed Acts of 4 Realms each, with lush 16-bit SNES pixel art and multi-voice synth music:*
 
 | Act | Realms (1–16) | Dragons | Python Focus |
@@ -56,8 +56,8 @@ Every single Realm follows a **slow-growth scaffolded cadence** so new concepts 
 
 ---
 
-### Era 3: The 32-Bit Era — *The Isometric Frontier* (PS1 / GBA 2.5D · 6 Realms · 52 Trials)
-*Pyria tilts into an **Isometric 2.5D Diorama** with elevated terrain terraces (`elevation` heightmaps), extruded 3D stone blocks, and crystalline 32-bit synth music:*
+### Era 3: The 32-Bit Era — *The Isometric Frontier* (PS1 / GBA 2.5D · 6 Realms)
+*Pyria tilts into an **Isometric 2.5D Diorama** with sculpted 3D avatars, elevated terrain terraces (`elevation` heightmaps), an angled 32-bit isometric minimap, and crystalline 32-bit synth music:*
 
 | # | Realm | Dragon Guardian | Python Focus |
 | :-: | :--- | :--- | :--- |
@@ -74,8 +74,8 @@ Every single Realm follows a **slow-growth scaffolded cadence** so new concepts 
 
 ---
 
-### Era 4: The 64-Bit Era — *The Nintendo 64 Realm of Polygons* (N64 3D · 6 Realms · 48 Trials)
-*Pyria bursts into chunky **Nintendo 64 Gouraud-shaded perspective 3D** with a 3rd-person follow camera, cobalt skies, distant low-poly mountains, distance fog, and N64 orchestral synth music:*
+### Era 4: The 64-Bit Era — *The Nintendo 64 Realm of Polygons* (N64 3D · 6 Realms)
+*Pyria bursts into **WebGL Nintendo 64 textured 3D** with sculpted 3D characters, 3D N64 HUD portraits, an N64 3D elevation-relief radar minimap, a 3rd-person follow camera, distance fog, and N64 orchestral synth music:*
 
 | # | Realm | Dragon Guardian | Python Focus |
 | :-: | :--- | :--- | :--- |
@@ -109,7 +109,7 @@ Pyria's long-term visual ladder spans 7 eras of video game history (see [docs/ga
 - **Bram's Tinkerer Workshop**: Earn **Byte Shards** from Trials and chests, then forge gear by writing Python (`wear_hat("explorer")`, `set_tunic_color("crimson")`, `equip_boots("swift")`, `add_charisma(1)`). Features a **live shard budget bar** and inline over-budget line highlighting right inside the editor.
 - **Pip's 3-Tier (+ Secret Tier 4) Help System**: Every Trial includes progressive hints plus warm, plain-English Python error translations.
 - **iPad & Touch Ready**: Installable Home Screen PWA with a 360° analog virtual thumbstick and touch-friendly action buttons.
-- **Instant Guest Play, Kid-Friendly Hero Codes & Dual-Mode Parent Console**: Players can start playing immediately in guest mode (`localStorage`) with zero sign-up. Kids can upgrade to cloud saves with a memorable **Hero Code** (e.g. `EMBER-DRAGON-4821`)—never needing a parent Google login on their device—while parents sign in with Google at `/console` to monitor real-time progress, tune per-hero difficulty/hints, override trials, and rotate codes. Locally, `/builder` retains full Story/Trial authoring and client-side Pyodide solution testing.
+- **Instant Guest Play, Kid-Friendly Hero Codes & Dual-Mode Parent Console**: Players can start playing immediately in guest mode (`localStorage`) with zero sign-up. Kids can upgrade to cloud saves with a memorable **Hero Code** (e.g. `EMBER-DRAGON-4821`) or **Scan-to-Play QR code**—never needing a parent login on their device—while parents sign in with Google or a passwordless Email Magic Link at `/console` to monitor real-time progress, opt into weekly progress digest emails, tune per-hero difficulty/hints, override trials, and rotate codes. Locally, `/builder` retains full Story/Trial authoring, Trial Calibration analytics, and client-side Pyodide solution testing.
 
 ![Pyria Parent & Builder Console](assets/screenshots/builder-console.png)
 
@@ -123,7 +123,7 @@ Pyria's long-term visual ladder spans 7 eras of video game history (see [docs/ga
 pyria/
 ├── docs/              # Game design blueprint & 7-Era architecture docs
 ├── content/           # Data-driven JSON curriculum, economy & tilemaps
-│   ├── game.json              # Metadata, NPCs, 4-era eraOrder & 33-concept progression
+│   ├── game.json              # Metadata, NPCs, 4-era eraOrder & concept progression
 │   ├── catalog.json           # Python character creation & Byte Shard unlockables
 │   ├── schema.json            # JSON Schema + Python OUTPUT test harness convention
 │   ├── eras/                  # era-01-8bit (8R), era-02-16bit (16R), era-03-32bit (6R), era-04-64bit (6R)
@@ -134,8 +134,11 @@ pyria/
 │   ├── sprites/               # Modular 8-bit/16-bit Hero + Pip generator & preview.html
 │   ├── tilesets/              # 8-bit/16-bit tilesets + NPC/Dragon sheets
 │   └── world/                 # Interactive walkable world previewer & 8-bit/16-bit comparison
-├── server/            # Zero-dependency Python 3 + SQLite backend (local dev & elzar deploy)
-└── web/               # Playable browser RPG (HTML5 Canvas + 2.5D/3D Renderers + Pyodide) & /builder
+├── scripts/           # Asset bundling, content/text/parse validators & calibration reports
+├── server/            # Zero-dependency Python 3 + SQLite backend (local dev & authoring)
+├── site/              # Self-contained marketing & parent-info website (https://pyria.dev)
+├── web/               # Playable browser RPG (2D/2.5D/WebGL 3D Renderers + Pyodide) & /builder
+└── worker/            # Production Cloudflare Worker + D1 backend (auth, saves, Parent Console)
 ```
 
 ---
@@ -185,7 +188,7 @@ Pushing to `main` automatically runs tests, bundles static assets, and deploys v
 Pyria tracks privacy-safe per-trial telemetry (`difficultyMode`, `isPractice`, normalized `errorType`, and elapsed `durationMs`) and rolls up daily aggregates into `trial_stats_daily` so calibration history survives attempt pruning.
 
 - **Trial Calibration Dashboard** (`/builder` locally, and Admin `/console` in Cloudflare production; strictly hidden for non-admin parents):
-  - Displays KPIs (Trials with Data, 🔴 Too Hard, 🟡 Too Easy, 🟣 Possible Bug, Overall Median Attempts, Total Overrides) and a sortable table across all 311 trials.
+  - Displays KPIs (Trials with Data, 🔴 Too Hard, 🟡 Too Easy, 🟣 Possible Bug, Overall Median Attempts, Total Overrides) and a sortable table across every trial.
   - Filter by **Era**, **Realm**, **Trial Type**, **Difficulty** (`explorer` / `standard` / `challenge`), **Time Window** (`7d` / `30d` / `90d` / `all`), optional **Since** date (`YYYY-MM-DD`), **Flag status**, and **Include Practice Replays**, or click **Export CSV** (`format=csv`).
   - Click any trial row to open the **Drill-Down Modal** showing hint-tier breakdown (`tier0`–`tier3`), top failure error types / wrong multiple-choice options, daily trend with a **Before vs. After** cutoff date check, and (in local `/builder`) a direct **Edit Trial** jump into **Story & Trials**.
 - **CLI Calibration Report** (`scripts/calibration_report.py`):
@@ -202,8 +205,18 @@ Pyria tracks privacy-safe per-trial telemetry (`difficultyMode`, `isPractice`, n
 
 ### 4. Run Tests
 ```bash
-python3 -m unittest discover -s server -v
-node --test web/js/pyRunner.test.mjs
+npm run test:all        # Full verification pipeline (assets, typecheck, worker, web, content, parse, text, python)
+```
+
+Or run individual suites:
+```bash
+npm run test:content    # Validate content JSON schemas, AST constructs & curriculum rules
+npm run test:parse      # Parse-check every browser JS module
+npm run test:text       # Check player-facing text for kid-friendly plain English
+npm run test:web        # Web client & build script unit tests
+npm run typecheck       # TypeScript check for worker/
+npm test                # Cloudflare Worker + D1 Vitest suite
+npm run test:python     # Local Python server unit tests
 ```
 
 ---

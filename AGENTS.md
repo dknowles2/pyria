@@ -30,18 +30,18 @@ Pyria is primarily for **kids around 10 years old**. All player-facing text—in
 - A realm's boss is `realm.cutscenes.bossTrialId`. Never infer it from a trial id's suffix.
 - Shard rewards rise across a realm, the boss tops its realm, boss rewards never fall as realms advance, and lettered drill trials (`-04b`) stay near the era's floor.
 
-## Keep the Main Website (`site/`) Accurate
+## Keep `README.md`, the Main Website (`site/`), and Screenshots Accurate
 
-**Before finishing any user-facing change, check whether `site/` needs to be updated so `https://pyria.dev` stays accurate.**
+**Before finishing any user-facing or visual change, check whether `README.md`, `site/`, and the screenshots in `assets/screenshots/` and `site/assets/` need to be updated so the repo README and `https://pyria.dev` stay accurate.** Follow all detailed rules in `.agents/rules/docs-and-screenshots.md`.
 
-Review `site/index.html`, `site/main.js`, `site/README.md` (and root `README.md` when applicable) whenever a change affects any of the following:
+Review `README.md`, `site/index.html`, `site/main.js`, and `site/README.md` whenever a change affects any of the following:
 
-1. **Curriculum & Counts**: Number of playable eras, realms, dragon guardians, or trials; Python concepts taught in each era; or the challenge cadence (multiple-choice intros, fix-the-bug, guided coding trials, boss trials, bonus secrets).
+1. **Curriculum & Counts**: Number of playable eras, realms, and dragon guardians (kept exact); major trial milestones (kept rounded like `300+` rather than exact trial/concept counts); Python concepts taught in each era; or the challenge cadence (multiple-choice intros, fix-the-bug, guided coding trials, boss trials, bonus secrets).
 2. **Core Gameplay & UX**: Hero Forge & onboarding calibration, character renaming, Bram's Tinkerer Workshop (gear, consumables, recipes, review challenges), Pip's hint tiers / worked examples / error translations, overworld navigation (thumbstick, auto-path, fast travel), or audio/visual upgrades.
-3. **Accounts, Linking & Parent Console**: Guest Mode, Hero Codes, QR linking / Scan-to-Play, Parent Console sign-in methods (Google OAuth, Email Magic Links), weekly progress digest emails, live realm tracking, or per-hero difficulty/hint controls.
+3. **Accounts, Linking & Parent Console**: Guest Mode, Hero Codes, QR linking / Scan-to-Play, Parent Console sign-in methods (Google OAuth, Email Magic Links), weekly progress digest emails, live realm tracking, Trial Calibration, or per-hero difficulty/hint controls.
 4. **Child Safety, Privacy & Compliance FAQ**: Any change affecting what data is stored, how parents review or delete data, Pyodide sandbox isolation/CSP, telemetry/analytics scope, or COPPA/privacy guarantees must be reflected accurately in the Child Safety section and FAQ.
-5. **Visuals & Screenshots**: Major visual overhauls to an era, sprites, or the Parent Console may require refreshing screenshots in `site/assets/` and `assets/screenshots/`.
-6. **Site Deployment & Headers**: Changes to `wrangler.site.jsonc`, `site/_headers`, or hosting/routing behavior must stay in sync with `site/README.md`.
+5. **Visuals & Screenshots**: Any visual change to an era's renderer, tilesets, sprites, 3D avatars, HUD, minimap, or the Parent/Builder Console requires recapturing the affected `1024×608` screenshot(s) (`gameplay-8bit.png`, `gameplay-16bit.png`, `gameplay-32bit-iso.png`, `gameplay-64bit-n64.png`, `builder-console.png`) and copying them identically to **both** `assets/screenshots/` and `site/assets/`. If modular hero/Pip sprites change, also sync `assets/sprites/hero_showcase.png` to `site/assets/hero_showcase.png`.
+6. **Site Deployment, Headers & Repo Layout**: Changes to `wrangler.site.jsonc`, `site/_headers`, hosting/routing behavior, top-level directories, or test scripts must stay in sync with `site/README.md` and `README.md`.
 
 ### `site/` Constraints
 
