@@ -1315,7 +1315,7 @@
           "id": "trial-32-01-r5",
           "trialType": "code",
           "title": "Skill Rune: Find the Lowest Landing",
-          "storyPrompt": "Terracrest needs a low, soft spot to land. Use `enumerate()` to check each height in `drops`, and remember the lowest one and where it is.",
+          "storyPrompt": "Tally needs a low, soft spot to land. Use `enumerate()` to check each height in `drops`, and remember the lowest one and where it is.",
           "objective": "Loop over `drops` with `enumerate()`, splitting each pair into `idx` and `h`. If `h` is less than `low_h`, update `low_h` to `h` and `low_idx` to `idx`. After the loop, print `low_idx`.",
           "concepts": [
             "tuples",
@@ -3177,8 +3177,8 @@
         {
           "id": "trial-32-03-r8",
           "trialType": "fix_bug",
-          "title": "Skill Rune: The Gem Tally Counts Twice",
-          "storyPrompt": "The gem tally says three gems, but two of them are the same ruby. It is counting the whole pile instead of counting each kind once.",
+          "title": "Skill Rune: The Gem Counter Counts Twice",
+          "storyPrompt": "The gem counter says three gems, but two of them are the same ruby. It is counting the whole pile instead of counting each kind once.",
           "objective": "Fix the count so it prints how many different kinds of gem are in `gems`.",
           "concepts": [
             "sets"
@@ -3475,7 +3475,7 @@
           "id": "trial-32-03-05",
           "trialType": "code",
           "title": "Read a Deeper Room Map",
-          "storyPrompt": "Lumina's cave map `rooms` stores each room's details in an inner dictionary. Check where the `\"hall\"` leads next!",
+          "storyPrompt": "Chronis's room map `rooms` stores each room's details in an inner dictionary. Check where the `\"hall\"` leads next!",
           "objective": "Create the variable `dest` by reading `\"next\"` inside `rooms[\"hall\"]`, then print `dest`.",
           "concepts": [
             "dictionaries_nested"
@@ -3705,7 +3705,7 @@
           "id": "trial-32-03-r6",
           "trialType": "code",
           "title": "Skill Rune: Which Way Out?",
-          "storyPrompt": "Lumina's tunnel map `tunnels` stores where each tunnel leads. Pip is stuck in the nest and needs to know the way out.",
+          "storyPrompt": "Chronis keeps an old tunnel map `tunnels` filed in the archives, storing where each tunnel leads. Pip is stuck in the nest and needs to know the way out.",
           "objective": "Create the variable `way_out` by reading `\"exit\"` inside `tunnels[\"nest\"]`, then print `way_out`.",
           "concepts": [
             "dictionaries_nested"
@@ -4430,7 +4430,7 @@
           "id": "trial-32-03-r1",
           "trialType": "fix_bug",
           "title": "Skill Rune: The Lake Map Typo",
-          "storyPrompt": "Lumina's map of the glowing lake crashes with a `KeyError`. Someone misspelled the outer key, so Python cannot find that part of the map.",
+          "storyPrompt": "Scribe's filed map of the glowing lake crashes with a `KeyError`. Someone misspelled the outer key, so Python cannot find that part of the map.",
           "objective": "Fix the nested dictionary lookup so it prints `blue`.",
           "concepts": [
             "dictionaries_nested"
@@ -4577,7 +4577,7 @@
           "id": "trial-32-05-r6",
           "trialType": "code",
           "title": "Skill Rune: Read Out Every Wing",
-          "storyPrompt": "Chronis wants a list of every archive wing and how many scrolls it holds. `.items()` hands you each wing's name and its inner dictionary together.",
+          "storyPrompt": "Scribe wants a list of every archive wing and how many scrolls it holds. `.items()` hands you each wing's name and its inner dictionary together.",
           "objective": "Loop over `wings` with `.items()`, splitting each pair into `wing` and `info`, and print `wing` and `info[\"scrolls\"]` on each turn.",
           "concepts": [
             "dictionaries_nested",
