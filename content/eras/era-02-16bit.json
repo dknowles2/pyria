@@ -10760,7 +10760,7 @@
         {
           "id": "trial-16-15-02",
           "trialType": "fix_bug",
-          "title": "The Shield Helper Hands Back Nothing",
+          "title": "The Shield Helper Returns Nothing",
           "storyPrompt": "The shield report prints `None` instead of a number. The helper figures out the answer but never hands it back, so the line that called it receives nothing.",
           "objective": "Fix `volts` so it returns its answer, and the program prints `40`.",
           "concepts": [

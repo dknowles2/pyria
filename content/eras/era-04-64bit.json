@@ -2149,7 +2149,7 @@
         {
           "id": "trial-64-09-r2",
           "trialType": "fix_bug",
-          "title": "Skill Rune: The Holder Hands Back the Wrong Thing",
+          "title": "Skill Rune: The Holder Returns the Wrong Thing",
           "storyPrompt": "The bay's hook reports a messy label instead of a weight. Its action gives back the whole crate rather than the number stored on it.",
           "objective": "Fix `load` so it gives back the crate's weight and prints `25`.",
           "concepts": [
@@ -3153,7 +3153,7 @@
         {
           "id": "trial-64-11-04",
           "trialType": "code",
-          "title": "Hand Back the Winner",
+          "title": "Return the Winner",
           "storyPrompt": "An action can give back a whole object, not just a yes or no. Have the ox give back whichever of the two pulls harder, so the court knows who leads the team.",
           "objective": "Create `class Ox:` saving `self.name` and `self.pull`, with `beats(self, other)` returning whichever ox has the greater `pull`, preferring `self` when they tie. Build `big = Ox(\"Bruk\", 9)` and `small = Ox(\"Tol\", 4)`, then print `big.beats(small).name`.",
           "concepts": [
@@ -3442,7 +3442,7 @@
         {
           "id": "trial-64-11-r4",
           "trialType": "code",
-          "title": "Skill Rune: Hand Back the Louder Bell",
+          "title": "Skill Rune: Return the Louder Bell",
           "storyPrompt": "An action can give back a whole object. Have the bell give back whichever of two rings louder, then read its name.",
           "objective": "Create `class Bell:` saving `self.name` and `self.loud`, with `louder(self, other)` returning whichever bell has the greater `loud` (preferring `self` on a tie). Print `big.louder(small).name`.",
           "concepts": [

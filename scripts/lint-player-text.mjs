@@ -39,6 +39,20 @@ const PURPLE = [
   'sea-lanes', 'shimmering', 'gleaming', 'woven from', 'Cistern Gate',
   'silent rune cage',
 ];
+// British spellings and stiff/mannered pet phrases that slipped into prose.
+// Checked outside backticks so literal Python identifiers (`colours`, `colour_count`) still pass.
+const BRITISH_OR_MANNERED = [
+  { label: 'British spelling "colour"', re: /\bcolours?\b/i },
+  { label: 'British spelling "fuelled"', re: /\b(un)?fuelled\b/i },
+  { label: 'British spelling "totalling"', re: /\btotalling\b/i },
+  { label: 'British spelling "labelled"', re: /\blabelled\b/i },
+  { label: 'British spelling "behaviour"', re: /\bbehaviours?\b/i },
+  { label: 'British spelling "normalise"', re: /\bnormalis(e|ed|es|ing)\b/i },
+  { label: 'two-word "for ever"', re: /\bfor ever\b/i },
+  { label: 'stiff phrase "spare spaces"', re: /\bspare spaces\b/i },
+  { label: 'pet phrase "hands/handing back"', re: /\bhand(s|ing|ed)? back\b/i },
+  { label: 'stiff idiom "pulling their weight"', re: /\bpulling (their|its) weight\b/i },
+];
 // Rule 0 bans hype *openers* and sound effects, not every capital letter: the
 // shout() lessons legitimately print GALE!, FIRE! and NACRE FREE!, and those are
 // also the right answers to multiple-choice trials. So match the words rule 0
@@ -88,6 +102,7 @@ function check(file, where, text) {
   if (text.includes(EM_DASH)) why.push('em-dash');
   for (const w of PURPLE) if (text.toLowerCase().includes(w.toLowerCase())) why.push(`fancy word "${w}"`);
   for (const [w, re] of JARGON_RE) if (jargonOutsideCode(text, re)) why.push(`jargon "${w}"`);
+  for (const { label, re } of BRITISH_OR_MANNERED) if (jargonOutsideCode(text, re)) why.push(label);
   if (isHype(text)) why.push('all-caps hype or sound effect');
   if (why.length > 0) {
     findings.push({ file, where, why, text: text.length > 120 ? `${text.slice(0, 117)}...` : text });
