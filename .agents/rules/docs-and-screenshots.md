@@ -23,12 +23,17 @@ Recapture and commit updated screenshots whenever you change any era's renderer,
 | `assets/screenshots/builder-console.png` & `site/assets/builder-console.png` | `/builder` Parent & Builder Console (`Story & Trials` tab, Era 1 Realm 1) |
 
 - **Modular hero sprites**: If you change hero or Pip modular sprite art, also regenerate `assets/sprites/hero_showcase.png` and copy it to `site/assets/hero_showcase.png`.
-- **Capture standard**:
-  1. Run the local dev server from the repo root: `python3 server/app.py --host 127.0.0.1 --port 8080 --dev` (use another free port if `8080` is occupied).
-  2. Capture at **`1024×608`** viewport so screenshots match the `width="1024" height="608"` attributes in `site/index.html`.
-  3. Wait for transient toast notifications to fade out so the world canvas, hero, Pip, HUD, and minimap are clearly visible.
-  4. Copy each updated PNG to **both** `assets/screenshots/` and `site/assets/` so both paths stay byte-identical.
-  5. Visually inspect every captured PNG before finishing.
+- **Capture standard**: run `npm run capture:screenshots`, or name the ones you need:
+
+  ```bash
+  npm run capture:screenshots -- 64bit 32bit   # --list shows the five keys
+  ```
+
+  `scripts/capture-screenshots.mjs` does the whole capture: it starts the dev server on a throwaway database so your own local saves are untouched, seeds a fresh hero in the realm being captured, clicks through the title screen, waits for the world to draw and for toasts to fade, captures at exactly **`1024×608`** (matching the `width="1024" height="608"` attributes in `site/index.html`), and writes each PNG to **both** `assets/screenshots/` and `site/assets/` so the two stay byte-identical. It adds no dependency: it drives whichever Chrome is already installed over the DevTools protocol, and `CHROME_PATH` picks a different browser. Era 4 needs WebGL, so the script runs Chrome with a software rasteriser; without it the realm quietly falls back to its flat 2D canvas and the capture is wrong.
+
+  **Then look at every PNG you captured.** Nothing in the script can tell you the camera landed somewhere odd, a dragon wandered out of frame, or a marker you meant to show is behind the minimap. Capture only the scenes your change actually touched, so unrelated screenshots do not churn.
+
+  Use `--keep-open` to leave Chrome and the dev server up when a capture comes out wrong and you want to look at the page yourself.
 
 ## 2. Curriculum & Count Changes
 

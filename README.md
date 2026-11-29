@@ -143,7 +143,7 @@ pyria/
 │   ├── sprites/               # Modular 8-bit/16-bit Hero + Pip generator & preview.html
 │   ├── tilesets/              # 8-bit/16-bit tilesets + NPC/Dragon sheets
 │   └── world/                 # Interactive walkable world previewer & 8-bit/16-bit comparison
-├── scripts/           # Asset bundling, content/text/parse validators & calibration reports
+├── scripts/           # Asset bundling, content/text/parse validators, screenshot capture & calibration reports
 ├── server/            # Zero-dependency Python 3 + SQLite backend (local dev & authoring)
 ├── site/              # Self-contained marketing & parent-info website (https://pyria.dev)
 ├── web/               # Playable browser RPG (2D/2.5D/WebGL 3D Renderers + Pyodide) & /builder
@@ -227,6 +227,20 @@ npm run typecheck       # TypeScript check for worker/
 npm test                # Cloudflare Worker + D1 Vitest suite
 npm run test:python     # Local Python server unit tests
 ```
+
+### 5. Recapture Screenshots
+
+The gameplay and console screenshots in this README and on [pyria.dev](https://pyria.dev) are captured from the running game at `1024x608`. After changing a captured realm's map, renderer, sprites or HUD, refresh them:
+
+```bash
+npm run capture:screenshots                 # all five
+```
+
+```bash
+npm run capture:screenshots -- 64bit 32bit  # just these two
+```
+
+It starts the local dev server on a throwaway database, seeds a fresh hero in each realm, and drives whichever Chrome is already installed (set `CHROME_PATH` to pick another), writing each PNG to both `assets/screenshots/` and `site/assets/`. Pass `--list` to see the scenes and `--keep-open` to leave the browser up. Look at every PNG afterwards: no check can tell you the camera landed somewhere odd.
 
 ---
 
