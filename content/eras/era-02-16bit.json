@@ -10093,7 +10093,7 @@
           "trialType": "code",
           "title": "Match the Word Whatever the Capitals",
           "storyPrompt": "Climbers call the password up in all sorts of ways: `Ice`, `ICE`, `ice`. `.lower()` hands back the same text with every letter made small, so one check can accept them all.",
-          "objective": "Create the variable `word` holding `spoken` with every letter made small, then print `MATCH` if `word` equals `\"ice\"` and `NO MATCH` otherwise.",
+          "objective": "Create the variable `word` holding `spoken` with every letter made small. If `word` equals `\"ice\"`, print `MATCH`; otherwise, print `NO MATCH`.",
           "concepts": [
             "string_methods",
             "conditionals_if"
@@ -10228,7 +10228,7 @@
           "trialType": "code",
           "title": "Is the Star Code the Right Size?",
           "storyPrompt": "Every star code on the bridge is exactly five characters long. `len()` counts the characters in a piece of text, just as it counts the items in a list, so you can check a code before trusting it.",
-          "objective": "Print `CODE OK` if `code` has exactly `5` characters, and `WRONG SIZE` otherwise.",
+          "objective": "If `code` has exactly `5` characters, print `CODE OK`; otherwise, print `WRONG SIZE`.",
           "concepts": [
             "strings",
             "conditionals_if"
@@ -10268,7 +10268,7 @@
           "trialType": "code",
           "title": "Clean the Signal, Then Check the List",
           "storyPrompt": "A signal arriving from outside cannot be trusted as it is. Clean it first, then check it against the words the bridge accepts. Doing it in that order means `  Fire ` and `fire` both get through.",
-          "objective": "Create `word` by taking the spare spaces off `raw` and making its letters small, then print `SIGNAL OK` if `word` is in `allowed` and `UNKNOWN SIGNAL` otherwise.",
+          "objective": "Create `word` by taking the spare spaces off `raw` and making its letters small. If `word` is in `allowed`, print `SIGNAL OK`; otherwise, print `UNKNOWN SIGNAL`.",
           "concepts": [
             "string_methods",
             "lists",
@@ -10701,7 +10701,7 @@
       },
       "miniVisualUpgrade": "Act IV Upgrade 3: Bright storm clouds and crackling sky-spire lightning.",
       "bitsRestored": [],
-      "storyIntro": "Lightning crackles around Storm Bastion, the last fortress before Lord Null. Its shields run on a small program, and dragon Fulmin shows you how to build one out of parts: a helper that answers one question, a helper that answers a bigger one, and a loop that puts them to work.",
+      "storyIntro": "Lightning crackles around Storm Bastion, the last fortress before Lord Null. Its shields run on a small program, and dragon Fulmin shows you how to build one out of parts. One helper function answers a single question, a second answers a bigger one, and a loop puts them both to work.",
       "storyOutro": "Fulmin shatters the bastion gates, revealing Lord Null's 16-Bit Throne.",
       "primaryConcepts": [
         "functions_def",
@@ -10717,7 +10717,7 @@
           "id": "trial-16-15-01",
           "trialType": "multiple_choice",
           "title": "Two Helpers, One Job",
-          "storyPrompt": "Fulmin's storm shields are run by a small program split into parts. One helper answers a single question, another uses that answer, and the last line puts them together. Reading a program by its parts is how you work out what it does without running it.",
+          "storyPrompt": "Fulmin's storm shields are run by a small program split into parts. One helper function answers a single question, another uses that answer, and the last line puts them together. Reading a program by its parts is how you work out what it does without running it.",
           "objective": "Predict what the program prints.",
           "concepts": [
             "functions_def",
@@ -10746,7 +10746,7 @@
             {
               "id": "d",
               "label": "east",
-              "explanation": "The helpers hand back numbers from the mapping, not the name they were given."
+              "explanation": "The helpers hand back numbers from the dictionary, not the name they were given."
             }
           ],
           "correctChoiceId": "b",
@@ -10810,7 +10810,7 @@
           "referenceSolution": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    return towers[name]\n\nprint(volts(\"south\"))\n",
           "testCode": "assert volts('south') == 15, f'Expected 15, got {volts(\"south\")!r}'\nassert volts('north') == 40, 'The helper should work for any tower name it is given.'\nassert OUTPUT.strip() == '15', f\"Expected '15', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip hands you one tower name: 'The helper takes the name as its input and looks that name up in the mapping.'",
+            "tier1_nudge": "Pip hands you one tower name: 'The helper takes the name as its input and looks that name up in the dictionary.'",
             "tier2_pattern": "def volts(name):\n    return <mapping>[<name>]\nprint(volts(\"<tower>\"))",
             "tier3_walkthrough": "Write:\ndef volts(name):\n    return towers[name]\n\nprint(volts(\"south\"))"
           },
@@ -10825,8 +10825,8 @@
         {
           "id": "trial-16-15-04",
           "trialType": "code",
-          "title": "Write the Totalling Helper",
-          "storyPrompt": "The second part of the program answers a bigger question: how many volts has the whole bastion got? A loop inside the helper adds up every value in the mapping.",
+          "title": "Write the Totaling Helper",
+          "storyPrompt": "The second part of the program answers a bigger question: how many volts does the whole bastion have? A loop inside the helper function adds up every value in the dictionary.",
           "objective": "Create a function `total_volts()` that adds up every value in `towers` and hands the total back, then print `total_volts()`.",
           "concepts": [
             "functions_def",
@@ -10843,7 +10843,7 @@
           "referenceSolution": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef total_volts():\n    total = 0\n    for name in towers:\n        total += towers[name]\n    return total\n\nprint(total_volts())\n",
           "testCode": "assert total_volts() == 80, f'Expected 80, got {total_volts()!r}'\nassert OUTPUT.strip() == '80', f\"Expected '80', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip counts the towers one by one: 'Start a running total at zero inside the helper, add each tower's volts, and hand the total back at the end.'",
+            "tier1_nudge": "Pip counts the towers one by one: 'Start a running total at zero inside the helper function, add each tower's volts, and hand the total back at the end.'",
             "tier2_pattern": "def total_volts():\n    total = <start>\n    for name in <mapping>:\n        total += <mapping>[name]\n    return total",
             "tier3_walkthrough": "Write:\ndef total_volts():\n    total = 0\n    for name in towers:\n        total += towers[name]\n    return total\n\nprint(total_volts())"
           },
@@ -10894,7 +10894,7 @@
           "id": "trial-16-15-06",
           "trialType": "code",
           "title": "Breach Storm Bastion (Fulmin Boss)",
-          "storyPrompt": "Lord Null has locked the bastion behind its own shield program. Build it from parts: a helper that reads one tower, a helper that adds them all up, and a loop that reports only the towers pulling their weight.",
+          "storyPrompt": "Lord Null has locked the bastion behind its own shield program. Build it from parts: a helper function that reads one tower, a helper function that answers yes or no about it, and a loop that reports only the towers pulling their weight.",
           "objective": "Create `volts(name)` handing back `towers[name]`, and `strong(name)` handing back `True` when `volts(name)` is `25` or more. Then loop over `towers` and print each name whose `strong(name)` is `True`.",
           "concepts": [
             "functions_def",
@@ -11075,7 +11075,7 @@
           "referenceSolution": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(name):\n    return coils[name]\n\nprint(charge(\"blue\"))\n",
           "testCode": "assert charge('blue') == 7 and charge('red') == 19, 'The helper should work for any coil name.'\nassert OUTPUT.strip() == '7', f\"Expected '7', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip hands you one coil name: 'The helper takes the name and looks that name up in the mapping.'",
+            "tier1_nudge": "Pip hands you one coil name: 'The helper takes the name and looks that name up in the dictionary.'",
             "tier2_pattern": "def charge(name):\n    return <mapping>[<name>]",
             "tier3_walkthrough": "Write:\ndef charge(name):\n    return coils[name]\n\nprint(charge(\"blue\"))"
           },
@@ -11103,7 +11103,7 @@
           "id": "trial-16-15-r4",
           "trialType": "code",
           "title": "Skill Rune: Add Up Every Coil",
-          "storyPrompt": "The bank needs one number for its whole charge. Loop over the mapping inside a helper and hand the total back.",
+          "storyPrompt": "The bank needs one number for its whole charge. Loop over the dictionary inside a helper and hand the total back.",
           "objective": "Create a function `total_charge()` that adds up every value in `coils` and hands the total back, then print `total_charge()`.",
           "concepts": [
             "functions_def",

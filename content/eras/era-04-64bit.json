@@ -616,7 +616,7 @@
         "rescueDialogue": "Thank you! Now your objects can change themselves and say what they are holding. Take Bits 37-40!"
       },
       "miniVisualUpgrade": "Bits 35-36 Restored: Glass workshop lamps and slowly turning 3D parts on the bench.",
-      "storyIntro": "Down the valley path sits Facet's Mesh Workshop, where every 3D part can be adjusted. Here an action changes the object it belongs to, and `__str__` lets an object say what it is holding in plain words.",
+      "storyIntro": "Down the valley path sits Facet's Mesh Workshop, where every 3D part can be adjusted. Here an action changes the very object it belongs to, works an answer out from what that object is holding, and knows when to stop.",
       "storyOutro": "Facet polishes one last pane and opens the long steps up to Beacon Terrace.",
       "primaryConcepts": [
         "classes_intro",
@@ -1800,7 +1800,7 @@
         39,
         40
       ],
-      "storyIntro": "Past the hive road opens the Mounting Bay, where nothing stands alone: lamps sit in sockets, panes sit in frames, cameras sit on rigs. Dragon Mount shows you how one object can keep another whole object inside it.",
+      "storyIntro": "Past the beacon terraces opens the Mounting Bay, where nothing stands alone: lamps sit in sockets, panes sit in frames, cameras sit on rigs. Dragon Mount shows you how one object can keep another whole object inside it.",
       "storyOutro": "Mount swings the great rig aside and opens the way up to the Hive Gallery.",
       "primaryConcepts": [
         "classes_intro",
@@ -2559,7 +2559,7 @@
           "unlockId": null,
           "starterCode": {
             "explorer": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.???\n        return total\n\nh = Hive([Bee(3), Bee(5), Bee(2)])\nprint(h.honey())\n",
-            "standard": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\n# Define class Hive saving bees, with honey(self) totalling every bee's honey\n",
+            "standard": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\n# Define class Hive saving bees, with honey(self) totaling every bee's honey\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
           "referenceSolution": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.honey\n        return total\n\nh = Hive([Bee(3), Bee(5), Bee(2)])\nprint(h.honey())\n",
@@ -5009,7 +5009,7 @@
           "id": "trial-64-13-04",
           "trialType": "code",
           "title": "An Action That Refuses",
-          "storyPrompt": "A rocket must not launch before it is fuelled. Give it an action that checks its own state first and simply refuses when the state is wrong, so the object protects itself.",
+          "storyPrompt": "A rocket must not launch before it is fueled. Give it an action that checks its own state first and simply refuses when the state is wrong, so the object protects itself.",
           "objective": "Create `class Rocket:` starting `self.state` at `\"empty\"`, with `fuel_up(self)` setting it to `\"ready\"`, and `launch(self)` returning `\"UP\"` only when the state is `\"ready\"` and `\"WAIT\"` otherwise. Print `r.launch()`, then fuel it and print `r.launch()`.",
           "concepts": [
             "classes_intro",
@@ -5023,7 +5023,7 @@
             "challenge": "# Challenge: write your solution from scratch\n"
           },
           "referenceSolution": "class Rocket:\n    def __init__(self):\n        self.state = \"empty\"\n    def fuel_up(self):\n        self.state = \"ready\"\n    def launch(self):\n        if self.state == \"ready\":\n            return \"UP\"\n        return \"WAIT\"\n\nr = Rocket()\nprint(r.launch())\nr.fuel_up()\nprint(r.launch())\n",
-          "testCode": "assert Rocket().launch() == 'WAIT', 'An unfuelled rocket should refuse.'\n_r = Rocket()\n_r.fuel_up()\nassert _r.launch() == 'UP', 'A fuelled rocket should launch.'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['WAIT', 'UP'], f'Got {lines!r}'\n",
+          "testCode": "assert Rocket().launch() == 'WAIT', 'An unfueled rocket should refuse.'\n_r = Rocket()\n_r.fuel_up()\nassert _r.launch() == 'UP', 'A fueled rocket should launch.'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['WAIT', 'UP'], f'Got {lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip checks the fuel gauge first: 'The action looks at the rocket's own state before it answers.'",
             "tier2_pattern": "    def launch(self):\n        if self.state == \"<needed>\":\n            return \"UP\"\n        return \"<refusal>\"",
@@ -5074,7 +5074,7 @@
           "trialType": "code",
           "title": "Throw Latch's Great Signal (Boss)",
           "storyPrompt": "Lord Null has jammed the Signal Gate halfway. Build a gate that steps through its states, counts only the openings that really happen, and refuses to signal until it is fully open.",
-          "objective": "Create `class Gate:` starting `self.state` at `\"shut\"` and `self.opened` at `0`, with `step(self)` moving `\"shut\"` to `\"moving\"` and `\"moving\"` to `\"open\"` while adding `1` to `self.opened`, and `signal(self)` returning `\"CLEAR\"` when the state is `\"open\"` and `\"HOLD\"` otherwise. Step `g` twice, then print `g.signal()` and `g.opened` on separate lines.",
+          "objective": "Create `class Gate:` starting `self.state` at `\"shut\"` and `self.opened` at `0`. Give it `step(self)`, moving `\"shut\"` to `\"moving\"` and `\"moving\"` to `\"open\"`, adding `1` to `self.opened` only on the step that opens it. Give it `signal(self)`, handing back `\"CLEAR\"` when the state is `\"open\"` and `\"HOLD\"` otherwise. Step `g` twice, then print `g.signal()` and `g.opened` on separate lines.",
           "concepts": [
             "classes_intro",
             "conditionals_elif_else"
@@ -5107,7 +5107,7 @@
           "id": "trial-64-13-bonus",
           "trialType": "multiple_choice",
           "title": "Secret Rune: Latch's Half-Open Riddle",
-          "storyPrompt": "A copper rune glows on the gatepost. It asks what a guarded action answers while the gate is still moving.",
+          "storyPrompt": "A copper rune glows on the gatepost. It asks what an action that checks the state first answers while the gate is still moving.",
           "objective": "Choose what the code prints.",
           "concepts": [
             "classes_intro",
@@ -5464,7 +5464,7 @@
         57,
         58
       ],
-      "storyIntro": "Inside the 3D castle courtyard, stone dragon Vertex teaches **class inheritance**: building child classes that reuse everything from a parent class.",
+      "storyIntro": "Inside the 3D castle courtyard, stone dragon Vertex teaches class inheritance: building child classes that reuse everything from a parent class.",
       "storyOutro": "Vertex opens the grand gate leading into Keystone Arch.",
       "primaryConcepts": [
         "class_inheritance",
@@ -6701,7 +6701,7 @@
         63,
         64
       ],
-      "storyIntro": "At the top of the 64-Bit Sanctum stands Lord Null's final fortress! Combine classes, inheritance, 3D positions, error shields, and sorting to free Aurelion.",
+      "storyIntro": "At the top of the 64-Bit Sanctum stands Lord Null's final fortress! Combine classes, inheritance, 3D positions, and error shields to free Aurelion.",
       "storyOutro": "Aurelion's golden roar rings across all four eras! Lord Null's Glitch Storm is over, and the 64-Bit Crown is yours!",
       "primaryConcepts": [
         "classes_intro",
