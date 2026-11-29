@@ -272,7 +272,15 @@ async function seedHero(base, realmId) {
   const res = await fetch(`${base}/api/saves`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ heroName: 'Rowan', realmId, eraId: era[0], visualEra: era[1] }),
+    body: JSON.stringify({
+      heroName: 'Rowan',
+      realmId,
+      eraId: era[0],
+      visualEra: era[1],
+      // A new hero arriving in Whispering Meadow is shown the prologue, which would be
+      // what got captured instead of the overworld (web/js/main.js, enterOverworld).
+      seenCutscenes: ['opening'],
+    }),
   });
   if (!res.ok) throw new Error(`Could not seed a hero in ${realmId}: ${res.status} ${await res.text()}`);
   return (await res.json()).save;
@@ -291,6 +299,11 @@ async function captureGameplay(page, base, target) {
   // The world canvas is sized on its first frame, so a drawn canvas means the realm rendered.
   await page.waitFor('the world to draw', 'document.querySelector("#world-canvas")?.width > 0');
   await page.waitFor('toasts to fade out', '!document.querySelector("#toast-container")?.childElementCount');
+  // A cutscene covers the whole screen while the world happily renders behind it, so every
+  // other wait here passes and the shot is of the cutscene. Refuse rather than capture it.
+  if (await page.eval('!!document.querySelector(".cutscene-overlay")')) {
+    throw new Error('a cutscene is covering the overworld; the hero needs it marked seen');
+  }
   // Settle: a couple of animation frames of water, torches and the follow camera.
   await sleep(1500);
 }

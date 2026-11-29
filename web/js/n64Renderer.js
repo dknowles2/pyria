@@ -110,6 +110,7 @@ function projectPoint(vp, x, y, z, width, height) {
 // ---- Biome Sky & Fog Themes ----
 const BIOME_THEMES = {
   valley: {
+    key: 'valley',
     skyTop: '#1d4ed8',
     skyMid: '#38bdf8',
     skyHorizon: '#bae6fd',
@@ -127,6 +128,7 @@ const BIOME_THEMES = {
     stars: false,
   },
   courtyard: {
+    key: 'courtyard',
     skyTop: '#1e40af',
     skyMid: '#60a5fa',
     skyHorizon: '#fde68a',
@@ -144,6 +146,7 @@ const BIOME_THEMES = {
     stars: false,
   },
   observatory: {
+    key: 'observatory',
     skyTop: '#0b1026',
     skyMid: '#1e1b4b',
     skyHorizon: '#4c3f91',
@@ -161,6 +164,7 @@ const BIOME_THEMES = {
     stars: true,
   },
   sanctum: {
+    key: 'sanctum',
     skyTop: '#14081f',
     skyMid: '#3b0764',
     skyHorizon: '#991b1b',
@@ -181,7 +185,7 @@ const BIOME_THEMES = {
 
 // The 64-Bit Era's realms, each named to one of the four looks above. Without this every
 // realm but the courtyard and the sanctum fell through to `valley` and they all looked alike.
-const REALM_BIOMES = {
+export const REALM_BIOMES = {
   'realm-64-01-valley': 'valley',
   'realm-64-07-mesh': 'valley',
   'realm-64-08-terrace': 'observatory',
@@ -196,10 +200,12 @@ const REALM_BIOMES = {
   'realm-64-04-sanctum': 'sanctum',
 };
 
-function pickBiomeTheme(map) {
+export function pickBiomeTheme(map) {
   const id = (map?.id || '').toLowerCase();
   const name = (map?.name || '').toLowerCase();
-  const named = REALM_BIOMES[map?.id] || REALM_BIOMES[id];
+  // A map's own id carries a "map-" prefix ("map-realm-64-08-terrace"); the realm it belongs
+  // to is realmId. Keying the lookup on id matched nothing and every realm fell back to valley.
+  const named = REALM_BIOMES[(map?.realmId || '').toLowerCase()];
   if (named && BIOME_THEMES[named]) return BIOME_THEMES[named];
   if (
     id.includes('sanctum') || id.includes('crypt') || id.includes('keep') ||
