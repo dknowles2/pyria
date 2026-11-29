@@ -1255,7 +1255,7 @@
           ],
           "introChoice": {
             "title": "Updating a Variable With Its Own Value",
-            "prompt": "In `score = score + 5`, Python works out the right side first (`10 + 5 = 15`) and then stores `15` back into `score`!",
+            "prompt": "In `score = score + 5`, Python figures out the right side first (`10 + 5 = 15`) and then stores `15` back into `score`!",
             "question": "What does `say(score)` output?",
             "codeSnippet": "score = 10\nscore = score + 5\nsay(score)",
             "choices": [
@@ -4684,8 +4684,8 @@
           ],
           "correctChoiceId": "a",
           "hints": {
-            "tier1_nudge": "Pip counts bubbles: \"Work out the multiplication inside the parentheses first, then subtract that from the starting air.\"",
-            "tier2_pattern": "Work out the math first, then read the branches top to bottom and stop at the first `True` one.",
+            "tier1_nudge": "Pip counts bubbles: \"Figure out the multiplication inside the parentheses first, then subtract that from the starting air.\"",
+            "tier2_pattern": "Figure out the math first, then read the branches top to bottom and stop at the first `True` one.",
             "tier3_walkthrough": "Tap Option A (`CAUTION`). The air works out to 24, which fails `< 15` but passes `< 30`."
           },
           "difficultyOverride": null
@@ -5545,7 +5545,7 @@
             "spriteKey": "mire",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "Take a deep breath, {heroName}! Multiply the bubbles, work out the depth, and join both checks with `and`!"
+            "text": "Take a deep breath, {heroName}! Multiply the bubbles, figure out the depth, and join both checks with `and`!"
           },
           {
             "speaker": "Pip",

@@ -191,7 +191,7 @@
           "id": "trial-64-01-03",
           "trialType": "code",
           "title": "Build a 3D Gem Class",
-          "storyPrompt": "Gems float at 3D spots across Polygon Valley. Build a `Gem3D` blueprint that saves `x`, `y`, `z`, and `value`, and can hand back its `(x, y, z)` spot as a locked group.",
+          "storyPrompt": "Gems float at 3D spots across Polygon Valley. Build a `Gem3D` blueprint that saves `x`, `y`, `z`, and `value`, and can give back its `(x, y, z)` spot as a locked group.",
           "objective": "Create `class Gem3D:` with `__init__(self, x, y, z, value)` saving `self.x`, `self.y`, `self.z`, and `self.value`, plus `coords(self)` returning `(self.x, self.y, self.z)`. Print `Gem3D(2, 4, 6, 10).coords()`.",
           "concepts": [
             "classes_intro",
@@ -389,7 +389,7 @@
           "id": "trial-64-01-r3",
           "trialType": "code",
           "title": "Skill Rune: Star Map Label",
-          "storyPrompt": "Polywing is making a map of the stars over the valley. Build a `Star` blueprint that saves a name and a 3D spot, and hands back its name and height as a locked group in `()`.",
+          "storyPrompt": "Polywing is making a map of the stars over the valley. Build a `Star` blueprint that saves a name and a 3D spot, and gives back its name and height as a locked group in `()`.",
           "objective": "Create `class Star:` with `__init__(self, name, x, y, z)` saving all four on `self`, plus `label(self)` returning `(self.name, self.z)`. Create `s = Star(star_name, 3, 5, height)` and print `s.label()`.",
           "concepts": [
             "classes_intro",
@@ -674,7 +674,7 @@
           "id": "trial-64-07-02",
           "trialType": "fix_bug",
           "title": "The Workshop Fan Never Speeds Up",
-          "storyPrompt": "Facet's cooling fan reports a speed of `0` no matter how often it spins up. The action works out the new speed but saves it into a fresh box instead of onto the fan.",
+          "storyPrompt": "Facet's cooling fan reports a speed of `0` no matter how often it spins up. The action figures out the new speed but saves it into a fresh box instead of onto the fan.",
           "objective": "Fix `spin` so the new speed is saved onto the fan and `f.speed` prints `3`.",
           "concepts": [
             "classes_intro",
@@ -738,7 +738,7 @@
           "id": "trial-64-07-05",
           "trialType": "code",
           "title": "Stop the Dial at Full",
-          "storyPrompt": "Facet's furnace dial must never read past 100, however hard you crank it. An action can check before it changes its own value, so the object protects itself instead of trusting whoever calls it.",
+          "storyPrompt": "Facet's furnace dial must never go past 100, no matter how hard you crank it. An action can check the value before saving it, so the dial stops itself from going too high.",
           "objective": "Create `class Dial:` starting `self.heat` at `0`, with `crank(self, amount)` that adds `amount` to `self.heat` only while `self.heat` stays `100` or under, and leaves it alone otherwise. Build `d`, crank it by `60` twice, then print `d.heat`.",
           "concepts": [
             "classes_intro",
@@ -755,7 +755,7 @@
           "referenceSolution": "class Dial:\n    def __init__(self):\n        self.heat = 0\n    def crank(self, amount):\n        if self.heat + amount <= 100:\n            self.heat += amount\n\nd = Dial()\nd.crank(60)\nd.crank(60)\nprint(d.heat)\n",
           "testCode": "assert d.heat == 60, f'Expected d.heat to stay at 60, got {d.heat!r}'\n_d2 = Dial()\n_d2.crank(100)\nassert _d2.heat == 100, 'Exactly 100 should be allowed.'\n_d3 = Dial()\n_d3.crank(101)\nassert _d3.heat == 0, 'Going past 100 should leave the dial alone.'\nassert OUTPUT.strip() == '60', f\"Expected '60', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip guards the dial: 'Work out where the crank would land before you store it, and only store it if that is still allowed.'",
+            "tier1_nudge": "Pip guards the dial: 'Figure out where the crank would land before you store it, and only store it if that is still allowed.'",
             "tier2_pattern": "    def crank(self, <amount>):\n        if self.heat + <amount> <= <limit>:\n            self.heat += <amount>",
             "tier3_walkthrough": "Write:\nclass Dial:\n    def __init__(self):\n        self.heat = 0\n    def crank(self, amount):\n        if self.heat + amount <= 100:\n            self.heat += amount\n\nd = Dial()\nd.crank(60)\nd.crank(60)\nprint(d.heat)"
           },
@@ -880,7 +880,7 @@
           ],
           "correctChoiceId": "c",
           "hints": {
-            "tier1_nudge": "Pip looks for where the answer went: 'The action works out a number, but check whether anything saves it onto the block.'",
+            "tier1_nudge": "Pip looks for where the answer went: 'The action figures out a number, but check whether anything saves it onto the block.'",
             "tier2_pattern": "A plain name on the left of `=` inside an action makes a new box that disappears when the action finishes. Only `self.<name>` changes the object.",
             "tier3_walkthrough": "Tap Option C (`2`): the result is never saved onto the block, so its size is unchanged."
           },
@@ -1055,7 +1055,7 @@
           "id": "trial-64-07-r4",
           "trialType": "fix_bug",
           "title": "Skill Rune: The Bellows Never Fill",
-          "storyPrompt": "The workshop bellows always report empty. The action works out the new air but drops it into a fresh box instead of onto the bellows.",
+          "storyPrompt": "The workshop bellows always report empty. The action figures out the new air but drops it into a fresh box instead of onto the bellows.",
           "objective": "Fix `pump` so the new air is saved onto the bellows and `b.air` prints `6`.",
           "concepts": [
             "classes_intro",
@@ -1463,7 +1463,7 @@
           "correctChoiceId": "b",
           "hints": {
             "tier1_nudge": "Pip points at each beacon in turn: 'Read the number out of each one first, then add the two numbers.'",
-            "tier2_pattern": "Work out `row[0].power` and `row[1].power` on their own, then add them. Both are whole numbers, so `+` adds them.",
+            "tier2_pattern": "Figure out `row[0].power` and `row[1].power` on their own, then add them. Both are whole numbers, so `+` adds them.",
             "tier3_walkthrough": "Tap Option B (`13`): `5 + 8` is `13`."
           },
           "difficultyOverride": null,
@@ -1800,7 +1800,7 @@
         39,
         40
       ],
-      "storyIntro": "Past the beacon terraces opens the Mounting Bay, where nothing stands alone: lamps sit in sockets, panes sit in frames, cameras sit on rigs. Dragon Mount shows you how one object can keep another whole object inside it.",
+      "storyIntro": "Past the beacon terraces is the Mounting Bay, where lamps sit in sockets, panes sit in frames, and cameras sit on rigs. Dragon Mount shows you how one object can hold another object inside it.",
       "storyOutro": "Mount swings the great rig aside and opens the way up to the Hive Gallery.",
       "primaryConcepts": [
         "classes_intro",
@@ -1815,7 +1815,7 @@
           "id": "trial-64-09-01",
           "trialType": "multiple_choice",
           "title": "One Object Inside Another",
-          "storyPrompt": "In Mount's bay nothing stands alone: lamps sit in sockets, panes sit in frames, cameras sit on rigs. An object can keep another whole object inside it, and then one extra dot reaches past the holder to the thing it holds.",
+          "storyPrompt": "In Mount's bay, one object can hold another object inside it. Using a second dot lets you reach through the holder to read data from the object inside.",
           "objective": "Predict what the socket reports for the bulb it is holding.",
           "concepts": [
             "classes_intro",
@@ -1849,7 +1849,7 @@
           "correctChoiceId": "a",
           "hints": {
             "tier1_nudge": "Pip follows the two dots in turn: 'The first dot gets the bulb out of the socket. What does the second one get?'",
-            "tier2_pattern": "`self.bulb` hands back the whole bulb object. Adding `.watts` then reads the number saved on that bulb.",
+            "tier2_pattern": "`self.bulb` gives back the whole bulb object. Adding `.watts` then reads the number saved on that bulb.",
             "tier3_walkthrough": "Tap Option A (`60`): `self.bulb.watts` reaches through the socket to the bulb's own number."
           },
           "difficultyOverride": null
@@ -1858,15 +1858,15 @@
           "id": "trial-64-09-02",
           "trialType": "fix_bug",
           "title": "The Socket Reports the Whole Bulb",
-          "storyPrompt": "Mount's socket prints something like `<Bulb object at 0x...>` instead of a number. The action hands back the whole bulb when it should hand back the number stored on it.",
-          "objective": "Fix `reading` so it hands back the bulb's watts and prints `60`.",
+          "storyPrompt": "Mount's socket prints something like `<Bulb object at 0x...>` instead of a number. The action gives back the whole bulb when it should give back the number stored on it.",
+          "objective": "Fix `reading` so it gives back the bulb's watts and prints `60`.",
           "concepts": [
             "classes_intro",
             "world_scripting_3d"
           ],
           "shardReward": 180,
           "unlockId": null,
-          "bugSummary": "`return self.bulb` hands back the bulb itself. One more dot is needed to reach the number inside it.",
+          "bugSummary": "`return self.bulb` gives back the bulb itself. One more dot is needed to reach the number inside it.",
           "starterCode": {
             "explorer": "class Bulb:\n    def __init__(self, watts):\n        self.watts = watts\n\nclass Socket:\n    def __init__(self, bulb):\n        self.bulb = bulb\n    def reading(self):\n        return self.bulb\n\ns = Socket(Bulb(60))\nprint(s.reading())\n",
             "standard": "class Bulb:\n    def __init__(self, watts):\n        self.watts = watts\n\nclass Socket:\n    def __init__(self, bulb):\n        self.bulb = bulb\n    def reading(self):\n        return self.bulb\n\ns = Socket(Bulb(60))\nprint(s.reading())\n",
@@ -1891,7 +1891,7 @@
           "id": "trial-64-09-03",
           "trialType": "code",
           "title": "Fit a Lamp Into a Mount",
-          "storyPrompt": "Build the holder yourself. A `Lamp` keeps its own brightness, and a `Mount` keeps a whole lamp, so the mount can report what it is carrying.",
+          "storyPrompt": "Now build a `Mount` that holds a `Lamp`. Each `Lamp` stores its own brightness, and `Mount` reports the brightness of the lamp it holds.",
           "objective": "Create `class Mount:` whose `__init__(self, lamp)` saves `self.lamp`, with `glow(self)` returning the lamp's `bright`. Build `m` from `Lamp(40)`, then print `m.glow()`.",
           "concepts": [
             "classes_intro",
@@ -2071,7 +2071,7 @@
             {
               "id": "a",
               "label": "60",
-              "explanation": "That is `s.bulb.watts`. Stopping after one dot hands back the bulb itself, not its number."
+              "explanation": "That is `s.bulb.watts`. Stopping after one dot gives back the bulb itself, not its number."
             },
             {
               "id": "b",
@@ -2092,7 +2092,7 @@
           "correctChoiceId": "b",
           "hints": {
             "tier1_nudge": "Pip stops halfway: 'Count the dots. How far have you actually reached?'",
-            "tier2_pattern": "One dot hands back the whole held object. Only a second dot reaches a value saved on it.",
+            "tier2_pattern": "One dot gives back the whole held object. Only a second dot reaches a value saved on it.",
             "tier3_walkthrough": "Tap Option B: `s.bulb` is the bulb object itself, so `print` shows its default label rather than `60`."
           },
           "difficultyOverride": null,
@@ -2110,7 +2110,7 @@
           "trialType": "code",
           "title": "Skill Rune: Read the Fitted Gem",
           "storyPrompt": "A clasp in the bay holds one gem. Finish the action so the clasp reports the gem's value rather than the gem itself.",
-          "objective": "Inside `Clasp`, finish `worth(self)` so it hands back the gem's `value`, then print `c.worth()`.",
+          "objective": "Inside `Clasp`, finish `worth(self)` so it gives back the gem's `value`, then print `c.worth()`.",
           "concepts": [
             "classes_intro",
             "world_scripting_3d"
@@ -2150,15 +2150,15 @@
           "id": "trial-64-09-r2",
           "trialType": "fix_bug",
           "title": "Skill Rune: The Holder Hands Back the Wrong Thing",
-          "storyPrompt": "The bay's hook reports a messy label instead of a weight. Its action hands back the whole crate rather than the number stored on it.",
-          "objective": "Fix `load` so it hands back the crate's weight and prints `25`.",
+          "storyPrompt": "The bay's hook reports a messy label instead of a weight. Its action gives back the whole crate rather than the number stored on it.",
+          "objective": "Fix `load` so it gives back the crate's weight and prints `25`.",
           "concepts": [
             "classes_intro",
             "world_scripting_3d"
           ],
           "shardReward": 70,
           "unlockId": null,
-          "bugSummary": "`return self.crate` hands back the crate itself. A second dot is needed for the number inside it.",
+          "bugSummary": "`return self.crate` gives back the crate itself. A second dot is needed for the number inside it.",
           "starterCode": {
             "explorer": "class Crate:\n    def __init__(self, weight):\n        self.weight = weight\n\nclass Hook:\n    def __init__(self, crate):\n        self.crate = crate\n    def load(self):\n        return self.crate\n\nh = Hook(Crate(25))\nprint(h.load())\n",
             "standard": "class Crate:\n    def __init__(self, weight):\n        self.weight = weight\n\nclass Hook:\n    def __init__(self, crate):\n        self.crate = crate\n    def load(self):\n        return self.crate\n\nh = Hook(Crate(25))\nprint(h.load())\n",
@@ -2184,7 +2184,7 @@
           "id": "trial-64-09-r3",
           "trialType": "code",
           "title": "Skill Rune: Build a Bracket for a Bell",
-          "storyPrompt": "Build the holder yourself: a bracket that keeps a whole bell and can report how loud it rings.",
+          "storyPrompt": "Build a `Bracket` that holds a `Bell` and reports how loud the bell rings.",
           "objective": "Create `class Bracket:` whose `__init__(self, bell)` saves `self.bell`, with `ring(self)` returning the bell's `loud`. Build `b` from `Bell(bell_loud)`, then print `b.ring()`.",
           "concepts": [
             "classes_intro",
@@ -2464,7 +2464,7 @@
             {
               "id": "d",
               "label": "Bee",
-              "explanation": "That is the blueprint's name. `len(...)` hands back a number."
+              "explanation": "That is the blueprint's name. `len(...)` gives back a number."
             }
           ],
           "correctChoiceId": "c",
@@ -2514,7 +2514,7 @@
           "id": "trial-64-10-03",
           "trialType": "code",
           "title": "Build a Hive Around a Swarm",
-          "storyPrompt": "Build the holder yourself. A `Hive` takes a whole list of bees in its setup line and keeps it as its own data.",
+          "storyPrompt": "Now build a `Hive` that holds a list of bees. Save the list inside `__init__` so the hive can count its bees.",
           "objective": "Create `class Hive:` whose `__init__(self, bees)` saves `self.bees`, with `count(self)` returning how many bees there are. Build `h` from a list of three bees, then print `h.count()`.",
           "concepts": [
             "classes_intro",
@@ -2703,7 +2703,7 @@
           "trialType": "code",
           "title": "Skill Rune: Count the Nest's Eggs",
           "storyPrompt": "A nest in the gallery keeps a whole clutch of eggs. Finish the action so the nest reports how many it holds.",
-          "objective": "Inside `Nest`, finish `count(self)` so it hands back how many eggs are in `self.eggs`, then print `n.count()`.",
+          "objective": "Inside `Nest`, finish `count(self)` so it gives back how many eggs are in `self.eggs`, then print `n.count()`.",
           "concepts": [
             "classes_intro",
             "lists",
@@ -2785,7 +2785,7 @@
           "id": "trial-64-10-r3",
           "trialType": "code",
           "title": "Skill Rune: Build a Crate of Shards",
-          "storyPrompt": "Build the holder yourself: a crate that takes a whole list of shards and reports how many it carries.",
+          "storyPrompt": "Build a `Crate` that holds a list of shards and reports how many shards are inside.",
           "objective": "Create `class Crate:` whose `__init__(self, shards)` saves `self.shards`, with `count(self)` returning how many there are. Build `c` from one shard per glow in `shard_glows`, then print `c.count()`.",
           "concepts": [
             "classes_intro",
@@ -3044,7 +3044,7 @@
           "id": "trial-64-11-01",
           "trialType": "multiple_choice",
           "title": "Two Objects, Same Numbers",
-          "storyPrompt": "Scale's court weighs one thing against another. Before you can compare objects, there is a catch worth knowing: building two objects with the same data makes two separate objects. They each hold a `5`, but they are not the same ox.",
+          "storyPrompt": "Scale's court weighs one thing against another. First, watch out for one tricky detail: building two objects with the same numbers still makes two separate objects. Both oxen have a pull of `5`, but they are not the same ox.",
           "objective": "Predict what the comparison prints.",
           "concepts": [
             "classes_intro",
@@ -3062,7 +3062,7 @@
             {
               "id": "b",
               "label": "5",
-              "explanation": "The comparison hands back a truth value, not the number inside either ox."
+              "explanation": "The comparison gives back a truth value, not the number inside either ox."
             },
             {
               "id": "c",
@@ -3121,7 +3121,7 @@
           "id": "trial-64-11-03",
           "trialType": "code",
           "title": "An Action That Takes Another Object",
-          "storyPrompt": "Write the comparison yourself. An action can be handed a second object of the same blueprint, and the usual name for it is `other`. Inside, `self` is one ox and `other` is the ox you were handed.",
+          "storyPrompt": "Now write a comparison action. An action can take a second object from the same blueprint, usually named `other`. Inside, `self` is this ox and `other` is the second ox.",
           "objective": "Create `class Ox:` saving `self.pull`, with `heavier_than(self, other)` returning `True` when `self.pull` is greater than the other ox's `pull`. Build `big = Ox(9)` and `small = Ox(4)`, then print `big.heavier_than(small)`.",
           "concepts": [
             "classes_intro",
@@ -3154,7 +3154,7 @@
           "id": "trial-64-11-04",
           "trialType": "code",
           "title": "Hand Back the Winner",
-          "storyPrompt": "An action can give back a whole object, not just a yes or no. Have the ox hand back whichever of the two pulls harder, so the court knows who leads the team.",
+          "storyPrompt": "An action can give back a whole object, not just a yes or no. Have the ox give back whichever of the two pulls harder, so the court knows who leads the team.",
           "objective": "Create `class Ox:` saving `self.name` and `self.pull`, with `beats(self, other)` returning whichever ox has the greater `pull`, preferring `self` when they tie. Build `big = Ox(\"Bruk\", 9)` and `small = Ox(\"Tol\", 4)`, then print `big.beats(small).name`.",
           "concepts": [
             "classes_intro",
@@ -3171,7 +3171,7 @@
           "referenceSolution": "class Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other\n\nbig = Ox(\"Bruk\", 9)\nsmall = Ox(\"Tol\", 4)\nprint(big.beats(small).name)\n",
           "testCode": "assert big.beats(small).name == 'Bruk', 'The stronger ox should come back.'\nassert small.beats(big).name == 'Bruk', 'It should work whichever ox is asked.'\nassert Ox('A', 5).beats(Ox('B', 5)).name == 'A', 'A tie should hand back the ox that was asked.'\nassert OUTPUT.strip() == 'Bruk', f\"Expected 'Bruk', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip holds up one ox, then the other: 'The action hands back a whole ox, so afterwards you can read its name with a dot.'",
+            "tier1_nudge": "Pip holds up one ox, then the other: 'The action gives back a whole ox, so afterwards you can read its name with a dot.'",
             "tier2_pattern": "    def beats(self, other):\n        if self.pull >= other.pull:\n            return <this_one>\n        return <the_other>",
             "tier3_walkthrough": "Write:\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other"
           },
@@ -3222,7 +3222,7 @@
           "trialType": "code",
           "title": "Tip Scale's Great Beam (Boss)",
           "storyPrompt": "Lord Null has pinned the court's great beam. Give the ox a comparison of its own, find the champion of the team with it, and name it to free Scale.",
-          "objective": "Create `class Ox:` saving `self.name` and `self.pull`, with `beats(self, other)` handing back whichever ox pulls harder (preferring `self` on a tie). Loop over `team`, keep the strongest in `champ`, and print `champ.name`.",
+          "objective": "Create `class Ox:` saving `self.name` and `self.pull`, with `beats(self, other)` returning whichever ox pulls harder (preferring `self` on a tie). Loop over `team`, keep the strongest in `champ`, and print `champ.name`.",
           "concepts": [
             "classes_intro",
             "list_iteration",
@@ -3401,7 +3401,7 @@
           "id": "trial-64-11-r3",
           "trialType": "code",
           "title": "Skill Rune: Which Lantern Burns Brighter",
-          "storyPrompt": "Write the comparison yourself: a lantern that can say whether it burns brighter than another lantern.",
+          "storyPrompt": "Build a `Lantern` with an action that checks whether it burns brighter than another lantern.",
           "objective": "Create `class Lantern:` saving `self.glow`, with `brighter_than(self, other)` returning `True` when `self.glow` is greater than the other lantern's `glow`. Print `big.brighter_than(small)`.",
           "concepts": [
             "classes_intro",
@@ -3443,8 +3443,8 @@
           "id": "trial-64-11-r4",
           "trialType": "code",
           "title": "Skill Rune: Hand Back the Louder Bell",
-          "storyPrompt": "An action can hand back a whole object. Have the bell give back whichever of two rings louder, then read its name.",
-          "objective": "Create `class Bell:` saving `self.name` and `self.loud`, with `louder(self, other)` handing back whichever bell has the greater `loud` (preferring `self` on a tie). Print `big.louder(small).name`.",
+          "storyPrompt": "An action can give back a whole object. Have the bell give back whichever of two rings louder, then read its name.",
+          "objective": "Create `class Bell:` saving `self.name` and `self.loud`, with `louder(self, other)` returning whichever bell has the greater `loud` (preferring `self` on a tie). Print `big.louder(small).name`.",
           "concepts": [
             "classes_intro",
             "comparisons",
@@ -3460,7 +3460,7 @@
           "referenceSolution": "class Bell:\n    def __init__(self, name, loud):\n        self.name = name\n        self.loud = loud\n    def louder(self, other):\n        if self.loud >= other.loud:\n            return self\n        return other\n\ndeep_loud = 9\ntink_loud = 2\nbig = Bell(\"Deep\", deep_loud)\nsmall = Bell(\"Tink\", tink_loud)\nprint(big.louder(small).name)\n",
           "testCode": "assert big.louder(small).name == 'Deep' and small.louder(big).name == 'Deep', 'It should pick the louder bell either way round.'\nassert OUTPUT.strip() == 'Deep', f\"Expected 'Deep', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip rings both: 'The action hands back a whole bell, so you can read its name afterwards with a dot.'",
+            "tier1_nudge": "Pip rings both: 'The action gives back a whole bell, so you can read its name afterwards with a dot.'",
             "tier2_pattern": "    def louder(self, other):\n        if self.loud >= other.loud:\n            return <this_one>\n        return <the_other>",
             "tier3_walkthrough": "Write:\n    def louder(self, other):\n        if self.loud >= other.loud:\n            return self\n        return other"
           },
@@ -3649,7 +3649,7 @@
           "id": "trial-64-12-01",
           "trialType": "multiple_choice",
           "title": "One Crest for Every Banner",
-          "storyPrompt": "Crest Hall hangs a banner for every realm, and they all carry the same crest. A value written straight into the class body belongs to the blueprint, so every object built from it sees that one value. A value saved with `self.` belongs to that object alone.",
+          "storyPrompt": "Every banner in Crest Hall carries the same crest. A value written straight inside the class belongs to the blueprint, so every object shares it. A value saved with `self.` belongs only to that one object.",
           "objective": "Predict what the code prints.",
           "concepts": [
             "classes_intro"
@@ -3722,7 +3722,7 @@
           "id": "trial-64-12-03",
           "trialType": "code",
           "title": "Give a Blueprint a Shared Mark",
-          "storyPrompt": "Write the shared value yourself. Every torch in the hall burns the same fuel, so `fuel` belongs in the class body, while each torch keeps its own height.",
+          "storyPrompt": "Every torch in the hall burns the same fuel, so `fuel` belongs in the class body while each torch saves its own height.",
           "objective": "Create `class Torch:` with `fuel = \"oil\"` in the class body and `__init__(self, height)` saving `self.height`. Build `t` from `tall`, then print `t.fuel` and `t.height` on one line.",
           "concepts": [
             "classes_intro"
@@ -3969,7 +3969,7 @@
           "id": "trial-64-12-r3",
           "trialType": "code",
           "title": "Skill Rune: Give the Shields One Maker",
-          "storyPrompt": "Write the shared value yourself: every shield comes from the same maker, while each has its own weight.",
+          "storyPrompt": "Every shield comes from the same maker, while each shield has its own weight.",
           "objective": "Create `class Shield:` with `maker = \"Bram\"` in the class body and `__init__(self, weight)` saving `self.weight`. Build `s` from `heavy`, then print `s.maker` and `s.weight` on one line.",
           "concepts": [
             "classes_intro"
@@ -4008,7 +4008,7 @@
           "id": "trial-64-12-r4",
           "trialType": "code",
           "title": "Skill Rune: Repaint Every Helm at Once",
-          "storyPrompt": "The helms all share one colour. Change it on the blueprint and every helm, old or new, follows.",
+          "storyPrompt": "The helms all share one color. Change it on the blueprint and every helm, old or new, follows.",
           "objective": "Create `class Helm:` with `colour = \"grey\"` in the class body. Build `x` and `y`, then set the blueprint's `colour` to `new_colour` and print `x.colour` and `y.colour` on one line.",
           "concepts": [
             "classes_intro"
@@ -4024,8 +4024,8 @@
           "testCode": "assert x.colour == 'gold' and y.colour == 'gold', 'Both helms should see the new shared colour.'\nassert OUTPUT.strip() == 'gold gold', f\"Expected 'gold gold', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip repaints the blueprint: 'Set it by the blueprint's name, not on one helm.'",
-            "tier2_pattern": "<BlueprintName>.colour = \"<new>\"",
-            "tier3_walkthrough": "Write:\nnew_colour = \"gold\"\nHelm.colour = new_colour\nprint(x.colour, y.colour)"
+            "tier2_pattern": "<BlueprintName>.color = \"<new>\"",
+            "tier3_walkthrough": "Write:\nnew_colour = \"gold\"\nHelm.color = new_colour\nprint(x.color, y.color)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -4418,7 +4418,7 @@
           "id": "trial-64-01-04",
           "trialType": "code",
           "title": "Let a Shape Say Its Own Name",
-          "storyPrompt": "Printing one of your own objects normally shows a messy technical label. Python looks for an action named `__str__` and, if a class has one, prints whatever that action hands back. It is the same idea as the shared action names in this arena, except Python is the one doing the calling.",
+          "storyPrompt": "Printing one of your own objects normally shows a messy technical label. Python looks for an action named `__str__` and, if a class has one, prints whatever that action gives back. It is the same idea as the shared action names in this arena, except Python is the one doing the calling.",
           "objective": "Add `__str__(self)` to `Shape` so it returns `f\"{self.name} ({self.sides} sides)\"`, then print `Shape(\"Cube\", 6)`.",
           "concepts": [
             "classes_intro",
@@ -4434,7 +4434,7 @@
           "referenceSolution": "class Shape:\n    def __init__(self, name, sides):\n        self.name = name\n        self.sides = sides\n    def __str__(self):\n        return f\"{self.name} ({self.sides} sides)\"\n\nprint(Shape(\"Cube\", 6))\n",
           "testCode": "assert str(Shape('Cube', 6)) == 'Cube (6 sides)', f\"Expected 'Cube (6 sides)', got {str(Shape('Cube', 6))!r}\"\nassert str(Shape('Prism', 5)) == 'Prism (5 sides)', 'The label should read whatever shape it is given.'\nassert OUTPUT.strip() == 'Cube (6 sides)', f\"Expected 'Cube (6 sides)', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip prints a shape and gets a mess: 'Give the class an action named `__str__` that hands back the words you want, and Python will use it.'",
+            "tier1_nudge": "Pip prints a shape and gets a mess: 'Give the class an action named `__str__` that gives back the words you want, and Python will use it.'",
             "tier2_pattern": "    def __str__(self):\n        return f\"{self.<name_part>} ({self.<sides_part>} sides)\"",
             "tier3_walkthrough": "Add inside `Shape`:\n    def __str__(self):\n        return f\"{self.name} ({self.sides} sides)\"\nThen write:\nprint(Shape(\"Cube\", 6))"
           },
@@ -4469,7 +4469,7 @@
               {
                 "id": "d",
                 "label": "Cube (6 sides)",
-                "explanation": "Spot on! `print()` runs `__str__` and shows exactly the text it hands back."
+                "explanation": "Spot on! `print()` runs `__str__` and shows exactly the text it gives back."
               }
             ],
             "correctChoiceId": "d"
@@ -4887,7 +4887,7 @@
         "rescueDialogue": "Well worked! An object can remember where it is in a job, and refuse what it is not ready for. Take Bits 53-55!"
       },
       "miniVisualUpgrade": "Bits 53-55 Restored: Copper signal arms swing through their stages along the gate road.",
-      "storyIntro": "Past the arena stands the Signal Gate, and a gate is never open or shut by accident: it remembers which it is. Dragon Latch shows you an object that holds its own state, and actions that read that state before deciding what to do.",
+      "storyIntro": "Past the arena stands the Signal Gate, which always remembers whether it is open or shut. Dragon Latch shows you how an object can track its own state and check it before acting.",
       "storyOutro": "Latch throws the great signal and clears the road to Stonelight Courtyard.",
       "primaryConcepts": [
         "classes_intro",
@@ -4902,7 +4902,7 @@
           "id": "trial-64-13-01",
           "trialType": "multiple_choice",
           "title": "An Object That Remembers Where It Is",
-          "storyPrompt": "Latch guards the Signal Gate, and a gate is never just open or shut by accident: it remembers which it is. An object can hold a word describing its own state, and an action can swap that word for another.",
+          "storyPrompt": "Latch's gate remembers whether it is open or shut by storing a state word inside itself. An action can swap that word to change the gate's state.",
           "objective": "Predict what the gate reports after both calls.",
           "concepts": [
             "classes_intro"
@@ -5009,7 +5009,7 @@
           "id": "trial-64-13-04",
           "trialType": "code",
           "title": "An Action That Refuses",
-          "storyPrompt": "A rocket must not launch before it is fueled. Give it an action that checks its own state first and simply refuses when the state is wrong, so the object protects itself.",
+          "storyPrompt": "A rocket must not launch before it is fueled. Give it an action that checks its state first and says `\"WAIT\"` until it is ready.",
           "objective": "Create `class Rocket:` starting `self.state` at `\"empty\"`, with `fuel_up(self)` setting it to `\"ready\"`, and `launch(self)` returning `\"UP\"` only when the state is `\"ready\"` and `\"WAIT\"` otherwise. Print `r.launch()`, then fuel it and print `r.launch()`.",
           "concepts": [
             "classes_intro",
@@ -5074,7 +5074,7 @@
           "trialType": "code",
           "title": "Throw Latch's Great Signal (Boss)",
           "storyPrompt": "Lord Null has jammed the Signal Gate halfway. Build a gate that steps through its states, counts only the openings that really happen, and refuses to signal until it is fully open.",
-          "objective": "Create `class Gate:` starting `self.state` at `\"shut\"` and `self.opened` at `0`. Give it `step(self)`, moving `\"shut\"` to `\"moving\"` and `\"moving\"` to `\"open\"`, adding `1` to `self.opened` only on the step that opens it. Give it `signal(self)`, handing back `\"CLEAR\"` when the state is `\"open\"` and `\"HOLD\"` otherwise. Step `g` twice, then print `g.signal()` and `g.opened` on separate lines.",
+          "objective": "Create `class Gate:` starting `self.state` at `\"shut\"` and `self.opened` at `0`. Give it `step(self)`, moving `\"shut\"` to `\"moving\"` and `\"moving\"` to `\"open\"`, adding `1` to `self.opened` only on the step that opens it. Give it `signal(self)`, returning `\"CLEAR\"` when the state is `\"open\"` and `\"HOLD\"` otherwise. Step `g` twice, then print `g.signal()` and `g.opened` on separate lines.",
           "concepts": [
             "classes_intro",
             "conditionals_elif_else"
@@ -5125,7 +5125,7 @@
             {
               "id": "b",
               "label": "moving",
-              "explanation": "`signal` hands back one of its own two words, not the state itself."
+              "explanation": "`signal` gives back one of its own two words, not the state itself."
             },
             {
               "id": "c",
@@ -5140,7 +5140,7 @@
           ],
           "correctChoiceId": "c",
           "hints": {
-            "tier1_nudge": "Pip stops the gate halfway: 'Work out which state one step reaches, then check what the guard is looking for.'",
+            "tier1_nudge": "Pip stops the gate halfway: 'Figure out which state one step reaches, then check what the guard is looking for.'",
             "tier2_pattern": "`step()` moves `\"shut\"` to `\"moving\"` and stops there. `signal` only returns `\"CLEAR\"` when the state is exactly `\"open\"`.",
             "tier3_walkthrough": "Tap Option C (`HOLD`): the gate is moving, not open."
           },
@@ -6274,7 +6274,7 @@
           "id": "trial-64-14-03",
           "trialType": "code",
           "title": "Build a Child That Adds Its Own",
-          "storyPrompt": "Write the pattern yourself. An arch keeps a span, and a stone arch keeps a span and the stone it is cut from, letting the parent save the span.",
+          "storyPrompt": "An arch keeps a span, and a stone arch keeps both a span and the kind of rock it is cut from. Let the parent class save the span.",
           "objective": "Create `class Arch:` saving `self.span`, and `class StoneArch(Arch):` whose `__init__(self, span, rock)` calls the parent's setup with `span` and then saves `self.rock`. Build `a = StoneArch(12, \"granite\")`, then print `a.span` and `a.rock` on one line.",
           "concepts": [
             "class_inheritance",
@@ -6460,7 +6460,7 @@
           "id": "trial-64-14-r3",
           "trialType": "code",
           "title": "Skill Rune: A Lamp With a Shade",
-          "storyPrompt": "A shaded lamp keeps the lamp's brightness and a shade colour of its own.",
+          "storyPrompt": "A shaded lamp keeps the lamp's brightness and a shade color of its own.",
           "objective": "Create `class Lamp:` saving `self.bright`, and `class Shaded(Lamp):` whose `__init__(self, bright, shade)` calls the parent's setup with `bright` and saves `self.shade`. Build `s = Shaded(bright, shade)`, then print `s.bright` and `s.shade` on one line.",
           "concepts": [
             "class_inheritance",

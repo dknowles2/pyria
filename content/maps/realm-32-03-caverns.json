@@ -194,7 +194,7 @@
     {"id": "rune-32-03-r2", "type": "skill_rune", "x": 55, "y": 16, "label": "Skill Rune: Count the Cave Critters", "refId": "trial-32-03-r2", "spriteKey": "statue", "requiredTrialId": "trial-32-03-03"},
     {"id": "rune-32-03-r3", "type": "skill_rune", "x": 41, "y": 8, "label": "Skill Rune: Join the Two Gem Piles", "refId": "trial-32-03-r3", "spriteKey": "statue", "requiredTrialId": "trial-32-03-03b"},
     {"id": "rune-32-03-r4", "type": "skill_rune", "x": 27, "y": 5, "label": "Skill Rune: Gems in Both Bags", "refId": "trial-32-03-r4", "spriteKey": "statue", "requiredTrialId": "trial-32-03-04"},
-    {"id": "rune-32-03-r7", "type": "skill_rune", "x": 20, "y": 38, "label": "Skill Rune: Count the Lantern Colours", "refId": "trial-32-03-r7", "spriteKey": "statue", "requiredTrialId": "trial-32-03-01"},
+    {"id": "rune-32-03-r7", "type": "skill_rune", "x": 20, "y": 38, "label": "Skill Rune: Count the Lantern Colors", "refId": "trial-32-03-r7", "spriteKey": "statue", "requiredTrialId": "trial-32-03-01"},
     {"id": "rune-32-03-r8", "type": "skill_rune", "x": 55, "y": 37, "label": "Skill Rune: The Gem Counter Counts Twice", "refId": "trial-32-03-r8", "spriteKey": "statue", "requiredTrialId": "trial-32-03-02b"},
     {"id": "rune-32-03-r9", "type": "skill_rune", "x": 18, "y": 13, "label": "Skill Rune: Crystals Only This Tunnel Has", "refId": "trial-32-03-r9", "spriteKey": "statue", "requiredTrialId": "trial-32-03-04c"}
   ]

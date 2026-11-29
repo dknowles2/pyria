@@ -196,6 +196,6 @@
     {"id": "rune-16-14-r3", "type": "skill_rune", "x": 54, "y": 31, "label": "Skill Rune: Any Way You Say Snow", "refId": "trial-16-14-r3", "spriteKey": "statue", "requiredTrialId": "trial-16-14-03"},
     {"id": "rune-16-14-r4", "type": "skill_rune", "x": 46, "y": 22, "label": "Skill Rune: Light Up the Pier Sign", "refId": "trial-16-14-r4", "spriteKey": "statue", "requiredTrialId": "trial-16-14-03b"},
     {"id": "rune-16-14-r5", "type": "skill_rune", "x": 46, "y": 17, "label": "Skill Rune: Measure the Rope Tag", "refId": "trial-16-14-r5", "spriteKey": "statue", "requiredTrialId": "trial-16-14-04"},
-    {"id": "rune-16-14-r6", "type": "skill_rune", "x": 25, "y": 18, "label": "Skill Rune: Check the Beacon Colour", "refId": "trial-16-14-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-14-05"}
+    {"id": "rune-16-14-r6", "type": "skill_rune", "x": 25, "y": 18, "label": "Skill Rune: Check the Beacon Color", "refId": "trial-16-14-r6", "spriteKey": "statue", "requiredTrialId": "trial-16-14-05"}
   ]
 }

@@ -4380,7 +4380,7 @@
           "referenceSolution": "commands = [\"WIND\"]\ninput = lambda p=\"\": commands.pop(0)\ncmd = input(\"Command: \")\nprint(cmd)\n",
           "testCode": "assert cmd == 'WIND'\nassert OUTPUT.strip() == 'WIND', f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip listens at the speaking tube: 'Whatever `input(...)` hands back is text. Store it in `cmd`, then print it.'",
+            "tier1_nudge": "Pip listens at the speaking tube: 'Whatever `input(...)` gives back is text. Store it in `cmd`, then print it.'",
             "tier2_pattern": "cmd = input(\"<prompt>\")\nprint(cmd)",
             "tier3_walkthrough": "Add:\ncmd = input(\"Command: \")\nprint(cmd)"
           },
@@ -4794,7 +4794,7 @@
           "referenceSolution": "words = [\"TICK\"]\ninput = lambda p=\"\": words.pop(0)\npassword = input(\"Password: \")\nprint(\"You said \" + password)\n",
           "testCode": "assert password == 'TICK', f'password should hold the word from input(), but it holds {password!r}.'\n_exp = 'You said TICK'\n_out = OUTPUT.strip()\nassert _out, 'Nothing was printed yet! Make sure you call print(...).'\nassert _out == _exp, f'Expected the output {_exp!r}, but got {_out!r}.'\n",
           "hints": {
-            "tier1_nudge": "Pip leans on the door: '`input(...)` hands back the word as text. Store it in `password`, then join it onto the message inside `print(...)`.'",
+            "tier1_nudge": "Pip leans on the door: '`input(...)` gives back the word as text. Store it in `password`, then join it onto the message inside `print(...)`.'",
             "tier2_pattern": "password = input(\"<prompt>\")\nprint(\"<message>\" + password)",
             "tier3_walkthrough": "Add:\npassword = input(\"Password: \")\nprint(\"You said \" + password)"
           },
@@ -5149,7 +5149,7 @@
               {
                 "id": "b",
                 "label": "12",
-                "explanation": "Awesome! `double(6)` works out `6 * 2` and `return` sends `12` back to be stored in `ans`."
+                "explanation": "Awesome! `double(6)` figures out `6 * 2` and `return` sends `12` back to be stored in `ans`."
               },
               {
                 "id": "c",
@@ -5159,7 +5159,7 @@
               {
                 "id": "d",
                 "label": "n * 2",
-                "explanation": "Python works out `n * 2` (`12`) and returns the answer."
+                "explanation": "Python figures out `n * 2` (`12`) and returns the answer."
               }
             ],
             "correctChoiceId": "b"
@@ -5231,7 +5231,7 @@
           "id": "trial-16-07-bonus",
           "trialType": "multiple_choice",
           "title": "Secret Rune: Piston's Return Riddle",
-          "storyPrompt": "You found a hidden 16-Bit Rune beside the boilers! Work out what this returned value plus 10 equals.",
+          "storyPrompt": "You found a hidden 16-Bit Rune beside the boilers! Figure out what this returned value plus 10 equals.",
           "objective": "Predict what `add(3, 4) + 10` equals when `def add(x, y): return x + y`.",
           "concepts": [
             "functions_def",
@@ -5265,7 +5265,7 @@
           "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip works from the inside out: 'Python finishes the function call first, then adds `10` to whatever came back.'",
-            "tier2_pattern": "Work out what `add(3, 4)` hands back first, then add 10 to that result.",
+            "tier2_pattern": "Figure out what `add(3, 4)` gives back first, then add 10 to that result.",
             "tier3_walkthrough": "Tap Option D (`17`): `add(3, 4)` returns 7, and 7 + 10 is 17."
           },
           "difficultyOverride": null,
@@ -5659,7 +5659,7 @@
           "referenceSolution": "def triple(n):\n    return n * 3\n\nprint(triple(7))\n",
           "testCode": "assert triple(7) == 21 and triple(4) == 12 and OUTPUT.strip() == \"21\"",
           "hints": {
-            "tier1_nudge": "Pip peers into an empty jar: 'The function works out the value but never hands it back. A function with no `return` gives `None`.'",
+            "tier1_nudge": "Pip peers into an empty jar: 'The function figures out the value but never hands it back. A function with no `return` gives `None`.'",
             "tier2_pattern": "def <name>(<input>):\n    return <the computed value>",
             "tier3_walkthrough": "Update the code to:\ndef triple(n):\n    return n * 3\n\nprint(triple(7))"
           },
@@ -5850,7 +5850,7 @@
           "referenceSolution": "def find_gear(gears, target):\n    if target in gears:\n        return target\n    return None\n\nresult = find_gear([4, 6, 10], 99)\nif result is None:\n    print(\"MISSING\")\n",
           "testCode": "assert find_gear([4, 6, 10], 6) == 6, \"Expected find_gear([4, 6, 10], 6) == 6\"\nassert find_gear([4, 6, 10], 99) is None, \"Expected find_gear([4, 6, 10], 99) is None\"\nassert result is None, f\"Expected result is None, got {result!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'MISSING'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip searches the gear box: 'Return the target when `in` finds it. If not, hand back Python's nothing-at-all value, then test the result with `is`.'",
+            "tier1_nudge": "Pip searches the gear box: 'Return the target when `in` finds it. If not, give back Python's nothing-at-all value, then test the result with `is`.'",
             "tier2_pattern": "def find_gear(<list>, <target>):\n    if <target> in <list>:\n        return <target>\n    return <nothing_value>\n\nif result is <nothing_value>:\n    print(\"<message>\")",
             "tier3_walkthrough": "Return `target` when `target in gears`, else `return None`. Call `result = find_gear([4, 6, 10], 99)` and print `\"MISSING\"` if `result is None`."
           },
@@ -6008,7 +6008,7 @@
           "id": "trial-16-08-r1",
           "trialType": "fix_bug",
           "title": "Skill Rune: The Slow Clock Hand",
-          "storyPrompt": "Lord Null slowed down one of Aether's clock hands. `add_five` should hand back the time plus 5 minutes, but `print(add_five(55))` shows `None` instead of `60`.",
+          "storyPrompt": "Lord Null slowed down one of Aether's clock hands. `add_five` should give back the time plus 5 minutes, but `print(add_five(55))` shows `None` instead of `60`.",
           "objective": "Fix `add_five(minutes)` so calling `add_five(55)` sends back `60` instead of `None`.",
           "concepts": [
             "functions_def",
@@ -6026,7 +6026,7 @@
           "referenceSolution": "def add_five(minutes):\n    return minutes + 5\n\nprint(add_five(55))\n",
           "testCode": "assert add_five(55) == 60 and add_five(0) == 5, f'add_five(55) should send back 60, but it sent back {add_five(55)!r}.'\n_exp = '60'\n_out = OUTPUT.strip()\nassert _out, 'Nothing was printed yet! Make sure you call print(...).'\nassert _out == _exp, f'Expected the output {_exp!r}, but got {_out!r}.'\n",
           "hints": {
-            "tier1_nudge": "Pip points at the math line: 'The function works out the answer, then throws it away. Without `return`, Python hands back `None`.'",
+            "tier1_nudge": "Pip points at the math line: 'The function figures out the answer, then throws it away. Without `return`, Python gives back `None`.'",
             "tier2_pattern": "def add_five(<input>):\n    return <input> + <amount>",
             "tier3_walkthrough": "Update the code to:\ndef add_five(minutes):\n    return minutes + 5\n\nprint(add_five(55))"
           },
@@ -6180,7 +6180,7 @@
           "referenceSolution": "guests = [\"Pip\", \"Bram\", \"Tock\"]\nvisitor = \"Lord Null\"\n\ndef greet(guests, name):\n    if name in guests:\n        return \"Welcome!\"\n    return None\n\nanswer = greet(guests, visitor)\nif answer is None:\n    print(\"NOT ON THE LIST\")\n",
           "testCode": "assert greet(['Ann', 'Bo'], 'Bo') == 'Welcome!', f\"greet(['Ann', 'Bo'], 'Bo') should return 'Welcome!', but it returned {greet(['Ann', 'Bo'], 'Bo')!r}.\"\nassert greet(['Ann'], 'Zed') is None, \"greet(['Ann'], 'Zed') should return None when the name is not on the list.\"\nassert answer is None, f'answer should be None for Lord Null, but it is {answer!r}.'\n_exp = 'NOT ON THE LIST'\n_out = OUTPUT.strip()\nassert _out, 'Nothing was printed yet! Make sure you call print(...).'\nassert _out == _exp, f'Expected the output {_exp!r}, but got {_out!r}.'\n",
           "hints": {
-            "tier1_nudge": "Pip checks the list: 'Use `in` to see if the name is on the list. If it is not, hand back `None`, then check `answer` with `is None`.'",
+            "tier1_nudge": "Pip checks the list: 'Use `in` to see if the name is on the list. If it is not, give back `None`, then check `answer` with `is None`.'",
             "tier2_pattern": "def greet(guests, name):\n    if name in <list>:\n        return \"<welcome_word>\"\n    return None\n\nanswer = greet(guests, visitor)\nif answer is None:\n    print(\"<message>\")",
             "tier3_walkthrough": "Write:\ndef greet(guests, name):\n    if name in guests:\n        return \"Welcome!\"\n    return None\n\nanswer = greet(guests, visitor)\nif answer is None:\n    print(\"NOT ON THE LIST\")"
           },
@@ -6359,7 +6359,7 @@
           "correctChoiceId": "a",
           "hints": {
             "tier1_nudge": "Pip reads the label on the flask: 'A dictionary looks things up by their key, not by a slot number. Which key is being asked for here?'",
-            "tier2_pattern": "A dictionary lookup hands back the value filed under that key, never the key itself.",
+            "tier2_pattern": "A dictionary lookup gives back the value filed under that key, never the key itself.",
             "tier3_walkthrough": "Tap Option A (`50`): `potion[\"power\"]` returns the value stored under `\"power\"`."
           },
           "difficultyOverride": null
@@ -6575,7 +6575,7 @@
           "referenceSolution": "bag = {\"fire\": 9}\ndef lookup_herb(bag, name):\n    return bag.get(name, 0)\n\nval = lookup_herb(bag, \"ice\")\nprint(val)\n",
           "testCode": "assert lookup_herb({\"fire\": 9}, \"fire\") == 9 and lookup_herb({\"fire\": 9}, \"ice\") == 0 and val == 0 and OUTPUT.strip() == \"0\"",
           "hints": {
-            "tier1_nudge": "Pip reaches for a jar that is not there: '`.get()` takes the key first and a fallback second, so a missing key hands back the fallback instead of crashing.'",
+            "tier1_nudge": "Pip reaches for a jar that is not there: '`.get()` takes the key first and a fallback second, so a missing key gives back the fallback instead of crashing.'",
             "tier2_pattern": "def lookup_herb(<bag>, <name>):\n    return <bag>.get(<name>, <fallback>)\n\nval = lookup_herb(bag, \"<key>\")\nprint(val)",
             "tier3_walkthrough": "Define `def lookup_herb(bag, name): return bag.get(name, 0)`, then set `val = lookup_herb(bag, \"ice\")` and `print(val)`."
           },
@@ -6708,7 +6708,7 @@
           "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Pip rattles the lids: 'Used on a dictionary, `in` searches the keys and answers with a yes/no value.'",
-            "tier2_pattern": "`in` checks the dictionary's keys and hands back `True` or `False`, not the value stored there.",
+            "tier2_pattern": "`in` checks the dictionary's keys and gives back `True` or `False`, not the value stored there.",
             "tier3_walkthrough": "Tap Option C (`True`): `\"ash\"` is one of the keys, so `in` answers `True`."
           },
           "difficultyOverride": null,
@@ -7394,7 +7394,7 @@
             {
               "id": "a",
               "label": "2+3={2+3}",
-              "explanation": "The `f` makes Python work out `{2+3}`."
+              "explanation": "The `f` makes Python figure out `{2+3}`."
             },
             {
               "id": "b",
@@ -8545,7 +8545,7 @@
           "correctChoiceId": "a",
           "hints": {
             "tier1_nudge": "Pip feeds the whole dictionary into the spell: 'Inside the function, the input is that dictionary, so each lookup pulls a value out of it.'",
-            "tier2_pattern": "The function looks up both keys and returns their sum, so work out each lookup first.",
+            "tier2_pattern": "The function looks up both keys and returns their sum, so figure out each lookup first.",
             "tier3_walkthrough": "Tap Option A (`20`): `d[\"atk\"]` is 12, `d[\"def\"]` is 8, and the function returns their sum."
           },
           "difficultyOverride": null
@@ -10023,8 +10023,8 @@
           "id": "trial-16-14-02",
           "trialType": "fix_bug",
           "title": "The Bridge Gate Will Not Open",
-          "storyPrompt": "The gate word is right, but the listener still refuses it. Spare spaces crept onto the end of the word. `.strip()` hands back the same text with the spaces at each end taken off.",
-          "objective": "Fix the check so spare spaces are removed before comparing, and it prints `BRIDGE UP`.",
+          "storyPrompt": "The gate word is right, but the lock still won't accept it because extra spaces crept onto the end. `.strip()` gives back the text with the spaces at each end removed.",
+          "objective": "Fix the check so extra spaces are removed before comparing, and it prints `BRIDGE UP`.",
           "concepts": [
             "string_methods",
             "conditionals_if"
@@ -10040,7 +10040,7 @@
           "referenceSolution": "heard = \"OPEN \"\nif heard.strip() == \"OPEN\":\n    print(\"BRIDGE UP\")\nelse:\n    print(\"NO MATCH\")\n",
           "testCode": "assert OUTPUT.strip() == 'BRIDGE UP', f\"Expected 'BRIDGE UP', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip brushes the ends of the word: 'Take the spare spaces off the word before you compare it.'",
+            "tier1_nudge": "Pip brushes the ends of the word: 'Take the extra spaces off the word before you compare it.'",
             "tier2_pattern": "if <word>.strip() == \"<target>\":",
             "tier3_walkthrough": "Update the check to:\nif heard.strip() == \"OPEN\":"
           },
@@ -10059,15 +10059,15 @@
             }
           ],
           "introChoice": {
-            "title": "Taking the Spare Spaces Off",
-            "prompt": "`.strip()` hands back the same text with the spaces at each end removed. The text you started with is left exactly as it was.",
-            "question": "What does `\" OPEN \".strip()` hand back?",
+            "title": "Taking the Extra Spaces Off",
+            "prompt": "`.strip()` gives back a copy of the text with spaces removed from both ends, without changing the original text.",
+            "question": "What does `\" OPEN \".strip()` give back?",
             "codeSnippet": "print(\" OPEN \".strip())",
             "choices": [
               {
                 "id": "a",
                 "label": "\" OPEN \"",
-                "explanation": "That is the text before stripping. `.strip()` hands back a copy with the end spaces gone."
+                "explanation": "That is the text before stripping. `.strip()` gives back a copy with the end spaces gone."
               },
               {
                 "id": "b",
@@ -10092,7 +10092,7 @@
           "id": "trial-16-14-03",
           "trialType": "code",
           "title": "Match the Word Whatever the Capitals",
-          "storyPrompt": "Climbers call the password up in all sorts of ways: `Ice`, `ICE`, `ice`. `.lower()` hands back the same text with every letter made small, so one check can accept them all.",
+          "storyPrompt": "Climbers call the password up in all sorts of ways: `Ice`, `ICE`, `ice`. `.lower()` gives back the same text with every letter made small, so one check can accept them all.",
           "objective": "Create the variable `word` holding `spoken` with every letter made small. If `word` equals `\"ice\"`, print `MATCH`; otherwise, print `NO MATCH`.",
           "concepts": [
             "string_methods",
@@ -10129,8 +10129,8 @@
           ],
           "introChoice": {
             "title": "Making Every Letter Small",
-            "prompt": "`.lower()` hands back the same text with every letter made small. One comparison against the small version then accepts `Ice`, `ICE` and `ice` alike.",
-            "question": "What does `\"Ice\".lower()` hand back?",
+            "prompt": "`.lower()` gives back the same text with every letter made small. One comparison against the small version then accepts `Ice`, `ICE` and `ice` alike.",
+            "question": "What does `\"Ice\".lower()` give back?",
             "codeSnippet": "print(\"Ice\".lower())",
             "choices": [
               {
@@ -10161,7 +10161,7 @@
           "id": "trial-16-14-03b",
           "trialType": "code",
           "title": "Shout a Star Tag",
-          "storyPrompt": "The bridge lamps only read tags in big letters. `.upper()` hands back the same text with every letter made big, leaving the original untouched.",
+          "storyPrompt": "The bridge lamps only read tags in capital letters. `.upper()` gives back the text with every letter capitalized, without changing the original.",
           "objective": "Create the variable `loud` holding `tag` with every letter made big, then print `loud`.",
           "concepts": [
             "string_methods"
@@ -10176,7 +10176,7 @@
           "referenceSolution": "tag = \"comet\"\nloud = tag.upper()\nprint(loud)\n",
           "testCode": "assert loud == 'COMET', f\"Expected 'COMET', got {loud!r}\"\nassert tag == 'comet', 'The original tag should be left as it was.'\nassert OUTPUT.strip() == 'COMET', f\"Expected 'COMET', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip points at the lamp: 'There is a text action that makes every letter big. It hands back a new piece of text.'",
+            "tier1_nudge": "Pip points at the lamp: 'There is a text action that makes every letter big. It gives back a new piece of text.'",
             "tier2_pattern": "loud = <tag>.upper()\nprint(loud)",
             "tier3_walkthrough": "Write:\nloud = tag.upper()\nprint(loud)"
           },
@@ -10195,8 +10195,8 @@
           ],
           "introChoice": {
             "title": "Making Every Letter Big",
-            "prompt": "`.upper()` is the mirror of `.lower()`: it hands back the same text with every letter made big, leaving the text you started with untouched.",
-            "question": "What does `\"comet\".upper()` hand back?",
+            "prompt": "`.upper()` is the opposite of `.lower()`: it gives back the text with every letter capitalized, without changing the original.",
+            "question": "What does `\"comet\".upper()` give back?",
             "codeSnippet": "print(\"comet\".upper())",
             "choices": [
               {
@@ -10268,7 +10268,7 @@
           "trialType": "code",
           "title": "Clean the Signal, Then Check the List",
           "storyPrompt": "A signal arriving from outside cannot be trusted as it is. Clean it first, then check it against the words the bridge accepts. Doing it in that order means `  Fire ` and `fire` both get through.",
-          "objective": "Create `word` by taking the spare spaces off `raw` and making its letters small. If `word` is in `allowed`, print `SIGNAL OK`; otherwise, print `UNKNOWN SIGNAL`.",
+          "objective": "Create `word` by taking the extra spaces off `raw` and making its letters small. If `word` is in `allowed`, print `SIGNAL OK`; otherwise, print `UNKNOWN SIGNAL`.",
           "concepts": [
             "string_methods",
             "lists",
@@ -10284,7 +10284,7 @@
           "referenceSolution": "allowed = [\"ice\", \"fire\", \"sky\"]\nraw = \"  Fire \"\nword = raw.strip()\nword = word.lower()\nif word in allowed:\n    print(\"SIGNAL OK\")\nelse:\n    print(\"UNKNOWN SIGNAL\")\n",
           "testCode": "assert word == 'fire', f\"Expected word to be 'fire', got {word!r}\"\nassert OUTPUT.strip() == 'SIGNAL OK', f\"Expected 'SIGNAL OK', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip tidies the signal before reading it: 'Spaces off first, then letters small, and only then look for it in the list.'",
+            "tier1_nudge": "Pip cleans up the signal before reading it: 'Spaces off first, then letters small, and only then look for it in the list.'",
             "tier2_pattern": "word = <raw>.strip()\nword = word.lower()\nif word in <allowed>:",
             "tier3_walkthrough": "Write:\nword = raw.strip()\nword = word.lower()\nif word in allowed:\n    print(\"SIGNAL OK\")\nelse:\n    print(\"UNKNOWN SIGNAL\")"
           },
@@ -10310,7 +10310,7 @@
           "trialType": "code",
           "title": "Cross Starlight Bridge (Comet Boss)",
           "storyPrompt": "Lord Null is jamming the bridge with messy signals. Accept a signal only when it cleans up into one of the bridge words and is exactly three characters long, and Comet goes free.",
-          "objective": "Create `word` by taking the spare spaces off `raw` and making its letters small. If `word` is in `allowed` and `len(word)` is `3`, print `BRIDGE SOLID!`, and otherwise print `JAMMED`.",
+          "objective": "Create `word` by taking the extra spaces off `raw` and making its letters small. If `word` is in `allowed` and `len(word)` is `3`, print `BRIDGE SOLID!`, and otherwise print `JAMMED`.",
           "concepts": [
             "string_methods",
             "lists",
@@ -10443,8 +10443,8 @@
           "id": "trial-16-14-r2",
           "trialType": "fix_bug",
           "title": "Skill Rune: The Rope Latch Sticks",
-          "storyPrompt": "The latch word is correct but the latch stays shut. Spare spaces are still on the word, so the comparison fails.",
-          "objective": "Fix the check so spare spaces come off before comparing, and it prints `LATCH OPEN`.",
+          "storyPrompt": "The latch word is correct but the latch stays shut. Extra spaces are still on the word, so the comparison fails.",
+          "objective": "Fix the check so extra spaces come off before comparing, and it prints `LATCH OPEN`.",
           "concepts": [
             "string_methods",
             "conditionals_if"
@@ -10460,7 +10460,7 @@
           "referenceSolution": "said = \" PULL \"\nif said.strip() == \"PULL\":\n    print(\"LATCH OPEN\")\nelse:\n    print(\"STUCK\")\n",
           "testCode": "assert OUTPUT.strip() == 'LATCH OPEN', f\"Expected 'LATCH OPEN', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip brushes both ends of the word: 'Take the spare spaces off before the comparison runs.'",
+            "tier1_nudge": "Pip brushes both ends of the word: 'Take the extra spaces off before the comparison runs.'",
             "tier2_pattern": "if <said>.strip() == \"<target>\":",
             "tier3_walkthrough": "Update the check to:\nif said.strip() == \"PULL\":"
           },
@@ -10532,7 +10532,7 @@
           "referenceSolution": "name = \"vega\"\nsign = name.upper()\nprint(sign)\n",
           "testCode": "assert sign == 'VEGA', f\"Expected 'VEGA', got {sign!r}\"\nassert name == 'vega', 'The original name should be left as it was.'\nassert OUTPUT.strip() == 'VEGA', f\"Expected 'VEGA', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip points at the sign: 'There is a text action that makes every letter big and hands back a new piece of text.'",
+            "tier1_nudge": "Pip points at the sign: 'There is a text action that makes every letter big and gives back a new piece of text.'",
             "tier2_pattern": "sign = <name>.upper()\nprint(sign)",
             "tier3_walkthrough": "Write:\nsign = name.upper()\nprint(sign)"
           },
@@ -10595,9 +10595,9 @@
         {
           "id": "trial-16-14-r6",
           "trialType": "code",
-          "title": "Skill Rune: Check the Beacon Colour",
-          "storyPrompt": "A colour arrives from a far beacon, messy as always. Clean it, then check it against the colours the bridge knows.",
-          "objective": "Create `shade` by taking the spare spaces off `sent` and making its letters small, then print `KNOWN` if `shade` is in `colours` and `STRANGE` otherwise.",
+          "title": "Skill Rune: Check the Beacon Color",
+          "storyPrompt": "A color arrives from a far beacon, messy as always. Clean it, then check it against the colors the bridge knows.",
+          "objective": "Create `shade` by taking the extra spaces off `sent` and making its letters small. If `shade` is in `colours`, print `KNOWN`; otherwise, print `STRANGE`.",
           "concepts": [
             "string_methods",
             "lists",
@@ -10613,9 +10613,9 @@
           "referenceSolution": "colours = [\"gold\", \"blue\", \"rose\"]\nsent = \"  Blue \"\nshade = sent.strip()\nshade = shade.lower()\nif shade in colours:\n    print(\"KNOWN\")\nelse:\n    print(\"STRANGE\")\n",
           "testCode": "assert shade == 'blue', f\"Expected shade to be 'blue', got {shade!r}\"\nassert OUTPUT.strip() == 'KNOWN', f\"Expected 'KNOWN', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip tidies the word before looking it up: 'Spaces off, letters small, and only then search the list.'",
-            "tier2_pattern": "shade = <sent>.strip()\nshade = shade.lower()\nif shade in <colours>:",
-            "tier3_walkthrough": "Write:\nshade = sent.strip()\nshade = shade.lower()\nif shade in colours:\n    print(\"KNOWN\")\nelse:\n    print(\"STRANGE\")"
+            "tier1_nudge": "Pip cleans up the word before looking it up: 'Spaces off, letters small, and only then search the list.'",
+            "tier2_pattern": "shade = <sent>.strip()\nshade = shade.lower()\nif shade in <colors>:",
+            "tier3_walkthrough": "Write:\nshade = sent.strip()\nshade = shade.lower()\nif shade in colors:\n    print(\"KNOWN\")\nelse:\n    print(\"STRANGE\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -10717,7 +10717,7 @@
           "id": "trial-16-15-01",
           "trialType": "multiple_choice",
           "title": "Two Helpers, One Job",
-          "storyPrompt": "Fulmin's storm shields are run by a small program split into parts. One helper function answers a single question, another uses that answer, and the last line puts them together. Reading a program by its parts is how you work out what it does without running it.",
+          "storyPrompt": "Fulmin's storm shields run on a small program built from helper functions. One helper answers a small question, another uses that answer, and the last line puts them together. Read each part in order to figure out what it prints.",
           "objective": "Predict what the program prints.",
           "concepts": [
             "functions_def",
@@ -10731,12 +10731,12 @@
             {
               "id": "a",
               "label": "25",
-              "explanation": "That is what `volts(\"east\")` hands back on its own, before `doubled` doubles it."
+              "explanation": "That is what `volts(\"east\")` gives back on its own, before `doubled` doubles it."
             },
             {
               "id": "b",
               "label": "50",
-              "explanation": "Spot on! `volts(\"east\")` gives `25`, and `doubled` hands back `25 * 2`."
+              "explanation": "Spot on! `volts(\"east\")` gives `25`, and `doubled` gives back `25 * 2`."
             },
             {
               "id": "c",
@@ -10746,7 +10746,7 @@
             {
               "id": "d",
               "label": "east",
-              "explanation": "The helpers hand back numbers from the dictionary, not the name they were given."
+              "explanation": "The helpers give back numbers from the dictionary, not the name they were given."
             }
           ],
           "correctChoiceId": "b",
@@ -10761,15 +10761,15 @@
           "id": "trial-16-15-02",
           "trialType": "fix_bug",
           "title": "The Shield Helper Hands Back Nothing",
-          "storyPrompt": "The shield report prints `None` instead of a number. The helper works the answer out but never hands it back, so the line that called it receives nothing.",
-          "objective": "Fix `volts` so it hands its answer back, and the program prints `40`.",
+          "storyPrompt": "The shield report prints `None` instead of a number. The helper figures out the answer but never hands it back, so the line that called it receives nothing.",
+          "objective": "Fix `volts` so it returns its answer, and the program prints `40`.",
           "concepts": [
             "functions_return",
             "dictionaries"
           ],
           "shardReward": 135,
           "unlockId": null,
-          "bugSummary": "`volts` works out the number but has no `return`, so calling it gives back `None`.",
+          "bugSummary": "`volts` figures out the number but has no `return`, so calling it gives back `None`.",
           "starterCode": {
             "explorer": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    towers[name]\n\nprint(volts(\"north\"))\n",
             "standard": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(name):\n    towers[name]\n\nprint(volts(\"north\"))\n",
@@ -10793,8 +10793,8 @@
           "id": "trial-16-15-03",
           "trialType": "code",
           "title": "Write the Lookup Helper",
-          "storyPrompt": "Start the shield program with its smallest part. One helper, one job: given a tower name, hand back the volts stored for it.",
-          "objective": "Create a function `volts(name)` that hands back the value stored under `name` in `towers`, then print `volts(\"south\")`.",
+          "storyPrompt": "Start the shield program with its smallest helper function. Given a tower name, it should return the volts stored for that tower.",
+          "objective": "Create a function `volts(name)` that gives back the value stored under `name` in `towers`, then print `volts(\"south\")`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -10827,7 +10827,7 @@
           "trialType": "code",
           "title": "Write the Totaling Helper",
           "storyPrompt": "The second part of the program answers a bigger question: how many volts does the whole bastion have? A loop inside the helper function adds up every value in the dictionary.",
-          "objective": "Create a function `total_volts()` that adds up every value in `towers` and hands the total back, then print `total_volts()`.",
+          "objective": "Create a function `total_volts()` that adds up every value in `towers` and returns the total, then print `total_volts()`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -10861,7 +10861,7 @@
           "trialType": "code",
           "title": "Put the Two Helpers Together",
           "storyPrompt": "Now the parts become one program. A third helper uses the other two to say how much of the bastion's power one tower is holding.",
-          "objective": "Create a function `report(name)` that hands back `f\"{name}: {volts(name)} of {total_volts()}\"`, then print `report(\"north\")`.",
+          "objective": "Create a function `report(name)` that gives back `f\"{name}: {volts(name)} of {total_volts()}\"`, then print `report(\"north\")`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -10894,8 +10894,8 @@
           "id": "trial-16-15-06",
           "trialType": "code",
           "title": "Breach Storm Bastion (Fulmin Boss)",
-          "storyPrompt": "Lord Null has locked the bastion behind its own shield program. Build it from parts: a helper function that reads one tower, a helper function that answers yes or no about it, and a loop that reports only the towers pulling their weight.",
-          "objective": "Create `volts(name)` handing back `towers[name]`, and `strong(name)` handing back `True` when `volts(name)` is `25` or more. Then loop over `towers` and print each name whose `strong(name)` is `True`.",
+          "storyPrompt": "Lord Null has locked the bastion behind its own shield program. Build it from parts: a helper function that reads one tower, a helper function that checks if it is strong enough, and a loop that prints only the strong towers.",
+          "objective": "Create `volts(name)` returning `towers[name]`, and `strong(name)` returning `True` when `volts(name)` is `25` or more. Then loop over `towers` and print each name whose `strong(name)` is `True`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -10930,7 +10930,7 @@
           "id": "trial-16-15-bonus",
           "trialType": "multiple_choice",
           "title": "Secret Rune: Fulmin's Missing Return Riddle",
-          "storyPrompt": "A storm rune crackles on the bastion wall. It asks what a helper hands back when nobody tells it to hand anything back.",
+          "storyPrompt": "A storm rune crackles on the bastion wall. It asks what a helper gives back when nobody tells it to return anything.",
           "objective": "Choose what the program prints.",
           "concepts": [
             "functions_def",
@@ -10953,7 +10953,7 @@
             {
               "id": "c",
               "label": "None",
-              "explanation": "Spot on! A helper with no `return` hands back `None`, whatever it worked out inside."
+              "explanation": "Spot on! A helper with no `return` gives back `None`, whatever it worked out inside."
             },
             {
               "id": "d",
@@ -10964,7 +10964,7 @@
           "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Pip looks for the way out of the helper: 'It stores the answer in a box inside itself. Is there a line that sends it back?'",
-            "tier2_pattern": "Work out what the helper computes, then check whether any line hands that value back to the caller. Without one, Python hands back `None`.",
+            "tier2_pattern": "Figure out what the helper computes, then check whether any line hands that value back to the caller. Without one, Python gives back `None`.",
             "tier3_walkthrough": "Tap Option C (`None`): the result is stored inside the helper and never returned."
           },
           "difficultyOverride": null,
@@ -10982,7 +10982,7 @@
           "trialType": "code",
           "title": "Skill Rune: Follow the Two Helpers",
           "storyPrompt": "Two helpers run the bastion's gear check: one reads a gear, the other triples what it reads. Finish the tripling helper so it uses the first one.",
-          "objective": "Create `teeth(name)` handing back `gears[name]`, and `tripled(name)` handing back `teeth(name) * 3`, then print `tripled(\"left\")`.",
+          "objective": "Create `teeth(name)` returning `gears[name]`, and `tripled(name)` returning `teeth(name) * 3`, then print `tripled(\"left\")`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -11026,7 +11026,7 @@
           "trialType": "fix_bug",
           "title": "Skill Rune: The Gear Reader Returns Nothing",
           "storyPrompt": "The gear reader prints `None`. It finds the number but never hands it back to the line that called it.",
-          "objective": "Fix `teeth` so it hands its answer back, and the program prints `30`.",
+          "objective": "Fix `teeth` so it returns its answer, and the program prints `30`.",
           "concepts": [
             "functions_return",
             "dictionaries"
@@ -11058,8 +11058,8 @@
           "id": "trial-16-15-r3",
           "trialType": "code",
           "title": "Skill Rune: Read One Coil",
-          "storyPrompt": "Write the smallest helper the coil bank needs: given a coil name, hand back the charge stored for it.",
-          "objective": "Create a function `charge(name)` handing back the value stored under `name` in `coils`, then print `charge(\"blue\")`.",
+          "storyPrompt": "Write the smallest helper the coil bank needs: given a coil name, give back the charge stored for it.",
+          "objective": "Create a function `charge(name)` returning the value stored under `name` in `coils`, then print `charge(\"blue\")`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -11104,7 +11104,7 @@
           "trialType": "code",
           "title": "Skill Rune: Add Up Every Coil",
           "storyPrompt": "The bank needs one number for its whole charge. Loop over the dictionary inside a helper and hand the total back.",
-          "objective": "Create a function `total_charge()` that adds up every value in `coils` and hands the total back, then print `total_charge()`.",
+          "objective": "Create a function `total_charge()` that adds up every value in `coils` and returns the total, then print `total_charge()`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -11150,7 +11150,7 @@
           "trialType": "code",
           "title": "Skill Rune: Label One Coil",
           "storyPrompt": "The bank's label line uses both helpers at once: the charge of one coil, and the charge of all of them.",
-          "objective": "Create a function `label(name)` handing back `f\"{name}: {charge(name)} of {total_charge()}\"`, then print `label(\"red\")`.",
+          "objective": "Create a function `label(name)` returning `f\"{name}: {charge(name)} of {total_charge()}\"`, then print `label(\"red\")`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -11352,8 +11352,8 @@
           "id": "trial-16-16-02",
           "trialType": "fix_bug",
           "title": "Zenith's Throne Lock Refuses the Word",
-          "storyPrompt": "The throne lock hears the right word but still refuses it. The listener makes the letters small, yet the spare spaces are still on the word, so the comparison fails.",
-          "objective": "Fix the listener so spare spaces come off as well, and it prints `LOCK OPEN`.",
+          "storyPrompt": "The throne lock hears the right word, but it still won't accept it. The code makes the letters small, yet the extra spaces are still there, so the check fails.",
+          "objective": "Fix the listener so extra spaces come off as well, and it prints `LOCK OPEN`.",
           "concepts": [
             "string_methods",
             "conditionals_if"
@@ -11482,7 +11482,7 @@
           "trialType": "code",
           "title": "Count Zenith's Seals With Two Helpers",
           "storyPrompt": "Zenith's cage is held by four seals, each with its own strength. Split the job the way Storm Bastion taught: one helper reads a single seal, another adds every seal up.",
-          "objective": "Create `power(name)` handing back `seals[name]`, and `total_power()` adding up every value in `seals` and handing the total back. Print `power(\"fire\")`, then print `total_power()`.",
+          "objective": "Create `power(name)` returning `seals[name]`, and `total_power()` adding up every value in `seals` and handing the total back. Print `power(\"fire\")`, then print `total_power()`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -11527,7 +11527,7 @@
           "trialType": "code",
           "title": "Shatter the 16-Bit Throne (Era 2 Boss)",
           "storyPrompt": "This is it. Lord Null shouts a seal word through the glitch storm, messy as ever. Clean it, check it is a real seal, add up every seal's power, and only shatter the throne when both tests pass.",
-          "objective": "Create `power(name)` handing back `seals[name]`. Create `word` by taking the spare spaces off `spoken` and making its letters small, and `total` by adding every seal's power. If `word` is in `seals` and `total` is `10` or more, print `THRONE SHATTERED!`, and otherwise print `NULL HOLDS`.",
+          "objective": "Create `power(name)` returning `seals[name]`. Create `word` by taking the extra spaces off `spoken` and making its letters small, and `total` by adding every seal's power. If `word` is in `seals` and `total` is `10` or more, print `THRONE SHATTERED!`, and otherwise print `NULL HOLDS`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -11678,8 +11678,8 @@
           "id": "trial-16-16-r2",
           "trialType": "fix_bug",
           "title": "Skill Rune: The Crown Word Is Refused",
-          "storyPrompt": "The crown plate hears the right word but refuses it. Its letters are made small, yet the spare spaces are still there.",
-          "objective": "Fix the check so spare spaces come off as well, and it prints `CROWN LIT`.",
+          "storyPrompt": "The crown plate hears the right word but refuses it. Its letters are made small, yet the extra spaces are still there.",
+          "objective": "Fix the check so extra spaces come off as well, and it prints `CROWN LIT`.",
           "concepts": [
             "string_methods",
             "conditionals_if"
@@ -11822,7 +11822,7 @@
           "trialType": "code",
           "title": "Skill Rune: Weigh Null's Glitch Shards",
           "storyPrompt": "Null's shards each carry a weight. Write the small helper that reads one, then the bigger helper that adds them all up.",
-          "objective": "Create `weight(name)` handing back `shards[name]`, and `total_weight()` adding up every value in `shards`. Print `weight(\"red\")`, then print `total_weight()`.",
+          "objective": "Create `weight(name)` returning `shards[name]`, and `total_weight()` adding up every value in `shards`. Print `weight(\"red\")`, then print `total_weight()`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -11868,7 +11868,7 @@
           "trialType": "code",
           "title": "Skill Rune: Count the Throne Banners",
           "storyPrompt": "The throne room hangs banners for each act. Write a helper that reads one act's banner count, and another that totals them.",
-          "objective": "Create `banners(name)` handing back `acts[name]`, and `total_banners()` adding up every value in `acts`. Print `banners(\"skyway\")`, then print `total_banners()`.",
+          "objective": "Create `banners(name)` returning `acts[name]`, and `total_banners()` adding up every value in `acts`. Print `banners(\"skyway\")`, then print `total_banners()`.",
           "concepts": [
             "functions_def",
             "functions_return",
