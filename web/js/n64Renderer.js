@@ -28,6 +28,7 @@ import {
   buildPip3D,
   dirToYaw,
 } from './n64Characters.js?v=20261127v';
+import { biomeKeyForMap } from './n64Biomes.js?v=20261129a';
 
 function lerpAngle(current, target, t) {
   let diff = ((target - current + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
@@ -183,47 +184,8 @@ const BIOME_THEMES = {
   },
 };
 
-// The 64-Bit Era's realms, each named to one of the four looks above. Without this every
-// realm but the courtyard and the sanctum fell through to `valley` and they all looked alike.
-export const REALM_BIOMES = {
-  'realm-64-01-valley': 'valley',
-  'realm-64-07-mesh': 'valley',
-  'realm-64-08-terrace': 'observatory',
-  'realm-64-09-mounting': 'courtyard',
-  'realm-64-10-hive': 'valley',
-  'realm-64-11-scale': 'courtyard',
-  'realm-64-12-crest': 'sanctum',
-  'realm-64-05-workshop': 'sanctum',
-  'realm-64-13-signal': 'observatory',
-  'realm-64-02-courtyard': 'courtyard',
-  'realm-64-14-keystone': 'courtyard',
-  'realm-64-04-sanctum': 'sanctum',
-};
-
 export function pickBiomeTheme(map) {
-  const id = (map?.id || '').toLowerCase();
-  const name = (map?.name || '').toLowerCase();
-  // A map's own id carries a "map-" prefix ("map-realm-64-08-terrace"); the realm it belongs
-  // to is realmId. Keying the lookup on id matched nothing and every realm fell back to valley.
-  const named = REALM_BIOMES[(map?.realmId || '').toLowerCase()];
-  if (named && BIOME_THEMES[named]) return BIOME_THEMES[named];
-  if (
-    id.includes('sanctum') || id.includes('crypt') || id.includes('keep') ||
-    id.includes('citadel') || id.includes('throne') || id.includes('core') ||
-    name.includes('sanctum')
-  ) {
-    return BIOME_THEMES.sanctum;
-  }
-  if (
-    id.includes('observatory') || id.includes('star') || id.includes('cloud') ||
-    id.includes('cavern') || name.includes('observatory')
-  ) {
-    return BIOME_THEMES.observatory;
-  }
-  if (id.includes('courtyard') || id.includes('ruins') || id.includes('foundry') || name.includes('courtyard')) {
-    return BIOME_THEMES.courtyard;
-  }
-  return BIOME_THEMES.valley;
+  return BIOME_THEMES[biomeKeyForMap(map)] || BIOME_THEMES.valley;
 }
 
 // ---- Shaders ----
