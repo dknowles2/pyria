@@ -36,6 +36,8 @@ const SKILL_RUNE_MAX_TILES_FROM_SOURCE = 6;
 const SKILL_RUNE_MIN_TILES_FROM_SPAWN = 4;
 const SKILL_RUNE_MIN_TILES_FROM_OTHERS = 2.5;
 const SOLID_ENTITY_TYPES = new Set(['npc', 'workshop', 'chest', 'vault']);
+// Entities the hero has to walk to for the realm to be finishable, each behind the trial it waits on.
+const GATED_ENTITY_TYPES = new Set(['trial', 'skill_rune', 'bonus_trial', 'vault', 'portal', 'chest']);
 const VALID_SIMPLE_CONSTRUCTS = new Set([
   'if', 'elif', 'else', 'for', 'while', 'while_true', 'break', 'continue',
   'def', 'return', 'class', 'try', 'except', 'with', 'list_comp', 'gen_exp', 'lambda',
@@ -337,7 +339,14 @@ function main() {
         }
 
         const isRuneTrial = typeof trial.skillRuneFor === 'string';
-        const isBonusTrial = Boolean(trial.isBonus || trial.id.endsWith('-bonus'));
+        // The game reads isBonus and nothing else (skillRunes.js getCoreTrials,
+        // main.js getBonusTrialLockState), so a secret rune without it counts as an unsolved
+        // core trial and locks itself for good. Go by the same field here.
+        check(
+          !trial.id.endsWith('-bonus') || trial.isBonus === true,
+          `Trial "${trial.id}": a secret bonus trial needs "isBonus": true, or the game counts it as a core lesson and locks it behind itself for good`
+        );
+        const isBonusTrial = Boolean(trial.isBonus);
         if (!isRuneTrial && !isBonusTrial) {
           for (const c of trialConcepts || []) conceptsTaught.add(c);
           conceptsTaughtAfter.set(trial.id, new Set(conceptsTaught));
@@ -356,7 +365,7 @@ function main() {
           id: trial.id,
           trialType,
           isBoss: trial.id === realmBossTrialId,
-          isBonus: Boolean(trial.isBonus || trial.id.endsWith('-bonus')),
+          isBonus: Boolean(trial.isBonus),
           skillRuneFor: typeof trial.skillRuneFor === 'string' ? trial.skillRuneFor : null,
           teachCode,
           starterStandard: isPlainObject(trial.starterCode) && typeof trial.starterCode.standard === 'string' ? trial.starterCode.standard : '',
@@ -496,6 +505,10 @@ function main() {
     .filter((f) => f.endsWith('.json') && f !== 'schema.json')
     .sort();
 
+  // A save records an opened chest and a found easter egg by id alone, with no realm beside it,
+  // so two realms sharing an id share the loot: open one and the other counts as opened too.
+  // Copying or mirroring a map is exactly how that happens.
+  const lootOwner = new Map();
   for (const file of mapFiles) {
     const expectedRealmId = file.replace(/\.json$/, '');
     check(seenRealmIds.has(expectedRealmId), `Orphan map file with no matching realm: content/maps/${file}`);
@@ -618,6 +631,73 @@ function main() {
         layers.collision[map.spawn.y][map.spawn.x] === 0,
         `Map ${file}: spawn (${map.spawn.x}, ${map.spawn.y}) is blocked by collision tile`
       );
+    }
+
+    // The gate chain. A trial marker's dynamicTiles open the ground the next one stands on, and the
+    // last one opens the route to the dragon's vault, so a marker that loses its dynamicTiles shuts
+    // the realm for good. Walk the chain: every marker, the vault, the bonus and both portals must be
+    // reachable from spawn once the trials they wait on are solved.
+    for (const e of map.entities || []) {
+      if (!isPlainObject(e) || (e.type !== 'chest' && e.type !== 'easter_egg')) continue;
+      const prev = lootOwner.get(e.id);
+      check(
+        prev === undefined,
+        `Map ${file}: ${e.type} "${e.id}" already belongs to ${prev}, and a save keys loot on the id alone, so opening one would count for both`
+      );
+      if (prev === undefined) lootOwner.set(e.id, file);
+    }
+
+    if (spawnInBounds && Array.isArray(layers?.collision)) {
+      const core = coreLessonsByRealm.get(expectedRealmId) || [];
+      const reachCache = new Map();
+      const reachAfter = (n) => {
+        if (!reachCache.has(n)) reachCache.set(n, reachableTiles(map, new Set(core.slice(0, n))));
+        return reachCache.get(n);
+      };
+      // Standing beside something is enough to use it: world.js takes the nearest within 1.85 tiles.
+      const withinReach = (reach, e) => {
+        for (let dx = -1; dx <= 1; dx += 1) {
+          for (let dy = -1; dy <= 1; dy += 1) {
+            if (reach.has(`${e.x + dx},${e.y + dy}`)) return true;
+          }
+        }
+        return false;
+      };
+      for (const e of map.entities || []) {
+        if (!isPlainObject(e) || !Number.isInteger(e.x) || !Number.isInteger(e.y)) continue;
+        if (!GATED_ENTITY_TYPES.has(e.type)) continue;
+        const own = e.type === 'trial' ? core.indexOf(e.refId) : -1;
+        let n;
+        if (own >= 0) {
+          n = own;
+        } else {
+          const req = core.indexOf(e.requiredTrialId);
+          n = e.requiredTrialId ? (req < 0 ? core.length : req + 1) : 0;
+        }
+        check(
+          withinReach(reachAfter(n), e),
+          `Map ${file}: ${e.type} "${e.id}" at (${e.x}, ${e.y}) cannot be walked to ${
+            n === 0 ? 'on arrival' : `once "${core[n - 1]}" is solved`
+          }, so the realm cannot be finished: a gate on the way to it is missing its dynamicTiles`
+        );
+      }
+
+      // Two things the hero can use must not share a tile. world.js picks the nearest with a strict
+      // "<", so whichever is listed first always wins and the other can never be used at all.
+      const byTile = new Map();
+      for (const e of map.entities || []) {
+        if (!isPlainObject(e) || !Number.isInteger(e.x) || !Number.isInteger(e.y)) continue;
+        const key = `${e.x},${e.y}`;
+        if (byTile.has(key)) {
+          errors.push(
+            `Map ${file}: "${e.id}" shares tile (${e.x}, ${e.y}) with "${byTile.get(key)}", which is ` +
+              'listed first and always wins the nearest-entity pick, so "' +
+              `${e.id}" can never be used`
+          );
+        } else {
+          byTile.set(key, e.id);
+        }
+      }
     }
   }
 
@@ -905,6 +985,28 @@ for t in trials:
         if not t["isBonus"]:
             fine_seen |= fine_teach(t)
         fine_after[t["id"]] = frozenset(fine_seen)
+
+    if t["trialType"] == "code" and t.get("skillRuneFor") and code.strip():
+        # A Skill Rune's variant is what stops a hard-coded answer passing, so it has to
+        # change one of the values the solution starts from. An empty "overrides" reruns the
+        # same code against the same answer and proves nothing. Trials that bind no name at
+        # the top level, like the first realm's one-line say(), have nothing to vary.
+        try:
+            top_names = {
+                st.targets[0].id
+                for st in ast.parse(code).body
+                if isinstance(st, ast.Assign) and len(st.targets) == 1
+                and isinstance(st.targets[0], ast.Name)
+            }
+        except SyntaxError:
+            top_names = set()
+        if top_names and not any(
+            set((v or {}).get("overrides") or {}) & top_names for v in (t["variants"] or [])
+        ):
+            errs.append(
+                f"Trial {tid}: Skill Rune needs a variant that overrides one of its own values "
+                f"({', '.join(sorted(top_names))}); an empty overrides lets a hard-coded answer pass"
+            )
 
     if t["trialType"] not in ("code", "fix_bug") or not code.strip() or not t["testCode"].strip():
         continue

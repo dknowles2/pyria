@@ -179,9 +179,28 @@ const BIOME_THEMES = {
   },
 };
 
+// The 64-Bit Era's realms, each named to one of the four looks above. Without this every
+// realm but the courtyard and the sanctum fell through to `valley` and they all looked alike.
+const REALM_BIOMES = {
+  'realm-64-01-valley': 'valley',
+  'realm-64-07-mesh': 'valley',
+  'realm-64-08-terrace': 'observatory',
+  'realm-64-09-mounting': 'courtyard',
+  'realm-64-10-hive': 'valley',
+  'realm-64-11-scale': 'courtyard',
+  'realm-64-12-crest': 'sanctum',
+  'realm-64-05-workshop': 'sanctum',
+  'realm-64-13-signal': 'observatory',
+  'realm-64-02-courtyard': 'courtyard',
+  'realm-64-14-keystone': 'courtyard',
+  'realm-64-04-sanctum': 'sanctum',
+};
+
 function pickBiomeTheme(map) {
   const id = (map?.id || '').toLowerCase();
   const name = (map?.name || '').toLowerCase();
+  const named = REALM_BIOMES[map?.id] || REALM_BIOMES[id];
+  if (named && BIOME_THEMES[named]) return BIOME_THEMES[named];
   if (
     id.includes('sanctum') || id.includes('crypt') || id.includes('keep') ||
     id.includes('citadel') || id.includes('throne') || id.includes('core') ||

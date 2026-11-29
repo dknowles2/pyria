@@ -1679,6 +1679,11 @@ async function loadRealm(realmId, spawnOverride = null) {
   showToast(`Entered ${realm.name} (${VISUAL_ERA_LABELS[visualEra]})!`);
 }
 
+const RETIRED_REALMS = {
+  'realm-64-03-observatory': 'realm-64-07-mesh',
+  'realm-64-06-atelier': 'realm-64-07-mesh',
+};
+
 async function enterOverworld(save) {
   if (state.titleAnimTimer) {
     clearInterval(state.titleAnimTimer);
@@ -1688,7 +1693,11 @@ async function enterOverworld(save) {
   showScreen('screen-game');
   state.world.setPaused(false);
 
-  const targetRealm = save.realmId && getRealm(save.realmId) ? save.realmId : 'realm-01-meadow';
+  // Two 64-Bit realms were parked for a later era. A hero standing in one of them would
+  // otherwise fall all the way back to the first realm of the game, so send them to the first
+  // 64-Bit realm of the new run instead. Their solved trials are keyed on trial ids and keep.
+  const savedRealmId = RETIRED_REALMS[save.realmId] || save.realmId;
+  const targetRealm = savedRealmId && getRealm(savedRealmId) ? savedRealmId : 'realm-01-meadow';
   const spawnOverride =
     save.position && save.position.realmId === targetRealm
       ? { x: save.position.x, y: save.position.y }

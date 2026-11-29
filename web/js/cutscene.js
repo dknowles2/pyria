@@ -30,8 +30,16 @@ const BIOME_BACKDROPS = {
   'realm-05-woods': ['#15281c', '#0a140e'],
   'realm-06-crypt': ['#10262b', '#071216'],
   'realm-64-01-valley': ['#1d4ed8', '#143628'],
+  'realm-64-07-mesh': ['#0e7490', '#134e4a'],
+  'realm-64-08-terrace': ['#0b1026', '#312e81'],
+  'realm-64-09-mounting': ['#155e75', '#1e293b'],
+  'realm-64-10-hive': ['#a16207', '#422006'],
+  'realm-64-11-scale': ['#3f3f46', '#18181b'],
+  'realm-64-12-crest': ['#7c2d12', '#431407'],
+  'realm-64-05-workshop': ['#9a3412', '#1c1917'],
+  'realm-64-13-signal': ['#065f46', '#022c22'],
   'realm-64-02-courtyard': ['#1e40af', '#334155'],
-  'realm-64-03-observatory': ['#0b1026', '#312e81'],
+  'realm-64-14-keystone': ['#4c1d95', '#1e1b4b'],
   'realm-64-04-sanctum': ['#2e1065', '#7f1d1d'],
 };
 

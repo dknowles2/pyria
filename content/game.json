@@ -215,7 +215,7 @@
       "label": "Intro to Classes",
       "minEra": "era-04-64bit",
       "maxBasicRealm": 3,
-      "description": "Making blueprints for 3D objects with `class` and `__init__`, then giving them actions."
+      "description": "Making blueprints for 3D objects, giving each one its own data, then its own actions."
     },
     {
       "id": "f_strings",
@@ -277,29 +277,15 @@
       "id": "class_inheritance",
       "label": "Class Inheritance",
       "minEra": "era-04-64bit",
-      "maxBasicRealm": 3,
+      "maxBasicRealm": 11,
       "description": "Making new classes that copy powers from a parent class and add their own."
     },
     {
       "id": "world_scripting_3d",
       "label": "3D World Coding",
       "minEra": "era-04-64bit",
-      "maxBasicRealm": 4,
+      "maxBasicRealm": 8,
       "description": "Controlling 3D characters, cameras, and movement with Python classes."
-    },
-    {
-      "id": "debugging",
-      "label": "Finding Bugs & Checks",
-      "minEra": "era-04-64bit",
-      "maxBasicRealm": 4,
-      "description": "Spotting tricky bugs and checking your answers with assert."
-    },
-    {
-      "id": "sorting_lambdas",
-      "label": "Sorting & Short Rules",
-      "minEra": "era-04-64bit",
-      "maxBasicRealm": 4,
-      "description": "Sorting items with sorted(..., key=lambda ...) using a tiny one-line rule."
     }
   ]
 }

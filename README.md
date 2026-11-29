@@ -83,7 +83,7 @@ Every single Realm follows a **slow-growth scaffolded cadence** so new concepts 
 | # | Realm | Dragon Guardian | Python Focus |
 | :-: | :--- | :--- | :--- |
 | **1** | **Polygon Valley** | **Polywing** *(Sky)* | Your first blueprint: `class`, `__init__`, `self`, building an object & reading its data |
-| **2** | **Mesh Workshop** | **Facet** *(Glass)* | Actions that change the object's own data, `__str__` labels & one object holding another |
+| **2** | **Mesh Workshop** | **Facet** *(Glass)* | Actions that change the object's own data, actions that work a value out & guarding a limit |
 | **3** | **Beacon Terrace** | **Cluster** *(Signal)* | Lists of objects: totalling, filtering & handing one object to a helper |
 | **4** | **Mounting Bay** | **Mount** *(Brass)* | One object holding another: reaching through with a second dot, and changing the thing you hold |
 | **5** | **Hive Gallery** | **Hive** *(Amber)* | An object holding a list of objects: counting, totalling & taking in new ones |

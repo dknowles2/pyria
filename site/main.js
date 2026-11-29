@@ -28,7 +28,7 @@
       src: "assets/gameplay-64bit-n64.png",
       alt: "Pyria 64-Bit Nintendo 64 textured 3D gameplay in Polygon Valley with sculpted 3D characters and N64 radar minimap",
       title: "Era 4: 64-Bit N64 3D — Polygon Valley",
-      desc: "Burst into WebGL N64 textured 3D with sculpted 3D characters and a follow camera while mastering 3D classes, inheritance, and assert tests.",
+      desc: "Burst into WebGL N64 textured 3D with sculpted 3D characters and a follow camera across twelve realms of 3D objects, from a first blueprint to inheritance.",
       caption: "Era 4 (64-Bit N64 3D): Polygon Valley — WebGL textured 3D with sculpted 3D characters, a third-person follow camera, and an N64 3D radar minimap.",
     },
   };

@@ -1089,7 +1089,7 @@
           "trialType": "code",
           "title": "Skill Rune: Do Not Overfill the Flask",
           "storyPrompt": "A glass flask on the bench holds at most 50 drops. Give it a pouring action that refuses to overfill it.",
-          "objective": "Create `class Flask:` starting `self.drops` at `0`, with `pour(self, amount)` adding `amount` only while `self.drops` stays `50` or under. Build `f`, pour `30` twice, then print `f.drops`.",
+          "objective": "Create `class Flask:` starting `self.drops` at `0`, with `pour(self, amount)` adding `amount` only while `self.drops` stays `50` or under. Build `f`, pour `pour_amount` twice, then print `f.drops`.",
           "concepts": [
             "classes_intro",
             "conditionals_if",
@@ -1098,11 +1098,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Flask:\n    def __init__(self):\n        self.drops = 0\n    def pour(self, amount):\n        if self.drops + amount <= ???:\n            self.drops += amount\n\nf = Flask()\nf.pour(30)\nf.pour(30)\nprint(f.drops)\n",
-            "standard": "# Define class Flask starting drops at 0, with pour(self, amount) that refuses to pass 50\n",
+            "explorer": "class Flask:\n    def __init__(self):\n        self.drops = 0\n    def pour(self, amount):\n        if self.drops + amount <= ???:\n            self.drops += amount\n\npour_amount = 30\nf = Flask()\nf.pour(pour_amount)\nf.pour(pour_amount)\nprint(f.drops)\n",
+            "standard": "# Define class Flask starting drops at 0, with pour(self, amount) that refuses to pass 50\npour_amount = 30\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Flask:\n    def __init__(self):\n        self.drops = 0\n    def pour(self, amount):\n        if self.drops + amount <= 50:\n            self.drops += amount\n\nf = Flask()\nf.pour(30)\nf.pour(30)\nprint(f.drops)\n",
+          "referenceSolution": "class Flask:\n    def __init__(self):\n        self.drops = 0\n    def pour(self, amount):\n        if self.drops + amount <= 50:\n            self.drops += amount\n\npour_amount = 30\nf = Flask()\nf.pour(pour_amount)\nf.pour(pour_amount)\nprint(f.drops)\n",
           "testCode": "assert f.drops == 30, f'Expected f.drops to stay at 30, got {f.drops!r}'\n_f2 = Flask()\n_f2.pour(50)\nassert _f2.drops == 50, 'Exactly 50 should be allowed.'\nassert OUTPUT.strip() == '30', f\"Expected '30', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip steadies the flask: 'Check where the pour would land before storing it, and only store it if the flask can still take it.'",
@@ -1119,8 +1119,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "30"
+              "overrides": {
+                "pour_amount": 20
+              },
+              "expectOutput": "40"
             }
           ],
           "skillRuneFor": "trial-64-07-05"
@@ -2074,7 +2076,7 @@
             {
               "id": "b",
               "label": "A messy label for the bulb object",
-              "explanation": "Spot on! One dot gets the whole bulb, and printing an object with no `__str__` shows a technical label."
+              "explanation": "Spot on! One dot gets the whole bulb, and printing a whole object shows a technical label instead of a tidy one."
             },
             {
               "id": "c",
@@ -2116,11 +2118,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\nclass Clasp:\n    def __init__(self, gem):\n        self.gem = gem\n    def worth(self):\n        return self.gem.???\n\nc = Clasp(Gem(12))\nprint(c.worth())\n",
-            "standard": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\nclass Clasp:\n    def __init__(self, gem):\n        self.gem = gem\n\nc = Clasp(Gem(12))\n",
+            "explorer": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\nclass Clasp:\n    def __init__(self, gem):\n        self.gem = gem\n    def worth(self):\n        return self.gem.???\n\ngem_value = 12\nc = Clasp(Gem(gem_value))\nprint(c.worth())\n",
+            "standard": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\nclass Clasp:\n    def __init__(self, gem):\n        self.gem = gem\n\ngem_value = 12\nc = Clasp(Gem(gem_value))\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\nclass Clasp:\n    def __init__(self, gem):\n        self.gem = gem\n    def worth(self):\n        return self.gem.value\n\nc = Clasp(Gem(12))\nprint(c.worth())\n",
+          "referenceSolution": "class Gem:\n    def __init__(self, value):\n        self.value = value\n\nclass Clasp:\n    def __init__(self, gem):\n        self.gem = gem\n    def worth(self):\n        return self.gem.value\n\ngem_value = 12\nc = Clasp(Gem(gem_value))\nprint(c.worth())\n",
           "testCode": "assert c.worth() == 12, f'Expected 12, got {c.worth()!r}'\nassert Clasp(Gem(3)).worth() == 3, 'It should read whatever gem is fitted.'\nassert OUTPUT.strip() == '12', f\"Expected '12', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip peers into the clasp: 'The first dot gets the gem. Add a second to reach the number on it.'",
@@ -2136,8 +2138,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "12"
+              "overrides": {
+                "gem_value": 5
+              },
+              "expectOutput": "5"
             }
           ],
           "skillRuneFor": "trial-64-09-01"
@@ -2181,7 +2185,7 @@
           "trialType": "code",
           "title": "Skill Rune: Build a Bracket for a Bell",
           "storyPrompt": "Build the holder yourself: a bracket that keeps a whole bell and can report how loud it rings.",
-          "objective": "Create `class Bracket:` whose `__init__(self, bell)` saves `self.bell`, with `ring(self)` returning the bell's `loud`. Build `b` from `Bell(70)`, then print `b.ring()`.",
+          "objective": "Create `class Bracket:` whose `__init__(self, bell)` saves `self.bell`, with `ring(self)` returning the bell's `loud`. Build `b` from `Bell(bell_loud)`, then print `b.ring()`.",
           "concepts": [
             "classes_intro",
             "world_scripting_3d"
@@ -2189,11 +2193,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Bell:\n    def __init__(self, loud):\n        self.loud = loud\n\nclass Bracket:\n    def __init__(self, bell):\n        self.bell = ???\n    def ring(self):\n        return self.bell.loud\n\nb = Bracket(Bell(70))\nprint(b.ring())\n",
-            "standard": "class Bell:\n    def __init__(self, loud):\n        self.loud = loud\n\n# Define class Bracket holding a bell, with ring(self) returning the bell's loud\n",
+            "explorer": "class Bell:\n    def __init__(self, loud):\n        self.loud = loud\n\nclass Bracket:\n    def __init__(self, bell):\n        self.bell = ???\n    def ring(self):\n        return self.bell.loud\n\nbell_loud = 70\nb = Bracket(Bell(bell_loud))\nprint(b.ring())\n",
+            "standard": "class Bell:\n    def __init__(self, loud):\n        self.loud = loud\n\n# Define class Bracket holding a bell, with ring(self) returning the bell's loud\nbell_loud = 70\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Bell:\n    def __init__(self, loud):\n        self.loud = loud\n\nclass Bracket:\n    def __init__(self, bell):\n        self.bell = bell\n    def ring(self):\n        return self.bell.loud\n\nb = Bracket(Bell(70))\nprint(b.ring())\n",
+          "referenceSolution": "class Bell:\n    def __init__(self, loud):\n        self.loud = loud\n\nclass Bracket:\n    def __init__(self, bell):\n        self.bell = bell\n    def ring(self):\n        return self.bell.loud\n\nbell_loud = 70\nb = Bracket(Bell(bell_loud))\nprint(b.ring())\n",
           "testCode": "assert b.ring() == 70, f'Expected 70, got {b.ring()!r}'\nassert Bracket(Bell(2)).ring() == 2, 'The bracket should report whatever bell it holds.'\nassert OUTPUT.strip() == '70', f\"Expected '70', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip hangs the bell: 'Save the whole bell in the setup line, then reach through it in the action.'",
@@ -2209,8 +2213,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "70"
+              "overrides": {
+                "bell_loud": 15
+              },
+              "expectOutput": "15"
             }
           ],
           "skillRuneFor": "trial-64-09-03"
@@ -2706,11 +2712,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Egg:\n    def __init__(self, size):\n        self.size = size\n\nclass Nest:\n    def __init__(self, eggs):\n        self.eggs = eggs\n    def count(self):\n        return len(self.???)\n\nn = Nest([Egg(2), Egg(4), Egg(6), Egg(8)])\nprint(n.count())\n",
-            "standard": "class Egg:\n    def __init__(self, size):\n        self.size = size\n\nclass Nest:\n    def __init__(self, eggs):\n        self.eggs = eggs\n\nn = Nest([Egg(2), Egg(4), Egg(6), Egg(8)])\n",
+            "explorer": "class Egg:\n    def __init__(self, size):\n        self.size = size\n\nclass Nest:\n    def __init__(self, eggs):\n        self.eggs = eggs\n    def count(self):\n        return len(self.???)\n\negg_sizes = [2, 4, 6, 8]\nn = Nest([Egg(s) for s in egg_sizes])\nprint(n.count())\n",
+            "standard": "class Egg:\n    def __init__(self, size):\n        self.size = size\n\nclass Nest:\n    def __init__(self, eggs):\n        self.eggs = eggs\n\negg_sizes = [2, 4, 6, 8]\nn = Nest([Egg(s) for s in egg_sizes])\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Egg:\n    def __init__(self, size):\n        self.size = size\n\nclass Nest:\n    def __init__(self, eggs):\n        self.eggs = eggs\n    def count(self):\n        return len(self.eggs)\n\nn = Nest([Egg(2), Egg(4), Egg(6), Egg(8)])\nprint(n.count())\n",
+          "referenceSolution": "class Egg:\n    def __init__(self, size):\n        self.size = size\n\nclass Nest:\n    def __init__(self, eggs):\n        self.eggs = eggs\n    def count(self):\n        return len(self.eggs)\n\negg_sizes = [2, 4, 6, 8]\nn = Nest([Egg(s) for s in egg_sizes])\nprint(n.count())\n",
           "testCode": "assert n.count() == 4, f'Expected 4, got {n.count()!r}'\nassert Nest([]).count() == 0, 'An empty nest should count zero.'\nassert OUTPUT.strip() == '4', f\"Expected '4', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip looks into the nest: 'Measure the list the nest is keeping, not the nest itself.'",
@@ -2727,8 +2733,14 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "4"
+              "overrides": {
+                "egg_sizes": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "expectOutput": "3"
             }
           ],
           "skillRuneFor": "trial-64-10-01"
@@ -2774,7 +2786,7 @@
           "trialType": "code",
           "title": "Skill Rune: Build a Crate of Shards",
           "storyPrompt": "Build the holder yourself: a crate that takes a whole list of shards and reports how many it carries.",
-          "objective": "Create `class Crate:` whose `__init__(self, shards)` saves `self.shards`, with `count(self)` returning how many there are. Build `c` from three shards, then print `c.count()`.",
+          "objective": "Create `class Crate:` whose `__init__(self, shards)` saves `self.shards`, with `count(self)` returning how many there are. Build `c` from one shard per glow in `shard_glows`, then print `c.count()`.",
           "concepts": [
             "classes_intro",
             "lists",
@@ -2783,11 +2795,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = ???\n    def count(self):\n        return len(self.shards)\n\nc = Crate([Shard(1), Shard(2), Shard(3)])\nprint(c.count())\n",
-            "standard": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\n# Define class Crate holding a list of shards, with count(self)\n",
+            "explorer": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = ???\n    def count(self):\n        return len(self.shards)\n\nshard_glows = [1, 2, 3]\nc = Crate([Shard(g) for g in shard_glows])\nprint(c.count())\n",
+            "standard": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\n# Define class Crate holding a list of shards, with count(self)\nshard_glows = [1, 2, 3]\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def count(self):\n        return len(self.shards)\n\nc = Crate([Shard(1), Shard(2), Shard(3)])\nprint(c.count())\n",
+          "referenceSolution": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def count(self):\n        return len(self.shards)\n\nshard_glows = [1, 2, 3]\nc = Crate([Shard(g) for g in shard_glows])\nprint(c.count())\n",
           "testCode": "assert c.count() == 3, f'Expected 3, got {c.count()!r}'\nassert Crate([]).count() == 0, 'An empty crate should count zero.'\nassert OUTPUT.strip() == '3', f\"Expected '3', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip loads the crate: 'The setup line takes the whole list as one input and saves it onto the crate.'",
@@ -2804,8 +2816,13 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "3"
+              "overrides": {
+                "shard_glows": [
+                  4,
+                  5
+                ]
+              },
+              "expectOutput": "2"
             }
           ],
           "skillRuneFor": "trial-64-10-03"
@@ -2824,11 +2841,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def total(self):\n        total = 0\n        for s in self.shards:\n            total += s.???\n        return total\n\nc = Crate([Shard(4), Shard(6)])\nprint(c.total())\n",
-            "standard": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n\nc = Crate([Shard(4), Shard(6)])\n",
+            "explorer": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def total(self):\n        total = 0\n        for s in self.shards:\n            total += s.???\n        return total\n\nshard_glows = [4, 6]\nc = Crate([Shard(g) for g in shard_glows])\nprint(c.total())\n",
+            "standard": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n\nshard_glows = [4, 6]\nc = Crate([Shard(g) for g in shard_glows])\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def total(self):\n        total = 0\n        for s in self.shards:\n            total += s.glow\n        return total\n\nc = Crate([Shard(4), Shard(6)])\nprint(c.total())\n",
+          "referenceSolution": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def total(self):\n        total = 0\n        for s in self.shards:\n            total += s.glow\n        return total\n\nshard_glows = [4, 6]\nc = Crate([Shard(g) for g in shard_glows])\nprint(c.total())\n",
           "testCode": "assert c.total() == 10, f'Expected 10, got {c.total()!r}'\nassert Crate([]).total() == 0, 'An empty crate should total zero.'\nassert OUTPUT.strip() == '10', f\"Expected '10', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip counts along the crate: 'The loop lives inside the action and walks `self.shards`.'",
@@ -2845,8 +2862,14 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "10"
+              "overrides": {
+                "shard_glows": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "expectOutput": "6"
             }
           ],
           "skillRuneFor": "trial-64-10-04"
@@ -2865,11 +2888,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def store(self, shard):\n        self.shards.append(???)\n    def count(self):\n        return len(self.shards)\n\nc = Crate([Shard(1)])\nc.store(Shard(9))\nprint(c.count())\n",
-            "standard": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def count(self):\n        return len(self.shards)\n\nc = Crate([Shard(1)])\n",
+            "explorer": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def store(self, shard):\n        self.shards.append(???)\n    def count(self):\n        return len(self.shards)\n\nstart_glows = [1]\nc = Crate([Shard(g) for g in start_glows])\nc.store(Shard(9))\nprint(c.count())\n",
+            "standard": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def count(self):\n        return len(self.shards)\n\nstart_glows = [1]\nc = Crate([Shard(g) for g in start_glows])\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def store(self, shard):\n        self.shards.append(shard)\n    def count(self):\n        return len(self.shards)\n\nc = Crate([Shard(1)])\nc.store(Shard(9))\nprint(c.count())\n",
+          "referenceSolution": "class Shard:\n    def __init__(self, glow):\n        self.glow = glow\n\nclass Crate:\n    def __init__(self, shards):\n        self.shards = shards\n    def store(self, shard):\n        self.shards.append(shard)\n    def count(self):\n        return len(self.shards)\n\nstart_glows = [1]\nc = Crate([Shard(g) for g in start_glows])\nc.store(Shard(9))\nprint(c.count())\n",
           "testCode": "assert c.count() == 2, f'Expected 2 after storing one shard, got {c.count()!r}'\n_c = Crate([])\n_c.store(Shard(1))\n_c.store(Shard(1))\nassert _c.count() == 2, 'Each store should add one shard.'\nassert OUTPUT.strip() == '2', f\"Expected '2', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip slides the shard in: 'The action is handed a whole shard. Put it onto the end of the crate's own list.'",
@@ -2885,8 +2908,14 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "2"
+              "overrides": {
+                "start_glows": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "expectOutput": "4"
             }
           ],
           "skillRuneFor": "trial-64-10-05"
@@ -3306,11 +3335,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Cart:\n    def __init__(self, load):\n        self.load = load\n\na = Cart(7)\nb = Cart(7)\nprint(a == b)\nprint(a.load == b.???)\n",
-            "standard": "class Cart:\n    def __init__(self, load):\n        self.load = load\n\na = Cart(7)\nb = Cart(7)\n",
+            "explorer": "class Cart:\n    def __init__(self, load):\n        self.load = load\n\nload_a = 7\nload_b = 7\na = Cart(load_a)\nb = Cart(load_b)\nprint(a == b)\nprint(a.load == b.???)\n",
+            "standard": "class Cart:\n    def __init__(self, load):\n        self.load = load\n\nload_a = 7\nload_b = 7\na = Cart(load_a)\nb = Cart(load_b)\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Cart:\n    def __init__(self, load):\n        self.load = load\n\na = Cart(7)\nb = Cart(7)\nprint(a == b)\nprint(a.load == b.load)\n",
+          "referenceSolution": "class Cart:\n    def __init__(self, load):\n        self.load = load\n\nload_a = 7\nload_b = 7\na = Cart(load_a)\nb = Cart(load_b)\nprint(a == b)\nprint(a.load == b.load)\n",
           "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['False', 'True'], f'Got {lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip weighs the carts, then looks at the carts themselves: 'Comparing the carts asks if they are one cart. Comparing their loads asks if the numbers match.'",
@@ -3325,8 +3354,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "False\nTrue"
+              "overrides": {
+                "load_b": 9
+              },
+              "expectOutput": "False\nFalse"
             }
           ],
           "skillRuneFor": "trial-64-11-01"
@@ -3379,11 +3410,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Lantern:\n    def __init__(self, glow):\n        self.glow = glow\n    def brighter_than(self, other):\n        return self.glow > ???\n\nbig = Lantern(8)\nsmall = Lantern(2)\nprint(big.brighter_than(small))\n",
-            "standard": "# Define class Lantern saving glow, with brighter_than(self, other)\n",
+            "explorer": "class Lantern:\n    def __init__(self, glow):\n        self.glow = glow\n    def brighter_than(self, other):\n        return self.glow > ???\n\nbig_glow = 8\nsmall_glow = 2\nbig = Lantern(big_glow)\nsmall = Lantern(small_glow)\nprint(big.brighter_than(small))\n",
+            "standard": "# Define class Lantern saving glow, with brighter_than(self, other)\nbig_glow = 8\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Lantern:\n    def __init__(self, glow):\n        self.glow = glow\n    def brighter_than(self, other):\n        return self.glow > other.glow\n\nbig = Lantern(8)\nsmall = Lantern(2)\nprint(big.brighter_than(small))\n",
+          "referenceSolution": "class Lantern:\n    def __init__(self, glow):\n        self.glow = glow\n    def brighter_than(self, other):\n        return self.glow > other.glow\n\nbig_glow = 8\nsmall_glow = 2\nbig = Lantern(big_glow)\nsmall = Lantern(small_glow)\nprint(big.brighter_than(small))\n",
           "testCode": "assert big.brighter_than(small) is True and small.brighter_than(big) is False, 'It should answer either way round.'\nassert OUTPUT.strip() == 'True', f\"Expected 'True', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip sets the lanterns side by side: 'Two lanterns are in the action. Read the glow off each one.'",
@@ -3400,8 +3431,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "True"
+              "overrides": {
+                "big_glow": 1
+              },
+              "expectOutput": "False"
             }
           ],
           "skillRuneFor": "trial-64-11-03"
@@ -3420,11 +3453,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Bell:\n    def __init__(self, name, loud):\n        self.name = name\n        self.loud = loud\n    def louder(self, other):\n        if self.loud >= other.loud:\n            return self\n        return ???\n\nbig = Bell(\"Deep\", 9)\nsmall = Bell(\"Tink\", 2)\nprint(big.louder(small).name)\n",
-            "standard": "# Define class Bell saving name and loud, with louder(self, other) handing back a bell\n",
+            "explorer": "class Bell:\n    def __init__(self, name, loud):\n        self.name = name\n        self.loud = loud\n    def louder(self, other):\n        if self.loud >= other.loud:\n            return self\n        return ???\n\ndeep_loud = 9\ntink_loud = 2\nbig = Bell(\"Deep\", deep_loud)\nsmall = Bell(\"Tink\", tink_loud)\nprint(big.louder(small).name)\n",
+            "standard": "# Define class Bell saving name and loud, with louder(self, other) handing back a bell\ntink_loud = 2\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Bell:\n    def __init__(self, name, loud):\n        self.name = name\n        self.loud = loud\n    def louder(self, other):\n        if self.loud >= other.loud:\n            return self\n        return other\n\nbig = Bell(\"Deep\", 9)\nsmall = Bell(\"Tink\", 2)\nprint(big.louder(small).name)\n",
+          "referenceSolution": "class Bell:\n    def __init__(self, name, loud):\n        self.name = name\n        self.loud = loud\n    def louder(self, other):\n        if self.loud >= other.loud:\n            return self\n        return other\n\ndeep_loud = 9\ntink_loud = 2\nbig = Bell(\"Deep\", deep_loud)\nsmall = Bell(\"Tink\", tink_loud)\nprint(big.louder(small).name)\n",
           "testCode": "assert big.louder(small).name == 'Deep' and small.louder(big).name == 'Deep', 'It should pick the louder bell either way round.'\nassert OUTPUT.strip() == 'Deep', f\"Expected 'Deep', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip rings both: 'The action hands back a whole bell, so you can read its name afterwards with a dot.'",
@@ -3442,8 +3475,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "Deep"
+              "overrides": {
+                "tink_loud": 20
+              },
+              "expectOutput": "Tink"
             }
           ],
           "skillRuneFor": "trial-64-11-04"
@@ -3462,11 +3497,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Stone:\n    def __init__(self, name, mass):\n        self.name = name\n        self.mass = mass\n    def heavier(self, other):\n        if self.mass >= other.mass:\n            return self\n        return other\n\npile = [Stone(\"Grey\", 4), Stone(\"Flint\", 11), Stone(\"Chalk\", 2)]\nbest = pile[0]\nfor s in pile:\n    best = best.heavier(???)\nprint(best.name)\n",
-            "standard": "class Stone:\n    def __init__(self, name, mass):\n        self.name = name\n        self.mass = mass\n    def heavier(self, other):\n        if self.mass >= other.mass:\n            return self\n        return other\n\npile = [Stone(\"Grey\", 4), Stone(\"Flint\", 11), Stone(\"Chalk\", 2)]\n",
+            "explorer": "class Stone:\n    def __init__(self, name, mass):\n        self.name = name\n        self.mass = mass\n    def heavier(self, other):\n        if self.mass >= other.mass:\n            return self\n        return other\n\nflint_mass = 11\npile = [Stone(\"Grey\", 4), Stone(\"Flint\", flint_mass), Stone(\"Chalk\", 2)]\nbest = pile[0]\nfor s in pile:\n    best = best.heavier(???)\nprint(best.name)\n",
+            "standard": "class Stone:\n    def __init__(self, name, mass):\n        self.name = name\n        self.mass = mass\n    def heavier(self, other):\n        if self.mass >= other.mass:\n            return self\n        return other\n\nflint_mass = 11\npile = [Stone(\"Grey\", 4), Stone(\"Flint\", flint_mass), Stone(\"Chalk\", 2)]\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Stone:\n    def __init__(self, name, mass):\n        self.name = name\n        self.mass = mass\n    def heavier(self, other):\n        if self.mass >= other.mass:\n            return self\n        return other\n\npile = [Stone(\"Grey\", 4), Stone(\"Flint\", 11), Stone(\"Chalk\", 2)]\nbest = pile[0]\nfor s in pile:\n    best = best.heavier(s)\nprint(best.name)\n",
+          "referenceSolution": "class Stone:\n    def __init__(self, name, mass):\n        self.name = name\n        self.mass = mass\n    def heavier(self, other):\n        if self.mass >= other.mass:\n            return self\n        return other\n\nflint_mass = 11\npile = [Stone(\"Grey\", 4), Stone(\"Flint\", flint_mass), Stone(\"Chalk\", 2)]\nbest = pile[0]\nfor s in pile:\n    best = best.heavier(s)\nprint(best.name)\n",
           "testCode": "assert best.name == 'Flint', f\"Expected 'Flint', got {best.name!r}\"\nassert OUTPUT.strip() == 'Flint', f\"Expected 'Flint', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip lifts each stone in turn: 'Hold one stone, and ask it to outweigh the next. Keep whichever comes back.'",
@@ -3481,8 +3516,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "Flint"
+              "overrides": {
+                "flint_mass": 1
+              },
+              "expectOutput": "Grey"
             }
           ],
           "skillRuneFor": "trial-64-11-05"
@@ -3500,11 +3537,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Gear:\n    def __init__(self, teeth):\n        self.teeth = teeth\n    def matches(self, other):\n        return self.teeth == ???\n\na = Gear(12)\nb = Gear(12)\nprint(a.matches(b))\n",
-            "standard": "# Define class Gear saving teeth, with matches(self, other)\n",
+            "explorer": "class Gear:\n    def __init__(self, teeth):\n        self.teeth = teeth\n    def matches(self, other):\n        return self.teeth == ???\n\na_teeth = 12\nb_teeth = 12\na = Gear(a_teeth)\nb = Gear(b_teeth)\nprint(a.matches(b))\n",
+            "standard": "# Define class Gear saving teeth, with matches(self, other)\nb_teeth = 12\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Gear:\n    def __init__(self, teeth):\n        self.teeth = teeth\n    def matches(self, other):\n        return self.teeth == other.teeth\n\na = Gear(12)\nb = Gear(12)\nprint(a.matches(b))\n",
+          "referenceSolution": "class Gear:\n    def __init__(self, teeth):\n        self.teeth = teeth\n    def matches(self, other):\n        return self.teeth == other.teeth\n\na_teeth = 12\nb_teeth = 12\na = Gear(a_teeth)\nb = Gear(b_teeth)\nprint(a.matches(b))\n",
           "testCode": "assert a.matches(b) is True, 'Two 12-tooth gears should match.'\nassert Gear(4).matches(Gear(5)) is False, 'Different teeth should not match.'\nassert OUTPUT.strip() == 'True', f\"Expected 'True', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip counts the teeth on both: 'Comparing the gears themselves asks if they are one gear. Compare their numbers instead.'",
@@ -3521,8 +3558,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "True"
+              "overrides": {
+                "b_teeth": 20
+              },
+              "expectOutput": "False"
             }
           ],
           "skillRuneFor": "trial-64-11-03"
@@ -3852,6 +3891,7 @@
             "tier2_pattern": "`Banner.crest = ...` changes the shared value for everyone. `a.crest = ...` gives `a` its own, leaving the blueprint's alone.",
             "tier3_walkthrough": "Tap Option C (`Dragon Pyria`): `a` now has its own crest, while `b` still reads the shared one."
           },
+          "isBonus": true,
           "difficultyOverride": null
         },
         {
@@ -3866,11 +3906,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Blade:\n    forge = \"Sky-Forge\"\n    def __init__(self, length):\n        self.length = length\n\nb = Blade(30)\nprint(b.???, b.length)\n",
-            "standard": "class Blade:\n    forge = \"Sky-Forge\"\n    def __init__(self, length):\n        self.length = length\n\nb = Blade(30)\n",
+            "explorer": "class Blade:\n    forge = \"Sky-Forge\"\n    def __init__(self, length):\n        self.length = length\n\nlength = 30\nb = Blade(length)\nprint(b.???, b.length)\n",
+            "standard": "class Blade:\n    forge = \"Sky-Forge\"\n    def __init__(self, length):\n        self.length = length\n\nlength = 30\nb = Blade(length)\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Blade:\n    forge = \"Sky-Forge\"\n    def __init__(self, length):\n        self.length = length\n\nb = Blade(30)\nprint(b.forge, b.length)\n",
+          "referenceSolution": "class Blade:\n    forge = \"Sky-Forge\"\n    def __init__(self, length):\n        self.length = length\n\nlength = 30\nb = Blade(length)\nprint(b.forge, b.length)\n",
           "testCode": "assert OUTPUT.strip() == 'Sky-Forge 30', f\"Expected 'Sky-Forge 30', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip checks the blade and the stamp on it: 'One value was written once in the blueprint, the other handed in per blade. Both read with a dot.'",
@@ -3885,8 +3925,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "Sky-Forge 30"
+              "overrides": {
+                "length": 12
+              },
+              "expectOutput": "Sky-Forge 12"
             }
           ],
           "skillRuneFor": "trial-64-12-01"
@@ -3967,23 +4009,23 @@
           "trialType": "code",
           "title": "Skill Rune: Repaint Every Helm at Once",
           "storyPrompt": "The helms all share one colour. Change it on the blueprint and every helm, old or new, follows.",
-          "objective": "Create `class Helm:` with `colour = \"grey\"` in the class body. Build `x` and `y`, then set the blueprint's `colour` to `\"gold\"` and print `x.colour` and `y.colour` on one line.",
+          "objective": "Create `class Helm:` with `colour = \"grey\"` in the class body. Build `x` and `y`, then set the blueprint's `colour` to `new_colour` and print `x.colour` and `y.colour` on one line.",
           "concepts": [
             "classes_intro"
           ],
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Helm:\n    colour = \"grey\"\n\nx = Helm()\ny = Helm()\n???.colour = \"gold\"\nprint(x.colour, y.colour)\n",
-            "standard": "# Define class Helm with a shared colour, then change it on the blueprint\n",
+            "explorer": "class Helm:\n    colour = \"grey\"\n\nx = Helm()\ny = Helm()\nnew_colour = \"gold\"\n???.colour = new_colour\nprint(x.colour, y.colour)\n",
+            "standard": "# Define class Helm with a shared colour, then change it on the blueprint\nnew_colour = \"gold\"\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Helm:\n    colour = \"grey\"\n\nx = Helm()\ny = Helm()\nHelm.colour = \"gold\"\nprint(x.colour, y.colour)\n",
+          "referenceSolution": "class Helm:\n    colour = \"grey\"\n\nx = Helm()\ny = Helm()\nnew_colour = \"gold\"\nHelm.colour = new_colour\nprint(x.colour, y.colour)\n",
           "testCode": "assert x.colour == 'gold' and y.colour == 'gold', 'Both helms should see the new shared colour.'\nassert OUTPUT.strip() == 'gold gold', f\"Expected 'gold gold', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip repaints the blueprint: 'Set it by the blueprint's name, not on one helm.'",
             "tier2_pattern": "<BlueprintName>.colour = \"<new>\"",
-            "tier3_walkthrough": "Write:\nHelm.colour = \"gold\"\nprint(x.colour, y.colour)"
+            "tier3_walkthrough": "Write:\nnew_colour = \"gold\"\nHelm.colour = new_colour\nprint(x.colour, y.colour)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -3993,8 +4035,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "gold gold"
+              "overrides": {
+                "new_colour": "silver"
+              },
+              "expectOutput": "silver silver"
             }
           ],
           "skillRuneFor": "trial-64-12-04"
@@ -4012,11 +4056,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Shield:\n    maker = \"Bram\"\n    def __init__(self, weight):\n        self.weight = weight\n    def mark(self):\n        return f\"{???}: {self.weight}\"\n\ns = Shield(8)\nprint(s.mark())\n",
-            "standard": "# Define class Shield with a shared maker, a per-shield weight, and mark(self)\n",
+            "explorer": "class Shield:\n    maker = \"Bram\"\n    def __init__(self, weight):\n        self.weight = weight\n    def mark(self):\n        return f\"{???}: {self.weight}\"\n\nweight = 8\ns = Shield(weight)\nprint(s.mark())\n",
+            "standard": "# Define class Shield with a shared maker, a per-shield weight, and mark(self)\nweight = 8\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Shield:\n    maker = \"Bram\"\n    def __init__(self, weight):\n        self.weight = weight\n    def mark(self):\n        return f\"{self.maker}: {self.weight}\"\n\ns = Shield(8)\nprint(s.mark())\n",
+          "referenceSolution": "class Shield:\n    maker = \"Bram\"\n    def __init__(self, weight):\n        self.weight = weight\n    def mark(self):\n        return f\"{self.maker}: {self.weight}\"\n\nweight = 8\ns = Shield(weight)\nprint(s.mark())\n",
           "testCode": "assert s.mark() == 'Bram: 8', f\"Expected 'Bram: 8', got {s.mark()!r}\"\nassert Shield(1).mark() == 'Bram: 1', 'Every shield should read the same shared maker.'\nassert OUTPUT.strip() == 'Bram: 8', f\"Expected 'Bram: 8', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip reads the stamp: 'Both values come through `self`, even though only the weight is stored per shield.'",
@@ -4032,8 +4076,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "Bram: 8"
+              "overrides": {
+                "weight": 20
+              },
+              "expectOutput": "Bram: 20"
             }
           ],
           "skillRuneFor": "trial-64-12-05"
@@ -4050,11 +4096,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Bell:\n    foundry = \"Clockwork\"\n    def __init__(self, weight):\n        self.weight = weight\n\nb = Bell(55)\nprint(b.???)\nprint(b.weight)\n",
-            "standard": "class Bell:\n    foundry = \"Clockwork\"\n    def __init__(self, weight):\n        self.weight = weight\n\nb = Bell(55)\n",
+            "explorer": "class Bell:\n    foundry = \"Clockwork\"\n    def __init__(self, weight):\n        self.weight = weight\n\nweight = 55\nb = Bell(weight)\nprint(b.???)\nprint(b.weight)\n",
+            "standard": "class Bell:\n    foundry = \"Clockwork\"\n    def __init__(self, weight):\n        self.weight = weight\n\nweight = 55\nb = Bell(weight)\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Bell:\n    foundry = \"Clockwork\"\n    def __init__(self, weight):\n        self.weight = weight\n\nb = Bell(55)\nprint(b.foundry)\nprint(b.weight)\n",
+          "referenceSolution": "class Bell:\n    foundry = \"Clockwork\"\n    def __init__(self, weight):\n        self.weight = weight\n\nweight = 55\nb = Bell(weight)\nprint(b.foundry)\nprint(b.weight)\n",
           "testCode": "lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['Clockwork', '55'], f'Got {lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip reads the bell twice: 'One value is written once in the blueprint, the other handed in per bell.'",
@@ -4069,8 +4115,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "Clockwork\n55"
+              "overrides": {
+                "weight": 7
+              },
+              "expectOutput": "Clockwork\n7"
             }
           ],
           "skillRuneFor": "trial-64-12-01"
@@ -4335,32 +4383,34 @@
         {
           "id": "trial-64-05-06",
           "trialType": "code",
-          "title": "Make a Moving 3D Prop",
-          "storyPrompt": "Regular props stay still (`\"STATIC\"`), but some arena props move! Make a child class `MovingProp` that replaces `describe()`.",
-          "objective": "Create child class `MovingProp(Prop)` with `describe(self)` returning `'MOVING'`, then print `MovingProp().describe()`.",
+          "title": "Two Props, One Action Name",
+          "storyPrompt": "The arena holds stone pillars and floating orbs. They are built from two different blueprints, but if both have an action called `describe`, one loop can ask every prop about itself.",
+          "objective": "Write two classes, `StonePillar` and `FloatingOrb`, each with a `describe(self)` action. `StonePillar` returns `'STATIC'` and `FloatingOrb` returns `'MOVING'`. Then loop over one of each and print what `describe()` gives back.",
           "concepts": [
-            "class_inheritance",
-            "world_scripting_3d"
+            "classes_intro",
+            "world_scripting_3d",
+            "for_loops"
           ],
           "shardReward": 218,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Prop:\n    def describe(self): return \"STATIC\"\n\nclass MovingProp(Prop):\n    def describe(self):\n        return \"???\"\n\nprint(MovingProp().describe())\n",
-            "standard": "class Prop:\n    def describe(self):\n        return \"STATIC\"\n\n",
+            "explorer": "class StonePillar:\n    def describe(self):\n        return \"STATIC\"\n\nclass FloatingOrb:\n    def describe(self):\n        return \"???\"\n\nfor prop in [StonePillar(), FloatingOrb()]:\n    print(prop.describe())\n",
+            "standard": "class StonePillar:\n    def describe(self):\n        return \"STATIC\"\n\n",
             "challenge": ""
           },
-          "referenceSolution": "class Prop:\n    def describe(self):\n        return \"STATIC\"\n\nclass MovingProp(Prop):\n    def describe(self):\n        return \"MOVING\"\n\nprint(MovingProp().describe())\n",
-          "testCode": "assert issubclass(MovingProp, Prop) and MovingProp().describe() == 'MOVING'\nassert OUTPUT.strip() == 'MOVING', f'Got {OUTPUT.strip()!r}'\n",
+          "referenceSolution": "class StonePillar:\n    def describe(self):\n        return \"STATIC\"\n\nclass FloatingOrb:\n    def describe(self):\n        return \"MOVING\"\n\nfor prop in [StonePillar(), FloatingOrb()]:\n    print(prop.describe())\n",
+          "testCode": "assert StonePillar().describe() == 'STATIC', f'StonePillar().describe() gave {StonePillar().describe()!r}'\nassert FloatingOrb().describe() == 'MOVING', f'FloatingOrb().describe() gave {FloatingOrb().describe()!r}'\nassert not issubclass(FloatingOrb, StonePillar) and not issubclass(StonePillar, FloatingOrb), 'Keep the two blueprints separate: neither one is built from the other'\nassert OUTPUT.strip().splitlines() == ['STATIC', 'MOVING'], f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Inherit from `Prop` using parentheses, define `describe(self)` returning the new text, and print `MovingProp().describe()`.",
-            "tier2_pattern": "class MovingProp(<parent>):\n    def describe(self):\n        return \"<label>\"\n\nprint(MovingProp().describe())",
-            "tier3_walkthrough": "Add:\nclass MovingProp(Prop):\n    def describe(self):\n        return \"MOVING\"\n\nprint(MovingProp().describe())"
+            "tier1_nudge": "Write the two classes one after the other. Give each one its own `describe(self)` that returns its word. The loop then calls `prop.describe()` without caring which blueprint the prop came from.",
+            "tier2_pattern": "class FloatingOrb:\n    def describe(self):\n        return \"<word>\"\n\nfor prop in [StonePillar(), FloatingOrb()]:\n    print(prop.describe())",
+            "tier3_walkthrough": "Add:\nclass FloatingOrb:\n    def describe(self):\n        return \"MOVING\"\n\nfor prop in [StonePillar(), FloatingOrb()]:\n    print(prop.describe())"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "class",
             "def",
             "return",
+            "for",
             "call:print"
           ]
         },
@@ -4732,11 +4782,11 @@
         {
           "id": "trial-64-05-r6",
           "trialType": "code",
-          "title": "Skill Rune: Flying Arena Prop",
-          "storyPrompt": "Most arena props stand still. A `FlyingProp` is a child class of `Prop` that zooms around, so give it its own `describe` action.",
-          "objective": "Create child class `FlyingProp(Prop)` with its own `describe(self)` returning text like `FLYING AT 7`, using `self.speed`. Then print `FlyingProp(speed).describe()`.",
+          "title": "Skill Rune: Both Props Report In",
+          "storyPrompt": "Vector wants every prop in the arena to say what it is and how tall it stands. Two different blueprints, the same action name, one loop.",
+          "objective": "Write `StonePillar` and `FloatingOrb`. Each one stores a height when it is built and has a `describe(self)` action returning text like `PILLAR 7` or `ORB 7`. Loop over one of each, built with `height`, and print what `describe()` gives back.",
           "concepts": [
-            "class_inheritance",
+            "classes_intro",
             "world_scripting_3d",
             "f_strings"
           ],
@@ -4744,31 +4794,32 @@
           "unlockId": null,
           "skillRuneFor": "trial-64-05-06",
           "starterCode": {
-            "explorer": "class Prop:\n    def __init__(self, speed):\n        self.speed = speed\n    def describe(self):\n        return \"STILL\"\n\nclass FlyingProp(Prop):\n    def describe(self):\n        return f\"FLYING AT {self.???}\"\n\nspeed = 7\nprint(FlyingProp(speed).describe())\n",
-            "standard": "class Prop:\n    def __init__(self, speed):\n        self.speed = speed\n    def describe(self):\n        return \"STILL\"\n\nspeed = 7\n",
+            "explorer": "class StonePillar:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"PILLAR {self.height}\"\n\nclass FloatingOrb:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"ORB {self.???}\"\n\nheight = 7\nfor prop in [StonePillar(height), FloatingOrb(height)]:\n    print(prop.describe())\n",
+            "standard": "class StonePillar:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"PILLAR {self.height}\"\n\nheight = 7\n",
             "challenge": ""
           },
-          "referenceSolution": "class Prop:\n    def __init__(self, speed):\n        self.speed = speed\n    def describe(self):\n        return \"STILL\"\n\nclass FlyingProp(Prop):\n    def describe(self):\n        return f\"FLYING AT {self.speed}\"\n\nspeed = 7\nprint(FlyingProp(speed).describe())\n",
-          "testCode": "assert issubclass(FlyingProp, Prop), \"FlyingProp should be a child class of Prop: class FlyingProp(Prop):\"\nassert Prop(3).describe() == \"STILL\", \"Prop's own describe() should not change\"\nassert FlyingProp(3).describe() == \"FLYING AT 3\", f\"Expected FlyingProp(3).describe() to be 'FLYING AT 3', got {FlyingProp(3).describe()!r}\"\n_exp_out = 'FLYING AT 7'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "class StonePillar:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"PILLAR {self.height}\"\n\nclass FloatingOrb:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"ORB {self.height}\"\n\nheight = 7\nfor prop in [StonePillar(height), FloatingOrb(height)]:\n    print(prop.describe())\n",
+          "testCode": "assert StonePillar(3).describe() == 'PILLAR 3', f'StonePillar(3).describe() gave {StonePillar(3).describe()!r}'\nassert FloatingOrb(3).describe() == 'ORB 3', f'FloatingOrb(3).describe() gave {FloatingOrb(3).describe()!r}'\nassert not issubclass(FloatingOrb, StonePillar) and not issubclass(StonePillar, FloatingOrb), 'Keep the two blueprints separate: neither one is built from the other'\nassert OUTPUT.strip().splitlines() == [f'PILLAR {height}', f'ORB {height}'], f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Make `FlyingProp` a child class of `Prop` with parentheses, then give it its own `describe(self)` that returns an f-string using `self.speed`.",
-            "tier2_pattern": "class FlyingProp(<parent>):\n    def describe(self):\n        return f\"FLYING AT {<speed_value>}\"\n\nprint(FlyingProp(speed).describe())",
-            "tier3_walkthrough": "Write:\nclass FlyingProp(Prop):\n    def describe(self):\n        return f\"FLYING AT {self.speed}\"\n\nprint(FlyingProp(speed).describe())"
+            "tier1_nudge": "`FloatingOrb` is built the same way as `StonePillar`: store the height when it is made, then return an f-string. Only the word in front changes.",
+            "tier2_pattern": "class FloatingOrb:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"ORB {<the height it stored>}\"",
+            "tier3_walkthrough": "Add:\nclass FloatingOrb:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"ORB {self.height}\"\n\nfor prop in [StonePillar(height), FloatingOrb(height)]:\n    print(prop.describe())"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "class",
             "def",
             "return",
+            "for",
             "fstring",
             "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "speed": 12
+                "height": 12
               },
-              "expectOutput": "FLYING AT 12"
+              "expectOutput": "PILLAR 12\nORB 12"
             }
           ]
         }
@@ -5093,30 +5144,33 @@
             "tier2_pattern": "`step()` moves `\"shut\"` to `\"moving\"` and stops there. `signal` only returns `\"CLEAR\"` when the state is exactly `\"open\"`.",
             "tier3_walkthrough": "Tap Option C (`HOLD`): the gate is moving, not open."
           },
+          "isBonus": true,
           "difficultyOverride": null
         },
         {
           "id": "trial-64-13-r1",
           "trialType": "code",
           "title": "Skill Rune: The Valve Remembers",
-          "storyPrompt": "A valve on the gate holds its own state. Open it, then close it, and report where it ends up.",
-          "objective": "Call `v.open_up()` then `v.close_it()`, and print `v.state`.",
+          "storyPrompt": "A valve on the gate holds its own state. Work through the list of moves one at a time and report where the valve ends up.",
+          "objective": "Walk the `moves` list, calling `open_up()` for `\"open\"` and `close_it()` for anything else, then print `v.state`.",
           "concepts": [
-            "classes_intro"
+            "classes_intro",
+            "conditionals_if",
+            "for_loops"
           ],
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Valve:\n    def __init__(self):\n        self.state = \"closed\"\n    def open_up(self):\n        self.state = \"open\"\n    def close_it(self):\n        self.state = \"closed\"\n\nv = Valve()\nv.open_up()\nv.???()\nprint(v.state)\n",
-            "standard": "class Valve:\n    def __init__(self):\n        self.state = \"closed\"\n    def open_up(self):\n        self.state = \"open\"\n    def close_it(self):\n        self.state = \"closed\"\n\nv = Valve()\n",
+            "explorer": "class Valve:\n    def __init__(self):\n        self.state = \"closed\"\n    def open_up(self):\n        self.state = \"open\"\n    def close_it(self):\n        self.state = \"closed\"\n\nmoves = [\"open\", \"close\"]\nv = Valve()\nfor m in moves:\n    if m == \"open\":\n        v.open_up()\n    else:\n        v.???()\nprint(v.state)\n",
+            "standard": "class Valve:\n    def __init__(self):\n        self.state = \"closed\"\n    def open_up(self):\n        self.state = \"open\"\n    def close_it(self):\n        self.state = \"closed\"\n\nv = Valve()\nmoves = [\"open\", \"close\"]\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Valve:\n    def __init__(self):\n        self.state = \"closed\"\n    def open_up(self):\n        self.state = \"open\"\n    def close_it(self):\n        self.state = \"closed\"\n\nv = Valve()\nv.open_up()\nv.close_it()\nprint(v.state)\n",
+          "referenceSolution": "class Valve:\n    def __init__(self):\n        self.state = \"closed\"\n    def open_up(self):\n        self.state = \"open\"\n    def close_it(self):\n        self.state = \"closed\"\n\nmoves = [\"open\", \"close\"]\nv = Valve()\nfor m in moves:\n    if m == \"open\":\n        v.open_up()\n    else:\n        v.close_it()\nprint(v.state)\n",
           "testCode": "assert v.state == 'closed', f\"Expected 'closed', got {v.state!r}\"\nassert OUTPUT.strip() == 'closed', f\"Expected 'closed', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip works the valve both ways: 'Each action replaces the stored word. The last one to run decides.'",
-            "tier2_pattern": "v.open_up()\nv.<closing_action>()\nprint(v.state)",
-            "tier3_walkthrough": "Write:\nv.open_up()\nv.close_it()\nprint(v.state)"
+            "tier2_pattern": "for m in moves:\n    if m == \"open\":\n        v.open_up()\n    else:\n        v.<closing_action>()",
+            "tier3_walkthrough": "Write:\nfor m in moves:\n    if m == \"open\":\n        v.open_up()\n    else:\n        v.close_it()\nprint(v.state)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -5125,8 +5179,13 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "closed"
+              "overrides": {
+                "moves": [
+                  "close",
+                  "open"
+                ]
+              },
+              "expectOutput": "open"
             }
           ],
           "skillRuneFor": "trial-64-13-01"
@@ -5170,19 +5229,20 @@
           "trialType": "code",
           "title": "Skill Rune: Build a Switch That Toggles",
           "storyPrompt": "Write the two-word state yourself: a switch that swaps between `\"down\"` and `\"up\"` every time it is thrown.",
-          "objective": "Create `class Switch:` starting `self.state` at `\"down\"`, with `throw(self)` swapping it to `\"up\"` and back. Throw it three times, then print `s.state`.",
+          "objective": "Create `class Switch:` starting `self.state` at `\"down\"`, with `throw(self)` swapping it to `\"up\"` and back. Throw it `throws` times, then print `s.state`.",
           "concepts": [
             "classes_intro",
-            "conditionals_if"
+            "conditionals_if",
+            "for_loops"
           ],
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Switch:\n    def __init__(self):\n        self.state = \"down\"\n    def throw(self):\n        if self.state == \"down\":\n            self.state = ???\n        else:\n            self.state = \"down\"\n\ns = Switch()\ns.throw()\ns.throw()\ns.throw()\nprint(s.state)\n",
-            "standard": "# Define class Switch starting state at \"down\", with throw(self) swapping it\n",
+            "explorer": "class Switch:\n    def __init__(self):\n        self.state = \"down\"\n    def throw(self):\n        if self.state == \"down\":\n            self.state = ???\n        else:\n            self.state = \"down\"\n\nthrows = 3\ns = Switch()\nfor _ in range(throws):\n    s.throw()\nprint(s.state)\n",
+            "standard": "# Define class Switch starting state at \"down\", with throw(self) swapping it\nthrows = 3\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Switch:\n    def __init__(self):\n        self.state = \"down\"\n    def throw(self):\n        if self.state == \"down\":\n            self.state = \"up\"\n        else:\n            self.state = \"down\"\n\ns = Switch()\ns.throw()\ns.throw()\ns.throw()\nprint(s.state)\n",
+          "referenceSolution": "class Switch:\n    def __init__(self):\n        self.state = \"down\"\n    def throw(self):\n        if self.state == \"down\":\n            self.state = \"up\"\n        else:\n            self.state = \"down\"\n\nthrows = 3\ns = Switch()\nfor _ in range(throws):\n    s.throw()\nprint(s.state)\n",
           "testCode": "assert s.state == 'up', f\"Expected 'up' after three throws, got {s.state!r}\"\n_t = Switch()\n_t.throw()\n_t.throw()\nassert _t.state == 'down', 'Two throws should come back to down.'\nassert OUTPUT.strip() == 'up', f\"Expected 'up', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip throws the switch: 'Read the word it is holding, then store the other one.'",
@@ -5198,8 +5258,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "up"
+              "overrides": {
+                "throws": 4
+              },
+              "expectOutput": "down"
             }
           ],
           "skillRuneFor": "trial-64-13-03"
@@ -5209,7 +5271,7 @@
           "trialType": "code",
           "title": "Skill Rune: The Bridge That Will Not Lower",
           "storyPrompt": "A bridge refuses to lower until it is unlocked. Give it an action that checks its own state and refuses otherwise.",
-          "objective": "Create `class Bridge:` starting `self.state` at `\"locked\"`, with `unlock(self)` setting it to `\"free\"`, and `lower(self)` returning `\"DOWN\"` only when the state is `\"free\"` and `\"STUCK\"` otherwise. Print `b.lower()`, unlock it, then print `b.lower()`.",
+          "objective": "Create `class Bridge:` starting `self.state` at `\"locked\"`, with `unlock(self)` setting it to `\"free\"`, and `lower(self)` returning `\"DOWN\"` only when the state is `\"free\"` and `\"STUCK\"` otherwise. Print `b.lower()`, unlock it when `key` is `\"turn\"`, then print `b.lower()` again.",
           "concepts": [
             "classes_intro",
             "conditionals_if"
@@ -5217,11 +5279,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Bridge:\n    def __init__(self):\n        self.state = \"locked\"\n    def unlock(self):\n        self.state = \"free\"\n    def lower(self):\n        if self.state == \"free\":\n            return \"DOWN\"\n        return ???\n\nb = Bridge()\nprint(b.lower())\nb.unlock()\nprint(b.lower())\n",
-            "standard": "# Define class Bridge with a state, unlock(self) and lower(self)\n",
+            "explorer": "class Bridge:\n    def __init__(self):\n        self.state = \"locked\"\n    def unlock(self):\n        self.state = \"free\"\n    def lower(self):\n        if self.state == \"free\":\n            return \"DOWN\"\n        return ???\n\nkey = \"turn\"\nb = Bridge()\nprint(b.lower())\nif key == \"turn\":\n    b.unlock()\nprint(b.lower())\n",
+            "standard": "# Define class Bridge with a state, unlock(self) and lower(self)\nkey = \"turn\"\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Bridge:\n    def __init__(self):\n        self.state = \"locked\"\n    def unlock(self):\n        self.state = \"free\"\n    def lower(self):\n        if self.state == \"free\":\n            return \"DOWN\"\n        return \"STUCK\"\n\nb = Bridge()\nprint(b.lower())\nb.unlock()\nprint(b.lower())\n",
+          "referenceSolution": "class Bridge:\n    def __init__(self):\n        self.state = \"locked\"\n    def unlock(self):\n        self.state = \"free\"\n    def lower(self):\n        if self.state == \"free\":\n            return \"DOWN\"\n        return \"STUCK\"\n\nkey = \"turn\"\nb = Bridge()\nprint(b.lower())\nif key == \"turn\":\n    b.unlock()\nprint(b.lower())\n",
           "testCode": "assert Bridge().lower() == 'STUCK', 'A locked bridge should refuse.'\n_b = Bridge()\n_b.unlock()\nassert _b.lower() == 'DOWN', 'An unlocked bridge should lower.'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['STUCK', 'DOWN'], f'Got {lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip checks the lock first: 'The action reads the bridge's own state before it answers.'",
@@ -5237,8 +5299,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "STUCK\nDOWN"
+              "overrides": {
+                "key": "lost"
+              },
+              "expectOutput": "STUCK\nSTUCK"
             }
           ],
           "skillRuneFor": "trial-64-13-04"
@@ -5248,19 +5312,20 @@
           "trialType": "code",
           "title": "Skill Rune: Three Stages of the Kiln Door",
           "storyPrompt": "The kiln door passes through `\"warming\"` on its way from `\"cold\"` to `\"hot\"`. One action steps it to whichever stage comes next.",
-          "objective": "Create `class Door:` starting `self.state` at `\"cold\"`, with `step(self)` moving `\"cold\"` to `\"warming\"`, `\"warming\"` to `\"hot\"`, and leaving `\"hot\"` alone. Step it three times, then print `d.state`.",
+          "objective": "Create `class Door:` starting `self.state` at `\"cold\"`, with `step(self)` moving `\"cold\"` to `\"warming\"`, `\"warming\"` to `\"hot\"`, and leaving `\"hot\"` alone. Step it `steps` times, then print `d.state`.",
           "concepts": [
             "classes_intro",
-            "conditionals_elif_else"
+            "conditionals_elif_else",
+            "for_loops"
           ],
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Door:\n    def __init__(self):\n        self.state = \"cold\"\n    def step(self):\n        if self.state == \"cold\":\n            self.state = \"warming\"\n        elif self.state == \"warming\":\n            self.state = ???\n\nd = Door()\nd.step()\nd.step()\nd.step()\nprint(d.state)\n",
-            "standard": "# Define class Door stepping cold -> warming -> hot, and staying hot\n",
+            "explorer": "class Door:\n    def __init__(self):\n        self.state = \"cold\"\n    def step(self):\n        if self.state == \"cold\":\n            self.state = \"warming\"\n        elif self.state == \"warming\":\n            self.state = ???\n\nsteps = 3\nd = Door()\nfor _ in range(steps):\n    d.step()\nprint(d.state)\n",
+            "standard": "# Define class Door stepping cold -> warming -> hot, and staying hot\nsteps = 3\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Door:\n    def __init__(self):\n        self.state = \"cold\"\n    def step(self):\n        if self.state == \"cold\":\n            self.state = \"warming\"\n        elif self.state == \"warming\":\n            self.state = \"hot\"\n\nd = Door()\nd.step()\nd.step()\nd.step()\nprint(d.state)\n",
+          "referenceSolution": "class Door:\n    def __init__(self):\n        self.state = \"cold\"\n    def step(self):\n        if self.state == \"cold\":\n            self.state = \"warming\"\n        elif self.state == \"warming\":\n            self.state = \"hot\"\n\nsteps = 3\nd = Door()\nfor _ in range(steps):\n    d.step()\nprint(d.state)\n",
           "testCode": "assert d.state == 'hot', f\"Expected 'hot', got {d.state!r}\"\n_d = Door()\n_d.step()\nassert _d.state == 'warming', 'One step should reach warming.'\nassert OUTPUT.strip() == 'hot', f\"Expected 'hot', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip watches the door heat: 'Each stage knows only the next one. The last stage has nowhere to go.'",
@@ -5276,8 +5341,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "hot"
+              "overrides": {
+                "steps": 1
+              },
+              "expectOutput": "warming"
             }
           ],
           "skillRuneFor": "trial-64-13-05"
@@ -5287,7 +5354,7 @@
           "trialType": "code",
           "title": "Skill Rune: The Lift Needs Power First",
           "storyPrompt": "The signal lift will not rise without power. Guard its action so it refuses while the power is still off.",
-          "objective": "Create `class Lift:` starting `self.state` at `\"dark\"`, with `power_on(self)` setting it to `\"live\"`, and `rise(self)` returning `\"RISING\"` only when the state is `\"live\"` and `\"DEAD\"` otherwise. Print `k.rise()`, power it on, then print `k.rise()`.",
+          "objective": "Create `class Lift:` starting `self.state` at `\"dark\"`, with `power_on(self)` setting it to `\"live\"`, and `rise(self)` returning `\"RISING\"` only when the state is `\"live\"` and `\"DEAD\"` otherwise. Print `k.rise()`, power it on when `switch` is `\"on\"`, then print `k.rise()` again.",
           "concepts": [
             "classes_intro",
             "conditionals_if"
@@ -5295,11 +5362,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Lift:\n    def __init__(self):\n        self.state = \"dark\"\n    def power_on(self):\n        self.state = \"live\"\n    def rise(self):\n        if self.state == ???:\n            return \"RISING\"\n        return \"DEAD\"\n\nk = Lift()\nprint(k.rise())\nk.power_on()\nprint(k.rise())\n",
-            "standard": "# Define class Lift with a state, power_on(self) and rise(self)\n",
+            "explorer": "class Lift:\n    def __init__(self):\n        self.state = \"dark\"\n    def power_on(self):\n        self.state = \"live\"\n    def rise(self):\n        if self.state == ???:\n            return \"RISING\"\n        return \"DEAD\"\n\nswitch = \"on\"\nk = Lift()\nprint(k.rise())\nif switch == \"on\":\n    k.power_on()\nprint(k.rise())\n",
+            "standard": "# Define class Lift with a state, power_on(self) and rise(self)\nswitch = \"on\"\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Lift:\n    def __init__(self):\n        self.state = \"dark\"\n    def power_on(self):\n        self.state = \"live\"\n    def rise(self):\n        if self.state == \"live\":\n            return \"RISING\"\n        return \"DEAD\"\n\nk = Lift()\nprint(k.rise())\nk.power_on()\nprint(k.rise())\n",
+          "referenceSolution": "class Lift:\n    def __init__(self):\n        self.state = \"dark\"\n    def power_on(self):\n        self.state = \"live\"\n    def rise(self):\n        if self.state == \"live\":\n            return \"RISING\"\n        return \"DEAD\"\n\nswitch = \"on\"\nk = Lift()\nprint(k.rise())\nif switch == \"on\":\n    k.power_on()\nprint(k.rise())\n",
           "testCode": "assert Lift().rise() == 'DEAD', 'An unpowered lift should refuse.'\n_k = Lift()\n_k.power_on()\nassert _k.rise() == 'RISING', 'A powered lift should rise.'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['DEAD', 'RISING'], f'Got {lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip checks for power: 'The action compares the lift's own state against the one it needs.'",
@@ -5315,8 +5382,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "DEAD\nRISING"
+              "overrides": {
+                "switch": "off"
+              },
+              "expectOutput": "DEAD\nDEAD"
             }
           ],
           "skillRuneFor": "trial-64-13-04"
@@ -5709,6 +5778,7 @@
             "tier2_pattern": "`class IceDragon(Dragon):` means every action on `Dragon` is available on an `IceDragon`, even one that adds nothing.",
             "tier3_walkthrough": "Tap Option A (`ROAR`): the child inherits `roar` and runs the parent's version."
           },
+          "isBonus": true,
           "difficultyOverride": null
         },
         {
@@ -5880,7 +5950,7 @@
           "trialType": "code",
           "title": "Skill Rune: The Child That Adds Nothing",
           "storyPrompt": "A child class connected to a parent already has everything the parent can do, even before it writes a line of its own. Connect the child and call the inherited action.",
-          "objective": "Create `class Sky(Dragon):` that adds nothing of its own, build `s = Sky()`, then print `s.roar()`.",
+          "objective": "Create `class Sky(Dragon):` that adds nothing of its own, build `s = Sky(sound)`, then print `s.roar()`.",
           "concepts": [
             "class_inheritance",
             "world_scripting_3d"
@@ -5888,16 +5958,16 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Dragon:\n    def roar(self):\n        return \"ROAR\"\n\nclass Sky(???):\n    pass\n\ns = Sky()\nprint(s.roar())\n",
-            "standard": "class Dragon:\n    def roar(self):\n        return \"ROAR\"\n\n# Define class Sky connected to Dragon, adding nothing\n",
+            "explorer": "class Dragon:\n    def __init__(self, sound):\n        self.sound = sound\n    def roar(self):\n        return self.sound\n\nclass Sky(???):\n    pass\n\nsound = \"ROAR\"\ns = Sky(sound)\nprint(s.roar())\n",
+            "standard": "class Dragon:\n    def __init__(self, sound):\n        self.sound = sound\n    def roar(self):\n        return self.sound\n\n# Define class Sky connected to Dragon, adding nothing\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Dragon:\n    def roar(self):\n        return \"ROAR\"\n\nclass Sky(Dragon):\n    pass\n\ns = Sky()\nprint(s.roar())\n",
+          "referenceSolution": "class Dragon:\n    def __init__(self, sound):\n        self.sound = sound\n    def roar(self):\n        return self.sound\n\nclass Sky(Dragon):\n    pass\n\nsound = \"ROAR\"\ns = Sky(sound)\nprint(s.roar())\n",
           "testCode": "assert isinstance(s, Dragon), 'Sky should be connected to Dragon.'\nassert s.roar() == 'ROAR', 'The child should use the action it inherits.'\nassert OUTPUT.strip() == 'ROAR', f\"Expected 'ROAR', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip points at the brackets: 'Put the parent's name in the brackets after the child's name, and the child gets its actions.'",
             "tier2_pattern": "class Sky(<ParentName>):\n    pass",
-            "tier3_walkthrough": "Write:\nclass Sky(Dragon):\n    pass\n\ns = Sky()\nprint(s.roar())"
+            "tier3_walkthrough": "Write:\nclass Sky(Dragon):\n    pass\n\nsound = \"ROAR\"\ns = Sky(sound)\nprint(s.roar())"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -5906,8 +5976,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "ROAR"
+              "overrides": {
+                "sound": "SKREE"
+              },
+              "expectOutput": "SKREE"
             }
           ],
           "skillRuneFor": "trial-64-02-01"
@@ -5926,11 +5998,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Prop:\n    def tick(self):\n        return 1\n\nclass Torch(Prop):\n    def tick(self):\n        return 2\n\nclass Fountain(Prop):\n    def tick(self):\n        return 5\n\nprops = [Torch(), Fountain(), Torch()]\ntotal = 0\nfor p in props:\n    total += p.???()\nprint(total)\n",
-            "standard": "class Prop:\n    def tick(self):\n        return 1\n\nclass Torch(Prop):\n    def tick(self):\n        return 2\n\nclass Fountain(Prop):\n    def tick(self):\n        return 5\n\nprops = [Torch(), Fountain(), Torch()]\ntotal = 0\n",
+            "explorer": "class Prop:\n    def __init__(self, beat):\n        self.beat = beat\n    def tick(self):\n        return self.beat\n\nclass Torch(Prop):\n    def tick(self):\n        return self.beat + 1\n\nclass Fountain(Prop):\n    def tick(self):\n        return self.beat + 4\n\nbeat = 1\nprops = [Torch(beat), Fountain(beat), Torch(beat)]\ntotal = 0\nfor p in props:\n    total += p.???()\nprint(total)\n",
+            "standard": "class Prop:\n    def __init__(self, beat):\n        self.beat = beat\n    def tick(self):\n        return self.beat\n\nclass Torch(Prop):\n    def tick(self):\n        return self.beat + 1\n\nclass Fountain(Prop):\n    def tick(self):\n        return self.beat + 4\n\nbeat = 1\nprops = [Torch(beat), Fountain(beat), Torch(beat)]\ntotal = 0\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Prop:\n    def tick(self):\n        return 1\n\nclass Torch(Prop):\n    def tick(self):\n        return 2\n\nclass Fountain(Prop):\n    def tick(self):\n        return 5\n\nprops = [Torch(), Fountain(), Torch()]\ntotal = 0\nfor p in props:\n    total += p.tick()\nprint(total)\n",
+          "referenceSolution": "class Prop:\n    def __init__(self, beat):\n        self.beat = beat\n    def tick(self):\n        return self.beat\n\nclass Torch(Prop):\n    def tick(self):\n        return self.beat + 1\n\nclass Fountain(Prop):\n    def tick(self):\n        return self.beat + 4\n\nbeat = 1\nprops = [Torch(beat), Fountain(beat), Torch(beat)]\ntotal = 0\nfor p in props:\n    total += p.tick()\nprint(total)\n",
           "testCode": "assert total == 9, f'Expected 9, got {total!r}'\nassert OUTPUT.strip() == '9', f\"Expected '9', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip walks the row of props: 'Each child replaced the parent action with its own, but they all answer to the same name, so one loop is enough.'",
@@ -5946,8 +6018,10 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "9"
+              "overrides": {
+                "beat": 3
+              },
+              "expectOutput": "15"
             }
           ],
           "skillRuneFor": "trial-64-02-05"
@@ -6303,6 +6377,7 @@
             "tier2_pattern": "A child writing its own `__init__` replaces the parent's. Only `super().__init__(...)` runs the parent's as well.",
             "tier3_walkthrough": "Tap Option D: the parent's setup never ran, so `c.weight` does not exist and reading it stops the program."
           },
+          "isBonus": true,
           "difficultyOverride": null
         },
         {
@@ -6310,7 +6385,7 @@
           "trialType": "code",
           "title": "Skill Rune: A Tile With a Glaze",
           "storyPrompt": "A glazed tile keeps everything a plain tile keeps, plus its glaze. Let the parent save the size.",
-          "objective": "Create `class Tile:` saving `self.size`, and `class Glazed(Tile):` whose `__init__(self, size, glaze)` calls the parent's setup with `size` and saves `self.glaze`. Build `g = Glazed(4, \"blue\")`, then print `g.size` and `g.glaze` on one line.",
+          "objective": "Create `class Tile:` saving `self.size`, and `class Glazed(Tile):` whose `__init__(self, size, glaze)` calls the parent's setup with `size` and saves `self.glaze`. Build `g = Glazed(size, glaze)`, then print `g.size` and `g.glaze` on one line.",
           "concepts": [
             "class_inheritance",
             "world_scripting_3d"
@@ -6318,11 +6393,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Tile:\n    def __init__(self, size):\n        self.size = size\n\nclass Glazed(Tile):\n    def __init__(self, size, glaze):\n        super().__init__(???)\n        self.glaze = glaze\n\ng = Glazed(4, \"blue\")\nprint(g.size, g.glaze)\n",
-            "standard": "# Define class Tile saving size, then Glazed(Tile) adding glaze on top\n",
+            "explorer": "class Tile:\n    def __init__(self, size):\n        self.size = size\n\nclass Glazed(Tile):\n    def __init__(self, size, glaze):\n        super().__init__(???)\n        self.glaze = glaze\n\nsize = 4\nglaze = \"blue\"\ng = Glazed(size, glaze)\nprint(g.size, g.glaze)\n",
+            "standard": "# Define class Tile saving size, then Glazed(Tile) adding glaze on top\nsize = 4\nglaze = \"blue\"\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Tile:\n    def __init__(self, size):\n        self.size = size\n\nclass Glazed(Tile):\n    def __init__(self, size, glaze):\n        super().__init__(size)\n        self.glaze = glaze\n\ng = Glazed(4, \"blue\")\nprint(g.size, g.glaze)\n",
+          "referenceSolution": "class Tile:\n    def __init__(self, size):\n        self.size = size\n\nclass Glazed(Tile):\n    def __init__(self, size, glaze):\n        super().__init__(size)\n        self.glaze = glaze\n\nsize = 4\nglaze = \"blue\"\ng = Glazed(size, glaze)\nprint(g.size, g.glaze)\n",
           "testCode": "assert g.size == 4 and g.glaze == 'blue', f'Got size={g.size!r}, glaze={g.glaze!r}'\nassert OUTPUT.strip() == '4 blue', f\"Expected '4 blue', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip hands the size upwards: 'The parent saves the size, the child saves the glaze.'",
@@ -6338,8 +6413,11 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "4 blue"
+              "overrides": {
+                "size": 7,
+                "glaze": "green"
+              },
+              "expectOutput": "7 green"
             }
           ],
           "skillRuneFor": "trial-64-14-01"
@@ -6383,7 +6461,7 @@
           "trialType": "code",
           "title": "Skill Rune: A Lamp With a Shade",
           "storyPrompt": "A shaded lamp keeps the lamp's brightness and a shade colour of its own.",
-          "objective": "Create `class Lamp:` saving `self.bright`, and `class Shaded(Lamp):` whose `__init__(self, bright, shade)` calls the parent's setup with `bright` and saves `self.shade`. Build `s = Shaded(9, \"red\")`, then print `s.bright` and `s.shade` on one line.",
+          "objective": "Create `class Lamp:` saving `self.bright`, and `class Shaded(Lamp):` whose `__init__(self, bright, shade)` calls the parent's setup with `bright` and saves `self.shade`. Build `s = Shaded(bright, shade)`, then print `s.bright` and `s.shade` on one line.",
           "concepts": [
             "class_inheritance",
             "world_scripting_3d"
@@ -6391,11 +6469,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Shaded(Lamp):\n    def __init__(self, bright, shade):\n        super().__init__(???)\n        self.shade = shade\n\ns = Shaded(9, \"red\")\nprint(s.bright, s.shade)\n",
-            "standard": "# Define class Lamp saving bright, then Shaded(Lamp) adding shade on top\n",
+            "explorer": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Shaded(Lamp):\n    def __init__(self, bright, shade):\n        super().__init__(???)\n        self.shade = shade\n\nbright = 9\nshade = \"red\"\ns = Shaded(bright, shade)\nprint(s.bright, s.shade)\n",
+            "standard": "# Define class Lamp saving bright, then Shaded(Lamp) adding shade on top\nbright = 9\nshade = \"red\"\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Shaded(Lamp):\n    def __init__(self, bright, shade):\n        super().__init__(bright)\n        self.shade = shade\n\ns = Shaded(9, \"red\")\nprint(s.bright, s.shade)\n",
+          "referenceSolution": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Shaded(Lamp):\n    def __init__(self, bright, shade):\n        super().__init__(bright)\n        self.shade = shade\n\nbright = 9\nshade = \"red\"\ns = Shaded(bright, shade)\nprint(s.bright, s.shade)\n",
           "testCode": "assert s.bright == 9 and s.shade == 'red', f'Got bright={s.bright!r}, shade={s.shade!r}'\nassert OUTPUT.strip() == '9 red', f\"Expected '9 red', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip fits the shade: 'Parent saves the brightness, child saves the shade.'",
@@ -6411,8 +6489,11 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "9 red"
+              "overrides": {
+                "bright": 2,
+                "shade": "gold"
+              },
+              "expectOutput": "2 gold"
             }
           ],
           "skillRuneFor": "trial-64-14-03"
@@ -6431,11 +6512,11 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Barrel:\n    def __init__(self, size):\n        self.size = size\n\nclass Banded(Barrel):\n    def __init__(self, size, bands):\n        super().__init__(size)\n        self.bands = bands\n    def label(self):\n        return f\"{self.size} with {???}\"\n\nb = Banded(6, 3)\nprint(b.label())\n",
-            "standard": "# Define class Barrel saving size, then Banded(Barrel) with bands and label(self)\n",
+            "explorer": "class Barrel:\n    def __init__(self, size):\n        self.size = size\n\nclass Banded(Barrel):\n    def __init__(self, size, bands):\n        super().__init__(size)\n        self.bands = bands\n    def label(self):\n        return f\"{self.size} with {???}\"\n\nsize = 6\nbands = 3\nb = Banded(size, bands)\nprint(b.label())\n",
+            "standard": "# Define class Barrel saving size, then Banded(Barrel) with bands and label(self)\nsize = 6\nbands = 3\n",
             "challenge": "# Challenge: write your solution from scratch\n"
           },
-          "referenceSolution": "class Barrel:\n    def __init__(self, size):\n        self.size = size\n\nclass Banded(Barrel):\n    def __init__(self, size, bands):\n        super().__init__(size)\n        self.bands = bands\n    def label(self):\n        return f\"{self.size} with {self.bands}\"\n\nb = Banded(6, 3)\nprint(b.label())\n",
+          "referenceSolution": "class Barrel:\n    def __init__(self, size):\n        self.size = size\n\nclass Banded(Barrel):\n    def __init__(self, size, bands):\n        super().__init__(size)\n        self.bands = bands\n    def label(self):\n        return f\"{self.size} with {self.bands}\"\n\nsize = 6\nbands = 3\nb = Banded(size, bands)\nprint(b.label())\n",
           "testCode": "assert b.label() == '6 with 3', f\"Expected '6 with 3', got {b.label()!r}\"\nassert Banded(1, 9).label() == '1 with 9', 'The label should read whatever barrel it is on.'\nassert OUTPUT.strip() == '6 with 3', f\"Expected '6 with 3', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip reads the barrel: 'The parent's value and the child's are both reachable through `self`.'",
@@ -6452,8 +6533,11 @@
           ],
           "variants": [
             {
-              "overrides": {},
-              "expectOutput": "6 with 3"
+              "overrides": {
+                "size": 10,
+                "bands": 2
+              },
+              "expectOutput": "10 with 2"
             }
           ],
           "skillRuneFor": "trial-64-14-03"
