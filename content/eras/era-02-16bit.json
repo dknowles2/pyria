@@ -1358,7 +1358,7 @@
           "correctChoiceId": "d",
           "hints": {
             "tier1_nudge": "Pip checks the crate list: '`in` asks a yes/no question, so what kind of value does it give back?'",
-            "tier2_pattern": "Check whether the sought item matches one of the three items in the list; `in` answers with `True` or `False`, never a position number.",
+            "tier2_pattern": "Check whether the item you are looking for matches one of the three items in the list; `in` answers with `True` or `False`, never a position number.",
             "tier3_walkthrough": "Tap Option D (`True`): `\"map\"` is in the list, and `in` answers `True` or `False`, never a position number."
           },
           "difficultyOverride": null,
@@ -3610,14 +3610,14 @@
           "id": "trial-16-05-02",
           "trialType": "fix_bug",
           "title": "The Runaway Brass Gear Loop",
-          "storyPrompt": "Lord Null pushed `turns = turns + 1` outside Sprocket's `while` loop! Because `turns` stays `0` inside the loop, `turns < 3` stays `True` forever and the gear spins in an endless loop.",
-          "objective": "Indent the `turns` update line inside the loop so the gear prints `CLICK` 3 times and then prints `3`.",
+          "storyPrompt": "Watch out for a runaway `while` loop! Sprocket's brass gear is supposed to click 3 times and stop, but right now it spins forever without stopping.",
+          "objective": "Fix the runaway while loop so it prints `CLICK` 3 times and then prints `3`.",
           "concepts": [
             "while_loops"
           ],
           "shardReward": 85,
           "unlockId": null,
-          "bugSummary": "`turns = turns + 1` is at 0 spaces outside the `while` loop, so `turns` never changes inside the loop and it runs forever!",
+          "bugSummary": "The `while` loop never stops spinning because `turns` stays stuck at `0` on every turn.",
           "starterCode": {
             "explorer": "turns = 0\nwhile turns < 3:\n    print(\"CLICK\")\nturns = turns + 1\nprint(turns)\n",
             "standard": "turns = 0\nwhile turns < 3:\n    print(\"CLICK\")\nturns = turns + 1\nprint(turns)\n",
@@ -3626,8 +3626,8 @@
           "referenceSolution": "turns = 0\nwhile turns < 3:\n    print(\"CLICK\")\n    turns = turns + 1\nprint(turns)\n",
           "testCode": "assert turns == 3, f\"Expected turns to reach 3, got {turns!r}\"\n_lines = [l.strip() for l in OUTPUT.strip().splitlines() if l.strip()]\nassert _lines == [\"CLICK\", \"CLICK\", \"CLICK\", \"3\"], f\"Expected 3 CLICK lines then 3, got {_lines!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip hits the emergency brake: 'Look at `turns = turns + 1`. Because it is at 0 spaces, it sits outside the loop, so `turns` stays 0 forever!'",
-            "tier2_pattern": "while turns < 3:\n    print(\"CLICK\")\n    <indented counter update>\nprint(turns)",
+            "tier1_nudge": "Pip hits the emergency brake: 'Check which lines actually sit inside the `while` loop. Does the line that updates `turns` run during the loop, or only after it?'",
+            "tier2_pattern": "while turns < 3:\n    print(\"CLICK\")\n    <counter_update_inside_loop>\nprint(turns)",
             "tier3_walkthrough": "Indent `turns = turns + 1` by 4 spaces inside the loop:\nturns = 0\nwhile turns < 3:\n    print(\"CLICK\")\n    turns = turns + 1\nprint(turns)"
           },
           "difficultyOverride": null,
@@ -3859,6 +3859,29 @@
           "requiredConstructs": [
             "while",
             "if"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "gears": 2
+              },
+              "expectOutput": "",
+              "expectVars": {
+                "gears": 4,
+                "power": 30
+              }
+            },
+            {
+              "overrides": {
+                "gears": 2,
+                "power": 30
+              },
+              "expectOutput": "SPROCKET FREE!",
+              "expectVars": {
+                "gears": 4,
+                "power": 60
+              }
+            }
           ]
         },
         {
@@ -4581,7 +4604,7 @@
           "trialType": "code",
           "title": "Listen for Commands with while True & input()",
           "storyPrompt": "Sometimes you want a loop to keep reading commands with `input()` until a stop word arrives. `while True:` keeps looping until an `if` check hits `break`. (Tock's speaking tube already has the commands lined up for `input()`!)",
-          "objective": "Start `done` at 0 and loop with `True`, reading each command into `cmd` with `input`. When `cmd` equals `\"STOP\"`, exit with `break`, and otherwise add 1 to `done`. Print `done` after the loop.",
+          "objective": "Start `done` at 0. Use a while True loop that keeps reading each command into `cmd` with `input`. When `cmd` equals `\"STOP\"`, exit with `break`; otherwise, add 1 to `done`. Print `done` after the loop.",
           "concepts": [
             "while_loops",
             "conditionals_if",
@@ -4686,7 +4709,7 @@
             "challenge": ""
           },
           "referenceSolution": "beats = 0\nchime = 0\nwhile beats < 6:\n    beats = beats + 1\n    chime = chime + beats\nif chime == 21:\n    print(\"TOCK FREE!\")\n",
-          "testCode": "assert chime == 21, f\"Expected chime == 21, got {chime!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'TOCK FREE!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
+          "testCode": "assert beats == 6, f\"Expected beats == 6, got {beats!r}\"\nassert chime == 21, f\"Expected chime == 21, got {chime!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'TOCK FREE!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip keeps the beat: 'Add 1 to `beats` first, then add the new `beats` value into `chime`, so `chime` grows by 1, then 2, then 3.'",
             "tier2_pattern": "while beats < <count>:\n    beats = beats + 1\n    chime = chime + beats\nif chime == <target>:\n    print(\"<message>\")",
@@ -4696,6 +4719,29 @@
           "requiredConstructs": [
             "while",
             "if"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "beats": 3
+              },
+              "expectOutput": "",
+              "expectVars": {
+                "beats": 6,
+                "chime": 15
+              }
+            },
+            {
+              "overrides": {
+                "beats": 3,
+                "chime": 6
+              },
+              "expectOutput": "TOCK FREE!",
+              "expectVars": {
+                "beats": 6,
+                "chime": 21
+              }
+            }
           ]
         },
         {
@@ -5023,7 +5069,7 @@
           "trialType": "code",
           "title": "Skill Rune: Read the Clock Tape",
           "storyPrompt": "Tock's clock tape feeds moves through the speaking tube one by one, ending with `\"END\"`. Keep reading moves with a `while True:` loop and print each move until `\"END\"` arrives.",
-          "objective": "Write a loop with `True` that reads each move with `input`. When the move equals `\"END\"`, exit with `break`; otherwise, print the move.",
+          "objective": "Use a while True loop that keeps reading each move with `input`. When the move equals `\"END\"`, exit with `break`; otherwise, print the move.",
           "concepts": [
             "while_loops",
             "conditionals_if"
@@ -5905,15 +5951,15 @@
           "id": "trial-16-08-02",
           "trialType": "fix_bug",
           "title": "Lord Null's None Trap",
-          "storyPrompt": "Watch out for Lord Null's sneakiest function trap! Inside `triple(n)`, someone wrote `print(n * 3)` instead of `return n * 3`. Printing shows `21` on screen, but because the function never `return`s a value, `ans` receives `None`!",
-          "objective": "Fix `triple` so it sends back `n` times 3 instead of printing inside the function, storing `21` in `ans` and printing `21` once.",
+          "storyPrompt": "Watch out for a sneaky function trap! We want `ans = triple(7)` to store `21` so `print(ans)` shows `21` once, but right now the program prints `21` and then `None`!",
+          "objective": "Fix `triple` so `ans` stores `21` and the program prints `21` only once.",
           "concepts": [
             "functions_def",
             "functions_return"
           ],
           "shardReward": 100,
           "unlockId": null,
-          "bugSummary": "`triple(n)` calls `print(n * 3)` instead of `return n * 3`, so `ans` becomes `None` and the output prints `21` then `None`!",
+          "bugSummary": "Calling `triple(7)` leaves `ans` holding `None`, so the program prints `21` followed by `None` instead of storing the answer.",
           "starterCode": {
             "explorer": "def triple(n):\n    print(n * 3)\n\nans = triple(7)\nprint(ans)\n",
             "standard": "def triple(n):\n    print(n * 3)\n\nans = triple(7)\nprint(ans)\n",
@@ -5922,8 +5968,8 @@
           "referenceSolution": "def triple(n):\n    return n * 3\n\nans = triple(7)\nprint(ans)\n",
           "testCode": "import io as _io, contextlib as _cl\n_b = _io.StringIO()\nwith _cl.redirect_stdout(_b):\n    _r = triple(4)\nassert _r == 12, f'Expected triple(4) to return 12, got {_r!r}. Replace print(...) inside triple with return!'\nassert _b.getvalue() == '', 'triple(n) should return the answer silently without calling print() inside the function.'\nassert ans == 21, f'Expected ans == 21, got {ans!r}'\nassert OUTPUT.strip() == '21', f'Expected output \"21\", got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip points inside `triple`: '`print(...)` only shows a number on the screen and leaves `ans` with `None`. Swap `print` for `return` so `ans` gets the real number!'",
-            "tier2_pattern": "def triple(<input>):\n    return <input> * 3\n\nans = triple(7)\nprint(ans)",
+            "tier1_nudge": "Pip peeks inside `triple`: 'Showing a number on the screen does not send anything out to `ans`. Which keyword actually sends a value back from a function?'",
+            "tier2_pattern": "def triple(<input>):\n    <send_back_keyword> <input> * 3\n\nans = triple(7)\nprint(ans)",
             "tier3_walkthrough": "Change `print(n * 3)` inside `triple` to `return n * 3`:\ndef triple(n):\n    return n * 3\n\nans = triple(7)\nprint(ans)"
           },
           "difficultyOverride": null,
@@ -5937,7 +5983,7 @@
           "trialType": "code",
           "title": "Write a Default Input",
           "storyPrompt": "Now practice writing a **default input** yourself before the boss! Give `boost` a default multiplier of `2`, then call it with just one number.",
-          "objective": "Write a function `boost` taking `n` and `mult` with a default value of 2. Send back `n` times `mult`, then print `boost` called with `5`.",
+          "objective": "Write a function `boost` taking `n` and `mult` with a default value of 2 that returns `n` times `mult`. Call `boost` with `5` and print the result.",
           "concepts": [
             "functions_def",
             "functions_return"
@@ -6097,7 +6143,7 @@
           "trialType": "code",
           "title": "Return None When Nothing Matches",
           "storyPrompt": "Returning `None` on purpose is useful too! It is Python's way of saying 'not found', and you can check for it using `is None`.",
-          "objective": "Write a function `find_gear` taking `gears` and `target` that sends back `target` when `target` is in `gears` and `None` otherwise. Store `find_gear` called on `gears_box` and `99` in `result`, and when `result` is `None`, print `\"MISSING\"`.",
+          "objective": "Write a function `find_gear` taking `gears` and `target` that returns `target` when `target` is in `gears`, or `None` otherwise. Call `find_gear` with `gears_box` and `99` and store the answer in `result`. When `result` is `None`, print `\"MISSING\"`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -6205,7 +6251,7 @@
           "trialType": "code",
           "title": "Unlock the Grand Chronometer (Aether Boss)",
           "storyPrompt": "Aether's Logic Vault runs on total minutes! Write a clock-sync function with a default minute value to unlock the Spire.",
-          "objective": "Write a function `sync_clock` taking `h` and `m` with a default value of 30 that sends back `h` times 60 plus `m`. Store `sync_clock` called with `2` in `mins`, and when `mins` equals 150, print `AETHER FREE!`.",
+          "objective": "Write a function `sync_clock` taking `h` and `m` with a default value of 30 that returns `h` times 60 plus `m`. Call `sync_clock` with `2` and store the answer in `mins`. When `mins` equals 150, print `AETHER FREE!`.",
           "concepts": [
             "functions_def",
             "functions_return"
@@ -6319,7 +6365,7 @@
           "trialType": "code",
           "title": "Skill Rune: Warm the Clock Oil",
           "storyPrompt": "Aether's gears need warm oil. If you do not say how much heat to add, the function should add 10 by itself. That is a default input.",
-          "objective": "Write a function `heat_up` taking `temp` and `extra` with a default value of 10. Send back `temp` plus `extra`, then print `heat_up` called on `oil`.",
+          "objective": "Write a function `heat_up` taking `temp` and `extra` with a default value of 10 that returns `temp` plus `extra`. Call `heat_up` with `oil` and print the result.",
           "concepts": [
             "functions_def",
             "functions_return"
@@ -6440,7 +6486,7 @@
           "trialType": "code",
           "title": "Skill Rune: Not On the Guest List",
           "storyPrompt": "Aether is having a party at the top of the Spire, and Lord Null is trying to sneak in. Write a function that returns `None` when a visitor is not on the list.",
-          "objective": "Write a function `greet` taking `guests` and `name` that sends back `\"Welcome!\"` when `name` is in `guests` and `None` otherwise. Store `greet` called on `guests` and `visitor` in `answer`, and when `answer` is `None`, print `\"NOT ON THE LIST\"`.",
+          "objective": "Write a function `greet` taking `guests` and `name` that returns `\"Welcome!\"` when `name` is in `guests`, or `None` otherwise. Call `greet` with `guests` and `visitor` and store the answer in `answer`. When `answer` is `None`, print `\"NOT ON THE LIST\"`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -6555,7 +6601,7 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "shatter",
-            "text": "All 16 Bits of the lower world?! Fine! Try following me into the bubbling lava labs of Alchemist's Caldera!"
+            "text": "All 16 Bits back?! Fine! Try following me into the bubbling lava labs of Alchemist's Caldera!"
           },
           {
             "speaker": "Aether",
@@ -7595,7 +7641,7 @@
           "trialType": "code",
           "title": "Format a Recipe Function",
           "storyPrompt": "Functions, dictionaries, and f-strings make a clean team! Build a reusable recipe formatter for Prism.",
-          "objective": "Write a function `format_item` taking `item` that combines its `\"name\"` and `\"qty\"` keys in an f-string. Print `format_item` called on `item`, formatted like \"Dew: 3\".",
+          "objective": "Write a function `format_item` taking `item` that combines its `\"name\"` and `\"qty\"` keys in an f-string. Call `format_item` with `item` and print the result, formatted like \"Dew: 3\".",
           "concepts": [
             "f_strings",
             "dictionaries",
@@ -8948,7 +8994,7 @@
           "trialType": "code",
           "title": "Count Items in a Dict",
           "storyPrompt": "Dictionaries are great for counting how many times each ore appears! (Tip: just like `.values()` gives all values, `.keys()` gives all keys in a dictionary.)",
-          "objective": "Loop over `ore`, count how many times each kind appears in `counts` using `.get` with fallback 0 plus 1, and print the `\"gold\"` count from `counts`.",
+          "objective": "Loop over `ore` to count each kind in `counts`. For each item, use `.get` with a fallback of 0, then add 1. After the loop, print the `\"gold\"` count from `counts`.",
           "concepts": [
             "dictionaries"
           ],
@@ -9002,8 +9048,8 @@
               },
               {
                 "id": "c",
-                "label": "KeyError",
-                "explanation": "`.get(x, 0)` safely gives back `0` the first time a new key is seen, with no KeyError."
+                "label": "It crashes with a missing-key error",
+                "explanation": "`.get(x, 0)` safely gives back `0` the first time a new key is seen, without crashing."
               },
               {
                 "id": "d",
@@ -9105,7 +9151,7 @@
           "trialType": "code",
           "title": "Cool Crucible's Magma Core (Act III Boss)",
           "storyPrompt": "Crucible's Logic Vault watches the core's heat! Write a safety-check function that inspects the temperature dictionary.",
-          "objective": "Write a function `core_status` taking `d` that sends back `\"SAFE\"` when its `\"temp\"` value is below 500 and `\"HOT\"` otherwise. Print `core_status` called on a dictionary with `\"temp\"` set to `300`.",
+          "objective": "Write a function `core_status` taking `d` that returns `\"SAFE\"` when its `\"temp\"` value is below 500, or `\"HOT\"` otherwise. Call `core_status` on a dictionary where `\"temp\"` is `300` and print the result.",
           "concepts": [
             "functions_return",
             "dictionaries"
@@ -9320,7 +9366,7 @@
           "trialType": "code",
           "title": "Skill Rune: Count the Lava Rocks",
           "storyPrompt": "Crucible dug up a pile of rocks from the lava. Use a dictionary to count how many of each kind you found.",
-          "objective": "Loop over `rocks` and count how many of each kind appear in `rock_counts` using `.get` with fallback 0 plus 1, then print the `\"ruby\"` count from `rock_counts`.",
+          "objective": "Loop over `rocks` to count each kind in `rock_counts`. For each rock, use `.get` with a fallback of 0, then add 1. After the loop, print the `\"ruby\"` count from `rock_counts`.",
           "concepts": [
             "dictionaries",
             "list_iteration"
@@ -9736,30 +9782,53 @@
           "id": "trial-16-13-04",
           "trialType": "code",
           "title": "Count Dock Pairs",
-          "storyPrompt": "Pair up every dock number in `[1, 2]` with every berth number in `[10, 20]` using nested loops!",
-          "objective": "Create an empty list `sums`. Use an outer loop over `1` and `2` and an inner loop over `10` and `20`, adding each pair's sum to `sums` with `.append`, then print `sums`.",
+          "storyPrompt": "Pair up every dock number in `docks` with every berth number in `berths` using nested loops!",
+          "objective": "Create an empty list `sums`. Use an outer loop over `docks` and an inner loop over `berths`, adding each pair's sum to `sums` with `.append`, then print `sums`.",
           "concepts": [
             "nested_loops"
           ],
           "shardReward": 135,
           "unlockId": null,
           "starterCode": {
-            "explorer": "sums = []\nfor a in [1, 2]:\n    for b in ???:\n        sums.append(a + ???)\nprint(sums)\n",
-            "standard": "sums = []\n",
-            "challenge": ""
+            "explorer": "docks = [1, 2]\nberths = [10, 20]\nsums = []\nfor a in docks:\n    for b in ???:\n        sums.append(a + ???)\nprint(sums)\n",
+            "standard": "docks = [1, 2]\nberths = [10, 20]\nsums = []\n",
+            "challenge": "docks = [1, 2]\nberths = [10, 20]\n"
           },
-          "referenceSolution": "sums = []\nfor a in [1, 2]:\n    for b in [10, 20]:\n        sums.append(a + b)\nprint(sums)\n",
+          "referenceSolution": "docks = [1, 2]\nberths = [10, 20]\nsums = []\nfor a in docks:\n    for b in berths:\n        sums.append(a + b)\nprint(sums)\n",
           "testCode": "assert sums == [11, 21, 12, 22] and OUTPUT.strip() == \"[11, 21, 12, 22]\"",
           "hints": {
             "tier1_nudge": "Pip pairs up the docks: 'Every item from the first list meets every item from the second, so `.append(...)` goes inside the inner loop.'",
             "tier2_pattern": "for <a> in <first_list>:\n    for <b> in <second_list>:\n        sums.append(<a> + <b>)\nprint(sums)",
-            "tier3_walkthrough": "Write:\nsums = []\nfor a in [1, 2]:\n    for b in [10, 20]:\n        sums.append(a + b)\nprint(sums)"
+            "tier3_walkthrough": "Write:\ndocks = [1, 2]\nberths = [10, 20]\nsums = []\nfor a in docks:\n    for b in berths:\n        sums.append(a + b)\nprint(sums)"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
             "list",
             "method_call:append"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "docks": [
+                  3,
+                  4
+                ],
+                "berths": [
+                  10,
+                  30
+                ]
+              },
+              "expectOutput": "[13, 33, 14, 34]",
+              "expectVars": {
+                "sums": [
+                  13,
+                  33,
+                  14,
+                  34
+                ]
+              }
+            }
           ]
         },
         {
@@ -10700,6 +10769,18 @@
                 "raw": " FIRE "
               },
               "expectOutput": "JAMMED"
+            },
+            {
+              "overrides": {
+                "raw": "  XYZ "
+              },
+              "expectOutput": "JAMMED"
+            },
+            {
+              "overrides": {
+                "raw": "  ICE "
+              },
+              "expectOutput": "BRIDGE SOLID!"
             }
           ]
         },
@@ -11139,7 +11220,7 @@
           "id": "trial-16-15-02",
           "trialType": "fix_bug",
           "title": "The Shield Helper Returns Nothing",
-          "storyPrompt": "The shield report prints `None` instead of `40`. `volts(towers, name)` looks up the number inside `towers`, but forgets `return`, so the caller receives `None`.",
+          "storyPrompt": "Fulmin's shield report prints `None` instead of `40`, even though `\"north\"` is stored right inside `towers`!",
           "objective": "Fix `volts` so it sends back the value for `name` in `towers`, and calling it with `towers` and `\"north\"` prints `40`.",
           "concepts": [
             "functions_return",
@@ -11147,7 +11228,7 @@
           ],
           "shardReward": 135,
           "unlockId": null,
-          "bugSummary": "`volts` figures out the number but has no `return`, so calling it gives back `None`.",
+          "bugSummary": "Calling `volts(towers, \"north\")` gives back `None` instead of `40`.",
           "starterCode": {
             "explorer": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(towers, name):\n    towers[name]\n\nprint(volts(towers, \"north\"))\n",
             "standard": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(towers, name):\n    towers[name]\n\nprint(volts(towers, \"north\"))\n",
@@ -11156,8 +11237,8 @@
           "referenceSolution": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(towers, name):\n    return towers[name]\n\nprint(volts(towers, \"north\"))\n",
           "testCode": "assert volts({'north': 40}, 'north') == 40, f'Expected volts(..., \"north\") to return 40'\nassert volts({'south': 99}, 'south') == 99, 'volts(towers, name) should use the towers dictionary passed in!'\nassert OUTPUT.strip() == '40', f\"Expected '40', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip follows the answer out of the helper: 'Looking up a value is not the same as sending it back. One keyword is missing.'",
-            "tier2_pattern": "def volts(towers, name):\n    return <lookup>",
+            "tier1_nudge": "Pip follows the answer out of the helper: 'Looking up a value inside a function is only half the job. One keyword is missing to send it out to the caller.'",
+            "tier2_pattern": "def volts(<dict_in>, <name>):\n    <send_back_keyword> <lookup>",
             "tier3_walkthrough": "Add `return` inside `volts`:\n    return towers[name]"
           },
           "difficultyOverride": null,
@@ -11200,7 +11281,7 @@
           "referenceSolution": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(towers, name):\n    return towers[name]\n\nprint(volts(towers, \"south\"))\n",
           "testCode": "assert volts({'south': 15}, 'south') == 15, 'Expected volts({\"south\": 15}, \"south\") == 15'\nassert volts({'west': 60}, 'west') == 60, 'volts(towers, name) should read from the dictionary passed into it.'\nassert OUTPUT.strip() == '15', f\"Expected '15', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip points to the two inputs: '`volts` receives the dictionary and the tower name, so look up that name in the dictionary and `return` it.'",
+            "tier1_nudge": "Pip taps the two input slots: 'This tiny helper only has one job: take a map and a tower name, and send back that one tower's reading.'",
             "tier2_pattern": "def volts(<dict_in>, <name>):\n    return <dict_in>[<name>]\n\nprint(volts(towers, \"<tower>\"))",
             "tier3_walkthrough": "Write:\ndef volts(towers, name):\n    return towers[name]\n\nprint(volts(towers, \"south\"))"
           },
@@ -11245,7 +11326,7 @@
           "referenceSolution": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef total_volts(towers):\n    total = 0\n    for name in towers:\n        total += towers[name]\n    return total\n\nprint(total_volts(towers))\n",
           "testCode": "assert total_volts({'a': 10, 'b': 25}) == 35, 'total_volts(towers) should sum whatever dictionary is passed in!'\nassert total_volts(towers) == 80, f'Expected 80, got {total_volts(towers)!r}'\nassert OUTPUT.strip() == '80', f\"Expected '80', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip walks the dictionary keys: 'Looping `for name in towers:` gives each key name, so look up `towers[name]` on every turn, add it to `total`, and `return total`.'",
+            "tier1_nudge": "Pip traces the map: 'Looping over a dictionary visits its keys one by one. Use each key to grab its reading and build up one running total inside the helper.'",
             "tier2_pattern": "def total_volts(<dict_in>):\n    total = 0\n    for <key> in <dict_in>:\n        total += <dict_in>[<key>]\n    return total\n\nprint(total_volts(towers))",
             "tier3_walkthrough": "Write:\ndef total_volts(towers):\n    total = 0\n    for name in towers:\n        total += towers[name]\n    return total\n\nprint(total_volts(towers))"
           },
@@ -11302,7 +11383,7 @@
           "trialType": "code",
           "title": "Put the Two Helpers Together",
           "storyPrompt": "Now combine both helpers into one status line! `report(towers, name)` calls `volts(towers, name)` and `total_volts(towers)` inside an f-string.",
-          "objective": "Write a function `report` taking `towers` and `name` that calls `volts` and `total_volts` in an f-string, then print `report` for `\"north\"`, formatted like \"north: 40 of 80\".",
+          "objective": "Write a function `report` taking `towers` and `name` that calls `volts` and `total_volts` in an f-string. Call `report` with `towers` and `\"north\"` and print the result, formatted like \"north: 40 of 80\".",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -11319,7 +11400,7 @@
           "referenceSolution": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(towers, name):\n    return towers[name]\n\ndef total_volts(towers):\n    total = 0\n    for n in towers:\n        total += towers[n]\n    return total\n\ndef report(towers, name):\n    return f\"{name}: {volts(towers, name)} of {total_volts(towers)}\"\n\nprint(report(towers, \"north\"))\n",
           "testCode": "assert report({'north': 10, 'south': 30}, 'north') == 'north: 10 of 40', 'report(towers, name) should pass towers to both helpers!'\nassert report(towers, 'south') == 'south: 15 of 80', 'The report should work for any tower.'\nassert OUTPUT.strip() == 'north: 40 of 80', f\"Expected 'north: 40 of 80', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip lines the three helpers up: '`report` passes `towers` into `volts` and `total_volts` inside one f-string.'",
+            "tier1_nudge": "Pip lines the helpers up: 'The new helper does no dictionary work itself. Let it call the two helpers that already know how and place both answers into one f-string.'",
             "tier2_pattern": "def report(towers, name):\n    return f\"{name}: {<one_tower_call>} of {<all_towers_call>}\"",
             "tier3_walkthrough": "Write:\ndef report(towers, name):\n    return f\"{name}: {volts(towers, name)} of {total_volts(towers)}\"\n\nprint(report(towers, \"north\"))"
           },
@@ -11364,8 +11445,8 @@
           "referenceSolution": "towers = {\"north\": 40, \"east\": 25, \"south\": 15}\ndef volts(towers, name):\n    return towers[name]\n\ndef strong(towers, name):\n    return volts(towers, name) >= 25\n\nfor name in towers:\n    if strong(towers, name):\n        print(name)\n",
           "testCode": "assert volts({'east': 25}, 'east') == 25, 'volts(towers, name) should return the volts for that tower.'\nassert strong({'n': 30, 's': 10}, 'n') is True and strong({'n': 30, 's': 10}, 's') is False, 'strong(towers, name) should be True from 25 volts up.'\n_lines = [l.strip() for l in OUTPUT.strip().splitlines() if l.strip()]\nassert _lines == ['north', 'east'], f'Expected [\"north\", \"east\"], got {_lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip builds it in three pieces: 'Pass `towers` and `name` into both helpers, then loop over `towers` and print only the names where `strong(towers, name)` is True.'",
-            "tier2_pattern": "def volts(towers, name):\n    return <dict_in>[name]\n\ndef strong(towers, name):\n    return volts(towers, name) >= <limit>\n\nfor name in towers:\n    if strong(towers, name):\n        print(name)",
+            "tier1_nudge": "Pip sketches three small jobs: 'Let the first helper read one tower, let the second helper ask the first if that tower is strong enough, and let your loop print only the winners.'",
+            "tier2_pattern": "def volts(<dict_in>, <name>):\n    return <one_tower_lookup>\n\ndef strong(<dict_in>, <name>):\n    return <call_volts> >= <limit>\n\nfor <name> in towers:\n    if <call_strong>:\n        print(<name>)",
             "tier3_walkthrough": "Write:\ndef volts(towers, name):\n    return towers[name]\n\ndef strong(towers, name):\n    return volts(towers, name) >= 25\n\nfor name in towers:\n    if strong(towers, name):\n        print(name)"
           },
           "difficultyOverride": null,
@@ -11462,8 +11543,8 @@
           "referenceSolution": "gears = {\"left\": 12, \"right\": 30}\ndef teeth(gears, name):\n    return gears[name]\n\ndef tripled(gears, name):\n    return teeth(gears, name) * 3\n\nprint(tripled(gears, \"left\"))\n",
           "testCode": "assert tripled({'left': 12}, 'left') == 36, 'Expected tripled({\"left\": 12}, \"left\") == 36'\nassert tripled({'right': 10}, 'right') == 30, 'tripled(gears, name) should use the gears dictionary passed in.'\nassert OUTPUT.strip() == '36', f\"Expected '36', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip stacks the two helpers: '`tripled` passes `gears` and `name` to `teeth`, then multiplies the result by 3.'",
-            "tier2_pattern": "def tripled(gears, name):\n    return teeth(gears, name) * <times>",
+            "tier1_nudge": "Pip stacks the two helpers: 'The second helper does not touch the dictionary itself. Let it ask the first helper for the number and scale that answer up.'",
+            "tier2_pattern": "def tripled(<dict_in>, <name>):\n    return <call_first_helper> * <scale>",
             "tier3_walkthrough": "Write:\ndef tripled(gears, name):\n    return teeth(gears, name) * 3\n\nprint(tripled(gears, \"left\"))"
           },
           "difficultyOverride": null,
@@ -11489,7 +11570,7 @@
           "id": "trial-16-15-r2",
           "trialType": "fix_bug",
           "title": "Skill Rune: The Gear Reader Returns Nothing",
-          "storyPrompt": "The gear reader prints `None`. It looks up the number inside `gears` but never sends it back with `return`.",
+          "storyPrompt": "Fulmin's gear reader prints `None` instead of `30`, even though `\"left\"` is stored right inside `gears`!",
           "objective": "Fix `teeth` so it sends back the value for `name` in `gears` and the program prints `30`.",
           "concepts": [
             "functions_return",
@@ -11497,7 +11578,7 @@
           ],
           "shardReward": 45,
           "unlockId": null,
-          "bugSummary": "`teeth` looks the gear up but has no `return`, so the call gives back `None`.",
+          "bugSummary": "Calling `teeth(gears, \"left\")` gives back `None` instead of `30`.",
           "starterCode": {
             "explorer": "gears = {\"left\": 12, \"right\": 30}\ndef teeth(gears, name):\n    gears[name]\n\nprint(teeth(gears, \"right\"))\n",
             "standard": "gears = {\"left\": 12, \"right\": 30}\ndef teeth(gears, name):\n    gears[name]\n\nprint(teeth(gears, \"right\"))\n",
@@ -11506,8 +11587,8 @@
           "referenceSolution": "gears = {\"left\": 12, \"right\": 30}\ndef teeth(gears, name):\n    return gears[name]\n\nprint(teeth(gears, \"right\"))\n",
           "testCode": "assert teeth({'right': 30}, 'right') == 30, 'Expected teeth(gears, \"right\") == 30'\nassert OUTPUT.strip() == '30', f\"Expected '30', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip waits for the answer to come out: 'Finding the number is not the same as sending it back with `return`.'",
-            "tier2_pattern": "def teeth(gears, name):\n    return <lookup>",
+            "tier1_nudge": "Pip waits outside the helper: 'The function finds the gear count, then drops it on the floor. Add the keyword that sends the answer back out.'",
+            "tier2_pattern": "def teeth(<dict_in>, <name>):\n    <send_back_keyword> <lookup>",
             "tier3_walkthrough": "Add `return` inside `teeth`:\n    return gears[name]"
           },
           "difficultyOverride": null,
@@ -11550,7 +11631,7 @@
           "referenceSolution": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(coils, name):\n    return coils[name]\n\nprint(charge(coils, \"blue\"))\n",
           "testCode": "assert charge({'blue': 7, 'red': 19}, 'blue') == 7 and charge({'red': 9}, 'red') == 9, 'charge(coils, name) should look up name in coils.'\nassert OUTPUT.strip() == '7', f\"Expected '7', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip points to the coil bank: '`charge` receives `coils` and `name`, so look up `name` in `coils` and return it.'",
+            "tier1_nudge": "Pip points to the coil bank: 'Keep this helper tiny: take the coil map and a color name, and send back that single coil's charge.'",
             "tier2_pattern": "def charge(<dict_in>, <name>):\n    return <dict_in>[<name>]",
             "tier3_walkthrough": "Write:\ndef charge(coils, name):\n    return coils[name]\n\nprint(charge(coils, \"blue\"))"
           },
@@ -11595,7 +11676,7 @@
           "referenceSolution": "coils = {\"blue\": 7, \"red\": 19}\ndef total_charge(coils):\n    total = 0\n    for name in coils:\n        total += coils[name]\n    return total\n\nprint(total_charge(coils))\n",
           "testCode": "assert total_charge({'a': 4, 'b': 6}) == 10, 'total_charge(coils) should sum whatever dictionary is passed in.'\nassert OUTPUT.strip() == '26', f\"Expected '26', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip counts the coils: 'Start a running total at 0, loop over the keys in `coils`, add each coil value, and `return` the total.'",
+            "tier1_nudge": "Pip counts the coils: 'Walk through the dictionary one key at a time, gather every coil's charge into a running total, and send the total out at the end.'",
             "tier2_pattern": "def total_charge(<dict_in>):\n    total = 0\n    for name in <dict_in>:\n        total += <dict_in>[name]\n    return total",
             "tier3_walkthrough": "Write:\ndef total_charge(coils):\n    total = 0\n    for name in coils:\n        total += coils[name]\n    return total\n\nprint(total_charge(coils))"
           },
@@ -11624,7 +11705,7 @@
           "trialType": "code",
           "title": "Skill Rune: Label One Coil",
           "storyPrompt": "The bank's label line uses both helpers at once: the charge of one coil, and the charge of all of them.",
-          "objective": "Write a function `label` taking `coils` and `name` that calls `charge` and `total_charge` in an f-string, then print `label` for `\"red\"`, formatted like \"red: 19 of 26\".",
+          "objective": "Write a function `label` taking `coils` and `name` that calls `charge` and `total_charge` in an f-string. Call `label` with `coils` and `\"red\"` and print the result, formatted like \"red: 19 of 26\".",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -11641,7 +11722,7 @@
           "referenceSolution": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(coils, name):\n    return coils[name]\n\ndef total_charge(coils):\n    total = 0\n    for n in coils:\n        total += coils[n]\n    return total\n\ndef label(coils, name):\n    return f\"{name}: {charge(coils, name)} of {total_charge(coils)}\"\n\nprint(label(coils, \"red\"))\n",
           "testCode": "assert label({'red': 8, 'blue': 2}, 'red') == 'red: 8 of 10', 'label(coils, name) should pass coils to both helpers.'\nassert OUTPUT.strip() == 'red: 19 of 26', f\"Expected 'red: 19 of 26', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip reads the label aloud: '`label` passes `coils` to both `charge` and `total_charge` inside an f-string.'",
+            "tier1_nudge": "Pip reads the label aloud: 'Your new helper can lean on the two helpers above it: one gives a single coil, and the other gives the whole bank.'",
             "tier2_pattern": "def label(coils, name):\n    return f\"{name}: {<one_coil>} of {<every_coil>}\"",
             "tier3_walkthrough": "Write:\ndef label(coils, name):\n    return f\"{name}: {charge(coils, name)} of {total_charge(coils)}\"\n\nprint(label(coils, \"red\"))"
           },
@@ -11669,7 +11750,7 @@
           "id": "trial-16-15-r6",
           "trialType": "fix_bug",
           "title": "Skill Rune: The Badge Shows Curly Braces",
-          "storyPrompt": "The coil badge prints `{name} holds {charge(name)}` instead of the real words. The text is missing the letter that turns it into an f-string.",
+          "storyPrompt": "Fulmin's coil badge prints `{name} holds {charge(coils, name)}` literally instead of filling in `\"red\"` and `19`!",
           "objective": "Fix the badge f-string in `badge` so calling it with `coils` and `\"red\"` prints `red holds 19`.",
           "concepts": [
             "f_strings",
@@ -11677,7 +11758,7 @@
           ],
           "shardReward": 45,
           "unlockId": null,
-          "bugSummary": "Without the letter `f` before the opening quote, Python prints the curly braces exactly as written.",
+          "bugSummary": "Python prints the curly braces literally instead of filling in the values.",
           "starterCode": {
             "explorer": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(coils, name):\n    return coils[name]\n\ndef badge(coils, name):\n    return \"{name} holds {charge(coils, name)}\"\n\nprint(badge(coils, \"red\"))\n",
             "standard": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(coils, name):\n    return coils[name]\n\ndef badge(coils, name):\n    return \"{name} holds {charge(coils, name)}\"\n\nprint(badge(coils, \"red\"))\n",
@@ -11686,8 +11767,8 @@
           "referenceSolution": "coils = {\"blue\": 7, \"red\": 19}\ndef charge(coils, name):\n    return coils[name]\n\ndef badge(coils, name):\n    return f\"{name} holds {charge(coils, name)}\"\n\nprint(badge(coils, \"red\"))\n",
           "testCode": "assert badge({'red': 5}, 'red') == 'red holds 5', 'badge(coils, name) should return an f-string using coils.'\nassert OUTPUT.strip() == 'red holds 19', f\"Expected 'red holds 19', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip taps just before the opening quote: 'One letter there tells Python to fill in the curly braces.'",
-            "tier2_pattern": "return f\"{<name>} holds {charge(coils, <name>)}\"",
+            "tier1_nudge": "Pip taps just before the opening quote: 'Plain quotes treat curly braces as ordinary text. One letter before the quote turns it into a fill-in template.'",
+            "tier2_pattern": "return <prefix>\"{<name>} holds {charge(coils, <name>)}\"",
             "tier3_walkthrough": "Put an `f` before the opening quote:\n    return f\"{name} holds {charge(coils, name)}\""
           },
           "difficultyOverride": null,
@@ -11776,7 +11857,7 @@
       },
       "miniVisualUpgrade": "16-Bit Era Complete: 3D Horizon Unlocked! The skyway lifts into full 3D view as all 24 rescued dragons circle above Pyria.",
       "bitsRestored": [],
-      "storyIntro": "Lord Null stands atop his 16-Bit Throne with prism dragon Zenith caged in a swirling wall of glitches. Bring every 16-Bit Python skill to the final test!",
+      "storyIntro": "Lord Null stands atop his 16-Bit Throne with rainbow dragon Zenith caged in a swirling wall of glitches. Bring every 16-Bit Python skill to the final test!",
       "storyOutro": "Zenith breaks free in a burst of rainbow light! Lord Null vanishes into a 3D rift, and Pyria gets ready for its next big leap.",
       "primaryConcepts": [
         "functions_return",
@@ -11981,7 +12062,7 @@
           "trialType": "code",
           "title": "Test Zenith's Seals With Two Helpers",
           "storyPrompt": "Zenith's cage has three elemental seals, and only seals with strength at least `limit` are ready to fire! Pass the `seals` dictionary into both helpers: `seal_power(seals, name)` reads one seal, and `count_ready(seals, limit)` counts how many seals reach `limit`.",
-          "objective": "Define `seal_power` taking `seals` and `name` to return that seal's strength, and `count_ready` taking `seals` and `limit` to count how many seals in `seals` are at least `limit`. Print `seal_power` for `\"fire\"`, then print `count_ready` for limit `15`.",
+          "objective": "Define `seal_power` taking `seals` and `name` to return one seal's strength, and `count_ready` taking `seals` and `limit` to count how many seals in `seals` are at least `limit`. Call `seal_power` with `seals` and `\"fire\"` and print the result, then call `count_ready` with `seals` and `15` and print the result.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -11998,8 +12079,8 @@
           "referenceSolution": "seals = {\"ice\": 10, \"fire\": 25, \"sky\": 20}\ndef seal_power(seals, name):\n    return seals[name]\n\ndef count_ready(seals, limit):\n    ready = 0\n    for name in seals:\n        if seal_power(seals, name) >= limit:\n            ready += 1\n    return ready\n\nprint(seal_power(seals, \"fire\"))\nprint(count_ready(seals, 15))\n",
           "testCode": "assert seal_power({'fire': 9}, 'fire') == 9, 'seal_power(seals, name) should read from the seals dictionary passed in.'\nassert count_ready({'a': 5, 'b': 20, 'c': 15}, 15) == 2, 'count_ready(seals, limit) should count seals >= limit.'\n_lines = [l.strip() for l in OUTPUT.strip().splitlines() if l.strip()]\nassert _lines == ['25', '2'], f'Expected [\"25\", \"2\"], got {_lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip tests each seal: '`seal_power` looks up one seal in `seals`. `count_ready` loops over `seals`, calls `seal_power(seals, name)`, and adds 1 whenever it reaches `limit`.'",
-            "tier2_pattern": "def seal_power(seals, name):\n    return <dict_in>[name]\n\ndef count_ready(seals, limit):\n    ready = 0\n    for name in <dict_in>:\n        if seal_power(<dict_in>, name) >= <limit>:\n            ready += 1\n    return ready",
+            "tier1_nudge": "Pip tests the cage: 'Let the small helper read one seal, and let the second helper lean on the first while counting how many seals clear the bar.'",
+            "tier2_pattern": "def seal_power(<dict_in>, <name>):\n    return <one_seal_lookup>\n\ndef count_ready(<dict_in>, <limit>):\n    ready = 0\n    for <name> in <dict_in>:\n        if <call_seal_power> >= <limit>:\n            ready += 1\n    return ready",
             "tier3_walkthrough": "Write:\ndef seal_power(seals, name):\n    return seals[name]\n\ndef count_ready(seals, limit):\n    ready = 0\n    for name in seals:\n        if seal_power(seals, name) >= limit:\n            ready += 1\n    return ready\n\nprint(seal_power(seals, \"fire\"))\nprint(count_ready(seals, 15))"
           },
           "difficultyOverride": null,
@@ -12028,7 +12109,7 @@
           "trialType": "code",
           "title": "Shatter the 16-Bit Throne (Era 2 Boss)",
           "storyPrompt": "This is it. Lord Null shouts a seal word through the glitch storm, messy as ever. Clean it, check it is a real seal, add up every seal's power, and only shatter the throne when both tests pass.",
-          "objective": "Write `power` taking `seals` and `name` to read one seal, clean `spoken` into `word`, and sum every seal into `total`. When `word` is in `seals` and `total` is at least 10, print `THRONE SHATTERED!`, and otherwise print `NULL HOLDS`.",
+          "objective": "Write `power` taking `seals` and `name` that returns one seal's strength. Then clean `spoken` into `word` and add every seal's strength into `total`. When `word` is in `seals` and `total` is at least 10, print `THRONE SHATTERED!`; otherwise, print `NULL HOLDS`.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -12046,8 +12127,8 @@
           "referenceSolution": "seals = {\"ice\": 3, \"fire\": 5, \"sky\": 2}\nspoken = \"  FIRE \"\n\ndef power(seals, name):\n    return seals[name]\n\nword = spoken.strip()\nword = word.lower()\ntotal = 0\nfor name in seals:\n    total += power(seals, name)\n\nif word in seals and total >= 10:\n    print(\"THRONE SHATTERED!\")\nelse:\n    print(\"NULL HOLDS\")\n",
           "testCode": "assert word == spoken.strip().lower(), f\"Expected word to be {spoken.strip().lower()!r}, got {word!r}\"\nassert power({'ice': 9}, 'ice') == 9, 'power(seals, name) should read from the seals dictionary passed into it.'\nassert total == sum(seals.values()), f'Expected total == {sum(seals.values())}, got {total!r}'\nassert OUTPUT.strip() == 'THRONE SHATTERED!', f\"Expected 'THRONE SHATTERED!', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip rallies every 16-bit skill: 'Pass `seals` and `name` into `power`, clean `spoken` with `.strip()` and `.lower()`, sum every seal, and check both conditions with `and`.'",
-            "tier2_pattern": "def power(seals, name):\n    return <dict_in>[name]\n\nword = <spoken>.strip().lower()\ntotal = 0\nfor name in seals:\n    total += power(seals, name)\nif word in seals and total >= <limit>:",
+            "tier1_nudge": "Pip rallies your whole toolkit: 'Build one small helper for reading a seal, tidy up the shouted word, add up the seals' strength, and make sure both checks pass together.'",
+            "tier2_pattern": "def power(<dict_in>, <name>):\n    return <one_seal_lookup>\n\nword = <clean_spoken_word>\ntotal = 0\nfor <name> in seals:\n    total += <call_power>\nif <word_is_a_seal> and <total_reaches_goal>:\n    print(\"<victory_line>\")\nelse:\n    print(\"<fallback_line>\")",
             "tier3_walkthrough": "Write:\ndef power(seals, name):\n    return seals[name]\n\nword = spoken.strip()\nword = word.lower()\ntotal = 0\nfor name in seals:\n    total += power(seals, name)\n\nif word in seals and total >= 10:\n    print(\"THRONE SHATTERED!\")\nelse:\n    print(\"NULL HOLDS\")"
           },
           "difficultyOverride": null,
@@ -12356,7 +12437,7 @@
           "trialType": "code",
           "title": "Skill Rune: Find the Heaviest Glitch Shard",
           "storyPrompt": "Null's glitch shards each carry a weight. Write a small helper that reads one shard from `shards`, and a second helper that loops over `shards` to find the heaviest weight!",
-          "objective": "Define `weight` taking `shards` and `name` to return that shard's value, and `heaviest` taking `shards` to find and return the largest weight in `shards`. Print `heaviest` called on `shards`.",
+          "objective": "Define `weight` taking `shards` and `name` to return one shard's value, and `heaviest` taking `shards` to find and return the largest weight in `shards`. Call `heaviest` with `shards` and print the result.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -12373,8 +12454,8 @@
           "referenceSolution": "shards = {\"red\": 6, \"blue\": 14, \"gold\": 9}\ndef weight(shards, name):\n    return shards[name]\n\ndef heaviest(shards):\n    best = 0\n    for name in shards:\n        if weight(shards, name) > best:\n            best = weight(shards, name)\n    return best\n\nprint(heaviest(shards))\n",
           "testCode": "assert weight({'red': 6}, 'red') == 6, 'weight(shards, name) should read any shard.'\nassert heaviest({'a': 3, 'b': 19, 'c': 8}) == 19, 'heaviest(shards) should return the largest value.'\nassert OUTPUT.strip() == '14', f\"Expected '14', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip weighs each shard: '`heaviest` starts `best` at 0, checks each shard with `weight(shards, name)`, and updates `best` whenever it finds a bigger number.'",
-            "tier2_pattern": "def weight(shards, name):\n    return <dict_in>[name]\n\ndef heaviest(shards):\n    best = 0\n    for name in <dict_in>:\n        if weight(<dict_in>, name) > best:\n            best = weight(<dict_in>, name)\n    return best",
+            "tier1_nudge": "Pip weighs the shards: 'Keep a record of the biggest weight seen so far, and replace it whenever the small helper reports a heavier shard.'",
+            "tier2_pattern": "def weight(<dict_in>, <name>):\n    return <one_shard_lookup>\n\ndef heaviest(<dict_in>):\n    best = 0\n    for <name> in <dict_in>:\n        if <call_weight> > best:\n            best = <call_weight>\n    return best",
             "tier3_walkthrough": "Write:\ndef weight(shards, name):\n    return shards[name]\n\ndef heaviest(shards):\n    best = 0\n    for name in shards:\n        if weight(shards, name) > best:\n            best = weight(shards, name)\n    return best\n\nprint(heaviest(shards))"
           },
           "difficultyOverride": null,
@@ -12403,7 +12484,7 @@
           "trialType": "code",
           "title": "Skill Rune: Count Full Act Banners",
           "storyPrompt": "Each Act of the 16-Bit Era hangs up to 4 dragon banners in the throne room! Write one helper to read an Act's banner count from `acts`, and a second helper to count how many Acts have all 4 banners up.",
-          "objective": "Define `banners` taking `acts` and `name` to return that Act's banner count, and `full_acts` taking `acts` to count how many keys in `acts` equal `4`. Print `full_acts` called on `acts`.",
+          "objective": "Define `banners` taking `acts` and `name` to return that Act's banner count, and `full_acts` taking `acts` to count how many Acts have a banner count equal to `4`. Call `full_acts` with `acts` and print the result.",
           "concepts": [
             "functions_def",
             "functions_return",
@@ -12420,8 +12501,8 @@
           "referenceSolution": "acts = {\"tide\": 4, \"clock\": 4, \"caldera\": 2, \"skyway\": 4}\ndef banners(acts, name):\n    return acts[name]\n\ndef full_acts(acts):\n    count = 0\n    for name in acts:\n        if banners(acts, name) == 4:\n            count += 1\n    return count\n\nprint(full_acts(acts))\n",
           "testCode": "assert banners({'skyway': 4}, 'skyway') == 4, 'banners(acts, name) should read any act.'\nassert full_acts({'a': 4, 'b': 3, 'c': 4}) == 2, 'full_acts(acts) should count acts whose value is 4.'\nassert OUTPUT.strip() == '3', f\"Expected '3', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip checks the banners on the wall: '`full_acts` loops over `acts`, calls `banners(acts, name)`, and adds 1 whenever the count equals 4.'",
-            "tier2_pattern": "def banners(acts, name):\n    return <dict_in>[name]\n\ndef full_acts(acts):\n    count = 0\n    for name in <dict_in>:\n        if banners(<dict_in>, name) == 4:\n            count += 1\n    return count",
+            "tier1_nudge": "Pip eyes the throne banners: 'Use your small helper to check each Act's banner count, and keep a tally of the ones with a full set.'",
+            "tier2_pattern": "def banners(<dict_in>, <name>):\n    return <one_act_lookup>\n\ndef full_acts(<dict_in>):\n    count = 0\n    for <name> in <dict_in>:\n        if <call_banners> == <full_set>:\n            count += 1\n    return count",
             "tier3_walkthrough": "Write:\ndef banners(acts, name):\n    return acts[name]\n\ndef full_acts(acts):\n    count = 0\n    for name in acts:\n        if banners(acts, name) == 4:\n            count += 1\n    return count\n\nprint(full_acts(acts))"
           },
           "difficultyOverride": null,
