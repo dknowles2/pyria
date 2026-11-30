@@ -1479,6 +1479,60 @@ export class PyriaD1 {
     };
   }
 
+  /**
+   * Atomically claim the one-time welcome email delivery slot for a parent email.
+   * Returns true if this caller claimed the slot (and should send the welcome email),
+   * or false if a welcome email has already been sent/claimed for this parent.
+   */
+  async claimWelcomeEmailSlot(ownerEmail: string): Promise<boolean> {
+    const norm = normalizeEmail(ownerEmail);
+    if (!norm) return false;
+    const now = utcNowIso();
+    const res = await this.db
+      .prepare(
+        `INSERT INTO parent_preferences
+           (owner_email, weekly_digest_enabled, unsubscribed_at, welcome_email_sent_at, updated_at)
+         VALUES (?, 1, NULL, ?, ?)
+         ON CONFLICT(owner_email) DO UPDATE SET
+           welcome_email_sent_at = excluded.welcome_email_sent_at,
+           updated_at = excluded.updated_at
+         WHERE parent_preferences.welcome_email_sent_at IS NULL`
+      )
+      .bind(norm, now, now)
+      .run();
+    return Number(res.meta.changes ?? 0) === 1;
+  }
+
+  /**
+   * Release a previously claimed welcome email slot if email delivery failed transiently.
+   */
+  async releaseWelcomeEmailSlot(ownerEmail: string): Promise<void> {
+    const norm = normalizeEmail(ownerEmail);
+    if (!norm) return;
+    await this.db
+      .prepare(
+        `UPDATE parent_preferences
+         SET welcome_email_sent_at = NULL
+         WHERE LOWER(owner_email) = ?`
+      )
+      .bind(norm)
+      .run();
+  }
+
+  async getWelcomeEmailSentAt(ownerEmail: string): Promise<string | null> {
+    const norm = normalizeEmail(ownerEmail);
+    if (!norm) return null;
+    const row = await this.db
+      .prepare(
+        `SELECT welcome_email_sent_at
+         FROM parent_preferences
+         WHERE LOWER(owner_email) = ?`
+      )
+      .bind(norm)
+      .first<{ welcome_email_sent_at: string | null }>();
+    return row?.welcome_email_sent_at ?? null;
+  }
+
   async getParentPreferencesMap(
     ownerEmails: string[]
   ): Promise<Map<string, ParentPreferencesRecord>> {

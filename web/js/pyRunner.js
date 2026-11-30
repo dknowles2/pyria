@@ -2,17 +2,15 @@
 // (<iframe sandbox="allow-scripts">, NO allow-same-origin) with 3-second hard timeout
 // & Pip's Kid-Friendly Error Translator.
 
+import { t } from './i18n.js?v=20261130a';
+
 const EXECUTION_TIMEOUT_MS = 3000;
 const BOOT_TIMEOUT_MS = 20000;
-const SANDBOX_IFRAME_URL = '/py-sandbox.html?v=20261127m';
+const SANDBOX_IFRAME_URL = '/py-sandbox.html?v=20261130b';
 const MAX_PARTIAL_STDOUT_BYTES = 16384;
 const MAX_PARTIAL_STDOUT_LINES = 200;
 const STDOUT_TRUNCATED_NOTICE = '\n... (output truncated)';
 
-const TIMEOUT_PIP_MESSAGE =
-  "Whoa! Your spell got stuck in an endless loop (like a 'while' loop that never stops)! " +
-  "I hit the emergency stop after 3 seconds so Pyria didn't freeze. " +
-  "Check that your 'while' loop updates its counter (like count += 1) or reaches a stopping condition, then try again!";
 
 function appendCappedStdout(current, chunk) {
   if (!chunk || typeof chunk !== 'string') return current;
@@ -33,53 +31,58 @@ function appendCappedStdout(current, chunk) {
 
 /**
  * Translates raw Python errors into warm, encouraging, kid-readable Pip messages.
+ *
+ * Every message comes from the UI catalog (web/i18n/en.js) so it can be
+ * translated. `{where}` is the " on line 7" fragment, passed in as a variable
+ * rather than concatenated, so a translation can put it wherever the sentence
+ * needs it instead of always mid-clause.
  */
 export function translateErrorForPip(result, showRawTracebacks = false) {
   if (!result || result.passed) {
     return {
-      pipMessage: 'Chirp! Your Python spell worked like a charm!',
+      pipMessage: t('pip.success'),
       rawTraceback: null,
     };
   }
 
   if (result.timedOut) {
     return {
-      pipMessage: TIMEOUT_PIP_MESSAGE,
+      pipMessage: t('pip.timeout'),
       rawTraceback: null,
     };
   }
 
   const type = result.errorType || 'Error';
   const msg = result.errorMessage || '';
-  const linePart = result.errorLine ? ` on line ${result.errorLine}` : '';
+  const where = result.errorLine ? t('pip.where', { line: result.errorLine }) : '';
 
   let pipMessage = '';
 
   switch (type) {
     case 'TimeoutError':
-      pipMessage = TIMEOUT_PIP_MESSAGE;
+      pipMessage = t('pip.timeout');
       break;
 
     case 'SyntaxError':
       if (msg.includes('unterminated string') || msg.includes('EOL while scanning')) {
-        pipMessage = `Oops${linePart}! It looks like a quote mark (" or ') was opened but never closed. Wrap your text in matching quotes!`;
+        pipMessage = t('pip.syntax.unterminatedString', { where });
       } else if (msg.includes('was never closed') || msg.includes('EOF')) {
-        pipMessage = `Almost there${linePart}! Check if you left an opening parenthesis '(' without its matching ')'!`;
+        pipMessage = t('pip.syntax.unclosed', { where });
       } else if (msg.includes("expected ':'")) {
-        pipMessage = `Chirp${linePart}! Remember that 'if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except', and 'with' lines need a colon ':' at the very end!`;
+        pipMessage = t('pip.syntax.expectedColon', { where });
       } else {
-        pipMessage = `Python got a tiny bit confused by the spelling or punctuation${linePart}. Double-check quotes, parentheses (), and colons ':'! (${msg})`;
+        pipMessage = t('pip.syntax.generic', { where, msg });
       }
       break;
 
     case 'IndentationError':
     case 'TabError':
       if (msg.includes('expected an indented block')) {
-        pipMessage = `Watch your spacing${linePart}! After a colon ':' (like 'if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except', or 'with'), the lines inside MUST be pushed over by 4 spaces — put your cursor at the start of that line and tap '⇥ Indent' (or 4 spaces)!`;
+        pipMessage = t('pip.indent.expectedBlock', { where });
       } else if (msg.includes('unexpected indent')) {
-        pipMessage = `Extra spaces spotted${linePart}! Normal lines (not inside an 'if', 'for', 'while', 'def', 'class', 'try', or 'with' block) need to start all the way at the left edge with 0 spaces.`;
+        pipMessage = t('pip.indent.unexpected', { where });
       } else {
-        pipMessage = `Watch your spacing${linePart}! Code inside an 'if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except', or 'with' block needs to be indented 4 spaces (tap '⇥ Indent'), and normal lines start at the left edge.`;
+        pipMessage = t('pip.indent.generic', { where });
       }
       break;
 
@@ -87,11 +90,11 @@ export function translateErrorForPip(result, showRawTracebacks = false) {
       const match = msg.match(/name '([^']+)' is not defined/);
       const varName = match ? match[1] : null;
       if (varName === 'self') {
-        pipMessage = `Hmm${linePart}, Python doesn't know 'self' here! Remember: 'self' only exists inside a class method, and it must be the first parameter in 'def method(self, ...):'.`;
+        pipMessage = t('pip.name.self', { where });
       } else if (varName) {
-        pipMessage = `Hmm${linePart}, Python doesn't know what '${varName}' is yet! Did you spell it the same way, or forget quotes around text like "${varName}"?`;
+        pipMessage = t('pip.name.variable', { where, name: varName });
       } else {
-        pipMessage = `Python couldn't find one of your variable or function names${linePart}. Check your spelling and capitalization!`;
+        pipMessage = t('pip.name.generic', { where });
       }
       break;
     }
@@ -101,55 +104,58 @@ export function translateErrorForPip(result, showRawTracebacks = false) {
       if (attrMatch) {
         const [, objType, attrName] = attrMatch;
         if (objType === 'NoneType') {
-          pipMessage = `Oops${linePart}! That value is None (empty), so it doesn't have '.${attrName}'. Make sure your variable or function actually returned a value before calling '.${attrName}'!`;
+          pipMessage = t('pip.attribute.none', { where, attr: attrName });
         } else {
-          pipMessage = `Pip checked your ${objType}${linePart}, and it doesn't have '.${attrName}'! Double-check the method or attribute spelling — and in a class, make sure you set 'self.${attrName}' inside '__init__' or spelled the method name right!`;
+          pipMessage = t('pip.attribute.object', { where, objType, attr: attrName });
         }
       } else {
-        pipMessage = `Pip couldn't find that attribute or method${linePart}! Check your spelling after the dot '.' (and make sure class attributes use 'self.'). Detail: ${msg}`;
+        pipMessage = t('pip.attribute.generic', { where, msg });
       }
       break;
     }
 
     case 'TypeError':
       if (/missing \d+ required positional argument/.test(msg)) {
-        pipMessage = `Almost there${linePart}! You called a function without enough inputs inside '()'. Check how many parameters it expects! (${msg})`;
+        pipMessage = t('pip.type.missingArgs', { where, msg });
       } else if (/takes .* positional argument/.test(msg)) {
-        pipMessage = `Whoa${linePart}! You passed a different number of inputs than the function expects inside '()' (if this is a class method, remember 'self' counts as the first parameter!). Detail: ${msg}`;
+        pipMessage = t('pip.type.argCount', { where, msg });
       } else {
-        pipMessage = `Mix-and-match alert${linePart}! You tried to combine two different kinds of things (like adding text and a number, or passing the wrong kind of argument). Detail: ${msg}`;
+        pipMessage = t('pip.type.mismatch', { where, msg });
       }
       break;
 
     case 'ValueError':
-      pipMessage = `Good spell format${linePart}, but the value didn't quite fit: ${msg}`;
+      pipMessage = t('pip.value', { where, msg });
       break;
 
     case 'ZeroDivisionError':
-      pipMessage = `Whoa${linePart}! Even dragons can't divide by zero! Check the number after / or // or %.`;
+      pipMessage = t('pip.zeroDivision', { where });
       break;
 
     case 'IndexError':
-      pipMessage = `Careful${linePart}! You reached past the end of a list. Remember Python starts counting at 0!`;
+      pipMessage = t('pip.index', { where });
       break;
 
     case 'KeyError':
-      pipMessage = `Pip peeked inside your dictionary${linePart} and couldn't find the key ${msg}. Check the exact spelling!`;
+      pipMessage = t('pip.key', { where, msg });
+      break;
+
+    case 'EOFError':
+      pipMessage = t('pip.eof', { where, msg: msg || t('pip.eof.default') });
       break;
 
     case 'AssertionError':
       pipMessage = msg
-        ? `Your code ran without crashing, nice! One tiny tweak needed: ${msg}`
-        : 'Your code ran cleanly, but the output or variable value did not quite match the Trial objective yet. Check the exact spelling, numbers, and capitalization!';
+        ? t('pip.assertion.withMessage', { msg })
+        : t('pip.assertion.generic');
       break;
 
     case 'BootTimeoutError':
-      pipMessage =
-        "Hold tight! Pip is still warming up the Python spellbook — tap Run again in a few seconds!";
+      pipMessage = t('pip.bootTimeout');
       break;
 
     default:
-      pipMessage = `Pip spotted a ${type}${linePart}: ${msg || 'Something unexpected happened. Try tweaking your spell!'}`;
+      pipMessage = t('pip.unknown', { type, where, msg: msg || t('pip.unknown.default') });
       break;
   }
 
@@ -222,6 +228,62 @@ function sanitizeSandboxResult(mode, raw) {
     base.customItems = sanitizeStringArray(src.customItems)
       .map((item) => item.slice(0, 80))
       .slice(0, 20);
+  } else if (mode === 'boss_battle') {
+    base.actions = Array.isArray(src.actions)
+      ? src.actions
+          .filter((a) => a && typeof a === 'object' && typeof a.type === 'string')
+          .slice(0, 200)
+          .map((a) => {
+            const clean = { type: String(a.type).slice(0, 24) };
+            if (typeof a.dir === 'string') clean.dir = a.dir.slice(0, 12);
+            if (typeof a.x === 'number' && Number.isFinite(a.x)) clean.x = Math.trunc(a.x);
+            if (typeof a.y === 'number' && Number.isFinite(a.y)) clean.y = Math.trunc(a.y);
+            if (typeof a.tx === 'number' && Number.isFinite(a.tx)) clean.tx = Math.trunc(a.tx);
+            if (typeof a.ty === 'number' && Number.isFinite(a.ty)) clean.ty = Math.trunc(a.ty);
+            if (Array.isArray(a.from) && a.from.length === 2) {
+              clean.from = [Math.trunc(Number(a.from[0]) || 0), Math.trunc(Number(a.from[1]) || 0)];
+            }
+            if (Array.isArray(a.to) && a.to.length === 2) {
+              clean.to = [Math.trunc(Number(a.to[0]) || 0), Math.trunc(Number(a.to[1]) || 0)];
+            }
+            if (typeof a.hit === 'boolean') clean.hit = a.hit;
+            if (typeof a.onPad === 'boolean') clean.onPad = a.onPad;
+            if (typeof a.switchId === 'string') clean.switchId = a.switchId.slice(0, 32);
+            if (typeof a.kind === 'string') clean.kind = a.kind.slice(0, 24);
+            if (a.value !== undefined) {
+              clean.value =
+                typeof a.value === 'number' || typeof a.value === 'boolean' || a.value === null
+                  ? a.value
+                  : String(a.value).slice(0, 120);
+            }
+            return clean;
+          })
+      : [];
+    const ar = src.arena && typeof src.arena === 'object' ? src.arena : {};
+    base.arena = {
+      hero:
+        ar.hero && typeof ar.hero === 'object'
+          ? { x: Math.trunc(Number(ar.hero.x) || 0), y: Math.trunc(Number(ar.hero.y) || 0) }
+          : { x: 0, y: 0 },
+      switches: sanitizeStringArray(ar.switches),
+      bumps: typeof ar.bumps === 'number' && Number.isFinite(ar.bumps) ? Math.max(0, Math.trunc(ar.bumps)) : 0,
+      hazardsHit:
+        typeof ar.hazardsHit === 'number' && Number.isFinite(ar.hazardsHit)
+          ? Math.max(0, Math.trunc(ar.hazardsHit))
+          : 0,
+      steps: typeof ar.steps === 'number' && Number.isFinite(ar.steps) ? Math.max(0, Math.trunc(ar.steps)) : 0,
+      onCastPad: Boolean(ar.onCastPad),
+    };
+    base.variantResults = Array.isArray(src.variantResults)
+      ? src.variantResults
+          .filter((v) => v && typeof v === 'object')
+          .slice(0, 12)
+          .map((v, idx) => ({
+            index: typeof v.index === 'number' ? Math.trunc(v.index) : idx,
+            label: typeof v.label === 'string' ? v.label.slice(0, 32) : `Test ${idx + 1}`,
+            passed: Boolean(v.passed),
+          }))
+      : [];
   }
   return base;
 }
@@ -418,7 +480,7 @@ export class PyRunner {
           stdout: '',
           stderr: '',
           errorType: 'BootTimeoutError',
-          errorMessage: 'Python is still warming up — please try again in a moment!',
+          errorMessage: 'Python is still warming up. Please try again in a moment!',
           rawTraceback: null,
         })
       );
@@ -497,6 +559,12 @@ export class PyRunner {
     if (options && Array.isArray(options.variants) && options.variants.length > 0) {
       payload.variants = options.variants;
     }
+    if (options && Array.isArray(options.mockInputs) && options.mockInputs.length > 0) {
+      payload.mockInputs = options.mockInputs.map((item) => String(item));
+    }
+    if (options && Array.isArray(options.unlockedSpells) && options.unlockedSpells.length > 0) {
+      payload.unlockedSpells = options.unlockedSpells.map((item) => String(item));
+    }
     const result = await this.execute('trial', payload);
     const pip = translateErrorForPip(result, showRawTracebacks);
     return { ...result, ...pip };
@@ -519,6 +587,19 @@ export class PyRunner {
       saveState,
     });
     const pip = translateErrorForPip(result, false);
+    return { ...result, ...pip };
+  }
+
+  async runBossPhase(studentCode, phase, showRawTracebacks = false) {
+    const payload = {
+      studentCode,
+      testCode: phase?.testCode || '',
+      arena: phase?.arena || {},
+      requiredConstructs: Array.isArray(phase?.requiredConstructs) ? phase.requiredConstructs : [],
+      variants: Array.isArray(phase?.variants) ? phase.variants : [],
+    };
+    const result = await this.execute('boss_battle', payload);
+    const pip = translateErrorForPip(result, showRawTracebacks);
     return { ...result, ...pip };
   }
 }

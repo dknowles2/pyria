@@ -12,6 +12,7 @@ import {
   TEX,
   getN64TextureAtlas,
 } from './n64Textures.js?v=20261127u';
+import { resolveTiledBiome, resolveN64Biome } from './cutsceneBiomes.js?v=20261130a';
 import { drawCutscene3DStage } from './renderer3d.js?v=20261128b';
 
 function escapeHtml(str) {
@@ -21,19 +22,6 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 }
-
-const BIOME_BACKDROPS = {
-  'realm-01-meadow': ['#14281d', '#0b1510'],
-  'realm-02-ruins': ['#1c2434', '#0c101a'],
-  'realm-03-cavern': ['#311612', '#140908'],
-  'realm-04-hollow': ['#12263a', '#09121e'],
-  'realm-05-woods': ['#15281c', '#0a140e'],
-  'realm-06-crypt': ['#10262b', '#071216'],
-  'realm-64-01-valley': ['#1d4ed8', '#143628'],
-  'realm-64-02-courtyard': ['#1e40af', '#334155'],
-  'realm-64-03-observatory': ['#0b1026', '#312e81'],
-  'realm-64-04-sanctum': ['#2e1065', '#7f1d1d'],
-};
 
 // Extract a single 56x56 tileable texture from the procedural N64 atlas as a CanvasPattern
 const N64_PATTERNS = new Map();
@@ -66,27 +54,20 @@ function getN64Pattern(ctx, slot) {
   }
 }
 
-// Live 8-Bit NES / 16-Bit SNES tileset stage using real game tiles
+// Live 8-Bit NES / 16-Bit SNES tileset stage using real game tiles matching the realm's biome
 function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
   const is16 = eraKey === '16bit';
-  const [cTop, cBot] = BIOME_BACKDROPS[realmId] || (is16 ? ['#1d4ed8', '#0f172a'] : ['#0f172a', '#080c17']);
+  const biome = resolveTiledBiome(realmId);
+  const [cTop, cMid, cBot] = is16 ? biome.sky16 : biome.sky8;
   const sky = ctx.createLinearGradient(0, 0, 0, 88);
-  sky.addColorStop(0, is16 ? '#1e3a8a' : cTop);
-  sky.addColorStop(0.65, is16 ? '#38bdf8' : '#1e293b');
-  sky.addColorStop(1, is16 ? '#bae6fd' : cBot);
+  sky.addColorStop(0, cTop);
+  sky.addColorStop(0.65, cMid);
+  sky.addColorStop(1, cBot);
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, 320, 148);
 
-  // Pixel stars (8-bit) or drifting SNES clouds (16-bit)
-  if (!is16) {
-    for (let i = 0; i < 24; i++) {
-      const sx = (i * 47 + 13) % 316;
-      const sy = (i * 29 + 7) % 58;
-      const tw = Math.sin(now * 0.004 + i) > 0.2 ? 0.85 : 0.35;
-      ctx.fillStyle = `rgba(254, 240, 138, ${tw})`;
-      ctx.fillRect(sx, sy, 2, 2);
-    }
-  } else {
+  const skyDecor = is16 ? biome.skyDecor16 : biome.skyDecor8;
+  if (skyDecor === 'clouds') {
     const drift = (now * 0.008) % 360;
     for (let i = 0; i < 5; i++) {
       const cx = ((i * 78 + drift) % 360) - 24;
@@ -95,10 +76,32 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
       ctx.fillRect(Math.round(cx), cy, 26, 6);
       ctx.fillRect(Math.round(cx + 5), cy - 4, 16, 4);
     }
+  } else if (skyDecor === 'embers') {
+    for (let i = 0; i < 20; i++) {
+      const ex = (i * 43 + Math.round(Math.sin(now * 0.003 + i) * 8) + 320) % 320;
+      const ey = (64 - ((now * 0.015 + i * 19) % 64));
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(251, 146, 60, 0.85)' : 'rgba(254, 240, 138, 0.8)';
+      ctx.fillRect(Math.round(ex), Math.round(ey), 2, 2);
+    }
+  } else if (skyDecor === 'snow') {
+    for (let i = 0; i < 24; i++) {
+      const sx = (i * 37 + Math.round(Math.sin(now * 0.002 + i) * 6) + 320) % 320;
+      const sy = (now * 0.012 + i * 17) % 66;
+      ctx.fillStyle = 'rgba(224, 242, 254, 0.85)';
+      ctx.fillRect(Math.round(sx), Math.round(sy), 2, 2);
+    }
+  } else {
+    for (let i = 0; i < 24; i++) {
+      const sx = (i * 47 + 13) % 316;
+      const sy = (i * 29 + 7) % 58;
+      const tw = Math.sin(now * 0.004 + i) > 0.2 ? 0.85 : 0.35;
+      ctx.fillStyle = `rgba(254, 240, 138, ${tw})`;
+      ctx.fillRect(sx, sy, 2, 2);
+    }
   }
 
-  // Distant pixel hills + warm SNES sunbeam in 16-bit
-  ctx.fillStyle = is16 ? '#1e6b4a' : '#14281d';
+  // Distant pixel hills + warm SNES sunbeam in sunlit 16-bit biomes
+  ctx.fillStyle = is16 ? biome.hill16 : biome.hill8;
   ctx.beginPath();
   ctx.moveTo(0, 74);
   for (let x = 0; x <= 320; x += 32) {
@@ -109,7 +112,7 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
   ctx.closePath();
   ctx.fill();
 
-  if (is16) {
+  if (is16 && biome.sun16) {
     const sun = ctx.createRadialGradient(48, 18, 4, 48, 18, 150);
     sun.addColorStop(0, 'rgba(254, 243, 199, 0.28)');
     sun.addColorStop(1, 'rgba(254, 243, 199, 0)');
@@ -121,17 +124,21 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
   const T = 16;
   const startY = 68;
   const cols = 20;
+  const isCoastal = biome.key === 'shallows' || biome.key === 'grotto' || biome.key === 'lighthouse';
+  const outerProp = is16 ? biome.propOuter16 : biome.propOuter8;
+  const innerProp = biome.propInner;
+
   for (let row = 0; row < 5; row++) {
     const y = startY + row * T;
     for (let col = 0; col < cols; col++) {
       const x = col * T;
-      let gTile = 'grass';
-      if (row === 0 && (col === 8 || col === 9 || col === 10 || col === 11)) {
-        gTile = 'water';
+      let gTile = biome.ground;
+      if (biome.liquid && row === 0 && (isCoastal || (col >= 7 && col <= 12))) {
+        gTile = biome.liquid;
       } else if (row === 2 || row === 3) {
-        gTile = 'dirt_path';
-      } else if ((col + row) % 5 === 0) {
-        gTile = 'grass_flower';
+        gTile = biome.path;
+      } else if (biome.accent && (col + row) % 5 === 0) {
+        gTile = biome.accent;
       }
       if (sprites) {
         const tileId = is16 && typeof sprites.getTileVariantId === 'function'
@@ -139,19 +146,31 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
           : gTile;
         sprites.drawTile(ctx, tileId, eraKey, x, y, T, T);
       } else {
-        ctx.fillStyle = gTile === 'dirt_path' ? '#a67c52' : gTile === 'water' ? '#0284c7' : '#2d6a4f';
+        ctx.fillStyle =
+          gTile === 'dirt_path' || gTile === 'sand' ? '#a67c52'
+          : gTile === 'water' ? '#0284c7'
+          : gTile === 'lava' ? '#ea580c'
+          : gTile === 'ice_floor' ? '#7dd3fc'
+          : gTile === 'obsidian_floor' || gTile === 'star_tile' ? '#1e1b4b'
+          : gTile === 'brass_floor' ? '#b45309'
+          : gTile === 'cloud_floor' ? '#cbd5e1'
+          : gTile === 'stone_floor' ? '#64748b'
+          : '#2d6a4f';
         ctx.fillRect(x, y, T, T);
       }
       if (gTile === 'water' && Math.sin(now * 0.004 + col) > 0.3) {
         ctx.fillStyle = 'rgba(224, 242, 254, 0.45)';
         ctx.fillRect(x + 3, y + 6, 8, 2);
+      } else if (gTile === 'lava' && Math.sin(now * 0.005 + col * 1.3) > 0.2) {
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.55)';
+        ctx.fillRect(x + 4, y + 7, 7, 2);
       }
-      // Framing trees & torches on the far back row
+      // Framing biome-authentic decor props on the far back row
       if (row === 0 && sprites) {
         if (col === 1 || col === 2 || col === 17 || col === 18) {
-          sprites.drawTile(ctx, is16 ? 'pine_tree' : 'tree', eraKey, x, y - 6, T, T);
+          sprites.drawTile(ctx, outerProp, eraKey, x, y - 6, T, T);
         } else if (col === 5 || col === 14) {
-          sprites.drawTile(ctx, 'torch', eraKey, x, y - 4, T, T);
+          sprites.drawTile(ctx, innerProp, eraKey, x, y - 4, T, T);
         }
       }
     }
@@ -161,10 +180,10 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
 // Live 64-Bit Nintendo 64 Textured 3D stage matching n64Renderer.js (cobalt sky, clouds, mountains,
 // procedural N64 textures, pine trees, battlements/crystals, and N64 atmospheric horizon fog!)
 function drawN64Stage(ctx, realmId, now) {
-  const id = String(realmId || '').toLowerCase();
-  const isObs = id.includes('observatory') || id.includes('star');
-  const isSanctum = id.includes('sanctum') || id.includes('crypt');
-  const isCourt = id.includes('courtyard') || id.includes('ruins');
+  const n64Biome = resolveN64Biome(realmId);
+  const isObs = n64Biome === 'observatory';
+  const isSanctum = n64Biome === 'sanctum';
+  const isCourt = n64Biome === 'courtyard';
 
   const horizonY = 66;
   const sky = ctx.createLinearGradient(0, 0, 0, horizonY + 8);
@@ -342,7 +361,7 @@ export const STORY_CUTSCENES = {
     id: 'opening',
     label: '📖 Opening Story: The Shattering of Pyria',
     title: '✨ PROLOGUE: THE SHATTERING OF PYRIA',
-    subtitle: 'How Pyria Was Kicked Back in Time — and How Python Brings the Bits Back',
+    subtitle: 'How Pyria Was Kicked Back in Time, and How Python Brings the Bits Back',
     eraKey: '8bit',
     realmId: 'realm-01-meadow',
     finalButtonLabel: 'Begin Adventure! ▸',
@@ -363,7 +382,7 @@ export const STORY_CUTSCENES = {
         vfx: 'glitch',
         sceneMode: 'downgrade',
         sfx: 'glitch_downgrade',
-        text: 'Mwahahaha! Far too many polygons! With my Glitch Storm, I am kicking Pyria all the way back in time to flat, blocky 8-bit pixels — and locking every Dragon in a Logic Vault! Soon all of Pyria will return None!',
+        text: 'Mwahahaha! Far too many polygons! With my Glitch Storm, I am kicking Pyria all the way back in time to flat, blocky 8-bit pixels, and locking every Dragon in a Logic Vault! Soon all of Pyria will return None!',
       },
       {
         speaker: 'Elder Ada',
@@ -371,7 +390,7 @@ export const STORY_CUTSCENES = {
         side: 'right',
         vfx: 'none',
         sceneMode: 'meadow8bit',
-        text: 'Our only hope is a brave young Code-Tamer with a Python Spellbook — YOU, {heroName}! Every Dragon you rescue restores more Bits of reality and levels up our world, era by era!',
+        text: 'Our only hope is a brave young Code-Tamer with a Python Spellbook: you, {heroName}! Every Dragon you rescue restores more Bits of reality and levels up our world, era by era!',
       },
       {
         speaker: 'Bram the Tinkerer',
@@ -387,7 +406,7 @@ export const STORY_CUTSCENES = {
         side: 'left',
         vfx: 'celebrate',
         sceneMode: 'meadow8bit',
-        text: "Chirp! I'm Pip — your dragon sidekick! We got knocked all the way back to 8-bit, {heroName}, so let's rescue Spark in Whispering Meadow and start the Return of the Bits!",
+        text: "Chirp! I'm Pip, your dragon sidekick! We got knocked all the way back to 8-bit, {heroName}, so let's rescue Spark in Whispering Meadow and start the Return of the Bits!",
       },
     ],
   },
@@ -396,7 +415,7 @@ export const STORY_CUTSCENES = {
     id: 'era-transition-16bit',
     label: '🌅 Era Upgrade: 8-Bit NES → 16-Bit SNES',
     title: '✨ ERA EVOLUTION: 8-BIT ➔ 16-BIT SNES!',
-    subtitle: 'All 8 Bits Restored — The Sunken Isles Awaken!',
+    subtitle: 'All 8 Bits Restored: The Sunken Isles Awaken!',
     eraKey: '16bit',
     realmId: 'realm-16-01-shallows',
     finalButtonLabel: 'Sail into 16-Bit! ▸',
@@ -421,7 +440,7 @@ export const STORY_CUTSCENES = {
           fromLabel: '8-BIT NES',
           toLabel: '16-BIT SNES',
         },
-        text: 'WHOA!! The flat 8-bit pixels burst into lush 16-Bit SNES color, rich layered sprites, and sweeping multi-voice synth music!',
+        text: 'The flat 8-bit pixels burst into bright 16-Bit SNES color, layered sprites, and big synth music!',
       },
       {
         speaker: 'Lord Null',
@@ -430,7 +449,7 @@ export const STORY_CUTSCENES = {
         vfx: 'glitch',
         stageEra: '16bit',
         stageRealm: 'realm-16-01-shallows',
-        text: 'GAAAH! Too many colors! My eyes! Retreat to the Sunken Isles — try surviving 16 Realms of Lists, Functions, and Dictionaries, {heroName}!',
+        text: "Too many colors! My eyes! Run to the Sunken Isles. Let's see you get through 16 Realms of Lists, Functions, and Dictionaries, {heroName}!",
       },
       {
         speaker: 'Pip',
@@ -439,7 +458,7 @@ export const STORY_CUTSCENES = {
         vfx: 'celebrate',
         stageEra: '16bit',
         stageRealm: 'realm-16-01-shallows',
-        text: 'WOOHOO!! Look at those shimmering 16-bit waves, {heroName}! Next stop: Coral Shallows in the Tideglass Archipelago!',
+        text: 'Look at those glowing 16-bit waves, {heroName}! Next stop: Coral Shallows in the Tideglass Archipelago!',
       },
     ],
   },
@@ -448,7 +467,7 @@ export const STORY_CUTSCENES = {
     id: 'era-transition-32bit',
     label: '🧊 Era Upgrade: 16-Bit SNES → 32-Bit Isometric 2.5D',
     title: '✨ ERA EVOLUTION: 16-BIT ➔ 32-BIT ISOMETRIC!',
-    subtitle: 'All 16 Bits Restored — The World Rises into 2.5D!',
+    subtitle: 'All 16 Bits Restored: The World Rises into 2.5D!',
     eraKey: '32bit',
     realmId: 'realm-32-01-highlands',
     finalButtonLabel: 'Climb into 32-Bit! ▸',
@@ -459,7 +478,7 @@ export const STORY_CUTSCENES = {
         side: 'right',
         vfx: 'bit_restore',
         stageEra: '16bit',
-        stageRealm: 'realm-16-01-shallows',
+        stageRealm: 'realm-16-16-throne',
         text: 'Incredible, {heroName}! You conquered all four Acts of the 16-Bit Era and shattered Lord Null’s Throne! Watch the horizon tilt upward!',
       },
       {
@@ -473,7 +492,7 @@ export const STORY_CUTSCENES = {
           fromLabel: '16-BIT SNES',
           toLabel: '32-BIT ISOMETRIC 2.5D',
         },
-        text: 'RUMBLE-SHIFT!! Flat 2D tiles extrude upward into towering 32-Bit Isometric cliffs, waterfalls, and elevated (x, y, z) highlands!',
+        text: 'Flat 2D tiles push upward into tall 32-Bit cliffs, waterfalls, and high (x, y, z) highlands!',
       },
       {
         speaker: 'Lord Null',
@@ -482,7 +501,7 @@ export const STORY_CUTSCENES = {
         vfx: 'glitch',
         stageEra: '32bit',
         stageRealm: 'realm-32-04-citadel',
-        text: 'A THIRD DIMENSION?! Impossible! Wait until you try navigating 3D Tuples, Sets, and Error Traps inside my Polygon Citadel!',
+        text: 'A third dimension? No way! Wait until you try finding your way through 3D Tuples, Sets, and Error Traps inside my Polygon Citadel!',
       },
       {
         speaker: 'Pip',
@@ -491,7 +510,7 @@ export const STORY_CUTSCENES = {
         vfx: 'celebrate',
         stageEra: '32bit',
         stageRealm: 'realm-32-01-highlands',
-        text: 'Chirp-WHOA!! We have HEIGHT now, {heroName}! Welcome to Blockstone Highlands in glorious 32-Bit Isometric 2.5D!',
+        text: 'Chirp! We have height now, {heroName}! Welcome to Blockstone Highlands in 32-Bit 2.5D!',
       },
     ],
   },
@@ -500,7 +519,7 @@ export const STORY_CUTSCENES = {
     id: 'era-transition-64bit',
     label: '🏔️ Era Upgrade: 32-Bit Isometric → 64-Bit Nintendo 64 3D',
     title: '✨ ERA EVOLUTION: 32-BIT ➔ 64-BIT NINTENDO 64!',
-    subtitle: 'All 32 Bits Restored — Welcome to Free-Roam 3D!',
+    subtitle: 'All 32 Bits Restored: Welcome to Free-Roam 3D!',
     eraKey: '64bit',
     realmId: 'realm-64-01-valley',
     finalButtonLabel: 'Enter 64-Bit 3D! ▸',
@@ -512,7 +531,7 @@ export const STORY_CUTSCENES = {
         vfx: 'bit_restore',
         stageEra: '32bit',
         stageRealm: 'realm-32-04-citadel',
-        text: 'ALL 32 BITS ARE RESTORED!! Hold onto your spellbook, {heroName} — the Isometric Frontier is breaking wide open into full 3D space!',
+        text: 'All 32 Bits are restored! Hold onto your spellbook, {heroName}. The world is breaking wide open into full 3D space!',
       },
       {
         speaker: 'Pyria World Engine',
@@ -525,7 +544,7 @@ export const STORY_CUTSCENES = {
           fromLabel: '32-BIT ISOMETRIC',
           toLabel: '64-BIT NINTENDO 64 3D',
         },
-        text: 'BOOM!! Textured 3D hills, cobalt skies, distant mountains, and sweeping N64 brass fill the horizon!',
+        text: 'Textured 3D hills, deep blue skies, far-off mountains, and big N64 horns fill the view!',
       },
       {
         speaker: 'Lord Null',
@@ -534,7 +553,7 @@ export const STORY_CUTSCENES = {
         vfx: 'glitch',
         stageEra: '64bit',
         stageRealm: 'realm-64-04-sanctum',
-        text: 'NO!! FULL 64-BIT POLYGONS?! Fine — face my 64-Bit Sanctum! Only a true master of Python Classes, Inheritance, and 3D Scripting can claim the 64-Bit Crown!',
+        text: 'No! Full 64-bit 3D? Fine. Face my 64-Bit Sanctum! Only a true master of Python Classes, Inheritance, and 3D Scripting can claim the 64-Bit Crown!',
       },
       {
         speaker: 'Pip',
@@ -543,7 +562,66 @@ export const STORY_CUTSCENES = {
         vfx: 'celebrate',
         stageEra: '64bit',
         stageRealm: 'realm-64-01-valley',
-        text: 'WOOHOO!! Look at those 3D mountains, {heroName}! Let’s soar into Polygon Valley and win the 64-Bit Crown!',
+        text: 'Look at those 3D mountains, {heroName}! Let’s fly into Polygon Valley and win the 64-Bit Crown!',
+      },
+    ],
+  },
+
+  'victory-64bit': {
+    id: 'victory-64bit',
+    label: '🏆 Grand Finale: 64-Bit Victory & Hall of Fame',
+    title: '🏆 GRAND FINALE: ALL 64 BITS RESTORED!',
+    subtitle: 'All 44 Dragon Guardians Are Free Across Pyria!',
+    eraKey: '64bit',
+    realmId: 'realm-64-04-sanctum',
+    finalButtonLabel: '🏆 Enter the Hall of Fame! ▸',
+    beats: [
+      {
+        speaker: 'Aurelion',
+        spriteKey: 'emberwing',
+        side: 'right',
+        vfx: 'bit_restore',
+        stageEra: '64bit',
+        stageRealm: 'realm-64-04-sanctum',
+        sfx: 'switch_chime',
+        text: 'All 64 Bits shine across the sky, {heroName}! All 44 Dragon Guardians are free, from flat 8-bit meadows all the way to our high 3D mountain peaks!',
+      },
+      {
+        speaker: 'Lord Null',
+        spriteKey: 'lord_null',
+        side: 'right',
+        vfx: 'shatter',
+        stageEra: '64bit',
+        stageRealm: 'realm-64-04-sanctum',
+        text: 'Curses and curly braces! My Glitch Storm is completely gone! Enjoy your 64-Bit Crown for now, {heroName}. Just wait until I cook up a 128-Bit HD mega-plan!',
+      },
+      {
+        speaker: 'Elder Ada',
+        spriteKey: 'elder_ada',
+        side: 'right',
+        vfx: 'celebrate',
+        stageEra: '64bit',
+        stageRealm: 'realm-64-01-valley',
+        text: 'Look how bright Pyria is again, {heroName}! Line by line, your Python code brought back color, music, height, and living 3D worlds.',
+      },
+      {
+        speaker: 'Bram the Tinkerer',
+        spriteKey: 'bram',
+        side: 'right',
+        vfx: 'celebrate',
+        stageEra: '64bit',
+        stageRealm: 'realm-64-01-valley',
+        text: 'Ha! Lord Null tripped over his own broken code and zoomed away! My Workshop anvil is always warm whenever you want to craft legendary gear, Grand Code-Tamer!',
+      },
+      {
+        speaker: 'Pip',
+        spriteKey: 'pip',
+        side: 'left',
+        vfx: 'celebrate',
+        stageEra: '64bit',
+        stageRealm: 'realm-64-01-valley',
+        sfx: 'switch_chime',
+        text: 'Chirp! From our very first say() spell in Whispering Meadow to full 64-Bit Python classes, we did it together, {heroName}! Welcome to the Grand Code-Tamer Hall of Fame!',
       },
     ],
   },
@@ -703,6 +781,11 @@ export function playCutscene({
     beatStartTime = performance.now();
     const beat = beats[beatIndex];
     resolveRightSprite(beat);
+
+    if (!usesHdScene) {
+      const beatEra = beat.eraTransition?.toEra || beat.stageEra || eraKey;
+      canvas.classList.toggle('pixel-canvas', beatEra !== '64bit');
+    }
 
     fullText = String(beat.text || '').replace(/\{heroName\}/g, heroName);
     charCount = 0;

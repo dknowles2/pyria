@@ -1,5 +1,8 @@
 // REST API, Guest localStorage & content loader for Pyria
 
+import { applyOverlay } from './contentI18n.js?v=20261130a';
+import { DEFAULT_LOCALE, getLocale } from './i18n.js?v=20261130a';
+
 export const GUEST_SAVES_STORAGE_KEY = 'pyria_guest_saves';
 
 async function requestJson(url, options = {}) {
@@ -326,12 +329,85 @@ export async function fetchConfig() {
   return requestJson('/api/config', { cache: 'no-store' });
 }
 
-export async function fetchEra(eraId) {
-  return requestJson(`/content/eras/${encodeURIComponent(eraId)}.json`);
+/**
+ * Applies the locale overlays for game.json and catalog.json to a config that
+ * /api/config returned in English.
+ *
+ * This runs after the locale is resolved rather than inside fetchConfig,
+ * because the hero's own language preference arrives in that same response.
+ */
+export async function localizeConfig(config, locale) {
+  if (!config || !locale || locale === DEFAULT_LOCALE) return config;
+  const next = { ...config };
+  for (const [field, file] of [
+    ['game', 'game.json'],
+    ['catalog', 'catalog.json'],
+  ]) {
+    if (!next[field] || typeof next[field] !== 'object') continue;
+    if (!(await loadOverlayManifest(locale)).has(file)) continue;
+    try {
+      const overlay = await requestJson(`/content/i18n/${encodeURIComponent(locale)}/${file}`);
+      next[field] = applyOverlay(next[field], overlay).content;
+    } catch {
+      // A malformed overlay keeps English rather than failing the boot.
+    }
+  }
+  return next;
 }
 
-export async function fetchMap(realmId) {
-  return requestJson(`/content/maps/${encodeURIComponent(realmId)}.json`);
+/**
+ * The set of content files a locale actually has an overlay for, fetched once
+ * per locale.
+ *
+ * Without this every load would speculatively request an overlay for all 48
+ * content files and take a 404 for each one it has not translated yet. A
+ * locale with no manifest translates nothing, which renders as English — the
+ * same safe direction every other fallback here takes.
+ */
+const overlayManifests = new Map();
+
+function loadOverlayManifest(locale) {
+  if (!overlayManifests.has(locale)) {
+    overlayManifests.set(
+      locale,
+      requestJson(`/content/i18n/${encodeURIComponent(locale)}/manifest.json`)
+        .then((manifest) => new Set(Array.isArray(manifest?.files) ? manifest.files : []))
+        .catch(() => new Set())
+    );
+  }
+  return overlayManifests.get(locale);
+}
+
+/**
+ * Loads an English content file and, when the active locale is not English,
+ * merges that locale's overlay over it.
+ *
+ * Translations are overlays rather than forked content trees, so English stays
+ * the single source of truth and a stale or missing overlay degrades to English
+ * per key instead of failing the load. See docs/translation-support.md.
+ */
+async function fetchLocalizedContent(path, locale) {
+  const base = await requestJson(`/content/${path}`);
+  const wanted = locale || getLocale();
+  if (!wanted || wanted === DEFAULT_LOCALE) return base;
+  const available = await loadOverlayManifest(wanted);
+  if (!available.has(path)) return base;
+  try {
+    const overlay = await requestJson(`/content/i18n/${encodeURIComponent(wanted)}/${path}`);
+    const { content } = applyOverlay(base, overlay);
+    return content;
+  } catch {
+    // A missing or malformed overlay must never stop a trial loading.
+    return base;
+  }
+}
+
+export async function fetchEra(eraId, locale = null) {
+  return fetchLocalizedContent(`eras/${encodeURIComponent(eraId)}.json`, locale);
+}
+
+export async function fetchMap(realmId, locale = null) {
+  return fetchLocalizedContent(`maps/${encodeURIComponent(realmId)}.json`, locale);
 }
 
 export async function fetchSpriteManifest() {

@@ -328,8 +328,8 @@ test('#95: translateErrorForPip covers later Python concepts (colons, indentatio
     errorMessage: "name 'self' is not defined",
     errorLine: 4,
   });
-  assert.match(selfNameRes.pipMessage, /class method/i);
-  assert.match(selfNameRes.pipMessage, /def method\(self/);
+  assert.match(selfNameRes.pipMessage, /action that belongs to a class/i);
+  assert.match(selfNameRes.pipMessage, /def roar\(self/);
 
   // Normal NameError still gives variable hint
   const normalNameRes = translateErrorForPip({
@@ -399,6 +399,7 @@ function extractSandboxPythonConstants() {
     guard: extract('SANDBOX_GUARD_PY'),
     trial: extract('TRIAL_HARNESS_PY'),
     workshop: extract('WORKSHOP_HARNESS_PY'),
+    boss: extract('BOSS_BATTLE_HARNESS_PY'),
   };
 }
 
@@ -495,6 +496,14 @@ forge_custom(Huge())
     "saveState": {"byteShards": 50, "inventory": {"arrows": 0, "potions": 0}, "customItems": []},
 })))
 assert not w_bad["passed"] and w_bad["errorType"] == "ValueError" and "24 characters" in w_bad["errorMessage"], w_bad
+
+# 8-bit players use the say() / shout() training spells in the workshop too
+w_say = json.loads(_pyria_run_workshop(json.dumps({
+    "code": 'say("Saving up!")\\nshout("forge", 3)',
+    "unlockables": [],
+    "saveState": {"byteShards": 10, "inventory": {"arrows": 0, "potions": 0}, "customItems": []},
+})))
+assert w_say["passed"] and w_say["stdout"].strip() == "Saving up!\\nFORGE 3", w_say
 print("WORKSHOP_BUILTINS_OK")
 `;
   const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });
@@ -540,12 +549,14 @@ test('#85: runTrial forwards requiredConstructs and variants in sandbox payload'
   const res = await runner.runTrial('a = 3\nb = 4\ntotal = a + b\nprint(total)', 'assert total == 7', false, {
     requiredConstructs: ['math_op'],
     variants: [{ overrides: { a: 10, b: 5 }, expectOutput: '15', expectVars: { total: 15 } }],
+    mockInputs: ['WIND', 'STOP'],
   });
   assert.equal(res.passed, true);
   assert.deepEqual(capturedPayload.requiredConstructs, ['math_op']);
   assert.deepEqual(capturedPayload.variants, [
     { overrides: { a: 10, b: 5 }, expectOutput: '15', expectVars: { total: 15 } },
   ]);
+  assert.deepEqual(capturedPayload.mockInputs, ['WIND', 'STOP']);
 
   runner._teardownSandbox();
 });
@@ -605,8 +616,214 @@ r_real = json.loads(_pyria_run_trial(json.dumps({
     "variants": [{"overrides": {"a": 10, "b": 5}, "expectOutput": "15", "expectVars": {"total": 15}}],
 })))
 assert r_real["passed"], r_real
+
+# mockInputs supplies fresh input() lines per run and per variant, and raises friendly EOFError if over-read
+r_mock = json.loads(_pyria_run_trial(json.dumps({
+    "studentCode": "done = 0\\nwhile True:\\n    cmd = input('Command: ')\\n    if cmd == 'STOP':\\n        break\\n    done += 1\\nprint(done)",
+    "testCode": "assert done == 2 and OUTPUT.strip() == '2'",
+    "requiredConstructs": ["while_true", "break", "call:input"],
+    "mockInputs": ["WIND", "WIND", "STOP"],
+    "variants": [{"overrides": {}, "mockInputs": ["WIND", "STOP"], "expectOutput": "1", "expectVars": {"done": 1}}],
+})))
+assert r_mock["passed"], r_mock
+
+r_mock_eof = json.loads(_pyria_run_trial(json.dumps({
+    "studentCode": "while True:\\n    print(input('Command: '))",
+    "testCode": "",
+    "mockInputs": ["WIND"],
+})))
+assert not r_mock_eof["passed"] and r_mock_eof["errorType"] == "EOFError" and "input()" in r_mock_eof["errorMessage"], r_mock_eof
 print("ANTI_CHEAT_OK")
 `;
   const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });
   assert.ok(out.includes('ANTI_CHEAT_OK'));
+});
+
+test('boss battle: PyRunner.runBossPhase sanitizes actions, arena, and variantResults', async () => {
+  const runner = new PyRunner({ executionTimeoutMs: 200, bootTimeoutMs: 200 });
+  await flushMicrotasks();
+
+  const iframe = iframes.at(-1);
+  const port = iframe.receivedPorts[0];
+  port.postMessage({ type: 'ready' });
+  await flushMicrotasks();
+
+  let captured = null;
+  port.onmessage = (ev) => {
+    captured = ev.data;
+    port.postMessage({
+      type: 'result',
+      id: ev.data.id,
+      result: {
+        passed: true,
+        stdout: 'ok\n',
+        stderr: '',
+        actions: [
+          { type: 'move', dir: 'right', from: [1, 1], to: [2, 1] },
+          { type: 'spell', x: 2, y: 1, value: 'Zap!', onPad: true },
+        ],
+        arena: { hero: { x: 2, y: 1 }, switches: ['sw1'], bumps: 0, hazardsHit: 0, steps: 2, onCastPad: true },
+        variantResults: [
+          { index: 0, label: 'Test 1', passed: true },
+          { index: 1, label: 'Test 2', passed: true },
+        ],
+      },
+    });
+  };
+
+  const res = await runner.runBossPhase('move_right()\ncast_spell("Zap!")', {
+    arena: { width: 5, height: 3, tiles: ['#####', '#.G.B', '#####'], heroStart: { x: 1, y: 1 }, bossPos: { x: 4, y: 1 } },
+    testCode: 'assert ARENA["spellsOnPad"] == ["Zap!"]',
+    requiredConstructs: ['call:cast_spell'],
+    variants: [],
+  });
+  assert.equal(captured.mode, 'boss_battle');
+  assert.equal(res.passed, true);
+  assert.equal(res.actions.length, 2);
+  assert.equal(res.arena.hero.x, 2);
+  assert.equal(res.variantResults.length, 2);
+
+  runner._teardownSandbox();
+});
+
+test('boss battle: embedded Python arena simulator handles moves, bumps, hazards, switches, spells, sensors, variants, and step cap', () => {
+  const { guard, trial, boss } = extractSandboxPythonConstants();
+  const pyTestScript = `
+${guard}
+${trial}
+${boss}
+
+arena = {
+    "width": 5,
+    "height": 4,
+    "tiles": [
+        "#####",
+        "#H.GB",
+        "#S..#",
+        "#####",
+    ],
+    "heroStart": {"x": 1, "y": 2},
+    "bossPos": {"x": 4, "y": 1},
+    "switches": [{"x": 1, "y": 2, "id": "sw1"}],
+    "hazards": [{"x": 1, "y": 1, "kind": "thorns"}],
+    "castPad": {"x": 3, "y": 1},
+    "shield": 75,
+    "rune": "  echo  ",
+}
+
+# Successful path with sensors, interact, spell, and variant check
+r_ok = json.loads(_pyria_run_boss_battle(json.dumps({
+    "studentCode": '''
+if can_move("up") and not is_hazard("up"):
+    move_up()
+else:
+    interact()
+    move_right()
+    move_up()
+    move_right()
+if read_boss_shield() > 50:
+    cast_spell("ICE")
+else:
+    cast_spell("FLAME")
+''',
+    "arena": arena,
+    "testCode": 'assert "sw1" in ARENA["switches"] and ARENA["spellsOnPad"] == ["ICE"] and ARENA["hazardsHit"] == 0',
+    "requiredConstructs": ["if", "else", "call:can_move", "call:is_hazard", "call:read_boss_shield", "call:cast_spell"],
+    "variants": [
+        {
+            "label": "Low Shield",
+            "arena": {"shield": 30},
+            "testCode": 'assert ARENA["spellsOnPad"] == ["FLAME"]',
+        }
+    ],
+})))
+assert r_ok["passed"], r_ok
+assert len(r_ok["variantResults"]) == 2 and all(v["passed"] for v in r_ok["variantResults"]), r_ok
+
+# Wall bump and hazard hit are recorded without crashing
+r_bump = json.loads(_pyria_run_boss_battle(json.dumps({
+    "studentCode": "move_left()\\nmove_up()",
+    "arena": arena,
+    "testCode": "assert ARENA['bumps'] == 1 and ARENA['hazardsHit'] == 1",
+})))
+assert r_bump["passed"], r_bump
+assert [a["type"] for a in r_bump["actions"]] == ["bump", "hazard"], r_bump["actions"]
+
+# Step cap stops runaway loops cleanly
+r_cap = json.loads(_pyria_run_boss_battle(json.dumps({
+    "studentCode": "for i in range(150):\\n    move_left()",
+    "arena": arena,
+    "testCode": "assert True",
+})))
+assert not r_cap["passed"] and r_cap["errorType"] == "RuntimeError", r_cap
+print("BOSS_ARENA_HARNESS_OK")
+`;
+  const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });
+  assert.ok(out.includes('BOSS_ARENA_HARNESS_OK'));
+});
+
+test('secret dragon spells and progressive realm gear locks work in trial and workshop harnesses', () => {
+  const { guard, trial, workshop } = extractSandboxPythonConstants();
+  const pyTestScript = `
+${guard}
+${trial}
+${workshop}
+
+# Unlearned secret spell still raises NameError
+r_locked_spell = json.loads(_pyria_run_trial(json.dumps({
+    "studentCode": "fire_spark()",
+    "testCode": "",
+    "unlockedSpells": [],
+})))
+assert not r_locked_spell["passed"] and r_locked_spell["errorType"] == "NameError", r_locked_spell
+
+# Unlocked secret spells work in trials (and variants) and in Bram's Workshop
+r_spell_trial = json.loads(_pyria_run_trial(json.dumps({
+    "studentCode": "fire_spark()\\nice_shimmer('Frost')",
+    "testCode": "assert 'Emberwing' in OUTPUT and 'Frost' in OUTPUT",
+    "unlockedSpells": ["fire_spark()", "ice_shimmer"],
+    "variants": [{"overrides": {}, "testCode": "assert 'Glacier' in OUTPUT"}],
+})))
+assert r_spell_trial["passed"], r_spell_trial
+
+unlockables = [
+    {"id": "hat-crown-64", "name": "Aurelion's 64-Bit Crown", "shardCost": 1400, "unlockRealmId": "realm-64-04-sanctum", "functionCall": 'wear_hat("crown_64")'},
+    {"id": "shield-aegis-64", "name": "64-Bit Guardian Shield", "shardCost": 850, "unlockRealmId": "realm-64-08-terrace", "functionCall": 'equip_shield("aegis_64")'},
+    {"id": "pip-scarf-crown", "name": "Pip's Royal Gold Scarf", "shardCost": 1150, "unlockRealmId": "realm-64-02-courtyard", "functionCall": 'equip_pip_scarf("royal")'},
+    {"id": "stat-charisma-2", "name": "Prism Radiance Aura +2", "shardCost": 560, "unlockRealmId": "realm-32-08-deepvault", "functionCall": "add_charisma(2)"},
+]
+
+# Locked realm item is blocked without spending shards
+w_locked = json.loads(_pyria_run_workshop(json.dumps({
+    "code": 'wear_hat("crown_64")',
+    "unlockables": unlockables,
+    "saveState": {"byteShards": 2000, "ownedUnlockIds": [], "unlockedRealmIds": ["realm-01-meadow"], "appearance": {}, "stats": {"charisma": 0, "courage": 0}},
+})))
+assert not w_locked["passed"] and w_locked["errorType"] == "ValueError" and "unlocks once you reach" in w_locked["errorMessage"], w_locked
+
+# Unlocked realm gear + secret spells work cleanly in Bram's Workshop
+w_ok = json.loads(_pyria_run_workshop(json.dumps({
+    "code": 'echo_call()\\ntide_wave()\\nwear_hat("crown_64")\\nequip_shield("aegis_64")\\nequip_pip_scarf("royal")\\nadd_charisma(2)',
+    "unlockables": unlockables,
+    "saveState": {
+        "byteShards": 5000,
+        "ownedUnlockIds": [],
+        "unlockedSpells": ["echo_call()", "tide_wave()"],
+        "unlockedRealmIds": ["realm-64-04-sanctum", "realm-64-08-terrace", "realm-64-02-courtyard", "realm-32-08-deepvault"],
+        "appearance": {},
+        "stats": {"charisma": 1, "courage": 0},
+    },
+})))
+assert w_ok["passed"], w_ok
+assert w_ok["byteShards"] == 5000 - 1400 - 850 - 1150 - 560, w_ok
+assert w_ok["appearance"]["hat"] == "hat_crown_64", w_ok
+assert w_ok["appearance"]["shield"] == "shield_aegis_64", w_ok
+assert w_ok["appearance"]["pipScarf"] == "pip_scarf_royal", w_ok
+assert w_ok["appearance"]["aura"] == "aura_prism", w_ok
+assert w_ok["stats"]["charisma"] == 3, w_ok
+assert "Bramble" in w_ok["stdout"] and "Mire" in w_ok["stdout"], w_ok
+print("SPELLS_AND_GEAR_OK")
+`;
+  const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });
+  assert.ok(out.includes('SPELLS_AND_GEAR_OK'));
 });

@@ -339,10 +339,14 @@ function openAddChildHeroModal() {
         </select>
       </div>
     </div>
-    <label class="control-group checkbox-control">
-      <input id="add-hero-tracebacks" type="checkbox" />
-      <span>Show Raw Python Tracebacks</span>
-    </label>
+    <div class="field">
+      <label for="add-hero-tracebacks">Python Tracebacks</label>
+      <select id="add-hero-tracebacks" class="input">
+        <option value="" selected>Auto (On in Realm 7+)</option>
+        <option value="true">Always Show</option>
+        <option value="false">Always Hide</option>
+      </select>
+    </div>
     <div id="add-hero-error" class="console-error-msg hidden"></div>
     <div class="console-modal-footer">
       <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
@@ -368,15 +372,19 @@ function openAddChildHeroModal() {
     submitBtn.disabled = true;
     submitBtn.textContent = 'Creating...';
     try {
+      const tbChoice = $('#add-hero-tracebacks')?.value ?? '';
+      const heroPrefs = {
+        difficulty: $('#add-hero-diff')?.value || 'standard',
+        maxPipHints: Number($('#add-hero-hints')?.value ?? 3),
+      };
+      if (tbChoice === 'true' || tbChoice === 'false') {
+        heroPrefs.showRawTracebacks = tbChoice === 'true';
+      }
       const res = await apiFetch('/api/console/heroes', {
         method: 'POST',
         body: JSON.stringify({
           heroName,
-          preferences: {
-            difficulty: $('#add-hero-diff')?.value || 'standard',
-            maxPipHints: Number($('#add-hero-hints')?.value ?? 3),
-            showRawTracebacks: Boolean($('#add-hero-tracebacks')?.checked),
-          },
+          preferences: heroPrefs,
         }),
       });
       await loadProgressFull();
@@ -474,7 +482,8 @@ function openHeroPreferencesModal(save) {
   const prefs = save?.preferences && typeof save.preferences === 'object' ? save.preferences : {};
   const prefDiff = prefs.difficulty || 'standard';
   const prefHints = Number.isFinite(Number(prefs.maxPipHints)) ? Number(prefs.maxPipHints) : 3;
-  const prefTracebacks = Boolean(prefs.showRawTracebacks);
+  const prefTbVal =
+    typeof prefs.showRawTracebacks === 'boolean' ? String(prefs.showRawTracebacks) : '';
 
   openConsoleModal(`
     <div class="console-modal-header">
@@ -503,10 +512,14 @@ function openHeroPreferencesModal(save) {
         </select>
       </div>
     </div>
-    <label class="control-group checkbox-control">
-      <input id="pref-modal-tracebacks" type="checkbox" ${prefTracebacks ? 'checked' : ''} />
-      <span>Show Raw Python Tracebacks</span>
-    </label>
+    <div class="field">
+      <label for="pref-modal-tracebacks">Python Tracebacks</label>
+      <select id="pref-modal-tracebacks" class="input">
+        <option value="" ${prefTbVal === '' ? 'selected' : ''}>Auto (On in Realm 7+)</option>
+        <option value="true" ${prefTbVal === 'true' ? 'selected' : ''}>Always Show</option>
+        <option value="false" ${prefTbVal === 'false' ? 'selected' : ''}>Always Hide</option>
+      </select>
+    </div>
     <div id="pref-modal-error" class="console-error-msg hidden"></div>
     <div class="console-modal-footer">
       <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
@@ -519,14 +532,18 @@ function openHeroPreferencesModal(save) {
   submitBtn?.addEventListener('click', async () => {
     const difficulty = $('#pref-modal-diff')?.value || 'standard';
     const maxPipHints = Number($('#pref-modal-hints')?.value ?? 3);
-    const showRawTracebacks = Boolean($('#pref-modal-tracebacks')?.checked);
+    const tbVal = $('#pref-modal-tracebacks')?.value ?? '';
+    const prefPayload = { difficulty, maxPipHints };
+    if (tbVal === 'true' || tbVal === 'false') {
+      prefPayload.showRawTracebacks = tbVal === 'true';
+    }
     if (errEl) errEl.classList.add('hidden');
     submitBtn.disabled = true;
     submitBtn.textContent = 'Saving...';
     try {
       await apiFetch(`/api/console/saves/${encodeURIComponent(save.id)}/preferences`, {
         method: 'PUT',
-        body: JSON.stringify({ difficulty, maxPipHints, showRawTracebacks }),
+        body: JSON.stringify(prefPayload),
       });
       closeConsoleModal();
       showToast(`Saved settings for "${save.heroName}"!`);
@@ -1388,6 +1405,7 @@ async function saveCurrentTrial() {
 
   const existing = (realm.trials || []).find((t) => t.id === trialId);
   const payload = {
+    ...(existing || {}),
     id: trialId,
     title: $('#te-title').value.trim(),
     storyPrompt: $('#te-story').value,
@@ -1487,11 +1505,17 @@ async function testCurrentTrialSolution() {
   const code = $('#te-reference').value;
   const testCode = $('#te-test').value;
 
+  const { realm } = getSelectedRealmObj();
+  const existing = (realm?.trials || []).find((t) => t.id === state.selectedTrialId);
   btn.disabled = true;
   btn.textContent = 'Testing in Pyodide...';
   try {
-    const { pyRunner } = await import('/js/pyRunner.js?v=20261127j');
-    const res = await pyRunner.runTrial(code, testCode, true);
+    const { pyRunner } = await import('/js/pyRunner.js?v=20261130a');
+    const res = await pyRunner.runTrial(code, testCode, true, {
+      requiredConstructs: existing?.requiredConstructs,
+      variants: existing?.variants,
+      mockInputs: existing?.mockInputs || null,
+    });
     const stderrText =
       res.rawTraceback ||
       (!res.passed && res.errorMessage
