@@ -72,6 +72,19 @@ const JARGON_RE = new Map(
 const ALLOW = [
   { file: 'web/js/modals.js', text: 'mc-code-snippet', why: 'CSS class name (web/css/style.css), not copy' },
   { file: 'web/js/pyRunner.js', text: 'object has no attribute', why: "matches CPython's own AttributeError text" },
+  // Both of these moved into the catalog from web/js/main.js unchanged. They
+  // only surface now because every catalog value is linted, where the old
+  // web/js scan matched prose-shaped literals and skipped title-case ones.
+  {
+    file: 'web/i18n/en.js',
+    text: '32-Bit Isometric',
+    why: 'fixed hardware-era label, matching README.md and the era visualStyle, not lesson prose',
+  },
+  {
+    file: 'web/i18n/en.js',
+    text: 'Forge Your Hero — Pyria',
+    why: 'browser tab title; the dash separates the page from the game name rather than joining a sentence',
+  },
 ];
 const allowUsed = new Set();
 

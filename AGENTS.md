@@ -43,8 +43,16 @@ English is the **single source of truth**. Translations are overlays in
 
 - Player-facing UI chrome belongs in `web/i18n/en.js`, not inline in `web/js`.
   `npm run test:text` lints that catalog under rule 0, and `npm run test:i18n`
-  ratchets how many prose literals are still hardcoded in `web/js` so the count
-  can only go down.
+  ratchets how many prose strings are still hardcoded in `web/js` so the count
+  can only go down. It also fails if a `t('key')` call names a key the catalog
+  does not define.
+- To move text out of a `web/js` module, run
+  `node scripts/i18n-extract.mjs --js web/js/<file>.js <namespace> --write`. It
+  converts HTML text inside template literals where an element's whole content
+  is one plain text node, and leaves sentences split across markup or `${}`
+  alone — those need one key holding the markup and a `{placeholder}`, or a
+  translator gets fragments they cannot reorder. See
+  `docs/translation-support.md` section 0.
 - After adding or removing an overlay file, run
   `node scripts/i18n-extract.mjs --manifests`. The runtime only loads overlays
   listed in `content/i18n/<locale>/manifest.json`, so an unlisted translation

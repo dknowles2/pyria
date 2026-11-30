@@ -13,10 +13,10 @@ Tracking issue: https://github.com/dknowles2/pyria/issues/194
 | --- | --- |
 | Locale resolution, catalogs, `t()`, `tPlural()`, DOM hydration | [web/js/i18n.js](../web/js/i18n.js) |
 | Which content strings may be translated, how they are keyed, overlay merge | [web/js/contentI18n.js](../web/js/contentI18n.js) |
-| English UI catalog (112 keys) | [web/i18n/en.js](../web/i18n/en.js) |
+| English UI catalog (436 keys) | [web/i18n/en.js](../web/i18n/en.js) |
 | Content overlay loading and the per-locale overlay manifest | `fetchEra` / `fetchMap` / `localizeConfig` in [web/js/api.js](../web/js/api.js) |
 | Per-hero `locale` preference | [worker/types.ts](../worker/types.ts), [worker/validation.ts](../worker/validation.ts) |
-| Marks `data-i18n` in the HTML and emits catalog entries | [scripts/i18n-extract.mjs](../scripts/i18n-extract.mjs) |
+| Marks `data-i18n` in the HTML, converts template-literal text in `web/js`, and writes overlay manifests | [scripts/i18n-extract.mjs](../scripts/i18n-extract.mjs) |
 | `npm run test:i18n` | [scripts/validate-i18n.mjs](../scripts/validate-i18n.mjs) |
 
 To add, say, Spanish:
@@ -40,14 +40,35 @@ Nothing needs a code change to add a language, and no locale can regress
 English: every lookup falls back, and a missing or broken catalog boots in
 English rather than failing.
 
-### What phase 1 did not convert
+### Converting prose out of web/js
 
-`web/js/modals.js` (~200 prose literals) and `web/js/main.js` (~60) still build
-their text inline. They are template-literal HTML woven through game logic, so
-converting them is a large mechanical diff that wants its own pass and its own
-review. `test:i18n` ratchets the count (345 today) so the number can only go
-down. The other known gap is assertion messages inside `testCode`, which
-section 5 covers.
+Player-facing text in `web/js` falls into three shapes, and they need different
+handling:
+
+1. **A JS string literal** — `runBtn.textContent = '▶ Run Python Spell'`.
+   Becomes `t('key')` directly.
+2. **HTML text inside a template literal** — `` `<h2>Trial Complete!</h2>` ``.
+   Becomes `` `<h2>${t('key')}</h2>` ``.
+   `node scripts/i18n-extract.mjs --js web/js/<file>.js <namespace> --write`
+   does these mechanically, but only where an element's whole content is one
+   plain text node.
+3. **A sentence split across markup or interpolation** —
+   `` `You now have <strong>${n} Byte Shards</strong> to spend.` ``.
+   These must become ONE key holding the markup and a `{placeholder}`, because
+   a translator handed `You now have` and `to spend.` as separate keys cannot
+   reorder them. The extractor deliberately skips them; a human groups them.
+
+The first two shapes are converted in `modals.js` and `main.js`. What remains in
+those two files is shape 3 plus a handful of fallbacks, and the ratchet in
+`test:i18n` keeps counting it.
+
+**The ratchet counts all three shapes.** An earlier version only scanned quoted
+JS literals, which made it blind to shapes 2 and 3 — it reported 145 when the
+real figure was 423. If you change that heuristic, expect the number to move a
+long way.
+
+The other known gap is assertion messages inside `testCode`, which section 5
+covers.
 
 ## 1. What there is to translate
 

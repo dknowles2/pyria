@@ -1,6 +1,7 @@
 // Interactive Modals: NPC Dialogue, Chest Pickup, Python Trial, Bram's Workshop, Dragon Rescue
 
 import { audio } from './audio.js?v=20261127i';
+import { t, tPlural } from './i18n.js?v=20261130b';
 import { music } from './music.js?v=20261127j';
 import { pyRunner } from './pyRunner.js?v=20261130b';
 import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261130b';
@@ -68,7 +69,7 @@ function renderTrialBriefHtml({
     (Boolean(rawObjective) && Boolean(rawPrompt) && !primaryNorm.includes(objectiveNorm));
 
   const rawBugSummary = isFixBug
-    ? String(trial.bugSummary || 'Lord Null broke this spell. Find and fix the bug, then run it!').trim()
+    ? String(trial.bugSummary || t('trial.bug.defaultSpell')).trim()
     : '';
   const bugNorm = rawBugSummary.toLowerCase();
   const showBugNote =
@@ -81,15 +82,15 @@ function renderTrialBriefHtml({
   const showGoalStrip = showGoalRow || Boolean(unlockItem);
   const goalInner =
     objectiveHtml ??
-    `<span class="trial-goal-label">${isMultipleChoice ? '✓ Question:' : '✓ Goal:'}</span> <span class="trial-goal-text">${renderSafeMarkdown(rawObjective)}</span>`;
+    `<span class="trial-goal-label">${isMultipleChoice ? t('trial.brief.question') : t('trial.brief.goal')}</span> <span class="trial-goal-text">${renderSafeMarkdown(rawObjective)}</span>`;
 
   return `
-    <section class="trial-brief-card${isFixBug ? ' is-fix-bug' : ''}" aria-label="Trial Challenge">
-      <div class="trial-brief-kicker">${isFixBug ? '🐛 The Bug to Fix' : '📜 The Challenge'}</div>
+    <section class="trial-brief-card${isFixBug ? ' is-fix-bug' : ''}" aria-label="${t('trial.brief.ariaLabel')}">
+      <div class="trial-brief-kicker">${isFixBug ? t('trial.brief.kickerBug') : t('trial.brief.kickerChallenge')}</div>
       ${primaryText ? `<p class="trial-problem-text">${renderSafeMarkdown(primaryText)}</p>` : ''}
       ${
         showBugNote
-          ? `<p class="trial-bug-note"><span class="trial-bug-note-label">Bug report:</span> <span${bugId ? ` id="${bugId}"` : ''}>${bugHtml ?? renderSafeMarkdown(rawBugSummary)}</span></p>`
+          ? `<p class="trial-bug-note"><span class="trial-bug-note-label">${t('trial.brief.bugReport')}</span> <span${bugId ? ` id="${bugId}"` : ''}>${bugHtml ?? renderSafeMarkdown(rawBugSummary)}</span></p>`
           : ''
       }
       ${
@@ -147,7 +148,7 @@ export const HERO_FORGE_QUICK_KEYS = [
 
 export function renderQuickKeysHtml(id, keys) {
   return `
-    <div id="${id}" class="py-quick-keys" aria-label="Python Quick Keys">
+    <div id="${id}" class="py-quick-keys" aria-label="${t('editor.quickKeys.ariaLabel')}">
       ${keys.map(
         (k, idx) => `<button type="button" class="py-qk-btn" data-qk-idx="${idx}">${escapeHtml(k.label)}</button>`
       ).join('')}
@@ -352,7 +353,7 @@ export class ModalManager {
       </div>
       <div class="modal-footer">
         ${extraAction ? `<button id="modal-extra-action" class="btn btn-gold">${escapeHtml(extraAction.label)}</button>` : ''}
-        <button class="btn btn-primary" data-close>Got it!</button>
+        <button class="btn btn-primary" data-close>${t('modal.got-it')}</button>
       </div>
       `,
       'modal-compact'
@@ -402,7 +403,7 @@ export class ModalManager {
       `
       <div class="modal-header">
         <div>
-          <h2>✦ Treasure Chest Opened!</h2>
+          <h2>${t('modal.treasure-chest-opened')}</h2>
           <div class="modal-badges">
             <span class="pill pill-gold">${escapeHtml(label)}</span>
           </div>
@@ -416,7 +417,7 @@ export class ModalManager {
         <p class="muted-text">You now have <strong>${Number(totalShards) || 0} Byte Shards</strong> to spend at Bram's Workshop.</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-primary" data-close>Awesome!</button>
+        <button type="button" class="btn btn-primary" data-close>${t('modal.awesome')}</button>
       </div>
       `,
       'modal-compact'
@@ -443,9 +444,9 @@ export class ModalManager {
       `
       <div class="modal-header">
         <div>
-          <h2>✨ Secret Easter Egg Found!</h2>
+          <h2>${t('modal.secret-easter-egg-found')}</h2>
           <div class="modal-badges">
-            <span class="pill pill-violet">✦ Hidden Secret</span>
+            <span class="pill pill-violet">${t('modal.hidden-secret')}</span>
             ${alreadyFound ? '<span class="pill pill-green">✓ Discovered</span>' : `<span class="pill pill-gold">+${shardReward} Byte Shards</span>`}
           </div>
         </div>
@@ -453,11 +454,11 @@ export class ModalManager {
       </div>
       <div class="kit-reward-card">
         <h3 style="margin:0; color:var(--accent-gold);">${escapeHtml(entity.title || entity.label)}</h3>
-        <p class="dialogue-text">${escapeHtml(entity.message || 'You found a hidden secret of Pyria!')}</p>
+        <p class="dialogue-text">${escapeHtml(entity.message || t('dialogue.secret.default'))}</p>
         <p class="muted-text" style="margin:0;">${hintLine}</p>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-primary" data-close>Awesome!</button>
+        <button class="btn btn-primary" data-close>${t('modal.awesome-2')}</button>
       </div>
       `,
       'modal-compact'
@@ -532,16 +533,16 @@ export class ModalManager {
         const right = (trial.choices || []).find((c) => c.id === trial.correctChoiceId);
         return right
           ? `Secret Answer: "${right.label}". ${right.explanation || ''}`
-          : 'Look closely at how each choice is written!';
+          : t('trial.choice.retryHint');
       }
       return `Pip's Secret Solution Guide:\n${trial.referenceSolution || ''}`;
     };
 
     const hintTiers = [
-      { key: 'tier1_nudge', label: 'Hint 1: Clue' },
-      { key: 'tier2_pattern', label: 'Hint 2: Pattern' },
-      { key: 'tier3_walkthrough', label: 'Hint 3: Step-by-Step' },
-      { key: 'tier4_secret', label: "Hint 4: 🌟 Pip's Secret Answer", customText: buildTier4SecretHint() },
+      { key: 'tier1_nudge', label: t('hint.tier1') },
+      { key: 'tier2_pattern', label: t('hint.tier2') },
+      { key: 'tier3_walkthrough', label: t('hint.tier3Steps') },
+      { key: 'tier4_secret', label: t('hint.tier4Secret'), customText: buildTier4SecretHint() },
     ];
 
     const renderHintBoxHtml = (t) => {
@@ -549,7 +550,7 @@ export class ModalManager {
         return `
           <div class="hint-box" style="margin-bottom:8px;">
             <div class="hint-box-title">🐉 ${escapeHtml(t.label)}</div>
-            <div style="margin-bottom:6px;">Here is a working example. Read each line and try typing it into your spellbook:</div>
+            <div style="margin-bottom:6px;">${t('modal.here-is-a-working')}</div>
             <pre class="mc-code-snippet"><code>${escapeHtml(trial.referenceSolution.trim())}</code></pre>
           </div>
         `;
@@ -569,7 +570,7 @@ export class ModalManager {
         if (!right) return '';
         return `
           <div class="hint-box" style="margin-bottom:8px; border-color: var(--accent-emerald);">
-            <div class="hint-box-title">🐉 Pip's Worked Example</div>
+            <div class="hint-box-title">${t('modal.pip-s-worked-example')}</div>
             <div style="margin-bottom:6px;">All hints used! Here is how to solve this one: <strong>${escapeHtml(right.label)}</strong></div>
             ${right.code ? `<pre class="mc-code-snippet" style="margin-bottom:6px;"><code>${escapeHtml(right.code)}</code></pre>` : ''}
             <div>${renderSafeMarkdown(right.explanation || '')}</div>
@@ -580,8 +581,8 @@ export class ModalManager {
       if (!sol) return '';
       return `
         <div class="hint-box" style="margin-bottom:8px; border-color: var(--accent-emerald);">
-          <div class="hint-box-title">🐉 Pip's Worked Example</div>
-          <div style="margin-bottom:6px;">All hints used! Here is an example of how to solve it. Read each line carefully and try typing it into your spellbook:</div>
+          <div class="hint-box-title">${t('modal.pip-s-worked-example-2')}</div>
+          <div style="margin-bottom:6px;">${t('modal.all-hints-used-here')}</div>
           <pre class="mc-code-snippet"><code>${escapeHtml(sol)}</code></pre>
         </div>
       `;
@@ -632,18 +633,18 @@ export class ModalManager {
 
         <div class="trial-complete-card">
           <div class="trial-complete-icon">✓</div>
-          <h3 class="trial-complete-title">Trial Already Mastered!</h3>
+          <h3 class="trial-complete-title">${t('modal.trial-already-mastered')}</h3>
           <p class="dialogue-text">
             You've already mastered this Trial and claimed its <strong>${trial.shardReward} Byte Shards</strong>!
           </p>
           <p class="muted-text" style="margin:0;">
-            <strong>Goal:</strong> ${renderSafeMarkdown(trial.objective)}
+            <strong>${t('modal.goal')}</strong> ${renderSafeMarkdown(trial.objective)}
           </p>
         </div>
 
         <div class="modal-footer">
-          <button id="btn-trial-practice" class="btn btn-ghost">Practice Again (No Extra Shards)</button>
-          <button class="btn btn-primary" data-close>Close</button>
+          <button id="btn-trial-practice" class="btn btn-ghost">${t('modal.practice-again-no-extra')}</button>
+          <button class="btn btn-primary" data-close>${t('modal.close')}</button>
         </div>
         `,
         'modal-compact'
@@ -679,7 +680,7 @@ export class ModalManager {
           <div>
             <h2>✓ ${escapeHtml(trial.title)}</h2>
             <div class="modal-badges">
-              <span class="pill pill-green">${isPractice ? '✓ PRACTICE COMPLETE' : trial.isBonus ? '✦ BONUS TRIAL COMPLETE' : trial.skillRuneFor ? '✦ SKILL RUNE COMPLETE' : '✓ TRIAL COMPLETE'}</span>
+              <span class="pill pill-green">${isPractice ? t('trial.done.pillPractice') : trial.isBonus ? t('trial.done.pillBonus') : trial.skillRuneFor ? t('trial.done.pillRune') : t('trial.done.pill')}</span>
               ${solvedInChallenge ? `<span class="pill pill-violet">🏆 CHALLENGE MASTERED (+${CHALLENGE_BONUS_SHARDS} Bonus 💎)</span>` : ''}
               <span class="pill pill-blue">${escapeHtml(realm.name)}</span>
             </div>
@@ -689,11 +690,11 @@ export class ModalManager {
 
         <div class="trial-complete-card">
           <div class="trial-complete-icon">${solvedInChallenge ? '🏆' : '✓'}</div>
-          <h3 class="trial-complete-title">${isPractice ? 'Great Practice Run!' : solvedInChallenge ? '🏆 Challenge Mode Mastered!' : trial.isBonus ? '🌟 Hidden Bonus Complete!' : trial.skillRuneFor ? '✦ Skill Rune Solved!' : '🎉 Trial Complete!'}</h3>
+          <h3 class="trial-complete-title">${isPractice ? t('trial.done.titlePractice') : solvedInChallenge ? t('trial.done.titleChallenge') : trial.isBonus ? t('trial.done.titleBonus') : trial.skillRuneFor ? t('trial.done.titleRune') : t('trial.done.title')}</h3>
           <p class="dialogue-text">
             ${
               isPractice
-                ? 'Chirp! Spot-on answer again! (Byte Shards were already claimed for this Trial.)'
+                ? t('trial.done.alreadyClaimed')
                 : solvedInChallenge
                   ? `Chirp! Pip does a double backflip! You conquered Challenge Mode and earned <strong style="color: var(--accent-gold);">+${totalAwardedShards} Byte Shards</strong> (including <strong>+${CHALLENGE_BONUS_SHARDS} Challenge Bonus</strong>)!`
                   : `Chirp! Pip does a backflip! You earned <strong style="color: var(--accent-gold);">+${trial.shardReward} Byte Shards</strong> and saved your progress!`
@@ -707,7 +708,7 @@ export class ModalManager {
                   <strong style="font-size:16px; color:var(--accent-gold);">${escapeHtml(kit.name)}</strong>
                   <div class="muted-text" style="margin:0;">${renderSafeMarkdown(kit.description || '')}</div>
                   <div class="pill pill-gold">✨ +1 Bonus Hint Earned!</div>
-                  ${canEquipKit ? `<button id="btn-equip-kit-now" type="button" class="btn btn-gold btn-sm">✨ Equip Now!</button>` : ''}
+                  ${canEquipKit ? `<button id="btn-equip-kit-now" type="button" class="btn btn-gold btn-sm">${t('modal.equip-now')}</button>` : ''}
                 </div>
               `
               : ''
@@ -719,7 +720,7 @@ export class ModalManager {
         </div>
 
         <div class="modal-footer">
-          <button class="btn btn-primary btn-lg" data-close>✦ Continue Exploring</button>
+          <button class="btn btn-primary btn-lg" data-close>${t('modal.continue-exploring')}</button>
         </div>
         `,
         'modal-compact'
@@ -750,7 +751,7 @@ export class ModalManager {
           <div>
             <h2>${isPractice ? '✓ ' : '🧠 '}${escapeHtml(trial.title)}</h2>
             <div class="modal-badges">
-              <span class="pill pill-violet">🧠 Predict &amp; Choose</span>
+              <span class="pill pill-violet">${t('modal.predict-choose')}</span>
               <span class="pill pill-blue">${escapeHtml(realm.name)}</span>
               ${
                 isPractice
@@ -793,8 +794,8 @@ export class ModalManager {
         <div id="trial-hints-area" class="hidden"></div>
 
         <div id="trial-output" class="pip-console">
-          <div class="pip-console-header">🐉 Pip says:</div>
-          <div class="pip-console-body">Read the Python spell carefully and tap the answer you predict!</div>
+          <div class="pip-console-header">${t('modal.pip-says')}</div>
+          <div class="pip-console-body">${t('modal.read-the-python-spell')}</div>
         </div>
         `,
         'modal-wide'
@@ -817,7 +818,7 @@ export class ModalManager {
             if (exampleHtml) shown.push(exampleHtml);
             hintsArea.classList.remove('hidden');
             hintsArea.innerHTML = shown.join('');
-            hintBtn.textContent = "🐉 Pip's Example Shown";
+            hintBtn.textContent = t('hint.btn.exampleShown');
             hintBtn.disabled = true;
             hintsArea.lastElementChild?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
           }
@@ -828,7 +829,7 @@ export class ModalManager {
           audio.playClick();
           outputEl.className = 'pip-console';
           outputEl.innerHTML = `
-            <div class="pip-console-header">🐉 Pip encourages you:</div>
+            <div class="pip-console-header">${t('modal.pip-encourages-you')}</div>
             <div class="pip-console-body">${gateMsg}</div>
           `;
           return;
@@ -842,7 +843,7 @@ export class ModalManager {
 
         if (hintsUsed >= effMax) {
           if (hintsUsed < 4 && buildWorkedExampleHtml()) {
-            hintBtn.textContent = "🐉 Still Stuck? Show Pip's Example";
+            hintBtn.textContent = t('hint.btn.showExample');
             hintBtn.disabled = false;
           } else {
             hintBtn.textContent = `💡 All ${effMax} Hint${effMax === 1 ? '' : 's'} Shown`;
@@ -900,8 +901,8 @@ export class ModalManager {
             audio.playError();
             outputEl.className = 'pip-console error';
             outputEl.innerHTML = `
-              <div class="pip-console-header">🐉 Not quite! Try another choice.</div>
-              <div class="pip-console-body">${renderSafeMarkdown(choice.explanation || 'Look closely at each line of the Python spell and try again!')}</div>
+              <div class="pip-console-header">${t('modal.not-quite-try-another')}</div>
+              <div class="pip-console-body">${renderSafeMarkdown(choice.explanation || t('trial.choice.retrySpell'))}</div>
             `;
             outputEl.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
           }
@@ -925,7 +926,7 @@ export class ModalManager {
           <div>
             <h2>${isPractice ? '✓ ' : '🧠 '}${escapeHtml(stepTitle)}</h2>
             <div class="modal-badges">
-              <span class="pill pill-violet">🧠 Step 1 of 2: Learn It First!</span>
+              <span class="pill pill-violet">${t('modal.step-1-of-2')}</span>
               <span class="pill pill-blue">${escapeHtml(realm.name)}</span>
               ${
                 isPractice
@@ -941,7 +942,7 @@ export class ModalManager {
         <p class="dialogue-text">${renderSafeMarkdown(intro.prompt)}</p>
 
         <div class="objective-box">
-          <strong>Quick Check (Step 1 of 2):</strong> ${renderSafeMarkdown(intro.question)}
+          <strong>${t('modal.quick-check-step-1')}</strong> ${renderSafeMarkdown(intro.question)}
         </div>
 
         ${intro.codeSnippet ? `<pre class="mc-code-snippet"><code>${escapeHtml(intro.codeSnippet)}</code></pre>` : ''}
@@ -963,12 +964,12 @@ export class ModalManager {
         </div>
 
         <div id="intro-output" class="pip-console">
-          <div class="pip-console-header">🐉 Pip says:</div>
-          <div class="pip-console-body">Pick the right answer first to unlock Step 2 and write your own Python spell!</div>
+          <div class="pip-console-header">${t('modal.pip-says-2')}</div>
+          <div class="pip-console-body">${t('modal.pick-the-right-answer')}</div>
         </div>
 
         <div id="intro-continue-row" class="intro-continue-row hidden">
-          <button id="btn-intro-continue" type="button" class="btn btn-primary btn-lg">⌨️ Now Try It Yourself! (Step 2 of 2) →</button>
+          <button id="btn-intro-continue" type="button" class="btn btn-primary btn-lg">${t('modal.now-try-it-yourself')}</button>
         </div>
         `,
         'modal-wide'
@@ -994,8 +995,8 @@ export class ModalManager {
             audio.playSuccess();
             outputEl.className = 'pip-console success';
             outputEl.innerHTML = `
-              <div class="pip-console-header">🐉 Spot on! You unlocked Step 2!</div>
-              <div class="pip-console-body">${renderSafeMarkdown(choice.explanation || 'Great job! Now try writing it yourself!')}</div>
+              <div class="pip-console-header">${t('modal.spot-on-you-unlocked')}</div>
+              <div class="pip-console-body">${renderSafeMarkdown(choice.explanation || t('trial.intro.correct'))}</div>
             `;
             continueRow.classList.remove('hidden');
             continueBtn?.focus();
@@ -1004,8 +1005,8 @@ export class ModalManager {
             audio.playError();
             outputEl.className = 'pip-console error';
             outputEl.innerHTML = `
-              <div class="pip-console-header">🐉 Not quite! Try another choice.</div>
-              <div class="pip-console-body">${renderSafeMarkdown(choice.explanation || 'Look closely at the Python example and try again!')}</div>
+              <div class="pip-console-header">${t('modal.not-quite-try-another-2')}</div>
+              <div class="pip-console-body">${renderSafeMarkdown(choice.explanation || t('trial.intro.retry'))}</div>
             `;
             outputEl.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
           }
@@ -1052,7 +1053,7 @@ export class ModalManager {
       const renderBugBannerBody = () => {
         if (currentMode === 'explorer' || failedAttempts >= 1) {
           return renderSafeMarkdown(
-            trial.bugSummary || 'Lord Null broke this code. Find and fix the bug, then run it!'
+            trial.bugSummary || t('trial.bug.defaultCode')
           );
         }
         return 'Lord Null broke this code! Read it carefully, spot what is wrong, and run your fix. <em>(A detailed bug clue unlocks after your first test run, or in Explorer mode.)</em>';
@@ -1060,9 +1061,9 @@ export class ModalManager {
 
       const renderObjectiveInnerHtml = () => {
         if (currentMode === 'challenge') {
-          return `<span class="trial-goal-label">🏆 Challenge Goal:</span> <span class="trial-goal-text">${buildChallengeObjectiveHtml(trial)}</span>`;
+          return `<span class="trial-goal-label">${t('modal.challenge-goal')}</span> <span class="trial-goal-text">${buildChallengeObjectiveHtml(trial)}</span>`;
         }
-        return `<span class="trial-goal-label">✓ Goal:</span> <span class="trial-goal-text">${renderSafeMarkdown(trial.objective)}</span>`;
+        return `<span class="trial-goal-label">${t('modal.goal-2')}</span> <span class="trial-goal-text">${renderSafeMarkdown(trial.objective)}</span>`;
       };
 
       const initialMaxHints = getEffectiveMaxHints();
@@ -1081,7 +1082,7 @@ export class ModalManager {
                   ? '<span class="pill pill-green">✓ COMPLETED · Practice Mode (No Extra Shards)</span>'
                   : `<span class="pill pill-gold">+${trial.shardReward} Byte Shards</span>`
               }
-              <span id="trial-draft-badge" class="pill pill-gold ${hasRestoredDraft ? '' : 'hidden'}">💾 Restored your saved draft</span>
+              <span id="trial-draft-badge" class="pill pill-gold ${hasRestoredDraft ? '' : 'hidden'}">${t('modal.restored-your-saved-draft')}</span>
               ${bonusHints > 0 ? `<span class="pill pill-violet">✨ +${bonusHints} Bonus Hint${bonusHints === 1 ? '' : 's'}</span>` : ''}
               ${conceptLabels.map((l) => `<span class="pill pill-concept">${escapeHtml(l)}</span>`).join('')}
             </div>
@@ -1101,7 +1102,7 @@ export class ModalManager {
         })}
 
         <div id="trial-challenge-banner" class="challenge-banner ${currentMode === 'challenge' ? '' : 'hidden'}">
-          <span>🏆 <strong>Challenge Mode Active</strong>: Blank starter box · Hints capped at Hint 1</span>
+          <span>🏆 <strong>${t('modal.challenge-mode-active')}</strong>: Blank starter box · Hints capped at Hint 1</span>
           <span class="pill pill-gold">+${CHALLENGE_BONUS_SHARDS} Bonus Shards &amp; 🏆 Badge</span>
         </div>
 
@@ -1122,12 +1123,12 @@ export class ModalManager {
         }
 
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span class="muted-text">Quick symbol buttons (tap to insert):</span>
+          <span class="muted-text">${t('modal.quick-symbol-buttons-tap')}</span>
           <div style="display:flex; gap:6px; align-items:center;">
-            <span class="muted-text" style="font-size:12px;">Starter:</span>
-            <button class="btn btn-sm btn-ghost" data-mode="explorer">Explorer</button>
-            <button class="btn btn-sm btn-ghost" data-mode="standard">Standard</button>
-            <button class="btn btn-sm btn-ghost" data-mode="challenge">Challenge</button>
+            <span class="muted-text" style="font-size:12px;">${t('modal.starter')}</span>
+            <button class="btn btn-sm btn-ghost" data-mode="explorer">${t('modal.explorer')}</button>
+            <button class="btn btn-sm btn-ghost" data-mode="standard">${t('modal.standard')}</button>
+            <button class="btn btn-sm btn-ghost" data-mode="challenge">${t('modal.challenge')}</button>
           </div>
         </div>
 
@@ -1135,8 +1136,8 @@ export class ModalManager {
 
         <div class="code-editor-shell">
           <div class="code-editor-bar">
-            <span class="code-editor-cta">${isFixBug ? '🐛 EDIT &amp; FIX YOUR PYTHON CODE BELOW' : '⌨️ TYPE YOUR PYTHON CODE BELOW'}</span>
-            <span class="code-editor-sub">Click or tap inside the box to type</span>
+            <span class="code-editor-cta">${isFixBug ? t('editor.ctaFix') : t('editor.ctaType')}</span>
+            <span class="code-editor-sub">${t('modal.click-or-tap-inside')}</span>
           </div>
           <div class="code-editor-body">
             <div id="trial-code-gutter" class="code-gutter" aria-hidden="true"></div>
@@ -1148,19 +1149,19 @@ export class ModalManager {
         </div>
 
         <div class="editor-actions">
-          <button id="btn-trial-run" class="btn btn-primary">▶ Run Python Spell</button>
+          <button id="btn-trial-run" class="btn btn-primary">${t('modal.run-python-spell')}</button>
           <button id="btn-trial-hint" class="btn btn-gold" ${initialMaxHints === 0 ? 'disabled' : ''}>
             💡 Ask Pip (Hint 1/${initialMaxHints})
           </button>
-          <button id="btn-trial-reset" class="btn btn-ghost">↺ Reset Code</button>
+          <button id="btn-trial-reset" class="btn btn-ghost">${t('modal.reset-code')}</button>
           ${hasIntroChoice ? '<button id="btn-review-intro" class="btn btn-ghost">← Review Concept</button>' : ''}
         </div>
 
         <div id="trial-hints-area" class="hidden"></div>
 
         <div id="trial-output" class="pip-console">
-          <div class="pip-console-header">🐉 Pip is watching your spellbook:</div>
-          <div class="pip-console-body">Write your Python code above and press <strong>Run Python Spell</strong>!</div>
+          <div class="pip-console-header">${t('modal.pip-is-watching-your')}</div>
+          <div class="pip-console-body">Write your Python code above and press <strong>${t('modal.run-python-spell-2')}</strong>!</div>
         </div>
         `,
         'modal-wide'
@@ -1212,24 +1213,24 @@ export class ModalManager {
           hintsArea.innerHTML = shown.join('');
         }
         if (effMax === 0) {
-          hintBtn.textContent = '💡 Hints Disabled';
+          hintBtn.textContent = t('hint.btn.disabled');
           hintBtn.disabled = true;
         } else if (visibleCount >= effMax) {
           if (canOfferWorkedExample && !workedExampleShown) {
-            hintBtn.textContent = "🐉 Still Stuck? Show Pip's Example";
+            hintBtn.textContent = t('hint.btn.showExample');
             hintBtn.disabled = false;
           } else if (showWorkedExample) {
-            hintBtn.textContent = "🐉 Pip's Example Shown";
+            hintBtn.textContent = t('hint.btn.exampleShown');
             hintBtn.disabled = true;
           } else {
             hintBtn.textContent =
               currentMode === 'challenge'
-                ? '💡 Challenge Hint Shown (1/1)'
-                : `💡 All ${effMax} Hint${effMax === 1 ? '' : 's'} Shown`;
+                ? t('hint.btn.challengeShown')
+                : tPlural('hint.btn.allShown', effMax);
             hintBtn.disabled = true;
           }
         } else {
-          hintBtn.textContent = `💡 Ask Pip (Hint ${visibleCount + 1}/${effMax})`;
+          hintBtn.textContent = t('hint.btn.ask', { n: visibleCount + 1, max: effMax });
           hintBtn.disabled = false;
         }
       };
@@ -1240,7 +1241,9 @@ export class ModalManager {
           b.classList.toggle('btn-ghost', b.dataset.mode !== currentMode);
         });
         diffBadge.textContent =
-          currentMode === 'challenge' ? 'Mode: 🏆 challenge' : `Mode: ${currentMode}`;
+          currentMode === 'challenge'
+            ? t('trial.mode.badgeChallenge')
+            : t('trial.mode.badge', { mode: currentMode });
         challengeBannerEl?.classList.toggle('hidden', currentMode !== 'challenge');
         if (objectiveTextEl) {
           objectiveTextEl.innerHTML = renderObjectiveInnerHtml();
@@ -1340,7 +1343,7 @@ export class ModalManager {
           audio.playClick();
           outputEl.className = 'pip-console';
           outputEl.innerHTML = `
-            <div class="pip-console-header">🐉 Pip encourages you:</div>
+            <div class="pip-console-header">${t('modal.pip-encourages-you-2')}</div>
             <div class="pip-console-body">${gateMsg}</div>
           `;
           return;
@@ -1361,12 +1364,12 @@ export class ModalManager {
           outputEl.innerHTML =
             nonEmptyLines.length === 0
               ? `
-                <div class="pip-console-header">🐉 Pip points at the coding box:</div>
-                <div class="pip-console-body">Your coding box is empty! Click or tap inside the <strong>TYPE YOUR PYTHON CODE BELOW</strong> box, type your Python spell, and press <strong>▶ Run Python Spell</strong>!</div>
+                <div class="pip-console-header">${t('modal.pip-points-at-the')}</div>
+                <div class="pip-console-body">Your coding box is empty! Click or tap inside the <strong>${t('modal.type-your-python-code')}</strong> box, type your Python spell, and press <strong>${t('modal.run-python-spell-3')}</strong>!</div>
               `
               : `
-                <div class="pip-console-header">🐉 Pip spots a comment-only spell!</div>
-                <div class="pip-console-body">Every line in the coding box starts with <code>#</code>. Those are <strong>comments</strong> (notes that Python skips)! Click inside the coding box, start a new line <strong>without <code>#</code></strong>, type your Python code, and press <strong>▶ Run Python Spell</strong>!</div>
+                <div class="pip-console-header">${t('modal.pip-spots-a-comment')}</div>
+                <div class="pip-console-body">Every line in the coding box starts with <code>#</code>. Those are <strong>comments</strong> (notes that Python skips)! Click inside the coding box, start a new line <strong>without <code>#</code></strong>, type your Python code, and press <strong>${t('modal.run-python-spell-4')}</strong>!</div>
               `;
           codeEl.focus();
           const endPos = codeEl.value.length;
@@ -1385,7 +1388,7 @@ export class ModalManager {
         });
         if (!result.passed) {
           runBtn.disabled = false;
-          runBtn.textContent = '▶ Run Python Spell';
+          runBtn.textContent = t('editor.btn.runSpell');
         } else {
           solvedInView = true;
         }
@@ -1446,10 +1449,10 @@ export class ModalManager {
             trialGutter.setMarks(new Map());
           }
           audio.playError();
-          const outputLabel = useTrainingSpells ? "Your spell's output:" : 'Your print() output:';
+          const outputLabel = useTrainingSpells ? t('editor.output.spell') : t('editor.output.print');
           outputEl.className = 'pip-console error';
           outputEl.innerHTML = `
-            <div class="pip-console-header">🐉 Pip's Clue:</div>
+            <div class="pip-console-header">${t('modal.pip-s-clue')}</div>
             <div class="pip-console-body">${renderSafeMarkdown(result.pipMessage)}</div>
             ${result.stdout ? `<div class="console-stdout">${outputLabel}\n${escapeHtml(result.stdout)}</div>` : ''}
             ${result.rawTraceback ? `<div class="console-traceback">${escapeHtml(result.rawTraceback)}</div>` : ''}
@@ -1509,8 +1512,8 @@ export class ModalManager {
     const renderBossBattleRecapView = (isPractice, returnToBattle = false) => {
       if (!bossCfg) return;
       const boss = bossCfg.boss;
-      const recap = bossCfg.skillRecap || { title: 'Skills for This Battle', items: [] };
-      const dragonName = realm?.dragon?.name || 'the Dragon';
+      const recap = bossCfg.skillRecap || { title: t('boss.skillRecap.title'), items: [] };
+      const dragonName = realm?.dragon?.name || t('dragon.fallbackName');
 
       this.open(
         `
@@ -1557,9 +1560,9 @@ export class ModalManager {
         </section>
 
         <div class="modal-footer">
-          <button class="btn btn-ghost" data-close>Not Yet</button>
+          <button class="btn btn-ghost" data-close>${t('modal.not-yet')}</button>
           <button id="btn-boss-start" class="btn btn-gold btn-lg">
-            ${returnToBattle ? '⚔️ Back to Battle!' : '⚔️ Start Boss Battle!'}
+            ${returnToBattle ? t('boss.btn.back') : t('boss.btn.start')}
           </button>
         </div>
         `,
@@ -1633,12 +1636,12 @@ export class ModalManager {
             <h2>⚔️ ${escapeHtml(boss.name)}</h2>
             <div class="modal-badges">
               <span class="pill pill-violet">Phase ${phaseIdx + 1} of ${totalPhases}</span>
-              <span class="boss-hp-bar" aria-label="Boss Shield Pips">${hpPipsHtml}</span>
+              <span class="boss-hp-bar" aria-label="${t('boss.hp.ariaLabel')}">${hpPipsHtml}</span>
               <span class="pill pill-blue">${escapeHtml(phase.title)}</span>
             </div>
           </div>
           <div class="boss-header-actions">
-            <button id="btn-boss-recap" type="button" class="btn btn-sm btn-ghost">📖 Skill Recap</button>
+            <button id="btn-boss-recap" type="button" class="btn btn-sm btn-ghost">${t('modal.skill-recap')}</button>
             <button class="btn btn-sm btn-ghost" data-close>✕</button>
           </div>
         </div>
@@ -1650,10 +1653,10 @@ export class ModalManager {
             </div>
             <div class="boss-playback-strip">
               <div class="boss-playback-btns">
-                <button id="btn-boss-replay" type="button" class="btn btn-xs btn-ghost" disabled>▶ Replay</button>
+                <button id="btn-boss-replay" type="button" class="btn btn-xs btn-ghost" disabled>${t('modal.replay')}</button>
                 <button id="btn-boss-speed" type="button" class="btn btn-xs btn-ghost">${bossSession.speed}×</button>
               </div>
-              <div id="boss-step-readout" class="boss-step-readout">Ready to run your Python spell!</div>
+              <div id="boss-step-readout" class="boss-step-readout">${t('modal.ready-to-run-your')}</div>
             </div>
 
             <div id="boss-dialogue-box" class="boss-dialogue-box state-taunt">
@@ -1672,7 +1675,7 @@ export class ModalManager {
               <span class="boss-objective-text">${renderSafeMarkdown(phase.objective)}</span>
             </div>
 
-            <div class="boss-api-chips" aria-label="Arena Commands">
+            <div class="boss-api-chips" aria-label="${t('boss.arena.commandsAriaLabel')}">
               ${apiDocs
                 .map(
                   (doc, idx) => `
@@ -1685,7 +1688,7 @@ export class ModalManager {
             </div>
 
             <div class="mode-bar">
-              <span class="muted-text">Starter Mode:</span>
+              <span class="muted-text">${t('modal.starter-mode')}</span>
               <div class="mode-pills">
                 ${['explorer', 'standard', 'challenge']
                   .map(
@@ -1712,11 +1715,11 @@ export class ModalManager {
             </div>
 
             <div class="editor-actions boss-editor-actions">
-              <button id="btn-boss-run" type="button" class="btn btn-gold">⚡ Cast Spell / Run Code</button>
+              <button id="btn-boss-run" type="button" class="btn btn-gold">${t('modal.cast-spell-run-code')}</button>
               <button id="btn-boss-hint" type="button" class="btn btn-ghost">💡 Ask Pip (${Math.min(phaseHintsUsed + 1, 3)}/3)</button>
-              <button id="btn-boss-reset" type="button" class="btn btn-ghost">↺ Reset</button>
+              <button id="btn-boss-reset" type="button" class="btn btn-ghost">${t('modal.reset')}</button>
               <button id="btn-boss-next" type="button" class="btn btn-primary${phaseCleared ? '' : ' hidden'}">
-                ${isFinalPhase ? `🐉 Free ${escapeHtml(dragonName)}!` : '➡ Next Phase!'}
+                ${isFinalPhase ? t('boss.btn.free', { dragon: escapeHtml(dragonName) }) : t('boss.btn.nextPhase')}
               </button>
             </div>
 
@@ -1724,7 +1727,7 @@ export class ModalManager {
 
             <div id="boss-output-strip" class="boss-output-strip">
               <div id="boss-variant-pills" class="boss-variant-pills hidden"></div>
-              <div id="boss-console-msg" class="boss-console-msg">Write your Python spell above and press <strong>⚡ Cast Spell / Run Code</strong>!</div>
+              <div id="boss-console-msg" class="boss-console-msg">Write your Python spell above and press <strong>${t('modal.cast-spell-run-code-2')}</strong>!</div>
             </div>
           </div>
         </div>
@@ -1879,9 +1882,9 @@ export class ModalManager {
           return;
         }
         const tiers = [
-          { label: 'Hint 1: Clue', text: phase.hints?.tier1_nudge },
-          { label: 'Hint 2: Pattern', text: phase.hints?.tier2_pattern },
-          { label: 'Hint 3: Walkthrough', text: phase.hints?.tier3_walkthrough },
+          { label: t('hint.tier1'), text: phase.hints?.tier1_nudge },
+          { label: t('hint.tier2'), text: phase.hints?.tier2_pattern },
+          { label: t('hint.tier3Walkthrough'), text: phase.hints?.tier3_walkthrough },
         ];
         const cards = [];
         for (let i = 0; i < Math.min(used, 3); i += 1) {
@@ -1893,12 +1896,13 @@ export class ModalManager {
         }
         if (used >= 3 && currentMode !== 'challenge' && phase.referenceSolution) {
           cards.push(
-            `<div class="hint-box"><div class="hint-box-title">✨ Pip's Worked Example</div><pre class="boss-recap-example"><code>${escapeHtml(phase.referenceSolution)}</code></pre></div>`
+            `<div class="hint-box"><div class="hint-box-title">${t('modal.pip-s-worked-example-3')}</div><pre class="boss-recap-example"><code>${escapeHtml(phase.referenceSolution)}</code></pre></div>`
           );
         }
         hintArea.innerHTML = cards.join('');
         hintArea.classList.remove('hidden');
-        hintBtn.textContent = used >= 3 ? '💡 All Hints Shown' : `💡 Ask Pip (${used + 1}/3)`;
+        hintBtn.textContent =
+        used >= 3 ? t('hint.btn.allShownBoss') : t('hint.btn.askBoss', { n: used + 1 });
       };
       renderPhaseHints();
 
@@ -1927,7 +1931,7 @@ export class ModalManager {
         codeEl.dispatchEvent(new Event('input', { bubbles: true }));
         gutter.setMarks(new Map());
         renderer.reset();
-        stepReadoutEl.textContent = 'Arena reset! Ready for your next spell.';
+        stepReadoutEl.textContent = t('boss.arena.reset');
       });
 
       const runBossSpell = async () => {
@@ -1936,7 +1940,7 @@ export class ModalManager {
         runBtn.disabled = true;
         replayBtn.disabled = true;
         gutter.setMarks(new Map());
-        stepReadoutEl.textContent = 'Running Python spell...';
+        stepReadoutEl.textContent = t('boss.arena.running');
         variantPillsEl.classList.add('hidden');
         variantPillsEl.innerHTML = '';
 
@@ -1986,9 +1990,11 @@ export class ModalManager {
           dialogueBox.className = 'boss-dialogue-box state-hit';
           speakerNameEl.textContent = boss.name;
           dialogueTextEl.textContent = `"${isFinalPhase ? boss.defeatLine : phase.hitReaction}"`;
-          stepReadoutEl.textContent = isFinalPhase ? 'Victory! Boss defeated!' : `Phase ${phaseIdx + 1} cleared!`;
+          stepReadoutEl.textContent = isFinalPhase
+        ? t('boss.arena.victory')
+        : t('boss.arena.phaseCleared', { n: phaseIdx + 1 });
           const outLine = result.stdout && result.stdout.trim() ? `<div class="boss-stdout">Output: ${escapeHtml(result.stdout.trim())}</div>` : '';
-          consoleMsgEl.innerHTML = `<strong class="boss-msg-ok">✓ All arena checks passed!</strong> ${isFinalPhase ? `You defeated ${escapeHtml(boss.name)}!` : 'Press Next Phase to continue!'}${outLine}`;
+          consoleMsgEl.innerHTML = `<strong class="boss-msg-ok">${t('modal.all-arena-checks-passed')}</strong> ${isFinalPhase ? `You defeated ${escapeHtml(boss.name)}!` : 'Press Next Phase to continue!'}${outLine}`;
 
           // Update HP pips in header immediately
           this.content.querySelectorAll('.boss-hp-pip').forEach((pipEl, i) => {
@@ -2011,7 +2017,7 @@ export class ModalManager {
           dialogueBox.className = 'boss-dialogue-box state-fail';
           speakerNameEl.textContent = boss.name;
           dialogueTextEl.textContent = `"${phase.failTaunt}"`;
-          stepReadoutEl.textContent = result.errorType ? `${result.errorType}` : 'Spell fizzled! Try again.';
+          stepReadoutEl.textContent = result.errorType ? `${result.errorType}` : t('boss.arena.fizzled');
 
           if (result.errorLine) {
             gutter.setMarks(new Map([[result.errorLine, { kind: 'err', icon: '⚠', badge: result.errorType || 'Error' }]]));
@@ -2100,7 +2106,7 @@ export class ModalManager {
       return unlockedRealmSet.has(realmId);
     };
     const getRealmLabel = (realmId) =>
-      (realmId && realmNamesById && realmNamesById[realmId]) || realmId || 'a later Realm';
+      (realmId && realmNamesById && realmNamesById[realmId]) || realmId || t('realm.laterFallback');
 
     let previewDirIndex = 0;
     const dirs = ['down', 'right', 'up', 'left'];
@@ -2145,7 +2151,7 @@ export class ModalManager {
       if (/^forge_custom\(/.test(norm)) {
         return {
           id: 'consumable-custom',
-          name: 'Custom Relic',
+          name: t('workshop.customRelic'),
           shardCost: 15,
           stackable: true,
         };
@@ -2231,7 +2237,7 @@ export class ModalManager {
           ? ` (${escapeHtml(workingSave.stats.customItems[customCount - 1])})`
           : '';
       return `
-        <span>🎒 <strong>Pack:</strong></span>
+        <span>🎒 <strong>${t('modal.pack')}</strong></span>
         <span class="pill pill-muted">🏹 ${arrows} Arrows</span>
         <span class="pill pill-muted">🧪 ${potions} Potions</span>
         <span class="pill pill-violet">✨ ${customCount} Relic${customCount === 1 ? '' : 's'}${customPreview}</span>
@@ -2250,7 +2256,7 @@ export class ModalManager {
         .join('');
       return `
         <div id="ws-spells-bar" class="ws-spells-bar">
-          <span>🐉 <strong>Secret Dragon Spells:</strong></span>
+          <span>🐉 <strong>${t('modal.secret-dragon-spells')}</strong></span>
           ${pills}
         </div>
       `;
@@ -2318,7 +2324,7 @@ export class ModalManager {
             <div class="catalog-item ${stateClass}" data-call="${escapeHtml(item.functionCall)}" ${!realmUnlocked ? `data-locked-realm="${escapeHtml(realmLabel)}"` : ''}>
               <div>
                 <div class="catalog-item-title">${escapeHtml(item.name)}</div>
-                <div class="catalog-item-call">${realmUnlocked ? escapeHtml(item.functionCall) : '🔒 Blueprint sealed until Realm reached'}</div>
+                <div class="catalog-item-call">${realmUnlocked ? escapeHtml(item.functionCall) : t('workshop.blueprintSealed')}</div>
                 <div class="catalog-item-desc">${renderSafeMarkdown(item.description)}</div>
               </div>
               <div class="catalog-item-badge">${badge}</div>
@@ -2356,10 +2362,10 @@ export class ModalManager {
               }
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <span class="muted-text" style="font-size:12px; margin:0;">
-                  ${unlocked ? '✨ Ready to tinker!' : escapeHtml(lockLabel)}
+                  ${unlocked ? t('workshop.readyToTinker') : escapeHtml(lockLabel)}
                 </span>
                 <button type="button" class="btn btn-sm ${unlocked ? 'btn-sky' : 'btn-ghost'}" data-load-recipe="${escapeHtml(r.id)}" ${unlocked ? '' : 'disabled'}>
-                  ${unlocked ? 'Load Recipe →' : '🔒 Locked'}
+                  ${unlocked ? t('workshop.loadRecipe') : t('workshop.locked')}
                 </button>
               </div>
             </div>
@@ -2388,7 +2394,7 @@ export class ModalManager {
                 </span>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <span class="pill pill-blue">${escapeHtml(c.realmHint || 'Spaced Review')}</span>
+                <span class="pill pill-blue">${escapeHtml(c.realmHint || t('workshop.spacedReview'))}</span>
                 <span class="pill pill-muted">${renderSafeMarkdown(c.concept)}</span>
               </div>
               <div class="catalog-item-desc">
@@ -2400,7 +2406,7 @@ export class ModalManager {
               </div>
               <div style="display:flex; justify-content:flex-end;">
                 <button type="button" class="btn btn-sm ${isSelected ? 'btn-gold' : realmOk ? 'btn-primary' : 'btn-ghost'}" data-load-challenge="${escapeHtml(c.id)}" ${realmOk ? '' : 'disabled'}>
-                  ${!realmOk ? `🔒 Reach ${escapeHtml(realmLabel)}` : isSelected ? 'Active in Editor' : isDone ? 'Practice Again →' : 'Try Challenge →'}
+                  ${!realmOk ? t('workshop.reachRealm', { realm: escapeHtml(realmLabel) }) : isSelected ? t('workshop.activeInEditor') : isDone ? t('workshop.practiceAgain') : t('workshop.tryChallenge')}
                 </button>
               </div>
             </div>
@@ -2415,7 +2421,7 @@ export class ModalManager {
       `
       <div class="modal-header">
         <div>
-          <h2>⚒ Bram's Tinkerer Workshop</h2>
+          <h2>${t('modal.bram-s-tinkerer-workshop')}</h2>
           <div class="modal-badges">
             <span class="pill pill-gold" id="ws-shards-pill">💎 ${Number(workingSave.byteShards) || 0} Byte Shards</span>
             <span class="pill pill-blue" id="ws-stats-pill">Charisma: ${Number(workingSave.stats?.charisma) || 0} · Courage: ${Number(workingSave.stats?.courage) || 0}</span>
@@ -2433,7 +2439,7 @@ export class ModalManager {
           <div class="preview-stage" style="padding:10px;">
             <canvas id="ws-preview-canvas" width="160" height="104" class="pixel-canvas" style="width:200px; height:130px;"></canvas>
             <div class="preview-controls">
-              <button id="ws-turn-btn" class="btn btn-sm btn-ghost">↻ Turn Hero</button>
+              <button id="ws-turn-btn" class="btn btn-sm btn-ghost">${t('modal.turn-hero')}</button>
             </div>
           </div>
           <div id="ws-balance-banner" class="ws-balance-banner">
@@ -2444,7 +2450,7 @@ export class ModalManager {
           </div>
           ${renderSpellsBarHtml()}
           <div class="ws-tabs" role="tablist">
-            <button type="button" class="ws-tab-btn active" data-ws-tab="gear">⚒ Gear &amp; Items</button>
+            <button type="button" class="ws-tab-btn active" data-ws-tab="gear">${t('modal.gear-items')}</button>
             <button type="button" class="ws-tab-btn" data-ws-tab="recipes">📜 Recipes (${recipes.length})</button>
             <button type="button" class="ws-tab-btn" data-ws-tab="challenges">🎯 Challenges (${challenges.length})</button>
           </div>
@@ -2459,8 +2465,8 @@ export class ModalManager {
           ${renderQuickKeysHtml('ws-quick-keys', wsQuickKeys)}
           <div class="code-editor-shell">
             <div class="code-editor-bar">
-              <span id="ws-editor-cta" class="code-editor-cta">⚒ FORGE CODE BOX</span>
-              <span class="code-editor-sub">Click items on the left or write Python below</span>
+              <span id="ws-editor-cta" class="code-editor-cta">${t('modal.forge-code-box')}</span>
+              <span class="code-editor-sub">${t('modal.click-items-on-the')}</span>
             </div>
             <div class="code-editor-body">
               <div id="ws-code-gutter" class="code-gutter" aria-hidden="true"></div>
@@ -2471,13 +2477,13 @@ export class ModalManager {
             </div>
           </div>
           <div class="editor-actions">
-            <button id="ws-run-btn" class="btn btn-gold">⚒ Run Forge Code</button>
-            <button id="ws-exit-challenge-btn" class="btn btn-ghost hidden">← Back to Free Forge</button>
-            <button id="ws-clear-btn" class="btn btn-ghost">Clear</button>
+            <button id="ws-run-btn" class="btn btn-gold">${t('modal.run-forge-code')}</button>
+            <button id="ws-exit-challenge-btn" class="btn btn-ghost hidden">${t('modal.back-to-free-forge')}</button>
+            <button id="ws-clear-btn" class="btn btn-ghost">${t('modal.clear')}</button>
           </div>
           <div id="ws-output" class="pip-console">
-            <div class="pip-console-header">⚒ Bram says:</div>
-            <div class="pip-console-body">Click a blueprint, try a <strong>📜 Concept Recipe</strong> (like a <code>for</code> loop with <code>forge_arrows(1)</code>), or earn extra shards in <strong>🎯 Challenges</strong>!</div>
+            <div class="pip-console-header">${t('modal.bram-says')}</div>
+            <div class="pip-console-body">Click a blueprint, try a <strong>${t('modal.concept-recipe')}</strong> (like a <code>for</code> loop with <code>forge_arrows(1)</code>), or earn extra shards in <strong>${t('modal.challenges')}</strong>!</div>
           </div>
         </div>
       </div>
@@ -2546,14 +2552,14 @@ export class ModalManager {
         `;
         cartBarEl.classList.add('hidden');
         editorCtaEl.textContent = `🎯 CHALLENGE: ${activeChallenge.title.toUpperCase()}`;
-        runBtn.textContent = '▶ Check Challenge Code';
+        runBtn.textContent = t('workshop.btn.checkChallenge');
         runBtn.className = 'btn btn-primary';
         exitChallengeBtn.classList.remove('hidden');
       } else {
         challengeBannerEl.classList.add('hidden');
         cartBarEl.classList.remove('hidden');
-        editorCtaEl.textContent = '⚒ FORGE CODE BOX';
-        runBtn.textContent = '⚒ Run Forge Code';
+        editorCtaEl.textContent = t('workshop.forgeCodeBox');
+        runBtn.textContent = t('workshop.btn.runForge');
         runBtn.className = 'btn btn-gold';
         exitChallengeBtn.classList.add('hidden');
       }
@@ -2679,7 +2685,7 @@ export class ModalManager {
             audio.playError();
             outputEl.className = 'pip-console error';
             outputEl.innerHTML = `
-              <div class="pip-console-header">🔒 Blueprint Sealed:</div>
+              <div class="pip-console-header">${t('modal.blueprint-sealed')}</div>
               <div class="pip-console-body">Bram taps his map: Keep rescuing dragons and reach <strong>${escapeHtml(lockedRealm)}</strong> to unlock this blueprint!</div>
             `;
             return;
@@ -2762,7 +2768,7 @@ export class ModalManager {
           unlockedSpells: Array.isArray(workingSave?.unlockedSpells) ? workingSave.unlockedSpells : null,
         });
         runBtn.disabled = false;
-        runBtn.textContent = '▶ Check Challenge Code';
+        runBtn.textContent = t('workshop.btn.checkChallenge');
 
         if (res.passed) {
           audio.playSuccess();
@@ -2782,7 +2788,7 @@ export class ModalManager {
           renderActiveTabList();
           outputEl.className = 'pip-console success';
           outputEl.innerHTML = `
-            <div class="pip-console-header">🎯 Challenge Cleared!</div>
+            <div class="pip-console-header">${t('modal.challenge-cleared')}</div>
             <div class="pip-console-body">
               ${
                 firstTime
@@ -2803,7 +2809,7 @@ export class ModalManager {
           audio.playError();
           outputEl.className = 'pip-console error';
           outputEl.innerHTML = `
-            <div class="pip-console-header">🐉 Pip's Challenge Clue:</div>
+            <div class="pip-console-header">${t('modal.pip-s-challenge-clue')}</div>
             <div class="pip-console-body">${renderSafeMarkdown(res.pipMessage)}</div>
             ${res.stdout ? `<div class="console-stdout">Output:\n${escapeHtml(res.stdout)}</div>` : ''}
           `;
@@ -2829,7 +2835,7 @@ export class ModalManager {
       };
       const res = await pyRunner.runWorkshop(code, catalog.unlockables || [], workshopSaveInput);
       runBtn.disabled = false;
-      runBtn.textContent = '⚒ Run Forge Code';
+      runBtn.textContent = t('workshop.btn.runForge');
 
       if (res.passed) {
         workingSave.appearance = { ...workingSave.appearance, ...res.appearance };
@@ -2859,8 +2865,8 @@ export class ModalManager {
         audio.playForge();
         outputEl.className = 'pip-console success';
         outputEl.innerHTML = `
-          <div class="pip-console-header">⚒ Bram cheers!</div>
-          <div class="pip-console-body" style="white-space:pre-line;">${escapeHtml(res.stdout.trim() || 'Gear forged and equipped!')}</div>
+          <div class="pip-console-header">${t('modal.bram-cheers')}</div>
+          <div class="pip-console-body" style="white-space:pre-line;">${escapeHtml(res.stdout.trim() || t('workshop.gearForged'))}</div>
         `;
 
         if (onSaveUpdated) {
@@ -2906,7 +2912,7 @@ export class ModalManager {
           }
           outputEl.className = 'pip-console error';
           outputEl.innerHTML = `
-            <div class="pip-console-header">🐉 Pip's Forge Clue:</div>
+            <div class="pip-console-header">${t('modal.pip-s-forge-clue')}</div>
             <div class="pip-console-body">${renderSafeMarkdown(res.pipMessage)}</div>
           `;
         }
@@ -2933,12 +2939,12 @@ export class ModalManager {
     audio.playDragonRescue();
     const dragon = realm.dragon;
     const confirmLabel = alreadyRescued
-      ? 'Continue Exploring'
+      ? t('rescue.btn.continue')
       : isFinalRealm
-        ? '🏆 Step to the 64-Bit Victory Portal!'
+        ? t('rescue.btn.victoryPortal')
         : bitsText
-          ? `✦ Claim ${bitsText} & Open Portal!`
-          : '✦ Celebrate & Open Portal!';
+          ? t('rescue.btn.claim', { bits: bitsText })
+          : t('rescue.btn.celebrate');
     this.open(
       `
       <div class="modal-header">
@@ -3044,9 +3050,9 @@ export class ModalManager {
       `
       <div class="modal-header">
         <div>
-          <h2>🏆 Grand Code-Tamer Hall of Fame</h2>
+          <h2>${t('modal.grand-code-tamer-hall')}</h2>
           <div class="modal-badges">
-            <span class="pill pill-gold">👑 64-Bit Crown Champion</span>
+            <span class="pill pill-gold">${t('modal.64-bit-crown-champion')}</span>
             <span class="pill pill-green">🧙 ${escapeHtml(heroName)}</span>
             <span class="pill pill-blue">💎 ${shards} Byte Shards</span>
           </div>
@@ -3058,32 +3064,28 @@ export class ModalManager {
         <div class="preview-stage" style="padding:8px; min-width:210px;">
           <canvas id="hof-preview-canvas" width="320" height="208" style="width:200px; height:130px;"></canvas>
           <div class="preview-controls">
-            <button id="hof-turn-btn" type="button" class="btn btn-sm btn-ghost">↻ Turn Hero</button>
+            <button id="hof-turn-btn" type="button" class="btn btn-sm btn-ghost">${t('modal.turn-hero-2')}</button>
           </div>
         </div>
         <div style="flex:1; min-width:220px; display:flex; flex-direction:column; gap:8px;">
           <h3 style="margin:0; color:var(--accent-gold);">🎉 Congratulations, ${escapeHtml(heroName)}!</h3>
-          <p class="dialogue-text" style="margin:0;">
-            You journeyed from flat 8-Bit pixels through 16-Bit islands and 32-Bit cliffs all the way to full 64-Bit 3D! Lord Null's Glitch Storm is gone, and Pyria shines brighter than ever.
-          </p>
-          <p class="muted-text" style="margin:0;">
-            Keep exploring any Realm to find every hidden secret, forge legendary gear at Bram's Workshop, or replay your favorite story scenes below!
-          </p>
+          <p class="dialogue-text" style="margin:0;">${t('modal.you-journeyed-from-flat')}</p>
+          <p class="muted-text" style="margin:0;">${t('modal.keep-exploring-any-realm')}</p>
         </div>
       </div>
 
       <div class="hof-stats-grid">
         <div class="hof-stat-card">
           <div class="hof-stat-value">🐉 ${stats.rescuedDragonsCount}/${stats.totalDragons}</div>
-          <div class="hof-stat-label">Dragons Rescued</div>
+          <div class="hof-stat-label">${t('modal.dragons-rescued')}</div>
         </div>
         <div class="hof-stat-card">
           <div class="hof-stat-value">✨ ${stats.restoredBitsCount}/64</div>
-          <div class="hof-stat-label">Bits Restored</div>
+          <div class="hof-stat-label">${t('modal.bits-restored')}</div>
         </div>
         <div class="hof-stat-card">
           <div class="hof-stat-value">★ ${stats.solvedCoreTrials}/${stats.totalCoreTrials}</div>
-          <div class="hof-stat-label">Core Trials Solved</div>
+          <div class="hof-stat-label">${t('modal.core-trials-solved')}</div>
         </div>
         <div class="hof-stat-card">
           <div class="hof-stat-value">✦ ${stats.totalSecrets}</div>
@@ -3093,25 +3095,25 @@ export class ModalManager {
 
       <div class="hof-controls-grid">
         <div class="hof-control-box">
-          <strong style="font-size:13.5px;">🎬 Replay Any Story Scene</strong>
-          <select id="hof-cutscene-select" class="forge-text-input" aria-label="Choose a story scene to replay">
+          <strong style="font-size:13.5px;">${t('modal.replay-any-story-scene')}</strong>
+          <select id="hof-cutscene-select" class="forge-text-input" aria-label="${t('hof.cutsceneAriaLabel')}">
             ${cutsceneOpts}
           </select>
-          <button id="btn-hof-replay" type="button" class="btn btn-sky btn-sm">▶ Watch Story Scene</button>
+          <button id="btn-hof-replay" type="button" class="btn btn-sky btn-sm">${t('modal.watch-story-scene')}</button>
         </div>
 
         <div class="hof-control-box">
-          <strong style="font-size:13.5px;">🧭 Explore Any Realm</strong>
-          <select id="hof-realm-select" class="forge-text-input" aria-label="Choose a realm to explore">
+          <strong style="font-size:13.5px;">${t('modal.explore-any-realm')}</strong>
+          <select id="hof-realm-select" class="forge-text-input" aria-label="${t('hof.realmAriaLabel')}">
             ${realmGroups}
           </select>
-          <button id="btn-hof-travel" type="button" class="btn btn-primary btn-sm">✦ Travel to Selected Realm</button>
+          <button id="btn-hof-travel" type="button" class="btn btn-primary btn-sm">${t('modal.travel-to-selected-realm')}</button>
         </div>
       </div>
 
       <div class="modal-footer">
-        <button id="btn-hof-workshop" type="button" class="btn btn-gold">⚒ Visit Bram's Workshop</button>
-        <button type="button" class="btn btn-primary" data-close>✦ Keep Exploring</button>
+        <button id="btn-hof-workshop" type="button" class="btn btn-gold">${t('modal.visit-bram-s-workshop')}</button>
+        <button type="button" class="btn btn-primary" data-close>${t('modal.keep-exploring')}</button>
       </div>
       `,
       'modal-wide'
@@ -3183,10 +3185,10 @@ export class ModalManager {
       `
       <div class="modal-header">
         <div>
-          <h2>${escapeHtml(title || '☁️ Saved to Cloud!')}</h2>
+          <h2>${escapeHtml(title || t('cloud.savedTitle'))}</h2>
           <div class="modal-badges">
             <span class="pill pill-gold">🧙 ${escapeHtml(heroName || 'Hero')}</span>
-            <span class="pill pill-green">☁️ Cloud Save Active</span>
+            <span class="pill pill-green">${t('modal.cloud-save-active')}</span>
           </div>
         </div>
         <button class="btn btn-sm btn-ghost" data-close aria-label="Close">✕</button>
@@ -3194,13 +3196,13 @@ export class ModalManager {
 
       <div class="hero-code-zones">
         <div class="hero-code-box">
-          <div class="hero-code-zone-label">🔑 For You — Secret Hero Code</div>
+          <div class="hero-code-zone-label">${t('modal.for-you-secret-hero')}</div>
           <div id="hero-code-value" class="hero-code-display"></div>
-          <button id="btn-copy-hero-code" type="button" class="btn btn-gold">📋 Copy Hero Code</button>
+          <button id="btn-copy-hero-code" type="button" class="btn btn-gold">${t('modal.copy-hero-code')}</button>
           <p class="muted-text" style="margin:0; font-size:12.5px;">
             ${escapeHtml(
               subtitle ||
-                'Your secret key to play on any tablet or computer! Shown only once, so write it down or copy it.'
+                t('heroCode.secretKeyNote')
             )}
           </p>
         </div>
@@ -3225,11 +3227,11 @@ export class ModalManager {
       </div>
 
       <p class="muted-text" style="margin-top:6px; font-size:12.5px;">
-        <strong>Want to link later?</strong> No problem — tap <strong>🔗 Link Account</strong> on the title screen anytime.
+        <strong>${t('modal.want-to-link-later')}</strong> No problem — tap <strong>${t('modal.link-account')}</strong> on the title screen anytime.
       </p>
 
       <div class="modal-footer">
-        <button class="btn btn-primary" data-close>I Saved My Code — Keep Playing!</button>
+        <button class="btn btn-primary" data-close>${t('modal.i-saved-my-code')}</button>
       </div>
       `,
       'modal-compact',
@@ -3257,7 +3259,7 @@ export class ModalManager {
           document.execCommand('copy');
           copyBtn.textContent = '✓ Copied!';
         } catch {
-          copyBtn.textContent = 'Select & Copy Above';
+          copyBtn.textContent = t('heroCode.selectAndCopy');
         }
         ta.remove();
       }
@@ -3274,11 +3276,9 @@ export class ModalManager {
             if (zone) {
               zone.classList.add('linked');
               zone.innerHTML = `
-                <div class="pill pill-green">✓ Linked to Account!</div>
-                <h3>${escapeHtml(heroName || 'Your hero')} is connected to an account</h3>
-                <p class="muted-text" style="margin:0; font-size:12.5px;">
-                  You can now track progress and generate a fresh Hero Code anytime in the Console.
-                </p>
+                <div class="pill pill-green">${t('modal.linked-to-account')}</div>
+                <h3>${t('link.connected', { hero: escapeHtml(heroName || t('hero.fallbackName')) })}</h3>
+                <p class="muted-text" style="margin:0; font-size:12.5px;">${t('modal.you-can-now-track')}</p>
               `;
             }
           }
@@ -3323,19 +3323,17 @@ export class ModalManager {
       </div>
 
       <div id="link-parent-zone" class="parent-link-zone">
-        <h3>Scan with a Phone or Open Console</h3>
-        <p class="muted-text" style="margin:0; font-size:13px;">
-          Scan this QR code on your phone (or a parent's phone) to view live progress, tune settings, and back up your hero. You can create a fresh link anytime.
-        </p>
+        <h3>${t('modal.scan-with-a-phone')}</h3>
+        <p class="muted-text" style="margin:0; font-size:13px;">${t('modal.scan-this-qr-code')}</p>
         ${qrSvg ? `<div class="qr-card">${qrSvg}</div>` : ''}
         <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:4px;">
-          <button id="btn-copy-parent-link" type="button" class="btn btn-sm btn-gold">🔗 Copy Link</button>
-          <a href="${escapeHtml(linkUrl)}" class="btn btn-sm btn-ghost">Open on This Device →</a>
+          <button id="btn-copy-parent-link" type="button" class="btn btn-sm btn-gold">${t('modal.copy-link')}</button>
+          <a href="${escapeHtml(linkUrl)}" class="btn btn-sm btn-ghost">${t('modal.open-on-this-device')}</a>
         </div>
       </div>
 
       <div class="modal-footer">
-        <button class="btn btn-primary" data-close>Done</button>
+        <button class="btn btn-primary" data-close>${t('modal.done')}</button>
       </div>
       `,
       'modal-compact'
@@ -3346,7 +3344,7 @@ export class ModalManager {
       audio.playClick();
       try {
         await navigator.clipboard.writeText(linkUrl);
-        copyBtn.textContent = '✓ Link Copied!';
+        copyBtn.textContent = t('link.copied');
       } catch {
         const ta = document.createElement('textarea');
         ta.value = linkUrl;
@@ -3356,9 +3354,9 @@ export class ModalManager {
         ta.select();
         try {
           document.execCommand('copy');
-          copyBtn.textContent = '✓ Link Copied!';
+          copyBtn.textContent = t('link.copied');
         } catch {
-          copyBtn.textContent = 'Copy Failed';
+          copyBtn.textContent = t('link.copyFailed');
         }
         ta.remove();
       }
@@ -3375,11 +3373,9 @@ export class ModalManager {
             if (zone) {
               zone.classList.add('linked');
               zone.innerHTML = `
-                <div class="pill pill-green" style="font-size:13px;">✓ Linked to Account!</div>
-                <h3>${escapeHtml(heroName || 'Your hero')} is now connected!</h3>
-                <p class="muted-text" style="margin:0; font-size:13px;">
-                  You can now track progress and recover your hero anytime in the Console.
-                </p>
+                <div class="pill pill-green" style="font-size:13px;">${t('modal.linked-to-account-2')}</div>
+                <h3>${t('link.nowConnected', { hero: escapeHtml(heroName || t('hero.fallbackName')) })}</h3>
+                <p class="muted-text" style="margin:0; font-size:13px;">${t('modal.you-can-now-track-2')}</p>
               `;
             }
           }
@@ -3402,17 +3398,15 @@ export class ModalManager {
       `
       <div class="modal-header">
         <div>
-          <h2>🔑 Enter Hero Code</h2>
+          <h2>${t('modal.enter-hero-code')}</h2>
           <div class="modal-badges">
-            <span class="pill pill-blue">Load Your Hero</span>
+            <span class="pill pill-blue">${t('modal.load-your-hero')}</span>
           </div>
         </div>
         <button class="btn btn-sm btn-ghost" data-close>✕</button>
       </div>
 
-      <p class="dialogue-text">
-        Type your secret Hero Code below to continue your adventure on this device!
-      </p>
+      <p class="dialogue-text">${t('modal.type-your-secret-hero')}</p>
 
       <div style="display:flex; flex-direction:column; gap:10px;">
         <input
@@ -3425,13 +3419,13 @@ export class ModalManager {
           spellcheck="false"
           maxlength="40"
         />
-        <div class="hero-code-hint">Dashes optional — spaces or no dashes work too!</div>
+        <div class="hero-code-hint">${t('modal.dashes-optional-spaces-or')}</div>
         <div id="hero-code-error" class="forge-error hidden"></div>
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
-        <button id="btn-submit-hero-code" type="button" class="btn btn-primary">✦ Load Hero</button>
+        <button type="button" class="btn btn-ghost" data-close>${t('modal.cancel')}</button>
+        <button id="btn-submit-hero-code" type="button" class="btn btn-primary">${t('modal.load-hero')}</button>
       </div>
       `,
       'modal-compact'
@@ -3445,7 +3439,7 @@ export class ModalManager {
       const code = String(inputEl?.value || '').trim().toUpperCase();
       if (!code) {
         if (errEl) {
-          errEl.textContent = 'Please enter your Hero Code first!';
+          errEl.textContent = t('heroCode.enterFirst');
           errEl.classList.remove('hidden');
         }
         audio.playError();
@@ -3454,7 +3448,7 @@ export class ModalManager {
       if (errEl) errEl.classList.add('hidden');
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Loading Hero...';
+        submitBtn.textContent = t('play.btn.loading');
       }
       try {
         await onRedeem(code);
@@ -3462,12 +3456,12 @@ export class ModalManager {
       } catch (err) {
         audio.playError();
         if (errEl) {
-          errEl.textContent = err?.detail || err?.message || 'Could not redeem Hero Code. Check spelling and try again.';
+          errEl.textContent = err?.detail || err?.message || t('heroCode.redeemFailed');
           errEl.classList.remove('hidden');
         }
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = '✦ Load Hero';
+          submitBtn.textContent = t('heroCode.btn.load');
         }
       }
     };
@@ -3492,9 +3486,9 @@ export class ModalManager {
       `
       <div class="modal-header">
         <div>
-          <h2>🔑 Hero Code Changed</h2>
+          <h2>${t('modal.hero-code-changed')}</h2>
           <div class="modal-badges">
-            <span class="pill pill-gold">💾 Local Backup Saved</span>
+            <span class="pill pill-gold">${t('modal.local-backup-saved')}</span>
           </div>
         </div>
         <button class="btn btn-sm btn-ghost" data-close>✕</button>
@@ -3503,13 +3497,11 @@ export class ModalManager {
       <p class="dialogue-text">
         Your Hero Code session for <strong>${escapeHtml(heroName || 'your hero')}</strong> was updated or expired.
       </p>
-      <p class="muted-text">
-        Don't worry — Pip saved a safe backup of your progress right on this device! Get a fresh Hero Code from the Console, or keep playing locally.
-      </p>
+      <p class="muted-text">${t('modal.don-t-worry-pip')}</p>
 
       <div class="modal-footer">
-        <button type="button" class="btn btn-ghost" data-close>Keep Playing Locally</button>
-        <button id="btn-expired-enter-code" type="button" class="btn btn-sky">🔑 Enter Hero Code</button>
+        <button type="button" class="btn btn-ghost" data-close>${t('modal.keep-playing-locally')}</button>
+        <button id="btn-expired-enter-code" type="button" class="btn btn-sky">${t('modal.enter-hero-code-2')}</button>
       </div>
       `,
       'modal-compact'
@@ -3540,7 +3532,7 @@ export class ModalManager {
     onGetHeroCode,
   }) {
     const heroName = save?.heroName || 'Code-Tamer';
-    const realmName = realm?.name || save?.realmId || 'Whispering Meadow';
+    const realmName = realm?.name || save?.realmId || t('realm.fallbackName');
     const shards = Number(save?.byteShards) || 0;
     const dragons = Array.isArray(save?.rescuedDragons) ? save.rescuedDragons.length : 0;
 
@@ -3548,13 +3540,13 @@ export class ModalManager {
       `
       <div class="modal-header">
         <div>
-          <h2>☰ Game Menu</h2>
+          <h2>${t('modal.game-menu')}</h2>
           <div class="modal-badges">
-            <span class="pill pill-blue">${escapeHtml(eraLabel || '8-Bit NES')}</span>
+            <span class="pill pill-blue">${escapeHtml(eraLabel || t('era.fallbackLabel'))}</span>
             <span class="pill pill-muted">${escapeHtml(realmName)}</span>
           </div>
         </div>
-        <button class="btn btn-sm btn-ghost" data-close aria-label="Close Menu">✕</button>
+        <button class="btn btn-sm btn-ghost" data-close aria-label="${t('menu.closeAriaLabel')}">✕</button>
       </div>
 
       <div class="game-menu-summary">
@@ -3567,31 +3559,23 @@ export class ModalManager {
       </div>
 
       <div class="game-menu-actions">
-        <button id="btn-menu-resume" type="button" class="btn btn-primary btn-lg" data-close>
-          ▶ Resume Adventure
-        </button>
-        <button id="btn-menu-workshop" type="button" class="btn btn-gold">
-          ⚒ Open Bram's Workshop
-        </button>
+        <button id="btn-menu-resume" type="button" class="btn btn-primary btn-lg" data-close>${t('modal.resume-adventure')}</button>
+        <button id="btn-menu-workshop" type="button" class="btn btn-gold">${t('modal.open-bram-s-workshop')}</button>
         ${
           isGuestCloudflare
             ? '<button id="btn-menu-hero-code" type="button" class="btn btn-sky">☁️ Save to Cloud (Get Hero Code)</button>'
             : ''
         }
-        <button id="btn-menu-save" type="button" class="btn btn-ghost">
-          💾 Save Progress Now
-        </button>
-        <button id="btn-menu-title" type="button" class="btn btn-ghost game-menu-title-btn">
-          ← Save &amp; Return to Main Title
-        </button>
+        <button id="btn-menu-save" type="button" class="btn btn-ghost">${t('modal.save-progress-now')}</button>
+        <button id="btn-menu-title" type="button" class="btn btn-ghost game-menu-title-btn">${t('modal.save-return-to-main')}</button>
       </div>
 
       <div class="game-menu-settings">
         <button id="btn-menu-music" type="button" class="btn btn-sm btn-ghost">
-          ${musicEnabled ? '🎵 Music: On' : '🎵 Music: Off'}
+          ${musicEnabled ? t('audio.musicOn') : t('audio.musicOff')}
         </button>
         <button id="btn-menu-mute" type="button" class="btn btn-sm btn-ghost">
-          ${muted ? '🔇 SFX: Off' : '🔊 SFX: On'}
+          ${muted ? t('audio.sfxOff') : t('audio.sfxOn')}
         </button>
       </div>
       `,
@@ -3622,7 +3606,7 @@ export class ModalManager {
       } finally {
         if (btn && btn.isConnected) {
           btn.disabled = false;
-          btn.textContent = '✓ Progress Saved';
+          btn.textContent = t('menu.progressSaved');
         }
       }
     });
@@ -3641,13 +3625,13 @@ export class ModalManager {
     this.content.querySelector('#btn-menu-music')?.addEventListener('click', () => {
       const nextOn = onToggleMusic ? onToggleMusic() : music.isEnabled();
       const btn = this.content.querySelector('#btn-menu-music');
-      if (btn) btn.textContent = nextOn ? '🎵 Music: On' : '🎵 Music: Off';
+      if (btn) btn.textContent = nextOn ? t('audio.musicOn') : t('audio.musicOff');
     });
 
     this.content.querySelector('#btn-menu-mute')?.addEventListener('click', () => {
       const nextMuted = onToggleMute ? onToggleMute() : audio.isMuted();
       const btn = this.content.querySelector('#btn-menu-mute');
-      if (btn) btn.textContent = nextMuted ? '🔇 SFX: Off' : '🔊 SFX: On';
+      if (btn) btn.textContent = nextMuted ? t('audio.sfxOff') : t('audio.sfxOn');
     });
 
     this.content.querySelectorAll('[data-close]').forEach((btn) => {
@@ -3660,7 +3644,7 @@ export class ModalManager {
 
   // ==================== STYLED CONFIRMATION MODAL ====================
   confirmDialog({
-    title = 'Are you sure?',
+    title = t('confirm.defaultTitle'),
     badge = '',
     message = '',
     subtext = '',
@@ -3720,7 +3704,7 @@ export class ModalManager {
       `
       <div class="modal-header">
         <div>
-          <h2>${isSwitching ? '🔄 Switch Hero?' : '🔑 Ready to Play!'}</h2>
+          <h2>${isSwitching ? t('play.switchTitle') : t('play.readyTitle')}</h2>
           <div class="modal-badges">
             <span class="pill pill-gold">🧙 ${escapeHtml(heroName || 'Hero')}</span>
           </div>
@@ -3739,15 +3723,15 @@ export class ModalManager {
         ${
           isSwitching
             ? `${escapeHtml(currentHeroName)}'s cloud progress stays completely safe.`
-            : 'Your progress will save automatically to the cloud!'
+            : t('play.autoSaveNote')
         }
       </p>
       <div id="play-link-error" class="forge-error hidden"></div>
 
       <div class="modal-footer">
-        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="button" class="btn btn-ghost" data-close>${t('modal.cancel-2')}</button>
         <button id="btn-confirm-play-link" type="button" class="btn btn-primary">
-          ${isSwitching ? '✦ Switch Hero' : '✦ Play Now!'}
+          ${isSwitching ? t('play.btn.switch') : t('play.btn.now')}
         </button>
       </div>
       `,
@@ -3760,18 +3744,18 @@ export class ModalManager {
       audio.playClick();
       if (errEl) errEl.classList.add('hidden');
       confirmBtn.disabled = true;
-      confirmBtn.textContent = 'Loading Hero...';
+      confirmBtn.textContent = t('play.btn.loading');
       try {
         if (onConfirm) await onConfirm();
         this.close();
       } catch (err) {
         audio.playError();
         if (errEl) {
-          errEl.textContent = err?.detail || err?.message || 'Could not load hero. Try entering the Hero Code instead.';
+          errEl.textContent = err?.detail || err?.message || t('play.loadFailed');
           errEl.classList.remove('hidden');
         }
         confirmBtn.disabled = false;
-        confirmBtn.textContent = isSwitching ? '✦ Switch Hero' : '✦ Play Now!';
+        confirmBtn.textContent = isSwitching ? t('play.btn.switch') : t('play.btn.now');
       }
     });
 
@@ -3787,24 +3771,22 @@ export class ModalManager {
       `
       <div class="modal-header">
         <div>
-          <h2>🐉 Play Link Expired</h2>
+          <h2>${t('modal.play-link-expired')}</h2>
           <div class="modal-badges">
-            <span class="pill pill-rose">Link Unavailable</span>
+            <span class="pill pill-rose">${t('modal.link-unavailable')}</span>
           </div>
         </div>
         <button type="button" class="btn btn-sm btn-ghost" data-close aria-label="Close">✕</button>
       </div>
 
       <p class="dialogue-text">
-        ${escapeHtml(message || 'That play link has expired or was replaced by a newer Hero Code.')}
+        ${escapeHtml(message || t('play.linkExpired'))}
       </p>
-      <p class="muted-text" style="margin-top:0;">
-        Generate a fresh QR code in the Console, or type your Hero Code below!
-      </p>
+      <p class="muted-text" style="margin-top:0;">${t('modal.generate-a-fresh-qr')}</p>
 
       <div class="modal-footer">
-        <button type="button" class="btn btn-ghost" data-close>Close</button>
-        <button id="btn-invalid-enter-code" type="button" class="btn btn-sky">🔑 Enter Hero Code Instead</button>
+        <button type="button" class="btn btn-ghost" data-close>${t('modal.close-2')}</button>
+        <button id="btn-invalid-enter-code" type="button" class="btn btn-sky">${t('modal.enter-hero-code-instead')}</button>
       </div>
       `,
       'modal-compact'
@@ -3827,9 +3809,9 @@ export class ModalManager {
       `
       <div class="modal-header">
         <div>
-          <h2>✏️ Rename Hero</h2>
+          <h2>${t('modal.rename-hero')}</h2>
           <div class="modal-badges">
-            <span class="pill pill-blue">2–16 characters</span>
+            <span class="pill pill-blue">${t('modal.2-16-characters')}</span>
           </div>
         </div>
         <button class="btn btn-sm btn-ghost" data-close>✕</button>
@@ -3845,7 +3827,7 @@ export class ModalManager {
           type="text"
           class="forge-text-input"
           value="${escapeHtml(initialName)}"
-          placeholder="Enter hero name..."
+          placeholder="${t('rename.placeholder')}"
           autocomplete="off"
           minlength="2"
           maxlength="16"
@@ -3854,8 +3836,8 @@ export class ModalManager {
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
-        <button id="btn-submit-rename-hero" type="button" class="btn btn-primary">✦ Save Name</button>
+        <button type="button" class="btn btn-ghost" data-close>${t('modal.cancel-3')}</button>
+        <button id="btn-submit-rename-hero" type="button" class="btn btn-primary">${t('modal.save-name')}</button>
       </div>
       `,
       'modal-compact'
@@ -3870,7 +3852,7 @@ export class ModalManager {
       const charCount = Array.from(nextName).length;
       if (charCount < 2 || charCount > 16) {
         if (errEl) {
-          errEl.textContent = 'Hero name must be between 2 and 16 characters long!';
+          errEl.textContent = t('rename.lengthError');
           errEl.classList.remove('hidden');
         }
         audio.playError();
@@ -3891,12 +3873,12 @@ export class ModalManager {
       } catch (err) {
         audio.playError();
         if (errEl) {
-          errEl.textContent = err?.detail || err?.message || 'Could not rename hero. Please try again.';
+          errEl.textContent = err?.detail || err?.message || t('rename.failed');
           errEl.classList.remove('hidden');
         }
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = '✦ Save Name';
+          submitBtn.textContent = t('rename.btn.save');
         }
       }
     };
