@@ -30,9 +30,9 @@ import {
 import { audio } from './audio.js?v=20261127zb';
 import { music, resolveRegionTheme } from './music.js?v=20261127j';
 import { pyRunner } from './pyRunner.js?v=20261130b';
-import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261130a';
+import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261130b';
 import { SpriteManager } from './sprites.js?v=20261130a';
-import { WorldEngine } from './world.js?v=20261130b';
+import { WorldEngine } from './world.js?v=20261130c';
 import {
   HERO_FORGE_QUICK_KEYS,
   ModalManager,
@@ -41,21 +41,21 @@ import {
   resolveBonusKitEquip,
   wireQuickKeysBar,
 } from './modals.js?v=20261130d';
-import { playCutscene, isCutsceneActive, getStoryCutscenes } from './cutscene.js?v=20261130b';
+import { playCutscene, isCutsceneActive, getStoryCutscenes } from './cutscene.js?v=20261130c';
 import { AppRouter } from './router.js?v=20261127l';
 import {
   DEFAULT_FAMILIARITY_ID,
-  PYTHON_FAMILIARITY_LEVELS,
+  getFamiliarityLevels,
   buildPreferencesForFamiliarity,
   getFamiliarityOption,
-} from './onboarding.js?v=20261130b';
+} from './onboarding.js?v=20261130c';
 import {
   describeSkillRuneNeed,
   getCoreTrials,
   getSkillRuneStatus,
   isBossLockedBySkillRunes,
   isSkillRuneUnlocked,
-} from './skillRunes.js?v=20261128a';
+} from './skillRunes.js?v=20261130a';
 import { isBackwardPortal, resolvePortalArrivalSpawn } from './portalSpawn.js?v=20261130c';
 import {
   applyDomTranslations,
@@ -1461,7 +1461,7 @@ function buildFamiliarityPicker() {
   const container = $('#cc-familiarity-options');
   if (!container) return;
   container.innerHTML = '';
-  for (const level of PYTHON_FAMILIARITY_LEVELS) {
+  for (const level of getFamiliarityLevels()) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'familiarity-card';

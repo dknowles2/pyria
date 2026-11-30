@@ -1,5 +1,7 @@
 // Zero-dependency 32-Bit (PS1/GBA Isometric 2.5D) & 64-Bit (Nintendo 64 Canvas 2D Fallback) Renderers
 
+import { t } from './i18n.js?v=20261130c';
+
 const ISO_HW = 30;
 const ISO_HH = 15;
 const ISO_ELEV_PX = 16;
@@ -4131,7 +4133,7 @@ export function renderN643D(engine, ctx, dynamicOverrides, completed, openedChes
   ctx.fillStyle = '#facc15';
   ctx.font = 'bold 11px monospace';
   ctx.textAlign = 'left';
-  ctx.fillText('64-BIT N64 GOURAUD 3D', 20, H - 19);
+  ctx.fillText(t('map.label.64bitN64'), 20, H - 19);
   ctx.restore();
 }
 

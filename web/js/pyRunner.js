@@ -377,7 +377,7 @@ export class PyRunner {
 
   spawnSandbox() {
     this._teardownSandbox();
-    this._abortPending('SandboxResetError', 'Python sandbox was reset');
+    this._abortPending('SandboxResetError', t('sandbox.reset'));
 
     this.ready = false;
     this.initError = null;
@@ -410,7 +410,7 @@ export class PyRunner {
           // dedicated MessagePort so all subsequent messages travel on a private channel.
           iframe.contentWindow.postMessage({ type: 'pyria:init' }, '*', [channel.port2]);
         } catch (err) {
-          this.initError = (err && err.message) || 'Failed to initialize Python sandbox';
+          this.initError = (err && err.message) || t('sandbox.initFailed');
           this.emitStatus();
           this._abortPending('SandboxError', this.initError);
         }
@@ -420,7 +420,7 @@ export class PyRunner {
 
     iframe.addEventListener('error', () => {
       if (gen !== this.generation) return;
-      this.initError = 'Python sandbox failed to load';
+      this.initError = t('sandbox.loadFailed');
       this.emitStatus();
       this._abortPending('SandboxError', this.initError);
     });

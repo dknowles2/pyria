@@ -4,7 +4,7 @@ import { audio } from './audio.js?v=20261127i';
 import { t, tPlural } from './i18n.js?v=20261130c';
 import { music } from './music.js?v=20261127j';
 import { pyRunner } from './pyRunner.js?v=20261130b';
-import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261130b';
+import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261130c';
 import {
   attachAutocomplete,
   buildTrialSuggestions,
@@ -16,7 +16,7 @@ import {
   renderSafeMarkdown,
   resolveBonusKitEquip,
   resolveDifficulty,
-} from './onboarding.js?v=20261130b';
+} from './onboarding.js?v=20261130c';
 
 export {
   buildChallengeObjectiveHtml,
@@ -450,7 +450,7 @@ export class ModalManager {
           <h2>${t('modal.secret-easter-egg-found')}</h2>
           <div class="modal-badges">
             <span class="pill pill-violet">${t('modal.hidden-secret')}</span>
-            ${alreadyFound ? '<span class="pill pill-green">✓ Discovered</span>' : `<span class="pill pill-gold">+${shardReward} Byte Shards</span>`}
+            ${alreadyFound ? `<span class="pill pill-green">${t('egg.pill.discovered')}</span>` : `<span class="pill pill-gold">${t('reward.shardPill', { shards: shardReward })}</span>`}
           </div>
         </div>
         <button class="btn btn-sm btn-ghost" data-close>✕</button>
@@ -764,7 +764,7 @@ export class ModalManager {
               ${
                 isPractice
                   ? `<span class="pill pill-green">${t('trial.pill.completedPractice')}</span>`
-                  : `<span class="pill pill-gold">+${trial.shardReward} Byte Shards</span>`
+                  : `<span class="pill pill-gold">${t('reward.shardPill', { shards: trial.shardReward })}</span>`
               }
               ${bonusHints > 0 ? `<span class="pill pill-violet">${tPlural('trial.pill.bonusHints', bonusHints)}</span>` : ''}
               ${conceptLabels.map((l) => `<span class="pill pill-concept">${escapeHtml(l)}</span>`).join('')}
@@ -941,7 +941,9 @@ export class ModalManager {
               ${
                 isPractice
                   ? `<span class="pill pill-green">${t('trial.pill.completedPracticeShort')}</span>`
-                  : `<span class="pill pill-gold">+${trial.shardReward} Byte Shards (after Step 2)</span>`
+                  : `<span class="pill pill-gold">${t('reward.shardPillAfterStep2', {
+                shards: trial.shardReward,
+              })}</span>`
               }
               ${conceptLabels.map((l) => `<span class="pill pill-muted">${escapeHtml(l)}</span>`).join('')}
             </div>
@@ -1092,7 +1094,7 @@ export class ModalManager {
               ${
                 isPractice
                   ? `<span class="pill pill-green">${t('trial.pill.completedPractice')}</span>`
-                  : `<span class="pill pill-gold">+${trial.shardReward} Byte Shards</span>`
+                  : `<span class="pill pill-gold">${t('reward.shardPill', { shards: trial.shardReward })}</span>`
               }
               <span id="trial-draft-badge" class="pill pill-gold ${hasRestoredDraft ? '' : 'hidden'}">${t('modal.restored-your-saved-draft')}</span>
               ${bonusHints > 0 ? `<span class="pill pill-violet">${tPlural('trial.pill.bonusHints', bonusHints)}</span>` : ''}
@@ -1545,7 +1547,7 @@ export class ModalManager {
               ${
                 isPractice
                   ? `<span class="pill pill-green">${t('boss.pill.practiceReplay')}</span>`
-                  : `<span class="pill pill-gold">+${trial.shardReward} Byte Shards</span>`
+                  : `<span class="pill pill-gold">${t('reward.shardPill', { shards: trial.shardReward })}</span>`
               }
             </div>
           </div>

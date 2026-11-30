@@ -277,7 +277,7 @@ for (const locale of SUPPORTED_LOCALES) {
 
 // ---- ratchet on prose still hardcoded in web/js --------------------------
 {
-  const MAX_HARDCODED = 135; // lower this as surfaces move into the catalog
+  const MAX_HARDCODED = 80; // lower this as surfaces move into the catalog
 
   // A CSS class list or selector, not something a child reads: only lowercase
   // words, digits and hyphens, and no sentence punctuation.

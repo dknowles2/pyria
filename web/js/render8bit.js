@@ -1,6 +1,8 @@
 // Crisp 8-Bit NES Overworld, Shadow, Wayfinder & Minimap Rendering Helpers
 // Strictly 3px (RENDER_SCALE) pixel-snapped NES aesthetics — zero smooth gradients or blur.
 
+import { t } from './i18n.js?v=20261130c';
+
 export const SCALE_8BIT = 3;
 export const TILE_PX_8BIT = 16 * SCALE_8BIT; // 48px
 export const MINIMAP_HEADER_H_8BIT = 14;
@@ -837,7 +839,7 @@ export function render8BitMinimapFrame(ctx, boxX, boxY, boxW, boxH, pad, mapW, m
   ctx.font = 'bold 9px ui-monospace, "Cascadia Mono", "Courier New", monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('8-BIT MAP', boxX + boxW / 2, boxY + 6 + (headerH - 2) / 2 + 0.5);
+  ctx.fillText(t('map.label.8bit'), boxX + boxW / 2, boxY + 6 + (headerH - 2) / 2 + 0.5);
 
   // Inner viewport bezel around map
   ctx.strokeStyle = '#1e3a5f';

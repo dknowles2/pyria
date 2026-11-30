@@ -1,3 +1,5 @@
+import { tPlural } from './i18n.js?v=20261130c';
+
 /**
  * Skill Runes: optional repetition challenges placed on each realm map.
  *
@@ -57,5 +59,5 @@ export function isSkillRuneUnlocked(entity, solved) {
 /** Plain-English note for the boss gate, e.g. "Solve 2 more Skill Runes to open this gate." */
 export function describeSkillRuneNeed(needed) {
   if (needed <= 0) return '';
-  return `Solve ${needed} more Skill Rune${needed === 1 ? '' : 's'} to open this gate.`;
+  return tPlural('rune.openGate', needed);
 }

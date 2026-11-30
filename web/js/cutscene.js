@@ -4,7 +4,7 @@
 
 import { audio } from './audio.js?v=20261127zb';
 import { t } from './i18n.js?v=20261130c';
-import { OpeningCutsceneRenderer } from './cutscene3d.js?v=20261127zb';
+import { OpeningCutsceneRenderer } from './cutscene3d.js?v=20261130a';
 import {
   ATLAS_GRID,
   CELL_CORE,
@@ -14,7 +14,7 @@ import {
   getN64TextureAtlas,
 } from './n64Textures.js?v=20261127u';
 import { resolveTiledBiome, resolveN64Biome } from './cutsceneBiomes.js?v=20261130a';
-import { drawCutscene3DStage } from './renderer3d.js?v=20261128b';
+import { drawCutscene3DStage } from './renderer3d.js?v=20261130a';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -453,8 +453,8 @@ export function getStoryCutscenes() {
           eraTransition: {
             fromEra: '8bit',
             toEra: '16bit',
-            fromLabel: '8-BIT NES',
-            toLabel: '16-BIT SNES',
+            fromLabel: t('eraWipe.from8bit'),
+            toLabel: t('eraWipe.to16bit'),
           },
           text: t('cutscene.era-transition-16bit.beat2'),
         },
@@ -505,8 +505,8 @@ export function getStoryCutscenes() {
           eraTransition: {
             fromEra: '16bit',
             toEra: '32bit',
-            fromLabel: '16-BIT SNES',
-            toLabel: '32-BIT ISOMETRIC 2.5D',
+            fromLabel: t('eraWipe.from16bit'),
+            toLabel: t('eraWipe.to32bit'),
           },
           text: t('cutscene.era-transition-32bit.beat2'),
         },
@@ -557,8 +557,8 @@ export function getStoryCutscenes() {
           eraTransition: {
             fromEra: '32bit',
             toEra: '64bit',
-            fromLabel: '32-BIT ISOMETRIC',
-            toLabel: '64-BIT NINTENDO 64 3D',
+            fromLabel: t('eraWipe.from32bit'),
+            toLabel: t('eraWipe.to64bit'),
           },
           text: t('cutscene.era-transition-64bit.beat2'),
         },
@@ -1015,7 +1015,7 @@ export function playCutscene({
       ctx.fillStyle = '#fef08a';
       ctx.font = 'bold 8px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(`${tr.fromLabel}  ➔  ${tr.toLabel}`, 160, 18);
+      ctx.fillText(t('eraWipe.transition', { from: tr.fromLabel, to: tr.toLabel }), 160, 18);
     } else {
       drawEraStage(ctx, activeStageEra, activeStageRealm, sprites, now);
     }

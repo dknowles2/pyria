@@ -3,12 +3,15 @@
 // for the Switch-era opening vista, then collapses the 3rd dimension and kicks Pyria
 // backward through every console era down to flat blocky 8-bit NES!
 
+// label/shortLabel hold catalog KEYS, not text: this is a module-level const,
+// so a t() call here would run before init() settles the locale and freeze
+// English. They are resolved where they are drawn.
 const ERA_SEQUENCE = [
   {
     key: 'switch3d',
     src: '/assets/cutscenes/eras/era-06-hd-era.jpg',
-    label: '⚠ GLITCH STORM!  SWITCH-ERA HD 3D',
-    shortLabel: 'SWITCH HD 3D',
+    labelKey: 'cutscene3d.switch3d.label',
+    shortLabelKey: 'cutscene3d.switch3d.shortLabel',
     bits: 1.0,
     color: '#38bdf8',
     pixelated: false,
@@ -17,8 +20,8 @@ const ERA_SEQUENCE = [
   {
     key: '128bit',
     src: '/assets/cutscenes/eras/era-05-128bit-gamecube-ps2.jpg',
-    label: '▼ BIT-DRAIN!  KICKED BACK TO 128-BIT',
-    shortLabel: '128-BIT 3D',
+    labelKey: 'cutscene3d.128bit.label',
+    shortLabelKey: 'cutscene3d.128bit.shortLabel',
     bits: 0.80,
     color: '#facc15',
     pixelated: false,
@@ -27,8 +30,8 @@ const ERA_SEQUENCE = [
   {
     key: '64bit',
     src: '/assets/cutscenes/eras/era-04-64bit-n64.jpg',
-    label: '▼ BIT-DRAIN!  KICKED BACK TO 64-BIT N64',
-    shortLabel: '64-BIT N64',
+    labelKey: 'cutscene3d.64bit.label',
+    shortLabelKey: 'cutscene3d.64bit.shortLabel',
     bits: 0.60,
     color: '#fb923c',
     pixelated: false,
@@ -37,8 +40,8 @@ const ERA_SEQUENCE = [
   {
     key: '32bit',
     src: '/assets/cutscenes/eras/era-03-32bit-ps1-isometric.jpg',
-    label: '▼ BIT-DRAIN!  KICKED BACK TO 32-BIT ISO',
-    shortLabel: '32-BIT ISO',
+    labelKey: 'cutscene3d.32bit.label',
+    shortLabelKey: 'cutscene3d.32bit.shortLabel',
     bits: 0.42,
     color: '#e879f9',
     pixelated: false,
@@ -47,8 +50,8 @@ const ERA_SEQUENCE = [
   {
     key: '16bit',
     src: '/assets/cutscenes/eras/era-02-16bit-snes.jpg',
-    label: '▼ CRITICAL!  FLATTENED TO 16-BIT SNES',
-    shortLabel: '16-BIT SNES',
+    labelKey: 'cutscene3d.16bit.label',
+    shortLabelKey: 'cutscene3d.16bit.shortLabel',
     bits: 0.24,
     color: '#f472b6',
     pixelated: true,
@@ -57,8 +60,8 @@ const ERA_SEQUENCE = [
   {
     key: '8bit',
     src: '/assets/cutscenes/eras/era-01-8bit-nes.jpg',
-    label: '✖ TIME-KICKED TO 8-BIT NES  •  0/8 BITS',
-    shortLabel: '8-BIT NES',
+    labelKey: 'cutscene3d.8bit.label',
+    shortLabelKey: 'cutscene3d.8bit.shortLabel',
     bits: 0.08,
     color: '#f43f5e',
     pixelated: true,
@@ -809,7 +812,7 @@ export class OpeningCutsceneRenderer {
       this.draw8BitSparkles(ctx, width, height, elapsedSec);
     }
 
-    this.draw8BitEraBadge(ctx, '8-BIT NES  •  0/8 BITS RESTORED', '#38bdf8');
+    this.draw8BitEraBadge(ctx, t('cutscene3d.badge.8bitRestored'), '#38bdf8');
   }
 
   drawGlitchLightning(ctx, width, height, nowSec, stageIdx) {
@@ -894,7 +897,7 @@ export class OpeningCutsceneRenderer {
     ctx.font = '800 16px system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText('PYRIA  •  SWITCH-ERA HD 3D', padX + 38, padY + bh / 2 + 1);
+    ctx.fillText(t('cutscene3d.badge.switchEra'), padX + 38, padY + bh / 2 + 1);
 
     // Subtle top-right live 3D camera pill
     if (this.webgl3d.ready) {
@@ -911,7 +914,7 @@ export class OpeningCutsceneRenderer {
       ctx.font = '700 13px system-ui, -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(
-        this.isCoarsePointer ? 'LIVE 3D  •  TOUCH & DRAG' : 'LIVE 3D  •  MOVE MOUSE TO TILT',
+        this.isCoarsePointer ? t('cutscene3d.live3d.touch') : t('cutscene3d.live3d.mouse'),
         rx + rw / 2,
         padY + 19
       );
@@ -959,7 +962,7 @@ export class OpeningCutsceneRenderer {
     ctx.font = 'bold 17px monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(stage.label, width / 2, by + 22);
+    ctx.fillText(t(stage.labelKey), width / 2, by + 22);
 
     const barX = bx + 22;
     const barY = by + 38;
