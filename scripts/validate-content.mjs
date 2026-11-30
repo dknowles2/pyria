@@ -722,7 +722,7 @@ function main() {
   let cheatPassed = [];
   if (allTrials.length > 0) {
     const pyScript = `
-import ast, contextlib, copy, hashlib, io, json, math, sys
+import ast, contextlib, copy, io, json, math, sys
 payload = json.loads(sys.stdin.read())
 trials = payload["trials"]
 check_cheats = payload.get("checkCheats", False)
@@ -735,16 +735,6 @@ seen_after = {}
 fine_seen = set()
 fine_after = {}
 MAX_STARTER_STEPS = 25000
-
-# Exact pre-fix Explorer starter hashes on unmerged era branches so CI stays green while
-# catching any modified or newly added unmodified-passing Explorer starter.
-LEGACY_UNMERGED_EXPLORER_HASHES = {
-    ("era-02-16bit/trial-16-06-04c", "caeb30966585f9bb"),
-    ("era-03-32bit/trial-32-05-07", "a7e91e7301b6767c"),
-    ("era-03-32bit/trial-32-06-06", "f71b941780459138"),
-    ("era-03-32bit/trial-32-06-07", "27c83d5187549f09"),
-    ("era-04-64bit/trial-64-05-07", "1d5551bf9cedd455"),
-}
 
 class _StepLimitExceeded(Exception):
     pass
@@ -1132,21 +1122,19 @@ for t in trials:
     # Explorer starter code on code / fix_bug trials must never pass testCode + requiredConstructs unmodified.
     starter_exp = t.get("starterExplorer") or ""
     if starter_exp.strip():
-        exp_hash = hashlib.sha256(starter_exp.encode("utf-8")).hexdigest()[:16]
-        if (tid, exp_hash) not in LEGACY_UNMERGED_EXPLORER_HASHES:
-            try:
-                exp_ok, _, _ = run_trial_code(
-                    starter_exp,
-                    t["testCode"],
-                    t.get("requiredConstructs") or [],
-                    [],
-                    t.get("mockInputs") or [],
-                    max_steps=MAX_STARTER_STEPS,
-                )
-            except BaseException:
-                exp_ok = False
-            if exp_ok:
-                errs.append(f"Trial {tid}: starterCode.explorer already passes testCode + requiredConstructs before the player edits it")
+        try:
+            exp_ok, _, _ = run_trial_code(
+                starter_exp,
+                t["testCode"],
+                t.get("requiredConstructs") or [],
+                [],
+                t.get("mockInputs") or [],
+                max_steps=MAX_STARTER_STEPS,
+            )
+        except BaseException:
+            exp_ok = False
+        if exp_ok:
+            errs.append(f"Trial {tid}: starterCode.explorer already passes testCode + requiredConstructs before the player edits it")
 
     if t.get("skillRuneFor"):
         # A rune's starter code must not already pass (lesson-authoring rule 4).
