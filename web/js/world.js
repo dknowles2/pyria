@@ -566,8 +566,15 @@ export class WorldEngine {
       const manual = this.getMovementVector();
       let dx = manual.dx;
       let dy = manual.dy;
-      const hasSwiftBoots = this.save.appearance?.boots === 'boots_swift';
-      const speed = hasSwiftBoots ? 6.8 : 4.6; // tiles per second
+      const bootsKey = this.save.appearance?.boots;
+      const speed =
+        bootsKey === 'boots_starlight'
+          ? 7.6
+          : bootsKey === 'boots_sky'
+            ? 7.2
+            : bootsKey === 'boots_swift'
+              ? 6.8
+              : 4.6; // tiles per second
 
       if (dx !== 0 || dy !== 0) {
         if (this.autoPath) this.cancelAutoPath();

@@ -19,6 +19,34 @@ const DIRECTION_ROWS = {
   right: 3,
 };
 
+const SPRITE_KEY_FALLBACKS = {
+  headgear: {
+    hat_sky_captain: 'hat_explorer',
+    hat_prism_visor: 'hat_wizard_cap',
+    hat_crown_64: 'hat_dragon_helm',
+  },
+  footwear: {
+    boots_sky: 'boots_swift',
+    boots_starlight: 'boots_swift',
+  },
+  back: {
+    cloak_ember: 'cloak_tide',
+    cloak_starlight: 'cloak_tide',
+  },
+  offhand: {
+    shield_prism: 'shield_coral',
+    shield_aegis_64: 'shield_coral',
+  },
+  aura: {
+    aura_prism: 'aura_charisma_1',
+    aura_crown_64: 'aura_courage_1',
+  },
+  companion_neck: {
+    pip_scarf_sky: 'pip_scarf_ember',
+    pip_scarf_royal: 'pip_scarf_ember',
+  },
+};
+
 export class SpriteManager {
   constructor(spriteManifest, tilesetManifest) {
     this.spriteManifest = spriteManifest;
@@ -88,7 +116,9 @@ export class SpriteManager {
       if (relPath) this.getSpriteImage(relPath);
     }
     if (appearance.pipScarf) {
-      const scarfPath = this.spriteManifest.layers.companion_neck?.[appearance.pipScarf]?.[key];
+      const scarfKey =
+        SPRITE_KEY_FALLBACKS.companion_neck[appearance.pipScarf] || appearance.pipScarf;
+      const scarfPath = this.spriteManifest.layers.companion_neck?.[scarfKey]?.[key];
       if (scarfPath) this.getSpriteImage(scarfPath);
     }
   }
@@ -126,24 +156,35 @@ export class SpriteManager {
         return layers.torso?.[tunicKey]?.[eraKey] || null;
       }
       case 'footwear': {
-        const bootsKey = appearance.boots || 'boots_default';
+        const rawBoots = appearance.boots || 'boots_default';
+        const bootsKey = SPRITE_KEY_FALLBACKS.footwear[rawBoots] || rawBoots;
         return layers.footwear?.[bootsKey]?.[eraKey] || layers.footwear?.boots_default?.[eraKey] || null;
       }
-      case 'headgear':
+      case 'headgear': {
         if (!hatKey) return null;
-        return layers.headgear?.[hatKey]?.[eraKey] || null;
-      case 'back_behind':
+        const resolvedHat = SPRITE_KEY_FALLBACKS.headgear[hatKey] || hatKey;
+        return layers.headgear?.[resolvedHat]?.[eraKey] || null;
+      }
+      case 'back_behind': {
         if (!appearance.cloak) return null;
-        return layers.back?.[appearance.cloak]?.[`${eraKey}_back`] || null;
-      case 'back_front':
+        const resolvedCloak = SPRITE_KEY_FALLBACKS.back[appearance.cloak] || appearance.cloak;
+        return layers.back?.[resolvedCloak]?.[`${eraKey}_back`] || null;
+      }
+      case 'back_front': {
         if (!appearance.cloak) return null;
-        return layers.back?.[appearance.cloak]?.[`${eraKey}_front`] || null;
-      case 'offhand':
+        const resolvedCloak = SPRITE_KEY_FALLBACKS.back[appearance.cloak] || appearance.cloak;
+        return layers.back?.[resolvedCloak]?.[`${eraKey}_front`] || null;
+      }
+      case 'offhand': {
         if (!appearance.shield) return null;
-        return layers.offhand?.[appearance.shield]?.[eraKey] || null;
-      case 'aura':
+        const resolvedShield = SPRITE_KEY_FALLBACKS.offhand[appearance.shield] || appearance.shield;
+        return layers.offhand?.[resolvedShield]?.[eraKey] || null;
+      }
+      case 'aura': {
         if (!appearance.aura) return null;
-        return layers.aura?.[appearance.aura]?.[eraKey] || null;
+        const resolvedAura = SPRITE_KEY_FALLBACKS.aura[appearance.aura] || appearance.aura;
+        return layers.aura?.[resolvedAura]?.[eraKey] || null;
+      }
       default:
         return null;
     }
@@ -210,7 +251,9 @@ export class SpriteManager {
     }
 
     if (appearance && appearance.pipScarf) {
-      const scarfPath = this.spriteManifest.layers.companion_neck?.[appearance.pipScarf]?.[key];
+      const scarfKey =
+        SPRITE_KEY_FALLBACKS.companion_neck[appearance.pipScarf] || appearance.pipScarf;
+      const scarfPath = this.spriteManifest.layers.companion_neck?.[scarfKey]?.[key];
       const scarfImg = this.getSpriteImage(scarfPath);
       if (scarfImg) {
         ctx.drawImage(scarfImg, sx, sy, sw, sh, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));

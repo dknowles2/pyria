@@ -637,3 +637,69 @@ print("ANTI_CHEAT_OK")
   const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });
   assert.ok(out.includes('ANTI_CHEAT_OK'));
 });
+
+test('secret dragon spells and progressive realm gear locks work in trial and workshop harnesses', () => {
+  const { guard, trial, workshop } = extractSandboxPythonConstants();
+  const pyTestScript = `
+${guard}
+${trial}
+${workshop}
+
+# Unlearned secret spell still raises NameError
+r_locked_spell = json.loads(_pyria_run_trial(json.dumps({
+    "studentCode": "fire_spark()",
+    "testCode": "",
+    "unlockedSpells": [],
+})))
+assert not r_locked_spell["passed"] and r_locked_spell["errorType"] == "NameError", r_locked_spell
+
+# Unlocked secret spells work in trials (and variants) and in Bram's Workshop
+r_spell_trial = json.loads(_pyria_run_trial(json.dumps({
+    "studentCode": "fire_spark()\\nice_shimmer('Frost')",
+    "testCode": "assert 'Emberwing' in OUTPUT and 'Frost' in OUTPUT",
+    "unlockedSpells": ["fire_spark()", "ice_shimmer"],
+    "variants": [{"overrides": {}, "testCode": "assert 'Glacier' in OUTPUT"}],
+})))
+assert r_spell_trial["passed"], r_spell_trial
+
+unlockables = [
+    {"id": "hat-crown-64", "name": "Aurelion's 64-Bit Crown", "shardCost": 1400, "unlockRealmId": "realm-64-04-sanctum", "functionCall": 'wear_hat("crown_64")'},
+    {"id": "shield-aegis-64", "name": "64-Bit Guardian Shield", "shardCost": 850, "unlockRealmId": "realm-64-08-terrace", "functionCall": 'equip_shield("aegis_64")'},
+    {"id": "pip-scarf-crown", "name": "Pip's Royal Gold Scarf", "shardCost": 1150, "unlockRealmId": "realm-64-02-courtyard", "functionCall": 'equip_pip_scarf("royal")'},
+    {"id": "stat-charisma-2", "name": "Prism Radiance Aura +2", "shardCost": 560, "unlockRealmId": "realm-32-08-deepvault", "functionCall": "add_charisma(2)"},
+]
+
+# Locked realm item is blocked without spending shards
+w_locked = json.loads(_pyria_run_workshop(json.dumps({
+    "code": 'wear_hat("crown_64")',
+    "unlockables": unlockables,
+    "saveState": {"byteShards": 2000, "ownedUnlockIds": [], "unlockedRealmIds": ["realm-01-meadow"], "appearance": {}, "stats": {"charisma": 0, "courage": 0}},
+})))
+assert not w_locked["passed"] and w_locked["errorType"] == "ValueError" and "unlocks once you reach" in w_locked["errorMessage"], w_locked
+
+# Unlocked realm gear + secret spells work cleanly in Bram's Workshop
+w_ok = json.loads(_pyria_run_workshop(json.dumps({
+    "code": 'echo_call()\\ntide_wave()\\nwear_hat("crown_64")\\nequip_shield("aegis_64")\\nequip_pip_scarf("royal")\\nadd_charisma(2)',
+    "unlockables": unlockables,
+    "saveState": {
+        "byteShards": 5000,
+        "ownedUnlockIds": [],
+        "unlockedSpells": ["echo_call()", "tide_wave()"],
+        "unlockedRealmIds": ["realm-64-04-sanctum", "realm-64-08-terrace", "realm-64-02-courtyard", "realm-32-08-deepvault"],
+        "appearance": {},
+        "stats": {"charisma": 1, "courage": 0},
+    },
+})))
+assert w_ok["passed"], w_ok
+assert w_ok["byteShards"] == 5000 - 1400 - 850 - 1150 - 560, w_ok
+assert w_ok["appearance"]["hat"] == "hat_crown_64", w_ok
+assert w_ok["appearance"]["shield"] == "shield_aegis_64", w_ok
+assert w_ok["appearance"]["pipScarf"] == "pip_scarf_royal", w_ok
+assert w_ok["appearance"]["aura"] == "aura_prism", w_ok
+assert w_ok["stats"]["charisma"] == 3, w_ok
+assert "Bramble" in w_ok["stdout"] and "Mire" in w_ok["stdout"], w_ok
+print("SPELLS_AND_GEAR_OK")
+`;
+  const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });
+  assert.ok(out.includes('SPELLS_AND_GEAR_OK'));
+});

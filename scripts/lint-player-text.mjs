@@ -8,11 +8,11 @@
  * PRs. This is that rule, executable.
  *
  * Scanned:
- *   content/eras/*.json, content/game.json  player-facing fields
+ *   content/eras/*.json, content/game.json, content/catalog.json  player-facing fields
  *   content/maps/*.json                     region names, entity labels,
  *                                           easter-egg titles and messages
  *   web/js/*.js                             prose string literals
- *   web/index.html                          visible text + a11y attributes
+ *   web/index.html, web/py-sandbox.html     visible text, a11y attributes + sandbox messages
  *
  * Not scanned, deliberately:
  *   site/                the parent-facing website, which AGENTS.md governs
@@ -114,7 +114,7 @@ const FIELDS = new Set([
   'storyPrompt', 'objective', 'bugSummary', 'prompt', 'label', 'explanation',
   'tier1_nudge', 'tier2_pattern', 'tier3_walkthrough', 'workedExample',
   'storyIntro', 'storyOutro', 'rescueDialogue', 'description', 'text', 'title',
-  'name', 'message',
+  'name', 'message', 'category', 'eraLabel',
 ]);
 
 function walkJson(node, keyPath, visit) {
@@ -129,6 +129,7 @@ function walkJson(node, keyPath, visit) {
 
 const contentFiles = [
   'content/game.json',
+  'content/catalog.json',
   ...fs.readdirSync(path.join(ROOT, 'content/eras')).filter((f) => f.endsWith('.json')).sort()
     .map((f) => `content/eras/${f}`),
   // Map labels are player-visible: they name the markers on the overworld.
@@ -173,6 +174,21 @@ for (const name of fs.readdirSync(path.join(ROOT, 'web/js')).filter((f) => f.end
   }
 }
 
+// ---- web/py-sandbox.html: player-facing error & workshop prose -------------
+{
+  const rel = 'web/py-sandbox.html';
+  const pyLineStrings = /'([^'\\\n]*)'|"([^"\\\n]*)"/g;
+  const lines = fs.readFileSync(path.join(ROOT, rel), 'utf8').split('\n');
+  lines.forEach((line, i) => {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('#') || trimmed.startsWith('//') || trimmed.startsWith('<!--')) return;
+    for (const m of line.matchAll(pyLineStrings)) {
+      const text = m[1] ?? m[2];
+      if (text.length >= 12 && isProse(text)) check(rel, `line ${i + 1}`, text);
+    }
+  });
+}
+
 // ---- report ---------------------------------------------------------------
 const stale = ALLOW.filter((_, i) => !allowUsed.has(i));
 if (findings.length > 0) {
@@ -189,4 +205,4 @@ if (stale.length > 0) {
   for (const a of stale) console.error(`  - ${a.file}: ${JSON.stringify(a.text)} (${a.why})`);
 }
 if (findings.length > 0 || stale.length > 0) process.exit(1);
-console.log(`Player-facing text check passed: ${contentFiles.length} content files + web/js + web/index.html clean against rule 0.`);
+console.log(`Player-facing text check passed: ${contentFiles.length} content files + web/js + web/index.html + web/py-sandbox.html clean against rule 0.`);

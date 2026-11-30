@@ -416,8 +416,15 @@ export function buildHero3D(builder, wx, wy, wz, yaw, appearance, moving, time) 
   const hair = HAIR_RGB[hairKey] || HAIR_RGB.spiky;
   const hairLight = tint(hair, 1.20);
   const hairDark = tint(hair, 0.78);
-  const isSwift = app.boots === 'boots_swift';
-  const bootCol = isSwift ? [0.18, 0.56, 0.72] : [0.36, 0.20, 0.10];
+  const isSwift = Boolean(app.boots && app.boots !== 'boots_default');
+  const bootCol =
+    app.boots === 'boots_starlight'
+      ? [0.55, 0.32, 0.88]
+      : app.boots === 'boots_sky'
+        ? [0.22, 0.68, 0.92]
+        : isSwift
+          ? [0.18, 0.56, 0.72]
+          : [0.36, 0.20, 0.10];
   const bootSole = [0.18, 0.12, 0.08];
   const bootCuff = isSwift ? [0.96, 0.80, 0.24] : [0.50, 0.31, 0.16];
   const pantsCol = [0.28, 0.26, 0.30];
@@ -510,9 +517,22 @@ export function buildHero3D(builder, wx, wy, wz, yaw, appearance, moving, time) 
 
   // Sculpted Curved Shield (left arm)
   if (app.shield) {
-    const isCoral = app.shield === 'shield_coral';
-    const shMain = isCoral ? [0.95, 0.44, 0.54] : [0.58, 0.36, 0.18];
-    const shRim = isCoral ? [0.20, 0.80, 0.74] : [0.68, 0.72, 0.78];
+    const shMain =
+      app.shield === 'shield_aegis_64'
+        ? [0.16, 0.38, 0.86]
+        : app.shield === 'shield_prism'
+          ? [0.56, 0.34, 0.92]
+          : app.shield === 'shield_coral'
+            ? [0.95, 0.44, 0.54]
+            : [0.58, 0.36, 0.18];
+    const shRim =
+      app.shield === 'shield_aegis_64'
+        ? [0.98, 0.82, 0.22]
+        : app.shield === 'shield_prism'
+          ? [0.24, 0.76, 0.96]
+          : app.shield === 'shield_coral'
+            ? [0.20, 0.80, 0.74]
+            : [0.68, 0.72, 0.78];
     const piv = [-0.22, 0.72, 0];
     builder.addBall(-0.33, 0.53, 0.08, 0.036, 0.17, 0.145, shRim, 8, -armSwing * 0.5, 0, piv);
     builder.addBall(-0.35, 0.53, 0.08, 0.024, 0.13, 0.105, shMain, 8, -armSwing * 0.5, 0, piv);
@@ -521,10 +541,21 @@ export function buildHero3D(builder, wx, wy, wz, yaw, appearance, moving, time) 
 
   // Flowing Sculpted Cape
   if (app.cloak) {
-    const cloakCol = [0.16, 0.48, 0.80];
+    const cloakCol =
+      app.cloak === 'cloak_ember'
+        ? [0.88, 0.20, 0.30]
+        : app.cloak === 'cloak_starlight'
+          ? [0.52, 0.28, 0.88]
+          : [0.16, 0.48, 0.80];
+    const cloakShade =
+      app.cloak === 'cloak_ember'
+        ? [0.58, 0.10, 0.18]
+        : app.cloak === 'cloak_starlight'
+          ? [0.34, 0.16, 0.64]
+          : [0.11, 0.34, 0.64];
     const cloakSway = 0.22 + (moving ? 0.20 + Math.sin(time * 9) * 0.08 : Math.sin(time * 2.5) * 0.04);
     builder.addLathe(0, 0.26, -0.14, [
-      { y: 0.00, rx: 0.25, rz: 0.030, zOff: -0.05, col: [0.11, 0.34, 0.64] },
+      { y: 0.00, rx: 0.25, rz: 0.030, zOff: -0.05, col: cloakShade },
       { y: 0.24, rx: 0.21, rz: 0.028, zOff: -0.02, col: cloakCol },
       { y: 0.47, rx: 0.15, rz: 0.026, zOff:  0.00, col: cloakCol },
     ], 7, cloakCol, cloakSway, 0, [0, 0.73, -0.12]);
@@ -606,8 +637,8 @@ export function buildHero3D(builder, wx, wy, wz, yaw, appearance, moving, time) 
   }
 
   // Sculpted Headgear
-  if (hat === 'hat_explorer') {
-    const hatCol = [0.56, 0.38, 0.20];
+  if (hat === 'hat_explorer' || hat === 'hat_sky_captain') {
+    const hatCol = hat === 'hat_sky_captain' ? [0.14, 0.56, 0.88] : [0.56, 0.38, 0.20];
     builder.addLathe(0, 1.12, -0.01, [
       { y: 0.00, rx: 0.32, rz: 0.30, col: hatCol },
       { y: 0.03, rx: 0.31, rz: 0.29, col: hatCol },
@@ -616,6 +647,17 @@ export function buildHero3D(builder, wx, wy, wz, yaw, appearance, moving, time) 
       { y: 0.18, rx: 0.15, rz: 0.15, col: hatCol },
       { y: 0.21, rx: 0.00, rz: 0.00, col: hatCol },
     ], 10, hatCol);
+  } else if (hat === 'hat_crown_64' || hat === 'hat_prism_visor') {
+    const baseCol = hat === 'hat_prism_visor' ? [0.68, 0.34, 0.95] : goldCol;
+    const tipCol = hat === 'hat_prism_visor' ? [0.24, 0.82, 0.98] : [1.0, 0.94, 0.52];
+    builder.addLathe(0, 1.12, -0.01, [
+      { y: 0.00, rx: 0.19, rz: 0.19, col: baseCol },
+      { y: 0.08, rx: 0.20, rz: 0.20, col: baseCol },
+    ], 10, baseCol);
+    for (let p = 0; p < 5; p++) {
+      const ang = (p / 5) * Math.PI * 2;
+      builder.addCone(Math.sin(ang) * 0.17, 1.20, Math.cos(ang) * 0.17 - 0.01, 0.045, 0.11, 5, tipCol);
+    }
   } else if (hat === 'hat_wizard_cap') {
     const wizCol = [0.24, 0.20, 0.68];
     builder.addLathe(0, 1.12, -0.01, [
@@ -691,12 +733,18 @@ export function buildPip3D(builder, wx, wy, wz, yaw, appearance, time) {
   builder.addCone(0, 0.44, -0.06, 0.032, 0.075, 4, hornCol, 0, -0.04);
   builder.addCone(0, 0.34, -0.14, 0.030, 0.070, 4, hornCol, 0, -0.04);
 
-  // Optional Ember Scarf
-  if (appearance?.pipScarf === 'pip_scarf_ember') {
+  // Optional Scarf
+  if (appearance?.pipScarf) {
+    const scarfRgb =
+      appearance.pipScarf === 'pip_scarf_royal'
+        ? [0.98, 0.82, 0.22]
+        : appearance.pipScarf === 'pip_scarf_sky'
+          ? [0.22, 0.74, 0.98]
+          : [0.92, 0.24, 0.16];
     builder.addLathe(0, 0.39, 0.05, [
       { y: 0.00, rx: 0.13, rz: 0.13 },
       { y: 0.06, rx: 0.12, rz: 0.12 },
-    ], 8, [0.92, 0.24, 0.16]);
+    ], 8, scarfRgb);
   }
 
   // Ribbed Scalloped Flapping Dragon Wings

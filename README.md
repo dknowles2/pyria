@@ -16,7 +16,7 @@
 
 ---
 
-## The 4 Playable Eras & 44 Realms (`625+ Trials`)
+## The 4 Playable Eras & 44 Realms (`600+ Trials`)
 
 Every single Realm follows a **slow-growth scaffolded cadence** so new concepts never feel like a cliff:
 1. **Multiple Choice (`Predict & Choose`)** — Read real Python and predict the output or spot valid syntax first.
@@ -51,7 +51,7 @@ Every single Realm follows a **slow-growth scaffolded cadence** so new concepts 
 | Act | Realms (1–16) | Dragons | Python Focus |
 | :--- | :--- | :--- | :--- |
 | **Act I — Tideglass Archipelago** | 1. Coral Shallows · 2. Driftwood Market · 3. Pearl Grotto · 4. Maelstrom Lighthouse | Ripple, Gullwing, Nacre, Tempest | Meet real `print()`, lists (`[...]`), zero-based & negative indexing, `.append()`, `len()`/`max()`/`min()`/`sum()`, `/` division & floats, slicing, `for` over lists & filtering, `in` checks, `range()` |
-| **Act II — Clockwork Spire** | 5. Brass Courtyard · 6. Pendulum Halls · 7. Steam Foundry · 8. Grand Chronometer | Sprocket, Tock, Piston, Aether | `while` loops, `break` & `continue`, defining functions (`def`), parameters, default arguments & `return` |
+| **Act II — Clockwork Spire** | 5. Brass Courtyard · 6. Pendulum Halls · 7. Steam Foundry · 8. Grand Chronometer | Sprocket, Tock, Piston, Aether | `while` loops, `break`, `continue` & interactive `input()`, defining functions (`def`), parameters, default arguments & `return` |
 | **Act III — Alchemist's Caldera** | 9. Sulfur Terrace · 10. Crystal Alembic · 11. Potion Vault · 12. Magma Core | Cinderel, Prism, Elixir, Crucible | Dictionaries (`{...}`), `.get()`, `.values()`, f-strings (`f"{...}"`), lists of dictionaries & frequency counting |
 | **Act IV — Shattered Skyway** | 13. Cloud Dock · 14. Starlight Bridge · 15. Storm Bastion · 16. Null's 16-Bit Throne | Nimbus, Comet, Fulmin, Zenith | Nested loops & 2D grids, cleaning and checking text (`.strip()`, `.lower()`, `.upper()`, `len()`, `in`), building one program out of helpers over a dictionary & **16-Bit Finale → Upgrades to 32-Bit Isometric!** |
 
@@ -84,16 +84,16 @@ Every single Realm follows a **slow-growth scaffolded cadence** so new concepts 
 | :-: | :--- | :--- | :--- |
 | **1** | **Polygon Valley** | **Polywing** *(Sky)* | Your first blueprint: `class`, `__init__`, `self`, building an object & reading its data |
 | **2** | **Mesh Workshop** | **Facet** *(Glass)* | Actions that change the object's own data, actions that work a value out & guarding a limit |
-| **3** | **Beacon Terrace** | **Cluster** *(Signal)* | Lists of objects: totalling, filtering & handing one object to a helper |
+| **3** | **Beacon Terrace** | **Cluster** *(Signal)* | Lists of objects: totaling, filtering & passing one object to a helper |
 | **4** | **Mounting Bay** | **Mount** *(Brass)* | One object holding another: reaching through with a second dot, and changing the thing you hold |
-| **5** | **Hive Gallery** | **Hive** *(Amber)* | An object holding a list of objects: counting, totalling & taking in new ones |
-| **6** | **Scale Court** | **Scale** *(Iron)* | An action handed another object of the same kind: comparing two, handing back a winner & same-object versus matching |
+| **5** | **Hive Gallery** | **Hive** *(Amber)* | An object holding a list of objects: counting, totaling & taking in new ones |
+| **6** | **Scale Court** | **Scale** *(Iron)* | An action given another object of the same kind: comparing two, returning a winner & same-object versus matching |
 | **7** | **Crest Hall** | **Crest** *(Silver)* | Data the blueprint shares versus data each object owns |
 | **8** | **Poly-Forge Arena** | **Vector** *(Light)* | Shared `.tick()` / `.draw()` action names, a `Scene` holding entities, `__str__` labels & 3D volume actions |
 | **9** | **Signal Gate** | **Latch** *(Copper)* | An object that tracks its own state, and actions that read it before deciding or refusing |
 | **10** | **Stonelight Courtyard** | **Vertex** *(Stone)* | Class Inheritance (`class Sub(Parent):`) & replacing a parent action |
 | **11** | **Keystone Arch** | **Keystone** *(Granite)* | `super().__init__()`: letting the parent set up first, then adding the child's own |
-| **12** | **Null's 64-Bit Sanctum** | **Aurelion** *(Crown)* | **64-Bit Boss Gauntlet** combining Classes, 3D Paths & Error Shields to claim the **64-Bit Crown!** |
+| **12** | **Null's 64-Bit Sanctum** | **Aurelion** *(Crown)* | **64-Bit Boss Gauntlet** combining Classes, Inheritance & Error Shields to restore all **64 Bits**, step through the **64-Bit Victory Portal**, and enter the **Grand Code-Tamer Hall of Fame!** |
 
 ---
 
@@ -113,9 +113,9 @@ Pyria's long-term visual ladder spans 7 eras of video game history (see [docs/ga
 
 ## Core Mechanics & Kid-Friendly UX
 
-- **Visual-First Hero Forge (with Python Toggle)**: Pick your hero's name, skin, hair, and tunic visually—or flip on **Advanced Python Mode** to run `set_name()`, `preview_skin()`, `preview_hair()`, `preview_tunic()`, and `confirm_hero()`.
+- **Visual-First Hero Forge (with Python Toggle & Calibration)**: Pick your starting Python familiarity (brand new, some coding, or comfortable with Python) and customize your hero's name, skin, hair, and tunic visually—or flip on **Advanced Python Mode** (with Quick Keys) to run `set_name()`, `preview_skin()`, `preview_hair()`, `preview_tunic()`, and `confirm_hero()`. Rename your hero (`2–16` characters) anytime.
 - **Kid-Friendly Python Editor**: Line-number gutters, inline red highlighting on syntax/runtime error lines, automatic 4-space indentation after `:`, plain-English **Quick Symbol Buttons** (`⇥ Indent`, `( )`, `" "`, `:`, `==`), IDE autocomplete, `#` comment callouts in early realms, and automatic draft saving.
-- **Bram's Tinkerer Workshop**: Earn **Byte Shards** from Trials and chests, then forge gear by writing Python (`wear_hat("explorer")`, `set_tunic_color("crimson")`, `equip_boots("swift")`, `add_charisma(1)`). Features a **live shard budget bar** and inline over-budget line highlighting right inside the editor.
+- **Bram's Tinkerer Workshop & Secret Spells**: Earn **Byte Shards** from Trials and chests, then forge progressive Era 1–4 gear by writing Python (`wear_hat("explorer")`, `set_tunic_color("crimson")`, `equip_boots("swift")`, `equip_shield("aegis_64")`, `wear_hat("crown_64")`, `add_charisma(2)`), cast unlocked secret dragon spells (`fire_spark()`, `ice_shimmer()`, `echo_call()`, `tide_wave()`), and practice progressive concept recipes and spaced-review challenges—with a **live shard budget bar** and inline over-budget line highlighting.
 - **Pip's 3-Tier (+ Secret Tier 4) Help System**: Every Trial includes progressive hints plus warm, plain-English Python error translations.
 - **iPad & Touch Ready**: Installable Home Screen PWA with a 360° analog virtual thumbstick and touch-friendly action buttons.
 - **Instant Guest Play, Kid-Friendly Hero Codes & Dual-Mode Parent Console**: Players can start playing immediately in guest mode (`localStorage`) with zero sign-up. Kids can upgrade to cloud saves with a memorable **Hero Code** (e.g. `EMBER-DRAGON-4821`) or **Scan-to-Play QR code**—never needing a parent login on their device—while parents sign in with Google or a passwordless Email Magic Link at `/console` to monitor real-time progress, opt into weekly progress digest emails, tune per-hero difficulty/hints, override trials, and rotate codes. Locally, `/builder` retains full Story/Trial authoring, Trial Calibration analytics, and client-side Pyodide solution testing.
@@ -135,7 +135,7 @@ pyria/
 │   ├── game.json              # Metadata, NPCs, 4-era eraOrder & concept progression
 │   ├── catalog.json           # Python character creation & Byte Shard unlockables
 │   ├── schema.json            # JSON Schema + Python OUTPUT test harness convention
-│   ├── eras/                  # era-01-8bit (8R), era-02-16bit (16R), era-03-32bit (6R), era-04-64bit (6R)
+│   ├── eras/                  # era-01-8bit (8R), era-02-16bit (16R), era-03-32bit (8R), era-04-64bit (12R)
 │   └── maps/                  # 44 playable 64x48 Realm tilemaps (with 3D elevation layers for 32/64-Bit)
 ├── assets/            # Visual art, screenshots, pixel-art generators & previewers
 │   ├── screenshots/           # Live 8-Bit, 16-Bit, 32-Bit, 64-Bit & /builder screenshots

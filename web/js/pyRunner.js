@@ -4,7 +4,7 @@
 
 const EXECUTION_TIMEOUT_MS = 3000;
 const BOOT_TIMEOUT_MS = 20000;
-const SANDBOX_IFRAME_URL = '/py-sandbox.html?v=20261130a';
+const SANDBOX_IFRAME_URL = '/py-sandbox.html?v=20261130b';
 const MAX_PARTIAL_STDOUT_BYTES = 16384;
 const MAX_PARTIAL_STDOUT_LINES = 200;
 const STDOUT_TRUNCATED_NOTICE = '\n... (output truncated)';
@@ -503,6 +503,9 @@ export class PyRunner {
     }
     if (options && Array.isArray(options.mockInputs) && options.mockInputs.length > 0) {
       payload.mockInputs = options.mockInputs.map((item) => String(item));
+    }
+    if (options && Array.isArray(options.unlockedSpells) && options.unlockedSpells.length > 0) {
+      payload.unlockedSpells = options.unlockedSpells.map((item) => String(item));
     }
     const result = await this.execute('trial', payload);
     const pip = translateErrorForPip(result, showRawTracebacks);

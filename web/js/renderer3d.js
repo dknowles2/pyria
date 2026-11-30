@@ -805,7 +805,7 @@ export function buildHeroModel(appearance = {}, anchor, yaw, walkPhase = 0, isMo
   const hairStyle = app.hair || 'spiky';
   const hatKey = app.hat || null;
   const fullHelm = hatKey === 'hat_dragon_helm';
-  const hasSwiftBoots = app.boots === 'boots_swift';
+  const hasSwiftBoots = Boolean(app.boots && app.boots !== 'boots_default');
 
   const xyScale = scaleOpts.xyScale ?? 1;
   const zScale = scaleOpts.zScale ?? ISO_MODEL_Z_SCALE;
@@ -898,12 +898,18 @@ export function buildHeroModel(appearance = {}, anchor, yaw, walkPhase = 0, isMo
   if (app.cloak) {
     const cloakFlutter = Math.sin(time * 5.2 + walkPhase) * 0.08 + (isMoving ? 0.24 : 0.07);
     // Cloak shoulder clasp
+    const cloakPalette =
+      app.cloak === 'cloak_ember'
+        ? { L: '#fb7185', M: '#e11d48', D: '#881337' }
+        : app.cloak === 'cloak_starlight'
+          ? { L: '#a78bfa', M: '#7c3aed', D: '#4c1d95' }
+          : { L: '#2dd4bf', M: '#0d9488', D: '#115e59' };
     mb.addBox(0, 0.02, 0.885 + bounce, 0.41, 0.26, 0.06, {
-      top: '#2dd4bf',
+      top: cloakPalette.L,
       front: '#facc15',
-      left: '#0d9488',
-      right: '#115e59',
-      back: '#0d9488',
+      left: cloakPalette.M,
+      right: cloakPalette.D,
+      back: cloakPalette.M,
     });
     // Flowing cape body
     mb.addTaperedBox(
@@ -916,11 +922,11 @@ export function buildHeroModel(appearance = {}, anchor, yaw, walkPhase = 0, isMo
       0.06,
       0.62,
       {
-        top: '#2dd4bf',
-        back: '#0d9488',
-        front: '#115e59',
-        left: '#2dd4bf',
-        right: '#115e59',
+        top: cloakPalette.L,
+        back: cloakPalette.M,
+        front: cloakPalette.D,
+        left: cloakPalette.L,
+        right: cloakPalette.D,
       },
       {
         rotX: cloakFlutter,
@@ -978,10 +984,17 @@ export function buildHeroModel(appearance = {}, anchor, yaw, walkPhase = 0, isMo
     );
 
     if (withShield && app.shield) {
-      const isCoral = app.shield === 'shield_coral';
-      const rimCol = isCoral ? '#f472b6' : '#94a3b8';
-      const faceCol = isCoral ? '#2dd4bf' : '#875329';
-      const gemCol = isCoral ? '#fef08a' : '#38bdf8';
+      const shStyle =
+        app.shield === 'shield_aegis_64'
+          ? { rim: '#facc15', face: '#1d4ed8', gem: '#fef08a' }
+          : app.shield === 'shield_prism'
+            ? { rim: '#38bdf8', face: '#8b5cf6', gem: '#f0abfc' }
+            : app.shield === 'shield_coral'
+              ? { rim: '#f472b6', face: '#2dd4bf', gem: '#fef08a' }
+              : { rim: '#94a3b8', face: '#875329', gem: '#38bdf8' };
+      const rimCol = shStyle.rim;
+      const faceCol = shStyle.face;
+      const gemCol = shStyle.gem;
       const sx = sideX + 0.085;
       mb.addTaperedBox(
         sx,
@@ -1128,22 +1141,46 @@ export function buildHeroModel(appearance = {}, anchor, yaw, walkPhase = 0, isMo
   }
 
   // --- SCULPTED HEADGEAR ---
-  if (hatKey === 'hat_explorer') {
-    const brimMap = { top: '#b57a46', left: '#875329', right: '#593316', front: '#875329', back: '#593316', bottom: '#4d2b15' };
+  if (hatKey === 'hat_explorer' || hatKey === 'hat_sky_captain') {
+    const isSky = hatKey === 'hat_sky_captain';
+    const brimMap = isSky
+      ? { top: '#38bdf8', left: '#0284c7', right: '#075985', front: '#0284c7', back: '#075985', bottom: '#0c4a6e' }
+      : { top: '#b57a46', left: '#875329', right: '#593316', front: '#875329', back: '#593316', bottom: '#4d2b15' };
     // Wide octagonal explorer brim + tapered crown
     mb.addPrism(0, 0, headZ + 0.20, 0.36, 0.34, 0.33, 0.31, 0.05, 8, brimMap);
-    mb.addPrism(0, 0, headZ + 0.24, 0.22, 0.21, 0.215, 0.205, 0.05, 8, '#4d2b15');
+    mb.addPrism(0, 0, headZ + 0.24, 0.22, 0.21, 0.215, 0.205, 0.05, 8, isSky ? '#facc15' : '#4d2b15');
     mb.addPrism(0, 0, headZ + 0.34, 0.21, 0.20, 0.15, 0.14, 0.20, 8, {
-      top: '#b57a46',
-      front: '#875329',
-      left: '#875329',
-      right: '#593316',
-      back: '#593316',
+      top: brimMap.top,
+      front: brimMap.front,
+      left: brimMap.left,
+      right: brimMap.right,
+      back: brimMap.back,
     });
-    mb.addTaperedBox(-0.24, -0.05, headZ + 0.36, 0.05, 0.08, 0.02, 0.04, 0.24, '#38bdf8', {
+    mb.addTaperedBox(-0.24, -0.05, headZ + 0.36, 0.05, 0.08, 0.02, 0.04, 0.24, isSky ? '#fef08a' : '#38bdf8', {
       rotY: -0.55,
       rotX: -0.25,
     });
+  } else if (hatKey === 'hat_crown_64' || hatKey === 'hat_prism_visor') {
+    const isPrism = hatKey === 'hat_prism_visor';
+    const crownMap = isPrism
+      ? { top: '#e879f9', front: '#a855f7', left: '#a855f7', right: '#6b21a8', back: '#6b21a8', bottom: '#581c87' }
+      : { top: '#fde047', front: '#facc15', left: '#eab308', right: '#ca8a04', back: '#ca8a04', bottom: '#a16207' };
+    mb.addPrism(0, 0, headZ + 0.22, 0.24, 0.23, 0.23, 0.22, 0.09, 8, crownMap);
+    for (let p = 0; p < 5; p++) {
+      const ang = (p / 5) * Math.PI * 2;
+      mb.addTaperedBox(
+        Math.sin(ang) * 0.19,
+        Math.cos(ang) * 0.18,
+        headZ + 0.32,
+        0.07,
+        0.07,
+        0.02,
+        0.02,
+        0.13,
+        isPrism ? '#38bdf8' : '#fef08a'
+      );
+    }
+    mb.addDecal(0, 0.22, headZ + 0.24, 0.08, 0.08, 'front', isPrism ? '#38bdf8' : '#ef4444', { bias: 0.09 });
   } else if (hatKey === 'hat_dragon_helm') {
     const helmMap = { top: '#ef4444', front: '#dc2626', left: '#dc2626', right: '#991b1b', back: '#991b1b', bottom: '#7f1d1d' };
     mb.addPrism(0, 0, headZ + 0.14, 0.25, 0.24, 0.20, 0.19, 0.23, 8, helmMap);
@@ -1194,9 +1231,14 @@ export function buildPipModel(appearance = {}, anchor, yaw, time = 0, scaleOpts 
   mb.addPrism(0, 0, baseZ + 0.08, 0.14, 0.14, 0.11, 0.11, 0.25, 8, bodyMap);
   mb.addDecal(0, 0.132, baseZ + 0.07, 0.14, 0.16, 'front', '#fde68a', { bias: 0.07 });
 
-  // Optional Ember Scarf around Pip's neck!
+  // Optional Scarf around Pip's neck!
   if (appearance && appearance.pipScarf) {
-    const scarfMap = { top: '#f87171', front: '#ef4444', left: '#ef4444', right: '#b91c1c', back: '#dc2626' };
+    const scarfMap =
+      appearance.pipScarf === 'pip_scarf_royal'
+        ? { top: '#fde047', front: '#facc15', left: '#eab308', right: '#a16207', back: '#ca8a04' }
+        : appearance.pipScarf === 'pip_scarf_sky'
+          ? { top: '#7dd3fc', front: '#38bdf8', left: '#0284c7', right: '#0369a1', back: '#0284c7' }
+          : { top: '#f87171', front: '#ef4444', left: '#ef4444', right: '#b91c1c', back: '#dc2626' };
     mb.addPrism(0, 0.01, baseZ + 0.20, 0.135, 0.135, 0.125, 0.125, 0.065, 8, scarfMap);
     const flutter = Math.sin(time * 8.5) * 0.22;
     mb.addTaperedBox(0.04, -0.19, baseZ + 0.16, 0.08, 0.16, 0.04, 0.08, 0.035, scarfMap, {
@@ -2544,12 +2586,20 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
 
 function drawAuraParticles(ctx, cx, cy, auraKey, time, scale = 1) {
   if (!auraKey) return;
+  const isPrism = auraKey === 'aura_prism';
+  const isCrown = auraKey === 'aura_crown_64';
   const isCharisma = auraKey === 'aura_charisma_1';
-  const colA = isCharisma ? '#38bdf8' : '#fb923c';
-  const colB = isCharisma ? '#facc15' : '#fef08a';
+  const colA = isCrown ? '#fde047' : isPrism ? '#c084fc' : isCharisma ? '#38bdf8' : '#fb923c';
+  const colB = isCrown ? '#38bdf8' : isPrism ? '#38bdf8' : isCharisma ? '#facc15' : '#fef08a';
 
   ctx.save();
-  ctx.strokeStyle = isCharisma ? 'rgba(56, 189, 248, 0.45)' : 'rgba(251, 146, 60, 0.48)';
+  ctx.strokeStyle = isCrown
+    ? 'rgba(250, 204, 21, 0.58)'
+    : isPrism
+      ? 'rgba(192, 132, 252, 0.52)'
+      : isCharisma
+        ? 'rgba(56, 189, 248, 0.45)'
+        : 'rgba(251, 146, 60, 0.48)';
   ctx.lineWidth = 1.6 * scale;
   ctx.beginPath();
   ctx.ellipse(cx, cy, 18 * scale, 9 * scale, 0, 0, Math.PI * 2);

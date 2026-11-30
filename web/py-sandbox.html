@@ -142,6 +142,53 @@ class _PyriaStreamingBuffer:
 
     def getvalue(self):
         return "".join(self._parts)
+
+import re as _pyria_re
+import builtins as _pyria_builtins
+
+_PYRIA_SPELL_MESSAGES = {
+    "fire_spark": "🔥 Emberwing's fire_spark crackles with dragon flame!",
+    "ice_shimmer": "❄️ Glacier's ice_shimmer sparkles across the frost!",
+    "echo_call": "🌿 Bramble's echo_call rings across the treetops!",
+    "tide_wave": "🌊 Mire's tide_wave surges forward!",
+}
+
+_PYRIA_RESERVED_SPELL_NAMES = frozenset({
+    "say", "shout", "print", "input", "OUTPUT",
+    "wear_hat", "set_tunic_color", "equip_boots", "equip_shield",
+    "equip_cloak", "add_charisma", "add_courage", "equip_pip_scarf",
+    "get_shards", "forge_arrows", "brew_potion", "forge_custom",
+}) | frozenset(dir(_pyria_builtins))
+
+def _pyria_build_secret_spells(unlocked_list):
+    if not isinstance(unlocked_list, list):
+        return {}
+    out = {}
+    for raw in unlocked_list:
+        if not isinstance(raw, str):
+            continue
+        fn_name = raw.strip()
+        if fn_name.endswith("()"):
+            fn_name = fn_name[:-2].strip()
+        if not _pyria_re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", fn_name):
+            continue
+        if fn_name in _PYRIA_RESERVED_SPELL_NAMES:
+            continue
+        base_msg = _PYRIA_SPELL_MESSAGES.get(
+            fn_name, f"✨ Secret dragon spell {fn_name}() flashes with magic!"
+        )
+        def _make_spell(msg):
+            def _spell(*args):
+                if args:
+                    extra = " ".join(str(a) for a in args)
+                    line = f"{msg} ({extra})"
+                else:
+                    line = msg
+                print(line)
+                return line
+            return _spell
+        out[fn_name] = _make_spell(base_msg)
+    return out
 `;
 
   const TRIAL_HARNESS_PY = `
@@ -289,8 +336,8 @@ _PYRIA_CONSTRUCT_HINTS = {
     "try": "Try wrapping the risky code in a 'try:' / 'except:' block!",
     "except": "Try adding an 'except:' block to catch the error!",
     "with": "Try using a 'with' statement!",
-    "list_comp": "Try building the list using a list comprehension like '[... for x in ...]'!",
-    "gen_exp": "Try passing the comprehension straight into the call with no square brackets, like 'sum(x for x in ...)'!",
+    "list_comp": "Try building the list in one line like '[... for x in ...]'!",
+    "gen_exp": "Try putting the 'for' loop straight inside the call with no square brackets, like 'sum(x for x in ...)'!",
     "lambda": "Try using a short 'lambda' function!",
     "str_concat": "Try using '+' to glue the strings together!",
     "aug_assign": "Try using a shortcut operator like '+=' or '-=' to update the variable!",
@@ -300,7 +347,7 @@ _PYRIA_CONSTRUCT_HINTS = {
     "in_op": "Try using the 'in' operator to check if an item is inside!",
     "math_op": "Try computing the result with a math operator (+, -, *, /, //, %) instead of typing the answer directly!",
     "fstring": "Try using an f-string like f'Hello {name}' to put variables inside your text!",
-    "self_attr": "Try storing or reading attributes on 'self' (like 'self.name')!",
+    "self_attr": "Try saving or reading values on 'self' (like 'self.name')!",
     "list": "Try creating a list using square brackets '[...]'!",
     "dict": "Try creating a dictionary using curly braces '{key: value}'!",
     "tuple": "Try creating a tuple using parentheses '(...)'!",
@@ -320,7 +367,7 @@ def _pyria_single_construct_hint(token):
     if token.startswith("call:"):
         return f"Try calling '{token[5:]}()' in your spell!"
     if token.startswith("method_call:"):
-        return f"Try calling the '.{token[12:]}()' method in your spell!"
+        return f"Try calling '.{token[12:]}()' in your spell!"
     return f"Try using '{token}' in your spell to practice this Trial's concept!"
 
 def _pyria_construct_hint(spec):
@@ -393,11 +440,13 @@ def _pyria_run_trial(payload_json, emit_stdout=None):
     required_constructs = payload.get("requiredConstructs") or []
     variants = payload.get("variants") or []
     mock_inputs = payload.get("mockInputs")
+    secret_spells = _pyria_build_secret_spells(payload.get("unlockedSpells"))
 
     ns = {
         "say": print,
         "shout": _pyria_shout,
     }
+    ns.update(secret_spells)
     if isinstance(mock_inputs, list) and len(mock_inputs) > 0:
         ns["input"] = _pyria_make_input(mock_inputs)
     buf = _PyriaStreamingBuffer(emit_stdout)
@@ -446,6 +495,7 @@ def _pyria_run_trial(payload_json, emit_stdout=None):
                     "say": print,
                     "shout": _pyria_shout,
                 }
+                variant_ns.update(secret_spells)
                 if isinstance(v_mock_inputs, list):
                     variant_ns["input"] = _pyria_make_input(v_mock_inputs)
                 variant_ns.update(copy.deepcopy(overrides_for_vars))
@@ -671,6 +721,11 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
     equipped = []
 
     by_id = {item["id"]: item for item in unlockables}
+    raw_unlocked_realms = save.get("unlockedRealmIds")
+    if not isinstance(raw_unlocked_realms, list):
+        raw_unlocked_realms = payload.get("unlockedRealmIds")
+    unlocked_realms = raw_unlocked_realms if isinstance(raw_unlocked_realms, list) else None
+    realm_names = save.get("realmNamesById") if isinstance(save.get("realmNamesById"), dict) else {}
 
     def _buy_or_use(item_id, label):
         item = by_id.get(item_id)
@@ -678,6 +733,12 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
             raise ValueError(f"Bram scratches his beard: I don't have a blueprint for '{label}'!")
         if item_id in owned:
             return item, False
+        req_realm = item.get("unlockRealmId")
+        if unlocked_realms is not None and req_realm and req_realm not in unlocked_realms:
+            realm_label = realm_names.get(req_realm, req_realm)
+            raise ValueError(
+                f"Bram taps his map: {item['name']} unlocks once you reach {realm_label}! Keep rescuing dragons to unlock it."
+            )
         cost = int(item.get("shardCost", 0))
         if shards[0] < cost:
             raise ValueError(
@@ -701,9 +762,12 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
             "explorer": ("hat-explorer", "hat_explorer"),
             "dragon_helm": ("hat-dragon-helm", "hat_dragon_helm"),
             "wizard_cap": ("hat-wizard-cap", "hat_wizard_cap"),
+            "sky_captain": ("hat-sky-captain", "hat_sky_captain"),
+            "prism_visor": ("hat-prism-visor", "hat_prism_visor"),
+            "crown_64": ("hat-crown-64", "hat_crown_64"),
         }
         if key not in mapping:
-            raise ValueError(f"Unknown hat '{hat_name}'. Try: explorer, dragon_helm, wizard_cap, or none")
+            raise ValueError(f"Unknown hat '{hat_name}'. Try: explorer, dragon_helm, wizard_cap, sky_captain, prism_visor, crown_64, or none")
         item_id, sprite_key = mapping[key]
         item, bought = _buy_or_use(item_id, hat_name)
         appearance["hat"] = sprite_key
@@ -734,7 +798,7 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
             equipped.append(f"{key} tunic")
             print(f"Switched tunic color to {key}!")
         else:
-            raise ValueError(f"Unknown tunic color '{color}'. Try: emerald, crimson, navy, amber, violet, slate")
+            raise ValueError(f"Unknown tunic color '{color}'. Try: emerald, amber, violet, slate, crimson, or navy")
 
     def equip_boots(boots_name):
         if not isinstance(boots_name, str):
@@ -745,10 +809,16 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
             equipped.append("Starter Boots")
             print("Equipped Starter Boots.")
             return
-        if key != "swift":
-            raise ValueError(f"Unknown boots '{boots_name}'. Try: swift or default")
-        item, bought = _buy_or_use("boots-swift", boots_name)
-        appearance["boots"] = "boots_swift"
+        mapping = {
+            "swift": ("boots-swift", "boots_swift"),
+            "sky": ("boots-sky", "boots_sky"),
+            "starlight": ("boots-starlight", "boots_starlight"),
+        }
+        if key not in mapping:
+            raise ValueError(f"Unknown boots '{boots_name}'. Try: swift, sky, starlight, or default")
+        item_id, sprite_key = mapping[key]
+        item, bought = _buy_or_use(item_id, boots_name)
+        appearance["boots"] = sprite_key
         equipped.append(item["name"])
         verb = "Forged and equipped" if bought else "Equipped"
         print(f"{verb} {item['name']}! Walk speed boosted! ({shards[0]} Shards left)")
@@ -765,9 +835,11 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
         mapping = {
             "oak": ("shield-oak", "shield_oak"),
             "coral": ("shield-coral", "shield_coral"),
+            "prism": ("shield-prism", "shield_prism"),
+            "aegis_64": ("shield-aegis-64", "shield_aegis_64"),
         }
         if key not in mapping:
-            raise ValueError(f"Unknown shield '{shield_name}'. Try: oak, coral, or none")
+            raise ValueError(f"Unknown shield '{shield_name}'. Try: oak, coral, prism, aegis_64, or none")
         item_id, sprite_key = mapping[key]
         item, bought = _buy_or_use(item_id, shield_name)
         appearance["shield"] = sprite_key
@@ -784,32 +856,48 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
             equipped.append("Cloak removed")
             print("Removed cloak.")
             return
-        if key != "tide":
-            raise ValueError(f"Unknown cloak '{cloak_name}'. Try: tide or none")
-        item, bought = _buy_or_use("cloak-tide", cloak_name)
-        appearance["cloak"] = "cloak_tide"
+        mapping = {
+            "tide": ("cloak-tide", "cloak_tide"),
+            "ember": ("cloak-caldera", "cloak_ember"),
+            "starlight": ("cloak-citadel", "cloak_starlight"),
+        }
+        if key not in mapping:
+            raise ValueError(f"Unknown cloak '{cloak_name}'. Try: tide, ember, starlight, or none")
+        item_id, sprite_key = mapping[key]
+        item, bought = _buy_or_use(item_id, cloak_name)
+        appearance["cloak"] = sprite_key
         equipped.append(item["name"])
         verb = "Wove and equipped" if bought else "Equipped"
         print(f"{verb} {item['name']}! ({shards[0]} Shards left)")
 
     def add_charisma(amount=1):
-        if not isinstance(amount, int) or amount < 1:
+        if not isinstance(amount, int) or isinstance(amount, bool) or amount < 1:
             raise ValueError("add_charisma() needs a positive whole number, like add_charisma(1)")
-        item, bought = _buy_or_use("stat-charisma-1", "charisma")
+        if amount == 2 and "stat-charisma-2" in by_id:
+            item, bought = _buy_or_use("stat-charisma-2", "charisma")
+            aura_key = "aura_prism"
+        else:
+            item, bought = _buy_or_use("stat-charisma-1", "charisma")
+            aura_key = "aura_charisma_1"
         if bought:
             stats["charisma"] = int(stats.get("charisma", 0)) + amount
-        appearance["aura"] = "aura_charisma_1"
+        appearance["aura"] = aura_key
         equipped.append(item["name"])
         verb = "Unlocked" if bought else "Activated"
         print(f"{verb} {item['name']}! Charisma is now {stats['charisma']}. ({shards[0]} Shards left)")
 
     def add_courage(amount=1):
-        if not isinstance(amount, int) or amount < 1:
+        if not isinstance(amount, int) or isinstance(amount, bool) or amount < 1:
             raise ValueError("add_courage() needs a positive whole number, like add_courage(1)")
-        item, bought = _buy_or_use("stat-courage-1", "courage")
+        if amount == 2 and "stat-courage-2" in by_id:
+            item, bought = _buy_or_use("stat-courage-2", "courage")
+            aura_key = "aura_crown_64"
+        else:
+            item, bought = _buy_or_use("stat-courage-1", "courage")
+            aura_key = "aura_courage_1"
         if bought:
             stats["courage"] = int(stats.get("courage", 0)) + amount
-        appearance["aura"] = "aura_courage_1"
+        appearance["aura"] = aura_key
         equipped.append(item["name"])
         verb = "Unlocked" if bought else "Activated"
         print(f"{verb} {item['name']}! Courage is now {stats['courage']}. ({shards[0]} Shards left)")
@@ -823,10 +911,16 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
             equipped.append("Pip scarf removed")
             print("Took off Pip's scarf.")
             return
-        if key != "ember":
-            raise ValueError(f"Unknown Pip scarf '{scarf_name}'. Try: ember or none")
-        item, bought = _buy_or_use("pip-scarf-ember", scarf_name)
-        appearance["pipScarf"] = "pip_scarf_ember"
+        mapping = {
+            "ember": ("pip-scarf-ember", "pip_scarf_ember"),
+            "sky": ("pip-scarf-sky", "pip_scarf_sky"),
+            "royal": ("pip-scarf-crown", "pip_scarf_royal"),
+        }
+        if key not in mapping:
+            raise ValueError(f"Unknown Pip scarf '{scarf_name}'. Try: ember, sky, royal, or none")
+        item_id, sprite_key = mapping[key]
+        item, bought = _buy_or_use(item_id, scarf_name)
+        appearance["pipScarf"] = sprite_key
         equipped.append(item["name"])
         verb = "Stitched and equipped" if bought else "Equipped"
         print(f"{verb} {item['name']}! Pip chirps happily! ({shards[0]} Shards left)")
@@ -870,7 +964,7 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
             pwr = getattr(item_or_name, "power", power)
             elem = getattr(item_or_name, "element", None)
         else:
-            raise TypeError('forge_custom() needs an item name (like forge_custom("Flame Blade", 5)) or an object with a .name attribute!')
+            raise TypeError('forge_custom() needs an item name (like forge_custom("Flame Blade", 5)) or an object with .name!')
         if not name or len(name) > 40:
             raise ValueError("Custom item name must be between 1 and 40 characters!")
         if not isinstance(pwr, int) or isinstance(pwr, bool) or pwr < 1:
@@ -910,6 +1004,7 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
         "brew_potion": brew_potion,
         "forge_custom": forge_custom,
     }
+    ns.update(_pyria_build_secret_spells(save.get("unlockedSpells")))
     buf = _PyriaStreamingBuffer(emit_stdout)
     err_buf = io.StringIO()
     try:

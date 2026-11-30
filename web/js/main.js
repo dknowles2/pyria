@@ -28,19 +28,26 @@ import {
 } from './api.js?v=20261128a';
 import { audio } from './audio.js?v=20261127zb';
 import { music, resolveRegionTheme } from './music.js?v=20261127j';
-import { pyRunner } from './pyRunner.js?v=20261127j';
-import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261127i';
-import { SpriteManager } from './sprites.js?v=20261128b';
-import { WorldEngine } from './world.js?v=20261128b';
-import { ModalManager, attachCodeEditorKeys, attachCodeGutter } from './modals.js?v=20261127x';
-import { playCutscene, isCutsceneActive, STORY_CUTSCENES } from './cutscene.js?v=20261128b';
+import { pyRunner } from './pyRunner.js?v=20261130a';
+import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261130a';
+import { SpriteManager } from './sprites.js?v=20261130a';
+import { WorldEngine } from './world.js?v=20261130a';
+import {
+  HERO_FORGE_QUICK_KEYS,
+  ModalManager,
+  attachCodeEditorKeys,
+  attachCodeGutter,
+  resolveBonusKitEquip,
+   wireQuickKeysBar,
+} from './modals.js?v=20261130a';
+import { playCutscene, isCutsceneActive, STORY_CUTSCENES } from './cutscene.js?v=20261130a';
 import { AppRouter } from './router.js?v=20261127l';
 import {
   DEFAULT_FAMILIARITY_ID,
   PYTHON_FAMILIARITY_LEVELS,
   buildPreferencesForFamiliarity,
   getFamiliarityOption,
-} from './onboarding.js?v=20261127r';
+} from './onboarding.js?v=20261130a';
 import {
   describeSkillRuneNeed,
   getCoreTrials,
@@ -473,9 +480,15 @@ function getSolvedTrialsSet(save) {
 function getSecretsStats(save) {
   const solved = getSolvedTrialsSet(save);
   let solvedBonusCount = 0;
-  for (const r of state.era?.realms || []) {
-    for (const t of r.trials || []) {
-      if (t.isBonus && solved.has(t.id)) solvedBonusCount += 1;
+  const seenBonusIds = new Set();
+  for (const era of getAllLoadedEras()) {
+    for (const r of era.realms || []) {
+      for (const t of r.trials || []) {
+        if (t.isBonus && solved.has(t.id) && !seenBonusIds.has(t.id)) {
+          seenBonusIds.add(t.id);
+          solvedBonusCount += 1;
+        }
+      }
     }
   }
   const foundEggsCount = Array.isArray(save?.foundEasterEggs) ? save.foundEasterEggs.length : 0;
@@ -485,6 +498,101 @@ function getSecretsStats(save) {
     totalSecrets: solvedBonusCount + foundEggsCount,
     bonusHints: solvedBonusCount + Math.floor(foundEggsCount / 2),
   };
+}
+
+function getOrderedAllRealms() {
+  const out = [];
+  for (const era of getAllLoadedEras()) {
+    for (const r of era.realms || []) {
+      out.push({ era, realm: r });
+    }
+  }
+  return out;
+}
+
+function computeWorkshopRealmProgression(save) {
+  const ordered = getOrderedAllRealms();
+  const realmNamesById = {};
+  ordered.forEach(({ realm }) => {
+    if (realm?.id) realmNamesById[realm.id] = realm.name || realm.id;
+  });
+  if (ordered.length === 0) {
+    return { unlockedRealmIds: ['realm-01-meadow'], realmNamesById };
+  }
+  const solved = getSolvedTrialsSet(save);
+  const rescued = new Set(save?.rescuedDragons || []);
+  let maxIdx = 0;
+  ordered.forEach(({ realm }, idx) => {
+    if (!realm?.id) return;
+    if (save?.realmId === realm.id || save?.position?.realmId === realm.id) {
+      maxIdx = Math.max(maxIdx, idx);
+    }
+    if ((realm.trials || []).some((t) => solved.has(t.id))) {
+      maxIdx = Math.max(maxIdx, idx);
+    }
+    if (realm.dragon?.id && rescued.has(realm.dragon.id)) {
+      maxIdx = Math.max(maxIdx, Math.min(ordered.length - 1, idx + 1));
+    }
+  });
+  const unlockedRealmIds = ordered.slice(0, maxIdx + 1).map(({ realm }) => realm.id);
+  return { unlockedRealmIds, realmNamesById };
+}
+
+function computeHallOfFameStats(save) {
+  const ordered = getOrderedAllRealms();
+  const solved = getSolvedTrialsSet(save);
+  const rescued = new Set(save?.rescuedDragons || []);
+  const restoredBits = new Set();
+  let rescuedDragonsCount = 0;
+  let solvedCoreTrials = 0;
+  let totalCoreTrials = 0;
+
+  for (const { realm } of ordered) {
+    if (realm?.dragon?.id && rescued.has(realm.dragon.id)) {
+      rescuedDragonsCount += 1;
+      for (const b of realm.bitsRestored || []) {
+        if (Number.isFinite(b)) restoredBits.add(b);
+      }
+    }
+    const core = getCoreTrials(realm);
+    totalCoreTrials += core.length;
+    solvedCoreTrials += core.filter((t) => solved.has(t.id)).length;
+  }
+
+  const secrets = getSecretsStats(save);
+  return {
+    totalDragons: ordered.length || 44,
+    rescuedDragonsCount: Math.max(rescuedDragonsCount, rescued.size),
+    restoredBitsCount: restoredBits.size,
+    solvedCoreTrials,
+    totalCoreTrials,
+    ...secrets,
+  };
+}
+
+let actBannerHideTimer = null;
+let actBannerClearTimer = null;
+
+function showActOrStoryBanner({ kicker = '', title = '', subtitle = '', durationMs = 3000 }) {
+  const el = $('#act-banner');
+  if (!el || (!title && !subtitle)) return;
+  if (actBannerHideTimer) clearTimeout(actBannerHideTimer);
+  if (actBannerClearTimer) clearTimeout(actBannerClearTimer);
+  el.innerHTML = `
+    ${kicker ? `<div class="act-banner-kicker">${escapeHtml(kicker)}</div>` : ''}
+    ${title ? `<div class="act-banner-title">${escapeHtml(title)}</div>` : ''}
+    ${subtitle ? `<div class="act-banner-sub">${escapeHtml(subtitle)}</div>` : ''}
+  `;
+  el.classList.remove('hidden');
+  requestAnimationFrame(() => {
+    el.classList.add('visible');
+  });
+  actBannerHideTimer = setTimeout(() => {
+    el.classList.remove('visible');
+    actBannerClearTimer = setTimeout(() => {
+      el.classList.add('hidden');
+    }, 360);
+  }, durationMs);
 }
 
 function getBonusLockInfo(entity, save, realm) {
@@ -561,6 +669,18 @@ function updateInteractPrompt(entity) {
     if (touchLabel) touchLabel.textContent = 'Locked';
     prompt.classList.remove('hidden');
     return;
+  }
+  if (entity.type === 'portal') {
+    const rescued = new Set(state.activeSave?.rescuedDragons || []);
+    const isForward =
+      entity.refId === 'victory-64bit' ||
+      (!String(entity.id || '').startsWith('portal-back-') && Boolean(entity.requiredTrialId));
+    if (isForward && state.activeRealm?.dragon?.id && !rescued.has(state.activeRealm.dragon.id)) {
+      label.textContent = `🔒 ${entity.label} (Rescue ${state.activeRealm.dragon.name} first)`;
+      if (touchLabel) touchLabel.textContent = 'Locked';
+      prompt.classList.remove('hidden');
+      return;
+    }
   }
   let verb = 'Inspect';
   let shortLabel = 'Act';
@@ -743,7 +863,11 @@ function updateHud() {
   } else if (realmDragon && !rescued.has(realmDragon.id)) {
     tip = `All ${totalInRealm} Trials solved! Head to ${realmDragon.name}'s Logic Vault (red dot on minimap) to rescue ${realmDragon.name}!`;
   } else if (realmDragon && rescued.has(realmDragon.id)) {
-    tip = `${realmDragon.name} is free! Step into the glowing Portal or visit Bram's Workshop to spend your Byte Shards!`;
+    if (state.activeRealm?.id === 'realm-64-04-sanctum') {
+      tip = `${realmDragon.name} is free and all 64 Bits shine! Step into the glowing 64-Bit Victory Portal to enter the Hall of Fame!`;
+    } else {
+      tip = `${realmDragon.name} is free! Step into the glowing Portal or visit Bram's Workshop to spend your Byte Shards!`;
+    }
   }
   $('#hud-objective').textContent = tip;
 
@@ -1677,6 +1801,86 @@ async function loadRealm(realmId, spawnOverride = null) {
     document.title = `${state.activeSave.heroName} · ${realm.name} — Pyria`;
   }
   showToast(`Entered ${realm.name} (${VISUAL_ERA_LABELS[visualEra]})!`);
+  maybeSurfaceRealmActAndIntro(state.era, realm);
+}
+
+function maybeSurfaceRealmActAndIntro(era, realm) {
+  if (!realm || !state.activeSave) return;
+  const save = state.activeSave;
+  if (!Array.isArray(save.seenCutscenes)) save.seenCutscenes = [];
+
+  const acts = Array.isArray(era?.acts) ? era.acts : [];
+  if (acts.length > 0) {
+    const act = acts.find(
+      (a) =>
+        a &&
+        (a.id === realm.actId ||
+          (Array.isArray(a.realmNumbers) && a.realmNumbers.includes(realm.number)))
+    );
+    const isFirstInAct =
+      Boolean(act) &&
+      (act.realmNumbers?.[0] === realm.number ||
+        (era.realms || []).find((r) => r.actId === act.id)?.id === realm.id);
+    if (act && isFirstInAct) {
+      const actKey = `act:${act.id}`;
+      const firstActVisit = !save.seenCutscenes.includes(actKey);
+      if (firstActVisit) {
+        save.seenCutscenes.push(actKey);
+      }
+      showActOrStoryBanner({
+        kicker: `✨ ${era.name} · Act ${act.number} of ${acts.length}`,
+        title: act.name,
+        subtitle: firstActVisit && realm.storyIntro ? `${act.theme} ${realm.storyIntro}` : act.theme,
+        durationMs: 3000,
+      });
+      return;
+    }
+  }
+
+  const introKey = `intro:${realm.id}`;
+  if (realm.storyIntro && !save.seenCutscenes.includes(introKey) && realm.id !== 'realm-01-meadow') {
+    save.seenCutscenes.push(introKey);
+    showActOrStoryBanner({
+      kicker: `📖 ${realm.name}`,
+      title: realm.dragon?.name ? `Guardian: ${realm.dragon.name}` : realm.name,
+      subtitle: realm.storyIntro,
+      durationMs: 3000,
+    });
+  }
+}
+
+async function openVictoryHallOfFame() {
+  const save = state.activeSave;
+  if (!save || !state.modals) return;
+  const stats = computeHallOfFameStats(save);
+  state.modals.openVictoryHallOfFameModal({
+    save,
+    stats,
+    cutscenes: Object.values(STORY_CUTSCENES),
+    eras: getAllLoadedEras(),
+    onReplayCutscene: async (csId) => {
+      await runStoryCutsceneById(csId, { markSeen: false });
+      await openVictoryHallOfFame();
+    },
+    onOpenWorkshop: () => openWorkshop(),
+    onTravelRealm: async (targetRealmId) => {
+      await loadRealm(targetRealmId, null);
+      await persistSave();
+    },
+  });
+}
+
+async function triggerVictoryFinale() {
+  const save = state.activeSave;
+  if (!save) return;
+  audio.playDragonRescue();
+  if (!Array.isArray(save.seenCutscenes)) save.seenCutscenes = [];
+  if (!save.seenCutscenes.includes('victory-64bit')) {
+    save.seenCutscenes.push('victory-64bit');
+    await persistSave();
+  }
+  await runStoryCutsceneById('victory-64bit', { markSeen: false });
+  await openVictoryHallOfFame();
 }
 
 const RETIRED_REALMS = {
@@ -1713,6 +1917,14 @@ async function enterOverworld(save) {
   // Play the Opening Story Cutscene once for new heroes entering Whispering Meadow
   if (targetRealm === 'realm-01-meadow' && !(save.seenCutscenes || []).includes('opening')) {
     await runStoryCutsceneById('opening', { markSeen: true });
+    if (state.activeRealm?.storyIntro) {
+      showActOrStoryBanner({
+        kicker: `📖 ${state.activeRealm.name}`,
+        title: `Guardian: ${state.activeRealm.dragon?.name || 'Spark'}`,
+        subtitle: state.activeRealm.storyIntro,
+        durationMs: 3200,
+      });
+    }
   }
 }
 
@@ -1748,18 +1960,27 @@ async function handleEntityInteractInner(entity) {
       const nextTrial = realmTrials.find((t) => !completed.has(t.id));
       const dragon = realm?.dragon;
       const dragonFree = Boolean(dragon && rescued.has(dragon.id));
+      const isSanctumFinale = realm?.id === 'realm-64-04-sanctum';
       let msg = realm?.storyIntro || npc.personality;
-      if (dragonFree) {
+      let extraAction = null;
+      if (dragonFree && isSanctumFinale) {
+        msg = `All 64 Bits are restored, ${save.heroName}! ${dragon.name} is free and Lord Null's Glitch Storm is gone for good! Step into the glowing 64-Bit Victory Portal (or celebrate right here) to enter the Grand Code-Tamer Hall of Fame!`;
+        extraAction = {
+          label: '🏆 Enter 64-Bit Victory & Hall of Fame',
+          onClick: () => triggerVictoryFinale(),
+        };
+      } else if (dragonFree) {
         const freedBits = bitLabel(realm);
         msg = freedBits
-          ? `Wonderful work, ${save.heroName}! ${dragon.name} is free and ${freedBits} is restored! Step through the glowing exit Portal to continue your quest through Pyria!`
-          : `Wonderful work, ${save.heroName}! ${dragon.name} is free! Step through the glowing exit Portal to continue your quest through Pyria!`;
+          ? `Wonderful work, ${save.heroName}! ${dragon.name} is free and ${freedBits} is restored! ${realm?.storyOutro || ''} Step through the glowing exit Portal to continue your quest through Pyria!`
+          : `Wonderful work, ${save.heroName}! ${dragon.name} is free! ${realm?.storyOutro || ''} Step through the glowing exit Portal to continue your quest through Pyria!`;
       } else if (solvedCount > 0 && nextTrial) {
-        msg = `You've conquered ${solvedCount} of ${realmTrials.length} Trials in ${realm?.name}, ${save.heroName}! Follow the gold ! marker on your minimap to find "${nextTrial.title}".`;
+        const introPrefix = realm?.storyIntro ? `${realm.storyIntro} ` : '';
+        msg = `${introPrefix}You have conquered ${solvedCount} of ${realmTrials.length} Trials in ${realm?.name}, ${save.heroName}! Follow the gold ! marker on your minimap to find "${nextTrial.title}".`;
       } else if (solvedCount >= realmTrials.length && realmTrials.length > 0 && dragon) {
         msg = `All ${realmTrials.length} Trials are solved, ${save.heroName}! Head to ${dragon.name}'s Logic Vault (the glowing red dot on your minimap) to rescue ${dragon.name}!`;
       }
-      state.modals.openNpcDialogue({ npc, spriteKey: entity.spriteKey, message: msg, eraKey });
+      state.modals.openNpcDialogue({ npc, spriteKey: entity.spriteKey, message: msg, eraKey, extraAction });
     } else if (entity.refId === 'bram') {
       const charismaLine =
         save.stats?.charisma > 0
@@ -1913,8 +2134,21 @@ async function handleEntityInteractInner(entity) {
       unlockNote,
       bonusHints: secretsStats.bonusHints,
       onEquipKitReward: async (kit) => {
-        if (kit?.equipLayer && kit?.equipKey) {
-          save.appearance[kit.equipLayer] = kit.equipKey;
+        const resolved = resolveBonusKitEquip(kit);
+        if (resolved?.slot && resolved?.value) {
+          save.appearance[resolved.slot] = resolved.value;
+          if (resolved.relicLabel) {
+            if (!save.stats || typeof save.stats !== 'object') {
+              save.stats = { charisma: 0, courage: 0, arrows: 0, potions: 0, customItems: [] };
+            }
+            if (!Array.isArray(save.stats.customItems)) save.stats.customItems = [];
+            if (
+              save.stats.customItems.length < 20 &&
+              !save.stats.customItems.includes(resolved.relicLabel)
+            ) {
+              save.stats.customItems.push(resolved.relicLabel);
+            }
+          }
           state.world.setSave(save);
           updateHud();
           showToast(`✨ Equipped ${kit.name}!`);
@@ -1982,27 +2216,29 @@ async function handleEntityInteractInner(entity) {
     const realm = state.activeRealm;
     const alreadyRescued = rescued.has(entity.refId);
     const postBossBeats = realm?.cutscenes?.postBoss;
+    const bits = bitLabel(realm);
+    const dragonName = realm?.dragon?.name || 'the Dragon';
+    const dragonTitle = realm?.dragon?.title || 'Dragon Guardian';
+    const upgradeNote = realm?.miniVisualUpgrade || 'Portal unlocked!';
+    const isFinalRealm = realm?.id === 'realm-64-04-sanctum';
 
-    // Post-Boss Cut-Scene trigger on first rescue of a Realm's Dragon
+    // Post-Boss Cut-Scene trigger on first rescue of a Realm's Dragon, followed immediately by
+    // the Dragon Rescue Modal so dragon.rescueDialogue and realm.storyOutro are always surfaced!
     if (!alreadyRescued && Array.isArray(postBossBeats) && postBossBeats.length > 0) {
       state.world.setPaused(true);
       audio.playVaultShatter();
       audio.playDragonRescue();
-      const bits = bitLabel(realm);
-      const dragonName = realm?.dragon?.name || 'the Dragon';
-      const dragonTitle = realm?.dragon?.title || 'Dragon Guardian';
-      const upgradeNote = realm?.miniVisualUpgrade || 'Portal unlocked!';
 
       await playCutscene({
         id: `${realm.id}:postBoss`,
         title: bits ? `✨ ${bits.toUpperCase()} RESTORED` : '✨ WORLD UPGRADE RESTORED',
-        subtitle: `${dragonName} — ${dragonTitle}`,
+        subtitle: `${dragonName}: ${dragonTitle}`,
         beats: postBossBeats,
         save,
         sprites: state.sprites,
         eraKey,
         realmId: realm.id,
-        finalButtonLabel: '✨ Claim Bit & Continue!',
+        finalButtonLabel: '🐉 Hear the Dragon Guardian ▸',
       });
 
       if (!save.rescuedDragons.includes(entity.refId)) {
@@ -2013,35 +2249,32 @@ async function handleEntityInteractInner(entity) {
       if (!save.seenCutscenes.includes(postBossKey)) {
         save.seenCutscenes.push(postBossKey);
       }
-      showToast(bits
-        ? `✨ ${bits} Restored! ${dragonName} is free! ${upgradeNote}`
-        : `✨ ${dragonName} is free! ${upgradeNote}`);
-      maybeShowGuestCloudNudge(save);
       await refreshLiveContent();
       updateHud();
       await persistSave();
-      state.world.setPaused(false);
-      return;
     }
 
     state.modals.openDragonRescueModal({
-      realm,
+      realm: state.activeRealm || realm,
       spriteKey: entity.spriteKey,
       eraKey,
       alreadyRescued,
+      bitsText: bits,
+      isFinalRealm,
       onConfirm: async () => {
-        if (!alreadyRescued) {
+        if (!save.rescuedDragons.includes(entity.refId)) {
           save.rescuedDragons.push(entity.refId);
-          const bits = bitLabel(realm);
-          const dragonName = realm?.dragon?.name || 'the Dragon';
-          const upgradeNote = realm?.miniVisualUpgrade || 'Portal unlocked!';
-          showToast(bits
-            ? `✨ ${bits} Restored! ${dragonName} is free! ${upgradeNote}`
-            : `✨ ${dragonName} is free! ${upgradeNote}`);
-          maybeShowGuestCloudNudge(save);
           await refreshLiveContent();
           updateHud();
           await persistSave();
+        }
+        if (!alreadyRescued) {
+          showToast(
+            bits
+              ? `✨ ${bits} Restored! ${dragonName} is free! ${upgradeNote}`
+              : `✨ ${dragonName} is free! ${upgradeNote}`
+          );
+          maybeShowGuestCloudNudge(save);
         }
       },
     });
@@ -2056,10 +2289,10 @@ async function handleEntityInteractInner(entity) {
     }
 
     const currentRealm = state.activeRealm;
-    const targetRealm = getRealm(entity.refId);
+    const isVictoryPortal = entity.refId === 'victory-64bit';
     const isForwardPortal =
-      !String(entity.id || '').startsWith('portal-back-') &&
-      Boolean(entity.requiredTrialId);
+      isVictoryPortal ||
+      (!String(entity.id || '').startsWith('portal-back-') && Boolean(entity.requiredTrialId));
 
     if (isForwardPortal && currentRealm?.dragon?.id && !rescued.has(currentRealm.dragon.id)) {
       audio.playError();
@@ -2067,6 +2300,19 @@ async function handleEntityInteractInner(entity) {
       return;
     }
 
+    if (
+      isVictoryPortal ||
+      (isForwardPortal &&
+        currentRealm?.id === 'realm-64-04-sanctum' &&
+        currentRealm?.dragon?.id &&
+        rescued.has(currentRealm.dragon.id))
+    ) {
+      audio.playPortal();
+      await triggerVictoryFinale();
+      return;
+    }
+
+    const targetRealm = getRealm(entity.refId);
     const targetRealmId = entity.refId;
     try {
       let mapData = state.mapsCache.get(targetRealmId);
@@ -2091,6 +2337,14 @@ async function handleEntityInteractInner(entity) {
         }
       }
     } catch {
+      if (
+        currentRealm?.id === 'realm-64-04-sanctum' &&
+        currentRealm?.dragon?.id &&
+        rescued.has(currentRealm.dragon.id)
+      ) {
+        await triggerVictoryFinale();
+        return;
+      }
       audio.playDragonRescue();
       const nextRealmName = targetRealm?.name || 'the next Realm';
       state.modals.openNpcDialogue({
@@ -2115,10 +2369,13 @@ function openWorkshop() {
   const save = state.activeSave;
   if (!save) return;
   const eraKey = normalizeVisualEra(save.visualEra);
+  const { unlockedRealmIds, realmNamesById } = computeWorkshopRealmProgression(save);
   state.modals.openWorkshopModal({
     catalog: state.catalog,
     save,
     eraKey,
+    unlockedRealmIds,
+    realmNamesById,
     onSaveUpdated: async (updated) => {
       state.activeSave.appearance = updated.appearance;
       state.activeSave.stats = updated.stats;
@@ -2439,6 +2696,14 @@ function wireControls() {
   });
 
   const ccCodeEl = $('#charcreate-code');
+  const ccQuickKeysEl = $('#charcreate-quick-keys');
+  if (ccQuickKeysEl && ccCodeEl) {
+    ccQuickKeysEl.innerHTML = HERO_FORGE_QUICK_KEYS.map(
+      (k, idx) =>
+        `<button type="button" class="py-qk-btn" data-qk-idx="${idx}">${escapeHtml(k.label)}</button>`
+    ).join('');
+    wireQuickKeysBar(ccQuickKeysEl, ccCodeEl, HERO_FORGE_QUICK_KEYS);
+  }
   state.ccGutter = attachCodeGutter(
     ccCodeEl,
     $('#charcreate-code-gutter'),

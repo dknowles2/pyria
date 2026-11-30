@@ -12,7 +12,6 @@ export const PYTHON_FAMILIARITY_LEVELS = [
       'Starts in Explorer mode with guided fill-in-the-blank starter spells, friendly Pip clues, and 3 hints.',
     preferences: {
       difficulty: 'explorer',
-      showRawTracebacks: false,
       maxPipHints: 3,
     },
   },
@@ -22,10 +21,9 @@ export const PYTHON_FAMILIARITY_LEVELS = [
     label: 'Some coding or a little Python',
     description: 'Tried Scratch, another language, or a bit of Python',
     calibrationSummary:
-      'Starts in Standard mode so you write spells from scratch with friendly Pip clues and 3 hints.',
+      'Starts in Standard mode with scaffolded starter code, friendly Pip clues, and 3 hints.',
     preferences: {
       difficulty: 'standard',
-      showRawTracebacks: false,
       maxPipHints: 3,
     },
   },
@@ -35,11 +33,11 @@ export const PYTHON_FAMILIARITY_LEVELS = [
     label: 'Comfortable with Python',
     description: 'Used variables, if/else, or loops in Python',
     calibrationSummary:
-      'Starts in Challenge mode with real Python tracebacks and 2 Pip hints. Tip: try Advanced Mode above to forge your hero in Python!',
+      'Starts in Challenge mode with real Python tracebacks and 1 Pip hint. Tip: try Advanced Mode above to forge your hero in Python!',
     preferences: {
       difficulty: 'challenge',
       showRawTracebacks: true,
-      maxPipHints: 2,
+      maxPipHints: 1,
     },
   },
 ];
@@ -54,9 +52,12 @@ export function getFamiliarityOption(id) {
 
 export function buildPreferencesForFamiliarity(id) {
   const opt = getFamiliarityOption(id);
-  return {
+  const out = {
     difficulty: opt.preferences.difficulty,
-    showRawTracebacks: opt.preferences.showRawTracebacks,
     maxPipHints: opt.preferences.maxPipHints,
   };
+  if (typeof opt.preferences.showRawTracebacks === 'boolean') {
+    out.showRawTracebacks = opt.preferences.showRawTracebacks;
+  }
+  return out;
 }

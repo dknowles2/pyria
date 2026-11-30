@@ -470,7 +470,7 @@ export function buildWorkshopSuggestions(catalog, save) {
       matchText: call,
       snippet: call,
       category: 'workshop',
-      description: `${item.name} — ${costLabel}`,
+      description: `${item.name} · ${costLabel}`,
     });
 
     // Also provide argument completions inside quotes, e.g. wear_hat("ex
@@ -499,6 +499,20 @@ export function buildWorkshopSuggestions(catalog, save) {
       category: 'arg',
       fnName: 'set_tunic_color',
       description: 'Starter tunic color (free)',
+    });
+  }
+
+  for (const rawSpell of save?.unlockedSpells || []) {
+    const clean = String(rawSpell || '').trim();
+    if (!clean) continue;
+    const callText = clean.endsWith('()') ? clean : `${clean}()`;
+    const baseName = callText.slice(0, -2);
+    list.push({
+      label: callText,
+      matchText: baseName,
+      snippet: callText,
+      category: 'workshop',
+      description: 'Secret Dragon Spell (free)',
     });
   }
 
