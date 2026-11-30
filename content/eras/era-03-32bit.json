@@ -335,7 +335,7 @@
           "id": "trial-32-01-06",
           "trialType": "code",
           "title": "Raise Terracrest's Bridge (Boss)",
-          "storyPrompt": "This is the final lock before Terracrest! Three stone pillars hold up the bridge: `pillars = [(0, 0, 2), (1, 0, 5), (2, 0, 3)]`. Add up every pillar's height `z` into `total_h` to lift the bridge.",
+          "storyPrompt": "This is the final lock before Terracrest! Three stone pillars hold up the highland drawbridge. Add up every pillar's height to lift the bridge and free Terracrest.",
           "objective": "Start `total_h` at `0` and loop through `pillars` by splitting each tuple into `x`, `y`, and `z`, adding each `z` into `total_h`. After the loop, if `total_h` equals `10`, print `\"TERRACREST FREE!\"`.",
           "concepts": [
             "tuples",
@@ -759,21 +759,21 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "glitch",
-            "text": "Whoa, {heroName}, look how tall my new 3D stone pillars are! Without the right `z` heights, Terracrest's drawbridge stays down forever!"
+            "text": "Look how tall my new 3D stone pillars are, {heroName}! Without the right pillar heights, Terracrest's drawbridge stays down forever!"
           },
           {
             "speaker": "Terracrest",
             "spriteKey": "pebble",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "Null forgot that 3D tuples keep every `(x, y, z)` spot locked in order! Add up the pillar heights, {heroName}, and lift the bridge!"
+            "text": "My stone steps were built to last, {heroName}! Stand steady on the high ground and break Null's lock!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Chirp! Three numbers per pillar, and we only need `z`! Let's stack those heights and free Terracrest!"
+            "text": "Chirp! Three pillars between us and Terracrest! Let's lift that bridge together!"
           }
         ],
         "postBoss": [
@@ -1044,7 +1044,7 @@
           ],
           "introChoice": {
             "title": "Starting enumerate() at 1",
-            "prompt": "Normally `enumerate(items)` starts counting at `0`. Passing `start=1` inside `enumerate(items, start=1)` tells Python to start numbering at `1` instead!",
+            "prompt": "Normally `enumerate(items)` starts counting at `0`. Writing `start=1` inside `enumerate(items, start=1)` tells Python to start numbering at `1` instead!",
             "question": "What does the first line of this loop print?",
             "codeSnippet": "steps = [\"stone\", \"moss\"]\nfor pos, name in enumerate(steps, start=1):\n    print(pos, name)",
             "choices": [
@@ -1573,21 +1573,21 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "glitch",
-            "text": "Panting yet, {heroName}? I scrambled the ridge stairs so you cannot track the total climb AND the highest step at once!"
+            "text": "Panting yet, {heroName}? I scrambled the ridge stairs so you cannot track the full climb and the highest step at the same time!"
           },
           {
             "speaker": "Tally",
             "spriteKey": "bramble",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "Do not let him rush you, {heroName}! `enumerate` gives you the step number and the height together on every single turn."
+            "text": "Do not let him rush you, {heroName}! Take the ridge one step at a time and you will spot the top!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Chirp! My wings are tired anyway, so let's let Python do the counting and unlock Tally's vault!"
+            "text": "Chirp! My wings are tired from climbing anyway, so let's let Python do the counting and free Tally!"
           }
         ],
         "postBoss": [
@@ -1856,7 +1856,7 @@
           "trialType": "code",
           "title": "Build 2D Grid Coordinates",
           "storyPrompt": "Anvilwing needs a tiny 2-by-2 map of `(x, y)` grid spots! Use two `for` parts inside one list builder to pair every `x` in `range(2)` with every `y` in `range(2)`.",
-          "objective": "Create the variable `coords` with a one-line list builder holding every 2-number tuple of `x` across `0` and `1` and `y` across `0` and `1` using `range`, then print the length of `coords`.",
+          "objective": "Create the variable `coords` with a one-line list builder that makes every 2-number tuple of `x` and `y`, where each one goes through `range` of `2`. Print how many pairs are in `coords`.",
           "concepts": [
             "list_comprehensions",
             "tuples"
@@ -2035,7 +2035,7 @@
           "id": "trial-32-02-06",
           "trialType": "code",
           "title": "Ignite Anvilwing's Sky-Forge (Boss)",
-          "storyPrompt": "This is the final lock before Anvilwing! Given `bars = [10, 25, 40, 15]`, keep only bars that are at least `20` and double each one in a single list builder.",
+          "storyPrompt": "This is the final lock before Anvilwing! Cold scrap bars are mixed in with hot metal bars on the forge floor. Keep only the hot bars and double their heat to fire up the sky-forge!",
           "objective": "Using `bars`, build `forged` with a one-line list builder that doubles every bar that is at least `20`. If the `sum` of `forged` equals `130`, print `\"ANVILWING FREE!\"`.",
           "concepts": [
             "list_comprehensions"
@@ -2456,21 +2456,21 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "glitch",
-            "text": "Bahahaha! I mixed cold scrap iron into Anvilwing's forge! Sorting and heating it will take you all afternoon, {heroName}!"
+            "text": "Ha! I dumped cold scrap iron right into Anvilwing's furnace! Sorting this mess will take you all afternoon, {heroName}!"
           },
           {
             "speaker": "Anvilwing",
             "spriteKey": "emberwing",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "All afternoon? Hardly! A one-line list builder can filter out cold bars and double the hot ones in a single strike!"
+            "text": "All afternoon? Hardly! A true smith clears scrap and fires the forge in one clean strike!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Chirp! Bram would love this place! Ready to light the big forge in one line, {heroName}?"
+            "text": "Chirp! Bram would love this place! Ready to light the big sky-forge, {heroName}?"
           }
         ],
         "postBoss": [
@@ -2479,14 +2479,14 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "shatter",
-            "text": "Yowch, hot sparks on my cape! I am ducking down into Prism Caverns where everything looks the same!"
+            "text": "Ow, hot sparks on my cape! I am ducking down into Prism Caverns where every tunnel looks the same!"
           },
           {
             "speaker": "Anvilwing",
             "spriteKey": "emberwing",
             "side": "right",
             "vfx": "bit_restore",
-            "text": "Now THAT is clean forging, {heroName}! Bits 21 and 22 have fired every sky furnace back up!"
+            "text": "Now that is clean forging, {heroName}! Bits 21 and 22 have fired every sky furnace back up!"
           },
           {
             "speaker": "Pip",
@@ -2695,11 +2695,11 @@
           "shardReward": 60,
           "unlockId": null,
           "starterCode": {
-            "explorer": "a = {\"cyan\", \"gold\"}\nb = {\"gold\", \"ruby\"}\nall_gems = a | ???\nprint(len(all_gems))\n",
-            "standard": "a = {\"cyan\", \"gold\"}\nb = {\"gold\", \"ruby\"}\n",
-            "challenge": "a = {\"cyan\", \"gold\"}\nb = {\"gold\", \"ruby\"}\n"
+            "explorer": "pouch_a = [\"cyan\", \"gold\"]\npouch_b = [\"gold\", \"ruby\"]\na = set(pouch_a)\nb = set(pouch_b)\nall_gems = a ??? b\nprint(len(all_gems))\n",
+            "standard": "pouch_a = [\"cyan\", \"gold\"]\npouch_b = [\"gold\", \"ruby\"]\na = set(pouch_a)\nb = set(pouch_b)\n",
+            "challenge": "pouch_a = [\"cyan\", \"gold\"]\npouch_b = [\"gold\", \"ruby\"]\na = set(pouch_a)\nb = set(pouch_b)\n"
           },
-          "referenceSolution": "a = {\"cyan\", \"gold\"}\nb = {\"gold\", \"ruby\"}\nall_gems = a | b\nprint(len(all_gems))\n",
+          "referenceSolution": "pouch_a = [\"cyan\", \"gold\"]\npouch_b = [\"gold\", \"ruby\"]\na = set(pouch_a)\nb = set(pouch_b)\nall_gems = a | b\nprint(len(all_gems))\n",
           "testCode": "assert all_gems == {'cyan', 'gold', 'ruby'}\nassert OUTPUT.strip() == '3', f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip pours both pouches together: 'The `|` symbol combines two sets, and a gem in both still appears only once.'",
@@ -2740,7 +2740,36 @@
               }
             ],
             "correctChoiceId": "b"
-          }
+          },
+          "variants": [
+            {
+              "overrides": {
+                "pouch_a": [
+                  "opal"
+                ],
+                "pouch_b": [
+                  "opal",
+                  "jade",
+                  "amber",
+                  "ruby"
+                ]
+              },
+              "expectOutput": "4",
+              "testCode": "assert all_gems == {'opal', 'jade', 'amber', 'ruby'}"
+            },
+            {
+              "overrides": {
+                "pouch_a": [
+                  "ruby"
+                ],
+                "pouch_b": [
+                  "ruby"
+                ]
+              },
+              "expectOutput": "1",
+              "testCode": "assert all_gems == {'ruby'}"
+            }
+          ]
         },
         {
           "id": "trial-32-03-04",
@@ -2754,11 +2783,11 @@
           "shardReward": 160,
           "unlockId": null,
           "starterCode": {
-            "explorer": "a = {\"cyan\", \"gold\", \"ruby\"}\nb = {\"gold\", \"ruby\", \"jade\"}\ncommon = a ??? b\nprint(len(common))\n",
-            "standard": "a = {\"cyan\", \"gold\", \"ruby\"}\nb = {\"gold\", \"ruby\", \"jade\"}\n",
-            "challenge": "a = {\"cyan\", \"gold\", \"ruby\"}\nb = {\"gold\", \"ruby\", \"jade\"}\n"
+            "explorer": "pouch_a = [\"cyan\", \"gold\", \"ruby\"]\npouch_b = [\"gold\", \"ruby\", \"jade\"]\na = set(pouch_a)\nb = set(pouch_b)\ncommon = a ??? b\nprint(len(common))\n",
+            "standard": "pouch_a = [\"cyan\", \"gold\", \"ruby\"]\npouch_b = [\"gold\", \"ruby\", \"jade\"]\na = set(pouch_a)\nb = set(pouch_b)\n",
+            "challenge": "pouch_a = [\"cyan\", \"gold\", \"ruby\"]\npouch_b = [\"gold\", \"ruby\", \"jade\"]\na = set(pouch_a)\nb = set(pouch_b)\n"
           },
-          "referenceSolution": "a = {\"cyan\", \"gold\", \"ruby\"}\nb = {\"gold\", \"ruby\", \"jade\"}\ncommon = a & b\nprint(len(common))\n",
+          "referenceSolution": "pouch_a = [\"cyan\", \"gold\", \"ruby\"]\npouch_b = [\"gold\", \"ruby\", \"jade\"]\na = set(pouch_a)\nb = set(pouch_b)\ncommon = a & b\nprint(len(common))\n",
           "testCode": "assert common == {\"gold\", \"ruby\"} and OUTPUT.strip() == \"2\"",
           "hints": {
             "tier1_nudge": "Pip compares the two pouches: 'The `&` symbol keeps only the items that show up in both sets.'",
@@ -2798,7 +2827,35 @@
               }
             ],
             "correctChoiceId": "c"
-          }
+          },
+          "variants": [
+            {
+              "overrides": {
+                "pouch_a": [
+                  "opal",
+                  "jade",
+                  "amber"
+                ],
+                "pouch_b": [
+                  "opal"
+                ]
+              },
+              "expectOutput": "1",
+              "testCode": "assert common == {'opal'}"
+            },
+            {
+              "overrides": {
+                "pouch_a": [
+                  "cyan"
+                ],
+                "pouch_b": [
+                  "ruby"
+                ]
+              },
+              "expectOutput": "0",
+              "testCode": "assert common == set()"
+            }
+          ]
         },
         {
           "id": "trial-32-03-04c",
@@ -2877,7 +2934,7 @@
           "id": "trial-32-03-07",
           "trialType": "code",
           "title": "Light Lumina's Crystal Lenses (Boss)",
-          "storyPrompt": "Two crystal lenses must line up to free Lumina! Use `&` to find the colors both lenses share and `|` to find every unique color across the pair.",
+          "storyPrompt": "Two crystal lenses must line up to free Lumina! Count the colors both lenses share, then count every unique color across the pair.",
           "objective": "Using `left` and `right`, store their shared colors as a set in `both` and all unique colors across both lists as a set in `all_colors`. Print the count of `both`, then print the count of `all_colors`.",
           "concepts": [
             "sets"
@@ -3289,14 +3346,14 @@
             "spriteKey": "glacier",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "Duplicates never fool a Python `set`, {heroName}! Line up what both lenses share and what they hold together!"
+            "text": "Fake copies cannot fool a keen eye, {heroName}! Line up the two crystal lenses and let the true colors shine!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Chirp! Use `&` for shared colors and `|` for all of them! Let's shine a giant rainbow right in Null's face!"
+            "text": "Chirp! Let's bounce a giant rainbow beam right off Null's helmet and rescue Lumina!"
           }
         ],
         "postBoss": [
@@ -3425,7 +3482,7 @@
           "id": "trial-32-05-03",
           "trialType": "code",
           "title": "Read a Nested Boss Name",
-          "storyPrompt": "Check who guards the north wing inside the nested `atlas` dictionary using `atlas[\"north\"][\"boss\"]`!",
+          "storyPrompt": "Check who guards the north wing inside Chronis's nested room map!",
           "objective": "Create the variable `guardian` storing the `\"boss\"` value inside the `\"north\"` room of `atlas`, then print `guardian`.",
           "concepts": [
             "dictionaries_nested"
@@ -3470,7 +3527,7 @@
           "id": "trial-32-03-04b",
           "trialType": "code",
           "title": "Combine Two Vault Counts",
-          "storyPrompt": "Chronis needs the combined gem count from both the `\"east\"` and `\"west\"` chambers in `vault`! Read `vault[\"east\"][\"gems\"]` and `vault[\"west\"][\"gems\"]` and add them together.",
+          "storyPrompt": "Chronis wants one combined gem count for two chambers in the archive vault! Read each chamber's gem count from the nested map and add them together.",
           "objective": "Using `vault`, create the variable `count` storing the sum of the `\"gems\"` in `\"east\"` and the `\"gems\"` in `\"west\"`, then print `count`.",
           "concepts": [
             "dictionaries_nested"
@@ -3519,7 +3576,7 @@
           "id": "trial-32-03-05",
           "trialType": "code",
           "title": "Compare Two Archive Rooms",
-          "storyPrompt": "Chronis wants to know whether the `\"vault\"` or the `\"hall\"` holds more gems in `rooms`! Compare `rooms[\"vault\"][\"gems\"]` against `rooms[\"hall\"][\"gems\"]` with `if` and `else`.",
+          "storyPrompt": "Chronis wants to know which of two archive rooms holds the bigger gem stash! Compare their inner gem counts and save the winning room's name.",
           "objective": "If the `\"gems\"` count in `\"vault\"` of `rooms` is greater than the `\"gems\"` count in `\"hall\"`, store `\"vault\"` in `richest`; otherwise, store `\"hall\"` in `richest`. Then print `richest`.",
           "concepts": [
             "dictionaries_nested",
@@ -3537,7 +3594,7 @@
           "testCode": "assert richest == 'vault', f'Expected vault, got {richest!r}'\nassert OUTPUT.strip() == 'vault', f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip weighs both rooms: 'Compare the two nested gem counts with `>`. Save the winning room name in `richest`, then print it.'",
-            "tier2_pattern": "if <dict>[\"vault\"][\"<key>\"] > <dict>[\"hall\"][\"<key>\"]:\n    richest = \"vault\"\nelse:\n    richest = \"hall\"\nprint(richest)",
+            "tier2_pattern": "if <dict>[\"<room_a>\"][\"<key>\"] > <dict>[\"<room_b>\"][\"<key>\"]:\n    richest = \"<room_a>\"\nelse:\n    richest = \"<room_b>\"\nprint(richest)",
             "tier3_walkthrough": "Write:\nif rooms[\"vault\"][\"gems\"] > rooms[\"hall\"][\"gems\"]:\n    richest = \"vault\"\nelse:\n    richest = \"hall\"\nprint(richest)"
           },
           "difficultyOverride": null,
@@ -3636,8 +3693,8 @@
           "id": "trial-32-03-06",
           "trialType": "code",
           "title": "Map Every Chamber in the Archives (Chronis Boss)",
-          "storyPrompt": "This is the final lock before Chronis! Each room in `chambers` holds an inner dictionary with a `\"gems\"` count. Use a one-line list builder `[...]` over `chambers.values()` inside `sum(...)` to add up every chamber's gems and open the archive vault!",
-          "objective": "Using `chambers`, store the sum of a one-line list builder over the inner dictionaries of `chambers` that grabs each `\"gems\"` count in `total`. If `total` equals `100`, print `\"CHRONIS FREE!\"`.",
+          "storyPrompt": "This is the final lock before Chronis! Each chamber in the Crystal Archives holds a stash of gems. Add up the gems across every chamber in the map to open the archive vault!",
+          "objective": "Build a one-line list builder that grabs each chamber's `\"gems\"` count from `chambers`, add it up with `sum`, and store the result in `total`. If `total` equals `100`, print `\"CHRONIS FREE!\"`.",
           "concepts": [
             "dictionaries_nested",
             "list_comprehensions",
@@ -4048,21 +4105,21 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "glitch",
-            "text": "Quiet in the library, {heroName}! I tucked Chronis's gems inside dictionaries inside dictionaries so you will never add them all up!"
+            "text": "Quiet in the library, {heroName}! I hid Chronis's gems across secret inner chambers so you will never count them all!"
           },
           {
             "speaker": "Chronis",
             "spriteKey": "mire",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "Every inner room still follows the map, {heroName}! Pull the gem count from each chamber in `.values()` and sum the list!"
+            "text": "Every chamber in my archives still follows the map, {heroName}! Read the shelves carefully and unlock the vault!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Chirp! Shhh... Pip is using a library whisper! Let's tally every chamber and free Chronis!"
+            "text": "Chirp! Pip is using a library whisper! Let's count every gem in the archives and free Chronis!"
           }
         ],
         "postBoss": [
@@ -4263,10 +4320,23 @@
                 "vault": {
                   "west": {
                     "gold": 5
+                  },
+                  "east": {
+                    "gold": 9
                   }
                 }
               },
-              "expectOutput": "15"
+              "expectOutput": "15",
+              "expectVars": {
+                "vault": {
+                  "west": {
+                    "gold": 15
+                  },
+                  "east": {
+                    "gold": 9
+                  }
+                }
+              }
             }
           ]
         },
@@ -4309,7 +4379,15 @@
                   }
                 }
               },
-              "expectOutput": "True"
+              "expectOutput": "True",
+              "expectVars": {
+                "rooms": {
+                  "east": {
+                    "gems": 99,
+                    "lit": true
+                  }
+                }
+              }
             }
           ]
         },
@@ -4352,7 +4430,17 @@
                   }
                 }
               },
-              "expectOutput": "2\n25"
+              "expectOutput": "2\n25",
+              "expectVars": {
+                "vault": {
+                  "west": {
+                    "gold": 1
+                  },
+                  "east": {
+                    "gold": 25
+                  }
+                }
+              }
             }
           ]
         },
@@ -4434,8 +4522,8 @@
           "id": "trial-32-05-07",
           "trialType": "code",
           "title": "Seal Scribe's Deepvault (Boss)",
-          "storyPrompt": "Lord Null smudged Scribe's north-wing record so the seal comes up `5` scrolls short! First add `5` to `records[\"north\"][\"scrolls\"]`. Then loop over `records.items()` to print each `wing` and its scroll count on one line while adding every scroll count into `total`.",
-          "objective": "Increase the `\"scrolls\"` count inside `\"north\"` in `records` by `5`. Start `total` at `0`, loop over each `wing` and inner dictionary in `records` using its key-and-value pairs, print `wing` and its `\"scrolls\"` count on each turn, and add the `\"scrolls\"` count into `total`. After the loop, if `total` equals `40`, print `\"SCRIBE FREE!\"`.",
+          "storyPrompt": "Lord Null smudged Scribe's north-wing record so the deepvault seal comes up five scrolls short! Fix the north wing's scroll count first, then read out every wing and total all the scrolls to break Null's seal.",
+          "objective": "Add `5` to the `\"scrolls\"` count inside `\"north\"` in `records`. Start `total` at `0`, loop over each `wing` and inner dictionary in `records` using its key-and-value pairs, print `wing` and its `\"scrolls\"` count, and add the count into `total`. After the loop, if `total` equals `40`, print `\"SCRIBE FREE!\"`.",
           "concepts": [
             "dictionaries_nested",
             "dict_iteration",
@@ -4755,12 +4843,12 @@
           "unlockId": null,
           "skillRuneFor": "trial-32-08-01",
           "starterCode": {
-            "explorer": "vault = {\"north\": {\"ink\": 6}}\nvault[\"north\"][\"ink\"] = ???\nprint(vault[\"north\"][\"ink\"])\n",
-            "standard": "vault = {\"north\": {\"ink\": 6}}\n",
-            "challenge": "vault = {\"north\": {\"ink\": 6}}\n"
+            "explorer": "vault = {\"north\": {\"ink\": 6, \"quills\": 4}}\nvault[\"north\"][\"ink\"] = ???\nprint(vault[\"north\"][\"ink\"])\n",
+            "standard": "vault = {\"north\": {\"ink\": 6, \"quills\": 4}}\n",
+            "challenge": "vault = {\"north\": {\"ink\": 6, \"quills\": 4}}\n"
           },
-          "referenceSolution": "vault = {\"north\": {\"ink\": 6}}\nvault[\"north\"][\"ink\"] = 30\nprint(vault[\"north\"][\"ink\"])\n",
-          "testCode": "assert vault == {'north': {'ink': 30}}, f'Got {vault!r}'\nassert OUTPUT.strip() == '30', f\"Expected '30', got {OUTPUT.strip()!r}\"\n",
+          "referenceSolution": "vault = {\"north\": {\"ink\": 6, \"quills\": 4}}\nvault[\"north\"][\"ink\"] = 30\nprint(vault[\"north\"][\"ink\"])\n",
+          "testCode": "assert vault == {'north': {'ink': 30, 'quills': 4}}, f'Got {vault!r}'\nassert OUTPUT.strip() == '30', f\"Expected '30', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip swaps the ink pot: 'Point at the inner value with two lookups, then store the new number there with a single `=`.'",
             "tier2_pattern": "<dict>[\"<room>\"][\"<key>\"] = <new_value>\nprint(<dict>[\"<room>\"][\"<key>\"])",
@@ -4777,11 +4865,20 @@
               "overrides": {
                 "vault": {
                   "north": {
-                    "ink": 1
+                    "ink": 1,
+                    "quills": 9
                   }
                 }
               },
-              "expectOutput": "30"
+              "expectOutput": "30",
+              "expectVars": {
+                "vault": {
+                  "north": {
+                    "ink": 30,
+                    "quills": 9
+                  }
+                }
+              }
             }
           ]
         },
@@ -4825,7 +4922,17 @@
                   }
                 }
               },
-              "expectOutput": "2\n8"
+              "expectOutput": "2\n8",
+              "expectVars": {
+                "records": {
+                  "north": {
+                    "desks": 1
+                  },
+                  "south": {
+                    "desks": 8
+                  }
+                }
+              }
             }
           ]
         }
@@ -4839,21 +4946,21 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "glitch",
-            "text": "Aha! I smudged Scribe's north-wing scroll count so the deepvault seal comes up short! Reading the map will not save you here!"
+            "text": "Aha! I smudged Scribe's north-wing scroll count so the deepvault seal comes up short! Just reading the map will not save you here!"
           },
           {
             "speaker": "Scribe",
             "spriteKey": "glacier",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "Then rewrite the record, {heroName}! Fix the north wing's scroll count first, then walk every wing with `.items()` to seal the vault!"
+            "text": "A good keeper knows how to mend a smudged page, {heroName}! Restore the true record and seal the vault!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Chirp! Ink claws ready! Fix the record, read out the wings, and break Null's seal!"
+            "text": "Chirp! Fresh ink ready! Let's set Scribe's record book straight!"
           }
         ],
         "postBoss": [
@@ -4908,41 +5015,42 @@
           "id": "trial-32-06-01",
           "trialType": "multiple_choice",
           "title": "How try / except Protects Your Code!",
-          "storyPrompt": "Welcome to Shieldwall Bastion! `int(...)` turns number text like `\"42\"` into the whole number `42` (with no quotes and no decimal point), so `int(\"boom\")` fails with a `ValueError`. Wrapping risky code in `try:` and adding `except ValueError:` acts like a safety net that catches the error instead of crashing!",
-          "objective": "Predict what this `try / except` block prints.",
+          "storyPrompt": "Welcome to Shieldwall Bastion! You already saw that looking up a missing dictionary key stops your program with a `KeyError`. Wrapping risky code in `try:` and adding `except KeyError:` acts like a safety net: if that error happens, Python jumps straight to `except` instead of crashing!",
+          "objective": "Predict what this `try / except` block prints when `\"south\"` is missing from `doors`.",
           "concepts": [
-            "error_handling"
+            "error_handling",
+            "dictionaries"
           ],
           "shardReward": 148,
           "unlockId": null,
-          "codeSnippet": "try:\n    n = int(\"boom\")\n    print(n)\nexcept ValueError:\n    print(\"BLOCKED\")",
+          "codeSnippet": "doors = {\"north\": \"OPEN\"}\ntry:\n    print(doors[\"south\"])\nexcept KeyError:\n    print(\"BLOCKED\")",
           "choices": [
             {
               "id": "a",
-              "label": "Crash with ValueError",
-              "explanation": "`except ValueError:` catches the error so your code does not crash."
+              "label": "Crash with KeyError",
+              "explanation": "`except KeyError:` catches the missing-key error so your code does not crash."
             },
             {
               "id": "b",
-              "label": "boom",
-              "explanation": "`int(\"boom\")` fails right away before `print(n)` can run."
+              "label": "OPEN",
+              "explanation": "`\"OPEN\"` belongs to `\"north\"`. Looking up `\"south\"` fails before `print` can show a room value."
             },
             {
               "id": "c",
-              "label": "0",
-              "explanation": "`int()` causes a `ValueError` instead of giving back `0`."
+              "label": "south",
+              "explanation": "`doors[\"south\"]` looks for `\"south\"` as a key and triggers `KeyError` when it is missing."
             },
             {
               "id": "d",
               "label": "BLOCKED",
-              "explanation": "Spot on! `int(\"boom\")` causes a `ValueError`, so Python jumps straight to `except ValueError:` and prints `BLOCKED`."
+              "explanation": "Spot on! `doors[\"south\"]` causes a `KeyError`, so Python jumps to `except KeyError:` and prints `BLOCKED`."
             }
           ],
           "correctChoiceId": "d",
           "hints": {
-            "tier1_nudge": "Pip points at the `try` block: 'Can Python turn a word like `\"boom\"` into a whole number? Think about where Python jumps when that fails.'",
-            "tier2_pattern": "When a risky line inside `try:` fails with a matching error, Python skips the rest of `try:` and runs the `except` block.",
-            "tier3_walkthrough": "Tap Option D (`BLOCKED`): `int(\"boom\")` causes a `ValueError`, so Python skips `print(n)` and runs the `except` block."
+            "tier1_nudge": "Pip checks the room map: 'Is `\"south\"` a key inside `doors`? Think about where Python jumps when a lookup inside `try:` fails.'",
+            "tier2_pattern": "When a line inside `try:` causes a matching error, Python skips the rest of `try:` and runs the `except` block.",
+            "tier3_walkthrough": "Tap Option D (`BLOCKED`): `doors[\"south\"]` causes a `KeyError`, so Python runs the `except` block and prints `BLOCKED`."
           },
           "difficultyOverride": null
         },
@@ -4950,20 +5058,21 @@
           "id": "trial-32-06-02",
           "trialType": "fix_bug",
           "title": "The Broken Shield Colon!",
-          "storyPrompt": "Just like `if` and `for`, both `try:` and `except ...:` must end with a colon `:`! Fix the missing colon so Python prints `SHIELDED`.",
-          "objective": "Fix the missing punctuation on the `try` line so Python catches the error and prints `SHIELDED`.",
+          "storyPrompt": "Just like `if` and `for`, both `try:` and `except ValueError:` must end with a colon `:`! When `int(\"seven\")` fails with a `ValueError`, a working safety net catches it and prints `SHIELDED`.",
+          "objective": "Fix the missing punctuation on the `try` line so Python catches `ValueError` and prints `SHIELDED`.",
           "concepts": [
-            "error_handling"
+            "error_handling",
+            "type_conversion"
           ],
           "shardReward": 155,
           "unlockId": null,
           "bugSummary": "A missing colon after `try` stops Python from running the block.",
           "starterCode": {
-            "explorer": "try\n    x = 10 // 0\nexcept ZeroDivisionError:\n    print(\"SHIELDED\")\n",
-            "standard": "try\n    x = 10 // 0\nexcept ZeroDivisionError:\n    print(\"SHIELDED\")\n",
-            "challenge": "try\n    x = 10 // 0\nexcept ZeroDivisionError:\n    print(\"SHIELDED\")\n"
+            "explorer": "try\n    x = int(\"seven\")\nexcept ValueError:\n    print(\"SHIELDED\")\n",
+            "standard": "try\n    x = int(\"seven\")\nexcept ValueError:\n    print(\"SHIELDED\")\n",
+            "challenge": "try\n    x = int(\"seven\")\nexcept ValueError:\n    print(\"SHIELDED\")\n"
           },
-          "referenceSolution": "try:\n    x = 10 // 0\nexcept ZeroDivisionError:\n    print(\"SHIELDED\")\n",
+          "referenceSolution": "try:\n    x = int(\"seven\")\nexcept ValueError:\n    print(\"SHIELDED\")\n",
           "testCode": "assert OUTPUT.strip() == 'SHIELDED', f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip taps line 1: 'Every block header in Python (`if`, `for`, `try`, `except`) needs the same punctuation mark at the end.'",
@@ -4974,79 +5083,8 @@
           "requiredConstructs": [
             "try",
             "except",
-            "call:print"
-          ],
-          "introChoice": {
-            "title": "Whole-Number Division (//)",
-            "prompt": "Python's double slash `//` divides and keeps only the whole number, dropping whatever is left over. For example, `9 // 2` is `4`, because 2 fits into 9 four full times with `1` left over.",
-            "question": "What does `17 // 5` equal?",
-            "codeSnippet": "print(17 // 5)",
-            "choices": [
-              {
-                "id": "a",
-                "label": "2",
-                "explanation": "`2` is the leftover (`17 % 5`). `//` asks how many full times 5 fits into 17."
-              },
-              {
-                "id": "b",
-                "label": "3",
-                "explanation": "Spot on! 5 fits into 17 three full times (`5 * 3 = 15`), and `//` drops the `2` left over."
-              },
-              {
-                "id": "c",
-                "label": "4",
-                "explanation": "`//` always rounds down, never up. Four fives is `20`, which is bigger than `17`."
-              },
-              {
-                "id": "d",
-                "label": "17",
-                "explanation": "`//` still divides; it just gives back a whole number instead of a decimal."
-              }
-            ],
-            "correctChoiceId": "b"
-          }
-        },
-        {
-          "id": "trial-32-06-02b",
-          "trialType": "code",
-          "title": "Catch One Bad Number",
-          "storyPrompt": "Turn number text like `\"12\"` into a real whole number (an integer, with no quotes and no decimal point) using `int(raw)`! Because `int(\"seven\")` causes a `ValueError`, wrap it in `try:` and let `except ValueError:` store `0` instead.",
-          "objective": "Use a try/except block to store the whole-number value of `raw` in `count`, or store `0` in `count` if `ValueError` happens. Then print `count`.",
-          "concepts": [
-            "error_handling",
-            "type_conversion"
-          ],
-          "shardReward": 60,
-          "unlockId": null,
-          "starterCode": {
-            "explorer": "raw = \"seven\"\ntry:\n    count = int(raw)\nexcept ValueError:\n    count = ???\nprint(count)\n",
-            "standard": "raw = \"seven\"\n",
-            "challenge": "raw = \"seven\"\n"
-          },
-          "referenceSolution": "raw = \"seven\"\ntry:\n    count = int(raw)\nexcept ValueError:\n    count = 0\nprint(count)\n",
-          "testCode": "assert count == 0, f'Expected 0, got {count!r}'\nassert OUTPUT.strip() == '0', f\"Expected '0', got {OUTPUT.strip()!r}\"\n",
-          "hints": {
-            "tier1_nudge": "Pip holds up the shield: 'Put the risky `int(...)` under `try`, and give `except ValueError` a safe number to fall back on.'",
-            "tier2_pattern": "try:\n    count = int(<text>)\nexcept ValueError:\n    count = <safe_number>\nprint(count)",
-            "tier3_walkthrough": "Add:\ntry:\n    count = int(raw)\nexcept ValueError:\n    count = 0\nprint(count)"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "try",
-            "except",
             "int_call",
             "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "raw": "12"
-              },
-              "expectOutput": "12",
-              "expectVars": {
-                "count": 12
-              }
-            }
           ],
           "introChoice": {
             "title": "Turning Text Into a Whole Number With int()",
@@ -5079,10 +5117,53 @@
           }
         },
         {
+          "id": "trial-32-06-02b",
+          "trialType": "code",
+          "title": "Catch One Bad Number",
+          "storyPrompt": "Turn number text like `\"12\"` into a real whole number (an integer, with no quotes and no decimal point) using `int(raw)`! Because `int(\"seven\")` causes a `ValueError`, wrap it in `try:` and let `except ValueError:` store `0` instead.",
+          "objective": "Use a try/except block to store the whole-number value of `raw` in `count`, or store `0` in `count` if `ValueError` happens. Then print `count`.",
+          "concepts": [
+            "error_handling",
+            "type_conversion"
+          ],
+          "shardReward": 60,
+          "unlockId": null,
+          "starterCode": {
+            "explorer": "raw = \"seven\"\ntry:\n    count = int(???)\nexcept ???:\n    count = 0\nprint(count)\n",
+            "standard": "raw = \"seven\"\n",
+            "challenge": "raw = \"seven\"\n"
+          },
+          "referenceSolution": "raw = \"seven\"\ntry:\n    count = int(raw)\nexcept ValueError:\n    count = 0\nprint(count)\n",
+          "testCode": "assert count == 0, f'Expected 0, got {count!r}'\nassert OUTPUT.strip() == '0', f\"Expected '0', got {OUTPUT.strip()!r}\"\n",
+          "hints": {
+            "tier1_nudge": "Pip holds up the shield: 'Put the risky `int(...)` under `try`, and give `except ValueError` a safe number to fall back on.'",
+            "tier2_pattern": "try:\n    count = int(<text>)\nexcept ValueError:\n    count = <safe_number>\nprint(count)",
+            "tier3_walkthrough": "Add:\ntry:\n    count = int(raw)\nexcept ValueError:\n    count = 0\nprint(count)"
+          },
+          "difficultyOverride": null,
+          "requiredConstructs": [
+            "try",
+            "except",
+            "int_call",
+            "call:print"
+          ],
+          "variants": [
+            {
+              "overrides": {
+                "raw": "12"
+              },
+              "expectOutput": "12",
+              "expectVars": {
+                "count": 12
+              }
+            }
+          ]
+        },
+        {
           "id": "trial-32-06-03",
           "trialType": "code",
           "title": "Add a Shield Boost Safely",
-          "storyPrompt": "Aegis's wall shield starts at `base = 10` and tries to add `int(boost)` on top! Inside `try:`, store `base + int(boost)` in `val`. If `boost` is bad text and causes a `ValueError`, catch it and keep `val` at `base`.",
+          "storyPrompt": "Aegis's wall shield starts with a base charge and tries to add a boost read from text! Convert the boost inside a safety net and add it to the base, falling back to the base charge alone if the text is not a number.",
           "objective": "Using `base` and `boost`, try storing `base` plus the whole-number value of `boost` in `val`. If `ValueError` happens, catch it and store `base` in `val` instead. Then print `val`.",
           "concepts": [
             "error_handling",
@@ -5091,7 +5172,7 @@
           "shardReward": 162,
           "unlockId": null,
           "starterCode": {
-            "explorer": "base = 10\nboost = \"bad\"\ntry:\n    val = base + int(???)\nexcept ValueError:\n    val = ???\nprint(val)\n",
+            "explorer": "base = 10\nboost = \"bad\"\ntry:\n    val = base + int(???)\nexcept ???:\n    val = base\nprint(val)\n",
             "standard": "base = 10\nboost = \"bad\"\n",
             "challenge": "base = 10\nboost = \"bad\"\n"
           },
@@ -5099,7 +5180,7 @@
           "testCode": "assert val == 10, f'Expected 10, got {val!r}'\nassert OUTPUT.strip() == '10', f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip charges the shield: 'Convert the boost text and add it to the base inside the safety net. When the text is not a number, fall back to the base power.'",
-            "tier2_pattern": "try:\n    val = base + int(<boost_text>)\nexcept ValueError:\n    val = <fallback>\nprint(val)",
+            "tier2_pattern": "try:\n    val = <start> + int(<text>)\nexcept ValueError:\n    val = <fallback>\nprint(val)",
             "tier3_walkthrough": "Write:\ntry:\n    val = base + int(boost)\nexcept ValueError:\n    val = base\nprint(val)"
           },
           "difficultyOverride": null,
@@ -5139,12 +5220,13 @@
           "storyPrompt": "Dividing by `0` causes a `ZeroDivisionError`! Wrap `a // b` in a `try / except` safety net so dividing by zero gives `0` instead of crashing.",
           "objective": "Use a try/except block to store `a` divided by `b` with `//` in `ans`, or store `0` in `ans` if `ZeroDivisionError` happens. Then print `ans`.",
           "concepts": [
-            "error_handling"
+            "error_handling",
+            "basic_math"
           ],
           "shardReward": 169,
           "unlockId": null,
           "starterCode": {
-            "explorer": "a = 20\nb = 0\ntry:\n    ans = a // b\nexcept ZeroDivisionError:\n    ans = ???\nprint(ans)\n",
+            "explorer": "a = 20\nb = 0\ntry:\n    ans = a // ???\nexcept ???:\n    ans = 0\nprint(ans)\n",
             "standard": "a = 20\nb = 0\n",
             "challenge": "a = 20\nb = 0\n"
           },
@@ -5173,7 +5255,36 @@
                 "ans": 5
               }
             }
-          ]
+          ],
+          "introChoice": {
+            "title": "Whole-Number Division (//)",
+            "prompt": "Python's double slash `//` divides and keeps only the whole number, dropping whatever is left over. For example, `9 // 2` is `4`, because 2 fits into 9 four full times with `1` left over.",
+            "question": "What does `17 // 5` equal?",
+            "codeSnippet": "print(17 // 5)",
+            "choices": [
+              {
+                "id": "a",
+                "label": "2",
+                "explanation": "`2` is the leftover (`17 % 5`). `//` asks how many full times 5 fits into 17."
+              },
+              {
+                "id": "b",
+                "label": "3",
+                "explanation": "Spot on! 5 fits into 17 three full times (`5 * 3 = 15`), and `//` drops the `2` left over."
+              },
+              {
+                "id": "c",
+                "label": "4",
+                "explanation": "`//` always rounds down, never up. Four fives is `20`, which is bigger than `17`."
+              },
+              {
+                "id": "d",
+                "label": "17",
+                "explanation": "`//` still divides; it just gives back a whole number instead of a decimal."
+              }
+            ],
+            "correctChoiceId": "b"
+          }
         },
         {
           "id": "trial-32-06-05",
@@ -5188,7 +5299,7 @@
           "shardReward": 176,
           "unlockId": null,
           "starterCode": {
-            "explorer": "rooms = {\"north\": \"OPEN\"}\nname = \"south\"\ntry:\n    status = rooms[name]\nexcept KeyError:\n    status = \"???\"\nprint(status)\n",
+            "explorer": "rooms = {\"north\": \"OPEN\"}\nname = \"south\"\ntry:\n    status = rooms[???]\nexcept ???:\n    status = \"MISSING\"\nprint(status)\n",
             "standard": "rooms = {\"north\": \"OPEN\"}\nname = \"south\"\n",
             "challenge": "rooms = {\"north\": \"OPEN\"}\nname = \"south\"\n"
           },
@@ -5300,7 +5411,7 @@
           "id": "trial-32-06-07",
           "trialType": "code",
           "title": "Raise Aegis's Error-Proof Shield (Boss)",
-          "storyPrompt": "Combine functions and `try / except`! Build a helper function `safe_parse(text)` that turns text into a whole number or returns `0` if it cannot, then add up all the numbers in `raw`.",
+          "storyPrompt": "Lord Null slipped a bad word into Shieldwall Bastion's power list to crash the gate! Build a safe number-reading helper and add up every working charge to free Aegis.",
           "objective": "Write a function `safe_parse` taking `text` that returns its whole-number value in a try/except block, or returns `0` on `ValueError`. Start `power` at `0`, add `safe_parse` for every item in `raw` into `power`, and if `power` equals `40`, print `\"AEGIS FREE!\"`.",
           "concepts": [
             "error_handling",
@@ -5311,7 +5422,7 @@
           "shardReward": 192,
           "unlockId": null,
           "starterCode": {
-            "explorer": "raw = [\"10\", \"null\", \"30\"]\ndef safe_parse(text):\n    try:\n        return int(???)\n    except ValueError:\n        return ???\npower = 0\nfor s in raw:\n    power += safe_parse(s)\nif power == 40:\n    print(\"AEGIS FREE!\")\n",
+            "explorer": "raw = [\"10\", \"null\", \"30\"]\ndef safe_parse(text):\n    try:\n        return int(???)\n    except ???:\n        return 0\npower = 0\nfor s in raw:\n    power += safe_parse(s)\nif power == 40:\n    print(\"AEGIS FREE!\")\n",
             "standard": "raw = [\"10\", \"null\", \"30\"]\n",
             "challenge": "raw = [\"10\", \"null\", \"30\"]\n"
           },
@@ -5410,44 +5521,41 @@
         {
           "id": "trial-32-06-r1",
           "trialType": "code",
-          "title": "Skill Rune: Is It a Number?",
-          "storyPrompt": "A guard wrote the word `\"ten\"` on the arrow list. Use a `try / except` safety net so the bad word prints a warning instead of crashing.",
-          "objective": "Use a try/except block to store the whole-number value of `word` in `num` and print `num`, or catch `ValueError` and print `\"NOT A NUMBER\"`.",
+          "title": "Skill Rune: Guard the Missing Door",
+          "storyPrompt": "A guard checks whether `pick` is on the wall map `doors`. Use a `try / except` safety net so a missing door prints `\"NO DOOR\"` instead of crashing with a `KeyError`.",
+          "objective": "Use a try/except block to print the value at `pick` in `doors`, or catch `KeyError` and print `\"NO DOOR\"`.",
           "concepts": [
             "error_handling",
-            "type_conversion"
+            "dictionaries"
           ],
           "shardReward": 60,
           "unlockId": null,
           "skillRuneFor": "trial-32-06-01",
           "starterCode": {
-            "explorer": "word = \"ten\"\ntry:\n    num = int(word)\n    print(num)\nexcept ???:\n    print(\"NOT A NUMBER\")\n",
-            "standard": "word = \"ten\"\n",
-            "challenge": "word = \"ten\"\n"
+            "explorer": "doors = {\"north\": \"OPEN\"}\npick = \"west\"\ntry:\n    print(doors[???])\nexcept ???:\n    print(\"NO DOOR\")\n",
+            "standard": "doors = {\"north\": \"OPEN\"}\npick = \"west\"\n",
+            "challenge": "doors = {\"north\": \"OPEN\"}\npick = \"west\"\n"
           },
-          "referenceSolution": "word = \"ten\"\ntry:\n    num = int(word)\n    print(num)\nexcept ValueError:\n    print(\"NOT A NUMBER\")\n",
-          "testCode": "_exp = 'NOT A NUMBER'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
+          "referenceSolution": "doors = {\"north\": \"OPEN\"}\npick = \"west\"\ntry:\n    print(doors[pick])\nexcept KeyError:\n    print(\"NO DOOR\")\n",
+          "testCode": "_exp = 'NO DOOR'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
           "hints": {
-            "tier1_nudge": "Pip raises a shield: 'Convert and print the number inside the `try` block, and catch a bad-number error to print the warning message instead.'",
-            "tier2_pattern": "try:\n    num = int(<text>)\n    print(num)\nexcept <ErrorName>:\n    print(\"<warning>\")",
-            "tier3_walkthrough": "Write:\ntry:\n    num = int(word)\n    print(num)\nexcept ValueError:\n    print(\"NOT A NUMBER\")"
+            "tier1_nudge": "Pip raises a shield: 'Try printing the door lookup inside `try`, and catch the missing-key error to print the warning message instead.'",
+            "tier2_pattern": "try:\n    print(<dict>[<key>])\nexcept <ErrorName>:\n    print(\"<warning>\")",
+            "tier3_walkthrough": "Write:\ntry:\n    print(doors[pick])\nexcept KeyError:\n    print(\"NO DOOR\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "try",
             "except",
-            "int_call",
+            "subscript",
             "call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "word": "10"
+                "pick": "north"
               },
-              "expectOutput": "10",
-              "expectVars": {
-                "num": 10
-              }
+              "expectOutput": "OPEN"
             }
           ]
         },
@@ -5455,31 +5563,33 @@
           "id": "trial-32-06-r2",
           "trialType": "fix_bug",
           "title": "Skill Rune: The Cracked Except Line",
-          "storyPrompt": "Aegis tests the wall's shield by dividing by zero on purpose. The safety net is there, but the `except` line lost its punctuation, so Python cannot run it.",
-          "objective": "Fix the missing punctuation on the `except` line so Python catches the error and prints `SAFE`.",
+          "storyPrompt": "Aegis tests the wall's shield on the word `\"ten\"`. The safety net is there, but the `except` line lost its punctuation, so Python cannot run it.",
+          "objective": "Fix the missing punctuation on the `except` line so Python catches `ValueError` and prints `SAFE`.",
           "concepts": [
-            "error_handling"
+            "error_handling",
+            "type_conversion"
           ],
           "shardReward": 60,
           "unlockId": null,
           "skillRuneFor": "trial-32-06-02",
-          "bugSummary": "A missing colon after `except ZeroDivisionError` stops Python from running the block.",
+          "bugSummary": "A missing colon after `except ValueError` stops Python from running the block.",
           "starterCode": {
-            "explorer": "# Check the end of line 3\ntry:\n    share = 12 // 0\nexcept ZeroDivisionError\n    print(\"SAFE\")\n",
-            "standard": "try:\n    share = 12 // 0\nexcept ZeroDivisionError\n    print(\"SAFE\")\n",
-            "challenge": "try:\n    share = 12 // 0\nexcept ZeroDivisionError\n    print(\"SAFE\")\n"
+            "explorer": "# Check the end of line 3\ntry:\n    arrows = int(\"ten\")\nexcept ValueError\n    print(\"SAFE\")\n",
+            "standard": "try:\n    arrows = int(\"ten\")\nexcept ValueError\n    print(\"SAFE\")\n",
+            "challenge": "try:\n    arrows = int(\"ten\")\nexcept ValueError\n    print(\"SAFE\")\n"
           },
-          "referenceSolution": "try:\n    share = 12 // 0\nexcept ZeroDivisionError:\n    print(\"SAFE\")\n",
+          "referenceSolution": "try:\n    arrows = int(\"ten\")\nexcept ValueError:\n    print(\"SAFE\")\n",
           "testCode": "_exp = 'SAFE'\nassert OUTPUT.strip() == _exp, f'Expected {_exp}, got {OUTPUT.strip()}'\n",
           "hints": {
             "tier1_nudge": "Pip taps line 3: 'Every block header in Python (`if`, `for`, `try`, `except`) ends with the same punctuation mark.'",
-            "tier2_pattern": "except ZeroDivisionError<punctuation>\n    print(\"SAFE\")",
-            "tier3_walkthrough": "Change `except ZeroDivisionError` to `except ZeroDivisionError:`."
+            "tier2_pattern": "except ValueError<colon>\n    print(\"SAFE\")",
+            "tier3_walkthrough": "Change `except ValueError` to `except ValueError:`."
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "try",
             "except",
+            "int_call",
             "call:print"
           ]
         },
@@ -5497,7 +5607,7 @@
           "unlockId": null,
           "skillRuneFor": "trial-32-06-03",
           "starterCode": {
-            "explorer": "typed = \"seven\"\ntry:\n    arrows = int(typed)\nexcept ValueError:\n    arrows = ???\nprint(arrows)\n",
+            "explorer": "typed = \"seven\"\ntry:\n    arrows = int(???)\nexcept ???:\n    arrows = 5\nprint(arrows)\n",
             "standard": "typed = \"seven\"\n",
             "challenge": "typed = \"seven\"\n"
           },
@@ -5717,21 +5827,21 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "glitch",
-            "text": "Try summing THIS list, {heroName}: I slipped the word `\"null\"` right between the numbers to crash your spell with a `ValueError`!"
+            "text": "Try summing this list, {heroName}: I slipped the word `\"null\"` right between the numbers to crash your spell!"
           },
           {
             "speaker": "Aegis",
             "spriteKey": "spark",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "A true guardian never crashes on bad text! Wrap `int` inside a `safe_parse` helper with `try` and `except`, {heroName}!"
+            "text": "A true guardian never crumbles when bad text hits the wall! Raise your shields and keep the gate standing, {heroName}!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Chirp! Nice try, Null, our safety net catches `\"null\"` for breakfast! Shields up, {heroName}!"
+            "text": "Chirp! Nice try, Null, your glitches bounce right off our shields! Let's rescue Aegis!"
           }
         ],
         "postBoss": [
@@ -5923,7 +6033,7 @@
           "shardReward": 168,
           "unlockId": null,
           "starterCode": {
-            "explorer": "def safe_int(text):\n    try:\n        return int(???)\n    except ValueError:\n        return ???\nprint(safe_int(\"oops\"))\n",
+            "explorer": "def safe_int(text):\n    try:\n        return int(???)\n    except ???:\n        return 0\nprint(safe_int(\"oops\"))\n",
             "standard": "# Define safe_int(text) returning int(text), or 0 when the text is not a number\n",
             "challenge": ""
           },
@@ -5962,7 +6072,7 @@
           "referenceSolution": "total = 20\ngroup = 6\nwhole = total // group\nprint(whole)\n",
           "testCode": "assert whole == 3\nassert OUTPUT.strip() == '3', f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip divides and drops the leftover: 'Put the double-slash `//` between `total` and `group`.'",
+            "tier1_nudge": "Pip splits the pile into equal groups: 'Use Python's whole-number division operator so any leftover gets dropped.'",
             "tier2_pattern": "whole = <total> // <group>\nprint(whole)",
             "tier3_walkthrough": "Write:\nwhole = total // group\nprint(whole)"
           },
@@ -6144,7 +6254,7 @@
           "id": "trial-32-04-06",
           "trialType": "code",
           "title": "Collapse Null's Polygon Core (Era 3 Boss)",
-          "storyPrompt": "This is the final lock of the 32-Bit Era! Lord Null hid the last power charges across three floating 3D towers in `towers`. Loop over `towers.values()`, split each tower's `\"pos\"` tuple into `x, y, z`, and inside `try:` add `int(tower[\"bits\"]) + z` into `bits`, catching `ValueError` with `pass` so the `\"glitch\"` tower is skipped!",
+          "storyPrompt": "This is the final lock of the 32-Bit Era! Lord Null hid the last power across floating 3D towers and mixed a glitch trap into one of them. Each working tower's full charge is its bits plus its height off the ground. Add up the full charge of every working tower to reach 32 and collapse the core!",
           "objective": "Start `bits` at `0` and loop over the inner tower dictionaries of `towers`. Split each tower's `\"pos\"` tuple into `x`, `y`, and `z`, and use a try/except block catching `ValueError` to add the whole-number value of `\"bits\"` plus `z` into `bits`, skipping bad text. After the loop, if `bits` equals `32`, print `\"64-BIT UNLOCKED!\"`.",
           "concepts": [
             "error_handling",
@@ -6166,7 +6276,7 @@
           "referenceSolution": "towers = {\n    \"north\": {\"pos\": (0, 2, 4), \"bits\": \"8\"},\n    \"west\": {\"pos\": (3, 1, 9), \"bits\": \"glitch\"},\n    \"peak\": {\"pos\": (4, 4, 5), \"bits\": \"15\"}\n}\nbits = 0\nfor tower in towers.values():\n    x, y, z = tower[\"pos\"]\n    try:\n        bits += int(tower[\"bits\"]) + z\n    except ValueError:\n        pass\nif bits == 32:\n    print(\"64-BIT UNLOCKED!\")\n",
           "testCode": "assert bits == 32, f\"Expected bits == 32, got {bits!r}\"\nassert OUTPUT.strip() == '64-BIT UNLOCKED!', f\"Expected '64-BIT UNLOCKED!', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip circles the floating core: 'Walk through the inner tower dictionaries, split each 3D spot to get its height `z`, and put the `int(...) + z` addition inside `try` so the glitch tower is safely skipped!'",
+            "tier1_nudge": "Pip circles the floating core: 'Split each tower's 3D spot to get its height, and use a safety net inside the loop so a bad bit text skips that tower instead of crashing!'",
             "tier2_pattern": "bits = 0\nfor <tower> in towers.values():\n    x, y, z = <tower>[\"pos\"]\n    try:\n        bits += int(<tower>[\"bits\"]) + z\n    except ValueError:\n        pass\nif bits == <target>:\n    print(\"<message>\")",
             "tier3_walkthrough": "Write:\nbits = 0\nfor tower in towers.values():\n    x, y, z = tower[\"pos\"]\n    try:\n        bits += int(tower[\"bits\"]) + z\n    except ValueError:\n        pass\nif bits == 32:\n    print(\"64-BIT UNLOCKED!\")"
           },
@@ -6353,7 +6463,7 @@
           "unlockId": null,
           "skillRuneFor": "trial-32-04-03",
           "starterCode": {
-            "explorer": "code = \"glitch\"\ndef safe_parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return ???\nprint(safe_parse(code))\n",
+            "explorer": "code = \"glitch\"\ndef safe_parse(text):\n    try:\n        return int(???)\n    except ???:\n        return -1\nprint(safe_parse(code))\n",
             "standard": "code = \"glitch\"\n",
             "challenge": "code = \"glitch\"\n"
           },
@@ -6616,21 +6726,21 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "glitch",
-            "text": "End of the line, {heroName}! My Polygon Core hides Bits 31 and 32 across nested 3D towers with a `\"glitch\"` trap mixed in!"
+            "text": "End of the line, {heroName}! My Polygon Core hides Bits 31 and 32 across floating 3D towers with a glitch trap mixed right in!"
           },
           {
             "speaker": "Vortex",
             "spriteKey": "mire",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "You know every trick in his fortress now, {heroName}! Unpack each tower's `(x, y, z)` spot, catch the glitch with `try / except`, and reach `32`!"
+            "text": "You have mastered every realm of the 32-Bit frontier, {heroName}! Gather the power of the working towers and shatter his core!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Chirp! Tuples, nested dictionaries, AND safety nets all in one spell! Let's unlock the 64-Bit Era!"
+            "text": "Chirp! Everything we learned in the 32-Bit Era leads right here! Let's rescue Vortex and unlock 64-Bit 3D!"
           }
         ],
         "postBoss": [
@@ -6639,7 +6749,7 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "shatter",
-            "text": "NO! My wireframe fortress is turning into full 64-bit 3D! Just wait until I build classes in Polygon Valley!"
+            "text": "No way! My wireframe fortress is turning into full 64-bit 3D! Just wait until I build classes in Polygon Valley!"
           },
           {
             "speaker": "Vortex",
