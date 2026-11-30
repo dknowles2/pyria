@@ -43,7 +43,7 @@ import {
   resolveBonusKitEquip,
   wireQuickKeysBar,
 } from './modals.js?v=20261130d';
-import { playCutscene, isCutsceneActive, STORY_CUTSCENES } from './cutscene.js?v=20261130a';
+import { playCutscene, isCutsceneActive, getStoryCutscenes } from './cutscene.js?v=20261130b';
 import { AppRouter } from './router.js?v=20261127l';
 import {
   DEFAULT_FAMILIARITY_ID,
@@ -753,7 +753,7 @@ function renderAdminRealmJump() {
 
   const csEl = $('#hud-admin-cutscene-preview');
   if (csEl) {
-    const opts = Object.values(STORY_CUTSCENES)
+    const opts = Object.values(getStoryCutscenes())
       .map((cs) => `<option value="${escapeHtml(cs.id)}">${escapeHtml(cs.label)}</option>`)
       .join('');
     csEl.innerHTML = `<option value="">${t('admin.previewCutscene')}</option>${opts}`;
@@ -763,7 +763,7 @@ function renderAdminRealmJump() {
 
 async function runStoryCutsceneById(cutsceneId, { markSeen = false } = {}) {
   if (isCutsceneActive()) return;
-  const cs = STORY_CUTSCENES[cutsceneId];
+  const cs = getStoryCutscenes()[cutsceneId];
   if (!cs) return;
   const save = state.activeSave;
   if (markSeen && save) {
@@ -1929,7 +1929,7 @@ async function openVictoryHallOfFame() {
   state.modals.openVictoryHallOfFameModal({
     save,
     stats,
-    cutscenes: Object.values(STORY_CUTSCENES),
+    cutscenes: Object.values(getStoryCutscenes()),
     eras: getAllLoadedEras(),
     onReplayCutscene: async (csId) => {
       await runStoryCutsceneById(csId, { markSeen: false });
