@@ -1422,6 +1422,12 @@ function getThemeTilePalette(groundTile, theme) {
     if (groundTile === 'stone_floor') {
       return { top: '#8c97a8', top2: '#737e90', left: '#566273', right: '#3b4554' };
     }
+    if (groundTile === 'bridge_wood') {
+      return { top: '#94a3b8', top2: '#7c899e', left: '#526073', right: '#334155', piling: '#475569', rail: '#b45309', seam: 'rgba(15, 23, 42, 0.72)' };
+    }
+    if (groundTile === 'bridge_broken') {
+      return { top: '#64748b', top2: '#475569', left: '#334155', right: '#1e293b', piling: '#334155', rail: '#92400e', seam: 'rgba(15, 23, 42, 0.72)' };
+    }
   } else if (theme === 'bastion') {
     if (groundTile === 'brass_floor') {
       return { top: '#53677d', top2: '#425366', left: '#314052', right: '#1e293b' };
@@ -1432,6 +1438,12 @@ function getThemeTilePalette(groundTile, theme) {
     if (groundTile === 'stone_floor') {
       return { top: '#b8c4d4', top2: '#98a6ba', left: '#64748b', right: '#475569' };
     }
+    if (groundTile === 'bridge_wood') {
+      return { top: '#7c8da1', top2: '#64748b', left: '#475569', right: '#293548', piling: '#334155', rail: '#2dd4bf', seam: 'rgba(15, 23, 42, 0.75)' };
+    }
+    if (groundTile === 'bridge_broken') {
+      return { top: '#53677d', top2: '#425366', left: '#314052', right: '#1e293b', piling: '#293548', rail: '#14b8a6', seam: 'rgba(15, 23, 42, 0.75)' };
+    }
   } else if (theme === 'caverns') {
     if (groundTile === 'ice_wall') {
       return { top: '#2b4f82', left: '#1e3a6e', right: '#13244a' };
@@ -1441,6 +1453,12 @@ function getThemeTilePalette(groundTile, theme) {
     }
     if (groundTile === 'obsidian_floor') {
       return { top: '#262140', top2: '#1f1b36', left: '#17142b', right: '#0e0c1c' };
+    }
+    if (groundTile === 'bridge_wood') {
+      return { top: '#5b82b8', top2: '#466da3', left: '#2c4d7a', right: '#1a3254', piling: '#1e3a6e', rail: '#7dd3fc', seam: 'rgba(15, 23, 42, 0.45)' };
+    }
+    if (groundTile === 'bridge_broken') {
+      return { top: '#3b5d8f', top2: '#2c4873', left: '#1e3457', right: '#13213b', piling: '#172554', rail: '#38bdf8', seam: 'rgba(15, 23, 42, 0.45)' };
     }
   } else if (theme === 'archives') {
     if (groundTile === 'ice_wall') {
@@ -1455,6 +1473,12 @@ function getThemeTilePalette(groundTile, theme) {
     if (groundTile === 'stone_floor') {
       return { top: '#94a3b8', top2: '#7b8a9f', left: '#475569', right: '#334155' };
     }
+    if (groundTile === 'bridge_wood') {
+      return { top: '#38989b', top2: '#2b7d80', left: '#1f5e63', right: '#134248', piling: '#134248', rail: '#fbbf24', seam: 'rgba(15, 23, 42, 0.5)' };
+    }
+    if (groundTile === 'bridge_broken') {
+      return { top: '#276d70', top2: '#1f595c', left: '#164245', right: '#0d2b2e', piling: '#0f2f33', rail: '#d97706', seam: 'rgba(15, 23, 42, 0.5)' };
+    }
   } else if (theme === 'citadel') {
     if (groundTile === 'obsidian_floor') {
       return { top: '#241f3f', top2: '#1b1732', left: '#141126', right: '#0b0918' };
@@ -1464,6 +1488,12 @@ function getThemeTilePalette(groundTile, theme) {
     }
     if (groundTile === 'star_tile') {
       return { top: '#2a2461', top2: '#1e194a', left: '#151238', right: '#0b0920' };
+    }
+    if (groundTile === 'bridge_wood') {
+      return { top: '#3b306e', top2: '#2d2457', left: '#1e1942', right: '#110e2b', piling: '#1e193b', rail: '#38bdf8', seam: 'rgba(56, 189, 248, 0.48)' };
+    }
+    if (groundTile === 'bridge_broken') {
+      return { top: '#2a2152', top2: '#1f1840', left: '#171230', right: '#0d0a1f', piling: '#16112e', rail: '#c084fc', seam: 'rgba(192, 132, 252, 0.42)' };
     }
   }
   return base;
@@ -2345,7 +2375,7 @@ function drawIsoBox(ctx, cx, cy, hw, hh, h, pal) {
   }
 }
 
-function drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, cx, cy, elev, theme, time) {
+function drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, cx, cy, elev, theme, time, pass = 'all') {
   const hw = ISO_HW;
   const hh = ISO_HH;
   const { groundTile } = getEffectiveTile(map, dynamicOverrides, x, y);
@@ -2355,6 +2385,8 @@ function drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, cx, cy, elev, theme
     if (nx < 0 || ny < 0 || nx >= map.width || ny >= map.height) return null;
     return getEffectiveTile(map, dynamicOverrides, nx, ny).groundTile;
   };
+  const isBridge = (g) => g === 'bridge_wood' || g === 'bridge_broken';
+  const isLand = (g) => g !== null && g !== 'water' && g !== 'lava' && !isBridge(g);
 
   // Draw water/lava/obsidian underneath bridge at z = 0 (infer from neighboring liquid/floor first)
   const dropPx = Math.max(0, elev) * ISO_ELEV_PX;
@@ -2364,32 +2396,67 @@ function drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, cx, cy, elev, theme
   else if (neighbors.includes('water')) underTile = 'water';
   else if (neighbors.includes('obsidian_floor')) underTile = 'obsidian_floor';
   else underTile = (theme === 'foundry' || theme === 'bastion') ? 'lava' : (theme === 'highlands' ? 'water' : 'obsidian_floor');
-  drawTexturedIsoTile(ctx, cx, cy + dropPx, hw, hh, 0, 0, underTile, tileHash(x, y), false, false, time, x, y, theme);
 
-  const isLand = (g) => g !== null && g !== 'water' && g !== 'lava' && g !== 'bridge_wood' && g !== 'bridge_broken';
+  if (pass === 'all' || pass === 'under') {
+    drawTexturedIsoTile(ctx, cx, cy + dropPx, hw, hh, 0, 0, underTile, tileHash(x, y), false, false, time, x, y, theme);
+    if (pass === 'under') return;
+  }
+
   const landW = isLand(getTileG(x - 1, y));
   const landE = isLand(getTileG(x + 1, y));
   const landN = isLand(getTileG(x, y - 1));
   const landS = isLand(getTileG(x, y + 1));
-  const spansX = landW || landE || (!landN && !landS && (getTileG(x - 1, y) === groundTile || getTileG(x + 1, y) === groundTile));
+  const spansX = landW || landE || (!landN && !landS && (isBridge(getTileG(x - 1, y)) || isBridge(getTileG(x + 1, y))));
 
-  const pal = TILE_PALETTE[groundTile] || TILE_PALETTE.bridge_wood;
+  const pal = getThemeTilePalette(groundTile, theme);
+  const pilingCol = pal.piling || '#5d3a2f';
+  const railCol = pal.rail || '#9c6644';
+  const seamCol = pal.seam || 'rgba(62, 37, 29, 0.65)';
   const postH = Math.max(10, dropPx + 4);
 
-  if (!isBroken) {
-    // Intact wooden plank bridge deck with exterior pilings & rails
-    ctx.fillStyle = '#5d3a2f';
-    if (!spansX) {
-      ctx.fillRect(Math.round(cx - hw * 0.55), Math.round(cy + 2), 4, Math.round(postH));
-      ctx.fillRect(Math.round(cx + hw * 0.45), Math.round(cy + 2), 4, Math.round(postH));
-    } else {
-      ctx.fillRect(Math.round(cx - 2), Math.round(cy + hh * 0.65), 4, Math.round(postH));
+  const drawPiling = (px, py) => {
+    const rx = Math.round(px);
+    const ry = Math.round(py);
+    const rh = Math.round(postH);
+    ctx.fillStyle = pilingCol;
+    ctx.fillRect(rx, ry, 4, rh);
+    if (underTile === 'water' || underTile === 'lava') {
+      ctx.strokeStyle =
+        underTile === 'water'
+          ? 'rgba(224, 242, 254, 0.45)'
+          : theme === 'bastion'
+            ? 'rgba(94, 234, 212, 0.42)'
+            : 'rgba(253, 186, 116, 0.42)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.ellipse(rx + 2, ry + rh - 1, 4.5, 2.1, 0, 0, Math.PI * 2);
+      ctx.stroke();
     }
+  };
 
+  if (pass === 'all' || pass === 'pilings') {
+    if (!isBroken) {
+      if (!spansX) {
+        if (!isBridge(getTileG(x - 1, y))) drawPiling(cx - hw * 0.55, cy + 2);
+        if (!isBridge(getTileG(x + 1, y))) drawPiling(cx + hw * 0.45, cy + 2);
+      } else if (!isBridge(getTileG(x, y + 1))) {
+        drawPiling(cx - 2, cy + hh * 0.65);
+      }
+    } else {
+      if (landW) drawPiling(cx - hw * 0.24 - 2, cy - hh * 0.24 + 2);
+      else if (landE) drawPiling(cx + hw * 0.24 - 2, cy + hh * 0.24 + 2);
+      else if (landN) drawPiling(cx + hw * 0.24 - 2, cy - hh * 0.24 + 2);
+      else if (landS) drawPiling(cx - hw * 0.24 - 2, cy + hh * 0.24 + 2);
+    }
+    if (pass === 'pilings') return;
+  }
+
+  if (!isBroken) {
+    // Intact themed bridge deck with plank seams & guard posts
     drawIsoBox(ctx, cx, cy, hw, hh, 6, pal);
 
-    // Individual timber plank seams across bridge span
-    ctx.strokeStyle = 'rgba(62, 37, 29, 0.65)';
+    // Individual plank/grate seams across bridge span
+    ctx.strokeStyle = seamCol;
     ctx.lineWidth = 1.1;
     for (let i = 1; i <= 3; i++) {
       const t = i / 4;
@@ -2405,47 +2472,36 @@ function drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, cx, cy, elev, theme
       ctx.stroke();
     }
 
-    // Wooden side guard posts only along water-facing outer edges
-    ctx.fillStyle = '#9c6644';
+    // Side guard posts only along open water/lava/chasm outer edges
+    const isOuterDrop = (nx, ny) => {
+      const ng = getTileG(nx, ny);
+      if (ng === 'water' || ng === 'lava') return true;
+      if (!ng || isBridge(ng)) return false;
+      return getTileElevation(map, nx, ny, ng) < elev - 0.5;
+    };
+    ctx.fillStyle = railCol;
     if (spansX) {
-      if (getTileG(x, y - 1) === 'water' || getTileG(x, y - 1) === 'lava') {
+      if (isOuterDrop(x, y - 1)) {
         ctx.fillRect(Math.round(cx + hw * 0.35 - 2), Math.round(cy - hh * 0.65 - 6), 4, 7);
       }
-      if (getTileG(x, y + 1) === 'water' || getTileG(x, y + 1) === 'lava') {
+      if (isOuterDrop(x, y + 1)) {
         ctx.fillRect(Math.round(cx - hw * 0.35 - 2), Math.round(cy + hh * 0.55 - 6), 4, 7);
       }
     } else {
-      if (getTileG(x - 1, y) === 'water' || getTileG(x - 1, y) === 'lava') {
+      if (isOuterDrop(x - 1, y)) {
         ctx.fillRect(Math.round(cx - hw * 0.45 - 2), Math.round(cy - hh * 0.45 - 6), 4, 7);
       }
-      if (getTileG(x + 1, y) === 'water' || getTileG(x + 1, y) === 'lava') {
+      if (isOuterDrop(x + 1, y)) {
         ctx.fillRect(Math.round(cx + hw * 0.45 - 2), Math.round(cy + hh * 0.45 - 6), 4, 7);
       }
     }
   } else {
-    // Neighbor-aware broken bridge with glowing holographic blueprint deck!
-    if (landW) {
-      ctx.fillStyle = '#5d3a2f';
-      ctx.fillRect(Math.round(cx - hw * 0.3), Math.round(cy + 2), 4, Math.round(postH));
-      drawIsoBox(ctx, cx - hw * 0.35, cy - hh * 0.35, hw * 0.52, hh * 0.52, 6, pal);
-    } else if (landE) {
-      ctx.fillStyle = '#5d3a2f';
-      ctx.fillRect(Math.round(cx + hw * 0.25), Math.round(cy + 2), 4, Math.round(postH));
-      drawIsoBox(ctx, cx + hw * 0.35, cy + hh * 0.35, hw * 0.52, hh * 0.52, 6, pal);
-    } else if (landN) {
-      ctx.fillStyle = '#5d3a2f';
-      ctx.fillRect(Math.round(cx + hw * 0.15), Math.round(cy), 4, Math.round(postH));
-      drawIsoBox(ctx, cx + hw * 0.35, cy - hh * 0.35, hw * 0.52, hh * 0.52, 6, pal);
-    } else if (landS) {
-      ctx.fillStyle = '#5d3a2f';
-      ctx.fillRect(Math.round(cx - hw * 0.25), Math.round(cy + 3), 4, Math.round(postH));
-      drawIsoBox(ctx, cx - hw * 0.35, cy + hh * 0.35, hw * 0.52, hh * 0.52, 6, pal);
-    }
-
     // Glowing translucent cyan/gold holographic blueprint bridge span (signals "solve trial to rebuild!")
     const pulse = 0.55 + 0.35 * Math.sin(time * 4.2 + x * 0.7 + y * 0.5);
+    const bhw = hw * 0.88;
+    const bhh = hh * 0.88;
     ctx.save();
-    traceIsoDiamond(ctx, cx, cy, hw * 0.88, hh * 0.88);
+    traceIsoDiamond(ctx, cx, cy, bhw, bhh);
     ctx.fillStyle = `rgba(56, 189, 248, ${(0.20 * pulse).toFixed(2)})`;
     ctx.fill();
     ctx.setLineDash([4, 3]);
@@ -2454,26 +2510,63 @@ function drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, cx, cy, elev, theme
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Holographic blueprint plank ribs across span
+    // Holographic blueprint plank ribs aligned parallel to isometric edges
     ctx.strokeStyle = `rgba(253, 224, 71, ${(0.45 * pulse).toFixed(2)})`;
     ctx.lineWidth = 1.1;
     for (const t of [0.3, 0.7]) {
       const pStart = spansX
-        ? { x: cx + (t - 0.5) * hw, y: cy - hh * 0.5 + (t - 0.5) * hh }
-        : { x: cx - (t - 0.5) * hw, y: cy - hh * 0.5 + (t - 0.5) * hh };
+        ? { x: cx + t * bhw, y: cy - bhh + t * bhh }
+        : { x: cx - t * bhw, y: cy - bhh + t * bhh };
       const pEnd = spansX
-        ? { x: cx + (t - 1.0) * hw, y: cy + t * hh * 0.5 }
-        : { x: cx + (1.0 - t) * hw, y: cy + t * hh * 0.5 };
+        ? { x: cx + (t - 1) * bhw, y: cy + t * bhh }
+        : { x: cx + (1 - t) * bhw, y: cy + t * bhh };
       ctx.beginPath();
       ctx.moveTo(pStart.x, pStart.y);
       ctx.lineTo(pEnd.x, pEnd.y);
       ctx.stroke();
     }
     ctx.restore();
+
+    // Neighbor-aware broken bridge shore stubs anchored flush to cliff edge (2*0.24 + 0.52 = 1.00)
+    if (landW) {
+      drawIsoBox(ctx, cx - hw * 0.24, cy - hh * 0.24, hw * 0.52, hh * 0.52, 6, pal);
+    } else if (landE) {
+      drawIsoBox(ctx, cx + hw * 0.24, cy + hh * 0.24, hw * 0.52, hh * 0.52, 6, pal);
+    } else if (landN) {
+      drawIsoBox(ctx, cx + hw * 0.24, cy - hh * 0.24, hw * 0.52, hh * 0.52, 6, pal);
+    } else if (landS) {
+      drawIsoBox(ctx, cx - hw * 0.24, cy + hh * 0.24, hw * 0.52, hh * 0.52, 6, pal);
+    }
   }
 }
 
 // ==================== RICHER 2.5D ISOMETRIC PROPS ====================
+
+function drawGateOuterPosts(ctx, cx, cy, postH, postPal, capColor, neighborMask) {
+  const drawPost = (px, py) => {
+    const topY = py - postH + 2;
+    drawIsoBox(ctx, px, topY, 5.5, 2.75, postH, postPal);
+    if (capColor) {
+      ctx.fillStyle = capColor;
+      ctx.fillRect(Math.round(px - 2), Math.round(topY - 1), 4, 2);
+    }
+  };
+  if (!neighborMask) {
+    drawPost(cx - 7, cy);
+    drawPost(cx + 7, cy);
+    return;
+  }
+  const { sameW, sameE, sameN, sameS, isNsGate = true } = neighborMask;
+  if (isNsGate) {
+    if (!sameS) {
+      if (!sameW) drawPost(cx - 7, cy);
+      if (!sameE) drawPost(cx + 7, cy);
+    }
+  } else if (!sameE) {
+    if (!sameN) drawPost(cx + 7, cy - 4);
+    if (!sameS) drawPost(cx - 7, cy + 4);
+  }
+}
 
 function drawIsoProp(ctx, decorTile, cx, cy, x, y, time, theme = 'highlands', neighborMask = null) {
   if (!decorTile) return;
@@ -2482,8 +2575,8 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time, theme = 'highlands', ne
 
   const isWallTile = decorTile === 'stone_wall' || decorTile === 'ice_wall' || decorTile === 'obsidian_wall';
 
-  // Ground contact shadow (skip under connected masonry walls & open gates)
-  if (!isWallTile && decorTile !== 'mossy_gate_closed') {
+  // Ground contact shadow (skip under connected masonry walls & gates)
+  if (!isWallTile && decorTile !== 'mossy_gate_closed' && decorTile !== 'mossy_gate_open') {
     ctx.fillStyle = 'rgba(15, 23, 42, 0.26)';
     ctx.beginPath();
     ctx.ellipse(cx, cy + 1, 14, 7, 0, 0, Math.PI * 2);
@@ -2613,24 +2706,40 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time, theme = 'highlands', ne
     return;
   }
 
-  if (decorTile === 'mossy_gate_closed') {
-    // Neighbor-aware rune energy gate: sturdy outer gateposts + clean isometric barrier beams!
-    const sameW = neighborMask ? neighborMask.sameW : false;
+  if (decorTile === 'mossy_gate_closed' || decorTile === 'mossy_gate_open') {
+    const isOpen = decorTile === 'mossy_gate_open';
     const sameE = neighborMask ? neighborMask.sameE : false;
-    const sameN = neighborMask ? neighborMask.sameN : false;
     const sameS = neighborMask ? neighborMask.sameS : false;
     const postPal =
       theme === 'citadel'
         ? getThemeTilePalette('obsidian_wall', theme)
         : theme === 'bastion'
           ? { top: '#94a3b8', left: '#475569', right: '#334155' }
-          : TILE_PALETTE.stone_wall;
+          : theme === 'archives'
+            ? getThemeTilePalette('ice_wall', theme)
+            : theme === 'caverns'
+              ? getThemeTilePalette('ice_wall', theme)
+              : TILE_PALETTE.stone_wall;
 
-    // Draw carved stone/rune gatepost ONLY on outer flanking gate corners
-    const isOuterCorner = !neighborMask || ((!sameW || !sameE) && (!sameN || !sameS));
-    if (isOuterCorner) {
-      if (!sameW) drawIsoBox(ctx, cx - 12, cy - 22, 6.5, 3.25, 24, postPal);
-      if (!sameE) drawIsoBox(ctx, cx + 12, cy - 22, 6.5, 3.25, 24, postPal);
+    if (isOpen) {
+      // Flat subtle unlocked rune threshold strip + low theme-matched outer post plinths
+      const openRgb =
+        theme === 'citadel'
+          ? '56, 189, 248'
+          : theme === 'archives'
+            ? '251, 191, 36'
+            : theme === 'caverns'
+              ? '125, 211, 252'
+              : '45, 212, 191';
+      traceIsoDiamond(ctx, cx, cy, hw * 0.72, hh * 0.72);
+      ctx.fillStyle = `rgba(${openRgb}, 0.11)`;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(${openRgb}, 0.34)`;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      drawGateOuterPosts(ctx, cx, cy, 8, postPal, `rgb(${openRgb})`, neighborMask);
+      return;
     }
 
     const pulse = 0.65 + 0.35 * Math.sin(time * 5 + x * 0.6 + y * 0.4);
@@ -2642,6 +2751,9 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time, theme = 'highlands', ne
           : theme === 'archives'
             ? '251, 191, 36'
             : '248, 113, 113';
+
+    // Draw carved stone/rune gatepost ONLY on single-row/single-col outer flanking gate posts
+    drawGateOuterPosts(ctx, cx, cy, 22, postPal, `rgba(${beamRgb}, ${(0.9 * pulse).toFixed(2)})`, neighborMask);
 
     // Subtle glowing rune floor sigil across gate footprint
     traceIsoDiamond(ctx, cx, cy, hw * 0.72, hh * 0.72);
@@ -2687,12 +2799,6 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time, theme = 'highlands', ne
       ctx.lineTo(cx + hw * 0.85, cy - 6);
       ctx.stroke();
     }
-    return;
-  }
-
-  if (decorTile === 'mossy_gate_open') {
-    drawIsoBox(ctx, cx - 16, cy - 14, 6, 3, 14, TILE_PALETTE.mossy_gate_open);
-    drawIsoBox(ctx, cx + 16, cy - 14, 6, 3, 14, TILE_PALETTE.mossy_gate_open);
     return;
   }
 
@@ -3198,6 +3304,7 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
       const getBackElev = (nx, ny) => {
         if (nx < 0 || ny < 0 || nx >= map.width || ny >= map.height) return elev;
         const ng = getEffectiveTile(map, dynamicOverrides, nx, ny).groundTile;
+        if (ng === 'bridge_wood' || ng === 'bridge_broken') return 0;
         return getTileElevation(map, nx, ny, ng);
       };
 
@@ -3221,36 +3328,81 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
           ? Math.max(8, Math.round(rightDrop * ISO_ELEV_PX + (frontRightElev < 0 ? 14 : 0)))
           : 0;
 
-      const shadowBackLeft = backLeftElev > elev && !isLiquid;
-      const shadowBackRight = backRightElev > elev && !isLiquid;
+      const shadowBackLeft = backLeftElev > elev;
+      const shadowBackRight = backRightElev > elev;
       const hash = tileHash(x, y);
 
       // Compute neighbor wall/gate mask for seamless masonry & clean gateposts
       let neighborMask = null;
-      if (decorTile === 'stone_wall' || decorTile === 'ice_wall' || decorTile === 'obsidian_wall' || decorTile === 'mossy_gate_closed') {
-        const getD = (nx, ny) => (nx >= 0 && ny >= 0 && nx < map.width && ny < map.height)
-          ? getEffectiveTile(map, dynamicOverrides, nx, ny).decorTile
+      const isWall = decorTile === 'stone_wall' || decorTile === 'ice_wall' || decorTile === 'obsidian_wall';
+      const isGate = decorTile === 'mossy_gate_closed' || decorTile === 'mossy_gate_open';
+      if (isWall || isGate) {
+        const getNeighbor = (nx, ny) => (nx >= 0 && ny >= 0 && nx < map.width && ny < map.height)
+          ? getEffectiveTile(map, dynamicOverrides, nx, ny)
           : null;
+        const getD = (nx, ny) => getNeighbor(nx, ny)?.decorTile || null;
+        const getE = (nx, ny) => {
+          const nt = getNeighbor(nx, ny);
+          return nt ? getTileElevation(map, nx, ny, nt.groundTile) : elev;
+        };
+        const isSolidFlank = (nx, ny) => {
+          const nt = getNeighbor(nx, ny);
+          if (!nt) return true;
+          return nt.decorTile === 'stone_wall' || nt.decorTile === 'ice_wall' || nt.decorTile === 'obsidian_wall' ||
+                 nt.groundTile === 'water' || nt.groundTile === 'lava';
+        };
+        const sameW = getD(x - 1, y) === decorTile;
+        const sameE = getD(x + 1, y) === decorTile && (!isWall || getE(x + 1, y) >= elev - 0.05);
+        const sameN = getD(x, y - 1) === decorTile;
+        const sameS = getD(x, y + 1) === decorTile && (!isWall || getE(x, y + 1) >= elev - 0.05);
         neighborMask = {
-          sameW: getD(x - 1, y) === decorTile,
-          sameE: getD(x + 1, y) === decorTile,
-          sameN: getD(x, y - 1) === decorTile,
-          sameS: getD(x, y + 1) === decorTile,
+          sameW,
+          sameE,
+          sameN,
+          sameS,
+          isNsGate: isGate && ((!sameW && isSolidFlank(x - 1, y)) || (!sameE && isSolidFlank(x + 1, y)) || (!isSolidFlank(x, y - 1) && !isSolidFlank(x, y + 1))),
         };
       }
 
-      // Scenic Highlands 3D waterfalls on tall cliff edges dropping directly to water
+      // Scenic Highlands 3D waterfalls on tall grass/flower cliff edges dropping directly to water
       const frontLeftGround = (y + 1 < map.height) ? getEffectiveTile(map, dynamicOverrides, x, y + 1).groundTile : null;
       const frontRightGround = (x + 1 < map.width) ? getEffectiveTile(map, dynamicOverrides, x + 1, y).groundTile : null;
-      const waterfallLeft = theme === 'highlands' && !isLiquid && elev >= 2.0 && frontLeftGround === 'water' && leftH >= 24 && (x % 6 === 2);
-      const waterfallRight = theme === 'highlands' && !isLiquid && elev >= 2.0 && frontRightGround === 'water' && rightH >= 24 && (y % 6 === 3);
+      const canEmitWaterfall = groundTile === 'grass' || groundTile === 'grass_flower' || groundTile === 'flower_bed';
+      const waterfallLeft = theme === 'highlands' && canEmitWaterfall && elev >= 2.0 && frontLeftGround === 'water' && leftH >= 24 && (x % 6 === 2);
+      const waterfallRight = theme === 'highlands' && canEmitWaterfall && elev >= 2.0 && frontRightGround === 'water' && rightH >= 24 && (y % 6 === 3);
 
-      items.push({
-        depth: x + y,
-        draw: () => {
-          if (groundTile === 'bridge_wood' || groundTile === 'bridge_broken') {
-            drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, p.x, p.y, elev, theme, time);
-          } else {
+      if (groundTile === 'bridge_wood' || groundTile === 'bridge_broken') {
+        const isFrontLiquid =
+          frontLeftGround === 'water' || frontLeftGround === 'lava' ||
+          frontRightGround === 'water' || frontRightGround === 'lava';
+        const isBroken = groundTile === 'bridge_broken';
+        const isLandTile = (g) => g && g !== 'water' && g !== 'lava' && g !== 'bridge_wood' && g !== 'bridge_broken';
+        const frontLandStub = isBroken && (isLandTile(frontLeftGround) || isLandTile(frontRightGround));
+        items.push({
+          depth: x + y,
+          draw: () => {
+            drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, p.x, p.y, elev, theme, time, 'under');
+          },
+        });
+        items.push({
+          depth: isFrontLiquid && !frontLandStub ? x + y + 1.05 : x + y + 0.02,
+          draw: () => {
+            drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, p.x, p.y, elev, theme, time, 'pilings');
+          },
+        });
+        items.push({
+          depth: x + y + 0.04,
+          draw: () => {
+            drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, p.x, p.y, elev, theme, time, 'deck');
+            if (decorTile) {
+              drawIsoProp(ctx, decorTile, p.x, p.y, x, y, time, theme, neighborMask);
+            }
+          },
+        });
+      } else {
+        items.push({
+          depth: x + y,
+          draw: () => {
             const waveY = groundTile === 'water' ? Math.sin(time * 3 + x * 0.8 + y * 0.7) * 1.1 : 0;
             drawTexturedIsoTile(
               ctx,
@@ -3289,23 +3441,59 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
               ctx.closePath();
               ctx.fill();
 
-              // Animated white foam streaks & splash mist
+              // Animated white foam streaks along cliff chute
               ctx.fillStyle = 'rgba(224, 242, 254, 0.88)';
               const flow = (time * 28 + x * 5 + y * 3) % Math.max(8, wh - 4);
               ctx.fillRect(Math.round((x0 + x1) * 0.5 - 3), Math.round((y0 + y1) * 0.5 + flow), 3, 6);
               ctx.fillRect(Math.round((x0 + x1) * 0.5 + 1), Math.round((y0 + y1) * 0.5 + ((flow + wh * 0.5) % Math.max(8, wh - 4))), 2, 5);
-              ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-              ctx.beginPath();
-              ctx.ellipse((x0 + x1) * 0.5, (y0 + y1) * 0.5 + wh, 10, 4, 0, 0, Math.PI * 2);
-              ctx.fill();
             }
-          }
 
-          if (decorTile) {
-            drawIsoProp(ctx, decorTile, p.x, p.y, x, y, time, theme, neighborMask);
-          }
-        },
-      });
+            if (decorTile) {
+              drawIsoProp(ctx, decorTile, p.x, p.y, x, y, time, theme, neighborMask);
+            }
+          },
+        });
+
+        // Draw waterfall base foam & splash mist AFTER front water tile (x + y + 1) so it never slices off
+        if (waterfallLeft || waterfallRight) {
+          const isL = waterfallLeft;
+          const wh = isL ? leftH : rightH;
+          const xOuter = isL ? p.x - ISO_HW : p.x + ISO_HW;
+          const dxS = isL ? ISO_HW : -ISO_HW;
+          const x0 = xOuter + dxS * 0.25;
+          const x1 = xOuter + dxS * 0.75;
+          const y0 = p.y + ISO_HH * 0.25;
+          const y1 = p.y + ISO_HH * 0.75;
+          items.push({
+            depth: x + y + 1.15,
+            draw: () => {
+              // Seamless water-level cascade footer covering waveY seam
+              ctx.fillStyle = 'rgba(125, 211, 252, 0.90)';
+              ctx.beginPath();
+              ctx.moveTo(x0, y0 + wh - 3);
+              ctx.lineTo(x1, y1 + wh - 3);
+              ctx.lineTo(x1, y1 + wh + 2);
+              ctx.lineTo(x0, y0 + wh + 2);
+              ctx.closePath();
+              ctx.fill();
+
+              const sx = (x0 + x1) * 0.5;
+              const sy = (y0 + y1) * 0.5 + wh;
+              const ripple = 1 + 0.14 * Math.sin(time * 5 + x + y);
+              ctx.strokeStyle = 'rgba(224, 242, 254, 0.65)';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.ellipse(sx, sy + 1, 13 * ripple, 5 * ripple, 0, 0, Math.PI * 2);
+              ctx.stroke();
+
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+              ctx.beginPath();
+              ctx.ellipse(sx, sy, 9.5, 3.8, 0, 0, Math.PI * 2);
+              ctx.fill();
+            },
+          });
+        }
+      }
     }
   }
 

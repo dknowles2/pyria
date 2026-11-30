@@ -389,9 +389,8 @@ export class WorldEngine {
   syncEraBodyClass() {
     if (typeof document !== 'undefined') {
       document.getElementById('app')?.classList.toggle('era-8bit', this.eraKey === '8bit');
-      if (document.body) {
-        document.body.classList.toggle('era-16bit', this.eraKey === '16bit');
-      }
+      document.body?.classList.toggle('era-16bit', this.eraKey === '16bit');
+      document.body?.classList.toggle('era-32bit', this.eraKey === '32bit');
     }
   }
 
@@ -2634,6 +2633,75 @@ export class WorldEngine {
       t === 'column' ||
       t === 'crystal_pillar';
 
+    const mapIdStr = String(this.map?.realmId || this.map?.id || '').toLowerCase();
+    const mapNameStr = String(this.map?.name || '').toLowerCase();
+    const theme = (mapIdStr.includes('bastion') || mapNameStr.includes('bastion') || mapNameStr.includes('shieldwall'))
+      ? 'bastion'
+      : (mapIdStr.includes('archive') || mapNameStr.includes('archive'))
+        ? 'archives'
+        : (mapIdStr.includes('foundry') || mapNameStr.includes('foundry') || mapNameStr.includes('cinder') || mapNameStr.includes('forge'))
+          ? 'foundry'
+          : (mapIdStr.includes('cavern') || mapIdStr.includes('hollow') || mapIdStr.includes('crypt') || mapNameStr.includes('prism'))
+            ? 'caverns'
+            : (mapIdStr.includes('citadel') || mapIdStr.includes('sanctum') || mapIdStr.includes('observatory') || mapIdStr.includes('keep'))
+              ? 'citadel'
+              : 'highlands';
+
+    const ISO32_THEME_MINIMAP = {
+      bastion: {
+        brass_floor: '#53677d',
+        lava: '#0e7490',
+        stone_floor: '#a8b6c8',
+        bridge_wood: '#7c8da1',
+        bridge_broken: '#475569',
+        gear_prop: '#5eead4',
+        torch: '#2dd4bf',
+        mossy_gate_closed: '#2dd4bf',
+        mossy_gate_open: '#5eead4',
+      },
+      foundry: {
+        brass_floor: '#c6863b',
+        stone_floor: '#8c97a8',
+        lava: '#f97316',
+        bridge_wood: '#94a3b8',
+        bridge_broken: '#64748b',
+        mossy_gate_closed: '#f87171',
+        mossy_gate_open: '#2dd4bf',
+      },
+      caverns: {
+        ice_wall: '#2b4f82',
+        ice_floor: '#38bdf8',
+        obsidian_floor: '#262140',
+        bridge_wood: '#5b82b8',
+        bridge_broken: '#3b5d8f',
+        crystal_pillar: '#c084fc',
+        mossy_gate_closed: '#f87171',
+        mossy_gate_open: '#7dd3fc',
+      },
+      archives: {
+        ice_wall: '#244760',
+        ice_floor: '#2dd4bf',
+        obsidian_floor: '#1d2b3e',
+        stone_floor: '#94a3b8',
+        bridge_wood: '#38989b',
+        bridge_broken: '#276d70',
+        crystal_pillar: '#fbbf24',
+        mossy_gate_closed: '#fbbf24',
+        mossy_gate_open: '#fbbf24',
+      },
+      citadel: {
+        obsidian_floor: '#241f3f',
+        obsidian_wall: '#2d2452',
+        star_tile: '#2a2461',
+        bridge_wood: '#3b306e',
+        bridge_broken: '#2a2152',
+        mossy_gate_closed: '#e879f9',
+        mossy_gate_open: '#38bdf8',
+      },
+    };
+    const themeMap = ISO32_THEME_MINIMAP[theme] || null;
+    const getIsoColor = (tileKey) => (themeMap && themeMap[tileKey]) || MINIMAP_COLORS[tileKey];
+
     // Painter's order: back-to-front isometric render
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
@@ -2648,12 +2716,12 @@ export class WorldEngine {
         const minAdj = Math.min(southElev, eastElev);
         const wallH = Math.max(0, (e - minAdj) * elevStep);
 
-        const baseHex = MINIMAP_COLORS[g] || '#334155';
+        const baseHex = getIsoColor(g) || '#334155';
         const heightBoost = 0.92 + Math.min(0.32, e * 0.085);
         const topCol = g === 'water'
           ? '#22b8f0'
           : g === 'lava'
-            ? '#f97316'
+            ? baseHex
             : shadeHex(baseHex, heightBoost);
 
         let leftCol;
@@ -2688,12 +2756,17 @@ export class WorldEngine {
           octx.stroke();
         }
 
-        // Shoreline foam on water tiles next to higher land
-        if (g === 'water') {
-          const nLand = y > 0 && groundGrid[y - 1][x] !== 'water' && groundGrid[y - 1][x] !== 'bridge_wood';
-          const wLand = x > 0 && groundGrid[y][x - 1] !== 'water' && groundGrid[y][x - 1] !== 'bridge_wood';
+        // Shoreline foam / molten edge glow on water/lava tiles next to higher land
+        if (g === 'water' || g === 'lava') {
+          const isBridgeAdj = (t) => t === 'bridge_wood' || t === 'bridge_broken' || t === g;
+          const nLand = y > 0 && !isBridgeAdj(groundGrid[y - 1][x]);
+          const wLand = x > 0 && !isBridgeAdj(groundGrid[y][x - 1]);
           if (nLand || wLand) {
-            octx.strokeStyle = 'rgba(186, 230, 253, 0.72)';
+            octx.strokeStyle = g === 'water'
+              ? 'rgba(186, 230, 253, 0.72)'
+              : theme === 'bastion'
+                ? 'rgba(94, 234, 212, 0.58)'
+                : 'rgba(253, 186, 116, 0.55)';
             octx.lineWidth = 0.7;
             octx.beginPath();
             if (nLand) {
@@ -2709,7 +2782,8 @@ export class WorldEngine {
         }
 
         // Miniature 3D extruded decor props on top of the diamond
-        if (d && MINIMAP_COLORS[d]) {
+        const dCol = d ? getIsoColor(d) : null;
+        if (d && dCol) {
           if (d === 'tree' || d === 'pine_tree') {
             const ph = Math.max(2.6, mHW * 1.15);
             const pw = mHW * 0.72;
@@ -2727,9 +2801,10 @@ export class WorldEngine {
             octx.closePath();
             octx.fillStyle = d === 'pine_tree' ? '#14532d' : '#1b4332';
             octx.fill();
+          } else if (d === 'mossy_gate_open') {
+            drawMiniDiamond(cx, cy, mHW * 0.72, mHH * 0.72, dCol);
           } else if (isWallDecor(d)) {
             const wh = Math.max(2.6, elevStep * 1.25);
-            const dCol = MINIMAP_COLORS[d];
             drawMiniPrism(
               cx,
               cy - wh,
@@ -2742,7 +2817,6 @@ export class WorldEngine {
             );
           } else {
             const bh = Math.max(1.4, elevStep * 0.65);
-            const dCol = MINIMAP_COLORS[d];
             drawMiniPrism(
               cx,
               cy - bh,
