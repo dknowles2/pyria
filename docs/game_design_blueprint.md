@@ -8,7 +8,7 @@
 ## 1. Locked-In Architecture & Terminology
 
 * **Repository**: `~/src/pyria` (`https://github.com/dknowles2/pyria`)
-* **Hosting & State**: Hosted on **`elzar`** (Debian 13, Python 3 available, 23 GB free) using a lightweight **Python 3 + SQLite** server to serve the web app and persist save progress, Byte Shards, hint history, and parent difficulty overrides (fronted by a Cloudflare tunnel later).
+* **Hosting & State**: Public production runs on **Cloudflare Workers + Static Assets + D1** (`worker/`), with a lightweight local **Python 3 + SQLite** server (`server/`) for local development and content authoring to persist save progress, Byte Shards, hint history, and parent difficulty overrides.
 * **Game Runtime**: **Web App** — HTML5 Canvas / PixiJS (for 8-bit & 16-bit 2D) seamlessly transitioning to Three.js (for 3D eras), running real CPython safely in the browser via **Pyodide** (WebAssembly) with execution-step/timeout protection.
 * **Data Format**: **Engine-agnostic JSON** files in `content/` for all Eras, Realms, Trials, NPCs, items, and dialogue.
 * **Hierarchy**: **`Era` → `Realm` → `Trial`**

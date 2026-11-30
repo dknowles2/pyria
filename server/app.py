@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Pyria lightweight Python 3 stdlib + SQLite game & builder server.
 
-Runs identically on macOS (local dev) and Debian 13 (elzar) with zero
-third-party dependencies.
+Runs locally on macOS and Linux with zero third-party dependencies.
 """
 
 from __future__ import annotations

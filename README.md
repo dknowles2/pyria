@@ -248,4 +248,4 @@ It starts the local dev server on a throwaway database, seeds a fresh hero in ea
 
 - [Game Design Blueprint](docs/game_design_blueprint.md) — Narrative arc, 7-Era visual roadmap, curriculum cadence, and economy
 - [Concept Art & Sprite Specs](assets/concept-art/README.md) — Visual targets, 8-bit/16-bit sprite specs, and modular Z-layer order
-- [Server & Deployment Guide](server/README.md) — Local server options, SQLite save API, security hardening, tests, and `elzar` deployment
+- [Local Server Guide](server/README.md) — Local server options, SQLite save API, and automated tests
