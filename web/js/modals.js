@@ -345,7 +345,7 @@ export class ModalManager {
             <span class="pill pill-blue">${escapeHtml(npc.role)}</span>
           </div>
         </div>
-        <button class="btn btn-sm btn-ghost" data-close>✕</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
       </div>
       <div class="dialogue-box">
         <canvas id="modal-npc-canvas" width="64" height="64" class="pixel-canvas npc-portrait-canvas"></canvas>
@@ -355,8 +355,8 @@ export class ModalManager {
         </div>
       </div>
       <div class="modal-footer">
-        ${extraAction ? `<button id="modal-extra-action" class="btn btn-gold">${escapeHtml(extraAction.label)}</button>` : ''}
-        <button class="btn btn-primary" data-close>${t('modal.got-it')}</button>
+        ${extraAction ? `<button type="button" id="modal-extra-action" class="btn btn-gold">${escapeHtml(extraAction.label)}</button>` : ''}
+        <button type="button" class="btn btn-primary" data-close>${t('modal.got-it')}</button>
       </div>
       `,
       'modal-compact'
@@ -397,6 +397,11 @@ export class ModalManager {
         extraAction.onClick();
       });
     }
+
+    // Focus the dismiss button, never the extra action, so Enter closes the
+    // dialogue instead of firing a side effect like opening a trial.
+    const dismissBtn = this.content.querySelector('.modal-footer [data-close]');
+    dismissBtn?.focus();
   }
 
   // ==================== CHEST PICKUP MODAL ====================
@@ -453,7 +458,7 @@ export class ModalManager {
             ${alreadyFound ? `<span class="pill pill-green">${t('egg.pill.discovered')}</span>` : `<span class="pill pill-gold">${t('reward.shardPill', { shards: shardReward })}</span>`}
           </div>
         </div>
-        <button class="btn btn-sm btn-ghost" data-close>✕</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
       </div>
       <div class="kit-reward-card">
         <h3 style="margin:0; color:var(--accent-gold);">${escapeHtml(entity.title || entity.label)}</h3>
@@ -461,7 +466,7 @@ export class ModalManager {
         <p class="muted-text" style="margin:0;">${hintLine}</p>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-primary" data-close>${t('modal.awesome-2')}</button>
+        <button type="button" class="btn btn-primary" data-close>${t('modal.awesome-2')}</button>
       </div>
       `,
       'modal-compact'
@@ -470,6 +475,9 @@ export class ModalManager {
     this.content.querySelectorAll('[data-close]').forEach((btn) => {
       btn.addEventListener('click', () => this.close());
     });
+
+    const dismissBtn = this.content.querySelector('.modal-footer [data-close]');
+    dismissBtn?.focus();
   }
 
   // ==================== PYTHON TRIAL MODAL ====================
