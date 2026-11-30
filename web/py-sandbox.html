@@ -591,8 +591,8 @@ def _pyria_run_charcreate(payload_json, emit_stdout=None):
         if not isinstance(hero_name, str):
             raise TypeError('set_name() needs text inside quotes, like set_name("Rowan")')
         cleaned = hero_name.strip()
-        if len(cleaned) < 2 or len(cleaned) > 16:
-            raise ValueError("Hero name must be between 2 and 16 characters long!")
+        if len(cleaned) < 2 or len(cleaned) > 24:
+            raise ValueError("Hero name must be between 2 and 24 characters long!")
         state["name"] = cleaned
         events.append(f"Hero name set to {cleaned}!")
         print(f"Name forged: {cleaned}")

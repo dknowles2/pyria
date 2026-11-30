@@ -3889,7 +3889,7 @@ export class ModalManager {
         <div>
           <h2>${t('modal.rename-hero')}</h2>
           <div class="modal-badges">
-            <span class="pill pill-blue">${t('modal.2-16-characters')}</span>
+            <span class="pill pill-blue">${t('modal.2-24-characters')}</span>
           </div>
         </div>
         <button class="btn btn-sm btn-ghost" data-close>✕</button>
@@ -3910,7 +3910,7 @@ export class ModalManager {
           placeholder="${t('rename.placeholder')}"
           autocomplete="off"
           minlength="2"
-          maxlength="16"
+          maxlength="24"
         />
         <div id="rename-hero-error" class="forge-error hidden"></div>
       </div>
@@ -3930,7 +3930,7 @@ export class ModalManager {
     const submit = async () => {
       const nextName = String(inputEl?.value || '').trim();
       const charCount = Array.from(nextName).length;
-      if (charCount < 2 || charCount > 16) {
+      if (charCount < 2 || charCount > 24) {
         if (errEl) {
           errEl.textContent = t('rename.lengthError');
           errEl.classList.remove('hidden');
