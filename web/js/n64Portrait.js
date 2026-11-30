@@ -13,7 +13,7 @@ import {
 } from './n64Characters.js?v=20261127v';
 
 const PORTRAIT_SIZE = 160;
-const DRAGON_KEYS = new Set(['spark', 'pebble', 'emberwing', 'glacier', 'bramble', 'mire', 'nova']);
+const DRAGON_KEYS = new Set(['spark', 'pebble', 'emberwing', 'glacier', 'bramble', 'mire', 'gale', 'nova']);
 
 function mat4Perspective(fovRad, aspect, near, far) {
   const f = 1.0 / Math.tan(fovRad * 0.5);

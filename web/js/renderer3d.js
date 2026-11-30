@@ -83,6 +83,7 @@ const DRAGON_PALETTES = {
   spark: { body: '#ca8a04', light: '#facc15', belly: '#fef9c3', wing: '#38bdf8', horn: '#ffffff' },
   mire: { body: '#0f766e', light: '#14b8a6', belly: '#99f6e4', wing: '#a3e635', horn: '#fde047' },
   gale: { body: '#0d9488', light: '#2dd4bf', belly: '#fef08a', wing: '#e2e8f0', horn: '#fde047' },
+  nova: { body: '#475bd6', light: '#818cf8', belly: '#fde07a', wing: '#f07529', horn: '#fae670' },
 };
 
 const DIR_TO_YAW = {

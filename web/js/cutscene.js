@@ -12,6 +12,7 @@ import {
   TEX,
   getN64TextureAtlas,
 } from './n64Textures.js?v=20261127u';
+import { biomeKeyForMap } from './n64Biomes.js?v=20261129a';
 import { drawCutscene3DStage } from './renderer3d.js?v=20261128b';
 
 function escapeHtml(str) {
@@ -22,26 +23,378 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-const BIOME_BACKDROPS = {
-  'realm-01-meadow': ['#14281d', '#0b1510'],
-  'realm-02-ruins': ['#1c2434', '#0c101a'],
-  'realm-03-cavern': ['#311612', '#140908'],
-  'realm-04-hollow': ['#12263a', '#09121e'],
-  'realm-05-woods': ['#15281c', '#0a140e'],
-  'realm-06-crypt': ['#10262b', '#071216'],
-  'realm-64-01-valley': ['#1d4ed8', '#143628'],
-  'realm-64-07-mesh': ['#0e7490', '#134e4a'],
-  'realm-64-08-terrace': ['#0b1026', '#312e81'],
-  'realm-64-09-mounting': ['#155e75', '#1e293b'],
-  'realm-64-10-hive': ['#a16207', '#422006'],
-  'realm-64-11-scale': ['#3f3f46', '#18181b'],
-  'realm-64-12-crest': ['#7c2d12', '#431407'],
-  'realm-64-05-workshop': ['#9a3412', '#1c1917'],
-  'realm-64-13-signal': ['#065f46', '#022c22'],
-  'realm-64-02-courtyard': ['#1e40af', '#334155'],
-  'realm-64-14-keystone': ['#4c1d95', '#1e1b4b'],
-  'realm-64-04-sanctum': ['#2e1065', '#7f1d1d'],
+const TILED_BIOME_PROFILES = {
+  meadow: {
+    sky8: ['#14281d', '#1e3a2f', '#0b1510'],
+    sky16: ['#1e3a8a', '#38bdf8', '#bae6fd'],
+    hill8: '#14281d',
+    hill16: '#1e6b4a',
+    skyDecor8: 'stars',
+    skyDecor16: 'clouds',
+    sun16: true,
+    ground: 'grass',
+    path: 'dirt_path',
+    accent: 'grass_flower',
+    liquid: 'water',
+    propOuter8: 'tree',
+    propOuter16: 'pine_tree',
+    propInner: 'torch',
+  },
+  woods: {
+    sky8: ['#15281c', '#1e3a2f', '#0a140e'],
+    sky16: ['#14532d', '#22c55e', '#bbf7d0'],
+    hill8: '#12261a',
+    hill16: '#166534',
+    skyDecor8: 'stars',
+    skyDecor16: 'clouds',
+    sun16: true,
+    ground: 'grass',
+    path: 'dirt_path',
+    accent: 'flower_bed',
+    liquid: 'water',
+    propOuter8: 'tree',
+    propOuter16: 'tree',
+    propInner: 'torch',
+  },
+  ruins: {
+    sky8: ['#1c2434', '#263147', '#0c101a'],
+    sky16: ['#1e40af', '#60a5fa', '#fde68a'],
+    hill8: '#1e293b',
+    hill16: '#475569',
+    skyDecor8: 'stars',
+    skyDecor16: 'clouds',
+    sun16: true,
+    ground: 'stone_floor',
+    path: 'dirt_path',
+    accent: 'grass',
+    liquid: 'water',
+    propOuter8: 'stone_wall',
+    propOuter16: 'stone_wall',
+    propInner: 'torch',
+  },
+  cavern: {
+    sky8: ['#311612', '#451a14', '#140908'],
+    sky16: ['#450a0a', '#991b1b', '#f97316'],
+    hill8: '#291210',
+    hill16: '#451a14',
+    skyDecor8: 'embers',
+    skyDecor16: 'embers',
+    sun16: false,
+    ground: 'stone_floor',
+    path: 'obsidian_floor',
+    accent: 'dirt_path',
+    liquid: 'lava',
+    propOuter8: 'column',
+    propOuter16: 'crystal_pillar',
+    propInner: 'torch',
+  },
+  hollow: {
+    sky8: ['#12263a', '#1e3a5f', '#09121e'],
+    sky16: ['#0c4a6e', '#38bdf8', '#e0f2fe'],
+    hill8: '#1e3a5f',
+    hill16: '#64748b',
+    skyDecor8: 'snow',
+    skyDecor16: 'snow',
+    sun16: false,
+    ground: 'ice_floor',
+    path: 'stone_floor',
+    accent: 'dirt_path',
+    liquid: 'water',
+    propOuter8: 'pine_tree',
+    propOuter16: 'pine_tree',
+    propInner: 'crystal_pillar',
+  },
+  crypt: {
+    sky8: ['#10262b', '#16353d', '#071216'],
+    sky16: ['#0f172a', '#1e293b', '#334155'],
+    hill8: '#0f1f24',
+    hill16: '#1e293b',
+    skyDecor8: 'stars',
+    skyDecor16: 'stars',
+    sun16: false,
+    ground: 'stone_floor',
+    path: 'obsidian_floor',
+    accent: 'dirt_path',
+    liquid: null,
+    propOuter8: 'stone_wall',
+    propOuter16: 'stone_wall',
+    propInner: 'torch',
+  },
+  keep: {
+    sky8: ['#18102a', '#2b1947', '#0a0714'],
+    sky16: ['#1e1b4b', '#312e81', '#4c1d95'],
+    hill8: '#1b1330',
+    hill16: '#2e1065',
+    skyDecor8: 'stars',
+    skyDecor16: 'stars',
+    sun16: false,
+    ground: 'obsidian_floor',
+    path: 'stone_floor',
+    accent: null,
+    liquid: null,
+    propOuter8: 'obsidian_wall',
+    propOuter16: 'obsidian_wall',
+    propInner: 'column',
+  },
+  citadel: {
+    sky8: ['#14081f', '#2e1065', '#090412'],
+    sky16: ['#14081f', '#3b0764', '#7f1d1d'],
+    hill8: '#230d3d',
+    hill16: '#3b0764',
+    skyDecor8: 'stars',
+    skyDecor16: 'stars',
+    sun16: false,
+    ground: 'obsidian_floor',
+    path: 'stone_floor',
+    accent: 'star_tile',
+    liquid: null,
+    propOuter8: 'obsidian_wall',
+    propOuter16: 'obsidian_wall',
+    propInner: 'crystal_pillar',
+  },
+  shallows: {
+    sky8: ['#0c4a6e', '#0284c7', '#082f49'],
+    sky16: ['#0369a1', '#38bdf8', '#bae6fd'],
+    hill8: '#0e7490',
+    hill16: '#0d9488',
+    skyDecor8: 'stars',
+    skyDecor16: 'clouds',
+    sun16: true,
+    ground: 'sand',
+    path: 'dirt_path',
+    accent: 'grass_flower',
+    liquid: 'water',
+    propOuter8: 'coral',
+    propOuter16: 'coral',
+    propInner: 'torch',
+  },
+  grotto: {
+    sky8: ['#0c2d48', '#145374', '#071a2b'],
+    sky16: ['#082f49', '#0e7490', '#22d3ee'],
+    hill8: '#0e3b5c',
+    hill16: '#155e75',
+    skyDecor8: 'stars',
+    skyDecor16: 'stars',
+    sun16: false,
+    ground: 'stone_floor',
+    path: 'sand',
+    accent: 'dirt_path',
+    liquid: 'water',
+    propOuter8: 'crystal_pillar',
+    propOuter16: 'crystal_pillar',
+    propInner: 'coral',
+  },
+  lighthouse: {
+    sky8: ['#172554', '#1d4ed8', '#0c1938'],
+    sky16: ['#1e3a8a', '#3b82f6', '#fde68a'],
+    hill8: '#1e3a5f',
+    hill16: '#1e6b4a',
+    skyDecor8: 'stars',
+    skyDecor16: 'clouds',
+    sun16: true,
+    ground: 'grass',
+    path: 'dirt_path',
+    accent: 'sand',
+    liquid: 'water',
+    propOuter8: 'coral',
+    propOuter16: 'pine_tree',
+    propInner: 'coral',
+  },
+  courtyard: {
+    sky8: ['#1e293b', '#334155', '#0f172a'],
+    sky16: ['#1e40af', '#60a5fa', '#fde68a'],
+    hill8: '#334155',
+    hill16: '#64748b',
+    skyDecor8: 'stars',
+    skyDecor16: 'clouds',
+    sun16: true,
+    ground: 'brass_floor',
+    path: 'stone_floor',
+    accent: 'obsidian_floor',
+    liquid: null,
+    propOuter8: 'stone_wall',
+    propOuter16: 'stone_wall',
+    propInner: 'gear_prop',
+  },
+  foundry: {
+    sky8: ['#3b1212', '#5c1d14', '#1c0a0a'],
+    sky16: ['#451a03', '#b45309', '#fb923c'],
+    hill8: '#3f1d14',
+    hill16: '#78350f',
+    skyDecor8: 'embers',
+    skyDecor16: 'embers',
+    sun16: false,
+    ground: 'brass_floor',
+    path: 'stone_floor',
+    accent: null,
+    liquid: 'lava',
+    propOuter8: 'gear_prop',
+    propOuter16: 'gear_prop',
+    propInner: 'column',
+  },
+  chronometer: {
+    sky8: ['#17153b', '#2e236c', '#0b0a1f'],
+    sky16: ['#1e1b4b', '#4338ca', '#b45309'],
+    hill8: '#231f4d',
+    hill16: '#3730a3',
+    skyDecor8: 'stars',
+    skyDecor16: 'stars',
+    sun16: false,
+    ground: 'brass_floor',
+    path: 'stone_floor',
+    accent: 'star_tile',
+    liquid: null,
+    propOuter8: 'obsidian_wall',
+    propOuter16: 'obsidian_wall',
+    propInner: 'gear_prop',
+  },
+  alembic: {
+    sky8: ['#0b1026', '#1e1b4b', '#090d1f'],
+    sky16: ['#0b1026', '#1e1b4b', '#38bdf8'],
+    hill8: '#1e1b4b',
+    hill16: '#312e81',
+    skyDecor8: 'stars',
+    skyDecor16: 'stars',
+    sun16: false,
+    ground: 'obsidian_floor',
+    path: 'stone_floor',
+    accent: 'ice_floor',
+    liquid: null,
+    propOuter8: 'ice_wall',
+    propOuter16: 'ice_wall',
+    propInner: 'crystal_pillar',
+  },
+  vault: {
+    sky8: ['#0f172a', '#1e293b', '#090d18'],
+    sky16: ['#111827', '#1e3a5f', '#475569'],
+    hill8: '#1e293b',
+    hill16: '#334155',
+    skyDecor8: 'stars',
+    skyDecor16: 'stars',
+    sun16: false,
+    ground: 'stone_floor',
+    path: 'dirt_path',
+    accent: 'brass_floor',
+    liquid: null,
+    propOuter8: 'obsidian_wall',
+    propOuter16: 'obsidian_wall',
+    propInner: 'crystal_pillar',
+  },
+  core: {
+    sky8: ['#2b0a0a', '#4c1111', '#140505'],
+    sky16: ['#2e0712', '#7f1d1d', '#ea580c'],
+    hill8: '#3b0f0f',
+    hill16: '#5c1414',
+    skyDecor8: 'embers',
+    skyDecor16: 'embers',
+    sun16: false,
+    ground: 'obsidian_floor',
+    path: 'stone_floor',
+    accent: 'brass_floor',
+    liquid: 'lava',
+    propOuter8: 'crystal_pillar',
+    propOuter16: 'crystal_pillar',
+    propInner: 'gear_prop',
+  },
+  clouddock: {
+    sky8: ['#1e3a8a', '#3b82f6', '#172554'],
+    sky16: ['#1d4ed8', '#60a5fa', '#fef3c7'],
+    hill8: '#334155',
+    hill16: '#94a3b8',
+    skyDecor8: 'stars',
+    skyDecor16: 'clouds',
+    sun16: true,
+    ground: 'cloud_floor',
+    path: 'dirt_path',
+    accent: 'star_tile',
+    liquid: null,
+    propOuter8: 'column',
+    propOuter16: 'column',
+    propInner: 'pine_tree',
+  },
+  starbridge: {
+    sky8: ['#0b1026', '#1e1b4b', '#070918'],
+    sky16: ['#0b1026', '#312e81', '#6366f1'],
+    hill8: '#1e1b4b',
+    hill16: '#3730a3',
+    skyDecor8: 'stars',
+    skyDecor16: 'stars',
+    sun16: false,
+    ground: 'star_tile',
+    path: 'stone_floor',
+    accent: 'cloud_floor',
+    liquid: null,
+    propOuter8: 'crystal_pillar',
+    propOuter16: 'crystal_pillar',
+    propInner: 'column',
+  },
+  bastion: {
+    sky8: ['#0f172a', '#312e81', '#090d1a'],
+    sky16: ['#1e1b4b', '#4338ca', '#7c3aed'],
+    hill8: '#1e293b',
+    hill16: '#312e81',
+    skyDecor8: 'stars',
+    skyDecor16: 'stars',
+    sun16: false,
+    ground: 'cloud_floor',
+    path: 'dirt_path',
+    accent: 'star_tile',
+    liquid: null,
+    propOuter8: 'obsidian_wall',
+    propOuter16: 'obsidian_wall',
+    propInner: 'column',
+  },
+  throne: {
+    sky8: ['#14081f', '#2e1065', '#090412'],
+    sky16: ['#14081f', '#3b0764', '#991b1b'],
+    hill8: '#230d3d',
+    hill16: '#4c1d95',
+    skyDecor8: 'stars',
+    skyDecor16: 'stars',
+    sun16: false,
+    ground: 'star_tile',
+    path: 'stone_floor',
+    accent: 'obsidian_floor',
+    liquid: null,
+    propOuter8: 'obsidian_wall',
+    propOuter16: 'obsidian_wall',
+    propInner: 'crystal_pillar',
+  },
 };
+
+export function resolveTiledBiome(realmId) {
+  const id = String(realmId || '').toLowerCase();
+  if (id.includes('throne')) return { key: 'throne', ...TILED_BIOME_PROFILES.throne };
+  if (id.includes('citadel') || id.includes('sanctum')) return { key: 'citadel', ...TILED_BIOME_PROFILES.citadel };
+  if (id.includes('keep')) return { key: 'keep', ...TILED_BIOME_PROFILES.keep };
+  if (id.includes('crypt')) return { key: 'crypt', ...TILED_BIOME_PROFILES.crypt };
+  if (id.includes('core')) return { key: 'core', ...TILED_BIOME_PROFILES.core };
+  if (id.includes('foundry') || id.includes('32-06-bastion')) return { key: 'foundry', ...TILED_BIOME_PROFILES.foundry };
+  if (id.includes('cavern') && !id.includes('32-03')) return { key: 'cavern', ...TILED_BIOME_PROFILES.cavern };
+  if (id.includes('terrace')) return { key: 'cavern', ...TILED_BIOME_PROFILES.cavern };
+  if (id.includes('hollow')) return { key: 'hollow', ...TILED_BIOME_PROFILES.hollow };
+  if (id.includes('alembic') || id.includes('32-03-caverns') || id.includes('archive') || id.includes('observatory') || id.includes('atelier')) {
+    return { key: 'alembic', ...TILED_BIOME_PROFILES.alembic };
+  }
+  if (id.includes('shallows') || id.includes('market')) return { key: 'shallows', ...TILED_BIOME_PROFILES.shallows };
+  if (id.includes('grotto')) return { key: 'grotto', ...TILED_BIOME_PROFILES.grotto };
+  if (id.includes('lighthouse')) return { key: 'lighthouse', ...TILED_BIOME_PROFILES.lighthouse };
+  if (id.includes('chronometer')) return { key: 'chronometer', ...TILED_BIOME_PROFILES.chronometer };
+  if (id.includes('courtyard') || id.includes('pendulum') || id.includes('workshop')) {
+    return { key: 'courtyard', ...TILED_BIOME_PROFILES.courtyard };
+  }
+  if (id.includes('vault')) return { key: 'vault', ...TILED_BIOME_PROFILES.vault };
+  if (id.includes('clouddock')) return { key: 'clouddock', ...TILED_BIOME_PROFILES.clouddock };
+  if (id.includes('starbridge')) return { key: 'starbridge', ...TILED_BIOME_PROFILES.starbridge };
+  if (id.includes('bastion')) return { key: 'bastion', ...TILED_BIOME_PROFILES.bastion };
+  if (id.includes('ruins')) return { key: 'ruins', ...TILED_BIOME_PROFILES.ruins };
+  if (id.includes('woods')) return { key: 'woods', ...TILED_BIOME_PROFILES.woods };
+  return { key: 'meadow', ...TILED_BIOME_PROFILES.meadow };
+}
+
+export function resolveN64Biome(realmId) {
+  return biomeKeyForMap({ realmId, id: realmId });
+}
 
 // Extract a single 56x56 tileable texture from the procedural N64 atlas as a CanvasPattern
 const N64_PATTERNS = new Map();
@@ -74,27 +427,20 @@ function getN64Pattern(ctx, slot) {
   }
 }
 
-// Live 8-Bit NES / 16-Bit SNES tileset stage using real game tiles
+// Live 8-Bit NES / 16-Bit SNES tileset stage using real game tiles matching the realm's biome
 function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
   const is16 = eraKey === '16bit';
-  const [cTop, cBot] = BIOME_BACKDROPS[realmId] || (is16 ? ['#1d4ed8', '#0f172a'] : ['#0f172a', '#080c17']);
+  const biome = resolveTiledBiome(realmId);
+  const [cTop, cMid, cBot] = is16 ? biome.sky16 : biome.sky8;
   const sky = ctx.createLinearGradient(0, 0, 0, 88);
-  sky.addColorStop(0, is16 ? '#1e3a8a' : cTop);
-  sky.addColorStop(0.65, is16 ? '#38bdf8' : '#1e293b');
-  sky.addColorStop(1, is16 ? '#bae6fd' : cBot);
+  sky.addColorStop(0, cTop);
+  sky.addColorStop(0.65, cMid);
+  sky.addColorStop(1, cBot);
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, 320, 148);
 
-  // Pixel stars (8-bit) or drifting SNES clouds (16-bit)
-  if (!is16) {
-    for (let i = 0; i < 24; i++) {
-      const sx = (i * 47 + 13) % 316;
-      const sy = (i * 29 + 7) % 58;
-      const tw = Math.sin(now * 0.004 + i) > 0.2 ? 0.85 : 0.35;
-      ctx.fillStyle = `rgba(254, 240, 138, ${tw})`;
-      ctx.fillRect(sx, sy, 2, 2);
-    }
-  } else {
+  const skyDecor = is16 ? biome.skyDecor16 : biome.skyDecor8;
+  if (skyDecor === 'clouds') {
     const drift = (now * 0.008) % 360;
     for (let i = 0; i < 5; i++) {
       const cx = ((i * 78 + drift) % 360) - 24;
@@ -103,10 +449,32 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
       ctx.fillRect(Math.round(cx), cy, 26, 6);
       ctx.fillRect(Math.round(cx + 5), cy - 4, 16, 4);
     }
+  } else if (skyDecor === 'embers') {
+    for (let i = 0; i < 20; i++) {
+      const ex = (i * 43 + Math.round(Math.sin(now * 0.003 + i) * 8) + 320) % 320;
+      const ey = (64 - ((now * 0.015 + i * 19) % 64));
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(251, 146, 60, 0.85)' : 'rgba(254, 240, 138, 0.8)';
+      ctx.fillRect(Math.round(ex), Math.round(ey), 2, 2);
+    }
+  } else if (skyDecor === 'snow') {
+    for (let i = 0; i < 24; i++) {
+      const sx = (i * 37 + Math.round(Math.sin(now * 0.002 + i) * 6) + 320) % 320;
+      const sy = (now * 0.012 + i * 17) % 66;
+      ctx.fillStyle = 'rgba(224, 242, 254, 0.85)';
+      ctx.fillRect(Math.round(sx), Math.round(sy), 2, 2);
+    }
+  } else {
+    for (let i = 0; i < 24; i++) {
+      const sx = (i * 47 + 13) % 316;
+      const sy = (i * 29 + 7) % 58;
+      const tw = Math.sin(now * 0.004 + i) > 0.2 ? 0.85 : 0.35;
+      ctx.fillStyle = `rgba(254, 240, 138, ${tw})`;
+      ctx.fillRect(sx, sy, 2, 2);
+    }
   }
 
-  // Distant pixel hills + warm SNES sunbeam in 16-bit
-  ctx.fillStyle = is16 ? '#1e6b4a' : '#14281d';
+  // Distant pixel hills + warm SNES sunbeam in sunlit 16-bit biomes
+  ctx.fillStyle = is16 ? biome.hill16 : biome.hill8;
   ctx.beginPath();
   ctx.moveTo(0, 74);
   for (let x = 0; x <= 320; x += 32) {
@@ -117,7 +485,7 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
   ctx.closePath();
   ctx.fill();
 
-  if (is16) {
+  if (is16 && biome.sun16) {
     const sun = ctx.createRadialGradient(48, 18, 4, 48, 18, 150);
     sun.addColorStop(0, 'rgba(254, 243, 199, 0.28)');
     sun.addColorStop(1, 'rgba(254, 243, 199, 0)');
@@ -129,17 +497,21 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
   const T = 16;
   const startY = 68;
   const cols = 20;
+  const isCoastal = biome.key === 'shallows' || biome.key === 'grotto' || biome.key === 'lighthouse';
+  const outerProp = is16 ? biome.propOuter16 : biome.propOuter8;
+  const innerProp = biome.propInner;
+
   for (let row = 0; row < 5; row++) {
     const y = startY + row * T;
     for (let col = 0; col < cols; col++) {
       const x = col * T;
-      let gTile = 'grass';
-      if (row === 0 && (col === 8 || col === 9 || col === 10 || col === 11)) {
-        gTile = 'water';
+      let gTile = biome.ground;
+      if (biome.liquid && row === 0 && (isCoastal || (col >= 7 && col <= 12))) {
+        gTile = biome.liquid;
       } else if (row === 2 || row === 3) {
-        gTile = 'dirt_path';
-      } else if ((col + row) % 5 === 0) {
-        gTile = 'grass_flower';
+        gTile = biome.path;
+      } else if (biome.accent && (col + row) % 5 === 0) {
+        gTile = biome.accent;
       }
       if (sprites) {
         const tileId = is16 && typeof sprites.getTileVariantId === 'function'
@@ -147,19 +519,31 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
           : gTile;
         sprites.drawTile(ctx, tileId, eraKey, x, y, T, T);
       } else {
-        ctx.fillStyle = gTile === 'dirt_path' ? '#a67c52' : gTile === 'water' ? '#0284c7' : '#2d6a4f';
+        ctx.fillStyle =
+          gTile === 'dirt_path' || gTile === 'sand' ? '#a67c52'
+          : gTile === 'water' ? '#0284c7'
+          : gTile === 'lava' ? '#ea580c'
+          : gTile === 'ice_floor' ? '#7dd3fc'
+          : gTile === 'obsidian_floor' || gTile === 'star_tile' ? '#1e1b4b'
+          : gTile === 'brass_floor' ? '#b45309'
+          : gTile === 'cloud_floor' ? '#cbd5e1'
+          : gTile === 'stone_floor' ? '#64748b'
+          : '#2d6a4f';
         ctx.fillRect(x, y, T, T);
       }
       if (gTile === 'water' && Math.sin(now * 0.004 + col) > 0.3) {
         ctx.fillStyle = 'rgba(224, 242, 254, 0.45)';
         ctx.fillRect(x + 3, y + 6, 8, 2);
+      } else if (gTile === 'lava' && Math.sin(now * 0.005 + col * 1.3) > 0.2) {
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.55)';
+        ctx.fillRect(x + 4, y + 7, 7, 2);
       }
-      // Framing trees & torches on the far back row
+      // Framing biome-authentic decor props on the far back row
       if (row === 0 && sprites) {
         if (col === 1 || col === 2 || col === 17 || col === 18) {
-          sprites.drawTile(ctx, is16 ? 'pine_tree' : 'tree', eraKey, x, y - 6, T, T);
+          sprites.drawTile(ctx, outerProp, eraKey, x, y - 6, T, T);
         } else if (col === 5 || col === 14) {
-          sprites.drawTile(ctx, 'torch', eraKey, x, y - 4, T, T);
+          sprites.drawTile(ctx, innerProp, eraKey, x, y - 4, T, T);
         }
       }
     }
@@ -169,10 +553,10 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
 // Live 64-Bit Nintendo 64 Textured 3D stage matching n64Renderer.js (cobalt sky, clouds, mountains,
 // procedural N64 textures, pine trees, battlements/crystals, and N64 atmospheric horizon fog!)
 function drawN64Stage(ctx, realmId, now) {
-  const id = String(realmId || '').toLowerCase();
-  const isObs = id.includes('observatory') || id.includes('star');
-  const isSanctum = id.includes('sanctum') || id.includes('crypt');
-  const isCourt = id.includes('courtyard') || id.includes('ruins');
+  const n64Biome = resolveN64Biome(realmId);
+  const isObs = n64Biome === 'observatory';
+  const isSanctum = n64Biome === 'sanctum';
+  const isCourt = n64Biome === 'courtyard';
 
   const horizonY = 66;
   const sky = ctx.createLinearGradient(0, 0, 0, horizonY + 8);
@@ -467,7 +851,7 @@ export const STORY_CUTSCENES = {
         side: 'right',
         vfx: 'bit_restore',
         stageEra: '16bit',
-        stageRealm: 'realm-16-01-shallows',
+        stageRealm: 'realm-16-16-throne',
         text: 'Incredible, {heroName}! You conquered all four Acts of the 16-Bit Era and shattered Lord Null’s Throne! Watch the horizon tilt upward!',
       },
       {
@@ -770,6 +1154,11 @@ export function playCutscene({
     beatStartTime = performance.now();
     const beat = beats[beatIndex];
     resolveRightSprite(beat);
+
+    if (!usesHdScene) {
+      const beatEra = beat.eraTransition?.toEra || beat.stageEra || eraKey;
+      canvas.classList.toggle('pixel-canvas', beatEra !== '64bit');
+    }
 
     fullText = String(beat.text || '').replace(/\{heroName\}/g, heroName);
     charCount = 0;

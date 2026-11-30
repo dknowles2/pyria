@@ -331,7 +331,8 @@ export class SpriteManager {
     }
     const key = this.normalizeEra(eraKey);
     const era = this.tilesetManifest.eras[key] || this.tilesetManifest.eras['8bit'];
-    const rect = era.npcs[npcKey];
+    const fallbackKey = npcKey === 'gale' ? 'glacier' : npcKey === 'nova' ? 'spark' : npcKey;
+    const rect = era.npcs[npcKey] || era.npcs[fallbackKey];
     if (!rect) return false;
     const img = this.getNpcsImage(key);
     if (!img) return false;
@@ -343,7 +344,8 @@ export class SpriteManager {
   hasNpcKey(npcKey, eraKey = '8bit') {
     const key = this.normalizeEra(eraKey);
     const era = this.tilesetManifest.eras[key] || this.tilesetManifest.eras['8bit'];
-    return Boolean(era.npcs && era.npcs[npcKey]);
+    const fallbackKey = npcKey === 'gale' ? 'glacier' : npcKey === 'nova' ? 'spark' : npcKey;
+    return Boolean(era.npcs && (era.npcs[npcKey] || era.npcs[fallbackKey]));
   }
 
   /**
