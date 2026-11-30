@@ -591,6 +591,10 @@ export class WorldEngine {
       let dx = manual.dx;
       let dy = manual.dy;
       const bootsKey = this.save.appearance?.boots;
+      const hasSpeedBoots =
+        bootsKey === 'boots_starlight' ||
+        bootsKey === 'boots_sky' ||
+        bootsKey === 'boots_swift';
       const speed =
         bootsKey === 'boots_starlight'
           ? 7.6
@@ -663,7 +667,7 @@ export class WorldEngine {
           if (this.trail.length > 24) this.trail.shift();
           if (this.hero.stepSoundCooldown <= 0) {
             audio.playStep();
-            this.hero.stepSoundCooldown = hasSwiftBoots ? 0.2 : 0.28;
+            this.hero.stepSoundCooldown = hasSpeedBoots ? 0.2 : 0.28;
           }
         } else if (this.autoPath) {
           this.cancelAutoPath();

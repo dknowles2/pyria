@@ -31,7 +31,7 @@ import { music, resolveRegionTheme } from './music.js?v=20261127j';
 import { pyRunner } from './pyRunner.js?v=20261130a';
 import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261130a';
 import { SpriteManager } from './sprites.js?v=20261130a';
-import { WorldEngine } from './world.js?v=20261130a';
+import { WorldEngine } from './world.js?v=20261130b';
 import {
   HERO_FORGE_QUICK_KEYS,
   ModalManager,
