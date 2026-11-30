@@ -87,6 +87,13 @@ test('buildAssets builds into an isolated dir, excludes dev/test/showcase files,
     assert.ok(rootHeaders.includes('X-Content-Type-Options: nosniff'));
     assert.ok(rootHeaders.includes('X-Frame-Options: DENY'));
 
+    // UI message catalogs are cached like /js/*, not on the 60s default.
+    const i18nHeaders = blocks.get('/i18n/*') || [];
+    assert.ok(
+      i18nHeaders.includes('Cache-Control: public, max-age=300'),
+      'missing /i18n/* cache block'
+    );
+
     const sandboxHeaders = blocks.get('/py-sandbox.html') || [];
     assert.ok(sandboxHeaders.includes('X-Frame-Options: SAMEORIGIN'));
     const sandboxCspLine = sandboxHeaders.find((l) => l.startsWith('Content-Security-Policy:'));

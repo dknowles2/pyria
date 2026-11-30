@@ -3,6 +3,7 @@
 import {
   fetchMe,
   fetchConfig,
+  localizeConfig,
   fetchEra,
   fetchMap,
   fetchSpriteManifest,
@@ -56,6 +57,14 @@ import {
   isSkillRuneUnlocked,
 } from './skillRunes.js?v=20261128a';
 import { isBackwardPortal, resolvePortalArrivalSpawn } from './portalSpawn.js?v=20261130c';
+import {
+  applyDomTranslations,
+  getLocale,
+  initI18n,
+  readBrowserLocaleSources,
+  resolveLocale,
+  storeLocale,
+} from './i18n.js?v=20261130a';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -1060,7 +1069,7 @@ async function upgradeGuestSaveToHeroCode(targetSave) {
     }
     const [freshMe, freshConfig] = await Promise.all([
       fetchMe(),
-      fetchConfig().catch(() => null),
+      fetchLocalizedConfig().catch(() => null),
     ]);
     state.me = freshMe;
     if (freshConfig?.game) {
@@ -1142,7 +1151,7 @@ function openEnterHeroCodeFlow() {
       lastExpiredSaveId = null;
       const [freshMe, freshConfig] = await Promise.all([
         fetchMe(),
-        fetchConfig().catch(() => null),
+        fetchLocalizedConfig().catch(() => null),
       ]);
       state.me = freshMe;
       if (freshConfig?.game) {
@@ -1741,11 +1750,20 @@ async function runCharCreateCode() {
   }
 }
 
+/**
+ * /api/config always answers in English. Every refresh has to go back through
+ * the overlay, or a live content refresh would quietly revert the terminology,
+ * concept labels and item names to English in the middle of a session.
+ */
+async function fetchLocalizedConfig() {
+  return localizeConfig(await fetchConfig(), getLocale());
+}
+
 // ==================== OVERWORLD ENTRY & REALM LOADING ====================
 async function refreshLiveContent() {
   const eraId = state.activeSave?.eraId || state.era?.id || 'era-01-8bit';
   try {
-    const [config, era] = await Promise.all([fetchConfig(), fetchEra(eraId)]);
+    const [config, era] = await Promise.all([fetchLocalizedConfig(), fetchEra(eraId)]);
     if (config?.game) {
       state.gameConfig = config.game;
       if (config.heroPreferences) {
@@ -2605,7 +2623,7 @@ function wireControls() {
     }
     const [freshMe, freshConfig] = await Promise.all([
       fetchMe(),
-      fetchConfig().catch(() => null),
+      fetchLocalizedConfig().catch(() => null),
     ]);
     state.me = freshMe;
     if (freshConfig?.game) {
@@ -3041,7 +3059,7 @@ async function handlePendingPlayToken(playToken) {
         lastExpiredSaveId = null;
         const [freshMe, freshConfig] = await Promise.all([
           fetchMe(),
-          fetchConfig().catch(() => null),
+          fetchLocalizedConfig().catch(() => null),
         ]);
         state.me = freshMe;
         if (freshConfig?.game) {
@@ -3068,12 +3086,25 @@ async function handlePendingPlayToken(playToken) {
 async function init() {
   const pendingPlayToken = capturePendingPlayToken();
   try {
-    const [me, config, spriteManifest, tilesetManifest] = await Promise.all([
+    const [me, englishConfig, spriteManifest, tilesetManifest] = await Promise.all([
       fetchMe(),
       fetchConfig(),
       fetchSpriteManifest(),
       fetchTilesetManifest(),
     ]);
+
+    // Settle the language before any content loads: /api/config carries the
+    // hero's own locale preference, and fetchEra/fetchMap read the active
+    // locale to decide whether to merge an overlay.
+    const localeSources = readBrowserLocaleSources(
+      englishConfig.heroPreferences?.locale ?? null
+    );
+    const activeLocale = await initI18n(resolveLocale(localeSources));
+    // ?lang= is an explicit choice, so remember it for this browser. Guest Mode
+    // heroes have no saved preference to fall back on otherwise.
+    if (localeSources.query) storeLocale(activeLocale);
+    applyDomTranslations(document);
+    const config = await localizeConfig(englishConfig, getLocale());
 
     const eraOrder = config.game?.eraOrder || ['era-01-8bit', 'era-02-16bit', 'era-03-32bit', 'era-04-64bit'];
     const loadedEras = await Promise.all(

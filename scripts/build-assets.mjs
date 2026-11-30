@@ -105,7 +105,7 @@ export function buildAssets({ rootDir = ROOT, distDir = DIST, quiet = false } = 
   );
 
   // 5. Write Cloudflare Workers Static Assets _headers file so every static route
-  //    (/, /js/*, /css/*, /content/*, /assets/*) carries strict security & cache headers
+  //    (/, /js/*, /css/*, /content/*, /i18n/*, /assets/*) carries strict security & cache headers
   //    without consuming Worker invocations on static files.
   const cspDefault =
     "default-src 'self'; " +
@@ -164,6 +164,12 @@ export function buildAssets({ rootDir = ROOT, distDir = DIST, quiet = false } = 
     '  Cache-Control: public, max-age=300',
     '',
     '/content/*',
+    '  ! Cache-Control',
+    '  Cache-Control: public, max-age=300',
+    '',
+    // UI message catalogs: code-like, so they follow /js/* rather than the
+    // 60-second default, and are revalidated on the same cadence.
+    '/i18n/*',
     '  ! Cache-Control',
     '  Cache-Control: public, max-age=300',
     '',

@@ -34,6 +34,41 @@ Pyria is primarily for **kids around 10 years old**. All player-facing text—in
 - A realm's `bitsRestored` lists the Bits it restores, and the game shows them from that. **Never derive a Bit number from `realm.number`**, which is only the realm's position in its era. Bits 1-64 must each be claimed exactly once.
 - **Adding, splitting, or reordering realms is how a realm that cannot be finished gets shipped**: a map's trial markers are a gate chain whose last slot opens the dragon's vault, so slots go to trials by position with the boss last, and **a slot you drop must hand its `dynamicTiles` to the marker in front of it** or the bridge it owned is gone for good. `npm run test:content` now walks each realm from spawn and checks everything gated is reachable, but it cannot tell you which slot you dropped. Moved trials keep their ids and their now-wrong dragon names, and a mirrored map needs its own chest ids. Follow section 12 of `.agents/rules/lesson-authoring.md`.
 
+## Translations (i18n)
+
+English is the **single source of truth**. Translations are overlays in
+`content/i18n/<locale>/` keyed by stable content ids, never forked copies of
+`content/`. Full design and a how-to for adding a language:
+`docs/translation-support.md`.
+
+- Player-facing UI chrome belongs in `web/i18n/en.js`, not inline in `web/js`.
+  `npm run test:text` lints that catalog under rule 0, and `npm run test:i18n`
+  ratchets how many prose literals are still hardcoded in `web/js` so the count
+  can only go down.
+- After adding or removing an overlay file, run
+  `node scripts/i18n-extract.mjs --manifests`. The runtime only loads overlays
+  listed in `content/i18n/<locale>/manifest.json`, so an unlisted translation
+  silently never reaches a player; `npm run test:i18n` catches the drift.
+- `web/js/contentI18n.js` decides which content fields are translatable. A field
+  not listed there is frozen, so a new content field defaults to untranslated
+  and has to be added deliberately.
+- **Never translate code or anything a machine reads**: `testCode`,
+  `referenceSolution`, `expectOutput`, `requiredConstructs`, `concepts`,
+  `codeSnippet`, `fn`, `insert`, `example`. `dragon.name`, `boss.name`, NPC
+  names and cutscene `speaker` are frozen too, because those names appear inside
+  the frozen `expectOutput` literals a trial grades against. `element` keys
+  `ELEMENT_COLORS` and `category` becomes a CSS class, so both are frozen.
+- `starterCode` may be translated in its `#` comment lines only; `test:i18n`
+  fails if the code itself changed.
+- Backtick code spans, `**bold**` markers, `{placeholder}` names and line counts
+  must match the English string exactly. `test:i18n` enforces this.
+- When you edit English text that has translations, their `src` hash stops
+  matching and `test:i18n` reports them stale; the runtime falls back to English
+  for those keys until they are retranslated.
+- Rule 0 in `.agents/rules/lesson-authoring.md` is about English. Each locale
+  needs its own style guide and jargon list; `npm run test:text` stays
+  English-only.
+
 ## Keep `README.md`, the Main Website (`site/`), and Screenshots Accurate
 
 **Before finishing any user-facing or visual change, check whether `README.md`, `site/`, and the screenshots in `assets/screenshots/` and `site/assets/` need to be updated so the repo README and `https://pyria.dev` stay accurate.** Follow all detailed rules in `.agents/rules/docs-and-screenshots.md`.
@@ -62,6 +97,7 @@ Run the relevant test suites before completing changes:
 npm run test:content   # Validate content JSON schemas, AST constructs & curriculum rules
 npm run test:parse     # Parse-check every browser JS module (test:web only loads some)
 npm run test:text      # Check player-facing text against rule 0 (plain English for ~10yo)
+npm run test:i18n      # Translation catalogs & content overlays (stale, frozen fields, parity)
 npm run test:web       # Web client & build script unit tests
 npm run typecheck      # TypeScript check for worker/
 npm test               # Cloudflare Worker + D1 Vitest suite

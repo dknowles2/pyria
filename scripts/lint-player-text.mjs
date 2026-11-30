@@ -145,6 +145,17 @@ for (const rel of contentFiles) {
   });
 }
 
+// ---- web/i18n/en.js: the UI message catalog --------------------------------
+// Player-facing chrome now lives here rather than inline in web/js, so rule 0
+// has to apply to it. Every value is text a child reads.
+{
+  const rel = 'web/i18n/en.js';
+  const { messages } = await import(`../${rel}`);
+  for (const [key, text] of Object.entries(messages)) {
+    if (typeof text === 'string') check(rel, key, text);
+  }
+}
+
 // ---- web/js: prose string literals ----------------------------------------
 const STRINGS = /'([^'\\\n]{12,})'|"([^"\\\n]{12,})"|`([^`\\\n]{12,})`/g;
 const isProse = (s) => / [a-z]/.test(s) && /[a-z] [a-z]/.test(s);
@@ -205,4 +216,4 @@ if (stale.length > 0) {
   for (const a of stale) console.error(`  - ${a.file}: ${JSON.stringify(a.text)} (${a.why})`);
 }
 if (findings.length > 0 || stale.length > 0) process.exit(1);
-console.log(`Player-facing text check passed: ${contentFiles.length} content files + web/js + web/index.html + web/py-sandbox.html clean against rule 0.`);
+console.log(`Player-facing text check passed: ${contentFiles.length} content files + web/i18n/en.js + web/js + web/index.html + web/py-sandbox.html clean against rule 0.`);

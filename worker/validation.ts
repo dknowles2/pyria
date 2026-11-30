@@ -1,4 +1,5 @@
-import type { DifficultyMode, SavePreferences } from './types';
+import { SUPPORTED_LOCALES } from './types';
+import type { DifficultyMode, Locale, SavePreferences } from './types';
 
 export const MAX_JSON_BODY_BYTES = 512 * 1024;
 export const MAX_SAVE_BODY_BYTES = 128 * 1024;
@@ -79,6 +80,7 @@ const SERVER_MANAGED_SAVE_KEYS = new Set<string>([
 ]);
 
 const VALID_DIFFICULTIES = new Set<DifficultyMode>(['explorer', 'standard', 'challenge']);
+const VALID_LOCALES = new Set<Locale>(SUPPORTED_LOCALES);
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', { fatal: false, ignoreBOM: false });
@@ -594,6 +596,15 @@ export function validatePreferences(body: Record<string, unknown>): SavePreferen
       throw new ValidationError('maxPipHints must be an integer between 0 and 10');
     }
     prefs.maxPipHints = body.maxPipHints;
+  }
+
+  if ('locale' in body && body.locale !== null && body.locale !== undefined) {
+    if (typeof body.locale !== 'string' || !VALID_LOCALES.has(body.locale as Locale)) {
+      throw new ValidationError(
+        `locale must be one of: ${[...VALID_LOCALES].join(', ')}`
+      );
+    }
+    prefs.locale = body.locale as Locale;
   }
 
   return prefs;

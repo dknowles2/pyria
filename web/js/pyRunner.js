@@ -2,6 +2,8 @@
 // (<iframe sandbox="allow-scripts">, NO allow-same-origin) with 3-second hard timeout
 // & Pip's Kid-Friendly Error Translator.
 
+import { t } from './i18n.js?v=20261130a';
+
 const EXECUTION_TIMEOUT_MS = 3000;
 const BOOT_TIMEOUT_MS = 20000;
 const SANDBOX_IFRAME_URL = '/py-sandbox.html?v=20261130b';
@@ -9,10 +11,6 @@ const MAX_PARTIAL_STDOUT_BYTES = 16384;
 const MAX_PARTIAL_STDOUT_LINES = 200;
 const STDOUT_TRUNCATED_NOTICE = '\n... (output truncated)';
 
-const TIMEOUT_PIP_MESSAGE =
-  "Whoa! Your spell got stuck in an endless loop (like a 'while' loop that never stops)! " +
-  "I hit the emergency stop after 3 seconds so Pyria didn't freeze. " +
-  "Check that your 'while' loop updates its counter (like count += 1) or reaches a stopping condition, then try again!";
 
 function appendCappedStdout(current, chunk) {
   if (!chunk || typeof chunk !== 'string') return current;
@@ -33,53 +31,58 @@ function appendCappedStdout(current, chunk) {
 
 /**
  * Translates raw Python errors into warm, encouraging, kid-readable Pip messages.
+ *
+ * Every message comes from the UI catalog (web/i18n/en.js) so it can be
+ * translated. `{where}` is the " on line 7" fragment, passed in as a variable
+ * rather than concatenated, so a translation can put it wherever the sentence
+ * needs it instead of always mid-clause.
  */
 export function translateErrorForPip(result, showRawTracebacks = false) {
   if (!result || result.passed) {
     return {
-      pipMessage: 'Chirp! Your Python spell worked like a charm!',
+      pipMessage: t('pip.success'),
       rawTraceback: null,
     };
   }
 
   if (result.timedOut) {
     return {
-      pipMessage: TIMEOUT_PIP_MESSAGE,
+      pipMessage: t('pip.timeout'),
       rawTraceback: null,
     };
   }
 
   const type = result.errorType || 'Error';
   const msg = result.errorMessage || '';
-  const linePart = result.errorLine ? ` on line ${result.errorLine}` : '';
+  const where = result.errorLine ? t('pip.where', { line: result.errorLine }) : '';
 
   let pipMessage = '';
 
   switch (type) {
     case 'TimeoutError':
-      pipMessage = TIMEOUT_PIP_MESSAGE;
+      pipMessage = t('pip.timeout');
       break;
 
     case 'SyntaxError':
       if (msg.includes('unterminated string') || msg.includes('EOL while scanning')) {
-        pipMessage = `Oops${linePart}! It looks like a quote mark (" or ') was opened but never closed. Wrap your text in matching quotes!`;
+        pipMessage = t('pip.syntax.unterminatedString', { where });
       } else if (msg.includes('was never closed') || msg.includes('EOF')) {
-        pipMessage = `Almost there${linePart}! Check if you left an opening parenthesis '(' without its matching ')'!`;
+        pipMessage = t('pip.syntax.unclosed', { where });
       } else if (msg.includes("expected ':'")) {
-        pipMessage = `Chirp${linePart}! Remember that 'if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except', and 'with' lines need a colon ':' at the very end!`;
+        pipMessage = t('pip.syntax.expectedColon', { where });
       } else {
-        pipMessage = `Python got a tiny bit confused by the spelling or punctuation${linePart}. Double-check quotes, parentheses (), and colons ':'! (${msg})`;
+        pipMessage = t('pip.syntax.generic', { where, msg });
       }
       break;
 
     case 'IndentationError':
     case 'TabError':
       if (msg.includes('expected an indented block')) {
-        pipMessage = `Watch your spacing${linePart}! After a colon ':' (like 'if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except', or 'with'), the lines inside MUST be pushed over by 4 spaces. Put your cursor at the start of that line and tap '⇥ Indent' (or 4 spaces)!`;
+        pipMessage = t('pip.indent.expectedBlock', { where });
       } else if (msg.includes('unexpected indent')) {
-        pipMessage = `Extra spaces spotted${linePart}! Normal lines (not inside an 'if', 'for', 'while', 'def', 'class', 'try', or 'with' block) need to start all the way at the left edge with 0 spaces.`;
+        pipMessage = t('pip.indent.unexpected', { where });
       } else {
-        pipMessage = `Watch your spacing${linePart}! Code inside an 'if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except', or 'with' block needs to be indented 4 spaces (tap '⇥ Indent'), and normal lines start at the left edge.`;
+        pipMessage = t('pip.indent.generic', { where });
       }
       break;
 
@@ -87,11 +90,11 @@ export function translateErrorForPip(result, showRawTracebacks = false) {
       const match = msg.match(/name '([^']+)' is not defined/);
       const varName = match ? match[1] : null;
       if (varName === 'self') {
-        pipMessage = `Hmm${linePart}, Python doesn't know 'self' here! Remember: 'self' only works inside an action that belongs to a class, and it has to be the first input inside '()', like 'def roar(self, ...):'.`;
+        pipMessage = t('pip.name.self', { where });
       } else if (varName) {
-        pipMessage = `Hmm${linePart}, Python doesn't know what '${varName}' is yet! Did you spell it the same way, or forget quotes around text like "${varName}"?`;
+        pipMessage = t('pip.name.variable', { where, name: varName });
       } else {
-        pipMessage = `Python couldn't find one of your variable or function names${linePart}. Check your spelling and capitalization!`;
+        pipMessage = t('pip.name.generic', { where });
       }
       break;
     }
@@ -101,59 +104,58 @@ export function translateErrorForPip(result, showRawTracebacks = false) {
       if (attrMatch) {
         const [, objType, attrName] = attrMatch;
         if (objType === 'NoneType') {
-          pipMessage = `Oops${linePart}! That value is None (empty), so it doesn't have '.${attrName}'. Make sure your variable or function actually returned a value before calling '.${attrName}'!`;
+          pipMessage = t('pip.attribute.none', { where, attr: attrName });
         } else {
-          pipMessage = `Pip checked your ${objType}${linePart}, and it doesn't have '.${attrName}'! Check the spelling after the dot. Inside a class, make sure you set 'self.${attrName}' in '__init__', or that you spelled the action's name right!`;
+          pipMessage = t('pip.attribute.object', { where, objType, attr: attrName });
         }
       } else {
-        pipMessage = `Pip couldn't find that name after the dot${linePart}! Check your spelling after the dot '.' (and inside a class, values you stored need 'self.'). Detail: ${msg}`;
+        pipMessage = t('pip.attribute.generic', { where, msg });
       }
       break;
     }
 
     case 'TypeError':
       if (/missing \d+ required positional argument/.test(msg)) {
-        pipMessage = `Almost there${linePart}! You called a function without enough inputs inside '()'. Check how many inputs it expects! (${msg})`;
+        pipMessage = t('pip.type.missingArgs', { where, msg });
       } else if (/takes .* positional argument/.test(msg)) {
-        pipMessage = `Whoa${linePart}! You passed a different number of inputs than the function expects inside '()' (if this is an action in a class, remember 'self' counts as the first input!). Detail: ${msg}`;
+        pipMessage = t('pip.type.argCount', { where, msg });
       } else {
-        pipMessage = `Mix-and-match alert${linePart}! You tried to combine two different kinds of things (like adding text and a number, or passing in the wrong kind of value). Detail: ${msg}`;
+        pipMessage = t('pip.type.mismatch', { where, msg });
       }
       break;
 
     case 'ValueError':
-      pipMessage = `Good spell format${linePart}, but the value didn't quite fit: ${msg}`;
+      pipMessage = t('pip.value', { where, msg });
       break;
 
     case 'ZeroDivisionError':
-      pipMessage = `Whoa${linePart}! Even dragons can't divide by zero! Check the number after / or // or %.`;
+      pipMessage = t('pip.zeroDivision', { where });
       break;
 
     case 'IndexError':
-      pipMessage = `Careful${linePart}! You reached past the end of a list. Remember Python starts counting at 0!`;
+      pipMessage = t('pip.index', { where });
       break;
 
     case 'KeyError':
-      pipMessage = `Pip peeked inside your dictionary${linePart} and couldn't find the key ${msg}. Check the exact spelling!`;
+      pipMessage = t('pip.key', { where, msg });
       break;
 
     case 'EOFError':
-      pipMessage = `Whoa${linePart}! ${msg || 'Your spell called input() again after every input line was already read. Check your loop stopping rule!'}`;
+      pipMessage = t('pip.eof', { where, msg: msg || t('pip.eof.default') });
       break;
 
     case 'AssertionError':
       pipMessage = msg
-        ? `Your code ran without crashing, nice! One tiny tweak needed: ${msg}`
-        : 'Your code ran cleanly, but the output or variable value did not quite match the Trial objective yet. Check the exact spelling, numbers, and capitalization!';
+        ? t('pip.assertion.withMessage', { msg })
+        : t('pip.assertion.generic');
       break;
 
     case 'BootTimeoutError':
-      pipMessage =
-        "Hold tight! Pip is still warming up the Python spellbook. Tap Run again in a few seconds!";
+      pipMessage = t('pip.bootTimeout');
       break;
 
     default:
-      pipMessage = `Pip spotted a ${type}${linePart}: ${msg || 'Something unexpected happened. Try tweaking your spell!'}`;
+      pipMessage = t('pip.unknown', { type, where, msg: msg || t('pip.unknown.default') });
       break;
   }
 

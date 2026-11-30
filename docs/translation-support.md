@@ -1,8 +1,53 @@
 # Translation Support (i18n) — Investigation & Design
 
-Status: proposal. Nothing implemented yet. Measurements taken at `78ce70b`.
+Status: **phases 0 and 1 landed.** No language ships yet: `SUPPORTED_LOCALES` is
+`['en']`, so every player still sees English and nothing in the game has changed
+for them. What exists is the machinery a language needs, plus the checks that
+keep a translation honest. Measurements taken at `78ce70b`.
 
 Tracking issue: https://github.com/dknowles2/pyria/issues/194
+
+## 0. What is built, and how to add a language
+
+| Piece | Where |
+| --- | --- |
+| Locale resolution, catalogs, `t()`, `tPlural()`, DOM hydration | [web/js/i18n.js](../web/js/i18n.js) |
+| Which content strings may be translated, how they are keyed, overlay merge | [web/js/contentI18n.js](../web/js/contentI18n.js) |
+| English UI catalog (112 keys) | [web/i18n/en.js](../web/i18n/en.js) |
+| Content overlay loading and the per-locale overlay manifest | `fetchEra` / `fetchMap` / `localizeConfig` in [web/js/api.js](../web/js/api.js) |
+| Per-hero `locale` preference | [worker/types.ts](../worker/types.ts), [worker/validation.ts](../worker/validation.ts) |
+| Marks `data-i18n` in the HTML and emits catalog entries | [scripts/i18n-extract.mjs](../scripts/i18n-extract.mjs) |
+| `npm run test:i18n` | [scripts/validate-i18n.mjs](../scripts/validate-i18n.mjs) |
+
+To add, say, Spanish:
+
+1. Add `'es'` to `SUPPORTED_LOCALES` in **both** `web/js/i18n.js` and
+   `worker/types.ts`, and a label to `LOCALE_LABELS`. `test:i18n` fails if the
+   two lists disagree, because a hero could otherwise be set to a language the
+   client cannot render.
+2. Write `web/i18n/es.json` — a flat `{ key: text }` object using the keys in
+   `web/i18n/en.js`. Partial is fine: `t()` falls back per key.
+3. Write `content/i18n/es/eras/era-01-8bit.json` and friends, in the overlay
+   format in section 2. Partial is fine here too.
+4. Run `node scripts/i18n-extract.mjs --manifests`. The runtime only fetches
+   overlays listed in `content/i18n/es/manifest.json`, so that it never takes a
+   404 for each of the 48 content files nobody has translated yet.
+5. Run `npm run test:i18n`. It reports coverage per surface and fails on stale
+   entries, orphan keys, frozen fields, altered code spans or placeholders, and
+   a manifest that has drifted from the files on disk.
+
+Nothing needs a code change to add a language, and no locale can regress
+English: every lookup falls back, and a missing or broken catalog boots in
+English rather than failing.
+
+### What phase 1 did not convert
+
+`web/js/modals.js` (~200 prose literals) and `web/js/main.js` (~60) still build
+their text inline. They are template-literal HTML woven through game logic, so
+converting them is a large mechanical diff that wants its own pass and its own
+review. `test:i18n` ratchets the count (345 today) so the number can only go
+down. The other known gap is assertion messages inside `testCode`, which
+section 5 covers.
 
 ## 1. What there is to translate
 
@@ -230,17 +275,21 @@ none of that — only room for longer strings, since German and French run
 
 | Phase | Work | Estimate |
 | --- | --- | --- |
-| 0 | i18n runtime, locale resolution, overlay loader, `locale` preference, `test:i18n` | ~1 week |
-| 1 | Extract UI strings to `en.json`, replace literals, template `translateErrorForPip`, `starterCode` comment handling | ~1 week |
+| 0 | ~~i18n runtime, locale resolution, overlay loader, `locale` preference, `test:i18n`~~ | **done** |
+| 1 | ~~`web/index.html` into the catalog, `translateErrorForPip` templated, `starterCode` comment rule~~ (modals.js / main.js deferred) | **mostly done** |
 | 2 | Translate 101k words: machine pass is cheap; native review of 630 trials holding the ~10-year-old register is the real cost | 40–80 h per language |
 | 3 | `testMessages` refactor across ~490 trials | 3–5 days |
 
 Phases 0 and 1 are the ones worth doing first — they are the part that does not
 have to be redone per language.
 
-## 9. Docs to update when this lands
+## 9. Docs
 
-Per `AGENTS.md`: `README.md`, `site/index.html`, and `site/README.md` all
-describe the curriculum and feature set, and a language picker is a user-facing
-change. `AGENTS.md` itself needs a section on authoring translations, and
-`.agents/rules/lesson-authoring.md` needs the per-locale style-guide pointer.
+`AGENTS.md` now lists `npm run test:i18n` and points at this file for the
+authoring rules.
+
+`README.md`, `site/index.html`, and `site/README.md` are deliberately unchanged.
+They describe what a player gets, and today that is still English only: there is
+no language picker and `SUPPORTED_LOCALES` is `['en']`. They need updating in the
+same change that ships the first language, along with a per-locale style guide
+beside `.agents/rules/lesson-authoring.md`, whose rule 0 is English-specific.
