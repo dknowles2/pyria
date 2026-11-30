@@ -45,15 +45,15 @@
       ["water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","grass","grass","grass","water","water","water","water","water","water","water","water","water","water","water"],
       ["water","water","water","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","water","water","water","water","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","water","water","water"],
       ["water","water","water","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","water","water","water","water","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","dirt_path","dirt_path","grass","grass","grass","grass","grass","grass","grass","grass","water","water","water"],
-      ["water","water","water","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","water","water","water","water","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","dirt_path","dirt_path","grass","grass","grass","grass","flower_bed","grass","grass","grass","water","water","water"],
-      ["water","water","water","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","water","water","water","water","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","dirt_path","dirt_path","grass","grass","grass","grass","grass","grass","grass","grass","water","water","water"],
+      ["water","water","water","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","flower_bed","grass","grass","grass","flower_bed","grass","grass","grass","grass","flower_bed","water","water","water","water","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","flower_bed","grass","grass","grass","grass","grass","flower_bed","grass","flower_bed","grass","grass","grass","grass","dirt_path","dirt_path","grass","grass","grass","grass","flower_bed","grass","grass","grass","water","water","water"],
+      ["water","water","water","grass","flower_bed","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","water","water","water","water","grass","flower_bed","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","dirt_path","dirt_path","grass","grass","grass","grass","grass","grass","grass","grass","water","water","water"],
       ["water","water","water","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","bridge_broken","bridge_broken","bridge_broken","bridge_broken","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","dirt_path","dirt_path","grass","grass","grass","grass","grass","flower_bed","grass","grass","water","water","water"],
       ["water","water","water","grass","grass","grass","grass","grass","grass","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","bridge_broken","bridge_broken","bridge_broken","bridge_broken","grass","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","flower_bed","grass","grass","grass","grass","grass","grass","grass","water","water","water"],
-      ["water","water","water","grass","flower_bed","grass","grass","grass","grass","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","grass","bridge_broken","bridge_broken","bridge_broken","bridge_broken","grass","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","water","water","water"],
-      ["water","water","water","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","water","water","water","water","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","water","water","water"],
-      ["water","water","water","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","water","water","water","water","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","water","water","water"],
+      ["water","water","water","grass","flower_bed","grass","flower_bed","grass","grass","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","grass","bridge_broken","bridge_broken","bridge_broken","bridge_broken","grass","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","water","water","water"],
+      ["water","water","water","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","flower_bed","grass","grass","water","water","water","water","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","water","water","water"],
+      ["water","water","water","grass","grass","flower_bed","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","water","water","water","water","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","water","water","water"],
       ["water","water","water","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","water","water","water","water","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","water","water","water"],
-      ["water","water","water","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","water","water","water","water","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","water","water","water"],
+      ["water","water","water","grass","grass","grass","flower_bed","flower_bed","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","flower_bed","grass","grass","flower_bed","grass","grass","grass","grass","water","water","water","water","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","water","water","water"],
       ["water","water","water","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","water","water","water","water","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","flower_bed","grass","grass","grass","grass","water","water","water"],
       ["water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water"],
       ["water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water"]
@@ -157,45 +157,925 @@
       [1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1],
       [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
       [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+    ],
+    "elevation": [
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0],
+      [0,0,0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,0,0,0,0,4,4.5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4.5,4,0,0,0],
+      [0,0,0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0],
+      [0,0,0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0],
+      [0,0,0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0],
+      [0,0,0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.9,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.7,3.85,3.95,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0],
+      [0,0,0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.7,3.85,3.95,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0],
+      [0,0,0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.7,3.85,3.95,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0],
+      [0,0,0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0],
+      [0,0,0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0],
+      [0,0,0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0],
+      [0,0,0,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,3.4,0,0,0,0,4,4.5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4.5,4,0,0,0],
+      [0,0,0,0,0,0,0,0,3.4,3.4,3.4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0],
+      [0,0,0,0,0,0,0,0,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,0,0,0,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,2.6,3.1,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,3.1,2.6,0,0,0,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,0,0,0,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,3.1,2.6,2.6,2.6,2.6,2.6,0,0,0,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,2.8,2.7,2.65,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.4,2.3,2.25,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,2.8,2.7,2.65,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.4,2.3,2.25,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.7,2.2,2.2,2.2,2.2,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,2.8,2.7,2.65,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.4,2.3,2.25,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,0,0,0,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,0,0,0,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,0,0,0,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,2.6,3.1,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,3.1,2.6,0,0,0,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,0,0,0],
+      [0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,2.6,0,0,0,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2,0,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.2,2.2,2.2,0,0,0,0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.8,1.8,1.8,0,0,0,0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.8,1.8,1.8,0,0,0,0,0,0,0,0,0,0,0],
+      [0,0,0,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,0,0,0,0,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,0,0,0],
+      [0,0,0,1.5,2,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,2,1.5,0,0,0,0,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,0,0,0],
+      [0,0,0,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,0,0,0,0,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,0,0,0],
+      [0,0,0,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,0,0,0,0,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,0,0,0],
+      [0,0,0,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.65,1.75,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,0,0,0],
+      [0,0,0,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.65,1.75,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,0,0,0],
+      [0,0,0,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.65,1.75,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,0,0,0],
+      [0,0,0,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,0,0,0,0,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,2.3,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,0,0,0],
+      [0,0,0,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,0,0,0,0,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,0,0,0],
+      [0,0,0,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,0,0,0,0,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,0,0,0],
+      [0,0,0,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,0,0,0,0,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,0,0,0],
+      [0,0,0,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,0,0,0,0,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8,0,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
     ]
   },
   "regions": [
-    {"id": "realm-32-01-highlands-r0", "name": "Blockstone Highlands Camp", "x": 3, "y": 34, "width": 22, "height": 12},
-    {"id": "realm-32-01-highlands-r1", "name": "First Crossing", "x": 29, "y": 34, "width": 32, "height": 12},
-    {"id": "realm-32-01-highlands-r2", "name": "Outer Sanctum", "x": 42, "y": 19, "width": 19, "height": 12},
-    {"id": "realm-32-01-highlands-r3", "name": "Central Terrace", "x": 18, "y": 19, "width": 21, "height": 12},
-    {"id": "realm-32-01-highlands-r4", "name": "Upper Approach", "x": 3, "y": 16, "width": 12, "height": 15},
-    {"id": "realm-32-01-highlands-r5", "name": "Inner Bastion", "x": 3, "y": 3, "width": 29, "height": 11},
-    {"id": "realm-32-01-highlands-r6", "name": "Terracrest's Logic Vault", "x": 36, "y": 2, "width": 25, "height": 13}
+    {
+      "id": "realm-32-01-highlands-r0",
+      "name": "Blockstone Highlands Camp",
+      "x": 3,
+      "y": 34,
+      "width": 22,
+      "height": 12
+    },
+    {
+      "id": "realm-32-01-highlands-r1",
+      "name": "First Crossing",
+      "x": 29,
+      "y": 34,
+      "width": 32,
+      "height": 12
+    },
+    {
+      "id": "realm-32-01-highlands-r2",
+      "name": "Outer Sanctum",
+      "x": 42,
+      "y": 19,
+      "width": 19,
+      "height": 12
+    },
+    {
+      "id": "realm-32-01-highlands-r3",
+      "name": "Central Terrace",
+      "x": 18,
+      "y": 19,
+      "width": 21,
+      "height": 12
+    },
+    {
+      "id": "realm-32-01-highlands-r4",
+      "name": "Upper Approach",
+      "x": 3,
+      "y": 16,
+      "width": 12,
+      "height": 15
+    },
+    {
+      "id": "realm-32-01-highlands-r5",
+      "name": "Inner Bastion",
+      "x": 3,
+      "y": 3,
+      "width": 29,
+      "height": 11
+    },
+    {
+      "id": "realm-32-01-highlands-r6",
+      "name": "Terracrest's Logic Vault",
+      "x": 36,
+      "y": 2,
+      "width": 25,
+      "height": 13
+    }
   ],
   "entities": [
-    {"id": "npc-elder-ada", "type": "npc", "x": 13, "y": 37, "label": "Elder Ada", "refId": "elder-ada", "spriteKey": "elder_ada"},
-    {"id": "npc-bram", "type": "npc", "x": 17, "y": 39, "label": "Bram the Tinkerer", "refId": "bram", "spriteKey": "bram"},
-    {"id": "workshop-bram-anvil", "type": "workshop", "x": 19, "y": 39, "label": "Bram's Workshop", "refId": "bram", "spriteKey": "anvil"},
-    {"id": "portal-back-realm-16-16-throne", "type": "portal", "x": 5, "y": 39, "label": "Portal back to Null's 16-Bit Throne", "refId": "realm-16-16-throne", "spriteKey": "portal"},
-    {"id": "trigger-trial-32-01-01", "type": "trial", "x": 24, "y": 39, "label": "Meet 3D Coordinate Tuples (x, y, z)", "refId": "trial-32-01-01", "spriteKey": "bridge_broken", "dynamicTiles": [{"x": 25, "y": 38, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 25, "y": 39, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 25, "y": 40, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 26, "y": 38, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 26, "y": 39, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 26, "y": 40, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 27, "y": 38, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 27, "y": 39, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 27, "y": 40, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 28, "y": 38, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 28, "y": 39, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 28, "y": 40, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}]},
-    {"id": "trigger-trial-32-01-02", "type": "trial", "x": 51, "y": 34, "label": "The Coordinate Reader Crashes!", "refId": "trial-32-01-02", "spriteKey": "mossy_gate_closed", "dynamicTiles": [{"x": 50, "y": 31, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 51, "y": 31, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 52, "y": 31, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 50, "y": 32, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 51, "y": 32, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 52, "y": 32, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 50, "y": 33, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 51, "y": 33, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 52, "y": 33, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}], "requiredTrialId": "trial-32-01-01"},
-    {"id": "trigger-trial-32-01-02b", "type": "trial", "x": 42, "y": 24, "label": "Split a Spot Into Three Boxes", "refId": "trial-32-01-02b", "spriteKey": "bridge_broken", "dynamicTiles": [{"x": 39, "y": 23, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 39, "y": 24, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 39, "y": 25, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 40, "y": 23, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 40, "y": 24, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 40, "y": 25, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 41, "y": 23, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 41, "y": 24, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 41, "y": 25, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}], "requiredTrialId": "trial-32-01-02"},
-    {"id": "trigger-trial-32-01-03", "type": "trial", "x": 30, "y": 24, "label": "Climb One Terrace Higher", "refId": "trial-32-01-03", "spriteKey": "statue", "requiredTrialId": "trial-32-01-02b"},
-    {"id": "trigger-trial-32-01-05b", "type": "trial", "x": 18, "y": 24, "label": "Build a Spot and Read Its Height", "refId": "trial-32-01-05b", "spriteKey": "bridge_broken", "dynamicTiles": [{"x": 15, "y": 23, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 15, "y": 24, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 15, "y": 25, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 16, "y": 23, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 16, "y": 24, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 16, "y": 25, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 17, "y": 23, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 17, "y": 24, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 17, "y": 25, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}], "requiredTrialId": "trial-32-01-03"},
-    {"id": "trigger-trial-32-01-05", "type": "trial", "x": 9, "y": 16, "label": "Find the Highest Peak", "refId": "trial-32-01-05", "spriteKey": "mossy_gate_closed", "dynamicTiles": [{"x": 8, "y": 14, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 9, "y": 14, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 10, "y": 14, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 8, "y": 15, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 9, "y": 15, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 10, "y": 15, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}], "requiredTrialId": "trial-32-01-05b"},
-    {"id": "trigger-trial-32-01-06", "type": "trial", "x": 31, "y": 8, "label": "Raise Terracrest's Bridge (Boss)", "refId": "trial-32-01-06", "spriteKey": "bridge_broken", "dynamicTiles": [{"x": 32, "y": 7, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 32, "y": 8, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 32, "y": 9, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 33, "y": 7, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 33, "y": 8, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 33, "y": 9, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 34, "y": 7, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 34, "y": 8, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 34, "y": 9, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 35, "y": 7, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 35, "y": 8, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 35, "y": 9, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}], "requiredTrialId": "trial-32-01-05"},
-    {"id": "vault-dragon-terracrest", "type": "vault", "x": 48, "y": 8, "label": "Terracrest's Logic Vault", "refId": "dragon-terracrest", "spriteKey": "pebble", "requiredTrialId": "trial-32-01-06"},
-    {"id": "portal-to-realm-32-07-stepstone", "type": "portal", "x": 56, "y": 7, "label": "Portal to Stepstone Ridge", "refId": "realm-32-07-stepstone", "spriteKey": "portal", "requiredTrialId": "trial-32-01-06"},
-    {"id": "chest-realm-32-01-highlands-1", "type": "chest", "x": 5, "y": 43, "label": "Blockstone Highlands Chest #1", "refId": null, "spriteKey": "chest_closed", "shardReward": 25},
-    {"id": "chest-realm-32-01-highlands-2", "type": "chest", "x": 57, "y": 43, "label": "Blockstone Highlands Chest #2", "refId": null, "spriteKey": "chest_closed", "shardReward": 30, "requiredTrialId": "trial-32-01-01"},
-    {"id": "chest-realm-32-01-highlands-3", "type": "chest", "x": 57, "y": 21, "label": "Blockstone Highlands Chest #3", "refId": null, "spriteKey": "chest_closed", "shardReward": 35, "requiredTrialId": "trial-32-01-02"},
-    {"id": "chest-realm-32-01-highlands-4", "type": "chest", "x": 28, "y": 21, "label": "Blockstone Highlands Chest #4", "refId": null, "spriteKey": "chest_closed", "shardReward": 40, "requiredTrialId": "trial-32-01-02b"},
-    {"id": "chest-realm-32-01-highlands-5", "type": "chest", "x": 5, "y": 34, "label": "Blockstone Highlands Chest #5", "refId": null, "spriteKey": "chest_closed", "shardReward": 45, "requiredTrialId": "trial-32-01-03"},
-    {"id": "chest-realm-32-01-highlands-6", "type": "chest", "x": 6, "y": 16, "label": "Blockstone Highlands Chest #6", "refId": null, "spriteKey": "chest_closed", "shardReward": 50, "requiredTrialId": "trial-32-01-05b"},
-    {"id": "bonus-realm-32-01-highlands", "type": "bonus_trial", "x": 21, "y": 43, "label": "Secret Rune: Terracrest's Tuple Riddle", "refId": "trial-32-01-bonus", "spriteKey": "torch", "requiredTrialId": "trial-32-01-01"},
-    {"id": "egg-realm-32-01-highlands-a", "type": "easter_egg", "x": 34, "y": 43, "label": "Wobbly 3D Signpost", "refId": null, "spriteKey": "statue", "title": "The Third Dimension Manual", "message": "Bram nailed up a warning sign: 'Welcome to 32-Bit! Please stop trying to jump off the z-axis just to test gravity!'", "shardReward": 20},
-    {"id": "egg-realm-32-01-highlands-b", "type": "easter_egg", "x": 27, "y": 5, "label": "Chunky Memory Card", "refId": null, "spriteKey": "torch", "title": "Slot 1: Do Not Unplug!", "message": "A gray plastic memory card sticks out of the stone! Pip whispers: 'It has 15 whole blocks free! Remember not to turn off the power while saving!'", "shardReward": 20},
-    {"id": "rune-32-01-r1", "type": "skill_rune", "x": 22, "y": 37, "label": "Skill Rune: Split the Camp Spot", "refId": "trial-32-01-r1", "spriteKey": "statue", "requiredTrialId": "trial-32-01-01"},
-    {"id": "rune-32-01-r2", "type": "skill_rune", "x": 53, "y": 36, "label": "Skill Rune: The Flag Reader Jams", "refId": "trial-32-01-r2", "spriteKey": "statue", "requiredTrialId": "trial-32-01-02"},
-    {"id": "rune-32-01-r3", "type": "skill_rune", "x": 32, "y": 22, "label": "Skill Rune: Drop the Stone Block", "refId": "trial-32-01-r3", "spriteKey": "statue", "requiredTrialId": "trial-32-01-03"},
-    {"id": "rune-32-01-r6", "type": "skill_rune", "x": 11, "y": 18, "label": "Skill Rune: Count the Tall Cliffs", "refId": "trial-32-01-r6", "spriteKey": "statue", "requiredTrialId": "trial-32-01-05"},
-    {"id": "rune-32-01-r7", "type": "skill_rune", "x": 44, "y": 22, "label": "Skill Rune: Split the Lookout Spot", "refId": "trial-32-01-r7", "spriteKey": "statue", "requiredTrialId": "trial-32-01-02b"},
-    {"id": "rune-32-01-r8", "type": "skill_rune", "x": 20, "y": 22, "label": "Skill Rune: Mark the East Ridge", "refId": "trial-32-01-r8", "spriteKey": "statue", "requiredTrialId": "trial-32-01-05b"}
+    {
+      "id": "npc-elder-ada",
+      "type": "npc",
+      "x": 13,
+      "y": 37,
+      "label": "Elder Ada",
+      "refId": "elder-ada",
+      "spriteKey": "elder_ada"
+    },
+    {
+      "id": "npc-bram",
+      "type": "npc",
+      "x": 17,
+      "y": 39,
+      "label": "Bram the Tinkerer",
+      "refId": "bram",
+      "spriteKey": "bram"
+    },
+    {
+      "id": "workshop-bram-anvil",
+      "type": "workshop",
+      "x": 19,
+      "y": 39,
+      "label": "Bram's Workshop",
+      "refId": "bram",
+      "spriteKey": "anvil"
+    },
+    {
+      "id": "portal-back-realm-16-16-throne",
+      "type": "portal",
+      "x": 5,
+      "y": 39,
+      "label": "Portal back to Null's 16-Bit Throne",
+      "refId": "realm-16-16-throne",
+      "spriteKey": "portal"
+    },
+    {
+      "id": "trigger-trial-32-01-01",
+      "type": "trial",
+      "x": 24,
+      "y": 39,
+      "label": "Meet 3D Coordinate Tuples (x, y, z)",
+      "refId": "trial-32-01-01",
+      "spriteKey": "bridge_broken",
+      "dynamicTiles": [
+        {
+          "x": 25,
+          "y": 38,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 25,
+          "y": 39,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 25,
+          "y": 40,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 26,
+          "y": 38,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 26,
+          "y": 39,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 26,
+          "y": 40,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 27,
+          "y": 38,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 27,
+          "y": 39,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 27,
+          "y": 40,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 28,
+          "y": 38,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 28,
+          "y": 39,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 28,
+          "y": 40,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        }
+      ]
+    },
+    {
+      "id": "trigger-trial-32-01-02",
+      "type": "trial",
+      "x": 51,
+      "y": 34,
+      "label": "The Coordinate Reader Crashes!",
+      "refId": "trial-32-01-02",
+      "spriteKey": "mossy_gate_closed",
+      "dynamicTiles": [
+        {
+          "x": 50,
+          "y": 31,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 51,
+          "y": 31,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 52,
+          "y": 31,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 50,
+          "y": 32,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 51,
+          "y": 32,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 52,
+          "y": 32,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 50,
+          "y": 33,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 51,
+          "y": 33,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 52,
+          "y": 33,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        }
+      ],
+      "requiredTrialId": "trial-32-01-01"
+    },
+    {
+      "id": "trigger-trial-32-01-02b",
+      "type": "trial",
+      "x": 42,
+      "y": 24,
+      "label": "Split a Spot Into Three Boxes",
+      "refId": "trial-32-01-02b",
+      "spriteKey": "bridge_broken",
+      "dynamicTiles": [
+        {
+          "x": 39,
+          "y": 23,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 39,
+          "y": 24,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 39,
+          "y": 25,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 40,
+          "y": 23,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 40,
+          "y": 24,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 40,
+          "y": 25,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 41,
+          "y": 23,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 41,
+          "y": 24,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 41,
+          "y": 25,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        }
+      ],
+      "requiredTrialId": "trial-32-01-02"
+    },
+    {
+      "id": "trigger-trial-32-01-03",
+      "type": "trial",
+      "x": 30,
+      "y": 24,
+      "label": "Climb One Terrace Higher",
+      "refId": "trial-32-01-03",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-32-01-02b"
+    },
+    {
+      "id": "trigger-trial-32-01-05b",
+      "type": "trial",
+      "x": 18,
+      "y": 24,
+      "label": "Build a Spot and Read Its Height",
+      "refId": "trial-32-01-05b",
+      "spriteKey": "bridge_broken",
+      "dynamicTiles": [
+        {
+          "x": 15,
+          "y": 23,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 15,
+          "y": 24,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 15,
+          "y": 25,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 16,
+          "y": 23,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 16,
+          "y": 24,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 16,
+          "y": 25,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 17,
+          "y": 23,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 17,
+          "y": 24,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 17,
+          "y": 25,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        }
+      ],
+      "requiredTrialId": "trial-32-01-03"
+    },
+    {
+      "id": "trigger-trial-32-01-05",
+      "type": "trial",
+      "x": 9,
+      "y": 16,
+      "label": "Find the Highest Peak",
+      "refId": "trial-32-01-05",
+      "spriteKey": "mossy_gate_closed",
+      "dynamicTiles": [
+        {
+          "x": 8,
+          "y": 14,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 9,
+          "y": 14,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 10,
+          "y": 14,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 8,
+          "y": 15,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 9,
+          "y": 15,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 10,
+          "y": 15,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        }
+      ],
+      "requiredTrialId": "trial-32-01-05b"
+    },
+    {
+      "id": "trigger-trial-32-01-06",
+      "type": "trial",
+      "x": 31,
+      "y": 8,
+      "label": "Raise Terracrest's Bridge (Boss)",
+      "refId": "trial-32-01-06",
+      "spriteKey": "bridge_broken",
+      "dynamicTiles": [
+        {
+          "x": 32,
+          "y": 7,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 32,
+          "y": 8,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 32,
+          "y": 9,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 33,
+          "y": 7,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 33,
+          "y": 8,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 33,
+          "y": 9,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 34,
+          "y": 7,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 34,
+          "y": 8,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 34,
+          "y": 9,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 35,
+          "y": 7,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 35,
+          "y": 8,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 35,
+          "y": 9,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        }
+      ],
+      "requiredTrialId": "trial-32-01-05"
+    },
+    {
+      "id": "vault-dragon-terracrest",
+      "type": "vault",
+      "x": 48,
+      "y": 8,
+      "label": "Terracrest's Logic Vault",
+      "refId": "dragon-terracrest",
+      "spriteKey": "pebble",
+      "requiredTrialId": "trial-32-01-06"
+    },
+    {
+      "id": "portal-to-realm-32-07-stepstone",
+      "type": "portal",
+      "x": 56,
+      "y": 7,
+      "label": "Portal to Stepstone Ridge",
+      "refId": "realm-32-07-stepstone",
+      "spriteKey": "portal",
+      "requiredTrialId": "trial-32-01-06"
+    },
+    {
+      "id": "chest-realm-32-01-highlands-1",
+      "type": "chest",
+      "x": 5,
+      "y": 43,
+      "label": "Blockstone Highlands Chest #1",
+      "refId": null,
+      "spriteKey": "chest_closed",
+      "shardReward": 25
+    },
+    {
+      "id": "chest-realm-32-01-highlands-2",
+      "type": "chest",
+      "x": 57,
+      "y": 43,
+      "label": "Blockstone Highlands Chest #2",
+      "refId": null,
+      "spriteKey": "chest_closed",
+      "shardReward": 30,
+      "requiredTrialId": "trial-32-01-01"
+    },
+    {
+      "id": "chest-realm-32-01-highlands-3",
+      "type": "chest",
+      "x": 57,
+      "y": 21,
+      "label": "Blockstone Highlands Chest #3",
+      "refId": null,
+      "spriteKey": "chest_closed",
+      "shardReward": 35,
+      "requiredTrialId": "trial-32-01-02"
+    },
+    {
+      "id": "chest-realm-32-01-highlands-4",
+      "type": "chest",
+      "x": 28,
+      "y": 21,
+      "label": "Blockstone Highlands Chest #4",
+      "refId": null,
+      "spriteKey": "chest_closed",
+      "shardReward": 40,
+      "requiredTrialId": "trial-32-01-02b"
+    },
+    {
+      "id": "chest-realm-32-01-highlands-5",
+      "type": "chest",
+      "x": 5,
+      "y": 34,
+      "label": "Blockstone Highlands Chest #5",
+      "refId": null,
+      "spriteKey": "chest_closed",
+      "shardReward": 45,
+      "requiredTrialId": "trial-32-01-03"
+    },
+    {
+      "id": "chest-realm-32-01-highlands-6",
+      "type": "chest",
+      "x": 6,
+      "y": 16,
+      "label": "Blockstone Highlands Chest #6",
+      "refId": null,
+      "spriteKey": "chest_closed",
+      "shardReward": 50,
+      "requiredTrialId": "trial-32-01-05b"
+    },
+    {
+      "id": "bonus-realm-32-01-highlands",
+      "type": "bonus_trial",
+      "x": 21,
+      "y": 43,
+      "label": "Secret Rune: Terracrest's Tuple Riddle",
+      "refId": "trial-32-01-bonus",
+      "spriteKey": "torch",
+      "requiredTrialId": "trial-32-01-01"
+    },
+    {
+      "id": "egg-realm-32-01-highlands-a",
+      "type": "easter_egg",
+      "x": 34,
+      "y": 43,
+      "label": "Wobbly 3D Signpost",
+      "refId": null,
+      "spriteKey": "statue",
+      "title": "The Third Dimension Manual",
+      "message": "Bram nailed up a warning sign: 'Welcome to 32-Bit! Please stop trying to jump off the z-axis just to test gravity!'",
+      "shardReward": 20
+    },
+    {
+      "id": "egg-realm-32-01-highlands-b",
+      "type": "easter_egg",
+      "x": 27,
+      "y": 5,
+      "label": "Chunky Memory Card",
+      "refId": null,
+      "spriteKey": "torch",
+      "title": "Slot 1: Do Not Unplug!",
+      "message": "A gray plastic memory card sticks out of the stone! Pip whispers: 'It has 15 whole blocks free! Remember not to turn off the power while saving!'",
+      "shardReward": 20
+    },
+    {
+      "id": "rune-32-01-r1",
+      "type": "skill_rune",
+      "x": 22,
+      "y": 37,
+      "label": "Skill Rune: Split the Camp Spot",
+      "refId": "trial-32-01-r1",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-32-01-01"
+    },
+    {
+      "id": "rune-32-01-r2",
+      "type": "skill_rune",
+      "x": 53,
+      "y": 36,
+      "label": "Skill Rune: The Flag Reader Jams",
+      "refId": "trial-32-01-r2",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-32-01-02"
+    },
+    {
+      "id": "rune-32-01-r3",
+      "type": "skill_rune",
+      "x": 32,
+      "y": 22,
+      "label": "Skill Rune: Drop the Stone Block",
+      "refId": "trial-32-01-r3",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-32-01-03"
+    },
+    {
+      "id": "rune-32-01-r6",
+      "type": "skill_rune",
+      "x": 11,
+      "y": 18,
+      "label": "Skill Rune: Count the Tall Cliffs",
+      "refId": "trial-32-01-r6",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-32-01-05"
+    },
+    {
+      "id": "rune-32-01-r7",
+      "type": "skill_rune",
+      "x": 44,
+      "y": 22,
+      "label": "Skill Rune: Split the Lookout Spot",
+      "refId": "trial-32-01-r7",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-32-01-02b"
+    },
+    {
+      "id": "rune-32-01-r8",
+      "type": "skill_rune",
+      "x": 20,
+      "y": 22,
+      "label": "Skill Rune: Mark the East Ridge",
+      "refId": "trial-32-01-r8",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-32-01-05b"
+    }
   ]
 }

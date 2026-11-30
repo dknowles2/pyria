@@ -82,6 +82,7 @@ const DRAGON_PALETTES = {
   bramble: { body: '#15803d', light: '#22c55e', belly: '#d9f99d', wing: '#84cc16', horn: '#f59e0b' },
   spark: { body: '#ca8a04', light: '#facc15', belly: '#fef9c3', wing: '#38bdf8', horn: '#ffffff' },
   mire: { body: '#0f766e', light: '#14b8a6', belly: '#99f6e4', wing: '#a3e635', horn: '#fde047' },
+  gale: { body: '#0d9488', light: '#2dd4bf', belly: '#fef08a', wing: '#e2e8f0', horn: '#fde047' },
 };
 
 const DIR_TO_YAW = {
@@ -142,7 +143,6 @@ export function getTileElevation(map, x, y, groundTile) {
     return elevLayer[y][x];
   }
   if (groundTile === 'water' || groundTile === 'lava') return 0;
-  if (groundTile === 'stone_floor') return 1.3;
   return 1;
 }
 
@@ -454,7 +454,7 @@ function createMeshBuilder(anchorX, anchorY, anchorZ, yaw, xyScale = 1, zScale =
 
   const shadeNormal = (baseColor, wn, litScale = 1) => {
     const ndotl = wn[0] * LIGHT_DIR[0] + wn[1] * LIGHT_DIR[1] + wn[2] * LIGHT_DIR[2];
-    const factor = (0.86 + ndotl * 0.28) * litScale;
+    const factor = (0.78 + ndotl * 0.36) * litScale;
     return shadeHex(baseColor, factor);
   };
 
@@ -476,8 +476,8 @@ function createMeshBuilder(anchorX, anchorY, anchorZ, yaw, xyScale = 1, zScale =
     faces.push({
       wPts,
       color: litColor,
-      stroke: opts.stroke === undefined ? 'rgba(15, 23, 42, 0.58)' : opts.stroke,
-      lineWidth: opts.lineWidth ?? 0.9,
+      stroke: opts.stroke === undefined ? 'rgba(15, 23, 42, 0.14)' : opts.stroke,
+      lineWidth: opts.lineWidth ?? 0.55,
       doubleSided: Boolean(opts.doubleSided),
       bias: opts.bias ?? 0,
     });
@@ -743,7 +743,7 @@ function createMeshBuilder(anchorX, anchorY, anchorZ, yaw, xyScale = 1, zScale =
   return { faces, addBox, addTaperedBox, addPrism, addSculptedHead, addBatWing, addQuad: addRawQuad, addDecal };
 }
 
-function renderMesh(ctx, faces, projector, defaultStroke = 'rgba(15, 23, 42, 0.55)') {
+function renderMesh(ctx, faces, projector, defaultStroke = 'rgba(15, 23, 42, 0.14)') {
   const projected = [];
   for (const f of faces) {
     const pts = [];
@@ -1073,19 +1073,21 @@ export function buildHeroModel(appearance = {}, anchor, yaw, walkPhase = 0, isMo
     mb.addBox(0.21, -0.02, headZ - 0.05, 0.05, 0.18, 0.16, hairMap);
     mb.addBox(0, -0.20, headZ - 0.08, 0.34, 0.06, 0.14, hairMap);
   } else {
-    // Base hair crown & back
-    mb.addBox(0, -0.02, headZ + 0.19, 0.45, 0.42, 0.12, hairMap);
-    mb.addBox(0, -0.19, headZ + 0.02, 0.44, 0.10, 0.36, hairMap);
-    mb.addBox(-0.20, -0.05, headZ + 0.05, 0.08, 0.28, 0.26, hairMap);
-    mb.addBox(0.20, -0.05, headZ + 0.05, 0.08, 0.28, 0.26, hairMap);
+    // Sculpted beveled base hair crown & softly contoured nape/side locks
+    const hairSoft = { stroke: 'rgba(15, 23, 42, 0.11)', lineWidth: 0.45 };
+    mb.addPrism(0, -0.02, headZ + 0.18, 0.215, 0.205, 0.165, 0.155, 0.11, 8, hairMap, hairSoft);
+    mb.addPrism(0, -0.06, headZ + 0.02, 0.21, 0.18, 0.21, 0.18, 0.30, 8, hairMap, {
+      ...hairSoft,
+      skipTop: true,
+    });
 
     if (hairStyle === 'spiky') {
       // Rowan's signature energetic spikes!
-      mb.addTaperedBox(-0.10, 0.18, headZ + 0.15, 0.14, 0.10, 0.04, 0.04, 0.14, hairMap, { rotX: 0.65 });
-      mb.addTaperedBox(0.08, 0.18, headZ + 0.16, 0.16, 0.10, 0.04, 0.04, 0.15, hairMap, { rotX: 0.60, rotZ: -0.2 });
-      mb.addTaperedBox(-0.12, 0.0, headZ + 0.30, 0.16, 0.16, 0.03, 0.03, 0.18, hairMap, { rotY: -0.35 });
-      mb.addTaperedBox(0.11, -0.02, headZ + 0.31, 0.16, 0.16, 0.03, 0.03, 0.19, hairMap, { rotY: 0.35 });
-      mb.addTaperedBox(0, -0.14, headZ + 0.28, 0.18, 0.16, 0.04, 0.04, 0.18, hairMap, { rotX: -0.45 });
+      mb.addTaperedBox(-0.10, 0.17, headZ + 0.14, 0.13, 0.09, 0.04, 0.04, 0.13, hairMap, { ...hairSoft, rotX: 0.65 });
+      mb.addTaperedBox(0.08, 0.17, headZ + 0.15, 0.14, 0.09, 0.04, 0.04, 0.14, hairMap, { ...hairSoft, rotX: 0.60, rotZ: -0.2 });
+      mb.addTaperedBox(-0.11, 0.0, headZ + 0.27, 0.14, 0.14, 0.03, 0.03, 0.16, hairMap, { ...hairSoft, rotY: -0.35 });
+      mb.addTaperedBox(0.10, -0.02, headZ + 0.28, 0.14, 0.14, 0.03, 0.03, 0.17, hairMap, { ...hairSoft, rotY: 0.35 });
+      mb.addTaperedBox(0, -0.13, headZ + 0.26, 0.16, 0.14, 0.04, 0.04, 0.16, hairMap, { ...hairSoft, rotX: -0.45 });
     } else if (hairStyle === 'windswept') {
       // Sweeping diagonal bangs + flowing side locks
       mb.addBox(0.06, 0.18, headZ + 0.14, 0.34, 0.10, 0.11, hairMap, { rotZ: -0.22 });
@@ -1403,10 +1405,68 @@ export function buildDragonModel(spriteKey, anchor, yaw, time = 0, rescued = fal
 function getBiomeTheme(map) {
   const id = String(map?.realmId || '').toLowerCase();
   const name = String(map?.name || '').toLowerCase();
-  if (id.includes('foundry') || id.includes('bastion') || name.includes('cinder') || name.includes('forge')) return 'foundry';
-  if (id.includes('cavern') || id.includes('hollow') || id.includes('crypt') || id.includes('archive') || name.includes('crystal')) return 'caverns';
+  if (id.includes('bastion') || name.includes('bastion') || name.includes('shieldwall')) return 'bastion';
+  if (id.includes('archive') || name.includes('archive')) return 'archives';
+  if (id.includes('foundry') || name.includes('cinder') || name.includes('forge')) return 'foundry';
+  if (id.includes('cavern') || id.includes('hollow') || id.includes('crypt') || name.includes('prism')) return 'caverns';
   if (id.includes('citadel') || id.includes('sanctum') || id.includes('observatory') || id.includes('keep')) return 'citadel';
   return 'highlands';
+}
+
+function getThemeTilePalette(groundTile, theme) {
+  const base = TILE_PALETTE[groundTile] || TILE_PALETTE.stone_floor;
+  if (theme === 'foundry') {
+    if (groundTile === 'brass_floor') {
+      return { top: '#c6863b', top2: '#ab6e28', left: '#854d1b', right: '#592e0c' };
+    }
+    if (groundTile === 'stone_floor') {
+      return { top: '#8c97a8', top2: '#737e90', left: '#566273', right: '#3b4554' };
+    }
+  } else if (theme === 'bastion') {
+    if (groundTile === 'brass_floor') {
+      return { top: '#53677d', top2: '#425366', left: '#314052', right: '#1e293b' };
+    }
+    if (groundTile === 'lava') {
+      return { top: '#0e7490', top2: '#0f766e', left: '#115e59', right: '#0c4a6e' };
+    }
+    if (groundTile === 'stone_floor') {
+      return { top: '#b8c4d4', top2: '#98a6ba', left: '#64748b', right: '#475569' };
+    }
+  } else if (theme === 'caverns') {
+    if (groundTile === 'ice_wall') {
+      return { top: '#2b4f82', left: '#1e3a6e', right: '#13244a' };
+    }
+    if (groundTile === 'ice_floor') {
+      return { top: '#7dd3fc', top2: '#38bdf8', left: '#0284c7', right: '#0369a1' };
+    }
+    if (groundTile === 'obsidian_floor') {
+      return { top: '#262140', top2: '#1f1b36', left: '#17142b', right: '#0e0c1c' };
+    }
+  } else if (theme === 'archives') {
+    if (groundTile === 'ice_wall') {
+      return { top: '#244760', left: '#173247', right: '#0d1e2c' };
+    }
+    if (groundTile === 'ice_floor') {
+      return { top: '#5eead4', top2: '#2dd4bf', left: '#0d9488', right: '#115e59' };
+    }
+    if (groundTile === 'obsidian_floor') {
+      return { top: '#1d2b3e', top2: '#162233', left: '#0f1826', right: '#09101a' };
+    }
+    if (groundTile === 'stone_floor') {
+      return { top: '#94a3b8', top2: '#7b8a9f', left: '#475569', right: '#334155' };
+    }
+  } else if (theme === 'citadel') {
+    if (groundTile === 'obsidian_floor') {
+      return { top: '#241f3f', top2: '#1b1732', left: '#141126', right: '#0b0918' };
+    }
+    if (groundTile === 'obsidian_wall') {
+      return { top: '#2d2452', left: '#1e193b', right: '#110e26' };
+    }
+    if (groundTile === 'star_tile') {
+      return { top: '#2a2461', top2: '#1e194a', left: '#151238', right: '#0b0920' };
+    }
+  }
+  return base;
 }
 
 function getStars(count, w, h) {
@@ -1431,62 +1491,182 @@ function drawIsoBackdrop(ctx, W, H, hero, time, theme) {
   const sky = ctx.createLinearGradient(0, 0, 0, H);
 
   if (theme === 'foundry') {
-    sky.addColorStop(0, '#1d4ed8');
-    sky.addColorStop(0.45, '#60a5fa');
-    sky.addColorStop(0.75, '#fde68a');
-    sky.addColorStop(1, '#1e293b');
+    sky.addColorStop(0, '#1e40af');
+    sky.addColorStop(0.38, '#60a5fa');
+    sky.addColorStop(0.68, '#fcd34d');
+    sky.addColorStop(1, '#431407');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, H);
 
-    // Warm sun & clouds
-    const sunX = W * 0.22;
+    // Warm sun & radial glow
+    const sunX = W * 0.20;
     const sunY = H * 0.22;
-    const sunG = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 95);
-    sunG.addColorStop(0, 'rgba(254, 249, 195, 0.95)');
-    sunG.addColorStop(0.4, 'rgba(253, 224, 71, 0.35)');
+    const sunG = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 125);
+    sunG.addColorStop(0, 'rgba(254, 249, 195, 0.96)');
+    sunG.addColorStop(0.35, 'rgba(253, 224, 71, 0.42)');
     sunG.addColorStop(1, 'rgba(253, 224, 71, 0)');
     ctx.fillStyle = sunG;
-    ctx.fillRect(0, 0, W, H * 0.6);
+    ctx.fillRect(0, 0, W, H * 0.65);
 
-    // Distant floating cloud banks
-    ctx.fillStyle = 'rgba(248, 250, 252, 0.72)';
+    // Billowing painterly cumulus cloud banks
+    const drift = time * 4 - (hero.x - hero.y) * 2.5;
+    ctx.fillStyle = 'rgba(255, 250, 235, 0.78)';
     for (let i = 0; i < 6; i++) {
-      const cx = ((i * 230 + time * 5 - hero.x * 3) % (W + 240)) - 120;
-      const cy = H * (0.14 + (i % 3) * 0.08);
-      ctx.fillRect(Math.round(cx), Math.round(cy), 84, 18);
-      ctx.fillRect(Math.round(cx + 16), Math.round(cy - 10), 50, 12);
+      const cx = (((i * 240 + drift) % (W + 260)) + (W + 260)) % (W + 260) - 130;
+      const cy = H * (0.11 + (i % 3) * 0.065);
+      for (const [ox, oy, rx, ry] of [[0, 0, 42, 13], [-22, 4, 24, 9], [23, 4, 26, 10], [-6, -7, 22, 10]]) {
+        ctx.beginPath();
+        ctx.ellipse(cx + ox, cy + oy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Distant floating sky-forge cog islands & smokestacks
+    const parForge = -((hero.x - hero.y) * 4);
+    for (let i = 0; i < 5; i++) {
+      const fx = (((i * 290 + parForge) % (W + 240)) + (W + 240)) % (W + 240) - 90;
+      const fy = H * (0.24 + (i % 2) * 0.08);
+      ctx.fillStyle = 'rgba(51, 65, 85, 0.58)';
+      ctx.beginPath();
+      ctx.moveTo(fx - 34, fy);
+      ctx.lineTo(fx + 34, fy);
+      ctx.lineTo(fx + 14, fy + 24);
+      ctx.lineTo(fx - 12, fy + 24);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillRect(Math.round(fx - 18), Math.round(fy - 16), 7, 16);
+      ctx.beginPath();
+      ctx.arc(fx + 12, fy - 8, 11, 0, Math.PI * 2);
+      ctx.fill();
     }
     return;
   }
 
-  if (theme === 'caverns') {
-    sky.addColorStop(0, '#070919');
-    sky.addColorStop(0.5, '#131638');
-    sky.addColorStop(1, '#090b1a');
+  if (theme === 'bastion') {
+    sky.addColorStop(0, '#0f172a');
+    sky.addColorStop(0.32, '#1e3a5f');
+    sky.addColorStop(0.62, '#2d6a78');
+    sky.addColorStop(1, '#0c1926');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle cavern stalactites along upper horizon + cyan/magenta crystal sheen
-    ctx.fillStyle = '#0c1028';
+    // Aurora-teal sky glow
+    const aur = ctx.createRadialGradient(W * 0.72, H * 0.20, 12, W * 0.72, H * 0.20, 210);
+    aur.addColorStop(0, 'rgba(45, 212, 191, 0.28)');
+    aur.addColorStop(0.5, 'rgba(56, 189, 248, 0.14)');
+    aur.addColorStop(1, 'rgba(15, 23, 42, 0)');
+    ctx.fillStyle = aur;
+    ctx.fillRect(0, 0, W, H * 0.68);
+
+    // Storm-lit layered cumulus clouds (clean non-overlapping silhouettes)
+    const drift = time * 5.5 - (hero.x - hero.y) * 3;
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.24)';
+    for (let i = 0; i < 5; i++) {
+      const cx = (((i * 270 + drift) % (W + 260)) + (W + 260)) % (W + 260) - 130;
+      const cy = H * (0.10 + (i % 3) * 0.06);
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 56, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Distant fortified highland ridges & sky-tower silhouettes
+    const horY = H * 0.36;
+    const parB = -((hero.x - hero.y) * 4.5);
+    ctx.fillStyle = '#1b3147';
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (let i = -2; i <= 14; i++) {
+      const mx = ((i * W) / 11) + (parB % (W / 11));
+      const hPeak = 34 + (tileHash(i + 40, 13) % 48);
+      ctx.lineTo(mx, horY - hPeak);
+    }
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fill();
+    return;
+  }
+
+  if (theme === 'archives') {
+    sky.addColorStop(0, '#050c1a');
+    sky.addColorStop(0.5, '#0f2338');
+    sky.addColorStop(1, '#091423');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Twinkling golden & teal archive stars
+    const stars = getStars(42, 1, 1);
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      const a = 0.25 + 0.55 * Math.abs(Math.sin(time * 2.1 + s.phase));
+      ctx.fillStyle = i % 3 === 0 ? `rgba(253, 224, 71, ${a.toFixed(2)})` : `rgba(153, 246, 228, ${a.toFixed(2)})`;
+      ctx.fillRect(Math.round(s.x * W), Math.round(s.y * H * 0.7), s.r, s.r);
+    }
+
+    // Distant twilight archive obelisk / colonnade silhouettes
+    ctx.fillStyle = '#0c1c30';
+    for (let i = 0; i < 6; i++) {
+      const ax = Math.round((((i * 230 - hero.x * 2.5) % (W + 180)) + (W + 180)) % (W + 180) - 60);
+      const ay = Math.round(H * (0.18 + (i % 2) * 0.07));
+      ctx.fillRect(ax, ay, 28, 72);
+      ctx.fillRect(ax - 6, ay - 6, 40, 7);
+    }
+
+    // Warm amber & teal arcane ambient glow
+    const ag1 = ctx.createRadialGradient(W * 0.24, H * 0.28, 10, W * 0.24, H * 0.28, 190);
+    ag1.addColorStop(0, 'rgba(251, 191, 36, 0.16)');
+    ag1.addColorStop(1, 'rgba(251, 191, 36, 0)');
+    ctx.fillStyle = ag1;
+    ctx.fillRect(0, 0, W, H);
+
+    const ag2 = ctx.createRadialGradient(W * 0.78, H * 0.30, 10, W * 0.78, H * 0.30, 180);
+    ag2.addColorStop(0, 'rgba(45, 212, 191, 0.16)');
+    ag2.addColorStop(1, 'rgba(45, 212, 191, 0)');
+    ctx.fillStyle = ag2;
+    ctx.fillRect(0, 0, W, H);
+    return;
+  }
+
+  if (theme === 'caverns') {
+    sky.addColorStop(0, '#060817');
+    sky.addColorStop(0.5, '#111636');
+    sky.addColorStop(1, '#080a18');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle cavern stalactites along upper horizon
+    ctx.fillStyle = '#0b0f26';
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    for (let i = 0; i <= 16; i++) {
-      const sx = (W / 16) * i;
-      const drop = 26 + ((tileHash(i, 7) % 44));
+    for (let i = 0; i <= 18; i++) {
+      const sx = (W / 18) * i;
+      const drop = 24 + (tileHash(i, 7) % 48);
       ctx.lineTo(sx, drop);
     }
     ctx.lineTo(W, 0);
     ctx.closePath();
     ctx.fill();
 
-    const g1 = ctx.createRadialGradient(W * 0.2, H * 0.32, 10, W * 0.2, H * 0.32, 180);
-    g1.addColorStop(0, 'rgba(56, 189, 248, 0.18)');
+    // Distant crystal spire silhouettes
+    ctx.fillStyle = 'rgba(30, 41, 82, 0.55)';
+    for (let i = 0; i < 6; i++) {
+      const cx = (((i * 230 - hero.x * 2) % (W + 160)) + (W + 160)) % (W + 160) - 50;
+      const cy = H * 0.36;
+      ctx.beginPath();
+      ctx.moveTo(cx - 16, cy);
+      ctx.lineTo(cx, cy - 42 - (i % 3) * 14);
+      ctx.lineTo(cx + 16, cy);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    const g1 = ctx.createRadialGradient(W * 0.2, H * 0.32, 10, W * 0.2, H * 0.32, 190);
+    g1.addColorStop(0, 'rgba(56, 189, 248, 0.20)');
     g1.addColorStop(1, 'rgba(56, 189, 248, 0)');
     ctx.fillStyle = g1;
     ctx.fillRect(0, 0, W, H);
 
-    const g2 = ctx.createRadialGradient(W * 0.82, H * 0.28, 10, W * 0.82, H * 0.28, 170);
-    g2.addColorStop(0, 'rgba(232, 121, 249, 0.16)');
+    const g2 = ctx.createRadialGradient(W * 0.82, H * 0.28, 10, W * 0.82, H * 0.28, 180);
+    g2.addColorStop(0, 'rgba(232, 121, 249, 0.18)');
     g2.addColorStop(1, 'rgba(232, 121, 249, 0)');
     ctx.fillStyle = g2;
     ctx.fillRect(0, 0, W, H);
@@ -1494,26 +1674,40 @@ function drawIsoBackdrop(ctx, W, H, hero, time, theme) {
   }
 
   if (theme === 'citadel') {
-    sky.addColorStop(0, '#050414');
-    sky.addColorStop(0.55, '#171038');
-    sky.addColorStop(1, '#261144');
+    sky.addColorStop(0, '#040312');
+    sky.addColorStop(0.55, '#140d33');
+    sky.addColorStop(1, '#241046');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, H);
 
-    const stars = getStars(48, 1, 1);
+    const stars = getStars(56, 1, 1);
     for (const s of stars) {
       const a = 0.35 + 0.55 * Math.abs(Math.sin(time * 2.5 + s.phase));
       ctx.fillStyle = `rgba(224, 242, 254, ${a.toFixed(2)})`;
       ctx.fillRect(Math.round(s.x * W), Math.round(s.y * H * 0.72), s.r, s.r);
     }
 
-    // Distant dark polygon floating spires
-    ctx.fillStyle = '#120d2d';
+    // Distant faceted polygon fortress spires + twin cyan/magenta neon wireframe rings
+    const parC = -((hero.x - hero.y) * 2.5);
     for (let i = 0; i < 5; i++) {
-      const bx = Math.round(((i * 260 - hero.x * 2) % (W + 200)) - 60);
-      const by = Math.round(H * (0.20 + (i % 2) * 0.08));
-      ctx.fillRect(bx, by, 34, 64);
-      ctx.fillRect(bx + 8, by - 18, 18, 20);
+      const bx = Math.round((((i * 270 + parC) % (W + 220)) + (W + 220)) % (W + 220) - 70);
+      const by = Math.round(H * (0.18 + (i % 2) * 0.08));
+      ctx.fillStyle = '#120d2d';
+      ctx.beginPath();
+      ctx.moveTo(bx, by + 68);
+      ctx.lineTo(bx + 6, by + 12);
+      ctx.lineTo(bx + 20, by - 16);
+      ctx.lineTo(bx + 34, by + 12);
+      ctx.lineTo(bx + 40, by + 68);
+      ctx.closePath();
+      ctx.fill();
+
+      // Glowing wireframe halo platform
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(56, 189, 248, 0.55)' : 'rgba(232, 121, 249, 0.55)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(bx + 20, by + 26, 28, 7, 0, 0, Math.PI * 2);
+      ctx.stroke();
     }
     return;
   }
@@ -1583,9 +1777,9 @@ function traceIsoDiamond(ctx, cx, cy, hw, hh) {
   ctx.closePath();
 }
 
-function getIsoTopSprite(groundTile, variant, hw, hh) {
+function getIsoTopSprite(groundTile, variant, hw, hh, theme = 'highlands') {
   if (typeof document === 'undefined' || typeof document.createElement !== 'function') return null;
-  const key = `${groundTile}:${variant}:${hw}:${hh}`;
+  const key = `${theme}:${groundTile}:${variant}:${hw}:${hh}`;
   if (_isoTileCache.has(key)) return _isoTileCache.get(key);
 
   const w = hw * 2;
@@ -1596,7 +1790,7 @@ function getIsoTopSprite(groundTile, variant, hw, hh) {
   const g = c.getContext('2d');
   if (!g) return null;
 
-  const pal = TILE_PALETTE[groundTile] || TILE_PALETTE.stone_floor;
+  const pal = getThemeTilePalette(groundTile, theme);
   const hSeed = tileHash(variant + 11, groundTile.length * 37);
 
   // Clip to isometric diamond
@@ -1604,7 +1798,7 @@ function getIsoTopSprite(groundTile, variant, hw, hh) {
   g.save();
   g.clip();
 
-  // Directional top gradient (subtle for organic lawns/paths so neighboring tiles blend; crisp bevel for stone/metal/ice)
+  // Gentle seamless gradient so neighboring flat tiles blend smoothly without grid seams
   const isOrganicTop =
     groundTile === 'grass' ||
     groundTile === 'grass_flower' ||
@@ -1612,17 +1806,10 @@ function getIsoTopSprite(groundTile, variant, hw, hh) {
     groundTile === 'dirt_path' ||
     groundTile === 'sand' ||
     groundTile === 'cloud_floor';
-  if (isOrganicTop) {
-    const grad = g.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, pal.top);
-    grad.addColorStop(1, shadeHex(pal.top, 0.95));
-    g.fillStyle = grad;
-  } else {
-    const grad = g.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, pal.top);
-    grad.addColorStop(1, pal.top2 || shadeHex(pal.top, 0.88));
-    g.fillStyle = grad;
-  }
+  const grad = g.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, pal.top);
+  grad.addColorStop(1, isOrganicTop ? shadeHex(pal.top, 0.97) : (pal.top2 || shadeHex(pal.top, 0.94)));
+  g.fillStyle = grad;
   g.fillRect(0, 0, w, h);
 
   // Helper to plot isometric (u, v in [0..1]) into diamond pixel coordinates
@@ -1632,13 +1819,13 @@ function getIsoTopSprite(groundTile, variant, hw, hh) {
   });
 
   if (groundTile === 'grass' || groundTile === 'grass_flower' || groundTile === 'flower_bed') {
-    // Crisp lush grass tufts & soft sunlit mottled patches
-    for (let i = 0; i < 10; i++) {
+    // Lush grass tufts & soft sunlit mottled patches
+    for (let i = 0; i < 12; i++) {
       const th = tileHash(variant * 13 + i, 5);
-      const u = 0.14 + ((th % 72) / 100);
-      const v = 0.14 + (((th >>> 7) % 72) / 100);
+      const u = 0.12 + ((th % 76) / 100);
+      const v = 0.12 + (((th >>> 7) % 76) / 100);
       const pt = isoPt(u, v);
-      g.fillStyle = i % 2 === 0 ? 'rgba(134, 239, 172, 0.45)' : 'rgba(21, 128, 61, 0.35)';
+      g.fillStyle = i % 2 === 0 ? 'rgba(134, 239, 172, 0.40)' : 'rgba(21, 128, 61, 0.28)';
       g.fillRect(Math.round(pt.x - 1), Math.round(pt.y - 1), 2, 2);
       if (i % 3 === 0) {
         g.fillStyle = '#86efac';
@@ -1646,12 +1833,12 @@ function getIsoTopSprite(groundTile, variant, hw, hh) {
       }
     }
     if (groundTile === 'grass_flower' || groundTile === 'flower_bed') {
-      const flowerCount = groundTile === 'flower_bed' ? 5 : 2;
+      const flowerCount = groundTile === 'flower_bed' ? 6 : 2;
       const flowerCols = ['#fde047', '#fb7185', '#f8fafc', '#c084fc'];
       for (let i = 0; i < flowerCount; i++) {
         const th = tileHash(variant * 29 + i, 19);
-        const u = 0.22 + ((th % 56) / 100);
-        const v = 0.22 + (((th >>> 8) % 56) / 100);
+        const u = 0.20 + ((th % 60) / 100);
+        const v = 0.20 + (((th >>> 8) % 60) / 100);
         const pt = isoPt(u, v);
         g.fillStyle = '#15803d';
         g.fillRect(Math.round(pt.x - 2), Math.round(pt.y), 4, 2);
@@ -1661,19 +1848,19 @@ function getIsoTopSprite(groundTile, variant, hw, hh) {
     }
   } else if (groundTile === 'dirt_path') {
     // Packed sandy dirt + subtle sunlit pebbles
-    for (let i = 0; i < 11; i++) {
+    for (let i = 0; i < 12; i++) {
       const th = tileHash(variant * 19 + i, 23);
       const u = 0.12 + ((th % 76) / 100);
       const v = 0.12 + (((th >>> 7) % 76) / 100);
       const pt = isoPt(u, v);
-      g.fillStyle = i % 3 === 0 ? 'rgba(254, 243, 199, 0.35)' : 'rgba(120, 82, 48, 0.35)';
+      g.fillStyle = i % 3 === 0 ? 'rgba(254, 243, 199, 0.30)' : 'rgba(120, 82, 48, 0.28)';
       g.fillRect(Math.round(pt.x), Math.round(pt.y), i % 4 === 0 ? 3 : 2, 1);
     }
   } else if (groundTile === 'stone_floor') {
-    // Staggered ashlar flagstones aligned with isometric grid
-    const rows = [0.25, 0.5, 0.75];
-    g.strokeStyle = 'rgba(30, 41, 59, 0.38)';
-    g.lineWidth = 1;
+    // Staggered ashlar flagstones aligned with isometric grid (soft contrast)
+    const rows = [0.33, 0.67];
+    g.strokeStyle = 'rgba(30, 41, 59, 0.26)';
+    g.lineWidth = 0.9;
     for (let r = 0; r < rows.length; r++) {
       const a = isoPt(0, rows[r]);
       const b = isoPt(1, rows[r]);
@@ -1689,41 +1876,62 @@ function getIsoTopSprite(groundTile, variant, hw, hh) {
       g.lineTo(c2.x, c2.y);
       g.stroke();
     }
-    // Subtle sunlit highlights on individual flagstones
-    g.fillStyle = 'rgba(248, 250, 252, 0.18)';
-    const hi = isoPt(0.18 + (hSeed % 3) * 0.2, 0.12);
-    g.fillRect(Math.round(hi.x - 4), Math.round(hi.y), 8, 3);
+    g.fillStyle = 'rgba(248, 250, 252, 0.14)';
+    const hi = isoPt(0.22 + (hSeed % 3) * 0.18, 0.16);
+    g.fillRect(Math.round(hi.x - 4), Math.round(hi.y), 8, 2);
   } else if (groundTile === 'brass_floor') {
-    // Riveted brass deck plating (Sky-Forge Foundry!)
-    g.strokeStyle = 'rgba(120, 53, 15, 0.55)';
-    g.lineWidth = 1.2;
-    const p1 = isoPt(0.12, 0.12);
-    const p2 = isoPt(0.88, 0.12);
-    const p3 = isoPt(0.88, 0.88);
-    const p4 = isoPt(0.12, 0.88);
-    g.beginPath();
-    g.moveTo(p1.x, p1.y);
-    g.lineTo(p2.x, p2.y);
-    g.lineTo(p3.x, p3.y);
-    g.lineTo(p4.x, p4.y);
-    g.closePath();
-    g.stroke();
-    g.fillStyle = '#fef08a';
-    for (const [ru, rv] of [[0.2, 0.2], [0.8, 0.2], [0.8, 0.8], [0.2, 0.8]]) {
-      const rp = isoPt(ru, rv);
+    if (theme === 'bastion') {
+      // Fortified steel-slate sky-citadel deck with subtle emerald/silver rivets
+      g.strokeStyle = 'rgba(15, 23, 42, 0.26)';
+      g.lineWidth = 0.9;
+      const a = isoPt(0, 0.5);
+      const b = isoPt(1, 0.5);
+      g.beginPath();
+      g.moveTo(a.x, a.y);
+      g.lineTo(b.x, b.y);
+      g.stroke();
+      const c1 = isoPt(0.5, 0);
+      const c2 = isoPt(0.5, 1);
+      g.beginPath();
+      g.moveTo(c1.x, c1.y);
+      g.lineTo(c2.x, c2.y);
+      g.stroke();
+      g.fillStyle = variant % 2 === 0 ? 'rgba(94, 234, 212, 0.38)' : 'rgba(203, 213, 225, 0.35)';
+      for (const [ru, rv] of [[0.22, 0.22], [0.78, 0.78]]) {
+        const rp = isoPt(ru, rv);
+        g.fillRect(Math.round(rp.x - 1), Math.round(rp.y - 1), 2, 2);
+      }
+    } else {
+      // Warm burnished bronze-gold Foundry deck (subtle seams & muted rivets — no loud yellow waffle!)
+      g.strokeStyle = 'rgba(92, 46, 12, 0.26)';
+      g.lineWidth = 0.9;
+      const a = isoPt(0, 0.5);
+      const b = isoPt(1, 0.5);
+      g.beginPath();
+      g.moveTo(a.x, a.y);
+      g.lineTo(b.x, b.y);
+      g.stroke();
+      const c1 = isoPt(0.5, 0);
+      const c2 = isoPt(0.5, 1);
+      g.beginPath();
+      g.moveTo(c1.x, c1.y);
+      g.lineTo(c2.x, c2.y);
+      g.stroke();
+      g.fillStyle = 'rgba(253, 224, 71, 0.36)';
+      const rp = isoPt(0.24 + (variant % 2) * 0.52, 0.24 + ((variant >> 1) % 2) * 0.52);
       g.fillRect(Math.round(rp.x - 1), Math.round(rp.y - 1), 2, 2);
     }
   } else if (groundTile === 'ice_floor') {
-    // Faceted crystalline ice streaks
-    g.strokeStyle = 'rgba(255, 255, 255, 0.65)';
-    g.lineWidth = 1.4;
+    // Faceted crystalline ice / arcane marble streaks
+    g.strokeStyle = theme === 'archives' ? 'rgba(254, 240, 138, 0.50)' : 'rgba(255, 255, 255, 0.55)';
+    g.lineWidth = 1.2;
     const a = isoPt(0.2, 0.35);
     const b = isoPt(0.75, 0.15);
     g.beginPath();
     g.moveTo(a.x, a.y);
     g.lineTo(b.x, b.y);
     g.stroke();
-    g.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+    g.strokeStyle = theme === 'archives' ? 'rgba(45, 212, 191, 0.38)' : 'rgba(56, 189, 248, 0.36)';
     g.lineWidth = 1;
     const c1 = isoPt(0.35, 0.7);
     const c2 = isoPt(0.8, 0.55);
@@ -1732,25 +1940,38 @@ function getIsoTopSprite(groundTile, variant, hw, hh) {
     g.lineTo(c2.x, c2.y);
     g.stroke();
   } else if (groundTile === 'obsidian_floor' || groundTile === 'star_tile') {
-    // Dark beveled stone with subtle violet/cyan arcane rune specks
-    g.strokeStyle = 'rgba(139, 92, 246, 0.35)';
-    g.lineWidth = 1;
-    const a = isoPt(0.22, 0.22);
-    const b = isoPt(0.78, 0.78);
+    // Soft staggered basalt flagstones + occasional subtle arcane shimmer (no uniform X wireframe!)
+    g.strokeStyle = theme === 'archives' ? 'rgba(56, 189, 248, 0.14)' : 'rgba(139, 92, 246, 0.14)';
+    g.lineWidth = 0.85;
+    const rowY = 0.5;
+    const ra = isoPt(0, rowY);
+    const rb = isoPt(1, rowY);
     g.beginPath();
-    g.moveTo(a.x, a.y);
-    g.lineTo(b.x, b.y);
+    g.moveTo(ra.x, ra.y);
+    g.lineTo(rb.x, rb.y);
     g.stroke();
+    const off = variant % 2 === 0 ? 0.38 : 0.62;
+    const ca = isoPt(off, 0);
+    const cb = isoPt(off, rowY);
+    g.beginPath();
+    g.moveTo(ca.x, ca.y);
+    g.lineTo(cb.x, cb.y);
+    g.stroke();
+    if (variant === 0) {
+      const sp = isoPt(0.45, 0.3);
+      g.fillStyle = theme === 'archives' ? 'rgba(251, 191, 36, 0.32)' : 'rgba(56, 189, 248, 0.25)';
+      g.fillRect(Math.round(sp.x), Math.round(sp.y), 2, 2);
+    }
     if (groundTile === 'star_tile') {
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 4; i++) {
         const th = tileHash(variant * 31 + i, 41);
-        const pt = isoPt(0.15 + (th % 70) / 100, 0.15 + ((th >>> 7) % 70) / 100);
-        g.fillStyle = i % 2 === 0 ? '#fde047' : '#38bdf8';
+        const pt = isoPt(0.18 + (th % 64) / 100, 0.18 + ((th >>> 7) % 64) / 100);
+        g.fillStyle = i % 2 === 0 ? 'rgba(253, 224, 71, 0.72)' : 'rgba(56, 189, 248, 0.72)';
         g.fillRect(Math.round(pt.x), Math.round(pt.y), 2, 2);
       }
     }
   } else if (groundTile === 'sand') {
-    g.strokeStyle = 'rgba(217, 119, 6, 0.32)';
+    g.strokeStyle = 'rgba(217, 119, 6, 0.28)';
     g.lineWidth = 1;
     const a = isoPt(0.2, 0.4);
     const b = isoPt(0.8, 0.3);
@@ -1760,83 +1981,122 @@ function getIsoTopSprite(groundTile, variant, hw, hh) {
     g.stroke();
   }
 
-  // Crisp sunlit top-left rim highlight only on architectural/mineral tiles (keeps grass & dirt lush & seamless)
-  if (!isOrganicTop) {
-    g.strokeStyle = 'rgba(255, 255, 255, 0.24)';
-    g.lineWidth = 1.5;
-    g.beginPath();
-    g.moveTo(0, hh);
-    g.lineTo(hw, 0);
-    g.lineTo(w, hh);
-    g.stroke();
-  }
-
   g.restore();
   _isoTileCache.set(key, c);
   return c;
 }
 
-function drawTexturedIsoTile(ctx, cx, cy, hw, hh, leftH, rightH, groundTile, hash, shadowBackLeft, shadowBackRight, time, x, y) {
-  const pal = TILE_PALETTE[groundTile] || TILE_PALETTE.stone_floor;
+function drawTexturedIsoTile(ctx, cx, cy, hw, hh, leftH, rightH, groundTile, hash, shadowBackLeft, shadowBackRight, time, x, y, theme = 'highlands') {
+  const pal = getThemeTilePalette(groundTile, theme);
   const variant = hash & 3;
+  const isLiquid = groundTile === 'water' || groundTile === 'lava';
 
-  // 1. Top diamond (cached textured sprite or animated water/lava)
+  // 1. Top diamond (overdraw base fill eliminates subpixel grid seams; cached texture or smooth liquid ribbons)
   if (groundTile === 'water') {
-    traceIsoDiamond(ctx, cx, cy, hw + 0.5, hh + 0.4);
-    ctx.fillStyle = '#1fb7ee';
+    traceIsoDiamond(ctx, cx, cy, hw + 0.75, hh + 0.48);
+    ctx.fillStyle = '#1cb2eb';
     ctx.fill();
 
-    // Animated diagonal water ripples & sparkles
-    const rippleShift = ((time * 12 + x * 5 + y * 3) % 14) - 7;
-    ctx.fillStyle = 'rgba(224, 242, 254, 0.52)';
-    ctx.fillRect(Math.round(cx - 10 + rippleShift * 0.6), Math.round(cy - 3), 9, 2);
-    if (Math.sin(time * 3.8 + x * 1.1 + y * 0.9) > 0.45) {
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
-      ctx.fillRect(Math.round(cx + 4 - rippleShift * 0.4), Math.round(cy + 2), 6, 2);
+    // Smooth diagonal isometric wave ribbons aligned with tile edges
+    const wavePhase = time * 1.8 + x * 0.55 + y * 0.45;
+    const shift = Math.sin(wavePhase) * 3.5;
+    ctx.strokeStyle = 'rgba(186, 230, 253, 0.36)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(cx - hw * 0.45 + shift * 0.5, cy - hh * 0.15);
+    ctx.lineTo(cx + hw * 0.15 + shift * 0.5, cy - hh * 0.45);
+    ctx.stroke();
+
+    if (((x + y) & 1) === 0) {
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(cx - hw * 0.12 - shift * 0.4, cy + hh * 0.26);
+      ctx.lineTo(cx + hw * 0.36 - shift * 0.4, cy + hh * 0.02);
+      ctx.stroke();
     }
   } else if (groundTile === 'lava') {
-    traceIsoDiamond(ctx, cx, cy, hw + 0.5, hh + 0.4);
-    ctx.fillStyle = '#f97316';
+    traceIsoDiamond(ctx, cx, cy, hw + 0.75, hh + 0.48);
+    ctx.fillStyle = pal.top;
     ctx.fill();
-    // Glowing molten veins & dark basalt crust
-    const pulse = Math.sin(time * 3 + x + y);
-    ctx.fillStyle = 'rgba(153, 27, 27, 0.48)';
-    ctx.fillRect(Math.round(cx - 8 + pulse * 2), Math.round(cy - 2), 10, 4);
-    ctx.fillStyle = 'rgba(254, 240, 138, 0.82)';
-    ctx.fillRect(Math.round(cx + 2), Math.round(cy + 1), 7, 2);
+
+    const pulse = Math.sin(time * 2.4 + x * 0.7 + y * 0.6);
+    if (theme === 'bastion') {
+      // Glowing cyan-emerald aether energy streams
+      ctx.strokeStyle = 'rgba(167, 243, 208, 0.52)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(cx - hw * 0.42, cy + pulse * 1.5);
+      ctx.lineTo(cx + hw * 0.25, cy - hh * 0.32 + pulse * 1.5);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(224, 242, 254, 0.45)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(cx - hw * 0.1, cy + hh * 0.3);
+      ctx.lineTo(cx + hw * 0.4, cy + hh * 0.05);
+      ctx.stroke();
+    } else {
+      // Smooth diagonal magma ribbons & warm ember sheen
+      ctx.strokeStyle = 'rgba(153, 27, 27, 0.40)';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(cx - hw * 0.48, cy - hh * 0.05 + pulse * 1.2);
+      ctx.lineTo(cx + hw * 0.24, cy - hh * 0.40 + pulse * 1.2);
+      ctx.stroke();
+      if (((x + y) & 1) === 0) {
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.68)';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(cx - hw * 0.15, cy + hh * 0.25);
+        ctx.lineTo(cx + hw * 0.32, cy + hh * 0.02);
+        ctx.stroke();
+      }
+    }
   } else {
-    const sprite = getIsoTopSprite(groundTile, variant, hw, hh);
+    traceIsoDiamond(ctx, cx, cy, hw + 0.65, hh + 0.42);
+    ctx.fillStyle = pal.top;
+    ctx.fill();
+
+    const sprite = getIsoTopSprite(groundTile, variant, hw, hh, theme);
     if (sprite) {
       ctx.drawImage(sprite, Math.round(cx - hw), Math.round(cy - hh));
-    } else {
-      traceIsoDiamond(ctx, cx, cy, hw, hh);
-      ctx.fillStyle = pal.top;
-      ctx.fill();
     }
   }
 
-  // Subtle tile boundary (organic/liquid tiles avoid harsh checkerboard grid lines; cliff drop edges get crisp rim)
-  const isLiquid = groundTile === 'water' || groundTile === 'lava';
-  const isOrganic =
-    isLiquid ||
-    groundTile === 'grass' ||
-    groundTile === 'grass_flower' ||
-    groundTile === 'flower_bed' ||
-    groundTile === 'dirt_path' ||
-    groundTile === 'sand' ||
-    groundTile === 'cloud_floor';
-
-  if (!isLiquid) {
-    traceIsoDiamond(ctx, cx, cy, hw, hh);
-    ctx.strokeStyle = isOrganic ? 'rgba(15, 23, 42, 0.06)' : 'rgba(15, 23, 42, 0.22)';
-    ctx.lineWidth = isOrganic ? 0.6 : 0.9;
-    ctx.stroke();
+  // Subtle rim highlight ONLY on exposed cliff edges (keeps flat interior ground 100% seamless!)
+  if (!isLiquid && (leftH > 0 || rightH > 0)) {
+    ctx.strokeStyle = theme === 'citadel' ? 'rgba(56, 189, 248, 0.28)' : 'rgba(255, 255, 255, 0.16)';
+    ctx.lineWidth = 1.1;
+    if (leftH > 0) {
+      ctx.beginPath();
+      ctx.moveTo(cx - hw, cy);
+      ctx.lineTo(cx, cy + hh);
+      ctx.stroke();
+    }
+    if (rightH > 0) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + hh);
+      ctx.lineTo(cx + hw, cy);
+      ctx.stroke();
+    }
   }
 
-  // Shoreline water foam along cliff walls behind water
-  if (groundTile === 'water') {
+  // Shoreline water foam / molten edge glow along cliff walls behind liquid
+  if (isLiquid) {
+    const edgeColL =
+      groundTile === 'water'
+        ? 'rgba(224, 242, 254, 0.72)'
+        : theme === 'bastion'
+          ? 'rgba(167, 243, 208, 0.65)'
+          : 'rgba(254, 240, 138, 0.58)';
+    const edgeColR =
+      groundTile === 'water'
+        ? 'rgba(224, 242, 254, 0.54)'
+        : theme === 'bastion'
+          ? 'rgba(94, 234, 212, 0.48)'
+          : 'rgba(253, 186, 116, 0.44)';
     if (shadowBackLeft) {
-      ctx.strokeStyle = 'rgba(224, 242, 254, 0.72)';
+      ctx.strokeStyle = edgeColL;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(cx - hw + 2, cy);
@@ -1844,7 +2104,7 @@ function drawTexturedIsoTile(ctx, cx, cy, hw, hh, leftH, rightH, groundTile, has
       ctx.stroke();
     }
     if (shadowBackRight) {
-      ctx.strokeStyle = 'rgba(224, 242, 254, 0.55)';
+      ctx.strokeStyle = edgeColR;
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(cx, cy - hh + 1);
@@ -1874,10 +2134,11 @@ function drawTexturedIsoTile(ctx, cx, cy, hw, hh, leftH, rightH, groundTile, has
     ctx.fill();
   }
 
-  // 2. Left & Right Cliff / Block Walls
+  // 2. Left & Right Cliff / Block Walls (drawn ONLY when tile drops off to a lower front neighbor!)
   const isGrassCliff = groundTile === 'grass' || groundTile === 'grass_flower' || groundTile === 'flower_bed';
   const isStoneCliff = groundTile === 'stone_floor';
   const isBrassCliff = groundTile === 'brass_floor';
+  const isObsidianCliff = groundTile === 'obsidian_floor' || groundTile === 'star_tile';
 
   const drawWallSide = (isLeft, wallH) => {
     if (wallH <= 0) return;
@@ -1893,8 +2154,8 @@ function drawTexturedIsoTile(ctx, cx, cy, hw, hh, leftH, rightH, groundTile, has
     ctx.fillStyle = baseCol;
     ctx.fill();
 
-    // Vertical strata / masonry detail only when cliff face is tall enough to be visible (> 11px)
-    if (wallH > 11) {
+    // Vertical strata / masonry detail when cliff face is visible (> 9px)
+    if (wallH > 9) {
       ctx.save();
       ctx.clip();
 
@@ -1902,7 +2163,7 @@ function drawTexturedIsoTile(ctx, cx, cy, hw, hh, leftH, rightH, groundTile, has
       const dySlope = hh;
 
       if (isGrassCliff || groundTile === 'dirt_path') {
-        // Chunky organic rock/earth boulders instead of uniform horizontal lines!
+        // Chunky organic rock/earth boulders
         const rowH = 10;
         for (let sy = 5; sy < wallH; sy += rowH) {
           const rIdx = Math.floor(sy / rowH);
@@ -1913,7 +2174,7 @@ function drawTexturedIsoTile(ctx, cx, cy, hw, hh, leftH, rightH, groundTile, has
             const bh = tileHash(hash + rIdx * 17, b + (isLeft ? 3 : 9));
             const shadeCol =
               bh % 3 === 0
-                ? 'rgba(255, 235, 205, 0.10)'
+                ? 'rgba(255, 235, 205, 0.11)'
                 : bh % 3 === 1
                   ? 'rgba(15, 23, 42, 0.22)'
                   : 'rgba(15, 23, 42, 0.08)';
@@ -1925,18 +2186,18 @@ function drawTexturedIsoTile(ctx, cx, cy, hw, hh, leftH, rightH, groundTile, has
             ctx.lineTo(xOuter + dxSlope * t0 + 1, cy + dySlope * t0 + sy + rowH - 1);
             ctx.closePath();
             ctx.fill();
-            ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
-            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.24)';
+            ctx.lineWidth = 0.75;
             ctx.stroke();
           }
         }
       } else {
-        // Ashlar stone / metal / ice masonry courses
-        const stepY = 9;
+        // Ashlar stone / metal / basalt masonry courses
+        const stepY = 10;
         for (let sy = stepY; sy < wallH; sy += stepY) {
           const rowDark = (Math.floor(sy / stepY) + variant) % 2 === 0;
-          ctx.strokeStyle = rowDark ? 'rgba(15, 23, 42, 0.32)' : 'rgba(255, 255, 255, 0.12)';
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = rowDark ? 'rgba(15, 23, 42, 0.28)' : 'rgba(255, 255, 255, 0.10)';
+          ctx.lineWidth = 0.9;
           ctx.beginPath();
           ctx.moveTo(xOuter, cy + sy);
           ctx.lineTo(cx, cy + hh + sy);
@@ -1953,19 +2214,39 @@ function drawTexturedIsoTile(ctx, cx, cy, hw, hh, leftH, rightH, groundTile, has
       }
 
       if (isBrassCliff) {
-        // Brass girder horizontal trim band
-        ctx.fillStyle = isLeft ? '#f59e0b' : '#b45309';
-        ctx.beginPath();
-        ctx.moveTo(xOuter, cy);
-        ctx.lineTo(cx, cy + hh);
-        ctx.lineTo(cx, cy + hh + 5);
-        ctx.lineTo(xOuter, cy + 5);
-        ctx.closePath();
-        ctx.fill();
+        if (theme === 'bastion') {
+          // Fortified steel truss & subtle teal conduit band
+          ctx.fillStyle = isLeft ? '#64748b' : '#334155';
+          ctx.beginPath();
+          ctx.moveTo(xOuter, cy);
+          ctx.lineTo(cx, cy + hh);
+          ctx.lineTo(cx, cy + hh + 5);
+          ctx.lineTo(xOuter, cy + 5);
+          ctx.closePath();
+          ctx.fill();
+          if (wallH > 16 && (hash % 5 === 0)) {
+            ctx.fillStyle = 'rgba(45, 212, 191, 0.72)';
+            ctx.fillRect(Math.round((xOuter + cx) * 0.5 - 3), Math.round(cy + hh * 0.5 + 10), 6, 4);
+          }
+        } else {
+          // Burnished brass girder + occasional glowing forge vent
+          ctx.fillStyle = isLeft ? '#d97706' : '#92400e';
+          ctx.beginPath();
+          ctx.moveTo(xOuter, cy);
+          ctx.lineTo(cx, cy + hh);
+          ctx.lineTo(cx, cy + hh + 5);
+          ctx.lineTo(xOuter, cy + 5);
+          ctx.closePath();
+          ctx.fill();
+          if (wallH > 16 && (hash % 5 === 0)) {
+            ctx.fillStyle = 'rgba(251, 146, 60, 0.85)';
+            ctx.fillRect(Math.round((xOuter + cx) * 0.5 - 4), Math.round(cy + hh * 0.5 + 10), 8, 4);
+          }
+        }
       } else if (isGrassCliff) {
-        // Lush overhanging scalloped grass turf lip + contact shadow strip (signature concept art look!)
+        // Lush overhanging scalloped grass turf lip + contact shadow strip
         const turfLipH = 5;
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.36)';
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.34)';
         ctx.beginPath();
         ctx.moveTo(xOuter, cy + turfLipH);
         ctx.lineTo(cx, cy + hh + turfLipH);
@@ -1985,8 +2266,28 @@ function drawTexturedIsoTile(ctx, cx, cy, hw, hh, leftH, rightH, groundTile, has
         ctx.lineTo(xOuter, cy + turfLipH);
         ctx.closePath();
         ctx.fill();
+      } else if (isObsidianCliff) {
+        if (theme === 'citadel') {
+          // Crisp cyan/magenta neon edge trim on Citadel cliff ledges
+          ctx.fillStyle = isLeft ? 'rgba(56, 189, 248, 0.72)' : 'rgba(232, 121, 249, 0.56)';
+          ctx.beginPath();
+          ctx.moveTo(xOuter, cy);
+          ctx.lineTo(cx, cy + hh);
+          ctx.lineTo(cx, cy + hh + 2.5);
+          ctx.lineTo(xOuter, cy + 2.5);
+          ctx.closePath();
+          ctx.fill();
+        } else if ((theme === 'caverns' || theme === 'archives') && wallH > 14 && (hash % 4 === 0)) {
+          // Glowing crystal / amber rune vein inside basalt cliff
+          ctx.strokeStyle = theme === 'archives' ? 'rgba(251, 191, 36, 0.55)' : 'rgba(56, 189, 248, 0.55)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(xOuter + dxSlope * 0.35, cy + dySlope * 0.35 + 4);
+          ctx.lineTo(xOuter + dxSlope * 0.65, cy + dySlope * 0.65 + wallH - 4);
+          ctx.stroke();
+        }
       } else if (isStoneCliff) {
-        ctx.fillStyle = isLeft ? 'rgba(226, 232, 240, 0.22)' : 'rgba(148, 163, 184, 0.14)';
+        ctx.fillStyle = isLeft ? 'rgba(226, 232, 240, 0.20)' : 'rgba(148, 163, 184, 0.12)';
         ctx.beginPath();
         ctx.moveTo(xOuter, cy);
         ctx.lineTo(cx, cy + hh);
@@ -2000,8 +2301,8 @@ function drawTexturedIsoTile(ctx, cx, cy, hw, hh, leftH, rightH, groundTile, has
     }
 
     // Crisp outer wall edge
-    ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
-    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.24)';
+    ctx.lineWidth = 0.75;
     ctx.beginPath();
     ctx.moveTo(xOuter, cy);
     ctx.lineTo(cx, cy + hh);
@@ -2062,8 +2363,8 @@ function drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, cx, cy, elev, theme
   if (neighbors.includes('lava')) underTile = 'lava';
   else if (neighbors.includes('water')) underTile = 'water';
   else if (neighbors.includes('obsidian_floor')) underTile = 'obsidian_floor';
-  else underTile = theme === 'foundry' ? 'lava' : (theme === 'highlands' ? 'water' : 'obsidian_floor');
-  drawTexturedIsoTile(ctx, cx, cy + dropPx, hw, hh, 8, 8, underTile, tileHash(x, y), false, false, time, x, y);
+  else underTile = (theme === 'foundry' || theme === 'bastion') ? 'lava' : (theme === 'highlands' ? 'water' : 'obsidian_floor');
+  drawTexturedIsoTile(ctx, cx, cy + dropPx, hw, hh, 0, 0, underTile, tileHash(x, y), false, false, time, x, y, theme);
 
   const isLand = (g) => g !== null && g !== 'water' && g !== 'lava' && g !== 'bridge_wood' && g !== 'bridge_broken';
   const landW = isLand(getTileG(x - 1, y));
@@ -2122,70 +2423,111 @@ function drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, cx, cy, elev, theme
       }
     }
   } else {
-    // Neighbor-aware broken bridge:
-    // Land-adjacent tiles render jagged snapped wooden bridge approach; middle span tiles show broken pilings & debris!
+    // Neighbor-aware broken bridge with glowing holographic blueprint deck!
     if (landW) {
       ctx.fillStyle = '#5d3a2f';
       ctx.fillRect(Math.round(cx - hw * 0.3), Math.round(cy + 2), 4, Math.round(postH));
-      drawIsoBox(ctx, cx - hw * 0.35, cy - hh * 0.35, hw * 0.55, hh * 0.55, 6, pal);
-      ctx.fillStyle = '#4d2b15';
-      ctx.fillRect(Math.round(cx - 2), Math.round(cy - 3), 6, 3);
+      drawIsoBox(ctx, cx - hw * 0.35, cy - hh * 0.35, hw * 0.52, hh * 0.52, 6, pal);
     } else if (landE) {
       ctx.fillStyle = '#5d3a2f';
       ctx.fillRect(Math.round(cx + hw * 0.25), Math.round(cy + 2), 4, Math.round(postH));
-      drawIsoBox(ctx, cx + hw * 0.35, cy + hh * 0.35, hw * 0.55, hh * 0.55, 6, pal);
-      ctx.fillStyle = '#4d2b15';
-      ctx.fillRect(Math.round(cx - 4), Math.round(cy - 1), 6, 3);
+      drawIsoBox(ctx, cx + hw * 0.35, cy + hh * 0.35, hw * 0.52, hh * 0.52, 6, pal);
     } else if (landN) {
       ctx.fillStyle = '#5d3a2f';
       ctx.fillRect(Math.round(cx + hw * 0.15), Math.round(cy), 4, Math.round(postH));
-      drawIsoBox(ctx, cx + hw * 0.35, cy - hh * 0.35, hw * 0.55, hh * 0.55, 6, pal);
+      drawIsoBox(ctx, cx + hw * 0.35, cy - hh * 0.35, hw * 0.52, hh * 0.52, 6, pal);
     } else if (landS) {
       ctx.fillStyle = '#5d3a2f';
       ctx.fillRect(Math.round(cx - hw * 0.25), Math.round(cy + 3), 4, Math.round(postH));
-      drawIsoBox(ctx, cx - hw * 0.35, cy + hh * 0.35, hw * 0.55, hh * 0.55, 6, pal);
-    } else {
-      // Mid-river broken pilings poking above water + floating snapped plank
-      const stubH = 8 + (tileHash(x, y) % 5);
-      ctx.fillStyle = '#4d2b15';
-      ctx.fillRect(Math.round(cx - 6), Math.round(cy + dropPx - stubH), 4, stubH + 3);
-      ctx.fillRect(Math.round(cx + 5), Math.round(cy + dropPx - stubH + 3), 4, stubH);
-      ctx.fillStyle = '#8d5b4c';
-      ctx.fillRect(Math.round(cx - 8), Math.round(cy + dropPx + 1), 8, 3);
+      drawIsoBox(ctx, cx - hw * 0.35, cy + hh * 0.35, hw * 0.52, hh * 0.52, 6, pal);
     }
+
+    // Glowing translucent cyan/gold holographic blueprint bridge span (signals "solve trial to rebuild!")
+    const pulse = 0.55 + 0.35 * Math.sin(time * 4.2 + x * 0.7 + y * 0.5);
+    ctx.save();
+    traceIsoDiamond(ctx, cx, cy, hw * 0.88, hh * 0.88);
+    ctx.fillStyle = `rgba(56, 189, 248, ${(0.20 * pulse).toFixed(2)})`;
+    ctx.fill();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = `rgba(125, 211, 252, ${(0.78 * pulse).toFixed(2)})`;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Holographic blueprint plank ribs across span
+    ctx.strokeStyle = `rgba(253, 224, 71, ${(0.45 * pulse).toFixed(2)})`;
+    ctx.lineWidth = 1.1;
+    for (const t of [0.3, 0.7]) {
+      const pStart = spansX
+        ? { x: cx + (t - 0.5) * hw, y: cy - hh * 0.5 + (t - 0.5) * hh }
+        : { x: cx - (t - 0.5) * hw, y: cy - hh * 0.5 + (t - 0.5) * hh };
+      const pEnd = spansX
+        ? { x: cx + (t - 1.0) * hw, y: cy + t * hh * 0.5 }
+        : { x: cx + (1.0 - t) * hw, y: cy + t * hh * 0.5 };
+      ctx.beginPath();
+      ctx.moveTo(pStart.x, pStart.y);
+      ctx.lineTo(pEnd.x, pEnd.y);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 }
 
 // ==================== RICHER 2.5D ISOMETRIC PROPS ====================
 
-function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
+function drawIsoProp(ctx, decorTile, cx, cy, x, y, time, theme = 'highlands', neighborMask = null) {
   if (!decorTile) return;
   const hw = ISO_HW;
   const hh = ISO_HH;
 
-  // Ground contact shadow
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
-  ctx.beginPath();
-  ctx.ellipse(cx, cy + 1, 14, 7, 0, 0, Math.PI * 2);
-  ctx.fill();
+  const isWallTile = decorTile === 'stone_wall' || decorTile === 'ice_wall' || decorTile === 'obsidian_wall';
 
-  if (decorTile === 'stone_wall' || decorTile === 'ice_wall' || decorTile === 'obsidian_wall') {
-    const pal =
-      decorTile === 'ice_wall'
-        ? { top: '#bae6fd', left: '#38bdf8', right: '#0284c7' }
-        : decorTile === 'obsidian_wall'
-          ? { top: '#4c1d95', left: '#2e1065', right: '#1e1b4b' }
-          : TILE_PALETTE.stone_wall;
-    const wh = 26;
-    const wy = cy - 24;
-    const whw = hw * 0.88;
-    const whh = hh * 0.88;
-    drawIsoBox(ctx, cx, wy, whw, whh, wh, pal);
+  // Ground contact shadow (skip under connected masonry walls & open gates)
+  if (!isWallTile && decorTile !== 'mossy_gate_closed') {
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.26)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 1, 14, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  if (isWallTile) {
+    const pal = getThemeTilePalette(decorTile, theme);
+    const wh = 24;
+    const wy = cy - 22;
+    const whw = hw * 1.02;
+    const whh = hh * 1.02;
+
+    // Seamless wall top & exposed front faces (draw only exposed sides if surrounded)
+    traceIsoDiamond(ctx, cx, wy, whw, whh);
+    ctx.fillStyle = pal.top;
+    ctx.fill();
+
+    const drawLeft = !neighborMask || !neighborMask.sameS;
+    const drawRight = !neighborMask || !neighborMask.sameE;
+    if (drawLeft) {
+      ctx.beginPath();
+      ctx.moveTo(cx - whw, wy);
+      ctx.lineTo(cx, wy + whh);
+      ctx.lineTo(cx, wy + whh + wh);
+      ctx.lineTo(cx - whw, wy + wh);
+      ctx.closePath();
+      ctx.fillStyle = pal.left;
+      ctx.fill();
+    }
+    if (drawRight) {
+      ctx.beginPath();
+      ctx.moveTo(cx + whw, wy);
+      ctx.lineTo(cx, wy + whh);
+      ctx.lineTo(cx, wy + whh + wh);
+      ctx.lineTo(cx + whw, wy + wh);
+      ctx.closePath();
+      ctx.fillStyle = pal.right;
+      ctx.fill();
+    }
 
     if (decorTile === 'stone_wall') {
-      // Stone masonry courses + moss accent
-      ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.26)';
+      ctx.lineWidth = 0.9;
       for (const dy of [8, 16]) {
         ctx.beginPath();
         ctx.moveTo(cx - whw, wy + dy);
@@ -2196,39 +2538,155 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
       ctx.fillStyle = '#4ade80';
       ctx.fillRect(Math.round(cx - 10), Math.round(wy + 3), 6, 3);
     } else if (decorTile === 'ice_wall') {
-      // Specular crystalline frost streaks
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(cx - whw * 0.55, wy + 5);
-      ctx.lineTo(cx - whw * 0.15, wy + whh + 16);
-      ctx.stroke();
+      if (theme === 'archives') {
+        // Warm golden rune filigree & carved teal arcane monolith bevels
+        if (drawLeft) {
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(cx - whw + 1, wy + 1);
+          ctx.lineTo(cx, wy + whh + 1);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(cx - whw + 2, wy + 11);
+          ctx.lineTo(cx - 2, wy + whh + 11);
+          ctx.stroke();
+        }
+        if (drawRight) {
+          ctx.strokeStyle = 'rgba(45, 212, 191, 0.58)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(cx, wy + whh + 1);
+          ctx.lineTo(cx + whw - 1, wy + 1);
+          ctx.stroke();
+        }
+        if ((x + y) % 3 === 0) {
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.14)';
+          traceIsoDiamond(ctx, cx, wy, whw * 0.52, whh * 0.52);
+          ctx.fill();
+        }
+      } else {
+        // Moody sapphire-amethyst crystal frost facets with crisp edge speculars
+        if (drawLeft) {
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.62)';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(cx - whw + 1, wy + 1);
+          ctx.lineTo(cx, wy + whh + 1);
+          ctx.stroke();
+        }
+        if (drawRight) {
+          ctx.strokeStyle = 'rgba(192, 132, 252, 0.48)';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(cx, wy + whh + 1);
+          ctx.lineTo(cx + whw - 1, wy + 1);
+          ctx.stroke();
+        }
+        if ((x + y) % 3 === 0) {
+          ctx.fillStyle = 'rgba(125, 211, 252, 0.16)';
+          traceIsoDiamond(ctx, cx, wy, whw * 0.52, whh * 0.52);
+          ctx.fill();
+        }
+      }
     } else if (decorTile === 'obsidian_wall') {
-      // Glowing neon-violet rune band on obsidian wall
-      ctx.strokeStyle = 'rgba(232, 121, 249, 0.72)';
-      ctx.lineWidth = 1.3;
-      ctx.beginPath();
-      ctx.moveTo(cx - whw + 2, wy + 12);
-      ctx.lineTo(cx, wy + whh + 12);
-      ctx.lineTo(cx + whw - 2, wy + 12);
-      ctx.stroke();
+      // Crisp cyan/magenta neon edge trims ONLY along exposed cliff walls!
+      if (drawLeft) {
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.78)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(cx - whw + 1, wy + 1);
+        ctx.lineTo(cx, wy + whh + 1);
+        ctx.stroke();
+      }
+      if (drawRight) {
+        ctx.strokeStyle = 'rgba(232, 121, 249, 0.68)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(cx, wy + whh + 1);
+        ctx.lineTo(cx + whw - 1, wy + 1);
+        ctx.stroke();
+      }
     }
     return;
   }
 
   if (decorTile === 'mossy_gate_closed') {
-    // Two tall stone gate pillars + iron/crimson rune barrier bars
-    drawIsoBox(ctx, cx - 14, cy - 18, 8, 4, 20, TILE_PALETTE.stone_wall);
-    drawIsoBox(ctx, cx + 14, cy - 18, 8, 4, 20, TILE_PALETTE.stone_wall);
-    const pulse = 0.65 + 0.35 * Math.sin(time * 5 + x);
-    ctx.strokeStyle = `rgba(239, 68, 68, ${pulse.toFixed(2)})`;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(cx - 12, cy - 14);
-    ctx.lineTo(cx + 12, cy - 14);
-    ctx.moveTo(cx - 12, cy - 7);
-    ctx.lineTo(cx + 12, cy - 7);
-    ctx.stroke();
+    // Neighbor-aware rune energy gate: sturdy outer gateposts + clean isometric barrier beams!
+    const sameW = neighborMask ? neighborMask.sameW : false;
+    const sameE = neighborMask ? neighborMask.sameE : false;
+    const sameN = neighborMask ? neighborMask.sameN : false;
+    const sameS = neighborMask ? neighborMask.sameS : false;
+    const postPal =
+      theme === 'citadel'
+        ? getThemeTilePalette('obsidian_wall', theme)
+        : theme === 'bastion'
+          ? { top: '#94a3b8', left: '#475569', right: '#334155' }
+          : TILE_PALETTE.stone_wall;
+
+    // Draw carved stone/rune gatepost ONLY on outer flanking gate corners
+    const isOuterCorner = !neighborMask || ((!sameW || !sameE) && (!sameN || !sameS));
+    if (isOuterCorner) {
+      if (!sameW) drawIsoBox(ctx, cx - 12, cy - 22, 6.5, 3.25, 24, postPal);
+      if (!sameE) drawIsoBox(ctx, cx + 12, cy - 22, 6.5, 3.25, 24, postPal);
+    }
+
+    const pulse = 0.65 + 0.35 * Math.sin(time * 5 + x * 0.6 + y * 0.4);
+    const beamRgb =
+      theme === 'citadel'
+        ? '232, 121, 249'
+        : theme === 'bastion'
+          ? '45, 212, 191'
+          : theme === 'archives'
+            ? '251, 191, 36'
+            : '248, 113, 113';
+
+    // Subtle glowing rune floor sigil across gate footprint
+    traceIsoDiamond(ctx, cx, cy, hw * 0.72, hh * 0.72);
+    ctx.fillStyle = `rgba(${beamRgb}, ${(0.18 * pulse).toFixed(2)})`;
+    ctx.fill();
+
+    // Draw clean isometric energy curtain ONLY along exposed front/back faces (no venetian-blind stripes!)
+    const drawFaceL = !neighborMask || !sameS;
+    const drawFaceR = !neighborMask || !sameE;
+    if (drawFaceL) {
+      ctx.fillStyle = `rgba(${beamRgb}, ${(0.22 * pulse).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.moveTo(cx - hw * 0.85, cy - 18);
+      ctx.lineTo(cx, cy + hh * 0.85 - 18);
+      ctx.lineTo(cx, cy + hh * 0.85);
+      ctx.lineTo(cx - hw * 0.85, cy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = `rgba(${beamRgb}, ${(0.88 * pulse).toFixed(2)})`;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(cx - hw * 0.85, cy - 13);
+      ctx.lineTo(cx, cy + hh * 0.85 - 13);
+      ctx.moveTo(cx - hw * 0.85, cy - 6);
+      ctx.lineTo(cx, cy + hh * 0.85 - 6);
+      ctx.stroke();
+    }
+    if (drawFaceR) {
+      ctx.fillStyle = `rgba(${beamRgb}, ${(0.22 * pulse).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + hh * 0.85 - 18);
+      ctx.lineTo(cx + hw * 0.85, cy - 18);
+      ctx.lineTo(cx + hw * 0.85, cy);
+      ctx.lineTo(cx, cy + hh * 0.85);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = `rgba(${beamRgb}, ${(0.88 * pulse).toFixed(2)})`;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + hh * 0.85 - 13);
+      ctx.lineTo(cx + hw * 0.85, cy - 13);
+      ctx.moveTo(cx, cy + hh * 0.85 - 6);
+      ctx.lineTo(cx + hw * 0.85, cy - 6);
+      ctx.stroke();
+    }
     return;
   }
 
@@ -2239,14 +2697,13 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
   }
 
   if (decorTile === 'column') {
-    // Classical ruined stone pillar with stepped plinth, fluted shaft & mossy vine (matches concept art!)
+    // Classical ruined stone pillar with stepped plinth, fluted shaft & mossy vine
     drawIsoBox(ctx, cx, cy - 4, hw * 0.58, hh * 0.58, 7, TILE_PALETTE.column);
     drawIsoBox(ctx, cx, cy - 36, hw * 0.38, hh * 0.38, 32, {
       top: '#f8fafc',
       left: '#cbd5e1',
       right: '#64748b',
     });
-    // Fluting lines & green moss patch
     ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -2256,25 +2713,27 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
     ctx.lineTo(cx + 4, cy - 6);
     ctx.stroke();
     drawIsoBox(ctx, cx, cy - 40, hw * 0.54, hh * 0.54, 6, TILE_PALETTE.column);
-    ctx.fillStyle = '#4ade80';
-    ctx.fillRect(Math.round(cx - 8), Math.round(cy - 24), 5, 4);
-    ctx.fillRect(Math.round(cx + 2), Math.round(cy - 15), 4, 3);
+    if (theme === 'highlands') {
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(Math.round(cx - 8), Math.round(cy - 24), 5, 4);
+      ctx.fillRect(Math.round(cx + 2), Math.round(cy - 15), 4, 3);
+    }
     return;
   }
 
   if (decorTile === 'pine_tree') {
-    // Tall 3-tier faceted low-poly evergreen pine (matches 32bit-blockstone-highlands.jpg!)
+    // Tall 3-tier faceted low-poly evergreen pine with shaded trunk base
+    drawIsoBox(ctx, cx, cy - 6, 5, 2.5, 7, { top: '#8d5b4c', left: '#6d4c41', right: '#4e342e' });
     ctx.fillStyle = '#6d4c41';
-    ctx.fillRect(Math.round(cx - 4), Math.round(cy - 14), 8, 14);
+    ctx.fillRect(Math.round(cx - 3), Math.round(cy - 15), 6, 10);
     const tiers = [
-      { yOff: 14, w: 20, h: 19 },
+      { yOff: 14, w: 20, h: 20 },
       { yOff: 27, w: 16, h: 18 },
       { yOff: 40, w: 12, h: 16 },
     ];
     for (const t of tiers) {
       const baseY = cy - t.yOff;
       const tipY = baseY - t.h;
-      // Left sunlit facet
       ctx.fillStyle = '#22c55e';
       ctx.beginPath();
       ctx.moveTo(cx, tipY);
@@ -2282,7 +2741,6 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
       ctx.lineTo(cx, baseY + 6);
       ctx.closePath();
       ctx.fill();
-      // Right shadow facet
       ctx.fillStyle = '#15803d';
       ctx.beginPath();
       ctx.moveTo(cx, tipY);
@@ -2290,15 +2748,14 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
       ctx.lineTo(cx + t.w, baseY);
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = 'rgba(15, 23, 42, 0.38)';
-      ctx.lineWidth = 0.8;
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.25)';
+      ctx.lineWidth = 0.7;
       ctx.stroke();
     }
     return;
   }
 
   if (decorTile === 'tree') {
-    // Sturdy bark trunk + 3 overlapping shaded foliage clusters
     ctx.fillStyle = '#6d4c41';
     ctx.fillRect(Math.round(cx - 4.5), Math.round(cy - 20), 9, 20);
     ctx.fillStyle = '#4e342e';
@@ -2320,7 +2777,6 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
   }
 
   if (decorTile === 'bush') {
-    // Multi-lobe rounded green shrub with crisp leaf highlights
     const lobes = [
       { dx: -6, dy: -6, r: 8, c: '#1b4332' },
       { dx: 6, dy: -5, r: 8, c: '#2d6a4f' },
@@ -2340,7 +2796,16 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
   }
 
   if (decorTile === 'campfire') {
-    // Stone ring + crossed logs + flickering multi-layer flame & embers
+    // Warm radial firelight pool on the floor around campfire
+    const floorGlow = ctx.createRadialGradient(cx, cy, 4, cx, cy, 42);
+    floorGlow.addColorStop(0, 'rgba(251, 146, 60, 0.34)');
+    floorGlow.addColorStop(0.55, 'rgba(249, 115, 22, 0.14)');
+    floorGlow.addColorStop(1, 'rgba(249, 115, 22, 0)');
+    ctx.fillStyle = floorGlow;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 42, 21, 0, 0, Math.PI * 2);
+    ctx.fill();
+
     for (let i = 0; i < 6; i++) {
       const a = (i / 6) * Math.PI * 2;
       ctx.fillStyle = i % 2 === 0 ? '#94a3b8' : '#64748b';
@@ -2374,20 +2839,16 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
     ctx.closePath();
     ctx.fill();
 
-    // Rising spark
-    const spY = ((time * 18 + x * 7) % 16);
+    const spY = (time * 18 + x * 7) % 16;
     ctx.fillStyle = '#fef08a';
     ctx.fillRect(Math.round(cx + Math.sin(time * 7) * 4), Math.round(cy - 12 - spY), 2, 2);
     return;
   }
 
   if (decorTile === 'anvil') {
-    // Heavy blacksmith anvil on wood stump!
     drawIsoBox(ctx, cx, cy - 5, 10, 5, 6, { top: '#78350f', left: '#5d3a2f', right: '#3e251d' });
-    // Anvil waist + base
     ctx.fillStyle = '#334155';
     ctx.fillRect(Math.round(cx - 7), Math.round(cy - 11), 14, 6);
-    // Anvil flat horn & body
     ctx.fillStyle = '#475569';
     ctx.beginPath();
     ctx.moveTo(cx - 14, cy - 15);
@@ -2396,7 +2857,6 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
     ctx.lineTo(cx - 6, cy - 9);
     ctx.closePath();
     ctx.fill();
-    // Specular steel top face
     ctx.fillStyle = '#cbd5e1';
     ctx.beginPath();
     ctx.moveTo(cx - 14, cy - 15);
@@ -2406,7 +2866,7 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
     ctx.closePath();
     ctx.fill();
     ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 0.9;
+    ctx.lineWidth = 0.8;
     ctx.stroke();
     return;
   }
@@ -2415,7 +2875,6 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
     const isOpen = decorTile === 'chest_open';
     const woodPal = { top: '#b45309', left: '#92400e', right: '#78350f' };
     drawIsoBox(ctx, cx, cy - 8, 12, 6, 9, woodPal);
-    // Brass corner band & front lock clasp
     ctx.strokeStyle = isOpen ? '#a8a29e' : '#facc15';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
@@ -2427,7 +2886,6 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
       ctx.fillStyle = '#fef08a';
       ctx.fillRect(Math.round(cx - 2), Math.round(cy - 5), 4, 4);
     } else {
-      // Open hinged lid angled backward + dark interior
       traceIsoDiamond(ctx, cx, cy - 8, 9, 4.5);
       ctx.fillStyle = '#1c1917';
       ctx.fill();
@@ -2437,9 +2895,7 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
   }
 
   if (decorTile === 'statue') {
-    // Stepped stone pedestal + sculpted stone dragon gargoyle silhouette
     drawIsoBox(ctx, cx, cy - 6, 13, 6.5, 7, TILE_PALETTE.statue);
-    // Stone body + folded wings + head
     ctx.fillStyle = '#94a3b8';
     ctx.fillRect(Math.round(cx - 6), Math.round(cy - 19), 12, 12);
     ctx.fillStyle = '#cbd5e1';
@@ -2453,13 +2909,23 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
     ctx.fill();
     ctx.fillStyle = '#e2e8f0';
     ctx.fillRect(Math.round(cx - 4), Math.round(cy - 25), 8, 7);
-    ctx.strokeStyle = 'rgba(15, 23, 42, 0.45)';
-    ctx.lineWidth = 0.9;
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+    ctx.lineWidth = 0.8;
     ctx.strokeRect(Math.round(cx - 4), Math.round(cy - 25), 8, 7);
     return;
   }
 
   if (decorTile === 'torch') {
+    // Warm radial floor light pool (huge atmosphere boost in Caverns, Archives & Citadel!)
+    const floorGlow = ctx.createRadialGradient(cx, cy, 3, cx, cy, 38);
+    const tCol = theme === 'bastion' ? '45, 212, 191' : theme === 'citadel' ? '232, 121, 249' : '251, 146, 60';
+    floorGlow.addColorStop(0, `rgba(${tCol}, 0.32)`);
+    floorGlow.addColorStop(1, `rgba(${tCol}, 0)`);
+    ctx.fillStyle = floorGlow;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 38, 19, 0, 0, Math.PI * 2);
+    ctx.fill();
+
     ctx.fillStyle = '#5d3a2f';
     ctx.fillRect(Math.round(cx - 2), Math.round(cy - 16), 4, 16);
     ctx.fillStyle = '#475569';
@@ -2470,7 +2936,7 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
     glow.addColorStop(1, 'rgba(249, 115, 22, 0)');
     ctx.fillStyle = glow;
     ctx.fillRect(cx - 16, cy - 36, 32, 32);
-    ctx.fillStyle = '#f97316';
+    ctx.fillStyle = theme === 'bastion' ? '#2dd4bf' : theme === 'citadel' ? '#e879f9' : '#f97316';
     ctx.beginPath();
     ctx.arc(cx, cy - 20, pulse, 0, Math.PI * 2);
     ctx.fill();
@@ -2482,26 +2948,34 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
   }
 
   if (decorTile === 'portal') {
-    // Ornate portal pillars + swirling cyan-indigo dimensional vortex
-    drawIsoBox(ctx, cx - 15, cy - 18, 5, 2.5, 20, TILE_PALETTE.stone_wall);
-    drawIsoBox(ctx, cx + 15, cy - 18, 5, 2.5, 20, TILE_PALETTE.stone_wall);
+    // Carved stone/rune archway + glowing ground ring + swirling vortex
     const pulse = 0.75 + 0.25 * Math.sin(time * 5);
-    const pg = ctx.createRadialGradient(cx, cy - 16, 2, cx, cy - 16, 17);
-    pg.addColorStop(0, 'rgba(224, 242, 254, 0.92)');
-    pg.addColorStop(0.55, `rgba(56, 189, 248, ${(0.75 * pulse).toFixed(2)})`);
+    ctx.strokeStyle = `rgba(56, 189, 248, ${(0.55 * pulse).toFixed(2)})`;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 1, 20, 10, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const archPal = theme === 'citadel' ? getThemeTilePalette('obsidian_wall', theme) : TILE_PALETTE.stone_wall;
+    drawIsoBox(ctx, cx - 15, cy - 20, 5, 2.5, 22, archPal);
+    drawIsoBox(ctx, cx + 15, cy - 20, 5, 2.5, 22, archPal);
+    drawIsoBox(ctx, cx, cy - 38, 19, 4, 5, archPal);
+
+    const pg = ctx.createRadialGradient(cx, cy - 17, 2, cx, cy - 17, 17);
+    pg.addColorStop(0, 'rgba(224, 242, 254, 0.94)');
+    pg.addColorStop(0.55, `rgba(56, 189, 248, ${(0.78 * pulse).toFixed(2)})`);
     pg.addColorStop(1, 'rgba(99, 102, 241, 0)');
     ctx.fillStyle = pg;
     ctx.beginPath();
-    ctx.ellipse(cx, cy - 16, 13, 19, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, cy - 17, 13, 18, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = '#bae6fd';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.8;
     ctx.stroke();
     return;
   }
 
   if (decorTile === 'vault_shrine') {
-    // Grand stepped stone dais + glowing shrine barrier
     drawIsoBox(ctx, cx, cy - 8, hw * 0.86, hh * 0.86, 10, TILE_PALETTE.stone_floor);
     drawIsoBox(ctx, cx, cy - 14, hw * 0.68, hh * 0.68, 6, { top: '#cbd5e1', left: '#94a3b8', right: '#475569' });
     const pulse = 0.45 + 0.35 * Math.sin(time * 4.5);
@@ -2512,12 +2986,28 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
   }
 
   if (decorTile === 'crystal_pillar') {
-    // Faceted 3-shard prism crystal cluster (cyan + violet + white specular edge)
-    const shards = [
-      { dx: -7, h: 20, w: 6, cL: '#38bdf8', cR: '#4338ca' },
-      { dx: 7, h: 18, w: 5, cL: '#f0abfc', cR: '#7e22ce' },
-      { dx: 0, h: 32, w: 8, cL: '#a5f3fc', cR: '#6d28d9' },
-    ];
+    // Glowing prism floor pool
+    const cg = ctx.createRadialGradient(cx, cy, 3, cx, cy, 36);
+    const cGlow = theme === 'archives' ? '251, 191, 36' : '56, 189, 248';
+    cg.addColorStop(0, `rgba(${cGlow}, 0.32)`);
+    cg.addColorStop(1, `rgba(${cGlow}, 0)`);
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 36, 18, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const shards =
+      theme === 'archives'
+        ? [
+            { dx: -7, h: 20, w: 6, cL: '#fde047', cR: '#b45309' },
+            { dx: 7, h: 18, w: 5, cL: '#5eead4', cR: '#0f766e' },
+            { dx: 0, h: 32, w: 8, cL: '#fef08a', cR: '#d97706' },
+          ]
+        : [
+            { dx: -7, h: 20, w: 6, cL: '#38bdf8', cR: '#4338ca' },
+            { dx: 7, h: 18, w: 5, cL: '#f0abfc', cR: '#7e22ce' },
+            { dx: 0, h: 32, w: 8, cL: '#a5f3fc', cR: '#6d28d9' },
+          ];
     for (const sh of shards) {
       const sx = cx + sh.dx;
       ctx.fillStyle = sh.cL;
@@ -2545,27 +3035,29 @@ function drawIsoProp(ctx, decorTile, cx, cy, x, y, time) {
   }
 
   if (decorTile === 'gear_prop') {
-    // Rotating Sky-Forge brass cogwheel!
+    // Bold upright angled cogwheel monument on stepped stone plinth
+    const isBastion = theme === 'bastion';
+    drawIsoBox(ctx, cx, cy - 5, 11, 5.5, 6, { top: '#94a3b8', left: '#64748b', right: '#334155' });
     ctx.save();
-    ctx.translate(cx, cy - 13);
-    ctx.scale(1, 0.72);
+    ctx.translate(cx, cy - 20);
+    ctx.scale(0.95, 0.85);
     ctx.rotate(time * 1.1 + x);
-    ctx.fillStyle = '#d97706';
-    ctx.strokeStyle = '#78350f';
+    ctx.fillStyle = isBastion ? '#94a3b8' : '#d97706';
+    ctx.strokeStyle = isBastion ? '#1e293b' : '#78350f';
     ctx.lineWidth = 1.2;
     for (let i = 0; i < 8; i++) {
       ctx.save();
       ctx.rotate((i * Math.PI) / 4);
-      ctx.fillRect(-3, -15, 6, 5);
+      ctx.fillRect(-3, -16, 6, 5);
       ctx.restore();
     }
     ctx.beginPath();
-    ctx.arc(0, 0, 11, 0, Math.PI * 2);
+    ctx.arc(0, 0, 12, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = '#fef08a';
+    ctx.fillStyle = isBastion ? '#5eead4' : '#fef08a';
     ctx.beginPath();
-    ctx.arc(0, 0, 4, 0, Math.PI * 2);
+    ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
     return;
@@ -2714,16 +3206,44 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
       const backLeftElev = getBackElev(x - 1, y);
       const backRightElev = getBackElev(x, y - 1);
 
-      const leftH = groundTile === 'water' || groundTile === 'lava'
-        ? (y === map.height - 1 || frontLeftElev < 0 ? 10 : 4)
-        : Math.max(6, Math.round((elev - Math.min(elev, frontLeftElev)) * ISO_ELEV_PX + 10));
-      const rightH = groundTile === 'water' || groundTile === 'lava'
-        ? (x === map.width - 1 || frontRightElev < 0 ? 10 : 4)
-        : Math.max(6, Math.round((elev - Math.min(elev, frontRightElev)) * ISO_ELEV_PX + 10));
+      const isLiquid = groundTile === 'water' || groundTile === 'lava';
+      const leftDrop = elev - Math.min(elev, frontLeftElev);
+      const rightDrop = elev - Math.min(elev, frontRightElev);
 
-      const shadowBackLeft = backLeftElev > elev && groundTile !== 'water' && groundTile !== 'lava';
-      const shadowBackRight = backRightElev > elev && groundTile !== 'water' && groundTile !== 'lava';
+      const leftH = isLiquid
+        ? (y === map.height - 1 || frontLeftElev < 0 ? 18 : 0)
+        : (leftDrop > 0.05 || y === map.height - 1 || frontLeftElev < 0)
+          ? Math.max(8, Math.round(leftDrop * ISO_ELEV_PX + (frontLeftElev < 0 ? 14 : 0)))
+          : 0;
+      const rightH = isLiquid
+        ? (x === map.width - 1 || frontRightElev < 0 ? 18 : 0)
+        : (rightDrop > 0.05 || x === map.width - 1 || frontRightElev < 0)
+          ? Math.max(8, Math.round(rightDrop * ISO_ELEV_PX + (frontRightElev < 0 ? 14 : 0)))
+          : 0;
+
+      const shadowBackLeft = backLeftElev > elev && !isLiquid;
+      const shadowBackRight = backRightElev > elev && !isLiquid;
       const hash = tileHash(x, y);
+
+      // Compute neighbor wall/gate mask for seamless masonry & clean gateposts
+      let neighborMask = null;
+      if (decorTile === 'stone_wall' || decorTile === 'ice_wall' || decorTile === 'obsidian_wall' || decorTile === 'mossy_gate_closed') {
+        const getD = (nx, ny) => (nx >= 0 && ny >= 0 && nx < map.width && ny < map.height)
+          ? getEffectiveTile(map, dynamicOverrides, nx, ny).decorTile
+          : null;
+        neighborMask = {
+          sameW: getD(x - 1, y) === decorTile,
+          sameE: getD(x + 1, y) === decorTile,
+          sameN: getD(x, y - 1) === decorTile,
+          sameS: getD(x, y + 1) === decorTile,
+        };
+      }
+
+      // Scenic Highlands 3D waterfalls on tall cliff edges dropping directly to water
+      const frontLeftGround = (y + 1 < map.height) ? getEffectiveTile(map, dynamicOverrides, x, y + 1).groundTile : null;
+      const frontRightGround = (x + 1 < map.width) ? getEffectiveTile(map, dynamicOverrides, x + 1, y).groundTile : null;
+      const waterfallLeft = theme === 'highlands' && !isLiquid && elev >= 2.0 && frontLeftGround === 'water' && leftH >= 24 && (x % 6 === 2);
+      const waterfallRight = theme === 'highlands' && !isLiquid && elev >= 2.0 && frontRightGround === 'water' && rightH >= 24 && (y % 6 === 3);
 
       items.push({
         depth: x + y,
@@ -2731,7 +3251,7 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
           if (groundTile === 'bridge_wood' || groundTile === 'bridge_broken') {
             drawIsoBridgeTile(ctx, map, dynamicOverrides, x, y, p.x, p.y, elev, theme, time);
           } else {
-            const waveY = groundTile === 'water' ? Math.sin(time * 3 + x * 0.8 + y * 0.7) * 1.4 : 0;
+            const waveY = groundTile === 'water' ? Math.sin(time * 3 + x * 0.8 + y * 0.7) * 1.1 : 0;
             drawTexturedIsoTile(
               ctx,
               p.x,
@@ -2746,12 +3266,43 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
               shadowBackRight,
               time,
               x,
-              y
+              y,
+              theme
             );
+
+            // Animated 3D waterfall cascading down cliff face into water
+            if (waterfallLeft || waterfallRight) {
+              const isL = waterfallLeft;
+              const wh = isL ? leftH : rightH;
+              const xOuter = isL ? p.x - ISO_HW : p.x + ISO_HW;
+              const dxS = isL ? ISO_HW : -ISO_HW;
+              const x0 = xOuter + dxS * 0.25;
+              const x1 = xOuter + dxS * 0.75;
+              const y0 = p.y + ISO_HH * 0.25;
+              const y1 = p.y + ISO_HH * 0.75;
+              ctx.fillStyle = 'rgba(56, 189, 248, 0.85)';
+              ctx.beginPath();
+              ctx.moveTo(x0, y0);
+              ctx.lineTo(x1, y1);
+              ctx.lineTo(x1, y1 + wh);
+              ctx.lineTo(x0, y0 + wh);
+              ctx.closePath();
+              ctx.fill();
+
+              // Animated white foam streaks & splash mist
+              ctx.fillStyle = 'rgba(224, 242, 254, 0.88)';
+              const flow = (time * 28 + x * 5 + y * 3) % Math.max(8, wh - 4);
+              ctx.fillRect(Math.round((x0 + x1) * 0.5 - 3), Math.round((y0 + y1) * 0.5 + flow), 3, 6);
+              ctx.fillRect(Math.round((x0 + x1) * 0.5 + 1), Math.round((y0 + y1) * 0.5 + ((flow + wh * 0.5) % Math.max(8, wh - 4))), 2, 5);
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+              ctx.beginPath();
+              ctx.ellipse((x0 + x1) * 0.5, (y0 + y1) * 0.5 + wh, 10, 4, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
           }
 
           if (decorTile) {
-            drawIsoProp(ctx, decorTile, p.x, p.y, x, y, time);
+            drawIsoProp(ctx, decorTile, p.x, p.y, x, y, time, theme, neighborMask);
           }
         },
       });
@@ -2786,13 +3337,17 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
             ent.type === 'skill_rune') &&
           ent.spriteKey
         ) {
-          drawIsoProp(ctx, ent.spriteKey, p.x, p.y, ent.x, ent.y, time);
+          drawIsoProp(ctx, ent.spriteKey, p.x, p.y, ent.x, ent.y, time, theme);
         }
 
         if (ent.type === 'npc') {
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.38)';
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
           ctx.beginPath();
-          ctx.ellipse(p.x, p.y + 1, 15, 7.5, 0, 0, Math.PI * 2);
+          ctx.ellipse(p.x, p.y + 1, 18, 9, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.34)';
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y + 1, 12, 6, 0, 0, Math.PI * 2);
           ctx.fill();
           // Face slightly toward Hero when close, otherwise friendly 3/4 South-East
           const distToHero = Math.hypot(ent.x + 0.5 - hero.x, ent.y + 0.5 - hero.y);
@@ -2876,11 +3431,28 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
           ctx.textAlign = 'center';
           ctx.fillText(open ? '✦' : '🔒', p.x, p.y - 30 + bob);
         } else if (ent.type === 'chest' && !isOpened) {
-          const bob = Math.sin(time * 4.5 + ent.x) * 2;
-          ctx.fillStyle = '#fde047';
-          ctx.font = 'bold 12px monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText('💎', p.x, p.y - 22 + bob);
+          // Crisp custom faceted PS1 diamond sparkle instead of OS emoji!
+          const bob = Math.sin(time * 4.5 + ent.x) * 2.5;
+          const dx = p.x;
+          const dy = p.y - 24 + bob;
+          const spin = 0.72 + 0.28 * Math.abs(Math.cos(time * 2.6 + ent.x));
+          const dw = 6 * spin;
+          ctx.fillStyle = '#67e8f9';
+          ctx.beginPath();
+          ctx.moveTo(dx, dy - 7);
+          ctx.lineTo(dx - dw, dy);
+          ctx.lineTo(dx, dy + 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#0284c7';
+          ctx.beginPath();
+          ctx.moveTo(dx, dy - 7);
+          ctx.lineTo(dx, dy + 6);
+          ctx.lineTo(dx + dw, dy);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(Math.round(dx - 1), Math.round(dy - 5), 2, 2);
         }
       },
     });
@@ -2897,9 +3469,13 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
   items.push({
     depth: pip.x + pip.y + 0.28,
     draw: () => {
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.34)';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
       ctx.beginPath();
-      ctx.ellipse(pp.x, pp.y + 1, 11, 5.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(pp.x, pp.y + 1, 14, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.30)';
+      ctx.beginPath();
+      ctx.ellipse(pp.x, pp.y + 1, 9, 4.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
       const pipFaces = buildPipModel(save.appearance, { x: pip.x, y: pip.y, z: pipElev + 0.14 }, pipYaw, time, {
@@ -2927,9 +3503,13 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
   items.push({
     depth: hero.x + hero.y + 0.32,
     draw: () => {
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.42)';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.18)';
       ctx.beginPath();
-      ctx.ellipse(hp.x, hp.y + 2, 16, 8, 0, 0, Math.PI * 2);
+      ctx.ellipse(hp.x, hp.y + 2, 19, 9.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.36)';
+      ctx.beginPath();
+      ctx.ellipse(hp.x, hp.y + 2, 13, 6.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
       const heroFaces = buildHeroModel(
@@ -2950,15 +3530,37 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
   items.sort((a, b) => a.depth - b.depth);
   for (const it of items) it.draw();
 
-  // 6. Subtle Biome Ambient Particles (leaves/fireflies/embers/prism sparks)
+  // 6. Subtle Biome Ambient Particles + Soft Edge-of-World Atmospheric Haze
+  const hazeGrad = ctx.createLinearGradient(0, H * 0.78, 0, H);
+  const hazeColor =
+    theme === 'foundry'
+      ? '67, 20, 7'
+      : theme === 'bastion'
+        ? '12, 25, 38'
+        : theme === 'archives'
+          ? '9, 20, 35'
+          : theme === 'caverns'
+            ? '8, 10, 24'
+            : theme === 'citadel'
+              ? '20, 13, 51'
+              : '26, 47, 42';
+  hazeGrad.addColorStop(0, `rgba(${hazeColor}, 0)`);
+  hazeGrad.addColorStop(1, `rgba(${hazeColor}, 0.28)`);
+  ctx.fillStyle = hazeGrad;
+  ctx.fillRect(0, H * 0.78, W, H * 0.22);
+
   const particleCol =
     theme === 'foundry'
       ? '251, 146, 60'
-      : theme === 'caverns'
-        ? '103, 232, 249'
-        : theme === 'citadel'
-          ? '232, 121, 249'
-          : '254, 240, 138';
+      : theme === 'bastion'
+        ? '94, 234, 212'
+        : theme === 'archives'
+          ? '253, 224, 71'
+          : theme === 'caverns'
+            ? '103, 232, 249'
+            : theme === 'citadel'
+              ? '232, 121, 249'
+              : '254, 240, 138';
   for (let i = 0; i < 16; i++) {
     const h = tileHash(i + 7, 131);
     const px = ((h % W) + Math.sin(time * 0.9 + i) * 28 + W) % W;
@@ -2967,16 +3569,6 @@ export function renderIsometric32Bit(engine, ctx, dynamicOverrides, completed, o
     ctx.fillStyle = `rgba(${particleCol}, ${a.toFixed(2)})`;
     ctx.fillRect(Math.round(px), Math.round(py), 3, 3);
   }
-
-  // Subtle 32-Bit Era HUD stamp
-  ctx.save();
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
-  ctx.fillRect(12, H - 34, 178, 22);
-  ctx.fillStyle = '#38bdf8';
-  ctx.font = 'bold 11px monospace';
-  ctx.textAlign = 'left';
-  ctx.fillText('32-BIT ISOMETRIC 2.5D', 20, H - 19);
-  ctx.restore();
 }
 
 // ==================== 64-BIT N64 GOURAUD 3D RENDERER ====================
@@ -3549,6 +4141,13 @@ export function drawCutscene3DStage(ctx, realmId, eraKey = '32bit', time = 0) {
     sky.addColorStop(0, '#1d4ed8');
     sky.addColorStop(0.6, '#60a5fa');
     sky.addColorStop(1, '#fde68a');
+  } else if (theme === 'bastion') {
+    sky.addColorStop(0, '#0f172a');
+    sky.addColorStop(0.55, '#1e3a5f');
+    sky.addColorStop(1, '#2d6a78');
+  } else if (theme === 'archives') {
+    sky.addColorStop(0, '#050c1a');
+    sky.addColorStop(1, '#0f2338');
   } else if (theme === 'caverns') {
     sky.addColorStop(0, '#070919');
     sky.addColorStop(1, '#1e1b4b');
@@ -3563,15 +4162,17 @@ export function drawCutscene3DStage(ctx, realmId, eraKey = '32bit', time = 0) {
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, 320, 148);
 
-  if (theme === 'citadel') {
+  if (theme === 'citadel' || theme === 'archives') {
     const stars = getStars(28, 1, 1);
     for (const s of stars) {
       const a = 0.35 + 0.55 * Math.abs(Math.sin(time * 2.5 + s.phase));
-      ctx.fillStyle = `rgba(224, 242, 254, ${a.toFixed(2)})`;
+      ctx.fillStyle = theme === 'archives'
+        ? `rgba(253, 224, 71, ${a.toFixed(2)})`
+        : `rgba(224, 242, 254, ${a.toFixed(2)})`;
       ctx.fillRect(Math.round(s.x * 320), Math.round(s.y * 92), s.r, s.r);
     }
-  } else if (theme === 'highlands' || theme === 'foundry') {
-    ctx.fillStyle = 'rgba(255, 250, 235, 0.84)';
+  } else if (theme === 'highlands' || theme === 'foundry' || theme === 'bastion') {
+    ctx.fillStyle = theme === 'bastion' ? 'rgba(203, 213, 225, 0.38)' : 'rgba(255, 250, 235, 0.84)';
     for (let i = 0; i < 3; i++) {
       const cx = (((i * 120 + time * 4) % 380) + 380) % 380 - 30;
       const cy = 17 + (i % 2) * 14;
@@ -3579,7 +4180,7 @@ export function drawCutscene3DStage(ctx, realmId, eraKey = '32bit', time = 0) {
       ctx.ellipse(cx, cy, 22, 6, 0, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.fillStyle = theme === 'foundry' ? '#64748b' : '#7388a1';
+    ctx.fillStyle = theme === 'foundry' ? '#64748b' : theme === 'bastion' ? '#1b3147' : '#7388a1';
     ctx.beginPath();
     ctx.moveTo(0, 112);
     for (let i = 0; i <= 8; i++) {
@@ -3589,7 +4190,7 @@ export function drawCutscene3DStage(ctx, realmId, eraKey = '32bit', time = 0) {
     ctx.closePath();
     ctx.fill();
 
-    ctx.fillStyle = theme === 'foundry' ? '#475569' : '#365f4f';
+    ctx.fillStyle = theme === 'foundry' ? '#475569' : theme === 'bastion' ? '#142638' : '#365f4f';
     ctx.beginPath();
     ctx.moveTo(0, 112);
     for (let i = 0; i <= 10; i++) {
@@ -3600,64 +4201,63 @@ export function drawCutscene3DStage(ctx, realmId, eraKey = '32bit', time = 0) {
     ctx.fill();
   }
 
-  // Real isometric 2.5D terraced blocks across the cutscene stage!
+  // Real isometric 2.5D terraced blocks tessellated seamlessly across the cutscene stage!
   const hw = 22;
   const hh = 11;
   const groundTile =
-    theme === 'foundry'
+    theme === 'foundry' || theme === 'bastion'
       ? 'brass_floor'
-      : theme === 'caverns'
+      : theme === 'caverns' || theme === 'archives'
         ? 'obsidian_floor'
         : theme === 'citadel'
           ? 'star_tile'
           : 'grass';
   const pathTile =
-    theme === 'foundry'
-      ? 'stone_floor'
-      : theme === 'caverns' || theme === 'citadel'
-        ? 'stone_floor'
-        : 'dirt_path';
-  const liquidTile = theme === 'foundry' ? 'lava' : theme === 'highlands' ? 'water' : 'obsidian_floor';
+    theme === 'highlands'
+      ? 'dirt_path'
+      : 'stone_floor';
+  const liquidTile = (theme === 'foundry' || theme === 'bastion') ? 'lava' : theme === 'highlands' ? 'water' : 'obsidian_floor';
 
-  // Background raised isometric cliff terrace (behind the actors for depth)
-  for (let i = 0; i < 9; i++) {
-    const bx = 8 + i * 38;
-    const isChannel = i === 4;
-    if (isChannel && (theme === 'highlands' || theme === 'foundry')) {
-      drawTexturedIsoTile(ctx, bx, 108, hw, hh, 10, 10, liquidTile, tileHash(i, 1), false, false, time, i, 1);
-    } else {
-      const terraceY = i <= 1 || i >= 7 ? 90 : 102;
-      drawTexturedIsoTile(ctx, bx, terraceY, hw, hh, 24, 24, groundTile, tileHash(i, 2), false, false, time, i, 2);
-    }
+  // Background raised isometric cliff terrace (exact hw*2 spacing so diamonds tessellate without gaps!)
+  for (let i = -1; i < 9; i++) {
+    const bx = i * hw * 2;
+    const isChannel = i === 3;
+    const t = isChannel && (theme === 'highlands' || theme === 'foundry' || theme === 'bastion') ? liquidTile : groundTile;
+    const terraceY = isChannel ? 105 : (i <= 1 || i >= 6 ? 90 : 98);
+    drawTexturedIsoTile(ctx, bx, terraceY, hw, hh, 24, 24, t, tileHash(i, 2), false, false, time, i, 2, theme);
   }
 
-  // Foreground isometric walkable stage deck (bridge in center, path/grass flanking)
-  for (let i = -1; i < 10; i++) {
-    const bx = 26 + i * 32;
-    const isCenter = i === 4 || i === 5;
+  // Foreground interlocking staggered isometric stage rows
+  for (let i = -1; i < 9; i++) {
+    const bx = hw + i * hw * 2;
+    const isCenter = i === 3;
     const tile = isCenter && theme === 'highlands' ? 'bridge_wood' : pathTile;
-    drawTexturedIsoTile(ctx, bx, 116, hw, hh, 26, 26, tile, tileHash(i, 5), false, false, time, i, 5);
+    drawTexturedIsoTile(ctx, bx, 113, hw, hh, 24, 24, tile, tileHash(i, 5), false, false, time, i, 5, theme);
   }
-  for (let i = -1; i < 10; i++) {
-    const bx = 10 + i * 32;
-    const isCenter = i === 4 || i === 5;
-    const tile = isCenter && (theme === 'highlands' || theme === 'foundry') ? liquidTile : groundTile;
-    drawTexturedIsoTile(ctx, bx, 130, hw, hh, 24, 24, tile, tileHash(i, 8), false, false, time, i, 8);
+  for (let i = -1; i < 9; i++) {
+    const bx = i * hw * 2;
+    const isCenter = i === 3 || i === 4;
+    const tile = isCenter && (theme === 'highlands' || theme === 'foundry' || theme === 'bastion') ? liquidTile : groundTile;
+    drawTexturedIsoTile(ctx, bx, 124, hw, hh, 24, 24, tile, tileHash(i, 8), false, false, time, i, 8, theme);
+  }
+  for (let i = -1; i < 9; i++) {
+    const bx = hw + i * hw * 2;
+    drawTexturedIsoTile(ctx, bx, 135, hw, hh, 24, 24, groundTile, tileHash(i, 11), false, false, time, i, 11, theme);
   }
 
   // Authentic 32-bit 2.5D stage props flanking the scene (never overlapping actors)
   ctx.save();
   ctx.scale(0.82, 0.82);
-  if (theme === 'foundry') {
-    drawIsoProp(ctx, 'gear_prop', 32, 110, 1, 1, time);
-    drawIsoProp(ctx, 'column', 348, 108, 9, 1, time);
-  } else if (theme === 'caverns' || theme === 'citadel') {
-    drawIsoProp(ctx, 'crystal_pillar', 30, 112, 1, 1, time);
-    drawIsoProp(ctx, 'crystal_pillar', 352, 110, 9, 1, time);
+  if (theme === 'foundry' || theme === 'bastion') {
+    drawIsoProp(ctx, 'gear_prop', 32, 110, 1, 1, time, theme);
+    drawIsoProp(ctx, 'column', 348, 108, 9, 1, time, theme);
+  } else if (theme === 'caverns' || theme === 'archives' || theme === 'citadel') {
+    drawIsoProp(ctx, 'crystal_pillar', 30, 112, 1, 1, time, theme);
+    drawIsoProp(ctx, 'crystal_pillar', 352, 110, 9, 1, time, theme);
   } else {
-    drawIsoProp(ctx, 'pine_tree', 28, 112, 1, 1, time);
-    drawIsoProp(ctx, 'column', 194, 116, 5, 1, time);
-    drawIsoProp(ctx, 'pine_tree', 358, 110, 9, 1, time);
+    drawIsoProp(ctx, 'pine_tree', 28, 112, 1, 1, time, theme);
+    drawIsoProp(ctx, 'column', 194, 116, 5, 1, time, theme);
+    drawIsoProp(ctx, 'pine_tree', 358, 110, 9, 1, time, theme);
   }
   ctx.restore();
 
