@@ -19,6 +19,16 @@
  *   node scripts/i18n-extract.mjs              # report what it would mark
  *   node scripts/i18n-extract.mjs --write      # mark the HTML, print catalog entries
  *   node scripts/i18n-extract.mjs --manifests  # rewrite the overlay manifests
+ *   node scripts/i18n-extract.mjs --js <file>  # convert template-literal HTML
+ *                                              # text in a web/js module
+ *
+ * The --js mode converts only an element whose entire content is one text node
+ * with no interpolation, e.g. `<h2>Trial Complete!</h2>`. That restriction is
+ * deliberate: a sentence split across markup, such as
+ * `You have <strong>${n} Shards</strong> to spend.`, must become ONE key with
+ * the markup inside it, or a translator gets fragments they cannot reorder.
+ * Those are left alone for a human to group, and the ratchet in
+ * scripts/validate-i18n.mjs keeps counting them until someone does.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -64,6 +74,9 @@ if (MANIFESTS) {
   writeManifests();
   process.exit(0);
 }
+
+
+
 
 const SKIP_TAGS = new Set(['script', 'style', 'title', 'option', 'code', 'pre', 'textarea']);
 const ATTRS = ['title', 'aria-label', 'placeholder'];
@@ -238,6 +251,9 @@ function build() {
   return { src, out, catalog, count: edits.length };
 }
 
+if (process.argv.includes('--js')) {
+  // The --js dispatch at the bottom of this file handles that mode.
+} else {
 const { out, catalog, count } = build();
 
 if (WRITE) {
@@ -257,4 +273,127 @@ if (WRITE) {
     console.log(`  ${key}  =>  ${JSON.stringify(text).slice(0, 72)}`);
   }
   if (catalog.size > 20) console.log(`  … and ${catalog.size - 20} more`);
+}
+}
+
+/** Byte ranges of every template literal body in a source file. */
+function templateSpans(src) {
+  const spans = [];
+  let i = 0;
+  while (i < src.length) {
+    if (src[i] === '`' && src[i - 1] !== '\\') {
+      let j = i + 1;
+      while (j < src.length && !(src[j] === '`' && src[j - 1] !== '\\')) j += 1;
+      spans.push([i + 1, j]);
+      i = j + 1;
+    } else {
+      i += 1;
+    }
+  }
+  return spans;
+}
+
+/**
+ * Converts `<tag>Plain text</tag>` inside template literals to
+ * `<tag>${t('key')}</tag>` and prints the catalog entries, which are the text
+ * verbatim so English output cannot change.
+ */
+function convertJsFile(rel, namespace) {
+  const file = path.join(ROOT, rel);
+  const src = fs.readFileSync(file, 'utf8');
+  const edits = [];
+  const catalog = new Map();
+  const used = new Set();
+
+  const uniqueKey = (base) => {
+    if (!used.has(base)) {
+      used.add(base);
+      return base;
+    }
+    let n = 2;
+    while (used.has(`${base}-${n}`)) n += 1;
+    used.add(`${base}-${n}`);
+    return `${base}-${n}`;
+  };
+
+  for (const [spanStart, spanEnd] of templateSpans(src)) {
+    const body = src.slice(spanStart, spanEnd);
+
+    // Only the HTML of the template literal itself is convertible. Inside a
+    // ${...} substitution we are back in JavaScript, where a nested '...'
+    // string holds its own markup and ${} would not interpolate — converting
+    // there produced broken code, so track the depth and skip it.
+    const inSubstitution = new Uint8Array(body.length);
+    let depth = 0;
+    for (let i = 0; i < body.length; i += 1) {
+      if (body[i] === '$' && body[i + 1] === '{') {
+        depth += 1;
+        inSubstitution[i] = 1;
+        inSubstitution[i + 1] = 1;
+        i += 1;
+        continue;
+      }
+      if (body[i] === '}' && depth > 0) {
+        depth -= 1;
+        inSubstitution[i] = 1;
+        continue;
+      }
+      inSubstitution[i] = depth > 0 ? 1 : 0;
+    }
+
+    const ELEMENT = /<([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>([^<>`${}]+)<\/\1\s*>/g;
+    for (const m of body.matchAll(ELEMENT)) {
+      const [, tag, , text] = m;
+      if (SKIP_TAGS.has(tag.toLowerCase())) continue;
+      if (!isTranslatable(text)) continue;
+      const openLen = m[0].indexOf('>') + 1;
+      const textOffset = m.index + openLen;
+      if (inSubstitution[textOffset]) continue;
+      const collapsed = text.replace(/\s+/g, ' ').trim();
+      // A fragment of a larger sentence is not safe to key on its own: a
+      // translator cannot reorder words across two keys.
+      if (/^[a-z,;:]/.test(collapsed) && !/^[a-z_]+\(\)/.test(collapsed)) continue;
+      const key = uniqueKey(`${namespace}.${slug(collapsed)}`);
+      catalog.set(key, collapsed);
+      edits.push({
+        start: spanStart + textOffset,
+        end: spanStart + textOffset + text.length,
+        key,
+      });
+    }
+  }
+
+  edits.sort((a, b) => b.start - a.start);
+  let out = src;
+  for (const edit of edits) {
+    const call = '${' + `t('${edit.key}')` + '}';
+    out = out.slice(0, edit.start) + call + out.slice(edit.end);
+  }
+  return { out, catalog, count: edits.length };
+}
+
+const jsFlagIndex = process.argv.indexOf('--js');
+if (jsFlagIndex !== -1) {
+  const rel = process.argv[jsFlagIndex + 1];
+  const namespace = process.argv[jsFlagIndex + 2] || 'ui';
+  if (!rel) {
+    console.error('Usage: node scripts/i18n-extract.mjs --js web/js/<file>.js <namespace>');
+    process.exit(1);
+  }
+  const { out, catalog, count } = convertJsFile(rel, namespace);
+  if (process.argv.includes('--write')) {
+    fs.writeFileSync(path.join(ROOT, rel), out);
+    const lines = [...catalog.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([key, text]) => `  ${JSON.stringify(key)}: ${JSON.stringify(text)},`);
+    fs.writeFileSync(path.join(ROOT, 'scripts/.i18n-js-entries.txt'), `${lines.join('\n')}\n`);
+    console.log(`${rel}: converted ${count} text node(s); entries in scripts/.i18n-js-entries.txt`);
+  } else {
+    console.log(`${rel}: ${count} text node(s) would convert`);
+    for (const [key, text] of [...catalog.entries()].slice(0, 15)) {
+      console.log(`  ${key}  =>  ${JSON.stringify(text).slice(0, 70)}`);
+    }
+    if (catalog.size > 15) console.log(`  … and ${catalog.size - 15} more`);
+  }
+  process.exit(0);
 }

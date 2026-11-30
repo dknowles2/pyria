@@ -99,9 +99,12 @@ const readJson = (rel) => JSON.parse(read(rel));
     }
   }
 
-  // Keys the code calls t() with. A dynamically built key is not resolvable
-  // here, so only literal calls count toward reachability.
+  // Keys the code reaches. A key built at runtime from pieces is not
+  // resolvable here, so reachability is: a literal t()/tPlural() call, or the
+  // key appearing as a plain string literal, which is how indirect key tables
+  // such as VISUAL_ERA_LABEL_KEYS in main.js refer to one.
   const jsDir = path.join(ROOT, 'web/js');
+  const catalogKeys = new Set(Object.keys(englishUi));
   for (const name of fs.readdirSync(jsDir).filter((f) => f.endsWith('.js'))) {
     const src = fs.readFileSync(path.join(jsDir, name), 'utf8');
     for (const m of src.matchAll(/\bt\(\s*'([^']+)'/g)) usedKeys.add(m[1]);
@@ -109,6 +112,31 @@ const readJson = (rel) => JSON.parse(read(rel));
       usedKeys.add(`${m[1]}.one`);
       usedKeys.add(`${m[1]}.other`);
       usedKeys.add(m[1]);
+    }
+    for (const m of src.matchAll(/'([^'\\\n]+)'|"([^"\\\n]+)"/g)) {
+      const literal = m[1] ?? m[2];
+      if (catalogKeys.has(literal)) usedKeys.add(literal);
+    }
+  }
+
+  // The reverse of the orphan check: a t() call naming a key the catalog does
+  // not have renders as the raw key in front of a child, and nothing else
+  // would catch it until someone opened that exact screen.
+  for (const name of fs.readdirSync(jsDir).filter((f) => f.endsWith('.js'))) {
+    const src = fs.readFileSync(path.join(jsDir, name), 'utf8');
+    for (const m of src.matchAll(/\bt\(\s*'([^']+)'/g)) {
+      if (!(m[1] in englishUi)) {
+        fail(`web/js/${name}`, `t('${m[1]}') names a key that web/i18n/en.js does not define`);
+      }
+    }
+    for (const m of src.matchAll(/\btPlural\(\s*'([^']+)'/g)) {
+      const hasForm = Object.keys(englishUi).some((key) => key.startsWith(`${m[1]}.`));
+      if (!hasForm) {
+        fail(
+          `web/js/${name}`,
+          `tPlural('${m[1]}') has no '${m[1]}.one' / '${m[1]}.other' entries in web/i18n/en.js`
+        );
+      }
     }
   }
 
@@ -249,16 +277,77 @@ for (const locale of SUPPORTED_LOCALES) {
 
 // ---- ratchet on prose still hardcoded in web/js --------------------------
 {
-  const MAX_HARDCODED = 345; // lower this as surfaces move into the catalog
-  const isProse = (s) => / [a-z]/.test(s) && /[a-z] [a-z]/.test(s);
-  const STRINGS = /'([^'\\\n]{12,})'|"([^"\\\n]{12,})"|`([^`\\\n]{12,})`/g;
+  const MAX_HARDCODED = 306; // lower this as surfaces move into the catalog
+
+  // A CSS class list or selector, not something a child reads: only lowercase
+  // words, digits and hyphens, and no sentence punctuation.
+  const isClassList = (s) => /^[a-z0-9][a-z0-9\- ]*$/.test(s) && !/[.!?,:;'"]/.test(s);
+
+  const isProse = (s) => {
+    if (isClassList(s)) return false;
+    if (!/[A-Za-z]{2,}/.test(s)) return false;
+    const words = s.trim().split(/\s+/).filter((w) => /[A-Za-z]/.test(w));
+    if (words.length < 2) return false;
+    // Sentence-shaped: a capital, terminal punctuation, or an apostrophe.
+    return /[A-Z]/.test(s) || /[.!?]/.test(s) || /'/.test(s);
+  };
+
+  const STRINGS = /'([^'\\\n]{8,})'|"([^"\\\n]{8,})"|`([^`\\\n]{8,})`/g;
   let count = 0;
+  const remaining = [];
   const jsDir = path.join(ROOT, 'web/js');
+
+  /**
+   * Spans of each template literal's body, so prose sitting as HTML text
+   * inside one is counted too. A scan that only reads quoted JS literals
+   * misses `<p>Some text</p>`, which is most of the text in modals.js.
+   */
+  const templateSpans = (src) => {
+    const spans = [];
+    let i = 0;
+    while (i < src.length) {
+      if (src[i] === '`' && src[i - 1] !== '\\') {
+        let j = i + 1;
+        while (j < src.length && !(src[j] === '`' && src[j - 1] !== '\\')) j += 1;
+        spans.push([i + 1, j]);
+        i = j + 1;
+      } else {
+        i += 1;
+      }
+    }
+    return spans;
+  };
+
   for (const name of fs.readdirSync(jsDir).filter((f) => f.endsWith('.js') && !f.endsWith('.test.mjs'))) {
     const src = fs.readFileSync(path.join(jsDir, name), 'utf8');
-    for (const m of src.matchAll(STRINGS)) {
-      const text = m[1] ?? m[2] ?? m[3];
-      if (isProse(text) && !/[{}<>=;]|=>|\.\/|https?:|px |rgba?\(/.test(text)) count += 1;
+    src.split('\n').forEach((line, i) => {
+      const trimmed = line.trim();
+      if (trimmed.startsWith('//') || trimmed.startsWith('*')) return;
+      for (const m of line.matchAll(STRINGS)) {
+        const raw = m[1] ?? m[2] ?? m[3];
+        // A template literal's ${...} stands in for whatever it renders, so
+        // judge the words around it. Without this, every interpolated
+        // sentence — most of the HUD tips — would be scored as code.
+        const text = raw.replace(/\$\{[^}]*\}/g, ' ');
+        if (!isProse(text)) continue;
+        if (/[{}<>]|=>|https?:|\bpx\b|rgba?\(|ui-monospace/.test(text)) continue;
+        count += 1;
+        if (remaining.length < 10) remaining.push(`web/js/${name}:${i + 1}`);
+      }
+    });
+
+    for (const [a, b] of templateSpans(src)) {
+      const body = src.slice(a, b);
+      for (const m of body.matchAll(/>([^<>`]+)</g)) {
+        // An interpolation stands in for whatever it renders, so judge the
+        // words around it rather than the expression.
+        const text = m[1].replace(/\$\{[^}]*\}/g, ' ');
+        if (!isProse(text)) continue;
+        count += 1;
+        if (remaining.length < 10) {
+          remaining.push(`web/js/${name}:${src.slice(0, a + m.index).split('\n').length}`);
+        }
+      }
     }
   }
   notes.push(`web/js prose literals not yet in the catalog: ${count} (ratchet ${MAX_HARDCODED})`);
@@ -266,7 +355,8 @@ for (const locale of SUPPORTED_LOCALES) {
     fail(
       'web/js',
       `${count} hardcoded prose literals exceeds the ratchet of ${MAX_HARDCODED}. ` +
-        'Move the new strings into web/i18n/en.js, or raise the ratchet deliberately.'
+        `Move the new strings into web/i18n/en.js, or raise the ratchet deliberately. ` +
+        `First few: ${remaining.join(', ')}`
     );
   }
 }

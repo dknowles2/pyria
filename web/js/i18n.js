@@ -12,7 +12,7 @@
 //
 // See docs/translation-support.md section 4.
 
-import { messages as englishMessages } from '../i18n/en.js?v=20261130a';
+import { messages as englishMessages } from '../i18n/en.js?v=20261130b';
 
 export const DEFAULT_LOCALE = 'en';
 
