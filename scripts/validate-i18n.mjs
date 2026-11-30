@@ -277,20 +277,33 @@ for (const locale of SUPPORTED_LOCALES) {
 
 // ---- ratchet on prose still hardcoded in web/js --------------------------
 {
-  const MAX_HARDCODED = 306; // lower this as surfaces move into the catalog
+  const MAX_HARDCODED = 179; // lower this as surfaces move into the catalog
 
   // A CSS class list or selector, not something a child reads: only lowercase
   // words, digits and hyphens, and no sentence punctuation.
   const isClassList = (s) => /^[a-z0-9][a-z0-9\- ]*$/.test(s) && !/[.!?,:;'"]/.test(s);
 
+  /**
+   * What is left once the things that stand in for values are removed: a
+   * ${...} interpolation and an HTML tag are both scaffolding around the
+   * words, not words. An earlier version rejected any string containing `<`,
+   * which hid every sentence with inline markup — most of modals.js.
+   */
+  const words = (s) => s.replace(/\$\{[^}]*\}/g, ' ').replace(/<[^>]*>/g, ' ');
+
   const isProse = (s) => {
     if (isClassList(s)) return false;
-    if (!/[A-Za-z]{2,}/.test(s)) return false;
-    const words = s.trim().split(/\s+/).filter((w) => /[A-Za-z]/.test(w));
-    if (words.length < 2) return false;
+    const text = words(s);
+    if (!/[A-Za-z]{2,}/.test(text)) return false;
+    const parts = text.trim().split(/\s+/).filter((w) => /[A-Za-z]/.test(w));
+    if (parts.length < 2) return false;
     // Sentence-shaped: a capital, terminal punctuation, or an apostrophe.
-    return /[A-Z]/.test(s) || /[.!?]/.test(s) || /'/.test(s);
+    return /[A-Z]/.test(text) || /[.!?]/.test(text) || /'/.test(text);
   };
+
+  /** A selector, a call, or styling: read by a machine, not by a child. */
+  const codeish = (s) =>
+    /=>|https?:|\bpx\b|rgba?\(|ui-monospace|^[.#][\w-]|^[\w-]+\(\)$|^[a-z-]+:\s*[^;]+;/.test(s);
 
   const STRINGS = /'([^'\\\n]{8,})'|"([^"\\\n]{8,})"|`([^`\\\n]{8,})`/g;
   let count = 0;
@@ -325,12 +338,7 @@ for (const locale of SUPPORTED_LOCALES) {
       if (trimmed.startsWith('//') || trimmed.startsWith('*')) return;
       for (const m of line.matchAll(STRINGS)) {
         const raw = m[1] ?? m[2] ?? m[3];
-        // A template literal's ${...} stands in for whatever it renders, so
-        // judge the words around it. Without this, every interpolated
-        // sentence — most of the HUD tips — would be scored as code.
-        const text = raw.replace(/\$\{[^}]*\}/g, ' ');
-        if (!isProse(text)) continue;
-        if (/[{}<>]|=>|https?:|\bpx\b|rgba?\(|ui-monospace/.test(text)) continue;
+        if (!isProse(raw) || codeish(raw)) continue;
         count += 1;
         if (remaining.length < 10) remaining.push(`web/js/${name}:${i + 1}`);
       }
@@ -339,10 +347,7 @@ for (const locale of SUPPORTED_LOCALES) {
     for (const [a, b] of templateSpans(src)) {
       const body = src.slice(a, b);
       for (const m of body.matchAll(/>([^<>`]+)</g)) {
-        // An interpolation stands in for whatever it renders, so judge the
-        // words around it rather than the expression.
-        const text = m[1].replace(/\$\{[^}]*\}/g, ' ');
-        if (!isProse(text)) continue;
+        if (!isProse(m[1]) || codeish(m[1])) continue;
         count += 1;
         if (remaining.length < 10) {
           remaining.push(`web/js/${name}:${src.slice(0, a + m.index).split('\n').length}`);

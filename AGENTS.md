@@ -70,6 +70,10 @@ English is the **single source of truth**. Translations are overlays in
   fails if the code itself changed.
 - Backtick code spans, `**bold**` markers, `{placeholder}` names and line counts
   must match the English string exactly. `test:i18n` enforces this.
+- **A `{placeholder}` carries data, never words or markup.** Put the whole
+  sentence, including any `<strong>`, in the catalog value and pass only
+  numbers, names and content strings. Building `<strong>${n} more</strong>` in
+  JS and passing it in leaves the word "more" in English in every language.
 - When you edit English text that has translations, their `src` hash stops
   matching and `test:i18n` reports them stale; the runtime falls back to English
   for those keys until they are retranslated.
