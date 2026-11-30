@@ -1,0 +1,246 @@
+# Translation Support (i18n) — Investigation & Design
+
+Status: proposal. Nothing implemented yet. Measurements taken at `78ce70b`.
+
+Tracking issue: https://github.com/dknowles2/pyria/issues/194
+
+## 1. What there is to translate
+
+Measured by classifying every string leaf in `content/` and every prose literal in
+`web/`, `worker/`, and `site/`.
+
+| Surface | Strings | Words | Files |
+| --- | --- | --- | --- |
+| Curriculum prose (titles, story, objectives, hints, choices, cutscenes, dragon dialogue, map labels) | 8,708 | ~101,000 | `content/eras/*.json` (4), `content/maps/*.json` (44), `content/game.json`, `content/catalog.json` |
+| Code & program output (must **not** be translated wholesale) | 3,697 | ~57,000 | same files |
+| Game UI chrome | ~440 | ~2,500 | `web/index.html`, `web/js/*.js` |
+| Builder / Parent Console | ~350 | — | `web/builder/*`, `worker/console.ts` |
+| Transactional email | ~55 | — | `worker/digest.ts`, `worker/welcomeEmail.ts` |
+| Marketing site | ~350 | ~2,200 | `site/index.html`, `site/main.js` |
+
+Content prose is the whole job; everything else is rounding error. The 630 trials
+carry it: `storyPrompt` (17.3k words), `hints.tier1_nudge` (14.4k), `objective`
+(13.5k), `hints.tier3_walkthrough` (8.9k), `hints.tier2_pattern` (6.6k),
+`choices[].explanation` + `introChoice.choices[].explanation` (8.5k), `title`
+(3.4k).
+
+### The hard part: text that is also code
+
+`content/eras/*.json` mixes prose with Python. These fields are **frozen** — a
+translation must never touch them:
+
+- `testCode` (614), `referenceSolution` (560), `expectOutput` (527)
+- `starterCode.{explorer,standard,challenge}` (560 each) — except `#` comment lines
+- `requiredConstructs` (1,995), `concepts` (1,545) — ids. `concepts` is
+  player-visible, but both the trial modal
+  ([modals.js:594](web/js/modals.js:594)) and the weekly digest
+  ([digest.ts:338](worker/digest.ts:338)) already resolve the ids through
+  `conceptProgression[].label` in `content/game.json`. Translate those 34 labels
+  and 34 descriptions once; never touch the per-trial id arrays.
+- `codeSnippet`, `fn`, `insert`, `example`, `functionCall` — API surface kids type
+
+Prose also embeds code in backticks and Markdown bold:
+
+> "In Python, text wrapped in quotes like `` `"Hello, Pyria!"` `` is called a
+> **string** (`str` for short)."
+
+The backticked spans are Python and must survive a translation byte-identical.
+
+**`testCode` is the real blocker.** 487 of 538 `testCode` blobs carry a
+kid-readable assertion message *and* compare against the expected English
+output in the same blob:
+
+```python
+if _norm(_got) != _norm('Wake up, Spark!'):
+    assert False, f"Expected 'Wake up, Spark!', got {_got!r} (check your spelling!)"
+```
+
+The message is prose a child reads often (every wrong answer); the literal is
+grading data. They cannot be translated together, and today they cannot be
+separated. See §5.
+
+## 2. Recommended shape: overlay catalogs, not forked content trees
+
+Do **not** copy `content/` per locale. Store translations as overlays keyed by
+stable content ids:
+
+```
+content/i18n/es/eras/era-01-8bit.json
+content/i18n/es/maps/realm-01-meadow.json
+content/i18n/es/game.json
+content/i18n/es/catalog.json
+```
+
+```json
+{
+  "locale": "es",
+  "sourceRev": "78ce70b",
+  "entries": {
+    "realm-01-meadow/trial-01-01/storyPrompt": {
+      "src": "a3f91c2e8b04",
+      "text": "¡Bienvenido a la Pradera Susurrante! En Python, el texto entre comillas como `\"Hello, Pyria!\"` ..."
+    },
+    "realm-01-meadow/trial-01-01/choices/a/explanation": { "src": "…", "text": "…" }
+  }
+}
+```
+
+Keys come from ids (`realm` id / `trial` id / field path), not array indices.
+`choices[]` and `entities[]` have ids; `cutscenes.preBoss[]` does not, so it
+falls back to an index. `src` is a truncated SHA-256 of the English string.
+
+Why overlays:
+
+- **`content/maps/` is 5.4 MB of tile data.** 164,555 of its 166,000-odd strings
+  are tile ids on `layers.ground` / `layers.decor`; only ~1,800 are prose
+  (`entities[].label` 1,241, `regions[].name` 308, `entities[].title`/`message`
+  88 each, `name` 44). A forked tree would duplicate all of it per locale.
+- **Drift detection.** When English is edited, `src` stops matching and CI can
+  report the entry stale and fall back to English for that key. With 630 trials
+  under active authoring, forked copies would drift silently.
+- **The existing tooling keeps working.** `npm run test:content`,
+  `npm run test:text`, and `npm run review:curriculum` all read `content/` as
+  the single English source of truth. A translation PR touches only
+  `content/i18n/`, so none of them need to learn about locales.
+
+Runtime merge in [api.js:329](web/js/api.js:329):
+
+```js
+export async function fetchEra(eraId, locale = getLocale()) {
+  const base = await requestJson(`/content/eras/${encodeURIComponent(eraId)}.json`);
+  if (locale === 'en') return base;
+  const overlay = await requestJson(`/content/i18n/${locale}/eras/${eraId}.json`)
+    .catch(() => null);
+  return overlay ? applyOverlay(base, overlay) : base;
+}
+```
+
+Same for [fetchMap](web/js/api.js:333). English stays cached once; the overlay
+adds roughly 200–300 KB gzipped per era. `scripts/build-assets.mjs` already
+copies all of `content/` to `dist/assets/content/`, so no build change is needed.
+
+Per-key fallback means a locale can ship at any coverage.
+
+## 3. UI chrome
+
+- `web/i18n/en.json` plus one file per locale, flat keys (`title.signIn`,
+  `modal.trial.challenge`, `pip.error.attributeError`).
+- New `web/js/i18n.js` exporting `t(key, vars)` with `{name}` interpolation and
+  `Intl.PluralRules` for counts.
+- `web/index.html` gets `data-i18n="key"` and `data-i18n-attr="title:key"`
+  attributes, hydrated on boot. No inline `<script>`, so `site/_headers`-style
+  CSP stays satisfied.
+- Generate `en.json` once with an extraction script, then replace the literals
+  with `t()` calls. Side win: `npm run test:text` can then lint `web/i18n/en.json`
+  directly instead of regex-hunting prose across 29,455 lines of JS.
+
+**Pip's error translator** ([pyRunner.js:37](web/js/pyRunner.js:37)
+`translateErrorForPip`) builds messages by string concatenation. It must become
+catalog templates — `pip.error.attributeError` with `{objType}`, `{attrName}`,
+`{line}`. Its assertions in `web/js/pyRunner.test.mjs` are English; pin those
+tests to `locale: 'en'`.
+
+`web/py-sandbox.html` carries ~24 player-facing prose strings inside the Python
+shim. They need the same treatment, passed in from the host page.
+
+## 4. Locale selection and persistence
+
+Resolution order: `?lang=` → hero save preference → `localStorage` →
+`navigator.languages` → `en`.
+
+Add `locale` to `SavePreferences` ([worker/types.ts:42](worker/types.ts:42)) and
+validate it in [validatePreferences](worker/validation.ts:563) alongside
+`difficulty` — same shape, a `VALID_LOCALES` set next to
+[VALID_DIFFICULTIES](worker/validation.ts:81). That gets it synced across
+devices for free and gives the Parent Console a per-hero language control next
+to the difficulty and hint controls.
+
+Set `document.documentElement.lang` on switch.
+
+Digest and welcome emails read the hero's locale and need a server-side catalog
+(a plain TS object keyed the same way) in `worker/digest.ts` and
+`worker/welcomeEmail.ts`.
+
+## 5. The `testCode` refactor (phase 2, not phase 1)
+
+Split the message from the comparison:
+
+```json
+"testCode": "…\nif _norm(_got) != _norm(EXPECTED):\n    assert False, MSG['mismatch'].format(got=_got)\n",
+"testMessages": {
+  "mismatch": "Expected 'Wake up, Spark!', got {got} (check your spelling!)",
+  "squished": "Almost! Some words got squished together. Check the spaces between words!"
+}
+```
+
+The sandbox injects `EXPECTED` and `MSG`. This is mechanically extractable:
+assert-message literals are syntactically distinct from comparison literals (they
+sit as the second operand of `assert`, or inside `assert False, f'…'`), so a
+script can lift them out of ~490 trials and leave the comparisons alone. Then
+`testMessages` joins the translatable set and `testCode` stays frozen forever.
+
+Until that lands, a wrong answer shows an English assertion message in a
+translated locale. That is the one visible gap in phase 1, and it is worth
+shipping with rather than blocking on.
+
+`starterCode` comments are a different story — AST construct checks ignore
+comments, so the 221 trials whose starter code carries `#` notes can be
+translated now, guarded by a check that stripping comments from the translation
+yields code byte-identical to English.
+
+## 6. CI: a new `npm run test:i18n`
+
+Per locale, fail on:
+
+- **Stale entries** — `src` hash no longer matches the English string.
+- **Frozen-field violations** — any overlay key pointing at `testCode`,
+  `expectOutput`, `referenceSolution`, `requiredConstructs`, `concepts`, `fn`,
+  `insert`, `codeSnippet`, `example`.
+- **Markup parity** — the multiset of `` `backtick` `` spans, `**bold**` markers,
+  `{placeholder}` names, and `\n` counts must match the English string exactly.
+- **Orphan keys** — keys pointing at content that no longer exists.
+- **Coverage** — report percent per surface; gate the language picker on a
+  threshold (suggest ≥95% of era prose) rather than requiring 100%.
+
+`npm run test:text` stays English-only. Rule 0 in
+`.agents/rules/lesson-authoring.md` does not transfer: the em-dash ban, the
+British-spelling list, and the jargon list are all facts about English. Each
+locale needs its own style guide and its own lint list — Spanish has no
+colour/color problem but does need a tú/usted decision and a ruling on
+*string* vs *cadena* (recommend keeping Python terms in English inside backticks
+and glossing them in the target language, which is what the English copy already
+does with `str`).
+
+## 7. First language and scope
+
+Ship one language end to end before adding more. Recommend **Spanish**:
+
+- In scope: curriculum prose (§2), game UI chrome (§3), locale plumbing (§4), CI (§6).
+- Out of scope for v1: `site/` marketing page, Parent Console, emails, `web/builder/`,
+  and the `testCode` refactor.
+
+Avoid CJK and RTL in v1. Text is drawn into canvas in places
+([bossArena.js:861](web/js/bossArena.js:861) uses `bold 11px ui-monospace`), the
+8-bit and 16-bit renderers lean on narrow bitmap-ish type, and RTL would need
+real layout work across `web/css/`. Latin-script locales (es, fr, pt-BR, de) need
+none of that — only room for longer strings, since German and French run
+20–30% longer than English and the HUD and trial modal are already tight.
+
+## 8. Effort
+
+| Phase | Work | Estimate |
+| --- | --- | --- |
+| 0 | i18n runtime, locale resolution, overlay loader, `locale` preference, `test:i18n` | ~1 week |
+| 1 | Extract UI strings to `en.json`, replace literals, template `translateErrorForPip`, `starterCode` comment handling | ~1 week |
+| 2 | Translate 101k words: machine pass is cheap; native review of 630 trials holding the ~10-year-old register is the real cost | 40–80 h per language |
+| 3 | `testMessages` refactor across ~490 trials | 3–5 days |
+
+Phases 0 and 1 are the ones worth doing first — they are the part that does not
+have to be redone per language.
+
+## 9. Docs to update when this lands
+
+Per `AGENTS.md`: `README.md`, `site/index.html`, and `site/README.md` all
+describe the curriculum and feature set, and a language picker is a user-facing
+change. `AGENTS.md` itself needs a section on authoring translations, and
+`.agents/rules/lesson-authoring.md` needs the per-locale style-guide pointer.
