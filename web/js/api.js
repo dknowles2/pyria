@@ -424,6 +424,50 @@ export async function logAttempt(
   });
 }
 
+export async function logGuestTrialAttempt({
+  trialId,
+  passed,
+  hintsUsed,
+  difficultyMode,
+  isPractice,
+  errorType,
+  isFirstAttempt,
+  isFirstSolve,
+}) {
+  if (!trialId) return { ok: false, skipped: true };
+  const passedBool = Boolean(passed);
+  const safeDifficulty = ALLOWED_DIFFICULTY_MODES.has(difficultyMode) ? difficultyMode : 'standard';
+  const safeErrorType = normalizeAttemptErrorType(errorType, passedBool);
+  return requestJson('/api/telemetry/trial-attempt', {
+    method: 'POST',
+    body: JSON.stringify({
+      trialId: String(trialId),
+      passed: passedBool,
+      hintsUsed: Number(hintsUsed) || 0,
+      difficultyMode: safeDifficulty,
+      isPractice: Boolean(isPractice),
+      errorType: safeErrorType,
+      isFirstAttempt: Boolean(isFirstAttempt),
+      isFirstSolve: Boolean(isFirstSolve),
+    }),
+  });
+}
+
+export async function logUsageEvent(eventType, dimension = '') {
+  if (!eventType) return { ok: false, skipped: true };
+  const safeDim = String(dimension || '')
+    .trim()
+    .replace(/[^A-Za-z0-9_.:-]+/g, '_')
+    .slice(0, 64);
+  return requestJson('/api/telemetry/event', {
+    method: 'POST',
+    body: JSON.stringify({
+      eventType: String(eventType),
+      dimension: safeDim,
+    }),
+  });
+}
+
 // ==================== HERO CODES & AUTH ====================
 export async function createHeroCode(heroName, saveState = null) {
   const body = { heroName: String(heroName || '').trim() };

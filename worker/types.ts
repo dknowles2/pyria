@@ -237,11 +237,38 @@ export interface TrialMetadata {
   concepts: string[];
 }
 
+export type TelemetrySource = 'all' | 'cloud' | 'guest';
+
+export type UsageEventType =
+  | 'guest_hero_created'
+  | 'hero_code_created'
+  | 'guest_upgraded_to_hero_code'
+  | 'onboarding_preset'
+  | 'realm_entered';
+
+export interface UsageSummary {
+  guestHeroesCreated: number;
+  heroCodesCreated: number;
+  guestUpgradesToHeroCode: number;
+  guestTrialAttempts: number;
+  cloudTrialAttempts: number;
+  onboardingPresets: Record<string, number>;
+  realmEntries: Array<{ realmId: string; count: number }>;
+  dailyFunnel: Array<{
+    day: string;
+    guestHeroesCreated: number;
+    heroCodesCreated: number;
+    guestUpgradesToHeroCode: number;
+    guestTrialAttempts: number;
+  }>;
+}
+
 export interface TrialMetricsFilters {
   eraId: string | null;
   realmId: string | null;
   trialType: string | null;
   difficulty: 'all' | DifficultyMode;
+  source: TelemetrySource;
   days: '7' | '30' | '90' | 'all';
   since: string | null;
   minHeroes: number;
@@ -297,6 +324,7 @@ export interface TrialMetricsSummary {
 export interface TrialMetricsResponse {
   filters: TrialMetricsFilters;
   summary: TrialMetricsSummary;
+  usage: UsageSummary;
   trials: TrialMetricRow[];
 }
 

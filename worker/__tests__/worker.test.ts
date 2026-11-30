@@ -82,6 +82,9 @@ beforeEach(async () => {
   await env.DB.batch([
     env.DB.prepare('DELETE FROM trial_attempts'),
     env.DB.prepare('DELETE FROM trial_stats_daily'),
+    env.DB.prepare('DELETE FROM guest_trial_stats_daily'),
+    env.DB.prepare('DELETE FROM guest_trial_error_stats_daily'),
+    env.DB.prepare('DELETE FROM usage_stats_daily'),
     env.DB.prepare('DELETE FROM activity_events'),
     env.DB.prepare('DELETE FROM saves'),
     env.DB.prepare('DELETE FROM rate_limits'),
@@ -1804,5 +1807,145 @@ describe('Hero Renaming', () => {
       body: { heroName: 'X' },
     });
     expect(badRes.res.status).toBe(400);
+  });
+});
+
+describe('Anonymous Guest Mode Trial & Usage Telemetry', () => {
+  it('records anonymous guest trial attempts & usage events and merges them in admin metrics', async () => {
+    const adminCookie = await makeParentCookie('admin@pyria.test');
+
+    // 1. Rejects disallowed PII/code fields on guest trial telemetry
+    const badField = await apiJson('/api/telemetry/trial-attempt', {
+      method: 'POST',
+      body: {
+        trialId: 'trial-01-01',
+        passed: false,
+        hintsUsed: 1,
+        code: 'print("should be rejected")',
+      },
+    });
+    expect(badField.res.status).toBe(400);
+
+    // 2. Accepts valid anonymous guest trial attempts (failed with errorType, then passed)
+    const g1 = await apiJson('/api/telemetry/trial-attempt', {
+      method: 'POST',
+      body: {
+        trialId: 'trial-01-01',
+        passed: false,
+        hintsUsed: 1,
+        difficultyMode: 'explorer',
+        isPractice: false,
+        errorType: 'SyntaxError',
+        isFirstAttempt: true,
+        isFirstSolve: false,
+      },
+    });
+    expect(g1.res.status).toBe(202);
+
+    const g2 = await apiJson('/api/telemetry/trial-attempt', {
+      method: 'POST',
+      body: {
+        trialId: 'trial-01-01',
+        passed: true,
+        hintsUsed: 2,
+        difficultyMode: 'explorer',
+        isPractice: false,
+        isFirstAttempt: false,
+        isFirstSolve: true,
+      },
+    });
+    expect(g2.res.status).toBe(202);
+
+    // Practice guest attempts are accepted (202) but excluded from calibration rollup
+    const gPractice = await apiJson('/api/telemetry/trial-attempt', {
+      method: 'POST',
+      body: {
+        trialId: 'trial-01-01',
+        passed: true,
+        hintsUsed: 0,
+        difficultyMode: 'explorer',
+        isPractice: true,
+        isFirstAttempt: false,
+        isFirstSolve: false,
+      },
+    });
+    expect(gPractice.res.status).toBe(202);
+
+    // 3. Usage funnel events: accepts allow-listed events, rejects unsupported ones
+    const badEv = await apiJson('/api/telemetry/event', {
+      method: 'POST',
+      body: { eventType: 'arbitrary_event', dimension: 'foo' },
+    });
+    expect(badEv.res.status).toBe(400);
+
+    for (const ev of [
+      { eventType: 'guest_hero_created' },
+      { eventType: 'guest_hero_created' },
+      { eventType: 'onboarding_preset', dimension: 'brand_new' },
+      { eventType: 'realm_entered', dimension: 'realm-01-meadow' },
+      { eventType: 'hero_code_created' },
+      { eventType: 'guest_upgraded_to_hero_code' },
+    ]) {
+      const evRes = await apiJson('/api/telemetry/event', { method: 'POST', body: ev });
+      expect(evRes.res.status).toBe(202);
+    }
+
+    // 4. Add one cloud save attempt on the same trial to verify source=all/cloud/guest split
+    const createRes = await apiJson('/api/saves', {
+      method: 'POST',
+      cookie: adminCookie,
+      body: { heroName: 'CloudHero' },
+    });
+    expect(createRes.res.status).toBe(201);
+    const cloudSaveId = createRes.data.save.id;
+    const cloudAttempt = await apiJson(`/api/saves/${cloudSaveId}/attempts`, {
+      method: 'POST',
+      cookie: adminCookie,
+      body: {
+        trialId: 'trial-01-01',
+        passed: true,
+        hintsUsed: 0,
+        code: 'print("hi")',
+        difficultyMode: 'explorer',
+      },
+    });
+    expect(cloudAttempt.res.status).toBe(201);
+
+    // Combined (source=all)
+    const allRes = await apiJson('/api/admin/trial-metrics?days=30', { cookie: adminCookie });
+    expect(allRes.res.status).toBe(200);
+    const allTrial = allRes.data.trials.find((t: any) => t.trialId === 'trial-01-01');
+    expect(allTrial.attempts).toBe(3); // 1 cloud + 2 guest
+    expect(allTrial.passes).toBe(2); // 1 cloud + 1 guest
+    expect(allTrial.uniqueHeroes).toBe(2); // 1 cloud + 1 guest
+    expect(allTrial.uniqueSolvers).toBe(2);
+    expect(allTrial.topErrors).toEqual([{ errorType: 'SyntaxError', count: 1 }]);
+    expect(allRes.data.usage.guestHeroesCreated).toBe(2);
+    expect(allRes.data.usage.heroCodesCreated).toBe(1);
+    expect(allRes.data.usage.guestUpgradesToHeroCode).toBe(1);
+    expect(allRes.data.usage.guestTrialAttempts).toBe(2);
+    expect(allRes.data.usage.cloudTrialAttempts).toBe(1);
+    expect(allRes.data.usage.onboardingPresets).toEqual({ brand_new: 1 });
+    expect(allRes.data.usage.realmEntries).toEqual([{ realmId: 'realm-01-meadow', count: 1 }]);
+
+    // Guest-only (source=guest)
+    const guestRes = await apiJson('/api/admin/trial-metrics?days=30&source=guest', {
+      cookie: adminCookie,
+    });
+    expect(guestRes.res.status).toBe(200);
+    const guestTrial = guestRes.data.trials.find((t: any) => t.trialId === 'trial-01-01');
+    expect(guestTrial.attempts).toBe(2);
+    expect(guestTrial.passes).toBe(1);
+    expect(guestTrial.uniqueHeroes).toBe(1);
+
+    // Cloud-only (source=cloud)
+    const cloudRes = await apiJson('/api/admin/trial-metrics?days=30&source=cloud', {
+      cookie: adminCookie,
+    });
+    expect(cloudRes.res.status).toBe(200);
+    const cloudTrial = cloudRes.data.trials.find((t: any) => t.trialId === 'trial-01-01');
+    expect(cloudTrial.attempts).toBe(1);
+    expect(cloudTrial.passes).toBe(1);
+    expect(cloudTrial.topErrors).toEqual([]);
   });
 });

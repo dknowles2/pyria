@@ -12,6 +12,8 @@ import {
   getSave,
   updateSave,
   logAttempt,
+  logGuestTrialAttempt,
+  logUsageEvent,
   createDefaultSaveState,
   isGuestMode,
   listGuestSaves,
@@ -853,6 +855,10 @@ async function upgradeGuestSaveToHeroCode(targetSave) {
     if (!res.save || !res.heroCode) {
       throw new Error('Server did not return a Hero Code');
     }
+    logUsageEvent('hero_code_created').catch(() => {});
+    if (String(oldGuestId || '').startsWith('guest-')) {
+      logUsageEvent('guest_upgraded_to_hero_code').catch(() => {});
+    }
     // Swap activeSave and migrate local drafts BEFORE deleting the guest save so
     // any concurrent persistSave() cannot write back to the old guest ID.
     let needsPostUpgradeSync = false;
@@ -1364,6 +1370,12 @@ async function launchAdventureFromHeroForge(errorEl) {
   try {
     const created = await createHeroForCurrentAuth(newSavePayload);
     if (!created) return false;
+    if (created.isGuest) {
+      logUsageEvent('guest_hero_created').catch(() => {});
+    }
+    if (state.ccFamiliarity) {
+      logUsageEvent('onboarding_preset', state.ccFamiliarity).catch(() => {});
+    }
     audio.playSuccess();
     await navigateToGame(created, { replace: true });
     showToast(`Welcome to Pyria, ${created.heroName}!`);
@@ -1602,6 +1614,10 @@ async function loadRealm(realmId, spawnOverride = null) {
   if (!realm) return;
   state.activeRealm = realm;
   state.activeSave.realmId = realm.id;
+  if (state.lastTelemetryRealmId !== realm.id) {
+    state.lastTelemetryRealmId = realm.id;
+    logUsageEvent('realm_entered', realm.id).catch(() => {});
+  }
 
   let mapData = state.mapsCache.get(realm.id);
   if (!mapData) {
@@ -1845,7 +1861,48 @@ async function handleEntityInteractInner(entity) {
       onDraftFlush: (code) => updateTrialDraft(save, trial.id, code, { immediatePersist: true }),
       onDraftClear: (opts) => clearTrialDraft(save, trial.id, opts),
       onAttempt: (attempt) => {
-        if (isActiveSaveGuest(save)) return;
+        if (isActiveSaveGuest(save)) {
+          const isPractice = Boolean(attempt?.isPractice);
+          if (isPractice) return;
+          const guestKey = `pyria_guest_trial_seen:${save.id}`;
+          let seen = { attempted: [], solved: [] };
+          try {
+            const raw = window.localStorage?.getItem(guestKey);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object') {
+                seen = {
+                  attempted: Array.isArray(parsed.attempted) ? parsed.attempted : [],
+                  solved: Array.isArray(parsed.solved) ? parsed.solved : [],
+                };
+              }
+            }
+          } catch {
+            // ignore storage errors
+          }
+          const solvedInSave = getSolvedTrialsSet(save).has(attempt.trialId);
+          const isFirstAttempt = !solvedInSave && !seen.attempted.includes(attempt.trialId);
+          const isFirstSolve =
+            Boolean(attempt.passed) && !solvedInSave && !seen.solved.includes(attempt.trialId);
+          if (isFirstAttempt) seen.attempted.push(attempt.trialId);
+          if (isFirstSolve) seen.solved.push(attempt.trialId);
+          try {
+            window.localStorage?.setItem(guestKey, JSON.stringify(seen));
+          } catch {
+            // ignore storage errors
+          }
+          logGuestTrialAttempt({
+            trialId: attempt.trialId,
+            passed: attempt.passed,
+            hintsUsed: attempt.hintsUsed,
+            difficultyMode: attempt.difficultyMode,
+            isPractice: false,
+            errorType: attempt.errorType,
+            isFirstAttempt,
+            isFirstSolve,
+          }).catch(() => {});
+          return;
+        }
         logAttempt(save.id, attempt).catch((err) => {
           console.warn('Attempt log failed:', err);
           if (state.me?.mode === 'cloudflare' && (err?.status === 401 || err?.status === 403)) {

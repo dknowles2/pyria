@@ -756,6 +756,98 @@ export class PyriaD1 {
     return attemptId;
   }
 
+  async recordGuestTrialAttempt(params: {
+    trialId: string;
+    passed: boolean;
+    hintsUsed: number;
+    difficultyMode?: DifficultyMode;
+    isPractice?: boolean;
+    errorType?: string | null;
+    isFirstAttempt?: boolean;
+    isFirstSolve?: boolean;
+  }): Promise<void> {
+    if (params.isPractice) return;
+
+    const day = utcNowIso().slice(0, 10);
+    const difficultyMode: DifficultyMode = params.difficultyMode ?? 'standard';
+    const hintsUsed = Math.max(0, Math.min(Math.trunc(params.hintsUsed || 0), 1000));
+    const isFirstAttempt = Boolean(params.isFirstAttempt);
+    const isFirstSolve = Boolean(params.isFirstSolve);
+    const firstTryInc = params.passed && isFirstAttempt ? 1 : 0;
+    const uniqueAttempterInc = isFirstAttempt ? 1 : 0;
+    const uniqueSolverInc = params.passed && isFirstSolve ? 1 : 0;
+    const tier0Inc = hintsUsed <= 0 ? 1 : 0;
+    const tier1Inc = hintsUsed === 1 ? 1 : 0;
+    const tier2Inc = hintsUsed === 2 ? 1 : 0;
+    const tier3Inc = hintsUsed >= 3 ? 1 : 0;
+    const errorType = params.passed ? null : (params.errorType ?? null);
+
+    const stmts: D1PreparedStatement[] = [
+      this.db
+        .prepare(
+          `INSERT INTO guest_trial_stats_daily
+           (day, trial_id, difficulty_mode, attempts, passes, first_try_passes, unique_attempters, unique_solvers, hinted_attempts, total_hints, tier3_hints, tier0_hints, tier1_hints, tier2_hints)
+           VALUES (?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(day, trial_id, difficulty_mode) DO UPDATE SET
+             attempts = attempts + excluded.attempts,
+             passes = passes + excluded.passes,
+             first_try_passes = first_try_passes + excluded.first_try_passes,
+             unique_attempters = unique_attempters + excluded.unique_attempters,
+             unique_solvers = unique_solvers + excluded.unique_solvers,
+             hinted_attempts = hinted_attempts + excluded.hinted_attempts,
+             total_hints = total_hints + excluded.total_hints,
+             tier3_hints = tier3_hints + excluded.tier3_hints,
+             tier0_hints = tier0_hints + excluded.tier0_hints,
+             tier1_hints = tier1_hints + excluded.tier1_hints,
+             tier2_hints = tier2_hints + excluded.tier2_hints`
+        )
+        .bind(
+          day,
+          params.trialId,
+          difficultyMode,
+          params.passed ? 1 : 0,
+          firstTryInc,
+          uniqueAttempterInc,
+          uniqueSolverInc,
+          hintsUsed > 0 ? 1 : 0,
+          hintsUsed,
+          tier3Inc,
+          tier0Inc,
+          tier1Inc,
+          tier2Inc
+        ),
+    ];
+
+    if (errorType) {
+      stmts.push(
+        this.db
+          .prepare(
+            `INSERT INTO guest_trial_error_stats_daily
+             (day, trial_id, difficulty_mode, error_type, count)
+             VALUES (?, ?, ?, ?, 1)
+             ON CONFLICT(day, trial_id, difficulty_mode, error_type) DO UPDATE SET
+               count = count + excluded.count`
+          )
+          .bind(day, params.trialId, difficultyMode, errorType)
+      );
+    }
+
+    await this.db.batch(stmts);
+  }
+
+  async recordUsageEvent(eventType: string, dimension = ''): Promise<void> {
+    const day = utcNowIso().slice(0, 10);
+    await this.db
+      .prepare(
+        `INSERT INTO usage_stats_daily (day, event_type, dimension, count)
+         VALUES (?, ?, ?, 1)
+         ON CONFLICT(day, event_type, dimension) DO UPDATE SET
+           count = count + excluded.count`
+      )
+      .bind(day, eventType, dimension)
+      .run();
+  }
+
   async listAttempts(saveId: string): Promise<AttemptRecord[] | null> {
     const exists = await this.db
       .prepare('SELECT 1 AS ok FROM saves WHERE id = ?')

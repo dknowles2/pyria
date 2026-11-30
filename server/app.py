@@ -799,6 +799,10 @@ def parse_trial_metrics_filters(qs: dict[str, list[str]]) -> dict[str, Any]:
     if difficulty not in VALID_DIFFICULTY_FILTERS:
         raise SaveValidationError("difficulty must be 'all', 'explorer', 'standard', or 'challenge'")
 
+    source = (qs.get("source", ["all"])[0] or "all").strip().lower() or "all"
+    if source not in ("all", "cloud", "guest"):
+        raise SaveValidationError("source must be 'all', 'cloud', or 'guest'")
+
     days = (qs.get("days", ["30"])[0] or "30").strip().lower() or "30"
     if days not in VALID_DAYS_FILTERS:
         raise SaveValidationError("days must be '7', '30', '90', or 'all'")
@@ -836,6 +840,7 @@ def parse_trial_metrics_filters(qs: dict[str, list[str]]) -> dict[str, Any]:
         "realmId": realm_id,
         "trialType": trial_type,
         "difficulty": difficulty,
+        "source": source,
         "days": days,
         "since": since,
         "minHeroes": min_heroes,
@@ -955,6 +960,9 @@ def compute_trial_metrics_from_conn(
 ) -> dict[str, Any]:
     min_day = compute_min_day(filters, now_utc=now_utc)
     difficulty = str(filters.get("difficulty") or "all")
+    source = str(filters.get("source") or "all")
+    include_cloud = source != "guest"
+    include_guest = source != "cloud"
     include_practice = bool(filters.get("includePractice", False))
     min_heroes = int(filters.get("minHeroes") or 5)
 
@@ -971,6 +979,7 @@ def compute_trial_metrics_from_conn(
     has_error_col = "error_type" in attempt_cols
 
     rollup_by_trial: dict[str, dict[str, dict[str, int]]] = {}
+    total_cloud_attempts_all = 0
     if "trial_stats_daily" in tables:
         daily_cols = {
             r["name"]
@@ -1005,10 +1014,14 @@ def compute_trial_metrics_from_conn(
             + "GROUP BY day, trial_id ORDER BY day ASC"
         )
         for row in conn.execute(r_sql, r_params).fetchall():
+            att = int(row["attempts"] or 0)
+            total_cloud_attempts_all += att
+            if not include_cloud:
+                continue
             tid = str(row["trial_id"])
             day = str(row["day"])
             rollup_by_trial.setdefault(tid, {})[day] = {
-                "attempts": int(row["attempts"] or 0),
+                "attempts": att,
                 "passes": int(row["passes"] or 0),
                 "first_try_passes": int(row["first_try_passes"] or 0),
                 "unique_attempters": int(row["unique_attempters"] or 0),
@@ -1019,10 +1032,145 @@ def compute_trial_metrics_from_conn(
                 "parent_overrides": int(row["parent_overrides"] or 0),
             }
 
+    guest_rollup_by_trial: dict[str, dict[str, dict[str, int]]] = {}
+    guest_attempts_by_day: dict[str, int] = {}
+    total_guest_attempts_all = 0
+    if "guest_trial_stats_daily" in tables:
+        g_where: list[str] = []
+        g_params: list[Any] = []
+        if min_day:
+            g_where.append("day >= ?")
+            g_params.append(min_day)
+        if max_day:
+            g_where.append("day < ?")
+            g_params.append(max_day)
+        if difficulty != "all":
+            g_where.append("difficulty_mode = ?")
+            g_params.append(difficulty)
+        g_sql = (
+            "SELECT day, trial_id, "
+            "SUM(attempts) AS attempts, SUM(passes) AS passes, "
+            "SUM(first_try_passes) AS first_try_passes, "
+            "SUM(unique_attempters) AS unique_attempters, "
+            "SUM(unique_solvers) AS unique_solvers, "
+            "SUM(hinted_attempts) AS hinted_attempts, "
+            "SUM(total_hints) AS total_hints, SUM(tier3_hints) AS tier3_hints, "
+            "SUM(tier0_hints) AS tier0_hints, SUM(tier1_hints) AS tier1_hints, "
+            "SUM(tier2_hints) AS tier2_hints "
+            "FROM guest_trial_stats_daily "
+            + (f"WHERE {' AND '.join(g_where)} " if g_where else "")
+            + "GROUP BY day, trial_id ORDER BY day ASC"
+        )
+        for row in conn.execute(g_sql, g_params).fetchall():
+            att = int(row["attempts"] or 0)
+            day = str(row["day"])
+            total_guest_attempts_all += att
+            guest_attempts_by_day[day] = guest_attempts_by_day.get(day, 0) + att
+            if not include_guest:
+                continue
+            tid = str(row["trial_id"])
+            guest_rollup_by_trial.setdefault(tid, {})[day] = {
+                "attempts": att,
+                "passes": int(row["passes"] or 0),
+                "first_try_passes": int(row["first_try_passes"] or 0),
+                "unique_attempters": int(row["unique_attempters"] or 0),
+                "unique_solvers": int(row["unique_solvers"] or 0),
+                "hinted_attempts": int(row["hinted_attempts"] or 0),
+                "total_hints": int(row["total_hints"] or 0),
+                "tier3_hints": int(row["tier3_hints"] or 0),
+                "tier0_hints": int(row["tier0_hints"] or 0),
+                "tier1_hints": int(row["tier1_hints"] or 0),
+                "tier2_hints": int(row["tier2_hints"] or 0),
+            }
+
+    guest_errors_by_trial: dict[str, dict[str, int]] = {}
+    if include_guest and "guest_trial_error_stats_daily" in tables:
+        ge_where: list[str] = []
+        ge_params: list[Any] = []
+        if min_day:
+            ge_where.append("day >= ?")
+            ge_params.append(min_day)
+        if max_day:
+            ge_where.append("day < ?")
+            ge_params.append(max_day)
+        if difficulty != "all":
+            ge_where.append("difficulty_mode = ?")
+            ge_params.append(difficulty)
+        ge_sql = (
+            "SELECT trial_id, error_type, SUM(count) AS count "
+            "FROM guest_trial_error_stats_daily "
+            + (f"WHERE {' AND '.join(ge_where)} " if ge_where else "")
+            + "GROUP BY trial_id, error_type"
+        )
+        for row in conn.execute(ge_sql, ge_params).fetchall():
+            tid = str(row["trial_id"])
+            et = str(row["error_type"])
+            guest_errors_by_trial.setdefault(tid, {})[et] = (
+                guest_errors_by_trial.get(tid, {}).get(et, 0) + int(row["count"] or 0)
+            )
+
+    guest_heroes_created = 0
+    hero_codes_created = 0
+    guest_upgrades_to_hero_code = 0
+    onboarding_presets: dict[str, int] = {}
+    realm_entry_counts: dict[str, int] = {}
+    funnel_by_day: dict[str, dict[str, int]] = {}
+
+    def _ensure_funnel_day(d: str) -> dict[str, int]:
+        if d not in funnel_by_day:
+            funnel_by_day[d] = {
+                "guestHeroesCreated": 0,
+                "heroCodesCreated": 0,
+                "guestUpgradesToHeroCode": 0,
+                "guestTrialAttempts": 0,
+            }
+        return funnel_by_day[d]
+
+    if "usage_stats_daily" in tables:
+        u_where: list[str] = []
+        u_params: list[Any] = []
+        if min_day:
+            u_where.append("day >= ?")
+            u_params.append(min_day)
+        if max_day:
+            u_where.append("day < ?")
+            u_params.append(max_day)
+        u_sql = (
+            "SELECT day, event_type, dimension, SUM(count) AS count "
+            "FROM usage_stats_daily "
+            + (f"WHERE {' AND '.join(u_where)} " if u_where else "")
+            + "GROUP BY day, event_type, dimension ORDER BY day ASC"
+        )
+        for row in conn.execute(u_sql, u_params).fetchall():
+            cnt = int(row["count"] or 0)
+            if cnt <= 0:
+                continue
+            ev = str(row["event_type"])
+            dim = str(row["dimension"] or "")
+            day = str(row["day"])
+            if ev == "guest_hero_created":
+                guest_heroes_created += cnt
+                _ensure_funnel_day(day)["guestHeroesCreated"] += cnt
+            elif ev == "hero_code_created":
+                hero_codes_created += cnt
+                _ensure_funnel_day(day)["heroCodesCreated"] += cnt
+            elif ev == "guest_upgraded_to_hero_code":
+                guest_upgrades_to_hero_code += cnt
+                _ensure_funnel_day(day)["guestUpgradesToHeroCode"] += cnt
+            elif ev == "onboarding_preset" and dim:
+                onboarding_presets[dim] = onboarding_presets.get(dim, 0) + cnt
+            elif ev == "realm_entered" and dim:
+                realm_entry_counts[dim] = realm_entry_counts.get(dim, 0) + cnt
+
+    for day, att in guest_attempts_by_day.items():
+        if att > 0:
+            _ensure_funnel_day(day)["guestTrialAttempts"] += att
+
     raw_by_trial: dict[str, list[sqlite3.Row]] = {}
     prior_before_window: dict[tuple[str, str], bool] = {}
     truncated = False
-    if "trial_attempts" in tables:
+    raw_total_count = 0
+    if include_cloud and "trial_attempts" in tables:
         a_where: list[str] = []
         a_params: list[Any] = []
         if min_day:
@@ -1054,6 +1202,7 @@ def compute_trial_metrics_from_conn(
         if len(raw_fetched) > MAX_RAW_ATTEMPT_ROWS:
             truncated = True
             raw_fetched = raw_fetched[:MAX_RAW_ATTEMPT_ROWS]
+        raw_total_count = len(raw_fetched)
         for row in raw_fetched:
             raw_by_trial.setdefault(str(row["trial_id"]), []).append(row)
 
@@ -1073,7 +1222,9 @@ def compute_trial_metrics_from_conn(
     for meta in catalog:
         meta_by_id[meta["trialId"]] = meta
         ordered_meta.append(meta)
-    for tid in sorted(set(rollup_by_trial.keys()) | set(raw_by_trial.keys())):
+    for tid in sorted(
+        set(rollup_by_trial.keys()) | set(guest_rollup_by_trial.keys()) | set(raw_by_trial.keys())
+    ):
         if tid not in meta_by_id:
             fallback = {
                 "trialId": tid,
@@ -1112,6 +1263,8 @@ def compute_trial_metrics_from_conn(
         tid = meta["trialId"]
         raw_rows = raw_by_trial.get(tid) or []
         rollup_days = rollup_by_trial.get(tid) or {}
+        guest_days = guest_rollup_by_trial.get(tid) or {}
+        guest_errors = guest_errors_by_trial.get(tid) or {}
 
         raw_np_by_day: dict[str, dict[str, int]] = {}
         raw_pr_by_day: dict[str, dict[str, int]] = {}
@@ -1123,7 +1276,7 @@ def compute_trial_metrics_from_conn(
         hero_solved_counts: dict[str, int] = {}
 
         hint_breakdown = {"tier0": 0, "tier1": 0, "tier2": 0, "tier3": 0}
-        error_counts: dict[str, int] = {}
+        error_counts: dict[str, int] = dict(guest_errors)
         raw_np_count = 0
 
         for r in raw_rows:
@@ -1178,7 +1331,10 @@ def compute_trial_metrics_from_conn(
                             hero_solved_counts[save_id] = next_cnt
 
         all_days = sorted(
-            set(rollup_days.keys()) | set(raw_np_by_day.keys()) | set(raw_pr_by_day.keys())
+            set(rollup_days.keys())
+            | set(guest_days.keys())
+            | set(raw_np_by_day.keys())
+            | set(raw_pr_by_day.keys())
         )
         merged_np_attempts = 0
         merged_np_passes = 0
@@ -1189,6 +1345,14 @@ def compute_trial_metrics_from_conn(
         rollup_unique_solvers_total = 0
         parent_overrides = 0
 
+        guest_attempts = 0
+        guest_passes = 0
+        guest_hinted = 0
+        guest_tier3 = 0
+        guest_first_try_total = 0
+        guest_unique_attempters_total = 0
+        guest_unique_solvers_total = 0
+
         practice_attempts = 0
         practice_passes = 0
         practice_hinted = 0
@@ -1198,6 +1362,7 @@ def compute_trial_metrics_from_conn(
 
         for day in all_days:
             r_day = rollup_days.get(day)
+            g_day = guest_days.get(day)
             np_day = raw_np_by_day.get(day)
             pr_day = raw_pr_by_day.get(day)
 
@@ -1232,6 +1397,21 @@ def compute_trial_metrics_from_conn(
                 rollup_unique_solvers_total += r_day["unique_solvers"]
                 parent_overrides += r_day["parent_overrides"]
 
+            day_guest_attempts = g_day["attempts"] if g_day else 0
+            day_guest_passes = g_day["passes"] if g_day else 0
+            if g_day:
+                guest_attempts += g_day["attempts"]
+                guest_passes += g_day["passes"]
+                guest_hinted += g_day["hinted_attempts"]
+                guest_tier3 += g_day["tier3_hints"]
+                guest_first_try_total += g_day["first_try_passes"]
+                guest_unique_attempters_total += g_day["unique_attempters"]
+                guest_unique_solvers_total += g_day["unique_solvers"]
+                hint_breakdown["tier0"] += g_day["tier0_hints"]
+                hint_breakdown["tier1"] += g_day["tier1_hints"]
+                hint_breakdown["tier2"] += g_day["tier2_hints"]
+                hint_breakdown["tier3"] += g_day["tier3_hints"]
+
             day_pr_attempts = pr_day["attempts"] if pr_day else 0
             day_pr_passes = pr_day["passes"] if pr_day else 0
             practice_attempts += day_pr_attempts
@@ -1239,33 +1419,45 @@ def compute_trial_metrics_from_conn(
             practice_hinted += pr_day["hinted_attempts"] if pr_day else 0
             practice_tier3 += pr_day["tier3_hints"] if pr_day else 0
 
-            day_tot_attempts = day_np_attempts + day_pr_attempts
-            day_tot_passes = day_np_passes + day_pr_passes
+            day_tot_attempts = day_np_attempts + day_pr_attempts + day_guest_attempts
+            day_tot_passes = day_np_passes + day_pr_passes + day_guest_passes
             if day_tot_attempts > 0 or day_tot_passes > 0:
                 daily_trend.append(
                     {"day": day, "attempts": day_tot_attempts, "passes": day_tot_passes}
                 )
 
-        attempts = merged_np_attempts + practice_attempts
-        passes = merged_np_passes + practice_passes
-        hinted_attempts = min(attempts, merged_np_hinted + practice_hinted)
-        tier3_hints = merged_np_tier3 + practice_tier3
+        attempts = merged_np_attempts + practice_attempts + guest_attempts
+        passes = merged_np_passes + practice_passes + guest_passes
+        hinted_attempts = min(attempts, merged_np_hinted + practice_hinted + guest_hinted)
+        tier3_hints = merged_np_tier3 + practice_tier3 + guest_tier3
 
         rollup_authoritative = all_raw_days_covered_by_rollup
-        unique_solvers = (
+        cloud_unique_solvers = (
             rollup_unique_solvers_total
             if rollup_authoritative
             else max(len(hero_solved), rollup_unique_solvers_total)
         )
-        first_try_passes = min(
-            unique_solvers,
+        cloud_first_try_passes = min(
+            cloud_unique_solvers,
             rollup_first_try_total
             if rollup_authoritative
             else max(len(hero_first_passed), rollup_first_try_total),
         )
-        unique_heroes = max(
-            len(hero_saves), rollup_unique_attempters_total, unique_solvers
+        cloud_unique_heroes = max(
+            len(hero_saves), rollup_unique_attempters_total, cloud_unique_solvers
         )
+        if cloud_unique_heroes == 0 and (merged_np_attempts + practice_attempts) > 0:
+            cloud_unique_heroes = 1
+
+        guest_unique_solvers = guest_unique_solvers_total
+        guest_first_try_passes = min(guest_unique_solvers, guest_first_try_total)
+        guest_unique_heroes = max(guest_unique_attempters_total, guest_unique_solvers)
+        if guest_unique_heroes == 0 and guest_attempts > 0:
+            guest_unique_heroes = 1
+
+        unique_solvers = cloud_unique_solvers + guest_unique_solvers
+        first_try_passes = cloud_first_try_passes + guest_first_try_passes
+        unique_heroes = cloud_unique_heroes + guest_unique_heroes
         if unique_heroes == 0 and attempts > 0:
             unique_heroes = 1
 
@@ -1365,6 +1557,22 @@ def compute_trial_metrics_from_conn(
     all_medians.sort()
     overall_median = compute_percentile(all_medians, 0.5)
 
+    usage_summary = {
+        "guestHeroesCreated": guest_heroes_created,
+        "heroCodesCreated": hero_codes_created,
+        "guestUpgradesToHeroCode": guest_upgrades_to_hero_code,
+        "guestTrialAttempts": total_guest_attempts_all,
+        "cloudTrialAttempts": max(total_cloud_attempts_all, raw_total_count),
+        "onboardingPresets": onboarding_presets,
+        "realmEntries": [
+            {"realmId": k, "count": v}
+            for k, v in sorted(realm_entry_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:20]
+        ],
+        "dailyFunnel": [
+            {"day": d, **funnel_by_day[d]} for d in sorted(funnel_by_day.keys())
+        ],
+    }
+
     return {
         "filters": filters,
         "summary": {
@@ -1378,6 +1586,7 @@ def compute_trial_metrics_from_conn(
             "totalOverrides": total_overrides,
             "truncated": truncated,
         },
+        "usage": usage_summary,
         "trials": trial_rows,
     }
 
@@ -1505,6 +1714,41 @@ class PyriaDatabase:
                     PRIMARY KEY (day, trial_id, difficulty_mode)
                 );
 
+                CREATE TABLE IF NOT EXISTS guest_trial_stats_daily (
+                    day TEXT NOT NULL,
+                    trial_id TEXT NOT NULL,
+                    difficulty_mode TEXT NOT NULL,
+                    attempts INTEGER NOT NULL DEFAULT 0,
+                    passes INTEGER NOT NULL DEFAULT 0,
+                    first_try_passes INTEGER NOT NULL DEFAULT 0,
+                    unique_attempters INTEGER NOT NULL DEFAULT 0,
+                    unique_solvers INTEGER NOT NULL DEFAULT 0,
+                    hinted_attempts INTEGER NOT NULL DEFAULT 0,
+                    total_hints INTEGER NOT NULL DEFAULT 0,
+                    tier3_hints INTEGER NOT NULL DEFAULT 0,
+                    tier0_hints INTEGER NOT NULL DEFAULT 0,
+                    tier1_hints INTEGER NOT NULL DEFAULT 0,
+                    tier2_hints INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY (day, trial_id, difficulty_mode)
+                );
+
+                CREATE TABLE IF NOT EXISTS guest_trial_error_stats_daily (
+                    day TEXT NOT NULL,
+                    trial_id TEXT NOT NULL,
+                    difficulty_mode TEXT NOT NULL,
+                    error_type TEXT NOT NULL,
+                    count INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY (day, trial_id, difficulty_mode, error_type)
+                );
+
+                CREATE TABLE IF NOT EXISTS usage_stats_daily (
+                    day TEXT NOT NULL,
+                    event_type TEXT NOT NULL,
+                    dimension TEXT NOT NULL DEFAULT '',
+                    count INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY (day, event_type, dimension)
+                );
+
                 CREATE TABLE IF NOT EXISTS activity_events (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     save_id TEXT NOT NULL,
@@ -1525,6 +1769,12 @@ class PyriaDatabase:
                     ON trial_attempts(trial_id, created_at DESC);
                 CREATE INDEX IF NOT EXISTS idx_trial_stats_daily_trial
                     ON trial_stats_daily(trial_id, day DESC);
+                CREATE INDEX IF NOT EXISTS idx_guest_trial_stats_daily_trial
+                    ON guest_trial_stats_daily(trial_id, day DESC);
+                CREATE INDEX IF NOT EXISTS idx_guest_trial_error_stats_daily_trial
+                    ON guest_trial_error_stats_daily(trial_id, day DESC);
+                CREATE INDEX IF NOT EXISTS idx_usage_stats_daily_event
+                    ON usage_stats_daily(event_type, day DESC);
                 CREATE INDEX IF NOT EXISTS idx_activity_events_id
                     ON activity_events(id DESC);
                 CREATE INDEX IF NOT EXISTS idx_activity_events_save_id
@@ -2104,6 +2354,87 @@ class PyriaDatabase:
                 created_at=now,
             )
             return attempt_id
+
+    def record_guest_trial_attempt(
+        self,
+        *,
+        trial_id: str,
+        passed: bool,
+        hints_used: int = 0,
+        difficulty_mode: str = "standard",
+        is_practice: bool = False,
+        error_type: str | None = None,
+        is_first_attempt: bool = False,
+        is_first_solve: bool = False,
+    ) -> None:
+        if is_practice:
+            return
+        day = utc_now_iso()[:10]
+        eff_diff = difficulty_mode if difficulty_mode in VALID_DIFFICULTY_MODES else "standard"
+        hints = max(0, min(int(hints_used or 0), 1000))
+        first_try_inc = 1 if (passed and is_first_attempt) else 0
+        unique_attempter_inc = 1 if is_first_attempt else 0
+        unique_solver_inc = 1 if (passed and is_first_solve) else 0
+        tier0_inc = 1 if hints <= 0 else 0
+        tier1_inc = 1 if hints == 1 else 0
+        tier2_inc = 1 if hints == 2 else 0
+        tier3_inc = 1 if hints >= 3 else 0
+        eff_error = None if passed else error_type
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                "INSERT INTO guest_trial_stats_daily "
+                "(day, trial_id, difficulty_mode, attempts, passes, first_try_passes, "
+                "unique_attempters, unique_solvers, hinted_attempts, total_hints, "
+                "tier3_hints, tier0_hints, tier1_hints, tier2_hints) "
+                "VALUES (?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+                "ON CONFLICT(day, trial_id, difficulty_mode) DO UPDATE SET "
+                "attempts = attempts + excluded.attempts, "
+                "passes = passes + excluded.passes, "
+                "first_try_passes = first_try_passes + excluded.first_try_passes, "
+                "unique_attempters = unique_attempters + excluded.unique_attempters, "
+                "unique_solvers = unique_solvers + excluded.unique_solvers, "
+                "hinted_attempts = hinted_attempts + excluded.hinted_attempts, "
+                "total_hints = total_hints + excluded.total_hints, "
+                "tier3_hints = tier3_hints + excluded.tier3_hints, "
+                "tier0_hints = tier0_hints + excluded.tier0_hints, "
+                "tier1_hints = tier1_hints + excluded.tier1_hints, "
+                "tier2_hints = tier2_hints + excluded.tier2_hints",
+                (
+                    day,
+                    trial_id,
+                    eff_diff,
+                    1 if passed else 0,
+                    first_try_inc,
+                    unique_attempter_inc,
+                    unique_solver_inc,
+                    1 if hints > 0 else 0,
+                    hints,
+                    tier3_inc,
+                    tier0_inc,
+                    tier1_inc,
+                    tier2_inc,
+                ),
+            )
+            if eff_error:
+                conn.execute(
+                    "INSERT INTO guest_trial_error_stats_daily "
+                    "(day, trial_id, difficulty_mode, error_type, count) "
+                    "VALUES (?, ?, ?, ?, 1) "
+                    "ON CONFLICT(day, trial_id, difficulty_mode, error_type) DO UPDATE SET "
+                    "count = count + excluded.count",
+                    (day, trial_id, eff_diff, eff_error),
+                )
+
+    def record_usage_event(self, event_type: str, dimension: str = "") -> None:
+        day = utc_now_iso()[:10]
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                "INSERT INTO usage_stats_daily (day, event_type, dimension, count) "
+                "VALUES (?, ?, ?, 1) "
+                "ON CONFLICT(day, event_type, dimension) DO UPDATE SET "
+                "count = count + excluded.count",
+                (day, event_type, dimension),
+            )
 
     def list_attempts(self, save_id: str) -> list[dict[str, Any]] | None:
         with self._lock, self._connect() as conn:
@@ -3094,6 +3425,90 @@ class PyriaRequestHandler(BaseHTTPRequestHandler):
                 )
                 return
             self._send_json(HTTPStatus.OK, {"ok": True, "save": updated})
+            return
+
+        if path == "/api/telemetry/trial-attempt":
+            body, err, err_status = self._read_json_body(max_bytes=4096)
+            if err is not None or body is None:
+                self._send_json(err_status, {"error": err})
+                return
+            allowed_keys = {
+                "trialId",
+                "passed",
+                "hintsUsed",
+                "difficultyMode",
+                "isPractice",
+                "errorType",
+                "isFirstAttempt",
+                "isFirstSolve",
+            }
+            for k in body:
+                if k not in allowed_keys:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": f"Disallowed telemetry field: {k}"})
+                    return
+            trial_id = str(body.get("trialId") or "").strip()
+            if not trial_id or len(trial_id) > 128 or _has_control_chars(trial_id):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid trialId"})
+                return
+            passed = bool(body.get("passed"))
+            try:
+                hints_used = int(body.get("hintsUsed") or 0)
+            except (TypeError, ValueError):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid hintsUsed"})
+                return
+            diff = str(body.get("difficultyMode") or "standard").strip().lower()
+            if diff not in VALID_DIFFICULTY_MODES:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid difficultyMode"})
+                return
+            raw_err = body.get("errorType")
+            err_type = None
+            if not passed and isinstance(raw_err, str):
+                cleaned_err = re.sub(r"[^A-Za-z0-9_.:-]+", "_", raw_err.strip()).strip("_")[:64]
+                err_type = cleaned_err or None
+            self.server.db.record_guest_trial_attempt(
+                trial_id=trial_id,
+                passed=passed,
+                hints_used=max(0, min(hints_used, 1000)),
+                difficulty_mode=diff,
+                is_practice=bool(body.get("isPractice")),
+                error_type=err_type,
+                is_first_attempt=bool(body.get("isFirstAttempt")),
+                is_first_solve=bool(body.get("isFirstSolve")),
+            )
+            self._send_json(HTTPStatus.ACCEPTED, {"ok": True})
+            return
+
+        if path == "/api/telemetry/event":
+            body, err, err_status = self._read_json_body(max_bytes=4096)
+            if err is not None or body is None:
+                self._send_json(err_status, {"error": err})
+                return
+            for k in body:
+                if k not in ("eventType", "dimension"):
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": f"Disallowed telemetry field: {k}"})
+                    return
+            ev_type = str(body.get("eventType") or "").strip()
+            if ev_type not in (
+                "guest_hero_created",
+                "hero_code_created",
+                "guest_upgraded_to_hero_code",
+                "onboarding_preset",
+                "realm_entered",
+            ):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid or unsupported eventType"})
+                return
+            raw_dim = body.get("dimension")
+            dim = ""
+            if raw_dim is not None:
+                if not isinstance(raw_dim, str):
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "dimension must be a string"})
+                    return
+                dim = raw_dim.strip()
+                if not re.match(r"^[A-Za-z0-9_.:-]{0,64}$", dim):
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid dimension"})
+                    return
+            self.server.db.record_usage_event(ev_type, dim)
+            self._send_json(HTTPStatus.ACCEPTED, {"ok": True})
             return
 
         if path == "/api/saves":

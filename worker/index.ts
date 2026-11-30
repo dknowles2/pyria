@@ -35,16 +35,21 @@ import type { AuthContext, Env, SavePreferences } from './types';
 import {
   MAX_ATTEMPT_BODY_BYTES,
   MAX_SAVE_BODY_BYTES,
+  MAX_TELEMETRY_BODY_BYTES,
   QuotaError,
   ValidationError,
   normalizeEmail,
   readJsonBody,
   validateAttemptPayload,
+  validateGuestTrialAttemptPayload,
   validatePreferences,
+  validateUsageEventPayload,
 } from './validation';
 
 const DEFAULT_SAVES_RATE_LIMIT = 20;
 const DEFAULT_SAVES_RATE_WINDOW_SEC = 600;
+const DEFAULT_TELEMETRY_RATE_LIMIT = 240;
+const DEFAULT_TELEMETRY_RATE_WINDOW_SEC = 600;
 const MUTATING_METHODS = new Set(['POST', 'PUT', 'DELETE', 'PATCH']);
 
 let cachedSandboxCsp: string | null = null;
@@ -133,6 +138,79 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
       },
       403
     );
+  }
+
+  // Anonymous, aggregate-only Guest Mode telemetry (same-origin + rate-limited, no PII/code)
+  if (method === 'POST' && pathname === '/api/telemetry/trial-attempt') {
+    const ip = getClientIp(request);
+    const rl = await checkRateLimit(
+      env.DB,
+      `telemetry:${ip}`,
+      DEFAULT_TELEMETRY_RATE_LIMIT,
+      DEFAULT_TELEMETRY_RATE_WINDOW_SEC
+    );
+    if (!rl.allowed) {
+      return rateLimitExceededResponse(rl.retryAfterSeconds);
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      body = await readJsonBody(request, MAX_TELEMETRY_BODY_BYTES);
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid request body' }, 400);
+    }
+
+    let payload: ReturnType<typeof validateGuestTrialAttemptPayload>;
+    try {
+      payload = validateGuestTrialAttemptPayload(body);
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid telemetry payload' }, 400);
+    }
+
+    await db.recordGuestTrialAttempt(payload);
+    return jsonResponse({ ok: true }, 202);
+  }
+
+  if (method === 'POST' && pathname === '/api/telemetry/event') {
+    const ip = getClientIp(request);
+    const rl = await checkRateLimit(
+      env.DB,
+      `telemetry:${ip}`,
+      DEFAULT_TELEMETRY_RATE_LIMIT,
+      DEFAULT_TELEMETRY_RATE_WINDOW_SEC
+    );
+    if (!rl.allowed) {
+      return rateLimitExceededResponse(rl.retryAfterSeconds);
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      body = await readJsonBody(request, MAX_TELEMETRY_BODY_BYTES);
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid request body' }, 400);
+    }
+
+    let payload: ReturnType<typeof validateUsageEventPayload>;
+    try {
+      payload = validateUsageEventPayload(body);
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid telemetry event payload' }, 400);
+    }
+
+    await db.recordUsageEvent(payload.eventType, payload.dimension);
+    return jsonResponse({ ok: true }, 202);
   }
 
   // Auth endpoints that don't require pre-resolved session

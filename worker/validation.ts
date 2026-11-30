@@ -1,10 +1,19 @@
-import type { DifficultyMode, SavePreferences } from './types';
+import type { DifficultyMode, SavePreferences, UsageEventType } from './types';
 
 export const MAX_JSON_BODY_BYTES = 512 * 1024;
 export const MAX_SAVE_BODY_BYTES = 128 * 1024;
 export const MAX_SAVE_STATE_BYTES = 128 * 1024;
 export const MAX_ATTEMPT_BODY_BYTES = 64 * 1024;
 export const MAX_ATTEMPT_CODE_BYTES = 32 * 1024;
+export const MAX_TELEMETRY_BODY_BYTES = 4 * 1024;
+
+export const ALLOWED_USAGE_EVENTS = new Set<UsageEventType>([
+  'guest_hero_created',
+  'hero_code_created',
+  'guest_upgraded_to_hero_code',
+  'onboarding_preset',
+  'realm_entered',
+]);
 
 export const HERO_NAME_MIN_LEN = 2;
 export const HERO_NAME_MAX_LEN = 24;
@@ -557,6 +566,102 @@ export function validateAttemptPayload(body: Record<string, unknown>): {
     isPractice,
     errorType,
     durationMs,
+  };
+}
+
+const ALLOWED_GUEST_ATTEMPT_KEYS = new Set([
+  'trialId',
+  'passed',
+  'hintsUsed',
+  'difficultyMode',
+  'isPractice',
+  'errorType',
+  'isFirstAttempt',
+  'isFirstSolve',
+]);
+
+const DIMENSION_RE = /^[A-Za-z0-9_.:-]{0,64}$/;
+
+export function validateGuestTrialAttemptPayload(body: Record<string, unknown>): {
+  trialId: string;
+  passed: boolean;
+  hintsUsed: number;
+  difficultyMode: DifficultyMode;
+  isPractice: boolean;
+  errorType: string | null;
+  isFirstAttempt: boolean;
+  isFirstSolve: boolean;
+} {
+  for (const key of Object.keys(body)) {
+    if (!ALLOWED_GUEST_ATTEMPT_KEYS.has(key)) {
+      throw new ValidationError(`Disallowed telemetry field: ${key}`);
+    }
+  }
+
+  const base = validateAttemptPayload({
+    trialId: body.trialId,
+    passed: body.passed,
+    hintsUsed: body.hintsUsed,
+    code: '',
+    difficultyMode: body.difficultyMode,
+    isPractice: body.isPractice,
+    errorType: body.errorType,
+  });
+
+  if (
+    body.isFirstAttempt !== undefined &&
+    body.isFirstAttempt !== null &&
+    typeof body.isFirstAttempt !== 'boolean'
+  ) {
+    throw new ValidationError('isFirstAttempt must be a boolean');
+  }
+  if (
+    body.isFirstSolve !== undefined &&
+    body.isFirstSolve !== null &&
+    typeof body.isFirstSolve !== 'boolean'
+  ) {
+    throw new ValidationError('isFirstSolve must be a boolean');
+  }
+
+  return {
+    trialId: base.trialId,
+    passed: base.passed,
+    hintsUsed: base.hintsUsed,
+    difficultyMode: base.difficultyMode,
+    isPractice: base.isPractice,
+    errorType: base.errorType,
+    isFirstAttempt: Boolean(body.isFirstAttempt),
+    isFirstSolve: Boolean(body.isFirstSolve),
+  };
+}
+
+export function validateUsageEventPayload(body: Record<string, unknown>): {
+  eventType: UsageEventType;
+  dimension: string;
+} {
+  for (const key of Object.keys(body)) {
+    if (key !== 'eventType' && key !== 'dimension') {
+      throw new ValidationError(`Disallowed telemetry field: ${key}`);
+    }
+  }
+  const rawType = typeof body.eventType === 'string' ? body.eventType.trim() : '';
+  if (!ALLOWED_USAGE_EVENTS.has(rawType as UsageEventType)) {
+    throw new ValidationError('Invalid or unsupported eventType');
+  }
+  let dimension = '';
+  if (body.dimension !== undefined && body.dimension !== null) {
+    if (typeof body.dimension !== 'string') {
+      throw new ValidationError('dimension must be a string');
+    }
+    const cleaned = body.dimension.trim();
+    if (!DIMENSION_RE.test(cleaned)) {
+      throw new ValidationError('dimension must be 0-64 safe identifier characters');
+    }
+    dimension = cleaned;
+  }
+  return {
+    eventType: rawType as UsageEventType,
+    dimension,
   };
 }
 

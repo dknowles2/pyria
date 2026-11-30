@@ -45,6 +45,7 @@ const state = {
     realmId: '',
     trialType: '',
     difficulty: 'all',
+    source: 'all',
     days: '30',
     since: '',
     flag: 'all',
@@ -2225,6 +2226,7 @@ function getCalibrationEndpoint(format = 'json') {
   if (f.realmId) params.set('realmId', f.realmId);
   if (f.trialType) params.set('trialType', f.trialType);
   if (f.difficulty) params.set('difficulty', f.difficulty);
+  if (f.source && f.source !== 'all') params.set('source', f.source);
   if (f.days) params.set('days', f.days);
   if (f.since && /^\d{4}-\d{2}-\d{2}$/.test(f.since)) params.set('since', f.since);
   params.set('includePractice', f.includePractice ? '1' : '0');
@@ -2318,6 +2320,17 @@ function renderCalibrationKpis() {
   setText('#cal-kpi-possible-bug', String(Number(s.flaggedPossibleBug) || 0));
   setText('#cal-kpi-median', formatCalNum(s.overallMedianAttempts, 1));
   setText('#cal-kpi-overrides', String(Number(s.totalOverrides) || 0));
+
+  const u = state.calData?.usage || {};
+  setText('#cal-usage-guest-heroes', String(Number(u.guestHeroesCreated) || 0));
+  setText('#cal-usage-guest-attempts', String(Number(u.guestTrialAttempts) || 0));
+  setText('#cal-usage-cloud-attempts', String(Number(u.cloudTrialAttempts) || 0));
+  setText('#cal-usage-upgrades', String(Number(u.guestUpgradesToHeroCode) || 0));
+  const presetEntries = Object.entries(u.onboardingPresets || {}).sort((a, b) => Number(b[1]) - Number(a[1]));
+  setText(
+    '#cal-usage-top-preset',
+    presetEntries.length > 0 ? `${presetEntries[0][0]} (${presetEntries[0][1]})` : '—'
+  );
 }
 
 function getFilteredSortedCalibrationTrials() {
@@ -2784,6 +2797,10 @@ function wireCalibrationEvents() {
   });
   $('#cal-filter-difficulty')?.addEventListener('change', (e) => {
     state.calFilters.difficulty = e.target.value || 'all';
+    onServerFilterChange();
+  });
+  $('#cal-filter-source')?.addEventListener('change', (e) => {
+    state.calFilters.source = e.target.value || 'all';
     onServerFilterChange();
   });
   $('#cal-filter-days')?.addEventListener('change', (e) => {

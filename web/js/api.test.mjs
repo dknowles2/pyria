@@ -20,6 +20,8 @@ import {
   listGuestSaves,
   listSaves,
   logAttempt,
+  logGuestTrialAttempt,
+  logUsageEvent,
   logoutSession,
   normalizeMe,
   normalizeSave,
@@ -324,6 +326,34 @@ test('remote API helpers send expected requests, normalize responses, and surfac
     const logged = await logAttempt('s2', { trialId: 't1', passed: true, hintsUsed: 2, code: 'print(1)' });
     assert.equal(logged.attemptId, 7);
     assert.equal(calls.at(-1).url, '/api/saves/s2/attempts');
+
+    // 5b. Anonymous guest trial telemetry & usage funnel events
+    nextResponse = () => jsonRes({ ok: true }, 202);
+    const gLogged = await logGuestTrialAttempt({
+      trialId: 't1',
+      passed: false,
+      hintsUsed: 1,
+      difficultyMode: 'explorer',
+      isPractice: false,
+      errorType: 'Syntax Error!',
+      isFirstAttempt: true,
+      isFirstSolve: false,
+    });
+    assert.equal(gLogged.ok, true);
+    assert.equal(calls.at(-1).url, '/api/telemetry/trial-attempt');
+    const gBody = JSON.parse(calls.at(-1).opts.body);
+    assert.equal('code' in gBody, false);
+    assert.equal('saveId' in gBody, false);
+    assert.equal(gBody.errorType, 'Syntax_Error');
+    assert.equal(gBody.isFirstAttempt, true);
+
+    nextResponse = () => jsonRes({ ok: true }, 202);
+    await logUsageEvent('onboarding_preset', 'brand_new');
+    assert.equal(calls.at(-1).url, '/api/telemetry/event');
+    assert.deepEqual(JSON.parse(calls.at(-1).opts.body), {
+      eventType: 'onboarding_preset',
+      dimension: 'brand_new',
+    });
 
     // 6. Hero Codes (with and without state) & Logout
     nextResponse = () => jsonRes({ save: { id: 's3', heroName: 'Pip' }, heroCode: 'AMBER-FOX-123456' }, 201);
