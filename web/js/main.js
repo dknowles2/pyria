@@ -55,6 +55,7 @@ import {
   isBossLockedBySkillRunes,
   isSkillRuneUnlocked,
 } from './skillRunes.js?v=20261128a';
+import { isBackwardPortal, resolvePortalArrivalSpawn } from './portalSpawn.js?v=20261130c';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -2290,9 +2291,10 @@ async function handleEntityInteractInner(entity) {
 
     const currentRealm = state.activeRealm;
     const isVictoryPortal = entity.refId === 'victory-64bit';
+    const goingBack = isBackwardPortal(entity);
     const isForwardPortal =
       isVictoryPortal ||
-      (!String(entity.id || '').startsWith('portal-back-') && Boolean(entity.requiredTrialId));
+      (!goingBack && Boolean(entity.requiredTrialId));
 
     if (isForwardPortal && currentRealm?.dragon?.id && !rescued.has(currentRealm.dragon.id)) {
       audio.playError();
@@ -2320,9 +2322,12 @@ async function handleEntityInteractInner(entity) {
         mapData = await fetchMap(targetRealmId);
         state.mapsCache.set(targetRealmId, mapData);
       }
+      const spawnOverride = goingBack
+        ? resolvePortalArrivalSpawn(mapData, currentRealm?.id)
+        : null;
       audio.playPortal();
       const prevEraId = state.activeSave?.eraId;
-      await loadRealm(targetRealmId);
+      await loadRealm(targetRealmId, spawnOverride);
       await persistSave();
       const newEraId = state.activeSave?.eraId;
       if (prevEraId && newEraId && prevEraId !== newEraId) {
