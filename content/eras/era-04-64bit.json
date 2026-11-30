@@ -22,7 +22,7 @@
         34
       ],
       "storyIntro": "Pyria leaps into 3D! Green hills stretch toward a faraway castle. Use Python classes to build and control 3D objects in Polygon Valley.",
-      "storyOutro": "Polywing glides across the valley and opens the workshop doors to the Mesh Workshop.",
+      "storyOutro": "Polywing glides across the valley and opens the heavy doors to the Mesh Workshop.",
       "primaryConcepts": [
         "classes_intro",
         "world_scripting_3d"
@@ -237,7 +237,7 @@
           "referenceSolution": "class Gem3D:\n    def __init__(self, x, y, z, value):\n        self.x = x\n        self.y = y\n        self.z = z\n        self.value = value\n    def coords(self):\n        return (self.x, self.y, self.z)\n\nprint(Gem3D(2, 4, 6, 10).coords())\n",
           "testCode": "_g = Gem3D(2, 4, 6, 10)\nassert _g.coords() == (2, 4, 6) and _g.value == 10, f'Check saved values and coords(): got coords={_g.coords()!r}, value={getattr(_g, \"value\", None)!r}'\nassert Gem3D(4, 5, 6, 99).coords() == (4, 5, 6), 'coords() should return (self.x, self.y, self.z)'\nassert OUTPUT.strip() == '(2, 4, 6)', f\"Expected '(2, 4, 6)', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip stacks four glowing crystals: 'Save each of the four inputs onto `self` on its own line inside `__init__`, then give `Gem3D` a `coords` action that returns the three position values in parentheses.'",
+            "tier1_nudge": "Pip holds up a valley crystal: 'The setup line saves each input onto the gem one by one, and the action packs only the three position values together in parentheses.'",
             "tier2_pattern": "class Gem3D:\n    def __init__(self, x, y, z, value):\n        self.x = <x_val>\n        self.y = <y_val>\n        self.z = <z_val>\n        self.value = <val>\n    def coords(self):\n        return (<x_attr>, <y_attr>, <z_attr>)",
             "tier3_walkthrough": "Write:\nclass Gem3D:\n    def __init__(self, x, y, z, value):\n        self.x = x\n        self.y = y\n        self.z = z\n        self.value = value\n    def coords(self):\n        return (self.x, self.y, self.z)\n\nprint(Gem3D(2, 4, 6, 10).coords())"
           },
@@ -269,7 +269,7 @@
           "referenceSolution": "class Flyer:\n    def __init__(self):\n        self.alt = 0\n    def flap(self, lift):\n        self.alt += lift\n\nf = Flyer()\nf.flap(10)\nf.flap(15)\nif f.alt >= 25:\n    print(\"POLYWING FREE!\")\n",
           "testCode": "assert f.alt == 25, f\"Expected f.alt == 25, got {f.alt!r}\"\n_f2 = Flyer()\n_f2.flap(7)\nassert _f2.alt == 7, f\"Expected Flyer().flap(7) to set alt == 7, got {_f2.alt!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'POLYWING FREE!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip flaps beside the cliff: 'Start the flyer on the ground inside `__init__`, then write a `flap` action that adds the incoming lift onto `self.alt` with `+=` before checking whether it cleared the wall.'",
+            "tier1_nudge": "Pip flaps beside the cliff: 'Start the flyer on the ground in the setup line, let each wing flap add onto its height, and check whether it cleared the wall.'",
             "tier2_pattern": "class Flyer:\n    def __init__(self):\n        self.alt = <start>\n    def flap(self, lift):\n        self.alt += <amount>\n\nf = Flyer()\nf.flap(<first>)\nf.flap(<second>)\nif f.alt >= <goal>:\n    print(<message>)",
             "tier3_walkthrough": "Write:\nclass Flyer:\n    def __init__(self):\n        self.alt = 0\n    def flap(self, lift):\n        self.alt += lift\n\nf = Flyer()\nf.flap(10)\nf.flap(15)\nif f.alt >= 25:\n    print(\"POLYWING FREE!\")"
           },
@@ -354,7 +354,7 @@
           "referenceSolution": "class Crystal:\n    def __init__(self, shine):\n        self.shine = shine\n\nstart_shine = 4\nc = Crystal(start_shine)\nprint(c.shine)\n",
           "testCode": "assert isinstance(c, Crystal), 'Build `c` from the Crystal blueprint.'\nassert c.shine == 4, f'Expected c.shine to be 4, got {c.shine!r}'\nassert Crystal(9).shine == 9, 'Crystal should save whatever shine number it is given.'\nassert OUTPUT.strip() == '4', f\"Expected '4', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip taps the crystal: 'Inside `__init__`, save the incoming shine onto `self`, then build one crystal from the blueprint and read its value with a dot.'",
+            "tier1_nudge": "Pip taps the crystal: 'Save the incoming value onto the crystal in the setup line, then build one from the blueprint and read it back with a dot.'",
             "tier2_pattern": "class Crystal:\n    def __init__(self, <input_name>):\n        self.<saved_name> = <input_name>\n\nc = Crystal(<starting_value>)\nprint(c.<saved_name>)",
             "tier3_walkthrough": "Write:\nclass Crystal:\n    def __init__(self, shine):\n        self.shine = shine\n\nc = Crystal(start_shine)\nprint(c.shine)"
           },
@@ -435,7 +435,7 @@
           "referenceSolution": "class Star:\n    def __init__(self, name, x, y, z):\n        self.name = name\n        self.x = x\n        self.y = y\n        self.z = z\n    def label(self):\n        return (self.name, self.z)\n\nstar_name = \"Vega\"\nheight = 30\ns = Star(star_name, 3, 5, height)\nprint(s.label())\n",
           "testCode": "assert s.x == 3 and s.y == 5 and s.z == 30, \"Star should save x, y and z on self\"\nassert s.label() == (\"Vega\", 30), f\"Expected s.label() to be ('Vega', 30), got {s.label()!r}\"\nassert Star(\"Sol\", 0, 0, 1).label() == (\"Sol\", 1), \"label() should return (self.name, self.z)\"\n_exp_out = \"('Vega', 30)\"\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip sketches a star chart: 'Save all four inputs onto `self` one line at a time in `__init__`, then make `label` return the star's name and height together inside parentheses.'",
+            "tier1_nudge": "Pip sketches a star chart: 'Save every input onto the star one line at a time, then let the action pack only its name and height together in parentheses.'",
             "tier2_pattern": "class Star:\n    def __init__(self, name, x, y, z):\n        self.name = <name_in>\n        self.x = <x_in>\n        self.y = <y_in>\n        self.z = <z_in>\n    def label(self):\n        return (<name_attr>, <height_attr>)",
             "tier3_walkthrough": "Write:\nclass Star:\n    def __init__(self, name, x, y, z):\n        self.name = name\n        self.x = x\n        self.y = y\n        self.z = z\n    def label(self):\n        return (self.name, self.z)\n\ns = Star(star_name, 3, 5, height)\nprint(s.label())"
           },
@@ -1181,7 +1181,7 @@
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Pip rubs his tiny claws together: 'Brrr, it is chilly in here! Let's fire up Facet's kiln and break that lock!'"
+            "text": "Brrr, my claws are freezing in here! Let's fire up Facet's kiln and break that lock, {heroName}!"
           }
         ],
         "postBoss": [
@@ -2104,7 +2104,7 @@
           "shardReward": 215,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Rig:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def boost(self, amount):\n        self.lamp.bright = self.lamp.bright + ???\n    def reading(self):\n        return self.lamp.bright\n\nlamp = Lamp(30)\nrig = Rig(lamp)\nrig.boost(25)\nprint(rig.reading())\n",
+            "explorer": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Rig:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def boost(self, amount):\n        self.lamp.bright = self.lamp.bright + ???\n    def reading(self):\n        return self.???.bright\n\nlamp = Lamp(30)\nrig = Rig(lamp)\nrig.boost(25)\nprint(rig.reading())\n",
             "standard": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\n",
             "challenge": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n"
           },
@@ -2444,7 +2444,7 @@
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Pip adjusts a tiny wrench: 'Object inside an object! Let's wire up Mount's great rig and crack that vault!'"
+            "text": "Object inside an object! I grabbed my tiny wrench, {heroName}, so let's wire up Mount's great rig!"
           }
         ],
         "postBoss": [
@@ -2696,7 +2696,7 @@
           "shardReward": 220,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(bee)\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += ???\n        return total\n\nh = Hive([Bee(3), Bee(5)])\nh.join(Bee(6))\nprint(h.honey())\n",
+            "explorer": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(???)\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += ???\n        return total\n\nh = Hive([Bee(3), Bee(5)])\nh.join(Bee(6))\nprint(h.honey())\n",
             "standard": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\n",
             "challenge": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n"
           },
@@ -3313,7 +3313,7 @@
           "shardReward": 225,
           "unlockId": null,
           "starterCode": {
-            "explorer": "team_data = [(\"Bruk\", 6), (\"Tol\", 9), (\"Mag\", 4)]\n\nclass Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return ???\n\nteam = [Ox(n, p) for n, p in team_data]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(ox)\nprint(champ.name)\n",
+            "explorer": "team_data = [(\"Bruk\", 6), (\"Tol\", 9), (\"Mag\", 4)]\n\nclass Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= ???:\n            return self\n        return ???\n\nteam = [Ox(n, p) for n, p in team_data]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(???)\nprint(champ.name)\n",
             "standard": "team_data = [(\"Bruk\", 6), (\"Tol\", 9), (\"Mag\", 4)]\n",
             "challenge": "team_data = [(\"Bruk\", 6), (\"Tol\", 9), (\"Mag\", 4)]\n"
           },
@@ -3912,7 +3912,7 @@
           "shardReward": 230,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Banner:\n    crest = \"Null\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.crest}\"\n\na = Banner(\"North\")\nb = Banner(\"South\")\n???.crest = \"Pyria\"\nprint(a.sign())\nprint(b.sign())\n",
+            "explorer": "class Banner:\n    crest = \"Null\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.???}\"\n\na = Banner(\"North\")\nb = Banner(\"South\")\n???.crest = \"Pyria\"\nprint(a.sign())\nprint(b.sign())\n",
             "standard": "",
             "challenge": ""
           },
@@ -4111,7 +4111,7 @@
           "referenceSolution": "class Helm:\n    color = \"gray\"\n\nx = Helm()\ny = Helm()\nnew_color = \"gold\"\nHelm.color = new_color\nprint(x.color, y.color)\n",
           "testCode": "assert x.color == 'gold' and y.color == 'gold', 'Both helms should see the new shared color.'\nassert OUTPUT.strip() == 'gold gold', f\"Expected 'gold gold', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip holds up a paintbrush: 'Set `.color` on the `Helm` blueprint itself rather than on just one helm, so both `x` and `y` see the new color.'",
+            "tier1_nudge": "Pip repaints the blueprint: 'Set it by the blueprint's name, not on one helm.'",
             "tier2_pattern": "<BlueprintName>.color = new_color\nprint(x.color, y.color)",
             "tier3_walkthrough": "Write:\nclass Helm:\n    color = \"gray\"\n\nx = Helm()\ny = Helm()\nHelm.color = new_color\nprint(x.color, y.color)"
           },
@@ -4392,7 +4392,7 @@
           "referenceSolution": "class Box3D:\n    def __init__(self, w, h, d):\n        self.w = w\n        self.h = h\n        self.d = d\n    def volume(self):\n        return self.w * self.h * self.d\n\nprint(Box3D(2, 3, 4).volume())\n",
           "testCode": "assert Box3D(2, 3, 4).volume() == 24 and Box3D(1, 5, 2).volume() == 10\nassert OUTPUT.strip() == '24', f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip measures all three edges of the crate: 'Give `Box3D` a `volume` action that multiplies all three saved side lengths on `self` and returns the result.'",
+            "tier1_nudge": "Pip measures all three edges of the crate: 'Multiply all three side lengths stored on the box to figure out how much space is inside.'",
             "tier2_pattern": "    def volume(self):\n        return self.<first> * self.<second> * self.<third>\n\nprint(Box3D(<w>, <h>, <d>).volume())",
             "tier3_walkthrough": "Add inside `Box3D`:\n    def volume(self):\n        return self.w * self.h * self.d\n\nprint(Box3D(2, 3, 4).volume())"
           },
@@ -4426,7 +4426,7 @@
           "referenceSolution": "class Cube:\n    def draw(self):\n        return \"CUBE\"\n\nclass Pyramid:\n    def draw(self):\n        return \"PYRAMID\"\n\nclass Scene:\n    def __init__(self, shapes):\n        self.shapes = shapes\n    def render(self):\n        return [s.draw() for s in self.shapes]\n\nscene = Scene([Cube(), Pyramid()])\nprint(scene.render())\n",
           "testCode": "assert scene.render() == ['CUBE', 'PYRAMID'], f'Expected [\\'CUBE\\', \\'PYRAMID\\'], got {scene.render()!r}'\nassert Scene([Pyramid()]).render() == ['PYRAMID'], 'render() should call draw() on whatever shapes self.shapes holds'\nassert OUTPUT.strip() == \"['CUBE', 'PYRAMID']\", f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip waves the director clapperboard: 'Inside `Scene`, write a `render` action that loops through `self.shapes` and collects what each shape's `.draw()` action gives back.'",
+            "tier1_nudge": "Pip waves the clapperboard: 'Every shape in the scene's list already knows how to draw itself, so one loop inside the scene can collect all of them.'",
             "tier2_pattern": "    def render(self):\n        return [s.<action>() for s in self.<list_name>]\n\nscene = Scene([<shape_1>, <shape_2>])\nprint(scene.render())",
             "tier3_walkthrough": "Add inside `Scene`:\n    def render(self):\n        return [s.draw() for s in self.shapes]\n\nscene = Scene([Cube(), Pyramid()])\nprint(scene.render())"
           },
@@ -4458,9 +4458,9 @@
             "challenge": "class Lamp:\n    def update(self):\n        return \"glow\"\n\nclass Door:\n    def update(self):\n        return \"creak\"\n"
           },
           "referenceSolution": "class Lamp:\n    def update(self):\n        return \"glow\"\n\nclass Door:\n    def update(self):\n        return \"creak\"\n\nprops = [Lamp(), Door()]\nevents = [p.update() for p in props]\nprint(events)\n",
-          "testCode": "assert events == ['glow', 'creak']\nassert OUTPUT.strip() == \"['glow', 'creak']\", f'Got {OUTPUT.strip()!r}'\n",
+          "testCode": "assert isinstance(props, list) and len(props) == 2 and isinstance(props[0], Lamp) and isinstance(props[1], Door), 'Put one Lamp() and one Door() inside props!'\nassert events == [Lamp().update(), Door().update()] and events == ['glow', 'creak']\nassert OUTPUT.strip() == \"['glow', 'creak']\", f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip points at the two arena blueprints: 'Put one of each prop into a single list, then use a one-line list loop to run their shared `.update()` action on every item.'",
+            "tier1_nudge": "Pip points at the two arena props: 'Put one of each into a single list so one short list loop can update every prop in turn.'",
             "tier2_pattern": "props = [<first_prop>, <second_prop>]\nevents = [p.<shared_action>() for p in <list_name>]\nprint(events)",
             "tier3_walkthrough": "Add:\nprops = [Lamp(), Door()]\nevents = [p.update() for p in props]\nprint(events)"
           },
@@ -4468,6 +4468,7 @@
           "requiredConstructs": [
             "class",
             "list_comp",
+            "method_call:update",
             "call:print"
           ]
         },
@@ -4492,7 +4493,7 @@
           "referenceSolution": "class StonePillar:\n    def describe(self):\n        return \"STATIC\"\n\nclass FloatingOrb:\n    def describe(self):\n        return \"MOVING\"\n\nfor prop in [StonePillar(), FloatingOrb()]:\n    print(prop.describe())\n",
           "testCode": "assert StonePillar().describe() == 'STATIC', f'StonePillar().describe() gave {StonePillar().describe()!r}'\nassert FloatingOrb().describe() == 'MOVING', f'FloatingOrb().describe() gave {FloatingOrb().describe()!r}'\nassert not issubclass(FloatingOrb, StonePillar) and not issubclass(StonePillar, FloatingOrb), 'Keep the two blueprints separate: neither one is built from the other'\nassert OUTPUT.strip().splitlines() == ['STATIC', 'MOVING'], f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip watches the floating orb drift by: 'Give the second class the exact same action name as `StonePillar` so one `for` loop can ask each prop to describe itself.'",
+            "tier1_nudge": "Pip watches the floating orb drift by: 'Two separate blueprints can still answer to the same action name, letting one loop ask each prop about itself.'",
             "tier2_pattern": "class FloatingOrb:\n    def <shared_action>(self):\n        return \"<status_word>\"\n\nfor prop in [StonePillar(), FloatingOrb()]:\n    print(prop.<shared_action>())",
             "tier3_walkthrough": "Add:\nclass FloatingOrb:\n    def describe(self):\n        return \"MOVING\"\n\nfor prop in [StonePillar(), FloatingOrb()]:\n    print(prop.describe())"
           },
@@ -4589,7 +4590,7 @@
           "referenceSolution": "class Cube:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 8\n    def __str__(self):\n        return f\"Cube({self.size})\"\n\ncube_size = 6\npyr_size = 4\n\nclass Pyramid:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 4\n    def __str__(self):\n        return f\"Pyramid({self.size})\"\n\nshapes = [Cube(cube_size), Pyramid(pyr_size)]\ntotal = 0\nfor s in shapes:\n    print(s)\n    total += s.corners()\nif total == 64:\n    print(\"VECTOR FREE!\")\n",
           "testCode": "assert Pyramid(5).corners() == 20, f'Expected Pyramid(5).corners() == 20, got {Pyramid(5).corners()!r}'\nassert str(Pyramid(5)) == 'Pyramid(5)', f\"Expected str(Pyramid(5)) == 'Pyramid(5)', got {str(Pyramid(5))!r}\"\nassert total == 64, f'Expected total == 64, got {total!r}'\nassert OUTPUT.strip().splitlines() == ['Cube(6)', 'Pyramid(4)', 'VECTOR FREE!'], f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip circles the glowing forge: 'Give `Pyramid` the exact same `corners` and `__str__` action names that `Cube` has. Then one `for` loop can `print(s)` and add up `.corners()` for both shapes!'",
+            "tier1_nudge": "Pip circles the glowing forge: 'Give the pyramid the same two action names as the cube so one loop can print each shape and total all the corners.'",
             "tier2_pattern": "class Pyramid:\n    def __init__(self, size):\n        self.size = <size_in>\n    def corners(self):\n        return self.size * <factor>\n    def __str__(self):\n        return f\"Pyramid({self.<field>})\"\n\nshapes = [Cube(cube_size), Pyramid(pyr_size)]\ntotal = 0\nfor s in shapes:\n    print(s)\n    total += s.<shared_action>()\nif total == <goal>:\n    print(\"VECTOR FREE!\")",
             "tier3_walkthrough": "Write:\nclass Pyramid:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 4\n    def __str__(self):\n        return f\"Pyramid({self.size})\"\n\nshapes = [Cube(cube_size), Pyramid(pyr_size)]\ntotal = 0\nfor s in shapes:\n    print(s)\n    total += s.corners()\nif total == 64:\n    print(\"VECTOR FREE!\")"
           },
@@ -4698,7 +4699,7 @@
           "referenceSolution": "class Star:\n    def __init__(self, color):\n        self.color = color\n    def draw(self):\n        return f\"{self.color} star\"\n\nclass Cone:\n    def __init__(self, color):\n        self.color = color\n    def draw(self):\n        return f\"{self.color} cone\"\n\ncolor = \"red\"\nshapes = [Star(color), Cone(color)]\nfor s in shapes:\n    print(s.draw())\n",
           "testCode": "assert Cone('gold').draw() == 'gold cone', f\"Expected Cone('gold').draw() to be 'gold cone', got {Cone('gold').draw()!r}\"\nassert OUTPUT.strip().splitlines() == ['red star', 'red cone'], f\"Expected two lines, 'red star' then 'red cone', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip dips a brush in paint: 'Give `Cone` a `draw` action matching `Star` so one `for` loop can print what each shape in `shapes` draws.'",
+            "tier1_nudge": "Pip dips a brush in paint: 'Give the second shape the exact same action name as the first so one loop can draw every shape in the list.'",
             "tier2_pattern": "    def draw(self):\n        return f\"{<color_value>} cone\"\n\nshapes = [Star(color), Cone(color)]\nfor s in <list_name>:\n    print(s.<action>())",
             "tier3_walkthrough": "Add inside `Cone`:\n    def draw(self):\n        return f\"{self.color} cone\"\nThen write:\nshapes = [Star(color), Cone(color)]\nfor s in shapes:\n    print(s.draw())"
           },
@@ -4774,7 +4775,7 @@
           "referenceSolution": "class Cube:\n    def __init__(self, side):\n        self.side = side\n    def volume(self):\n        return self.side * self.side * self.side\n\nside = 3\nprint(Cube(side).volume())\n",
           "testCode": "assert Cube(2).volume() == 8 and Cube(4).volume() == 64, \"volume() should multiply self.side by itself three times\"\n_exp_out = '27'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip turns the wooden cube in his claws: 'Every edge of a cube has the same length, so multiply `self.side` three times inside `volume` and print what it gives back.'",
+            "tier1_nudge": "Pip turns the wooden cube in his claws: 'Every edge of a cube has the same length, so multiply that stored side length three times to measure its space.'",
             "tier2_pattern": "    def volume(self):\n        return self.side * <second> * <third>\n\nprint(Cube(<side_input>).volume())",
             "tier3_walkthrough": "Add inside `Cube`:\n    def volume(self):\n        return self.side * self.side * self.side\nThen write:\nprint(Cube(side).volume())"
           },
@@ -4823,7 +4824,7 @@
           "referenceSolution": "class Drum:\n    def __init__(self, sound):\n        self.sound = sound\n    def play(self):\n        return self.sound\n\nclass Chime:\n    def play(self):\n        return \"TING\"\n\nclass Stage:\n    def __init__(self, items):\n        self.items = items\n    def check(self):\n        return [i.play() for i in self.items]\n\nbeat = \"THUMP\"\nst = Stage([Drum(beat), Chime()])\nprint(st.check())\n",
           "testCode": "assert st.check() == ['THUMP', 'TING'], f'Expected [\\'THUMP\\', \\'TING\\'], got {st.check()!r}'\nassert Stage([Chime()]).check() == ['TING'], 'check() should call play() on every item in self.items'\nassert OUTPUT.strip() == \"['THUMP', 'TING']\", f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip taps a tiny drumstick: 'Inside `Stage`, write a `check` action that loops over `self.items` and collects what `.play()` returns from each instrument.'",
+            "tier1_nudge": "Pip taps a tiny drumstick: 'Both instruments in the stage's list share an action name, so one list loop inside the stage can collect every sound.'",
             "tier2_pattern": "    def check(self):\n        return [i.<action>() for i in self.<list_name>]\n\nst = Stage([Drum(beat), Chime()])\nprint(st.check())",
             "tier3_walkthrough": "Add inside `Stage`:\n    def check(self):\n        return [i.play() for i in self.items]\nThen write:\nst = Stage([Drum(beat), Chime()])\nprint(st.check())"
           },
@@ -4864,9 +4865,9 @@
             "challenge": "class Lamp:\n    def update(self, power):\n        return power * 2\n\nclass Door:\n    def update(self, power):\n        return power + 10\n\npower = 5\n"
           },
           "referenceSolution": "class Lamp:\n    def update(self, power):\n        return power * 2\n\nclass Door:\n    def update(self, power):\n        return power + 10\n\npower = 5\nprops = [Lamp(), Door()]\nevents = [p.update(power) for p in props]\nprint(events)\n",
-          "testCode": "assert events == [10, 15], f\"Expected events to be [10, 15], got {events!r}\"\n_exp_out = '[10, 15]'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "testCode": "assert isinstance(props, list) and len(props) == 2 and isinstance(props[0], Lamp) and isinstance(props[1], Door), 'Put one Lamp() and one Door() inside props!'\nassert events == [10, 15], f\"Expected events to be [10, 15], got {events!r}\"\n_exp_out = '[10, 15]'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip flips the master switch: 'Put one of each prop into `props`, then build `events` with a one-line list loop that passes `power` into each prop's `.update(...)` action.'",
+            "tier1_nudge": "Pip flips the master switch: 'Put one of each prop into a single list, then hand the same power number to every prop in a one-line list loop.'",
             "tier2_pattern": "props = [<first_prop>, <second_prop>]\nevents = [<update_call> for p in <list_name>]\nprint(events)",
             "tier3_walkthrough": "Add:\nprops = [Lamp(), Door()]\nevents = [p.update(power) for p in props]\nprint(events)"
           },
@@ -4874,6 +4875,7 @@
           "requiredConstructs": [
             "class",
             "list_comp",
+            "method_call:update",
             "call:print"
           ],
           "variants": [
@@ -4908,12 +4910,12 @@
           "starterCode": {
             "explorer": "class StonePillar:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"PILLAR {self.height}\"\n\nclass FloatingOrb:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"ORB {self.???}\"\n\nheight = 7\nfor prop in [StonePillar(height), FloatingOrb(height)]:\n    print(prop.describe())\n",
             "standard": "class StonePillar:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"PILLAR {self.height}\"\n\nheight = 7\n",
-            "challenge": "height = 7\n"
+            "challenge": "class StonePillar:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"PILLAR {self.height}\"\n\nheight = 7\n"
           },
           "referenceSolution": "class StonePillar:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"PILLAR {self.height}\"\n\nclass FloatingOrb:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"ORB {self.height}\"\n\nheight = 7\nfor prop in [StonePillar(height), FloatingOrb(height)]:\n    print(prop.describe())\n",
           "testCode": "assert StonePillar(3).describe() == 'PILLAR 3', f'StonePillar(3).describe() gave {StonePillar(3).describe()!r}'\nassert FloatingOrb(3).describe() == 'ORB 3', f'FloatingOrb(3).describe() gave {FloatingOrb(3).describe()!r}'\nassert not issubclass(FloatingOrb, StonePillar) and not issubclass(StonePillar, FloatingOrb), 'Keep the two blueprints separate: neither one is built from the other'\nassert OUTPUT.strip().splitlines() == [f'PILLAR {height}', f'ORB {height}'], f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip compares the pillar and the orb: 'Build `FloatingOrb` with the same setup and `describe` action name as `StonePillar`, changing only the label word in front.'",
+            "tier1_nudge": "Pip compares the pillar and the orb: 'Build the second blueprint with the same setup and action name as the first, changing only the word in front.'",
             "tier2_pattern": "class FloatingOrb:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"ORB {<the height it stored>}\"",
             "tier3_walkthrough": "Add:\nclass FloatingOrb:\n    def __init__(self, height):\n        self.height = height\n    def describe(self):\n        return f\"ORB {self.height}\"\n\nfor prop in [StonePillar(height), FloatingOrb(height)]:\n    print(prop.describe())"
           },
@@ -5194,7 +5196,7 @@
           "shardReward": 240,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = \"open\"\n            self.opened += ???\n    def signal(self):\n        if self.state == \"open\":\n            return \"CLEAR\"\n        return \"HOLD\"\n\ng = Gate()\ng.step()\ng.step()\nprint(g.signal())\nprint(g.opened)\n",
+            "explorer": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = ???\n            self.opened += ???\n    def signal(self):\n        if self.state == ???:\n            return \"CLEAR\"\n        return \"HOLD\"\n\ng = Gate()\ng.step()\ng.step()\nprint(g.signal())\nprint(g.opened)\n",
             "standard": "",
             "challenge": ""
           },
@@ -5534,7 +5536,7 @@
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Pip puts on a tiny conductor cap: 'All aboard! Let's clear the road and rescue Latch, {heroName}!'"
+            "text": "All aboard! I even put on my conductor cap, {heroName}, so let's clear the road and rescue Latch!"
           }
         ],
         "postBoss": [
@@ -5659,7 +5661,7 @@
           "referenceSolution": "class Dragon:\n    def roar(self):\n        return \"ROAR!\"\n\nclass IceDragon(Dragon):\n    pass\n\nprint(IceDragon().roar())\n",
           "testCode": "assert issubclass(IceDragon, Dragon), \"Expected IceDragon to inherit from Dragon: class IceDragon(Dragon):\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = IceDragon().roar()\n_exp = 'ROAR!'\nassert isinstance(_val, str), f\"Expected IceDragon().roar() to be a string, got {_val!r}\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'ROAR!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip points at line 5 (`class IceDragon:`): 'To inherit `roar` from `Dragon`, put the parent blueprint's name inside parentheses right after `IceDragon`.'",
+            "tier1_nudge": "Pip points at line 5: 'The child class is standing on its own right now. Connect it to its parent in parentheses so it gets the parent's actions.'",
             "tier2_pattern": "class IceDragon(<parent_class>):\n    pass",
             "tier3_walkthrough": "Change line 5 to:\nclass IceDragon(Dragon):"
           },
@@ -5685,12 +5687,12 @@
           "starterCode": {
             "explorer": "class Dragon:\n    def power(self):\n        return 20\n\nclass BossDragon(???):\n    def power(self):\n        return ???\n\nprint(BossDragon().power())\n",
             "standard": "class Dragon:\n    def power(self):\n        return 20\n\n",
-            "challenge": ""
+            "challenge": "class Dragon:\n    def power(self):\n        return 20\n\n"
           },
           "referenceSolution": "class Dragon:\n    def power(self):\n        return 20\n\nclass BossDragon(Dragon):\n    def power(self):\n        return 100\n\nprint(BossDragon().power())\n",
           "testCode": "assert issubclass(BossDragon, Dragon) and Dragon().power() == 20 and BossDragon().power() == 100 and OUTPUT.strip() == \"100\"",
           "hints": {
-            "tier1_nudge": "Pip sizes up the giant statue: 'Connect the child class to `Dragon` with parentheses, then write a new action with the exact same name so the child uses its own number instead.'",
+            "tier1_nudge": "Pip sizes up the giant statue: 'Connect the child class to its parent, then write an action with the exact same name so the child's version takes over.'",
             "tier2_pattern": "class BossDragon(<ParentName>):\n    def power(self):\n        return <boss_power>\n\nprint(BossDragon().power())",
             "tier3_walkthrough": "Write:\nclass BossDragon(Dragon):\n    def power(self):\n        return 100\n\nprint(BossDragon().power())"
           },
@@ -5745,12 +5747,12 @@
           "starterCode": {
             "explorer": "class Dragon:\n    def speed(self):\n        return 10\n\nclass SwiftDragon(Dragon):\n    def speed(self):\n        return ???\n\nprint(SwiftDragon().speed())\n",
             "standard": "class Dragon:\n    def speed(self):\n        return 10\n\n",
-            "challenge": ""
+            "challenge": "class Dragon:\n    def speed(self):\n        return 10\n\n"
           },
           "referenceSolution": "class Dragon:\n    def speed(self):\n        return 10\n\nclass SwiftDragon(Dragon):\n    def speed(self):\n        return 50\n\nprint(SwiftDragon().speed())\n",
           "testCode": "assert issubclass(SwiftDragon, Dragon)\nassert SwiftDragon().speed() == 50\nassert OUTPUT.strip() == '50', f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip stretches his wings: 'Connect `SwiftDragon` to `Dragon` in parentheses, then give `SwiftDragon` its own `speed` action returning the faster number.'",
+            "tier1_nudge": "Pip stretches his wings: 'Connect the child class to its parent, then give it its own faster version of the parent's action.'",
             "tier2_pattern": "class SwiftDragon(<parent>):\n    def speed(self):\n        return <new_speed>\n\nprint(SwiftDragon().speed())",
             "tier3_walkthrough": "Add:\nclass SwiftDragon(Dragon):\n    def speed(self):\n        return 50\n\nprint(SwiftDragon().speed())"
           },
@@ -5779,12 +5781,12 @@
           "starterCode": {
             "explorer": "class Prop:\n    def tick(self):\n        return \"still\"\n\nclass Torch(Prop):\n    def tick(self):\n        return \"flicker\"\n\nclass Fountain(???):\n    def tick(self):\n        return ???\n\nobjs = [Torch(), Fountain()]\nout = [o.???() for o in objs]\nprint(out)\n",
             "standard": "class Prop:\n    def tick(self):\n        return \"still\"\n\nclass Torch(Prop):\n    def tick(self):\n        return \"flicker\"\n\n",
-            "challenge": ""
+            "challenge": "class Prop:\n    def tick(self):\n        return \"still\"\n\nclass Torch(Prop):\n    def tick(self):\n        return \"flicker\"\n\n"
           },
           "referenceSolution": "class Prop:\n    def tick(self):\n        return \"still\"\n\nclass Torch(Prop):\n    def tick(self):\n        return \"flicker\"\n\nclass Fountain(Prop):\n    def tick(self):\n        return \"splash\"\n\nobjs = [Torch(), Fountain()]\nout = [o.tick() for o in objs]\nprint(out)\n",
-          "testCode": "assert issubclass(Torch, Prop) and issubclass(Fountain, Prop), 'Both Torch and Fountain should inherit from Prop!'\nassert Torch().tick() == 'flicker' and Fountain().tick() == 'splash', 'Check Torch.tick() and Fountain.tick() return values!'\nassert out == ['flicker', 'splash'], f\"Expected out == ['flicker', 'splash'], got {out!r}\"\nassert OUTPUT.strip() == \"['flicker', 'splash']\", f\"Expected printed ['flicker', 'splash'], got {OUTPUT.strip()!r}\"\n",
+          "testCode": "assert isinstance(objs, list) and len(objs) == 2 and isinstance(objs[0], Torch) and isinstance(objs[1], Fountain), 'Put one Torch() and one Fountain() inside objs!'\nassert issubclass(Torch, Prop) and issubclass(Fountain, Prop), 'Both Torch and Fountain should inherit from Prop!'\nassert Torch().tick() == 'flicker' and Fountain().tick() == 'splash', 'Check Torch.tick() and Fountain.tick() return values!'\nassert out == ['flicker', 'splash'], f\"Expected out == ['flicker', 'splash'], got {out!r}\"\nassert OUTPUT.strip() == \"['flicker', 'splash']\", f\"Expected printed ['flicker', 'splash'], got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip listens by the courtyard basin: 'Make `Fountain` a child class of `Prop` with its own `tick` action, then collect `.tick()` from a list holding one `Torch` and one `Fountain`.'",
+            "tier1_nudge": "Pip listens by the courtyard basin: 'Give the new child prop its own version of the parent action, then drive both props from one list.'",
             "tier2_pattern": "class Fountain(<ParentName>):\n    def tick(self):\n        return \"<sound>\"\n\nobjs = [<first_prop>, <second_prop>]\nout = [o.<action>() for o in objs]\nprint(out)",
             "tier3_walkthrough": "Add:\nclass Fountain(Prop):\n    def tick(self):\n        return \"splash\"\n\nobjs = [Torch(), Fountain()]\nout = [o.tick() for o in objs]\nprint(out)"
           },
@@ -5794,6 +5796,7 @@
             "def",
             "return",
             "list_comp",
+            "method_call:tick",
             "call:print"
           ],
           "introChoice": {
@@ -5846,7 +5849,7 @@
           "referenceSolution": "class Mesh:\n    def __init__(self, verts):\n        self.verts = verts\n\nclass CastleMesh(Mesh):\n    def double_verts(self):\n        return self.verts * 2\n\nif CastleMesh(32).double_verts() == 64:\n    print(\"VERTEX FREE!\")\n",
           "testCode": "assert issubclass(CastleMesh, Mesh), \"Expected CastleMesh to inherit from Mesh: class CastleMesh(Mesh):\"\nassert CastleMesh(32).double_verts() == 64 and CastleMesh(12).double_verts() == 24, \"Expected double_verts() to return self.verts * 2\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'VERTEX FREE!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip taps the stone archway: 'Let the parent `Mesh` save `verts` in `__init__`, then connect `CastleMesh` to `Mesh` so its new action can double `self.verts` and unlock the gate at 64.'",
+            "tier1_nudge": "Pip taps the stone archway: 'The parent blueprint stores the block count, and the child blueprint doubles that stored count to open the gate.'",
             "tier2_pattern": "class Mesh:\n    def __init__(self, verts):\n        self.verts = <verts_in>\n\nclass CastleMesh(<ParentName>):\n    def double_verts(self):\n        return self.verts * <factor>\n\nif CastleMesh(<start>).double_verts() == <target>:\n    print(<message>)",
             "tier3_walkthrough": "Write:\nclass Mesh:\n    def __init__(self, verts):\n        self.verts = verts\n\nclass CastleMesh(Mesh):\n    def double_verts(self):\n        return self.verts * 2\n\nif CastleMesh(32).double_verts() == 64:\n    print(\"VERTEX FREE!\")"
           },
@@ -5932,7 +5935,7 @@
           "referenceSolution": "class Hero3D:\n    def jump(self):\n        return \"HOP!\"\n\nclass Player(Hero3D):\n    pass\n\nprint(Player().jump())\n",
           "testCode": "assert issubclass(Player, Hero3D), \"Player should get its actions from Hero3D: class Player(Hero3D):\"\nassert Player().jump() == \"HOP!\", f\"Expected Player().jump() to be 'HOP!', got {Player().jump()!r}\"\n_exp_out = 'HOP!'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip points at line 5 (`class Player:`): 'Put the parent blueprint's name in parentheses right after `Player` so it inherits `jump`.'",
+            "tier1_nudge": "Pip points at line 5: 'Put the parent blueprint's name in parentheses after the child's name so it inherits the parent's actions.'",
             "tier2_pattern": "class Player(<parent_class>):\n    pass",
             "tier3_walkthrough": "Change line 5 to:\nclass Player(Hero3D):"
           },
@@ -5959,12 +5962,12 @@
           "starterCode": {
             "explorer": "class Gem:\n    def __init__(self, value):\n        self.value = value\n    def shine(self):\n        return self.value\n\nclass Ruby(???):\n    def shine(self):\n        return self.value * ???\n\ngem_value = 4\nprint(Ruby(gem_value).shine())\n",
             "standard": "class Gem:\n    def __init__(self, value):\n        self.value = value\n    def shine(self):\n        return self.value\n\ngem_value = 4\n",
-            "challenge": "gem_value = 4\n"
+            "challenge": "class Gem:\n    def __init__(self, value):\n        self.value = value\n    def shine(self):\n        return self.value\n\ngem_value = 4\n"
           },
           "referenceSolution": "class Gem:\n    def __init__(self, value):\n        self.value = value\n    def shine(self):\n        return self.value\n\nclass Ruby(Gem):\n    def shine(self):\n        return self.value * 3\n\ngem_value = 4\nprint(Ruby(gem_value).shine())\n",
           "testCode": "assert issubclass(Ruby, Gem), 'Ruby should be a child class of Gem: class Ruby(Gem):'\nassert Gem(5).shine() == 5, \"Gem's own shine() should still return self.value\"\nassert Ruby(5).shine() == 15, f'Expected Ruby(5).shine() to be 15, got {Ruby(5).shine()!r}'\nassert OUTPUT.strip() == '12', f\"Expected '12', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip holds a red stone up to the torchlight: 'Connect `Ruby` to `Gem` in parentheses, then write a new `shine` action that triples `self.value`.'",
+            "tier1_nudge": "Pip holds a red stone up to the torchlight: 'Connect the child gem to its parent, then write a new action with the same name that triples its shine.'",
             "tier2_pattern": "class Ruby(<ParentName>):\n    def shine(self):\n        return self.value * <times>\n\nprint(Ruby(gem_value).shine())",
             "tier3_walkthrough": "Write:\nclass Ruby(Gem):\n    def shine(self):\n        return self.value * 3\n\nprint(Ruby(gem_value).shine())"
           },
@@ -6006,7 +6009,7 @@
           "referenceSolution": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n    def breath(self):\n        return f\"{self.name} breathes smoke\"\n\nclass FireDragon(Dragon):\n    def breath(self):\n        return f\"{self.name} breathes fire\"\n\ndragon_name = \"Vertex\"\nprint(FireDragon(dragon_name).breath())\n",
           "testCode": "assert issubclass(FireDragon, Dragon), \"FireDragon should be a child class of Dragon: class FireDragon(Dragon):\"\nassert Dragon(\"Ash\").breath() == \"Ash breathes smoke\", \"Dragon's own breath() should not change\"\nassert FireDragon(\"Ash\").breath() == \"Ash breathes fire\", f\"Expected FireDragon('Ash').breath() to be 'Ash breathes fire', got {FireDragon('Ash').breath()!r}\"\n_exp_out = 'Vertex breathes fire'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip puffs a tiny spark: 'Connect `FireDragon` to `Dragon`, then replace `breath` so it uses `self.name` with fire instead of smoke.'",
+            "tier1_nudge": "Pip puffs a tiny spark: 'Connect the child dragon to its parent, then replace the parent's breath action with a fiery version of its own.'",
             "tier2_pattern": "class FireDragon(<parent>):\n    def breath(self):\n        return f\"{<name_value>} breathes <element>\"\n\nprint(FireDragon(dragon_name).breath())",
             "tier3_walkthrough": "Write:\nclass FireDragon(Dragon):\n    def breath(self):\n        return f\"{self.name} breathes fire\"\n\nprint(FireDragon(dragon_name).breath())"
           },
@@ -6046,9 +6049,9 @@
             "challenge": "class Bolt:\n    def boost(self, n):\n        return n * 2\n\nclass Coil:\n    def boost(self, n):\n        return n + 1\n\nlift = 5\n"
           },
           "referenceSolution": "class Bolt:\n    def boost(self, n):\n        return n * 2\n\nclass Coil:\n    def boost(self, n):\n        return n + 1\n\nlift = 5\nparts = [Bolt(), Coil()]\nout = [p.boost(lift) for p in parts]\nprint(out)\n",
-          "testCode": "assert Bolt().boost(4) == 8 and Coil().boost(4) == 5, \"Check that Bolt.boost and Coil.boost return the right numbers\"\nassert out == [10, 6], f\"Expected out to be [10, 6], got {out!r}\"\n_exp_out = '[10, 6]'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
+          "testCode": "assert isinstance(parts, list) and len(parts) == 2 and isinstance(parts[0], Bolt) and isinstance(parts[1], Coil), 'Put one Bolt() and one Coil() inside parts!'\nassert Bolt().boost(4) == 8 and Coil().boost(4) == 5, \"Check that Bolt.boost and Coil.boost return the right numbers\"\nassert out == [10, 6], f\"Expected out to be [10, 6], got {out!r}\"\n_exp_out = '[10, 6]'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip lines up the spare parts: 'Put one `Bolt` and one `Coil` into `parts`, then use a one-line list loop to run `.boost(lift)` on each item.'",
+            "tier1_nudge": "Pip lines up the spare parts: 'Put one of each part into a single list so a one-line list loop can boost every part together.'",
             "tier2_pattern": "parts = [<first_part>, <second_part>]\nout = [<boost_call> for p in <list_name>]\nprint(out)",
             "tier3_walkthrough": "Add:\nparts = [Bolt(), Coil()]\nout = [p.boost(lift) for p in parts]\nprint(out)"
           },
@@ -6057,7 +6060,8 @@
             "class",
             "def",
             "return",
-            "list_comp"
+            "list_comp",
+            "method_call:boost"
           ],
           "variants": [
             {
@@ -6172,7 +6176,7 @@
             "spriteKey": "pebble",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "Build a child castle blueprint that inherits from the parent and doubles its stone count to 64, {heroName}!"
+            "text": "One family of blueprints can pass its strength down to the next, {heroName}! Rebuild the castle stonework and crack Null's lock!"
           },
           {
             "speaker": "Pip",
@@ -6322,12 +6326,12 @@
           "starterCode": {
             "explorer": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(???)\n        self.altitude = ???\n\nd = SkyDragon(\"Keystone\", 50)\nprint(d.name, d.altitude)\n",
             "standard": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\n",
-            "challenge": ""
+            "challenge": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\n"
           },
           "referenceSolution": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(name)\n        self.altitude = altitude\n\nd = SkyDragon(\"Keystone\", 50)\nprint(d.name, d.altitude)\n",
           "testCode": "assert issubclass(SkyDragon, Dragon), 'SkyDragon should inherit from Dragon'\nassert d.name == 'Keystone' and d.altitude == 50, f'Got name={d.name!r}, altitude={d.altitude!r}'\nassert SkyDragon('Pip', 10).name == 'Pip', 'super().__init__(name) should let Dragon save self.name'\nassert OUTPUT.strip() == 'Keystone 50', f\"Expected 'Keystone 50', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip points up at the arch: 'Inside `SkyDragon.__init__`, call `super().__init__(...)` with just the dragon's name (no `self`!), then save `altitude` onto `self` underneath.'",
+            "tier1_nudge": "Pip points up at the arch: 'Let the parent setup run first so the dragon keeps its name, then store the child's own extra value underneath.'",
             "tier2_pattern": "class SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(<parent_input>)\n        self.altitude = <alt_input>\n\nd = SkyDragon(<name>, <alt>)\nprint(d.name, d.altitude)",
             "tier3_walkthrough": "Write:\nclass SkyDragon(Dragon):\n    def __init__(self, name, altitude):\n        super().__init__(name)\n        self.altitude = altitude\n\nd = SkyDragon(\"Keystone\", 50)\nprint(d.name, d.altitude)"
           },
@@ -6354,12 +6358,12 @@
           "starterCode": {
             "explorer": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SeaDragon(Dragon):\n    def __init__(self, name, depth=???):\n        super().__init__(???)\n        self.depth = depth\n\nsd = SeaDragon(\"Coral\")\nprint(sd.name, sd.depth)\n",
             "standard": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\n",
-            "challenge": ""
+            "challenge": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\n"
           },
           "referenceSolution": "class Dragon:\n    def __init__(self, name):\n        self.name = name\n\nclass SeaDragon(Dragon):\n    def __init__(self, name, depth=30):\n        super().__init__(name)\n        self.depth = depth\n\nsd = SeaDragon(\"Coral\")\nprint(sd.name, sd.depth)\n",
           "testCode": "assert issubclass(SeaDragon, Dragon), 'SeaDragon should inherit from Dragon'\nassert sd.name == 'Coral' and sd.depth == 30, f'Expected Coral at default depth 30, got name={sd.name!r}, depth={sd.depth!r}'\nassert SeaDragon('Reef', 80).depth == 80, 'Passing a custom depth like SeaDragon(\"Reef\", 80) should save 80'\nassert OUTPUT.strip() == 'Coral 30', f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip checks the diving gauge: 'Give `depth` its default backup number right in `def __init__`, pass the dragon's name up to `super().__init__`, and save `self.depth`.'",
+            "tier1_nudge": "Pip checks the diving gauge: 'Give the extra input a default backup value in the setup line, let the parent save the name first, and store the depth underneath.'",
             "tier2_pattern": "class SeaDragon(<ParentName>):\n    def __init__(self, name, depth=<default_depth>):\n        super().__init__(<name_in>)\n        self.depth = <depth_in>\n\nsd = SeaDragon(\"Coral\")\nprint(sd.name, sd.depth)",
             "tier3_walkthrough": "Add:\nclass SeaDragon(Dragon):\n    def __init__(self, name, depth=30):\n        super().__init__(name)\n        self.depth = depth\n\nsd = SeaDragon(\"Coral\")\nprint(sd.name, sd.depth)"
           },
@@ -6392,7 +6396,7 @@
           "referenceSolution": "class Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass StoneArch(Arch):\n    def __init__(self, span, rock):\n        super().__init__(span)\n        self.rock = rock\n    def describe(self):\n        return f\"{self.rock}: {self.span}m\"\n\na = StoneArch(12, \"granite\")\nprint(a.describe())\n",
           "testCode": "assert issubclass(StoneArch, Arch), 'StoneArch should inherit from Arch'\nassert a.span == 12 and a.rock == 'granite', f'Got span={a.span!r}, rock={a.rock!r}'\nassert StoneArch(8, 'slate').describe() == 'slate: 8m', 'describe() should format self.rock and self.span'\nassert OUTPUT.strip() == 'granite: 12m', f\"Expected 'granite: 12m', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip taps the carved arch: 'Let `Arch` save the span via `super().__init__`, save `self.rock` on `StoneArch`, and then read both from `self` inside `describe`.'",
+            "tier1_nudge": "Pip sets the parent stone first: 'Hand the span up to the parent, save the child's own value underneath, and let the action read both.'",
             "tier2_pattern": "class StoneArch(Arch):\n    def __init__(self, span, rock):\n        super().__init__(<span>)\n        self.rock = <rock>\n    def describe(self):\n        return f\"{self.<rock_field>}: {self.<span_field>}m\"",
             "tier3_walkthrough": "Write:\nclass Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass StoneArch(Arch):\n    def __init__(self, span, rock):\n        super().__init__(span)\n        self.rock = rock\n    def describe(self):\n        return f\"{self.rock}: {self.span}m\"\n\na = StoneArch(12, \"granite\")\nprint(a.describe())"
           },
@@ -6420,7 +6424,7 @@
           "shardReward": 250,
           "unlockId": null,
           "starterCode": {
-            "explorer": "class Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(span)\n        self.mark = mark\n    def plaque(self):\n        return f\"{self.mark} arch of {???}\"\n\nk = Keystone(20, \"Dragon\")\nprint(k.plaque())\n",
+            "explorer": "class Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(???)\n        self.mark = mark\n    def plaque(self):\n        return f\"{self.mark} arch of {???}\"\n\nk = Keystone(20, \"Dragon\")\nprint(k.plaque())\n",
             "standard": "",
             "challenge": ""
           },
@@ -6675,7 +6679,7 @@
           "referenceSolution": "class Player:\n    def __init__(self, name):\n        self.name = name\n\nclass Hero3D(Player):\n    def __init__(self, name, z):\n        super().__init__(name)\n        self.z = z\n\nhero_name = \"Pip\"\nheight = 12\nh = Hero3D(hero_name, height)\nprint(f\"{h.name} at {h.z}\")\n",
           "testCode": "assert issubclass(Hero3D, Player), \"Hero3D should be a child class of Player: class Hero3D(Player):\"\n_h = Hero3D(\"Ada\", 3)\nassert _h.name == \"Ada\", \"Hero3D should still get self.name from Player. Did you call super().__init__(name)?\"\nassert _h.z == 3, \"Hero3D should save self.z = z\"\n_exp_out = 'Pip at 12'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip waves from the battlements: 'Call `super().__init__(...)` so `Player` saves the hero's name first, then store the height `z` onto `self`.'",
+            "tier1_nudge": "Pip waves from the battlements: 'Let the parent setup save the hero's name first, then store the child's height underneath.'",
             "tier2_pattern": "class Hero3D(<parent>):\n    def __init__(self, name, z):\n        super().__init__(<name_input>)\n        self.z = <z_input>\n\nh = Hero3D(hero_name, height)\nprint(f\"{h.name} at {h.z}\")",
             "tier3_walkthrough": "Write:\nclass Hero3D(Player):\n    def __init__(self, name, z):\n        super().__init__(name)\n        self.z = z\n\nh = Hero3D(hero_name, height)\nprint(f\"{h.name} at {h.z}\")"
           },
@@ -6717,7 +6721,7 @@
           "referenceSolution": "class Gem:\n    def __init__(self, color):\n        self.color = color\n\nclass Gem3D(Gem):\n    def __init__(self, color, value):\n        super().__init__(color)\n        self.value = value\n\ngem_color = \"Red\"\ngem_value = 25\ng = Gem3D(gem_color, gem_value)\nprint(g.color, g.value)\n",
           "testCode": "assert issubclass(Gem3D, Gem), \"Gem3D should be a child class of Gem: class Gem3D(Gem):\"\n_g = Gem3D(\"Jade\", 7)\nassert _g.color == \"Jade\", \"Gem3D should still get self.color from Gem. Did you call super().__init__(color)?\"\nassert _g.value == 7, \"Gem3D should save self.value = value\"\n_exp_out = 'Red 25'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip polishes the faceted stone: 'Let `Gem` save the color through `super().__init__(...)`, save the price onto `self`, and print both on one line.'",
+            "tier1_nudge": "Pip polishes the faceted stone: 'Let the parent setup save the color first, then store the child's price underneath and print both.'",
             "tier2_pattern": "class Gem3D(<parent>):\n    def __init__(self, color, value):\n        super().__init__(<color_input>)\n        self.value = <value_input>\n\ng = Gem3D(gem_color, gem_value)\nprint(g.<first>, g.<second>)",
             "tier3_walkthrough": "Write:\nclass Gem3D(Gem):\n    def __init__(self, color, value):\n        super().__init__(color)\n        self.value = value\n\ng = Gem3D(gem_color, gem_value)\nprint(g.color, g.value)"
           },
@@ -6923,7 +6927,7 @@
           "referenceSolution": "class Spell3D:\n    def __init__(self, pos):\n        self.pos = pos\n    def step(self, dx, dy, dz):\n        x, y, z = self.pos\n        self.pos = (x + dx, y + dy, z + dz)\n\ns = Spell3D((1, 1, 1))\ns.step(2, 3, 4)\nprint(s.pos)\n",
           "testCode": "assert s.pos == (3, 4, 5) and OUTPUT.strip() == \"(3, 4, 5)\"\n_s2 = Spell3D((5, 5, 5))\n_s2.step(1, -1, 2)\nassert _s2.pos == (6, 4, 7)",
           "hints": {
-            "tier1_nudge": "Pip traces the glowing spell trail: 'Unpack `self.pos` into `x, y, z`, add the three step amounts, and store the new 3-number tuple right back onto `self.pos`.'",
+            "tier1_nudge": "Pip traces the glowing spell trail: 'Split the stored 3D spot into three coordinates, shift each one forward, and save the new group back onto the spell.'",
             "tier2_pattern": "class Spell3D:\n    def __init__(self, pos):\n        self.pos = pos\n    def step(self, dx, dy, dz):\n        x, y, z = self.pos\n        self.pos = (<new_x>, <new_y>, <new_z>)\n\ns = Spell3D(<start_pos>)\ns.step(<dx>, <dy>, <dz>)\nprint(s.pos)",
             "tier3_walkthrough": "Write:\nclass Spell3D:\n    def __init__(self, pos):\n        self.pos = pos\n    def step(self, dx, dy, dz):\n        x, y, z = self.pos\n        self.pos = (x + dx, y + dy, z + dz)\n\ns = Spell3D((1, 1, 1))\ns.step(2, 3, 4)\nprint(s.pos)"
           },
@@ -6952,12 +6956,12 @@
           "starterCode": {
             "explorer": "class Dragon:\n    def __init__(self, name, power):\n        self.name = name\n        self.power = power\n    def strength(self):\n        return self.power\n\nspark_p = 20\naurelion_p = 32\nzenith_p = 40\nclass ElderDragon(???):\n    def strength(self):\n        return self.power * ???\n\ncouncil = [Dragon(\"Spark\", spark_p), ElderDragon(\"Aurelion\", aurelion_p), Dragon(\"Zenith\", zenith_p)]\nleader = council[0]\nfor d in council:\n    if d.strength() > leader.???():\n        leader = d\nprint(leader.name)\n",
             "standard": "class Dragon:\n    def __init__(self, name, power):\n        self.name = name\n        self.power = power\n    def strength(self):\n        return self.power\n\nspark_p = 20\naurelion_p = 32\nzenith_p = 40\n",
-            "challenge": "spark_p = 20\naurelion_p = 32\nzenith_p = 40\n"
+            "challenge": "class Dragon:\n    def __init__(self, name, power):\n        self.name = name\n        self.power = power\n    def strength(self):\n        return self.power\n\nspark_p = 20\naurelion_p = 32\nzenith_p = 40\n"
           },
           "referenceSolution": "class Dragon:\n    def __init__(self, name, power):\n        self.name = name\n        self.power = power\n    def strength(self):\n        return self.power\n\nspark_p = 20\naurelion_p = 32\nzenith_p = 40\nclass ElderDragon(Dragon):\n    def strength(self):\n        return self.power * 2\n\ncouncil = [Dragon(\"Spark\", spark_p), ElderDragon(\"Aurelion\", aurelion_p), Dragon(\"Zenith\", zenith_p)]\nleader = council[0]\nfor d in council:\n    if d.strength() > leader.strength():\n        leader = d\nprint(leader.name)\n",
           "testCode": "assert issubclass(ElderDragon, Dragon), 'ElderDragon should inherit from Dragon'\nassert ElderDragon('Test', 10).strength() == 20, 'ElderDragon.strength() should return self.power * 2'\nassert leader.name == 'Aurelion', f\"Expected leader 'Aurelion', got {leader.name!r}\"\nassert OUTPUT.strip() == 'Aurelion', f\"Expected 'Aurelion', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip salutes the council: 'Give `ElderDragon` its own `strength` action that doubles `self.power`, then compare `.strength()` on each dragon as you walk the `council` list.'",
+            "tier1_nudge": "Pip starts with the first dragon in hand: 'Give the elder child class a stronger version of the parent's action, then compare each dragon against the one you are holding.'",
             "tier2_pattern": "class ElderDragon(<ParentName>):\n    def strength(self):\n        return self.power * <factor>\n\ncouncil = [Dragon(\"Spark\", spark_p), ElderDragon(\"Aurelion\", aurelion_p), Dragon(\"Zenith\", zenith_p)]\nleader = council[0]\nfor d in council:\n    if d.<action>() > leader.<action>():\n        leader = d\nprint(leader.name)",
             "tier3_walkthrough": "Write:\nclass ElderDragon(Dragon):\n    def strength(self):\n        return self.power * 2\n\ncouncil = [Dragon(\"Spark\", spark_p), ElderDragon(\"Aurelion\", aurelion_p), Dragon(\"Zenith\", zenith_p)]\nleader = council[0]\nfor d in council:\n    if d.strength() > leader.strength():\n        leader = d\nprint(leader.name)"
           },
@@ -7038,7 +7042,7 @@
           "trialType": "code",
           "title": "Defeat Lord Null and Claim the 64-Bit Crown (Grand Boss)",
           "storyPrompt": "This is the final lock before Aurelion! Across Pyria's four eras you restored `[8, 8, 16, 32]` Bits: 8 in 8-Bit, 8 more to reach 16-Bit, 16 more to reach 32-Bit, and 32 more to reach 64-Bit. Unite all 64 Bits inside Pyria's royal crown to shatter Lord Null's Glitch Storm!",
-          "objective": "Create the class `Relic` saving `self.keeper`, and a child class `PyriaCrown` of `Relic` whose `__init__` takes `self`, `keeper`, and `bits`, uses `super` to call the parent `__init__` with `keeper`, and saves `self.bits`. Add `total` taking `self` to return the `sum` of `self.bits`, and `status` taking `self` returning `\"64-BIT PYRIA RESTORED!\"` when `self.total` returns `64` and fallback text otherwise. Build `c` from `PyriaCrown` with `\"Aurelion\"` and `era_bits` and print what `c.status` returns (with fallback text formatted like Aurelion: 48 BITS).",
+          "objective": "Create the class `Relic` whose `__init__` saves `self.keeper`. Create a child class `PyriaCrown` of `Relic` whose `__init__` uses `super` to save `keeper` and also saves `self.bits`. Give `PyriaCrown` a `total` action returning the `sum` of `self.bits`, and a `status` action returning `\"64-BIT PYRIA RESTORED!\"` when `self.total` is `64` or fallback text otherwise. Build `c` from `PyriaCrown` with `\"Aurelion\"` and `era_bits`, then print what `c.status` returns, formatting any fallback text like Aurelion: 48 BITS.",
           "concepts": [
             "classes_intro",
             "class_inheritance",
@@ -7056,7 +7060,7 @@
           "referenceSolution": "era_bits = [8, 8, 16, 32]\n\nclass Relic:\n    def __init__(self, keeper):\n        self.keeper = keeper\n\nclass PyriaCrown(Relic):\n    def __init__(self, keeper, bits):\n        super().__init__(keeper)\n        self.bits = bits\n    def total(self):\n        return sum(self.bits)\n    def status(self):\n        if self.total() == 64:\n            return \"64-BIT PYRIA RESTORED!\"\n        else:\n            return f\"{self.keeper}: {self.total()} BITS\"\n\nc = PyriaCrown(\"Aurelion\", era_bits)\nprint(c.status())\n",
           "testCode": "assert issubclass(PyriaCrown, Relic), 'PyriaCrown should inherit from Relic'\nassert c.keeper == 'Aurelion', f'Expected c.keeper to be Aurelion via super().__init__(keeper), got {getattr(c, \"keeper\", None)!r}'\nassert c.total() == 64, f'Expected c.total() to be 64, got {c.total()!r}'\nassert PyriaCrown('Spark', [8, 8]).status() == 'Spark: 16 BITS', 'Check status() when total() is not 64'\nassert OUTPUT.strip() == '64-BIT PYRIA RESTORED!', f\"Expected '64-BIT PYRIA RESTORED!', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip holds up the golden crown: 'Let `Relic` save `self.keeper`, then connect `PyriaCrown` to `Relic` and call `super().__init__` first. Use `sum(...)` in `total`, and check whether `self.total()` reaches all 64 Bits inside `status`!'",
+            "tier1_nudge": "Pip holds up the crown: 'The parent keeps the guardian's name, and the child keeps the four eras' bits and adds them up. One check then decides whether the crown lights.'",
             "tier2_pattern": "class Relic:\n    def __init__(self, keeper):\n        self.keeper = <keeper_in>\n\nclass PyriaCrown(<ParentName>):\n    def __init__(self, keeper, bits):\n        super().__init__(<keeper_in>)\n        self.bits = <bits_in>\n    def total(self):\n        return sum(self.<bits_field>)\n    def status(self):\n        if self.total() == <all_bits>:\n            return \"64-BIT PYRIA RESTORED!\"\n        else:\n            return f\"{self.keeper}: {self.total()} BITS\"",
             "tier3_walkthrough": "Write:\nclass Relic:\n    def __init__(self, keeper):\n        self.keeper = keeper\n\nclass PyriaCrown(Relic):\n    def __init__(self, keeper, bits):\n        super().__init__(keeper)\n        self.bits = bits\n    def total(self):\n        return sum(self.bits)\n    def status(self):\n        if self.total() == 64:\n            return \"64-BIT PYRIA RESTORED!\"\n        else:\n            return f\"{self.keeper}: {self.total()} BITS\"\n\nc = PyriaCrown(\"Aurelion\", era_bits)\nprint(c.status())"
           },
@@ -7134,7 +7138,7 @@
           ],
           "correctChoiceId": "a",
           "hints": {
-            "tier1_nudge": "Pip counts on his claws: '`**` raises a number to a power, which means multiplying `2` by itself `6` times!'",
+            "tier1_nudge": "Pip taps the double-star operator: 'Raising to a power doubles step by step across six steps rather than multiplying the two numbers together.'",
             "tier2_pattern": "Count by doubling: 2, 4, 8, 16, 32, ... one more double gives the 6th power.",
             "tier3_walkthrough": "Tap Option A (`64`). Multiplying `2` by itself 6 times gives `64`."
           },
@@ -7170,7 +7174,7 @@
           "referenceSolution": "class Shield:\n    def __init__(self, power):\n        self.power = power\n\npowers = [10, 25, 30]\nshields = [Shield(p) for p in powers]\ntotal = sum(s.power for s in shields)\nprint(total)\n",
           "testCode": "assert total == 65, f\"Expected total to be 65, got {total!r}\"\n_exp_out = '65'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip taps each glowing shield in line: 'Pass a one-line loop reading each shield's power straight into `sum(...)` to add the whole row at once.'",
+            "tier1_nudge": "Pip taps each glowing shield in line: 'Feed a one-line loop reading each shield's power straight into a sum call to total the whole row.'",
             "tier2_pattern": "total = sum(s.<saved_value> for s in <list_name>)\nprint(total)",
             "tier3_walkthrough": "Add:\ntotal = sum(s.power for s in shields)\nprint(total)"
           },
@@ -7251,7 +7255,7 @@
           "referenceSolution": "class Hero3D:\n    def __init__(self, pos):\n        self.pos = pos\n    def jump(self, height):\n        x, y, z = self.pos\n        self.pos = (x, y, z + height)\n\nheight = 5\nh = Hero3D((4, 2, 0))\nh.jump(height)\nh.jump(height)\nprint(h.pos)\n",
           "testCode": "assert h.pos == (4, 2, 10), f\"Expected h.pos to be (4, 2, 10) after two jumps, got {h.pos!r}\"\n_h = Hero3D((1, 1, 1))\n_h.jump(2)\nassert _h.pos == (1, 1, 3), \"jump(height) should add height to z only\"\n_exp_out = '(4, 2, 10)'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip bounces twice at the moat edge: 'Split `self.pos` into its three coordinates, then save a new 3-number group back onto `self.pos` with only the height raised.'",
+            "tier1_nudge": "Pip bounces twice at the moat edge: 'Split the stored 3D spot into three coordinates, then save a new group back with only the height raised.'",
             "tier2_pattern": "    def jump(self, height):\n        x, y, z = self.pos\n        self.pos = (<new_x>, <new_y>, <new_z>)\n\nh = Hero3D(<start_pos>)\nh.jump(height)\nh.jump(height)\nprint(h.pos)",
             "tier3_walkthrough": "Add inside `Hero3D`:\n    def jump(self, height):\n        x, y, z = self.pos\n        self.pos = (x, y, z + height)\nThen write:\nh = Hero3D((4, 2, 0))\nh.jump(height)\nh.jump(height)\nprint(h.pos)"
           },
@@ -7337,7 +7341,7 @@
           "referenceSolution": "codes = [\"7\", \"oops\", \"3\", \"null\"]\nglitches = 0\nfor c in codes:\n    try:\n        value = int(c)\n    except ValueError:\n        glitches += 1\nprint(glitches)\n",
           "testCode": "assert glitches == 2, f\"Expected glitches to be 2, got {glitches!r}\"\n_exp_out = '2'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip spots junk text mixed into the list: 'Try turning each code into a whole number inside `try:`, and count every failed conversion inside the `except ValueError:` safety net!'",
+            "tier1_nudge": "Pip spots junk text mixed into the list: 'Attempt the number conversion inside the safety net, and add to your counter whenever a broken entry triggers the error branch.'",
             "tier2_pattern": "for c in codes:\n    try:\n        value = int(<code>)\n    except <error_type>:\n        glitches += <amount>\nprint(glitches)",
             "tier3_walkthrough": "Add:\nfor c in codes:\n    try:\n        value = int(c)\n    except ValueError:\n        glitches += 1\nprint(glitches)"
           },
@@ -7400,7 +7404,7 @@
           "referenceSolution": "shards = [\"16\", \"glitch\", \"48\"]\ngood = []\nfor s in shards:\n    try:\n        good.append(int(s))\n    except ValueError:\n        pass\nprint(good)\n",
           "testCode": "assert good == [16, 48], f\"Expected good to be [16, 48], got {good!r}\"\n_exp_out = '[16, 48]'\nassert OUTPUT.strip() == _exp_out, f\"Expected the printed output to be {_exp_out!r}, got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip holds open a treasure pouch: 'Convert each shard inside `try:` and append the valid numbers onto your list, letting `except ValueError:` quietly skip the broken ones.'",
+            "tier1_nudge": "Pip holds open a treasure pouch: 'Attempt the number conversion inside the safety net so valid numbers join your list while broken entries are quietly skipped.'",
             "tier2_pattern": "for s in shards:\n    try:\n        good.append(int(<item>))\n    except <error_type>:\n        pass\nprint(good)",
             "tier3_walkthrough": "Add:\nfor s in shards:\n    try:\n        good.append(int(s))\n    except ValueError:\n        pass\nprint(good)"
           },
