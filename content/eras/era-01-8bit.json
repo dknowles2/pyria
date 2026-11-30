@@ -81,7 +81,7 @@
           "trialType": "fix_bug",
           "title": "The Silenced Meadow Greeting",
           "storyPrompt": "Lord Null broke the meadow greeting! When you press Run, Python hits an error before Spark can hear you. Lines that start with `#` are notes for humans, so Python skips them. Look closely at the spell and fix it!",
-          "objective": "Fix the broken `say()` spell so it outputs: Wake up, Spark!",
+          "objective": "Fix the broken speech spell so it outputs 'Wake up, Spark!'.",
           "concepts": [
             "function_calls",
             "print_output",
@@ -104,7 +104,7 @@
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "call:say"
+            "call:say|call:print"
           ]
         },
         {
@@ -112,7 +112,7 @@
           "trialType": "code",
           "title": "Your First say() Spell",
           "storyPrompt": "Now it is your turn to type a Python spell from scratch! Click the code box below, type `say(\"Hello, Pyria!\")`, and press Run.",
-          "objective": "Use `say()` to display the exact message: Hello, Pyria!",
+          "objective": "Say the exact message 'Hello, Pyria!'.",
           "concepts": [
             "function_calls",
             "print_output",
@@ -134,7 +134,7 @@
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "call:say"
+            "call:say|call:print"
           ]
         },
         {
@@ -142,7 +142,7 @@
           "trialType": "code",
           "title": "Send a Meadow Signal",
           "storyPrompt": "Great job on your first `say()` spell! Practice makes it stick. You can wrap text in double quotes (`\"...\"`) or single quotes (`'...'`), as long as both ends match. Cast `say()` one more time to send a signal across the grass: `Spark is near!`",
-          "objective": "Use `say()` to display the exact message: Spark is near!",
+          "objective": "Say the exact message 'Spark is near!'.",
           "concepts": [
             "function_calls",
             "print_output",
@@ -164,7 +164,7 @@
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "call:say"
+            "call:say|call:print"
           ]
         },
         {
@@ -172,7 +172,7 @@
           "trialType": "code",
           "title": "The Twin Echo Stones",
           "storyPrompt": "Two mossy Echo Stones block the Orchard Gate! Meet a louder training spell: `shout(...)` turns your text into all capital letters. Cast `shout()` on two separate lines to wake Spark.",
-          "objective": "Call `shout()` on two separate lines: first with 'Wake up, Spark!' and second with 'The meadow needs you!' (`shout()` turns your text into capital letters).",
+          "objective": "Shout on two separate lines: first 'Wake up, Spark!' and second 'The meadow needs you!'.",
           "concepts": [
             "function_calls",
             "print_output",
@@ -235,7 +235,7 @@
           "trialType": "code",
           "title": "Glue Two Strings Together!",
           "storyPrompt": "A torn banner hangs over Firefly Glade! In Python, you can glue two strings together using `+` right inside `say(...)`, like `say(\"Fire\" + \"fly\")`.",
-          "objective": "Use `say()` with `+` to glue `\"Code-\"` and `\"Tamer\"` together (the `-` can be in either string) so Python outputs: `Code-Tamer`",
+          "objective": "Glue 'Code-' and 'Tamer' together with + so your spell outputs 'Code-Tamer'.",
           "concepts": [
             "strings",
             "print_output"
@@ -256,7 +256,7 @@
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "call:say",
+            "call:say|call:print",
             "str_concat"
           ],
           "introChoice": {
@@ -294,7 +294,7 @@
           "trialType": "code",
           "title": "Glue Words With a Space!",
           "storyPrompt": "Remember: `+` glues two strings right next to each other with no extra space. To keep two words apart, put a space inside one of the strings, like `\"Hello, \" + \"Spark!\"`.",
-          "objective": "Use `say()` with `+` to glue `\"Hello, \"` and `\"Spark!\"` so Python displays: Hello, Spark!",
+          "objective": "Glue 'Hello, ' and 'Spark!' together with + so your spell outputs 'Hello, Spark!'.",
           "concepts": [
             "strings",
             "print_output"
@@ -316,7 +316,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "str_concat",
-            "call:say"
+            "call:say|call:print"
           ]
         },
         {
@@ -324,7 +324,7 @@
           "trialType": "fix_bug",
           "title": "The Squished Meadow Banner",
           "storyPrompt": "Lord Null stole the space out of the festival banner, so it says `PyriaRocks` instead of `Pyria Rocks`! Add a space inside one of the quoted strings so the two words separate cleanly.",
-          "objective": "Fix the glued strings so `say()` outputs: Pyria Rocks",
+          "objective": "Fix the glued strings so your spell outputs 'Pyria Rocks'.",
           "concepts": [
             "strings",
             "print_output"
@@ -347,7 +347,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "str_concat",
-            "call:say"
+            "call:say|call:print"
           ]
         },
         {
@@ -355,7 +355,7 @@
           "trialType": "code",
           "title": "Unseal Spark's Lightning Vault",
           "storyPrompt": "You reached Spark's Lightning Vault! Use both spells you learned in Whispering Meadow: shout the ready signal on line 1, then glue two strings together on line 2 to open the vault!",
-          "objective": "Line 1: use `shout()` with `Spark ready!` (`shout()` turns it into all caps). Line 2: use `say()` with `+` to join `\"Open\"` and `\"the vault!\"` with a space between them.",
+          "objective": "On the first line, shout 'Spark ready!'. On the second line, glue 'Open' and 'the vault!' together with a space between them and say the result.",
           "concepts": [
             "function_calls",
             "strings",
@@ -364,7 +364,7 @@
           "shardReward": 45,
           "unlockId": null,
           "starterCode": {
-            "explorer": "shout(\"Spark ready!\")\nsay(\"Open\" + \"???\")\n",
+            "explorer": "shout(\"???\")\nsay(\"Open\" + \"???\")\n",
             "standard": "# Line 1: shout the ready signal\n# Line 2: glue two strings with say()\n",
             "challenge": ""
           },
@@ -378,7 +378,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "call:shout",
-            "call:say",
+            "call:say|call:print",
             "str_concat"
           ]
         },
@@ -412,13 +412,13 @@
             },
             {
               "id": "b",
-              "label": "Pyria!",
-              "explanation": "Nice! Python glues `\"Pyria\"` and `\"!\"` right together into `Pyria!`. Secret Tunic unlocked!"
+              "label": "Pyria !",
+              "explanation": "Almost! There is no space inside `\"Pyria\"` or `\"!\"`, so `+` glues them with no space between."
             },
             {
               "id": "c",
-              "label": "Pyria !",
-              "explanation": "Almost! There is no space inside `\"Pyria\"` or `\"!\"`, so `+` glues them with no space between."
+              "label": "Pyria!",
+              "explanation": "Nice! Python glues `\"Pyria\"` and `\"!\"` right together into `Pyria!`. Secret Tunic unlocked!"
             },
             {
               "id": "d",
@@ -426,11 +426,11 @@
               "explanation": "Because `say(...)` has matching quotes and parentheses, it runs right away."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Pip grins: \"`+` glues two strings right next to each other with no extra spaces.\"",
             "tier2_pattern": "`+` joins two strings with nothing between them, so no extra character appears.",
-            "tier3_walkthrough": "Tap Option B (`Pyria!`). `+` glues the two strings with no space, giving `Pyria!`."
+            "tier3_walkthrough": "Tap Option C (`Pyria!`). `+` glues the two strings with no space, giving `Pyria!`."
           },
           "difficultyOverride": null
         },
@@ -439,7 +439,7 @@
           "trialType": "fix_bug",
           "title": "Skill Rune: The Broken Firefly Call",
           "storyPrompt": "Pip wants to call the fireflies out for the night, but Lord Null broke the spell. Python stops with an error before the fireflies can hear it.",
-          "objective": "Fix the broken `say()` spell so it outputs: Fireflies, come out!",
+          "objective": "Fix the broken speech spell so it outputs 'Fireflies, come out!'.",
           "concepts": [
             "function_calls",
             "print_output",
@@ -463,7 +463,7 @@
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "call:say"
+            "call:say|call:print"
           ]
         },
         {
@@ -471,7 +471,7 @@
           "trialType": "code",
           "title": "Skill Rune: Greet the Orchard Owl",
           "storyPrompt": "A sleepy owl sits on top of the Orchard Gate. Type a `say()` spell from scratch to wish it a good morning. The text goes inside quotes, and the quotes go inside the parentheses.",
-          "objective": "Use `say()` to display the exact message: Good morning, Owl!",
+          "objective": "Say the exact message 'Good morning, Owl!'.",
           "concepts": [
             "function_calls",
             "print_output",
@@ -494,7 +494,7 @@
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -506,9 +506,9 @@
         {
           "id": "trial-01-r3",
           "trialType": "code",
-          "title": "Skill Rune: Signal From the Hilltop",
-          "storyPrompt": "Spark cannot see you over the tall grass. Climb the little hill and send one more `say()` signal so Spark knows where you are.",
-          "objective": "Use `say()` to display the exact message: I am on the hill!",
+          "title": "Skill Rune: Call Across the Stream",
+          "storyPrompt": "Spark is across the stream by Banner Island and cannot hear a quiet voice! Remember: `shout(...)` turns your words into all capital letters, and each `shout(...)` lands on its own line. Shout two lines across the water!",
+          "objective": "On the first line, shout 'Look over here!' and on the second line, shout 'Cross the bridge!'.",
           "concepts": [
             "function_calls",
             "print_output",
@@ -516,27 +516,27 @@
           ],
           "shardReward": 35,
           "unlockId": null,
-          "skillRuneFor": "trial-01-03b",
+          "skillRuneFor": "trial-01-04",
           "starterCode": {
-            "explorer": "say(\"???\")\n",
-            "standard": "# Type a say() spell below\n",
+            "explorer": "shout(\"Look over here!\")\nshout(\"???\")\n",
+            "standard": "shout(\"Look over here!\")\n# Add your second shout() line below\n",
             "challenge": ""
           },
-          "referenceSolution": "say(\"I am on the hill!\")\n",
-          "testCode": "_want = 'I am on the hill!'\n_got = OUTPUT.strip()\nassert _got, \"Nothing was said yet! Make sure you call say(...).\"\nif _got != _want and _got.replace(' ', '') == _want.replace(' ', ''):\n    assert False, f\"Almost! Check the spaces between words (got {_got!r}).\"\nassert _got == _want, f\"Expected {_want!r}, got {_got!r} (check your spelling and capital letters!)\"\n",
+          "referenceSolution": "shout(\"Look over here!\")\nshout(\"Cross the bridge!\")\n",
+          "testCode": "_lines = [l.strip() for l in OUTPUT.splitlines() if l.strip()]\nassert _lines, 'Nothing was shouted yet! Make sure you call shout(...).'\nassert len(_lines) == 2, f'Expected 2 lines of output, got {len(_lines)}: {_lines!r}'\nassert _lines[0] == 'LOOK OVER HERE!', f\"Line 1: expected 'LOOK OVER HERE!', got {_lines[0]!r}\"\nassert _lines[1] == 'CROSS THE BRIDGE!', f\"Line 2: expected 'CROSS THE BRIDGE!', got {_lines[1]!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip chirps: \"Put your message inside quotes, and put the quotes inside the parentheses of `say()`.\"",
-            "tier2_pattern": "say(\"<your message>\")",
-            "tier3_walkthrough": "Write:\nsay(\"I am on the hill!\")"
+            "tier1_nudge": "Pip cups his paws: \"Put one `shout()` on line 1 and a second `shout()` on line 2 so each call gets its own line.\"",
+            "tier2_pattern": "shout(\"<first message>\")\nshout(\"<second message>\")",
+            "tier3_walkthrough": "Write both lines:\nshout(\"Look over here!\")\nshout(\"Cross the bridge!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "call:say"
+            "call:shout"
           ],
           "variants": [
             {
               "overrides": {},
-              "expectOutput": "I am on the hill!"
+              "expectOutput": "LOOK OVER HERE!\nCROSS THE BRIDGE!"
             }
           ]
         },
@@ -545,7 +545,7 @@
           "trialType": "code",
           "title": "Skill Rune: Mend the Flower Sign",
           "storyPrompt": "The sign at the flower patch tore into two pieces! Glue the two halves back together with `+` right inside `say(...)`.",
-          "objective": "Use `say()` with `+` to glue `\"Moon\"` and `\"flower\"` together so Python outputs: `Moonflower`",
+          "objective": "Glue 'Moon' and 'flower' together with + so your spell outputs 'Moonflower'.",
           "concepts": [
             "strings",
             "print_output"
@@ -567,7 +567,7 @@
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "call:say",
+            "call:say|call:print",
             "str_concat"
           ],
           "variants": [
@@ -582,7 +582,7 @@
           "trialType": "code",
           "title": "Skill Rune: Cheer for Brave Spark",
           "storyPrompt": "Spark is getting braver every day! Glue two words together with `+` to cheer for Spark. Keep a space inside one of the strings so the words do not squish together.",
-          "objective": "Use `say()` with `+` to glue `\"Brave \"` and `\"Spark!\"` so Python displays: Brave Spark!",
+          "objective": "Glue 'Brave ' and 'Spark!' together with + so your spell outputs 'Brave Spark!'.",
           "concepts": [
             "strings",
             "print_output"
@@ -604,7 +604,7 @@
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "call:say",
+            "call:say|call:print",
             "str_concat"
           ],
           "variants": [
@@ -619,7 +619,7 @@
           "trialType": "fix_bug",
           "title": "Skill Rune: The Glued Picnic Sign",
           "storyPrompt": "Bram painted a sign for the meadow picnic, but Lord Null took out the space. Now it says `HoneyCakes` instead of `Honey Cakes`.",
-          "objective": "Fix the glued strings so `say()` outputs: Honey Cakes",
+          "objective": "Fix the glued strings so your spell outputs 'Honey Cakes'.",
           "concepts": [
             "strings",
             "print_output"
@@ -642,7 +642,7 @@
           },
           "difficultyOverride": null,
           "requiredConstructs": [
-            "call:say",
+            "call:say|call:print",
             "str_concat"
           ]
         }
@@ -792,7 +792,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "assign",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -811,7 +811,7 @@
           "trialType": "code",
           "title": "A String Inside a Variable Box!",
           "storyPrompt": "Variables can hold **strings** (text in quotes) too! Remember the golden rule: put quotes around the text (`\"Pip\"`), and no quotes around the variable name (`hero`) when you pass it to `say(hero)`.",
-          "objective": "Create the variable `hero` storing the string 'Pip', then call `say()` with the variable `hero` (no quotes around `hero`).",
+          "objective": "Create the variable `hero` storing the string 'Pip', then say `hero` with no quotes around `hero`.",
           "concepts": [
             "variables",
             "strings",
@@ -834,7 +834,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "assign",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -881,8 +881,8 @@
           "id": "trial-02-02c",
           "trialType": "fix_bug",
           "title": "The Quoted Dragon Name",
-          "storyPrompt": "Lord Null put quotes around a variable name again! Even though `pet` holds `\"Spark\"`, this spell says the word `pet` instead of `Spark`. Remove the quotes inside `say(...)` so Python opens the `pet` box.",
-          "objective": "Fix the spell so Python outputs the string stored in the variable `pet` ('Spark') instead of the word 'pet'.",
+          "storyPrompt": "Lord Null put quotes around a variable name again! Even though `pet` holds `\"Pebble\"`, this spell says the word `pet` instead of `Pebble`. Remove the quotes inside `say(...)` so Python opens the `pet` box.",
+          "objective": "Fix the spell so Python outputs the name stored in the variable `pet` ('Pebble') instead of the word 'pet'.",
           "concepts": [
             "variables",
             "strings",
@@ -892,12 +892,12 @@
           "unlockId": null,
           "bugSummary": "The spell says the word 'pet' instead of the dragon name stored inside `pet`.",
           "starterCode": {
-            "explorer": "# Remove the quotes around pet on line 2!\npet = \"Spark\"\nsay(\"pet\")\n",
-            "standard": "pet = \"Spark\"\nsay(\"pet\")\n",
-            "challenge": "pet = \"Spark\"\nsay(\"pet\")\n"
+            "explorer": "# Remove the quotes around pet on line 2!\npet = \"Pebble\"\nsay(\"pet\")\n",
+            "standard": "pet = \"Pebble\"\nsay(\"pet\")\n",
+            "challenge": "pet = \"Pebble\"\nsay(\"pet\")\n"
           },
-          "referenceSolution": "pet = \"Spark\"\nsay(pet)\n",
-          "testCode": "assert pet == 'Spark', f'Expected pet == \"Spark\", got {pet!r}'\nassert OUTPUT.strip() == 'Spark', f'Expected \"Spark\", got {OUTPUT.strip()!r}'\n",
+          "referenceSolution": "pet = \"Pebble\"\nsay(pet)\n",
+          "testCode": "assert pet == 'Pebble', f'Expected pet == \"Pebble\", got {pet!r}'\nassert OUTPUT.strip() == 'Pebble', f'Expected \"Pebble\", got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip taps line 2: \"Quotes around a variable name turn it into plain text. Remove the quotes so Python opens the box.\"",
             "tier2_pattern": "say(<variable_name>)",
@@ -906,16 +906,16 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "assign",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "pet": "Pebble"
+                "pet": "Pip"
               },
-              "expectOutput": "Pebble",
+              "expectOutput": "Pip",
               "expectVars": {
-                "pet": "Pebble"
+                "pet": "Pip"
               }
             }
           ]
@@ -925,7 +925,7 @@
           "trialType": "code",
           "title": "Glue Two String Variables!",
           "storyPrompt": "You can glue two **string** variable boxes together with `+` and store the combined text in a new variable! Variable names cannot have spaces, so Python programmers join words with an underscore like `part_a`. Remember: no quotes around variable names.",
-          "objective": "Glue `part_a` and `part_b` together with `+` into the variable `place`, then call `say()` with `place`.",
+          "objective": "Glue `part_a` and `part_b` together into the variable `place`, then say `place`.",
           "concepts": [
             "variables",
             "strings",
@@ -936,7 +936,7 @@
           "starterCode": {
             "explorer": "part_a = \"Mossy \"\npart_b = \"Ruins\"\nplace = part_a + ???\nsay(place)\n",
             "standard": "part_a = \"Mossy \"\npart_b = \"Ruins\"\n",
-            "challenge": ""
+            "challenge": "part_a = \"Mossy \"\npart_b = \"Ruins\"\n"
           },
           "referenceSolution": "part_a = \"Mossy \"\npart_b = \"Ruins\"\nplace = part_a + part_b\nsay(place)\n",
           "testCode": "assert place == 'Mossy Ruins', f'Expected \"Mossy Ruins\", got {place!r}'\nassert OUTPUT.strip() == 'Mossy Ruins', f'Expected \"Mossy Ruins\", got {OUTPUT.strip()!r}'\n",
@@ -949,7 +949,7 @@
           "requiredConstructs": [
             "assign",
             "str_concat",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -998,7 +998,7 @@
           "trialType": "code",
           "title": "A Number Inside a Variable Box!",
           "storyPrompt": "Now create your own variable box from scratch! Put the number `10` inside a box called `gems` (`gems = 10`), then call `say(gems)` to open the stone gate!",
-          "objective": "Create the variable `gems` storing 10, then call `say()` with `gems`.",
+          "objective": "Create the variable `gems` storing 10, then say `gems`.",
           "concepts": [
             "variables",
             "print_output"
@@ -1006,7 +1006,7 @@
           "shardReward": 40,
           "unlockId": "boots-swift",
           "starterCode": {
-            "explorer": "gems = \nsay(gems)\n",
+            "explorer": "gems = ???\nsay(gems)\n",
             "standard": "# Create the gems variable and display it\n",
             "challenge": ""
           },
@@ -1020,7 +1020,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "assign",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -1071,7 +1071,7 @@
           "trialType": "code",
           "title": "Add Two Variable Boxes",
           "storyPrompt": "Now let's practice simple math with number boxes! Add `left_gems` (8) and `right_gems` (5) together, store the sum in `total_gems`, and call `say(total_gems)`.",
-          "objective": "Add `left_gems` and `right_gems`, store the sum in the variable `total_gems`, then call `say()` with `total_gems`.",
+          "objective": "Add `left_gems` and `right_gems`, store the sum in the variable `total_gems`, and say `total_gems`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -1082,7 +1082,7 @@
           "starterCode": {
             "explorer": "left_gems = 8\nright_gems = 5\ntotal_gems = left_gems + ???\nsay(total_gems)\n",
             "standard": "left_gems = 8\nright_gems = 5\n",
-            "challenge": ""
+            "challenge": "left_gems = 8\nright_gems = 5\n"
           },
           "referenceSolution": "left_gems = 8\nright_gems = 5\ntotal_gems = left_gems + right_gems\nsay(total_gems)\n",
           "testCode": "assert total_gems == 13, f'Expected 13, got {total_gems!r}'\nassert OUTPUT.strip() == '13', f'Expected \"13\", got {OUTPUT.strip()!r}'\n",
@@ -1095,7 +1095,7 @@
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -1127,16 +1127,16 @@
               },
               {
                 "id": "c",
-                "label": "7",
-                "explanation": "Nailed it! Python reads `4` from `a` and `3` from `b`, adds them to get `7`, stores `7` in `total`, and displays `7`."
+                "label": "total",
+                "explanation": "There are no quotes around `total`, so Python says the number inside `total` (`7`)."
               },
               {
                 "id": "d",
-                "label": "total",
-                "explanation": "There are no quotes around `total`, so Python says the number inside `total` (`7`)."
+                "label": "7",
+                "explanation": "Nailed it! Python reads `4` from `a` and `3` from `b`, adds them to get `7`, stores `7` in `total`, and displays `7`."
               }
             ],
-            "correctChoiceId": "c"
+            "correctChoiceId": "d"
           }
         },
         {
@@ -1144,7 +1144,7 @@
           "trialType": "code",
           "title": "Multiply Two Variable Boxes (*)",
           "storyPrompt": "The ruin wall has 3 rows of stones, with 4 stones in each row. Instead of adding 4 + 4 + 4, Python can multiply! The star symbol `*` means times, so `3 * 4` is `12`.",
-          "objective": "Multiply `rows` by `stones_per_row`, store the answer in the variable `total_stones`, then call `say()` with `total_stones`.",
+          "objective": "Multiply `rows` by `stones_per_row`, store the answer in the variable `total_stones`, and say `total_stones`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -1155,7 +1155,7 @@
           "starterCode": {
             "explorer": "rows = 3\nstones_per_row = 4\ntotal_stones = rows * ???\nsay(total_stones)\n",
             "standard": "rows = 3\nstones_per_row = 4\n",
-            "challenge": ""
+            "challenge": "rows = 3\nstones_per_row = 4\n"
           },
           "referenceSolution": "rows = 3\nstones_per_row = 4\ntotal_stones = rows * stones_per_row\nsay(total_stones)\n",
           "testCode": "_want = 12\nassert total_stones == _want, f'Expected total_stones == {_want!r}, got {total_stones!r}'\n_want = '12'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
@@ -1168,7 +1168,7 @@
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -1189,8 +1189,8 @@
             "choices": [
               {
                 "id": "a",
-                "label": "9",
-                "explanation": "`4 + 5` would be `9`. The star `*` multiplies, so `4 * 5` is `20`."
+                "label": "20",
+                "explanation": "Spot on! `4 * 5` means 4 times 5, which is `20`."
               },
               {
                 "id": "b",
@@ -1199,8 +1199,8 @@
               },
               {
                 "id": "c",
-                "label": "20",
-                "explanation": "Spot on! `4 * 5` means 4 times 5, which is `20`."
+                "label": "9",
+                "explanation": "`4 + 5` would be `9`. The star `*` multiplies, so `4 * 5` is `20`."
               },
               {
                 "id": "d",
@@ -1208,7 +1208,7 @@
                 "explanation": "Python does not stick the digits together. `*` multiplies 4 times 5 to get `20`."
               }
             ],
-            "correctChoiceId": "c"
+            "correctChoiceId": "a"
           }
         },
         {
@@ -1216,18 +1216,18 @@
           "trialType": "code",
           "title": "Level Up a Variable Box",
           "storyPrompt": "You can update what's inside a variable box using its own old value! In `power = power + 5`, Python looks up the old `power` on the right (`10`), adds `5`, and saves `15` right back into `power`.",
-          "objective": "Update the variable `power` by adding 5 to its current value, then call `say()` with `power`.",
+          "objective": "Update the variable `power` by adding 5 to its current value, then say `power`.",
           "concepts": [
             "variables",
             "basic_math",
             "print_output"
           ],
-          "shardReward": 40,
+          "shardReward": 35,
           "unlockId": null,
           "starterCode": {
             "explorer": "power = 10\npower = power + ???\nsay(power)\n",
             "standard": "power = 10\n",
-            "challenge": ""
+            "challenge": "power = 10\n"
           },
           "referenceSolution": "power = 10\npower = power + 5\nsay(power)\n",
           "testCode": "assert power == 15, f'Expected 15, got {power!r}'\nassert OUTPUT.strip() == '15', f'Expected \"15\", got {OUTPUT.strip()!r}'\n",
@@ -1240,7 +1240,7 @@
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -1288,7 +1288,7 @@
           "trialType": "code",
           "title": "Update a Box by Subtracting (-)",
           "storyPrompt": "You can also lower a number inside a variable box using `-`! Start with `gems = 12`, subtract `4` (`gems = gems - 4`), and display the updated `gems` with `say(gems)`.",
-          "objective": "Update the variable `gems` by subtracting 4 from its current value, then call `say()` with `gems`.",
+          "objective": "Update the variable `gems` by subtracting 4 from its current value, then say `gems`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -1299,7 +1299,7 @@
           "starterCode": {
             "explorer": "gems = 12\ngems = gems - ???\nsay(gems)\n",
             "standard": "gems = 12\n",
-            "challenge": ""
+            "challenge": "gems = 12\n"
           },
           "referenceSolution": "gems = 12\ngems = gems - 4\nsay(gems)\n",
           "testCode": "assert gems == 8, f'Expected 8, got {gems!r}'\nassert OUTPUT.strip() == '8', f'Expected \"8\", got {OUTPUT.strip()!r}'\n",
@@ -1312,7 +1312,7 @@
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -1343,16 +1343,16 @@
               },
               {
                 "id": "c",
-                "label": "gems - 2",
-                "explanation": "There are no quotes, so Python does the math and shows the answer, `7`."
+                "label": "7",
+                "explanation": "Spot on! `9 - 2` is `7`, and Python saves `7` back into `gems`."
               },
               {
                 "id": "d",
-                "label": "7",
-                "explanation": "Spot on! `9 - 2` is `7`, and Python saves `7` back into `gems`."
+                "label": "gems - 2",
+                "explanation": "There are no quotes, so Python does the math and shows the answer, `7`."
               }
             ],
-            "correctChoiceId": "d"
+            "correctChoiceId": "c"
           }
         },
         {
@@ -1360,17 +1360,17 @@
           "trialType": "code",
           "title": "Unlock Pebble's Sanctum (Variables Capstone)",
           "storyPrompt": "You made it to Pebble's Logic Vault! Put everything from Mossy Ruins together: store Pebble's name in a string variable, add the two stone keys into `vault_code`, then call `shout(guardian)` on line 1 and `say(vault_code)` on line 2.",
-          "objective": "Store 'Pebble' in the variable `guardian`, 12 in `key_a`, and 8 in `key_b`. Add `key_a` and `key_b` into the variable `vault_code`. On line 1, call `shout()` with `guardian`. On line 2, call `say()` with `vault_code`.",
+          "objective": "Store 'Pebble' in `guardian`, 12 in `key_a`, and 8 in `key_b`. Add `key_a` and `key_b` into `vault_code`. On the first output line, shout `guardian`; on the second line, say `vault_code`.",
           "concepts": [
             "variables",
             "strings",
             "basic_math",
             "print_output"
           ],
-          "shardReward": 55,
+          "shardReward": 50,
           "unlockId": null,
           "starterCode": {
-            "explorer": "guardian = \"Pebble\"\nkey_a = 12\nkey_b = 8\nvault_code = \nshout(guardian)\nsay(vault_code)\n",
+            "explorer": "guardian = \"???\"\nkey_a = 12\nkey_b = 8\nvault_code = key_a + ???\nshout(guardian)\nsay(vault_code)\n",
             "standard": "guardian = \"Pebble\"\nkey_a = 12\nkey_b = 8\n",
             "challenge": ""
           },
@@ -1386,7 +1386,7 @@
             "assign",
             "math_op",
             "call:shout",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -1408,7 +1408,7 @@
           "isBonus": true,
           "title": "Secret Rune: The Jammed Gold Counter",
           "storyPrompt": "Whoa, a secret Mossy Ruins rune! Lord Null broke line 1 so Python crashes with an error instead of storing 50 in `gold`. Fix the rune to unlock the Sunstone Amber Tunic!",
-          "objective": "Fix the broken variable line so `gold` holds 50 and `say(gold)` outputs 50.",
+          "objective": "Fix the broken first line so `gold` stores 20 plus 30 and Python outputs 50.",
           "concepts": [
             "variables",
             "basic_math",
@@ -1440,7 +1440,7 @@
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ]
         },
         {
@@ -1472,7 +1472,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "assign",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -1491,7 +1491,7 @@
           "trialType": "fix_bug",
           "title": "Skill Rune: Pebble's Lost Snack",
           "storyPrompt": "Pebble wants an acorn for a snack. Lord Null took the quotes off the text on line 1, so Python thinks `Acorn` is a box name and stops with an error.",
-          "objective": "Fix line 1 so the variable `snack` stores the string 'Acorn', and `say()` outputs Acorn.",
+          "objective": "Fix the first line so the variable `snack` stores the string 'Acorn' and Python outputs 'Acorn'.",
           "concepts": [
             "variables",
             "strings",
@@ -1516,7 +1516,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "assign",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -1535,7 +1535,7 @@
           "trialType": "code",
           "title": "Skill Rune: Name the Old Statue",
           "storyPrompt": "Elder Ada found a statue with its name carved in two pieces. Glue the two string boxes together with `+` and keep the full name in a new box. No quotes around box names!",
-          "objective": "Glue `word_one` and `word_two` together with `+` into the variable `statue`, then call `say()` with `statue`.",
+          "objective": "Glue `word_one` and `word_two` together into the variable `statue`, then say `statue`.",
           "concepts": [
             "variables",
             "strings",
@@ -1547,7 +1547,7 @@
           "starterCode": {
             "explorer": "word_one = \"Stone \"\nword_two = \"Guard\"\nstatue = word_one + ???\nsay(statue)\n",
             "standard": "word_one = \"Stone \"\nword_two = \"Guard\"\n",
-            "challenge": ""
+            "challenge": "word_one = \"Stone \"\nword_two = \"Guard\"\n"
           },
           "referenceSolution": "word_one = \"Stone \"\nword_two = \"Guard\"\nstatue = word_one + word_two\nsay(statue)\n",
           "testCode": "_want_statue = 'Stone Guard'\nassert statue == _want_statue, f\"Expected `statue` to be {_want_statue!r}, got {statue!r}\"\nassert OUTPUT.strip() == 'Stone Guard', f'Expected \"Stone Guard\", got {OUTPUT.strip()!r}'\n",
@@ -1560,7 +1560,7 @@
           "requiredConstructs": [
             "assign",
             "str_concat",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -1580,7 +1580,7 @@
           "trialType": "code",
           "title": "Skill Rune: Count the Mushrooms",
           "storyPrompt": "Pebble found two piles of mushrooms near the broken arch. Add the two piles together to see how many there are in all.",
-          "objective": "Add `red_caps` and `brown_caps`, store the sum in the variable `mushrooms`, then call `say()` with `mushrooms`.",
+          "objective": "Add `red_caps` and `brown_caps`, store the sum in the variable `mushrooms`, and say `mushrooms`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -1592,7 +1592,7 @@
           "starterCode": {
             "explorer": "red_caps = 6\nbrown_caps = 9\nmushrooms = red_caps + ???\nsay(mushrooms)\n",
             "standard": "red_caps = 6\nbrown_caps = 9\n",
-            "challenge": ""
+            "challenge": "red_caps = 6\nbrown_caps = 9\n"
           },
           "referenceSolution": "red_caps = 6\nbrown_caps = 9\nmushrooms = red_caps + brown_caps\nsay(mushrooms)\n",
           "testCode": "_want_mushrooms = 15\nassert mushrooms == _want_mushrooms, f\"Expected `mushrooms` to be {_want_mushrooms!r}, got {mushrooms!r}\"\nassert OUTPUT.strip() == '15', f'Expected 15, got {OUTPUT.strip()!r}'\n",
@@ -1605,7 +1605,7 @@
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -1625,7 +1625,7 @@
           "trialType": "code",
           "title": "Skill Rune: Vines on the Pillars",
           "storyPrompt": "The old hall has 5 stone pillars, and each pillar has 3 vines growing up it. Use the star `*` to multiply instead of adding 3 + 3 + 3 + 3 + 3.",
-          "objective": "Multiply `pillars` by `vines_per_pillar`, store the answer in the variable `total_vines`, then call `say()` with `total_vines`.",
+          "objective": "Multiply `pillars` by `vines_per_pillar`, store the answer in the variable `total_vines`, and say `total_vines`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -1637,7 +1637,7 @@
           "starterCode": {
             "explorer": "pillars = 5\nvines_per_pillar = 3\ntotal_vines = pillars * ???\nsay(total_vines)\n",
             "standard": "pillars = 5\nvines_per_pillar = 3\n",
-            "challenge": ""
+            "challenge": "pillars = 5\nvines_per_pillar = 3\n"
           },
           "referenceSolution": "pillars = 5\nvines_per_pillar = 3\ntotal_vines = pillars * vines_per_pillar\nsay(total_vines)\n",
           "testCode": "_want_total_vines = 15\nassert total_vines == _want_total_vines, f\"Expected `total_vines` to be {_want_total_vines!r}, got {total_vines!r}\"\nassert OUTPUT.strip() == '15', f'Expected 15, got {OUTPUT.strip()!r}'\n",
@@ -1650,7 +1650,7 @@
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -1679,7 +1679,7 @@
           "trialType": "code",
           "title": "Skill Rune: Bram Buys a Hammer",
           "storyPrompt": "Bram the Tinkerer has 30 coins in his pouch. He spends 7 coins on a new hammer to fix the ruins. Take the coins away from the same box.",
-          "objective": "Update the variable `coins` by subtracting 7 from its current value, then call `say()` with `coins`.",
+          "objective": "Update the variable `coins` by subtracting 7 from its current value, then say `coins`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -1691,7 +1691,7 @@
           "starterCode": {
             "explorer": "coins = 30\ncoins = coins - ???\nsay(coins)\n",
             "standard": "coins = 30\n",
-            "challenge": ""
+            "challenge": "coins = 30\n"
           },
           "referenceSolution": "coins = 30\ncoins = coins - 7\nsay(coins)\n",
           "testCode": "_want_coins = 23\nassert coins == _want_coins, f\"Expected `coins` to be {_want_coins!r}, got {coins!r}\"\nassert OUTPUT.strip() == '23', f'Expected 23, got {OUTPUT.strip()!r}'\n",
@@ -1704,7 +1704,7 @@
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -1785,7 +1785,7 @@
       "bitsRestored": [
         3
       ],
-      "storyIntro": "Deep beneath the ruins glows Cinder Cavern. Flame dragon Emberwing is chained above a bubbling lava pool. Only `True`/`False` logic and `if` statements can cool the locks.",
+      "storyIntro": "Deep beneath the ruins glows Cinder Cavern. Flame dragon Emberwing is chained above a bubbling lava pool. Use `True` and `False` checks and `if` decisions to cool the locks!",
       "storyOutro": "Emberwing soars upward, filling the cavern with golden firelight and restoring Bit 3! The lava glows with bright animated colors.",
       "primaryConcepts": [
         "booleans",
@@ -1797,48 +1797,45 @@
         {
           "id": "trial-03-01",
           "trialType": "multiple_choice",
-          "title": "Spot the Right if Spell!",
-          "storyPrompt": "Welcome to Cinder Cavern! In Python, a **Boolean** (`bool` for short) is a yes/no truth value. It can only be `True` or `False` (always capitalized, no quotes). An `if` statement checks whether a condition like `heat > 50` (is `heat` greater than `50`?) is `True` and runs the indented code underneath. Two golden rules: (1) put a colon `:` at the end of the `if` line, and (2) indent lines inside by 4 spaces. Tap the one valid Python `if` spell below!",
-          "objective": "Choose the valid Python `if` statement that has both a colon `:` and 4-space indentation.",
+          "title": "True or False? Comparing Numbers",
+          "storyPrompt": "Welcome to Cinder Cavern! Before making decisions in Python, meet **Booleans** (`bool` for short). A Boolean is a yes/no truth value that can only be `True` or `False` (always starting with a capital letter, and never in quotes). You can ask Python a yes/no question with `>` (**greater than**) or `<` (**less than**). What will `say(heat > 50)` display below?",
+          "objective": "Predict what Python displays when `heat` is 80 and we check whether `heat` is greater than 50.",
           "concepts": [
+            "booleans",
             "variables",
             "comparisons",
-            "conditionals_if"
+            "print_output"
           ],
           "shardReward": 35,
           "unlockId": "tunic-crimson",
-          "codeSnippet": "heat = 80\n# Which if-statement below is valid Python?",
+          "codeSnippet": "heat = 80\nsay(heat > 50)",
           "choices": [
             {
               "id": "a",
-              "label": "Option A",
-              "code": "if heat > 50\n    shout(\"Shield up!\")",
-              "explanation": "Close! Look at the end of `if heat > 50`: it's missing the colon `:`. Python always needs a `:` at the end of an `if` line."
+              "label": "True",
+              "explanation": "Spot on! `>` means greater than. Since `80` is greater than `50`, Python answers with the Boolean `True`."
             },
             {
               "id": "b",
-              "label": "Option B",
-              "code": "if heat > 50:\n    shout(\"Shield up!\")",
-              "explanation": "Spot on! It has `heat > 50:` with the colon at the end and 4 spaces of indent before `shout(\"Shield up!\")`."
+              "label": "False",
+              "explanation": "`80` is bigger than `50`, not smaller, so `heat > 50` is `True` rather than `False`."
             },
             {
               "id": "c",
-              "label": "Option C",
-              "code": "if heat > 50:\nshout(\"Shield up!\")",
-              "explanation": "Almost! The colon `:` is there, but `shout(\"Shield up!\")` needs 4 spaces of indent so Python knows it belongs inside the `if`."
+              "label": "heat > 50",
+              "explanation": "There are no quotes around `heat > 50`, so Python checks the numbers and gives `True`."
             },
             {
               "id": "d",
-              "label": "Option D",
-              "code": "if heat > 50\nshout(\"Shield up!\")",
-              "explanation": "Not quite! This one is missing both golden rules: there is no colon `:` at the end of `if heat > 50`, and `shout(\"Shield up!\")` is not indented 4 spaces."
+              "label": "80",
+              "explanation": "`heat > 50` asks a yes/no question, so Python answers `True` or `False`, not the number `80`."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "a",
           "hints": {
-            "tier1_nudge": "Pip points at the two golden rules: \"Check for both a colon `:` at the end of the `if` line and 4 spaces before the line underneath.\"",
-            "tier2_pattern": "if <condition>:\n    <indented action>",
-            "tier3_walkthrough": "Tap Option B. It has the colon `:` after `50` and 4 spaces of indent on the next line."
+            "tier1_nudge": "Pip fans his wings: \"Ask the question out loud: is 80 greater than 50?\"",
+            "tier2_pattern": "`>` asks whether the left number is bigger than the right number, answering `True` or `False`.",
+            "tier3_walkthrough": "Tap Option A (`True`). Because 80 is greater than 50, `heat > 50` gives `True`."
           },
           "difficultyOverride": null
         },
@@ -1846,8 +1843,8 @@
           "id": "trial-03-02",
           "trialType": "fix_bug",
           "title": "The Broken Magma Alarm",
-          "storyPrompt": "Lord Null messed with Cinder Cavern's magma alarm! Pressing Run gives an error instead of sounding the alert. Find the problem and fix it!",
-          "objective": "Fix the broken `if` statement so Python shouts `SHIELD UP!`.",
+          "storyPrompt": "Now attach a comparison to an `if` statement! When the check after `if` is `True`, Python runs the indented lines underneath. Lord Null broke Cinder Cavern's magma alarm so it stops with an error on the `if` line. Fix it!",
+          "objective": "Fix the broken if statement so Python shouts 'SHIELD UP!'.",
           "concepts": [
             "variables",
             "comparisons",
@@ -1884,33 +1881,37 @@
             }
           ],
           "introChoice": {
-            "title": "Comparison Operators (>, <, ==)",
-            "prompt": "Inside an `if` statement, Python compares two values and gets back a Boolean (`True` or `False`): `>` means **greater than**, `<` means **less than**, and `==` means **equals**!",
-            "question": "If `heat = 80`, which comparison is `True`?",
-            "codeSnippet": "heat = 80",
+            "title": "Two Golden Rules of if",
+            "prompt": "An `if` statement runs its block only when its check is `True`. Python has two golden rules for every `if`: (1) end the `if` line with a colon `:`, and (2) indent the lines inside by **4 spaces**.",
+            "question": "Which `if` statement follows both golden rules?",
+            "codeSnippet": "heat = 80\n# Pick the valid Python if statement:",
+            "correctChoiceId": "b",
             "choices": [
               {
                 "id": "a",
-                "label": "heat < 50",
-                "explanation": "`<` means **less than**. Is `80` less than `50`? No, that's `False`."
+                "label": "Option A",
+                "code": "if heat > 50\n    shout(\"Shield up!\")",
+                "explanation": "Close! Look at the end of `if heat > 50`: it is missing the colon `:`."
               },
               {
                 "id": "b",
-                "label": "heat == 50",
-                "explanation": "`==` means **equals**. Does `80` equal `50`? No, that's `False`."
+                "label": "Option B",
+                "code": "if heat > 50:\n    shout(\"Shield up!\")",
+                "explanation": "Spot on! It ends the `if` line with a colon `:` and indents `shout(\"Shield up!\")` by 4 spaces."
               },
               {
                 "id": "c",
-                "label": "heat > 50",
-                "explanation": "Spot on! `>` means **greater than**, and since `80` is greater than `50`, `heat > 50` is `True`."
+                "label": "Option C",
+                "code": "if heat > 50:\nshout(\"Shield up!\")",
+                "explanation": "Almost! The colon `:` is there, but `shout(\"Shield up!\")` needs 4 spaces in front of it."
               },
               {
                 "id": "d",
-                "label": "heat < 80",
-                "explanation": "`80` is equal to `80`, not less than `80` (`<`), so `heat < 80` is `False`."
+                "label": "Option D",
+                "code": "if heat > 50\nshout(\"Shield up!\")",
+                "explanation": "Not quite! This one is missing both the colon `:` and the 4-space indent."
               }
-            ],
-            "correctChoiceId": "c"
+            ]
           }
         },
         {
@@ -1918,7 +1919,7 @@
           "trialType": "fix_bug",
           "title": "The Jammed Cavern Door",
           "storyPrompt": "The cavern door lock crashes with an indentation error when you run it! Remember: lines that belong inside an `if` block must be indented 4 spaces (tap **⇥ Indent**). Notice `>` checks whether `gems` is greater than `5`. Fix the lock!",
-          "objective": "Fix the broken `if` block so `door` becomes `'OPEN'` and Python shouts `CLICK!`.",
+          "objective": "Fix the indentation inside the block so `door` becomes 'OPEN' and Python shouts 'CLICK!'.",
           "concepts": [
             "variables",
             "comparisons",
@@ -1960,8 +1961,8 @@
           "id": "trial-03-03b",
           "trialType": "code",
           "title": "Flip a Boolean Switch (True / False)",
-          "storyPrompt": "Let's practice **Booleans** (`True` / `False`) and 4-space indentation! Remember: a **Boolean** (`bool`) is a yes/no switch, always capitalized (`True` or `False`) with no quotes. Inside the `if heat > 50:` block, indent 4 spaces to update `shield_up` to `True` and shout `\"Shield ready!\"`.",
-          "objective": "Inside the existing `if` statement, indent 4 spaces to update the variable `shield_up` to `True` and shout `'Shield ready!'`.",
+          "storyPrompt": "You can store `True` or `False` right inside a variable box like a light switch! Remember: Booleans always start with a capital letter (`True` or `False`) and never wear quotes. Flip `shield_up` to `True` when `heat` is above 50!",
+          "objective": "If `heat` is greater than 50, update the variable `shield_up` to `True` and shout 'Shield ready!'.",
           "concepts": [
             "booleans",
             "variables",
@@ -1973,7 +1974,7 @@
           "starterCode": {
             "explorer": "heat = 80\nshield_up = False\nif heat > 50:\n    shield_up = ???\n    shout(\"Shield ready!\")\n",
             "standard": "heat = 80\nshield_up = False\nif heat > 50:\n",
-            "challenge": ""
+            "challenge": "heat = 80\nshield_up = False\n"
           },
           "referenceSolution": "heat = 80\nshield_up = False\nif heat > 50:\n    shield_up = True\n    shout(\"Shield ready!\")\n",
           "testCode": "assert shield_up is True, f'Expected shield_up is True (no quotes!), got {shield_up!r}'\nassert OUTPUT.strip() == 'SHIELD READY!', f'Expected \"SHIELD READY!\", got {OUTPUT.strip()!r}'\n",
@@ -2001,14 +2002,14 @@
           ],
           "introChoice": {
             "title": "What Is a Boolean (True / False)?",
-            "prompt": "In Python, a **Boolean** (`bool` for short) is a yes/no switch. There are only two Boolean values: `True` and `False`, always capitalized, with no quotes!",
+            "prompt": "A variable box can store `True` or `False` directly as an on/off switch! Remember: Python Booleans always start with a capital letter (`True` or `False`) and never have quotes around them.",
             "question": "Which line correctly stores a Boolean `True` in the variable `shield_up`?",
             "choices": [
               {
                 "id": "a",
                 "label": "Option A",
-                "code": "shield_up = True",
-                "explanation": "Spot on! `True` has a capital `T` and no quotes: a true Python Boolean."
+                "code": "shield_up = true",
+                "explanation": "Almost! Capital letters matter in Python: Booleans must start with a capital letter (`True` or `False`)."
               },
               {
                 "id": "b",
@@ -2019,8 +2020,8 @@
               {
                 "id": "c",
                 "label": "Option C",
-                "code": "shield_up = true",
-                "explanation": "Almost! Capital letters matter in Python: Booleans must start with a capital letter (`True` or `False`)."
+                "code": "shield_up = True",
+                "explanation": "Spot on! `True` has a capital `T` and no quotes: a true Python Boolean."
               },
               {
                 "id": "d",
@@ -2029,7 +2030,7 @@
                 "explanation": "`\"yes\"` is a string. Python Booleans are only `True` or `False`."
               }
             ],
-            "correctChoiceId": "a"
+            "correctChoiceId": "c"
           }
         },
         {
@@ -2049,7 +2050,7 @@
           "starterCode": {
             "explorer": "lava = 90\nif lava > ???:\n    shout(\"Too hot!\")\n",
             "standard": "lava = 90\n",
-            "challenge": ""
+            "challenge": "lava = 90\n"
           },
           "referenceSolution": "lava = 90\nif lava > 50:\n    shout(\"Too hot!\")\n",
           "testCode": "assert OUTPUT.strip() == 'TOO HOT!', f'Expected \"TOO HOT!\", got {OUTPUT.strip()!r}'\n",
@@ -2078,7 +2079,7 @@
           "trialType": "fix_bug",
           "title": "The Faulty Password Gate",
           "storyPrompt": "Lord Null broke the password gate! It crashes with an error on the `if` line. Remember: one `=` puts a value into a box, while two `==` asks 'Are these two values equal?' Fix the gate!",
-          "objective": "Fix the comparison in the `if` statement so `gate` becomes `'OPEN'` and Python shouts `GATE OPEN!`.",
+          "objective": "Fix the comparison on the branch line so `gate` becomes 'OPEN' and Python shouts 'GATE OPEN!'.",
           "concepts": [
             "variables",
             "strings",
@@ -2153,8 +2154,8 @@
           "id": "trial-03-04b",
           "trialType": "code",
           "title": "Write an Equality Check (==)",
-          "storyPrompt": "Now practice writing a 2-line `if` statement using `==` (equals) with a string! Don't forget: double `==`, colon `:` at the end, and 4 spaces of indent on the next line.",
-          "objective": "If `code_word` equals `'SPARK'`, shout `'Access granted!'`.",
+          "storyPrompt": "Now practice writing a 2-line `if` statement using `==` (equals) to check Emberwing's cavern password! Don't forget: double `==`, colon `:` at the end, and 4 spaces of indent on the next line.",
+          "objective": "If `code_word` equals 'MAGMA', shout 'Access granted!'.",
           "concepts": [
             "variables",
             "strings",
@@ -2165,16 +2166,16 @@
           "shardReward": 40,
           "unlockId": null,
           "starterCode": {
-            "explorer": "code_word = \"SPARK\"\nif code_word == \"???\":\n    shout(\"Access granted!\")\n",
-            "standard": "code_word = \"SPARK\"\n",
-            "challenge": ""
+            "explorer": "code_word = \"MAGMA\"\nif code_word == \"???\":\n    shout(\"Access granted!\")\n",
+            "standard": "code_word = \"MAGMA\"\n",
+            "challenge": "code_word = \"MAGMA\"\n"
           },
-          "referenceSolution": "code_word = \"SPARK\"\nif code_word == \"SPARK\":\n    shout(\"Access granted!\")\n",
+          "referenceSolution": "code_word = \"MAGMA\"\nif code_word == \"MAGMA\":\n    shout(\"Access granted!\")\n",
           "testCode": "assert OUTPUT.strip() == 'ACCESS GRANTED!', f'Expected \"ACCESS GRANTED!\", got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip reminds you: \"Use double `==` to compare, end with `:`, and indent `shout(...)` by 4 spaces.\"",
             "tier2_pattern": "if <var> == \"<word>\":\n    shout(\"<message>\")",
-            "tier3_walkthrough": "Add:\nif code_word == \"SPARK\":\n    shout(\"Access granted!\")"
+            "tier3_walkthrough": "Add:\nif code_word == \"MAGMA\":\n    shout(\"Access granted!\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
@@ -2196,7 +2197,7 @@
           "trialType": "code",
           "title": "The Secret Word Lock (if / else)",
           "storyPrompt": "New superpower: adding `else:` gives Python a backup plan that runs whenever the `if` check is `False`! The `if` check for `\"EMBER\"` is already written for you. Add an `else:` block underneath so that if the password is wrong, `seal` is set to `\"INTACT\"`.",
-          "objective": "Under the existing `if` statement, add an `else` branch that stores `'INTACT'` in the variable `seal`.",
+          "objective": "Under the existing check, add an otherwise branch that stores 'INTACT' in the variable `seal`.",
           "concepts": [
             "variables",
             "strings",
@@ -2207,9 +2208,9 @@
           "shardReward": 45,
           "unlockId": null,
           "starterCode": {
-            "explorer": "password = \"EMBER\"\nif password == \"EMBER\":\n    seal = \"BROKEN\"\n    shout(\"Seal broken!\")\nelse:\n    \n",
+            "explorer": "# Replace ??? with else and \"INTACT\"!\npassword = \"EMBER\"\nif password == \"EMBER\":\n    seal = \"BROKEN\"\n    shout(\"Seal broken!\")\n???:\n    seal = \"???\"\n",
             "standard": "password = \"EMBER\"\nif password == \"EMBER\":\n    seal = \"BROKEN\"\n    shout(\"Seal broken!\")\n",
-            "challenge": ""
+            "challenge": "password = \"EMBER\"\nif password == \"EMBER\":\n    seal = \"BROKEN\"\n    shout(\"Seal broken!\")\n"
           },
           "referenceSolution": "password = \"EMBER\"\nif password == \"EMBER\":\n    seal = \"BROKEN\"\n    shout(\"Seal broken!\")\nelse:\n    seal = \"INTACT\"\n",
           "testCode": "assert isinstance(seal, str) and seal.strip().upper() == 'BROKEN', f\"Expected seal to be 'BROKEN', got {seal!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call shout(...).\"\nif _norm(_got) != _norm('SEAL BROKEN!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('SEAL BROKEN!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'SEAL BROKEN!', got {_got!r} (check your spelling!)\"\n",
@@ -2269,7 +2270,7 @@
           "trialType": "code",
           "title": "Unchain Emberwing (Conditionals Capstone)",
           "storyPrompt": "Emberwing's magma lock stands before you! Your dragon-key holds 75 ember power, and the lock has 60 lock power. Combine variables, comparisons, and an `if / else` decision to break the lock and free Emberwing!",
-          "objective": "Compare `ember_power` (75) and `lock_power` (60). If `ember_power` is greater than `lock_power`, store `'OPEN'` in the variable `gate_status` and shout `'Emberwing is free!'`. Otherwise, store `'LOCKED'` in the variable `gate_status`.",
+          "objective": "If `ember_power` is greater than `lock_power`, store 'OPEN' in `gate_status` and shout 'Emberwing is free!'. Otherwise, store 'LOCKED' in `gate_status`.",
           "concepts": [
             "variables",
             "comparisons",
@@ -2279,9 +2280,9 @@
           "shardReward": 55,
           "unlockId": "hat-dragon-helm",
           "starterCode": {
-            "explorer": "ember_power = 75\nlock_power = 60\nif ember_power > lock_power:\n    gate_status = \"OPEN\"\n    shout(\"Emberwing is free!\")\nelse:\n    \n",
+            "explorer": "ember_power = 75\nlock_power = 60\nif ember_power > ???:\n    gate_status = \"OPEN\"\n    shout(\"Emberwing is free!\")\nelse:\n    gate_status = \"???\"\n",
             "standard": "ember_power = 75\nlock_power = 60\n",
-            "challenge": ""
+            "challenge": "ember_power = 75\nlock_power = 60\n"
           },
           "referenceSolution": "ember_power = 75\nlock_power = 60\nif ember_power > lock_power:\n    gate_status = \"OPEN\"\n    shout(\"Emberwing is free!\")\nelse:\n    gate_status = \"LOCKED\"\n",
           "testCode": "assert isinstance(gate_status, str) and gate_status.strip().upper() == 'OPEN', f\"Expected gate_status to be 'OPEN', got {gate_status!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call shout(...).\"\nif _norm(_got) != _norm('EMBERWING IS FREE!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('EMBERWING IS FREE!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'EMBERWING IS FREE!', got {_got!r} (check your spelling!)\"\n",
@@ -2313,8 +2314,8 @@
           "trialType": "fix_bug",
           "isBonus": true,
           "title": "Secret Rune: The Cold Flame",
-          "storyPrompt": "You found a glowing volcanic rune! Even though `spark_level` is 90 (well above 50), Emberwing's spark spell refuses to light up. Find Lord Null's logic bug and fix it to unlock a secret tunic and `fire_spark()`!",
-          "objective": "When `spark_level` is above 50, fix the condition so `spark_ready` becomes `True` and Python shouts `FIRE SPARK!`.",
+          "storyPrompt": "You found Emberwing's glowing volcanic rune! Even though `spark_level` is 90 (well above 50), Emberwing's flame spell refuses to light up. Find Lord Null's logic bug and fix it to unlock a secret tunic and `fire_spark()`!",
+          "objective": "When `spark_level` is above 50, fix the check so `spark_ready` becomes `True` and Python shouts 'FIRE SPARK!'.",
           "concepts": [
             "variables",
             "comparisons",
@@ -2331,7 +2332,7 @@
             "equipKey": "slate",
             "spellName": "fire_spark()"
           },
-          "bugSummary": "Spark level is 90, yet the flame check never triggers!",
+          "bugSummary": "Emberwing's `spark_level` is 90, yet the flame check never triggers!",
           "starterCode": {
             "explorer": "# Check the comparison symbol on the if line!\nspark_level = 90\nspark_ready = False\nif spark_level < 50:\n    spark_ready = True\n    shout(\"FIRE SPARK!\")\n",
             "standard": "# Why doesn't spark_level = 90 trigger the spark?\nspark_level = 90\nspark_ready = False\nif spark_level < 50:\n    spark_ready = True\n    shout(\"FIRE SPARK!\")\n",
@@ -2341,7 +2342,7 @@
           "testCode": "assert spark_ready is True, f\"Expected spark_ready is True, got {spark_ready!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call shout(...).\"\nif _norm(_got) != _norm('FIRE SPARK!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('FIRE SPARK!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'FIRE SPARK!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip points at the comparison sign: \"90 is greater than 50, so check which way the arrow points!\"",
-            "tier2_pattern": "if <var> > 50:\n    <actions>",
+            "tier2_pattern": "if <var> > <limit>:\n    <actions>",
             "tier3_walkthrough": "Replace `<` with `>` on the `if` line:\nif spark_level > 50:"
           },
           "difficultyOverride": null,
@@ -2368,7 +2369,7 @@
           "trialType": "fix_bug",
           "title": "Skill Rune: The Silent Steam Vent",
           "storyPrompt": "A steam vent in Cinder Cavern should warn you when it is about to blow. Lord Null broke the warning, so Python stops with an error instead.",
-          "objective": "Fix the broken `if` statement so Python shouts `STAND BACK!`.",
+          "objective": "Fix the broken branch line so Python shouts 'STAND BACK!'.",
           "concepts": [
             "variables",
             "comparisons",
@@ -2424,7 +2425,7 @@
           "starterCode": {
             "explorer": "coal = 9\ntorch = \"DARK\"\nif coal > 4:\n    torch = \"???\"\n    shout(\"Torch on!\")\n",
             "standard": "coal = 9\ntorch = \"DARK\"\nif coal > 4:\n",
-            "challenge": ""
+            "challenge": "coal = 9\ntorch = \"DARK\"\n"
           },
           "referenceSolution": "coal = 9\ntorch = \"DARK\"\nif coal > 4:\n    torch = \"LIT\"\n    shout(\"Torch on!\")\n",
           "testCode": "_want_torch = 'LIT'\nassert torch == _want_torch, f\"Expected `torch` to be {_want_torch!r}, got {torch!r}\"\n_want = 'TORCH ON!'\n_got = OUTPUT.strip()\nassert _got, \"Nothing was said yet! Make sure you call shout(...).\"\nif _got != _want and _got.replace(' ', '') == _want.replace(' ', ''):\n    assert False, f\"Almost! Check the spaces between words (got {_got!r}).\"\nassert _got == _want, f\"Expected {_want!r}, got {_got!r} (check your spelling and capital letters!)\"\n",
@@ -2456,7 +2457,7 @@
           "trialType": "code",
           "title": "Skill Rune: Is the Lava Safe?",
           "storyPrompt": "Emberwing's lava pool starts out safe, but it gets hotter and hotter. A Boolean switch can flip the other way too: from `True` to `False`. Remember, `True` and `False` have capital letters and no quotes.",
-          "objective": "Inside the existing `if` statement, indent 4 spaces to update the variable `safe` to `False` and shout `'Not safe!'`.",
+          "objective": "If `lava` is greater than 80, update the variable `safe` to `False` and shout 'Not safe!'.",
           "concepts": [
             "booleans",
             "variables",
@@ -2470,7 +2471,7 @@
           "starterCode": {
             "explorer": "lava = 95\nsafe = True\nif lava > 80:\n    safe = ???\n    shout(\"Not safe!\")\n",
             "standard": "lava = 95\nsafe = True\nif lava > 80:\n",
-            "challenge": ""
+            "challenge": "lava = 95\nsafe = True\n"
           },
           "referenceSolution": "lava = 95\nsafe = True\nif lava > 80:\n    safe = False\n    shout(\"Not safe!\")\n",
           "testCode": "assert safe is False, f'Expected safe is False (capital F, no quotes!), got {safe!r}'\n_want = 'NOT SAFE!'\n_got = OUTPUT.strip()\nassert _got, \"Nothing was said yet! Make sure you call shout(...).\"\nif _got != _want and _got.replace(' ', '') == _want.replace(' ', ''):\n    assert False, f\"Almost! Check the spaces between words (got {_got!r}).\"\nassert _got == _want, f\"Expected {_want!r}, got {_got!r} (check your spelling and capital letters!)\"\n",
@@ -2502,7 +2503,7 @@
           "trialType": "fix_bug",
           "title": "Skill Rune: Emberwing's Snack Check",
           "storyPrompt": "Emberwing only smiles when the snack is coal. Lord Null broke the snack check, and now Python stops with an error on the `if` line. One `=` stores a value, and two `==` ask if two values are equal.",
-          "objective": "Fix the comparison in the `if` statement so `mood` becomes `'HAPPY'` and Python shouts `YUM, COAL!`.",
+          "objective": "Fix the comparison on the branch line so `mood` becomes 'HAPPY' and Python shouts 'YUM, COAL!'.",
           "concepts": [
             "variables",
             "strings",
@@ -2563,7 +2564,7 @@
           "starterCode": {
             "explorer": "color = \"RED\"\nif color == \"???\":\n    shout(\"Fire crystal!\")\n",
             "standard": "color = \"RED\"\n",
-            "challenge": ""
+            "challenge": "color = \"RED\"\n"
           },
           "referenceSolution": "color = \"RED\"\nif color == \"RED\":\n    shout(\"Fire crystal!\")\n",
           "testCode": "_want = 'FIRE CRYSTAL!'\n_got = OUTPUT.strip()\nassert _got, \"Nothing was said yet! Make sure you call shout(...).\"\nif _got != _want and _got.replace(' ', '') == _want.replace(' ', ''):\n    assert False, f\"Almost! Check the spaces between words (got {_got!r}).\"\nassert _got == _want, f\"Expected {_want!r}, got {_got!r} (check your spelling and capital letters!)\"\n",
@@ -2592,7 +2593,7 @@
           "trialType": "code",
           "title": "Skill Rune: Torches in the Tunnel",
           "storyPrompt": "Bram says the deep tunnel is only bright with more than 5 torches. The `if` part is already written. Give Python a backup plan with `else:` for when there are not enough torches.",
-          "objective": "Under the existing `if` statement, add an `else` branch that stores `'DARK'` in the variable `tunnel`.",
+          "objective": "Under the existing check, add an otherwise branch that stores 'DARK' in the variable `tunnel`.",
           "concepts": [
             "variables",
             "comparisons",
@@ -2603,9 +2604,9 @@
           "unlockId": null,
           "skillRuneFor": "trial-03-05",
           "starterCode": {
-            "explorer": "torches = 3\nif torches > 5:\n    tunnel = \"BRIGHT\"\n    shout(\"I can see!\")\nelse:\n    \n",
+            "explorer": "torches = 3\nif torches > 5:\n    tunnel = \"BRIGHT\"\n    shout(\"I can see!\")\n???:\n    tunnel = \"???\"\n",
             "standard": "torches = 3\nif torches > 5:\n    tunnel = \"BRIGHT\"\n    shout(\"I can see!\")\n",
-            "challenge": ""
+            "challenge": "torches = 3\nif torches > 5:\n    tunnel = \"BRIGHT\"\n    shout(\"I can see!\")\n"
           },
           "referenceSolution": "torches = 3\nif torches > 5:\n    tunnel = \"BRIGHT\"\n    shout(\"I can see!\")\nelse:\n    tunnel = \"DARK\"\n",
           "testCode": "_want_tunnel = 'DARK'\nassert tunnel == _want_tunnel, f\"Expected `tunnel` to be {_want_tunnel!r}, got {tunnel!r}\"\nassert OUTPUT.strip() == '', f\"When torches is 3, the if branch should not shout (got {OUTPUT.strip()!r}).\"\n",
@@ -2712,7 +2713,7 @@
           "trialType": "code",
           "title": "Meet <= (At Most) & >= (At Least)",
           "storyPrompt": "Welcome to Frostbite Hollow! Let's add two handy comparisons to your toolkit: `<=` (**less than or equal to**, or \"at most\") and `>=` (**greater than or equal to**, or \"at least\"). Practice a quick 2-line `if` check with `<=`!",
-          "objective": "If `temp` is at most 0 (less than or equal to 0), say `'FROZEN'`.",
+          "objective": "If `temp` is at most 0, say 'FROZEN'.",
           "concepts": [
             "comparisons",
             "conditionals_if",
@@ -2723,20 +2724,20 @@
           "starterCode": {
             "explorer": "temp = 0\nif temp <= ???:\n    say(\"FROZEN\")\n",
             "standard": "temp = 0\n",
-            "challenge": ""
+            "challenge": "temp = 0\n"
           },
           "referenceSolution": "temp = 0\nif temp <= 0:\n    say(\"FROZEN\")\n",
           "testCode": "assert OUTPUT.strip() == 'FROZEN', f'Expected \"FROZEN\", got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip shivers: \"Use `<=` (less than or equal to) so `0 <= 0` is `True`, end with `:`, and indent `say(...)` 4 spaces.\"",
-            "tier2_pattern": "if temp <= 0:\n    say(\"<word>\")",
+            "tier2_pattern": "if temp <= <limit>:\n    say(\"<word>\")",
             "tier3_walkthrough": "Add:\nif temp <= 0:\n    say(\"FROZEN\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
             "if",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -2825,7 +2826,7 @@
           "trialType": "code",
           "title": "Snowstorm Wind Gauge",
           "storyPrompt": "Time to try `elif` yourself! The snowstorm gauge already handles `BLIZZARD` (`wind >= 60`) and `CALM` (`else:`). Add an `elif` branch in the middle so that when `wind >= 30`, `weather` is set to `\"GUSTY\"`.",
-          "objective": "Between the existing `if` and `else` blocks, add an `elif` branch: if `wind` is at least 30, store `'GUSTY'` in the variable `weather`.",
+          "objective": "Between the existing top and bottom branches, add a middle branch so when `wind` is at least 30, 'GUSTY' is stored in `weather`.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -2834,15 +2835,15 @@
           "shardReward": 45,
           "unlockId": null,
           "starterCode": {
-            "explorer": "wind = 45\nif wind >= 60:\n    weather = \"BLIZZARD\"\nelif wind >= 30:\n    weather = \"GUSTY\"\nelse:\n    \nsay(weather)\n",
+            "explorer": "# Fill in elif and \"GUSTY\" for the middle branch!\nwind = 45\nif wind >= 60:\n    weather = \"BLIZZARD\"\n??? wind >= 30:\n    weather = \"???\"\nelse:\n    weather = \"CALM\"\nsay(weather)\n",
             "standard": "wind = 45\nif wind >= 60:\n    weather = \"BLIZZARD\"\n# Add your elif branch for wind >= 30 here:\n\nelse:\n    weather = \"CALM\"\nsay(weather)\n",
-            "challenge": ""
+            "challenge": "wind = 45\nif wind >= 60:\n    weather = \"BLIZZARD\"\n\nelse:\n    weather = \"CALM\"\nsay(weather)\n"
           },
           "referenceSolution": "wind = 45\nif wind >= 60:\n    weather = \"BLIZZARD\"\nelif wind >= 30:\n    weather = \"GUSTY\"\nelse:\n    weather = \"CALM\"\nsay(weather)\n",
           "testCode": "assert isinstance(weather, str) and weather.strip().upper() == 'GUSTY', f\"Expected weather to be 'GUSTY', got {weather!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('GUSTY'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('GUSTY')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'GUSTY', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip points between `if` and `else:`: \"The new `elif` line sits at 0 spaces like the others, and its action is indented 4 spaces underneath it.\"",
-            "tier2_pattern": "elif wind >= 30:\n    weather = \"<label>\"",
+            "tier2_pattern": "elif wind >= <limit>:\n    weather = \"<label>\"",
             "tier3_walkthrough": "Insert these two lines between `if` and `else:`:\nelif wind >= 30:\n    weather = \"GUSTY\""
           },
           "difficultyOverride": null,
@@ -2851,7 +2852,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -2900,7 +2901,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -2928,7 +2929,7 @@
           "trialType": "fix_bug",
           "title": "The Frozen Temperature Gate",
           "storyPrompt": "Lord Null froze the temperature gate so the spell crashes with an error before it can check `temp = 5`. Look closely at the end of each branch line and fix the gate!",
-          "objective": "Fix the error in the `if`/`elif`/`else` chain so `ice_state` becomes `'slush'` and Python says `slush`.",
+          "objective": "Fix the broken middle branch line so `ice_state` becomes 'slush' and Python says 'slush'.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -2955,7 +2956,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -2977,7 +2978,7 @@
           "trialType": "code",
           "title": "Four-Tier Explorer Badge",
           "storyPrompt": "You can chain more than one `elif`! The Explorer Badge already checks `GOLD` (`>= 80`), `SILVER` (`>= 40`), and `STARTER` (`else:`). Add a second `elif` for `BRONZE` (`shards >= 10`) right before `else:`.",
-          "objective": "Right before the existing `else` block, add a second `elif` branch: if `shards` is at least 10, store `'BRONZE'` in the variable `badge`.",
+          "objective": "Right before the final branch, add another middle branch so when `shards` is at least 10, 'BRONZE' is stored in `badge`.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -2986,15 +2987,15 @@
           "shardReward": 50,
           "unlockId": null,
           "starterCode": {
-            "explorer": "shards = 20 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\nelif shards >= 10:\n    \nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
+            "explorer": "shards = 20 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\nelif shards >= ???:\n    badge = \"???\"\nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
             "standard": "shards = 20 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\n# Add your elif branch for shards >= 10 here:\n\nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
-            "challenge": ""
+            "challenge": "shards = 20 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\n\nelse:\n    badge = \"STARTER\"\nsay(badge)\n"
           },
           "referenceSolution": "shards = 20 + 5\nif shards >= 80:\n    badge = \"GOLD\"\nelif shards >= 40:\n    badge = \"SILVER\"\nelif shards >= 10:\n    badge = \"BRONZE\"\nelse:\n    badge = \"STARTER\"\nsay(badge)\n",
           "testCode": "assert shards == 25, f\"Expected 25 shards, got {shards!r}\"\nassert isinstance(badge, str) and badge.strip().upper() == 'BRONZE', f\"Expected badge to be 'BRONZE', got {badge!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('BRONZE'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('BRONZE')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'BRONZE', got {_got!r} (check your spelling!)\"\n",
           "hints": {
             "tier1_nudge": "Pip sparkles: \"Python stops at the first `True` branch, so 25 will reach your new `elif` right before `else:`.\"",
-            "tier2_pattern": "elif shards >= 10:\n    badge = \"<label>\"",
+            "tier2_pattern": "elif shards >= <limit>:\n    badge = \"<label>\"",
             "tier3_walkthrough": "Complete the branches:\nelif shards >= 10:\n    badge = \"BRONZE\""
           },
           "difficultyOverride": null,
@@ -3004,7 +3005,7 @@
             "else",
             "compare",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3061,7 +3062,7 @@
           "trialType": "code",
           "title": "Matching Rune Words with elif",
           "storyPrompt": "You can also match rune words with `elif` and `==`! The `\"FIRE\"` check and `else:` backup are already in place. Add an `elif` branch for `rune == \"ICE\"` that sets `action = \"GLOW\"`.",
-          "objective": "Between the existing `if` and `else` blocks, add an `elif` branch: if `rune` equals `'ICE'`, store `'GLOW'` in the variable `action`.",
+          "objective": "Between the existing top and bottom branches, add a middle branch so when `rune` equals 'ICE', 'GLOW' is stored in `action`.",
           "concepts": [
             "conditionals_elif_else",
             "strings",
@@ -3071,9 +3072,9 @@
           "shardReward": 50,
           "unlockId": null,
           "starterCode": {
-            "explorer": "rune = \"ICE\"\nif rune == \"FIRE\":\n    action = \"MELT\"\nelif rune == \"ICE\":\n    \nelse:\n    action = \"WAIT\"\nsay(action)\n",
+            "explorer": "rune = \"ICE\"\nif rune == \"FIRE\":\n    action = \"MELT\"\nelif rune == \"???\":\n    action = \"???\"\nelse:\n    action = \"WAIT\"\nsay(action)\n",
             "standard": "rune = \"ICE\"\nif rune == \"FIRE\":\n    action = \"MELT\"\n# Add your elif branch for rune == \"ICE\" here:\n\nelse:\n    action = \"WAIT\"\nsay(action)\n",
-            "challenge": ""
+            "challenge": "rune = \"ICE\"\nif rune == \"FIRE\":\n    action = \"MELT\"\n\nelse:\n    action = \"WAIT\"\nsay(action)\n"
           },
           "referenceSolution": "rune = \"ICE\"\nif rune == \"FIRE\":\n    action = \"MELT\"\nelif rune == \"ICE\":\n    action = \"GLOW\"\nelse:\n    action = \"WAIT\"\nsay(action)\n",
           "testCode": "assert isinstance(action, str) and action.strip().upper() == 'GLOW', f\"Expected action to be 'GLOW', got {action!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('GLOW'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('GLOW')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'GLOW', got {_got!r} (check your spelling!)\"\n",
@@ -3088,7 +3089,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3121,7 +3122,7 @@
           "starterCode": {
             "explorer": "hill = 15\nif hill >= 20:\n    sled = \"FAST\"\nelif hill >= ???:\n    sled = \"STEADY\"\nelse:\n    sled = ???\nsay(sled)\n",
             "standard": "hill = 15\n# 1. if hill is at least 20, sled is \"FAST\"\n# 2. elif hill is at least 10, sled is \"STEADY\"\n# 3. else, sled is \"SLOW\"\n# 4. say sled\n",
-            "challenge": ""
+            "challenge": "hill = 15\n"
           },
           "referenceSolution": "hill = 15\nif hill >= 20:\n    sled = \"FAST\"\nelif hill >= 10:\n    sled = \"STEADY\"\nelse:\n    sled = \"SLOW\"\nsay(sled)\n",
           "testCode": "_want = 'STEADY'\nassert sled == _want, f'Expected sled == {_want!r}, got {sled!r}'\n_want = 'STEADY'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
@@ -3136,7 +3137,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3164,7 +3165,7 @@
           "trialType": "code",
           "title": "Free Glacier (Multi-Branch Capstone)",
           "storyPrompt": "Glacier's crystal vault needs at least 20 frost crystals! You found 4 clusters with 5 crystals each. Use `*` from Mossy Ruins to get the total, then use a three-way branch where each path does something different: the vault opens, it warns you that you are short, or it stays silent.",
-          "objective": "Create the variable `crystals` storing `4 * 5`. Then write an `if / elif / else` chain: if `crystals` is at least 20, store `True` in `vault_open` and say `'Glacier is free!'`; else if `crystals` is at least 10, store `False` in `vault_open` and say `'Not enough crystals!'`; otherwise, store `False` in `vault_open`.",
+          "objective": "Create the variable `crystals` by multiplying 4 and 5. Next, if `crystals` is at least 20, store `True` in `vault_open` and say 'Glacier is free!'; else if `crystals` is at least 10, store `False` in `vault_open` and say 'Not enough crystals!'; otherwise, store `False` in `vault_open`.",
           "concepts": [
             "variables",
             "basic_math",
@@ -3175,7 +3176,7 @@
           "shardReward": 60,
           "unlockId": null,
           "starterCode": {
-            "explorer": "crystals = 4 * 5\nif crystals >= 20:\n    vault_open = True\n    \nelif crystals >= 10:\n    vault_open = False\n    \nelse:\n    vault_open = False\n",
+            "explorer": "crystals = 4 * ???\nif crystals >= 20:\n    vault_open = ???\n    say(\"Glacier is free!\")\nelif crystals >= ???:\n    vault_open = False\n    say(\"Not enough crystals!\")\nelse:\n    vault_open = False\n",
             "standard": "crystals = 4 * 5\n",
             "challenge": ""
           },
@@ -3194,7 +3195,7 @@
             "compare",
             "math_op",
             "bool",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3248,13 +3249,13 @@
             },
             {
               "id": "b",
-              "label": "PERFECT TEN",
-              "explanation": "Bullseye! `10 > 10` is `False`, so Python checks `elif snowballs == 10:`, which is `True`! It says `PERFECT TEN`."
+              "label": "KEEP PACKING",
+              "explanation": "Not quite! `elif snowballs == 10` matches before Python ever reaches `else:`."
             },
             {
               "id": "c",
-              "label": "KEEP PACKING",
-              "explanation": "Not quite! `elif snowballs == 10` matches before Python ever reaches `else:`."
+              "label": "PERFECT TEN",
+              "explanation": "Bullseye! `10 > 10` is `False`, so Python checks `elif snowballs == 10:`, which is `True`! It says `PERFECT TEN`."
             },
             {
               "id": "d",
@@ -3262,11 +3263,11 @@
               "explanation": "Look inside the `say(...)` calls: each branch says a message string, not the number 10."
             }
           ],
-          "correctChoiceId": "b",
+          "correctChoiceId": "c",
           "hints": {
             "tier1_nudge": "Pip tosses a snowball: \"Is 10 greater than 10? Nope! Check the `elif` next.\"",
             "tier2_pattern": "`>` means greater than (not equal), so a value equal to the limit fails it and moves on to the `elif`.",
-            "tier3_walkthrough": "Tap Option B (`PERFECT TEN`). `10 > 10` is `False`, so the `elif snowballs == 10` branch runs instead."
+            "tier3_walkthrough": "Tap Option C (`PERFECT TEN`). `10 > 10` is `False`, so the `elif snowballs == 10` branch runs instead."
           },
           "difficultyOverride": null
         },
@@ -3287,7 +3288,7 @@
           "starterCode": {
             "explorer": "fish = 2\nif fish <= ???:\n    say(\"MORE FISH\")\n",
             "standard": "fish = 2\n",
-            "challenge": ""
+            "challenge": "fish = 2\n"
           },
           "referenceSolution": "fish = 2\nif fish <= 3:\n    say(\"MORE FISH\")\n",
           "testCode": "_want = 'MORE FISH'\n_got = OUTPUT.strip()\nassert _got, \"Nothing was said yet! Make sure you call say(...).\"\nif _got != _want and _got.replace(' ', '') == _want.replace(' ', ''):\n    assert False, f\"Almost! Check the spaces between words (got {_got!r}).\"\nassert _got == _want, f\"Expected {_want!r}, got {_got!r} (check your spelling and capital letters!)\"\n",
@@ -3300,7 +3301,7 @@
           "requiredConstructs": [
             "if",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3322,7 +3323,7 @@
           "trialType": "code",
           "title": "Skill Rune: The Snowy Mountain Path",
           "storyPrompt": "Glacier guards the mountain path. Deep snow closes the path, and no snow keeps it clear. Add the middle branch with `elif` for when the snow is somewhere in between.",
-          "objective": "Between the existing `if` and `else` blocks, add an `elif` branch: if `snow` is at least 15, store `'SLOW'` in the variable `path`.",
+          "objective": "Between the existing top and bottom branches, add a middle branch so when `snow` is at least 15, 'SLOW' is stored in `path`.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -3334,7 +3335,7 @@
           "starterCode": {
             "explorer": "snow = 25\nif snow >= 40:\n    path = \"CLOSED\"\nelif snow >= ???:\n    path = \"SLOW\"\nelse:\n    path = \"CLEAR\"\nsay(path)\n",
             "standard": "snow = 25\nif snow >= 40:\n    path = \"CLOSED\"\n# Add your elif branch for snow >= 15 here:\n\nelse:\n    path = \"CLEAR\"\nsay(path)\n",
-            "challenge": ""
+            "challenge": "snow = 25\nif snow >= 40:\n    path = \"CLOSED\"\n\nelse:\n    path = \"CLEAR\"\nsay(path)\n"
           },
           "referenceSolution": "snow = 25\nif snow >= 40:\n    path = \"CLOSED\"\nelif snow >= 15:\n    path = \"SLOW\"\nelse:\n    path = \"CLEAR\"\nsay(path)\n",
           "testCode": "_want_path = 'SLOW'\nassert path == _want_path, f\"Expected `path` to be {_want_path!r}, got {path!r}\"\n_want = 'SLOW'\n_got = OUTPUT.strip()\nassert _got, \"Nothing was said yet! Make sure you call say(...).\"\nif _got != _want and _got.replace(' ', '') == _want.replace(' ', ''):\n    assert False, f\"Almost! Check the spaces between words (got {_got!r}).\"\nassert _got == _want, f\"Expected {_want!r}, got {_got!r} (check your spelling and capital letters!)\"\n",
@@ -3349,7 +3350,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3415,7 +3416,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3443,7 +3444,7 @@
           "trialType": "code",
           "title": "Skill Rune: Marks on the Ice Wall",
           "storyPrompt": "Glacier's ice wall has marks for how high you climb. It already checks PEAK, CLIFF, and BASE. Add a second `elif` so climbers who reach at least 30 get the LEDGE mark.",
-          "objective": "Right before the existing `else` block, add a second `elif` branch: if `height` is at least 30, store `'LEDGE'` in the variable `mark`.",
+          "objective": "Right before the final branch, add another middle branch so when `height` is at least 30, 'LEDGE' is stored in `mark`.",
           "concepts": [
             "conditionals_elif_else",
             "comparisons",
@@ -3453,9 +3454,9 @@
           "unlockId": null,
           "skillRuneFor": "trial-04-04",
           "starterCode": {
-            "explorer": "height = 35\nif height >= 90:\n    mark = \"PEAK\"\nelif height >= 60:\n    mark = \"CLIFF\"\nelif height >= 30:\n    \nelse:\n    mark = \"BASE\"\nsay(mark)\n",
+            "explorer": "height = 35\nif height >= 90:\n    mark = \"PEAK\"\nelif height >= 60:\n    mark = \"CLIFF\"\nelif height >= ???:\n    mark = \"???\"\nelse:\n    mark = \"BASE\"\nsay(mark)\n",
             "standard": "height = 35\nif height >= 90:\n    mark = \"PEAK\"\nelif height >= 60:\n    mark = \"CLIFF\"\n# Add your elif branch for height >= 30 here:\n\nelse:\n    mark = \"BASE\"\nsay(mark)\n",
-            "challenge": ""
+            "challenge": "height = 35\nif height >= 90:\n    mark = \"PEAK\"\nelif height >= 60:\n    mark = \"CLIFF\"\n\nelse:\n    mark = \"BASE\"\nsay(mark)\n"
           },
           "referenceSolution": "height = 35\nif height >= 90:\n    mark = \"PEAK\"\nelif height >= 60:\n    mark = \"CLIFF\"\nelif height >= 30:\n    mark = \"LEDGE\"\nelse:\n    mark = \"BASE\"\nsay(mark)\n",
           "testCode": "_want_mark = 'LEDGE'\nassert mark == _want_mark, f\"Expected `mark` to be {_want_mark!r}, got {mark!r}\"\n_want = 'LEDGE'\n_got = OUTPUT.strip()\nassert _got, \"Nothing was said yet! Make sure you call say(...).\"\nif _got != _want and _got.replace(' ', '') == _want.replace(' ', ''):\n    assert False, f\"Almost! Check the spaces between words (got {_got!r}).\"\nassert _got == _want, f\"Expected {_want!r}, got {_got!r} (check your spelling and capital letters!)\"\n",
@@ -3470,7 +3471,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3516,7 +3517,7 @@
           "trialType": "code",
           "title": "Skill Rune: Ice Flag Signals",
           "storyPrompt": "Sled riders in Frostbite Hollow watch a flag. A red flag means STOP. Add an `elif` with `==` so a blue flag means GO.",
-          "objective": "Between the existing `if` and `else` blocks, add an `elif` branch: if `flag` equals `'BLUE'`, store `'GO'` in the variable `signal`.",
+          "objective": "Between the existing top and bottom branches, add a middle branch so when `flag` equals 'BLUE', 'GO' is stored in `signal`.",
           "concepts": [
             "conditionals_elif_else",
             "strings",
@@ -3527,9 +3528,9 @@
           "unlockId": null,
           "skillRuneFor": "trial-04-05",
           "starterCode": {
-            "explorer": "flag = \"BLUE\"\nif flag == \"RED\":\n    signal = \"STOP\"\nelif flag == \"BLUE\":\n    \nelse:\n    signal = \"WAIT\"\nsay(signal)\n",
+            "explorer": "flag = \"BLUE\"\nif flag == \"RED\":\n    signal = \"STOP\"\nelif flag == \"???\":\n    signal = \"???\"\nelse:\n    signal = \"WAIT\"\nsay(signal)\n",
             "standard": "flag = \"BLUE\"\nif flag == \"RED\":\n    signal = \"STOP\"\n# Add your elif branch for flag == \"BLUE\" here:\n\nelse:\n    signal = \"WAIT\"\nsay(signal)\n",
-            "challenge": ""
+            "challenge": "flag = \"BLUE\"\nif flag == \"RED\":\n    signal = \"STOP\"\n\nelse:\n    signal = \"WAIT\"\nsay(signal)\n"
           },
           "referenceSolution": "flag = \"BLUE\"\nif flag == \"RED\":\n    signal = \"STOP\"\nelif flag == \"BLUE\":\n    signal = \"GO\"\nelse:\n    signal = \"WAIT\"\nsay(signal)\n",
           "testCode": "_want_signal = 'GO'\nassert signal == _want_signal, f\"Expected `signal` to be {_want_signal!r}, got {signal!r}\"\n_want = 'GO'\n_got = OUTPUT.strip()\nassert _got, \"Nothing was said yet! Make sure you call say(...).\"\nif _got != _want and _got.replace(' ', '') == _want.replace(' ', ''):\n    assert False, f\"Almost! Check the spaces between words (got {_got!r}).\"\nassert _got == _want, f\"Expected {_want!r}, got {_got!r} (check your spelling and capital letters!)\"\n",
@@ -3544,7 +3545,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3584,7 +3585,7 @@
           "starterCode": {
             "explorer": "frost = 8\nif frost >= 15:\n    coat = \"THICK\"\nelif frost >= ???:\n    coat = \"LIGHT\"\nelse:\n    coat = ???\nsay(coat)\n",
             "standard": "frost = 8\n# 1. if frost is at least 15, coat is \"THICK\"\n# 2. elif frost is at least 5, coat is \"LIGHT\"\n# 3. else, coat is \"NONE\"\n# 4. say coat\n",
-            "challenge": ""
+            "challenge": "frost = 8\n"
           },
           "referenceSolution": "frost = 8\nif frost >= 15:\n    coat = \"THICK\"\nelif frost >= 5:\n    coat = \"LIGHT\"\nelse:\n    coat = \"NONE\"\nsay(coat)\n",
           "testCode": "_want_coat = 'LIGHT'\nassert coat == _want_coat, f\"Expected `coat` to be {_want_coat!r}, got {coat!r}\"\n_want = 'LIGHT'\n_got = OUTPUT.strip()\nassert _got, \"Nothing was said yet! Make sure you call say(...).\"\nif _got != _want and _got.replace(' ', '') == _want.replace(' ', ''):\n    assert False, f\"Almost! Check the spaces between words (got {_got!r}).\"\nassert _got == _want, f\"Expected {_want!r}, got {_got!r} (check your spelling and capital letters!)\"\n",
@@ -3599,7 +3600,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3779,7 +3780,7 @@
           "requiredConstructs": [
             "bool_op",
             "if",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3811,7 +3812,7 @@
           "starterCode": {
             "explorer": "has_moss_key = True\nhas_bark_key = True\ndoor_open = has_moss_key and ???\nsay(door_open)\n",
             "standard": "has_moss_key = True\nhas_bark_key = True\n",
-            "challenge": ""
+            "challenge": "has_moss_key = True\nhas_bark_key = True\n"
           },
           "referenceSolution": "has_moss_key = True\nhas_bark_key = True\ndoor_open = has_moss_key and has_bark_key\nsay(door_open)\n",
           "testCode": "assert door_open is True, f'Expected door_open to be True, got {door_open!r}'\n_want = 'True'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
@@ -3824,7 +3825,7 @@
           "requiredConstructs": [
             "assign",
             "bool_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3855,7 +3856,7 @@
           "starterCode": {
             "explorer": "level = 4\nhas_map = True\npath = \"CLOSED\"\nif (level >= 3) and ???:\n    path = \"OPEN\"\n    say(path)\n",
             "standard": "level = 4\nhas_map = True\npath = \"CLOSED\"\n",
-            "challenge": ""
+            "challenge": "level = 4\nhas_map = True\npath = \"CLOSED\"\n"
           },
           "referenceSolution": "level = 4\nhas_map = True\npath = \"CLOSED\"\nif (level >= 3) and has_map:\n    path = \"OPEN\"\n    say(path)\n",
           "testCode": "_want = 'OPEN'\nassert path == _want, f'Expected path == {_want!r}, got {path!r}'\n_want = 'OPEN'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
@@ -3869,7 +3870,7 @@
             "if",
             "bool_op",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3909,7 +3910,7 @@
           "starterCode": {
             "explorer": "has_basket = False\nhas_friend = True\ncan_pick = has_basket or ???\nif can_pick:\n    say(\"Berries!\")\n",
             "standard": "has_basket = False\nhas_friend = True\n",
-            "challenge": ""
+            "challenge": "has_basket = False\nhas_friend = True\n"
           },
           "referenceSolution": "has_basket = False\nhas_friend = True\ncan_pick = has_basket or has_friend\nif can_pick:\n    say(\"Berries!\")\n",
           "testCode": "assert can_pick is True, f'Expected can_pick to be True, got {can_pick!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('Berries!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Berries!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Berries!', got {_got!r} (check your spelling!)\"\n",
@@ -3923,7 +3924,7 @@
             "assign",
             "bool_op",
             "if",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -3994,7 +3995,7 @@
           "starterCode": {
             "explorer": "gap = 7\nhas_wings = True\ncan_cross = (gap <= 4) or ???\nif can_cross:\n    say(\"Crossed!\")\n",
             "standard": "gap = 7\nhas_wings = True\n",
-            "challenge": ""
+            "challenge": "gap = 7\nhas_wings = True\n"
           },
           "referenceSolution": "gap = 7\nhas_wings = True\ncan_cross = (gap <= 4) or has_wings\nif can_cross:\n    say(\"Crossed!\")\n",
           "testCode": "assert can_cross is True, f'Expected can_cross to be True, got {can_cross!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('Crossed!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Crossed!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Crossed!', got {_got!r} (check your spelling!)\"\n",
@@ -4009,7 +4010,7 @@
             "bool_op",
             "compare",
             "if",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4038,7 +4039,7 @@
           "trialType": "code",
           "title": "Flip It Around: not",
           "storyPrompt": "Python's `not` keyword flips a Boolean upside down: `not False` becomes `True`, and `not True` becomes `False`! Check if Bramble is `not is_asleep` so you can talk to him.",
-          "objective": "If `is_asleep` is `False` (using `not`), update the variable `status` to `'AWAKE'` and say `'Bramble hears you!'`.",
+          "objective": "If `is_asleep` is `False` using not, update the variable `status` to 'AWAKE' and say 'Bramble hears you!'.",
           "concepts": [
             "boolean_logic",
             "booleans",
@@ -4048,9 +4049,9 @@
           "shardReward": 55,
           "unlockId": null,
           "starterCode": {
-            "explorer": "is_asleep = False\nstatus = \"QUIET\"\nif not is_asleep:\n    status = \"AWAKE\"\n",
+            "explorer": "is_asleep = False\nstatus = \"QUIET\"\nif ??? is_asleep:\n    status = \"AWAKE\"\n    say(\"Bramble hears you!\")\n",
             "standard": "is_asleep = False\nstatus = \"QUIET\"\n",
-            "challenge": ""
+            "challenge": "is_asleep = False\nstatus = \"QUIET\"\n"
           },
           "referenceSolution": "is_asleep = False\nstatus = \"QUIET\"\nif not is_asleep:\n    status = \"AWAKE\"\n    say(\"Bramble hears you!\")\n",
           "testCode": "assert isinstance(status, str) and status.strip().upper() == 'AWAKE', f\"Expected status to be 'AWAKE', got {status!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('Bramble hears you!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Bramble hears you!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Bramble hears you!', got {_got!r} (check your spelling!)\"\n",
@@ -4063,7 +4064,7 @@
           "requiredConstructs": [
             "if",
             "bool_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4109,7 +4110,7 @@
           "trialType": "fix_bug",
           "title": "The Tangled Vine Check",
           "storyPrompt": "Another quick indentation check! Lord Null un-indented the two lines inside `if not is_locked:`. Indent both lines 4 spaces so the Echo Woods path clears!",
-          "objective": "Fix the indentation inside `if not is_locked:` so `path` becomes `'CLEAR'` and Python says `CLEAR`.",
+          "objective": "Fix the indentation on both lines inside the check so `path` becomes 'CLEAR' and Python says 'CLEAR'.",
           "concepts": [
             "boolean_logic",
             "conditionals_if",
@@ -4134,7 +4135,7 @@
           "requiredConstructs": [
             "if",
             "bool_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4153,7 +4154,7 @@
           "trialType": "code",
           "title": "Awaken Bramble (Logic Capstone)",
           "storyPrompt": "Bramble sleeps behind a treetop gate with two rules. You must sing at least 5 forest songs, and it must not be night. Use `and` to join the rules, and `not` to flip the night check.",
-          "objective": "If `songs` is at least 5 and it is not night (use `not` on `is_night`), update the variable `gate_open` to `True` and say `'Bramble is free!'`.",
+          "objective": "If `songs` is at least 5 and it is not night using not on `is_night`, update the variable `gate_open` to `True` and say 'Bramble is free!'.",
           "concepts": [
             "boolean_logic",
             "comparisons",
@@ -4163,9 +4164,9 @@
           "shardReward": 65,
           "unlockId": null,
           "starterCode": {
-            "explorer": "songs = 6\nis_night = False\ngate_open = False\nif (songs >= 5) and not ???:\n    gate_open = True\n    \n",
+            "explorer": "songs = 6\nis_night = False\ngate_open = False\nif (songs >= ???) and not ???:\n    gate_open = True\n    say(\"Bramble is free!\")\n",
             "standard": "songs = 6\nis_night = False\ngate_open = False\n",
-            "challenge": ""
+            "challenge": "songs = 6\nis_night = False\ngate_open = False\n"
           },
           "referenceSolution": "songs = 6\nis_night = False\ngate_open = False\nif (songs >= 5) and not is_night:\n    gate_open = True\n    say(\"Bramble is free!\")\n",
           "testCode": "assert gate_open is True, f'Expected gate_open to be True, got {gate_open!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('Bramble is free!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Bramble is free!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Bramble is free!', got {_got!r} (check your spelling!)\"\n",
@@ -4179,7 +4180,7 @@
             "if",
             "bool_op",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4242,7 +4243,7 @@
           "requiredConstructs": [
             "bool_op",
             "if",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4289,7 +4290,7 @@
           "requiredConstructs": [
             "bool_op",
             "if",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4321,7 +4322,7 @@
           "starterCode": {
             "explorer": "has_acorn = True\nhas_feather = True\nnest_open = has_acorn and ???\nsay(nest_open)\n",
             "standard": "has_acorn = True\nhas_feather = True\n",
-            "challenge": ""
+            "challenge": "has_acorn = True\nhas_feather = True\n"
           },
           "referenceSolution": "has_acorn = True\nhas_feather = True\nnest_open = has_acorn and has_feather\nsay(nest_open)\n",
           "testCode": "assert nest_open is True, f'Expected nest_open to be True, got {nest_open!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = 'True'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -4334,7 +4335,7 @@
           "requiredConstructs": [
             "assign",
             "bool_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4375,7 +4376,7 @@
           "starterCode": {
             "explorer": "apples = 6\nhas_basket = True\ngift = \"NONE\"\nif (apples >= 5) and ???:\n    gift = \"PIE\"\n    say(gift)\n",
             "standard": "apples = 6\nhas_basket = True\ngift = \"NONE\"\n",
-            "challenge": ""
+            "challenge": "apples = 6\nhas_basket = True\ngift = \"NONE\"\n"
           },
           "referenceSolution": "apples = 6\nhas_basket = True\ngift = \"NONE\"\nif (apples >= 5) and has_basket:\n    gift = \"PIE\"\n    say(gift)\n",
           "testCode": "_want = 'PIE'\nassert gift == _want, f'Expected gift to be {_want!r}, got {gift!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = 'PIE'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -4389,7 +4390,7 @@
             "if",
             "bool_op",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4439,7 +4440,7 @@
           "starterCode": {
             "explorer": "hoots = 1\nknows_song = True\ncan_pass = (hoots >= 3) or ???\nif can_pass:\n    say(\"The tree opens!\")\n",
             "standard": "hoots = 1\nknows_song = True\n",
-            "challenge": ""
+            "challenge": "hoots = 1\nknows_song = True\n"
           },
           "referenceSolution": "hoots = 1\nknows_song = True\ncan_pass = (hoots >= 3) or knows_song\nif can_pass:\n    say(\"The tree opens!\")\n",
           "testCode": "assert can_pass is True, f'Expected can_pass to be True, got {can_pass!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = 'The tree opens!'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -4454,7 +4455,7 @@
             "bool_op",
             "compare",
             "if",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4483,7 +4484,7 @@
           "trialType": "code",
           "title": "Skill Rune: No Rain, Warm Fire",
           "storyPrompt": "Pip wants a campfire in the woods, but it only lights when it is not raining. Use `not` to flip `is_raining`, so `False` becomes `True`.",
-          "objective": "If `is_raining` is `False` (use `not`), update the variable `campfire` to `'LIT'` and say `'The fire is warm!'`.",
+          "objective": "If `is_raining` is `False` using not, update the variable `campfire` to 'LIT' and say 'The fire is warm!'.",
           "concepts": [
             "boolean_logic",
             "booleans",
@@ -4496,7 +4497,7 @@
           "starterCode": {
             "explorer": "is_raining = False\ncampfire = \"COLD\"\nif not ???:\n    campfire = \"LIT\"\n    say(\"The fire is warm!\")\n",
             "standard": "is_raining = False\ncampfire = \"COLD\"\n",
-            "challenge": ""
+            "challenge": "is_raining = False\ncampfire = \"COLD\"\n"
           },
           "referenceSolution": "is_raining = False\ncampfire = \"COLD\"\nif not is_raining:\n    campfire = \"LIT\"\n    say(\"The fire is warm!\")\n",
           "testCode": "_want = 'LIT'\nassert campfire == _want, f'Expected campfire to be {_want!r}, got {campfire!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = 'The fire is warm!'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -4509,7 +4510,7 @@
           "requiredConstructs": [
             "if",
             "bool_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4528,7 +4529,7 @@
           "trialType": "fix_bug",
           "title": "Skill Rune: The Foggy Trail Fix",
           "storyPrompt": "Lord Null pushed the two lines under `if not is_foggy:` all the way to the left. Lines that belong to an `if` must sit 4 spaces in.",
-          "objective": "Fix the indentation inside `if not is_foggy:` so `trail` becomes `'SEEN'` and Python says `SEEN`.",
+          "objective": "Fix the indentation on both lines inside the check so `trail` becomes 'SEEN' and Python says 'SEEN'.",
           "concepts": [
             "boolean_logic",
             "conditionals_if",
@@ -4554,7 +4555,7 @@
           "requiredConstructs": [
             "if",
             "bool_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4721,7 +4722,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4761,7 +4762,7 @@
           "starterCode": {
             "explorer": "start_air = 60\nused_air = 25\nair_left = start_air - ???\nsay(air_left)\n",
             "standard": "start_air = 60\nused_air = 25\n",
-            "challenge": ""
+            "challenge": "start_air = 60\nused_air = 25\n"
           },
           "referenceSolution": "start_air = 60\nused_air = 25\nair_left = start_air - used_air\nsay(air_left)\n",
           "testCode": "assert air_left == 35, f'Expected 35, got {air_left!r}'\nassert OUTPUT.strip() == '35', f'Expected \"35\", got {OUTPUT.strip()!r}'\n",
@@ -4774,7 +4775,7 @@
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4805,9 +4806,9 @@
           "shardReward": 55,
           "unlockId": null,
           "starterCode": {
-            "explorer": "left_psi = 40\nright_psi = 40\nseal = \"UNBALANCED\"\nif (left_psi >= 30) and (right_psi >= 30):\n    seal = \"BALANCED\"\n",
+            "explorer": "left_psi = 40\nright_psi = 40\nseal = \"UNBALANCED\"\nif (left_psi >= 30) and (right_psi >= ???):\n    seal = \"BALANCED\"\n    say(seal)\n",
             "standard": "left_psi = 40\nright_psi = 40\nseal = \"UNBALANCED\"\n",
-            "challenge": ""
+            "challenge": "left_psi = 40\nright_psi = 40\nseal = \"UNBALANCED\"\n"
           },
           "referenceSolution": "left_psi = 40\nright_psi = 40\nseal = \"UNBALANCED\"\nif (left_psi >= 30) and (right_psi >= 30):\n    seal = \"BALANCED\"\n    say(seal)\n",
           "testCode": "assert isinstance(seal, str) and seal.strip().upper() == 'BALANCED', f\"Expected seal to be 'BALANCED', got {seal!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('BALANCED'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('BALANCED')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'BALANCED', got {_got!r} (check your spelling!)\"\n",
@@ -4821,7 +4822,7 @@
             "if",
             "bool_op",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4852,7 +4853,7 @@
           "starterCode": {
             "explorer": "left_depth = 10\nright_depth = 25\nalert = \"OFF\"\nif (left_depth > 20) or (right_depth > ???):\n    alert = \"ON\"\n    say(alert)\n",
             "standard": "left_depth = 10\nright_depth = 25\nalert = \"OFF\"\n",
-            "challenge": ""
+            "challenge": "left_depth = 10\nright_depth = 25\nalert = \"OFF\"\n"
           },
           "referenceSolution": "left_depth = 10\nright_depth = 25\nalert = \"OFF\"\nif (left_depth > 20) or (right_depth > 20):\n    alert = \"ON\"\n    say(alert)\n",
           "testCode": "assert alert == 'ON', f'Expected \"ON\", got {alert!r}'\nassert OUTPUT.strip() == 'ON', f'Expected \"ON\", got {OUTPUT.strip()!r}'\n",
@@ -4866,7 +4867,7 @@
             "if",
             "bool_op",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4886,7 +4887,7 @@
           "trialType": "code",
           "title": "Flood Pump Emergency (or + Math)",
           "storyPrompt": "Water is rising in the lower tunnel! Add the two depth readings (`18 + 7`). If `depth > 20` or `leak` is `True`, switch on the emergency pumps!",
-          "objective": "Create the variables `depth` (`18 + 7`), `leak` (`False`), and `pump_on` (`False`). If `depth` is greater than 20 or `leak` is `True`, update the variable `pump_on` to `True` and say `'Pumps active!'`.",
+          "objective": "Create `depth` by adding 18 and 7, `leak` storing `False`, and `pump_on` storing `False`. If `depth` is greater than 20 or `leak` is `True`, update `pump_on` to `True` and say 'Pumps active!'.",
           "concepts": [
             "variables",
             "basic_math",
@@ -4897,7 +4898,7 @@
           "shardReward": 55,
           "unlockId": null,
           "starterCode": {
-            "explorer": "depth = 18 + 7\nleak = False\npump_on = False\nif (depth > 20) or leak:\n    pump_on = True\n",
+            "explorer": "depth = 18 + ???\nleak = False\npump_on = False\nif (depth > 20) or ???:\n    pump_on = True\n    say(\"Pumps active!\")\n",
             "standard": "depth = 18 + 7\nleak = False\npump_on = False\n",
             "challenge": ""
           },
@@ -4914,7 +4915,7 @@
             "bool_op",
             "compare",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -4955,7 +4956,7 @@
           "starterCode": {
             "explorer": "chests = 4\nweight_each = 12\ntotal_weight = chests * ???\nsay(total_weight)\n",
             "standard": "chests = 4\nweight_each = 12\n",
-            "challenge": ""
+            "challenge": "chests = 4\nweight_each = 12\n"
           },
           "referenceSolution": "chests = 4\nweight_each = 12\ntotal_weight = chests * weight_each\nsay(total_weight)\n",
           "testCode": "assert total_weight == 48, f'Expected 48, got {total_weight!r}'\nassert OUTPUT.strip() == '48', f'Expected \"48\", got {OUTPUT.strip()!r}'\n",
@@ -4968,7 +4969,7 @@
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5015,7 +5016,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5044,7 +5045,7 @@
           "trialType": "code",
           "title": "Crypt Ferry Weight Check",
           "storyPrompt": "A wooden boat carries 3 stone chests weighing 15 units each across the marsh. Multiply to find `total_weight`, then use `if / else` to make sure it is `<= 50`!",
-          "objective": "Under the existing `if` block, add an `else` branch that stores `'TOO HEAVY'` in the variable `boat`, then say `boat` after the `if / else`.",
+          "objective": "Under the existing check, add an otherwise branch that stores 'TOO HEAVY' in `boat`, then say `boat` after both branches.",
           "concepts": [
             "variables",
             "basic_math",
@@ -5055,9 +5056,9 @@
           "shardReward": 60,
           "unlockId": null,
           "starterCode": {
-            "explorer": "chests = 3\nweight_each = 15\ntotal_weight = chests * weight_each\nif total_weight <= 50:\n    boat = \"SAFE\"\nelse:\n    \nsay(boat)\n",
+            "explorer": "# Add else: and \"TOO HEAVY\" for heavy loads!\nchests = 3\nweight_each = 15\ntotal_weight = chests * weight_each\nif total_weight <= 50:\n    boat = \"SAFE\"\n???:\n    boat = \"???\"\nsay(boat)\n",
             "standard": "chests = 3\nweight_each = 15\ntotal_weight = chests * weight_each\nif total_weight <= 50:\n    boat = \"SAFE\"\n",
-            "challenge": ""
+            "challenge": "chests = 3\nweight_each = 15\ntotal_weight = chests * weight_each\nif total_weight <= 50:\n    boat = \"SAFE\"\n"
           },
           "referenceSolution": "chests = 3\nweight_each = 15\ntotal_weight = chests * weight_each\nif total_weight <= 50:\n    boat = \"SAFE\"\nelse:\n    boat = \"TOO HEAVY\"\nsay(boat)\n",
           "testCode": "assert total_weight == 45, f\"Expected total_weight == 45, got {total_weight!r}\"\nassert isinstance(boat, str) and boat.strip().upper() == 'SAFE', f\"Expected boat to be 'SAFE', got {boat!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('SAFE'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('SAFE')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'SAFE', got {_got!r} (check your spelling!)\"\n",
@@ -5072,7 +5073,7 @@
             "if",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5092,7 +5093,7 @@
           "trialType": "code",
           "title": "Release Mire (Sunken Crypt Capstone)",
           "storyPrompt": "Mire's bell chamber has two air rules. You need at least 25 bubbles, and the bell must be less than 30 steps deep. Find the bubbles with `*`, find the depth with `-`, then pick the right message with `if`, `elif`, and `else`.",
-          "objective": "Create the variables `bubbles` (`5 * 6`), `depth` (`40 - 15`), and `mire_free` (`False`). If `bubbles` is at least 25 and `depth` is less than 30, update `mire_free` to `True` and say `'Mire is free!'`. Else if `bubbles` is at least 25, say `'Swim higher!'`. Otherwise, say `'Need more air!'`.",
+          "objective": "Create `bubbles` by multiplying 5 and 6, `depth` by subtracting 15 from 40, and `mire_free` storing `False`. If `bubbles` is at least 25 and `depth` is less than 30, update `mire_free` to `True` and say 'Mire is free!'. Else if `bubbles` is at least 25, say 'Swim higher!'. Otherwise, say 'Need more air!'.",
           "concepts": [
             "variables",
             "basic_math",
@@ -5103,7 +5104,7 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "bubbles = 5 * 6\ndepth = 40 - 15\nmire_free = False\nif (bubbles >= 25) and (depth < 30):\n    mire_free = True\n    say(\"Mire is free!\")\nelif bubbles >= 25:\n    \nelse:\n    \n",
+            "explorer": "bubbles = 5 * ???\ndepth = 40 - 15\nmire_free = False\nif (bubbles >= 25) and (depth < ???):\n    mire_free = True\n    say(\"Mire is free!\")\nelif bubbles >= ???:\n    say(\"Swim higher!\")\nelse:\n    say(\"Need more air!\")\n",
             "standard": "bubbles = 5 * 6\ndepth = 40 - 15\nmire_free = False\n",
             "challenge": ""
           },
@@ -5122,7 +5123,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5150,7 +5151,7 @@
           "trialType": "code",
           "title": "Secret Rune: Mire's Pearl Cipher",
           "storyPrompt": "A secret pearl rune glows at the bottom of the crypt! Glue two pieces of text into the cipher word, count the pearls with `*`, and check both with `and` to unlock the Tide-Weaver Cloak.",
-          "objective": "Create the variable `cipher` by gluing `'TI'` and `'DE'` together, and the variable `pearls` storing `3 * 4`. If `cipher` equals `'TIDE'` and `pearls` equals 12, say `'TIDE WAVE!'`.",
+          "objective": "Create `cipher` by gluing 'TI' and 'DE' together, and `pearls` by multiplying 3 and 4. If `cipher` equals 'TIDE' and `pearls` equals 12, say 'TIDE WAVE!'.",
           "concepts": [
             "variables",
             "strings",
@@ -5162,8 +5163,8 @@
           "shardReward": 60,
           "unlockId": null,
           "starterCode": {
-            "explorer": "cipher = \"TI\" + \"DE\"\npearls = 3 * 4\nif (cipher == \"TIDE\") and (pearls == 12):\n    \n",
-            "standard": "",
+            "explorer": "cipher = \"TI\" + \"???\"\npearls = 3 * ???\nif (cipher == \"TIDE\") and (pearls == ???):\n    say(\"TIDE WAVE!\")\n",
+            "standard": "# Glue 'TI' and 'DE' into cipher, multiply 3 * 4 into pearls, and check both\n",
             "challenge": ""
           },
           "referenceSolution": "cipher = \"TI\" + \"DE\"\npearls = 3 * 4\nif (cipher == \"TIDE\") and (pearls == 12):\n    say(\"TIDE WAVE!\")\n",
@@ -5179,7 +5180,7 @@
             "math_op",
             "bool_op",
             "if",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5238,7 +5239,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5278,7 +5279,7 @@
           "starterCode": {
             "explorer": "rope_length = 50\nrope_used = 18\nrope_left = rope_length - ???\nsay(rope_left)\n",
             "standard": "rope_length = 50\nrope_used = 18\n",
-            "challenge": ""
+            "challenge": "rope_length = 50\nrope_used = 18\n"
           },
           "referenceSolution": "rope_length = 50\nrope_used = 18\nrope_left = rope_length - rope_used\nsay(rope_left)\n",
           "testCode": "_want = 32\nassert rope_left == _want, f'Expected rope_left to be {_want!r}, got {rope_left!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = '32'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -5291,7 +5292,7 @@
           "requiredConstructs": [
             "assign",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5325,7 +5326,7 @@
           "starterCode": {
             "explorer": "east_water = 30\nwest_water = 8\nbell = \"QUIET\"\nif (east_water >= 25) or (west_water >= ???):\n    bell = \"RING\"\n    say(bell)\n",
             "standard": "east_water = 30\nwest_water = 8\nbell = \"QUIET\"\n",
-            "challenge": ""
+            "challenge": "east_water = 30\nwest_water = 8\nbell = \"QUIET\"\n"
           },
           "referenceSolution": "east_water = 30\nwest_water = 8\nbell = \"QUIET\"\nif (east_water >= 25) or (west_water >= 25):\n    bell = \"RING\"\n    say(bell)\n",
           "testCode": "_want = 'RING'\nassert bell == _want, f'Expected bell to be {_want!r}, got {bell!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = 'RING'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -5339,7 +5340,7 @@
             "if",
             "bool_op",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5369,7 +5370,7 @@
           "trialType": "code",
           "title": "Skill Rune: Light the Glowworm Hall",
           "storyPrompt": "A dark hall in the crypt needs light. You have 3 rows of 4 lamps (`3 * 4`). If there are more than 10 lamps, or you carry a glowworm, the hall lights up.",
-          "objective": "Create the variables `lamps` (`3 * 4`), `has_glowworm` (`False`), and `hall_lit` (`False`). If `lamps` is greater than 10 or `has_glowworm` is `True`, update `hall_lit` to `True` and say `'The hall is bright!'`.",
+          "objective": "Create `lamps` by multiplying 3 and 4, `has_glowworm` storing `False`, and `hall_lit` storing `False`. If `lamps` is greater than 10 or `has_glowworm` is `True`, update `hall_lit` to `True` and say 'The hall is bright!'.",
           "concepts": [
             "variables",
             "basic_math",
@@ -5398,7 +5399,7 @@
             "bool_op",
             "compare",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5457,7 +5458,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5485,7 +5486,7 @@
           "trialType": "code",
           "title": "Skill Rune: Sandbag Wall Check",
           "storyPrompt": "Water is leaking into the crypt! Bram stacks 3 sandbags that hold 8 units of sand each. Multiply to find `total_sand`, then use `if / else` to see if the wall holds.",
-          "objective": "Under the existing `if` block, add an `else` branch that stores `'LEAKING'` in the variable `wall`, then say `wall` after the `if / else`.",
+          "objective": "Under the existing check, add an otherwise branch that stores 'LEAKING' in `wall`, then say `wall` after both branches.",
           "concepts": [
             "variables",
             "basic_math",
@@ -5497,9 +5498,9 @@
           "unlockId": null,
           "skillRuneFor": "trial-06-05",
           "starterCode": {
-            "explorer": "bags = 3\nsand_each = 8\ntotal_sand = bags * sand_each\nif total_sand >= 30:\n    wall = \"BLOCKED\"\nelse:\n    \nsay(wall)\n",
+            "explorer": "bags = 3\nsand_each = 8\ntotal_sand = bags * sand_each\nif total_sand >= 30:\n    wall = \"BLOCKED\"\n???:\n    wall = \"???\"\nsay(wall)\n",
             "standard": "bags = 3\nsand_each = 8\ntotal_sand = bags * sand_each\nif total_sand >= 30:\n    wall = \"BLOCKED\"\n",
-            "challenge": ""
+            "challenge": "bags = 3\nsand_each = 8\ntotal_sand = bags * sand_each\nif total_sand >= 30:\n    wall = \"BLOCKED\"\n"
           },
           "referenceSolution": "bags = 3\nsand_each = 8\ntotal_sand = bags * sand_each\nif total_sand >= 30:\n    wall = \"BLOCKED\"\nelse:\n    wall = \"LEAKING\"\nsay(wall)\n",
           "testCode": "_want = 24\nassert total_sand == _want, f'Expected total_sand to be {_want!r}, got {total_sand!r}'\n_want = 'LEAKING'\nassert wall == _want, f'Expected wall to be {_want!r}, got {wall!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = 'LEAKING'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -5514,7 +5515,7 @@
             "if",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5654,7 +5655,7 @@
           "trialType": "fix_bug",
           "title": "The Stalled Wind Turbine",
           "storyPrompt": "Lord Null broke the turbine loop! Python crashes with an error before the turbine can spin. A `for` line needs the same mark at its end that an `if` line needs.",
-          "objective": "Fix the broken `for` loop so Python says `Spin!` 4 times.",
+          "objective": "Fix the broken loop line so Python says 'Spin!' 4 times.",
           "concepts": [
             "for_loops",
             "print_output"
@@ -5676,7 +5677,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
-            "call:say"
+            "call:say|call:print"
           ],
           "bugSummary": "Python crashes with an error on the `for` line."
         },
@@ -5685,7 +5686,7 @@
           "trialType": "fix_bug",
           "title": "The Un-Indented Gale Loop",
           "storyPrompt": "Another indentation trap! The lines that repeat must be indented 4 spaces under the `for` line, just like lines inside an `if`.",
-          "objective": "Indent the line inside the `for` loop by 4 spaces so Python says `Wind!` 3 times.",
+          "objective": "Indent the line inside the loop by 4 spaces so Python says 'Wind!' 3 times.",
           "concepts": [
             "for_loops",
             "print_output"
@@ -5707,7 +5708,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
-            "call:say"
+            "call:say|call:print"
           ],
           "bugSummary": "Python shows an indentation error under the `for` line."
         },
@@ -5716,7 +5717,7 @@
           "trialType": "code",
           "title": "Sound the Four Gale Horns",
           "storyPrompt": "Gale needs one horn blast for each letter in the word `HORN`. Write your first `for` loop: go through `horn` and say `GALE!` on every turn.",
-          "objective": "Write a `for` loop over `horn` that says `GALE!` once for each letter.",
+          "objective": "Loop over `horn` and say 'GALE!' once for each letter.",
           "concepts": [
             "for_loops",
             "print_output"
@@ -5726,7 +5727,7 @@
           "starterCode": {
             "explorer": "horn = \"HORN\"\nfor letter in ???:\n    say(\"GALE!\")\n",
             "standard": "horn = \"HORN\"\n",
-            "challenge": ""
+            "challenge": "horn = \"HORN\"\n"
           },
           "referenceSolution": "horn = \"HORN\"\nfor letter in horn:\n    say(\"GALE!\")\n",
           "testCode": "_want = ['GALE!', 'GALE!', 'GALE!', 'GALE!']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
@@ -5738,7 +5739,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5754,7 +5755,7 @@
           "trialType": "code",
           "title": "Peek at the Loop Variable",
           "storyPrompt": "The name right after `for` is the **loop variable**. On each turn, it holds the next letter of the word. Say it to watch the loop walk through `GALE` one letter at a time.",
-          "objective": "Write a `for` loop over `word` that says the loop variable on each turn, so each letter of `GALE` shows up on its own line.",
+          "objective": "Loop over `word` and say the loop variable on each turn so each letter of 'GALE' appears on its own line.",
           "concepts": [
             "for_loops",
             "variables",
@@ -5763,9 +5764,9 @@
           "shardReward": 40,
           "unlockId": null,
           "starterCode": {
-            "explorer": "word = \"GALE\"\nfor letter in word:\n    say(???)\n",
+            "explorer": "word = \"GALE\"\nfor letter in ???:\n    say(???)\n",
             "standard": "word = \"GALE\"\n",
-            "challenge": ""
+            "challenge": "word = \"GALE\"\n"
           },
           "referenceSolution": "word = \"GALE\"\nfor letter in word:\n    say(letter)\n",
           "testCode": "_want = ['G', 'A', 'L', 'E']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
@@ -5777,7 +5778,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5800,13 +5801,13 @@
               },
               {
                 "id": "b",
-                "label": "The word letter, 3 times",
-                "explanation": "There are no quotes around `letter`, so Python opens the box and says what's inside."
+                "label": "S, K, Y on separate lines",
+                "explanation": "Spot on! Each turn, `letter` holds the next letter, and `say(letter)` shows it on its own line."
               },
               {
                 "id": "c",
-                "label": "S, K, Y on separate lines",
-                "explanation": "Spot on! Each turn, `letter` holds the next letter, and `say(letter)` shows it on its own line."
+                "label": "The word letter, 3 times",
+                "explanation": "There are no quotes around `letter`, so Python opens the box and says what's inside."
               },
               {
                 "id": "d",
@@ -5814,7 +5815,7 @@
                 "explanation": "The loop runs 3 times, once per letter, and says something on every turn."
               }
             ],
-            "correctChoiceId": "c"
+            "correctChoiceId": "b"
           }
         },
         {
@@ -5822,7 +5823,7 @@
           "trialType": "code",
           "title": "Cheer the Sky Tower",
           "storyPrompt": "You can use the loop variable just like any other variable. Glue a `!` onto each letter with `+` to cheer every floor of the Sky Tower.",
-          "objective": "Write a `for` loop over `tower` that says each letter with `'!'` glued on the end, one per line.",
+          "objective": "Loop over `tower` and say each letter with '!' glued onto the end, one per line.",
           "concepts": [
             "for_loops",
             "strings",
@@ -5831,9 +5832,9 @@
           "shardReward": 60,
           "unlockId": null,
           "starterCode": {
-            "explorer": "tower = \"SKY\"\nfor letter in tower:\n    say(letter + ???)\n",
+            "explorer": "tower = \"SKY\"\nfor ??? in tower:\n    say(letter + ???)\n",
             "standard": "tower = \"SKY\"\n",
-            "challenge": ""
+            "challenge": "tower = \"SKY\"\n"
           },
           "referenceSolution": "tower = \"SKY\"\nfor letter in tower:\n    say(letter + \"!\")\n",
           "testCode": "_want = ['S!', 'K!', 'Y!']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
@@ -5846,7 +5847,7 @@
           "requiredConstructs": [
             "for",
             "str_concat",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5862,7 +5863,7 @@
           "trialType": "code",
           "title": "Charge Up With += in a Loop",
           "storyPrompt": "Now use a loop to build up a total! Start `charge` at 0, then add 5 on every turn of the loop. Say `charge` once after the loop, at 0 spaces, so it only says the final total.",
-          "objective": "Start the variable `charge` at 0. Loop over `wind` and add 5 to `charge` on each turn. Say `charge` once after the loop.",
+          "objective": "Start the variable `charge` at 0, loop over `wind` to add 5 to `charge` on each turn, and say `charge` once after the loop using +=.",
           "concepts": [
             "for_loops",
             "variables",
@@ -5874,7 +5875,7 @@
           "starterCode": {
             "explorer": "wind = \"WIND\"\ncharge = 0\nfor letter in wind:\n    charge += ???\nsay(charge)\n",
             "standard": "wind = \"WIND\"\ncharge = 0\nfor letter in wind:\n",
-            "challenge": ""
+            "challenge": "wind = \"WIND\"\n"
           },
           "referenceSolution": "wind = \"WIND\"\ncharge = 0\nfor letter in wind:\n    charge += 5\nsay(charge)\n",
           "testCode": "_want = 20\nassert charge == _want, f'Expected charge == {_want!r}, got {charge!r}'\n_want = '20'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
@@ -5887,7 +5888,7 @@
           "requiredConstructs": [
             "for",
             "aug_assign",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5935,7 +5936,7 @@
           "trialType": "code",
           "title": "Count the Rune Letters",
           "storyPrompt": "A loop can count things for you! Start `count` at 0 and add 1 on every turn. When the loop ends, `count` holds how many letters the storm rune has.",
-          "objective": "Start the variable `count` at 0. Loop over `rune`, adding 1 to `count` on each turn with `+=`. Say `count` once after the loop.",
+          "objective": "Start the variable `count` at 0, loop over `rune` to add 1 to `count` on each turn, and say `count` once after the loop using +=.",
           "concepts": [
             "for_loops",
             "variables",
@@ -5947,7 +5948,7 @@
           "starterCode": {
             "explorer": "rune = \"TEMPEST\"\ncount = 0\nfor letter in rune:\n    count += ???\nsay(count)\n",
             "standard": "rune = \"TEMPEST\"\n",
-            "challenge": ""
+            "challenge": "rune = \"TEMPEST\"\n"
           },
           "referenceSolution": "rune = \"TEMPEST\"\ncount = 0\nfor letter in rune:\n    count += 1\nsay(count)\n",
           "testCode": "_want = 7\nassert count == _want, f'Expected count == {_want!r}, got {count!r}'\n_want = '7'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
@@ -5960,7 +5961,7 @@
           "requiredConstructs": [
             "for",
             "aug_assign",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -5979,7 +5980,7 @@
           "trialType": "code",
           "title": "Charge Gale's Five Wind Turbines (Boss)",
           "storyPrompt": "Gale is bound by five storm turbines, one for each letter in `turbines`. Loop through them: on every turn, add 10 to `total_wind` and say `Turbine ready!`. Then say the final `total_wind` once after the loop.",
-          "objective": "Start `total_wind` at 0. Loop over `turbines`: on each turn, add 10 to `total_wind` and say `'Turbine ready!'`. After the loop, say `total_wind`.",
+          "objective": "Start `total_wind` at 0. Loop over `turbines`, adding 10 to `total_wind` and saying 'Turbine ready!' on each turn. After the loop, say `total_wind`.",
           "concepts": [
             "for_loops",
             "variables",
@@ -5989,9 +5990,9 @@
           "shardReward": 75,
           "unlockId": null,
           "starterCode": {
-            "explorer": "turbines = \"GALES\"\ntotal_wind = 0\nfor turbine in turbines:\n    total_wind += 10\n    \n",
+            "explorer": "turbines = \"GALES\"\ntotal_wind = 0\nfor turbine in ???:\n    total_wind += ???\n    say(\"Turbine ready!\")\nsay(???)\n",
             "standard": "turbines = \"GALES\"\ntotal_wind = 0\n",
-            "challenge": ""
+            "challenge": "turbines = \"GALES\"\n"
           },
           "referenceSolution": "turbines = \"GALES\"\ntotal_wind = 0\nfor turbine in turbines:\n    total_wind += 10\n    say(\"Turbine ready!\")\nsay(total_wind)\n",
           "testCode": "_want = 50\nassert total_wind == _want, f'Expected total_wind == {_want!r}, got {total_wind!r}'\n_want = ['Turbine ready!', 'Turbine ready!', 'Turbine ready!', 'Turbine ready!', 'Turbine ready!', '50']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
@@ -6003,8 +6004,8 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
-            "aug_assign",
-            "call:say"
+            "math_op",
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6075,7 +6076,7 @@
           "trialType": "fix_bug",
           "title": "Skill Rune: The Still Flag Loop",
           "storyPrompt": "Lord Null broke the flag loop on the keep wall, so the flags will not wave. A `for` line needs the same mark at its end that an `if` line needs.",
-          "objective": "Fix the broken `for` loop so Python says `Flutter!` once for each letter in `flag`.",
+          "objective": "Fix the broken loop line so Python says 'Flutter!' once for each letter in `flag`.",
           "concepts": [
             "for_loops",
             "print_output"
@@ -6099,7 +6100,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6115,7 +6116,7 @@
           "trialType": "fix_bug",
           "title": "Skill Rune: The Flat Kite Loop",
           "storyPrompt": "Gale's kites will not fly, because Lord Null pushed the line inside the loop all the way to the left. The line that repeats must sit 4 spaces in under the `for` line.",
-          "objective": "Indent the line inside the `for` loop by 4 spaces so Python says `Fly!` 4 times.",
+          "objective": "Indent the line inside the loop by 4 spaces so Python says 'Fly!' 4 times.",
           "concepts": [
             "for_loops",
             "print_output"
@@ -6139,7 +6140,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
-            "call:say"
+            "call:say|call:print"
           ]
         },
         {
@@ -6147,7 +6148,7 @@
           "trialType": "code",
           "title": "Skill Rune: Ring the Tower Bells",
           "storyPrompt": "The bell tower of Obsidian Keep needs one ring for each letter in `bells`. A `for` loop runs its indented line once for every letter.",
-          "objective": "Write a `for` loop over `bells` that says `DING!` once for each letter.",
+          "objective": "Loop over `bells` and say 'DING!' once for each letter.",
           "concepts": [
             "for_loops",
             "print_output"
@@ -6158,7 +6159,7 @@
           "starterCode": {
             "explorer": "bells = \"BELLS\"\nfor letter in ???:\n    say(\"DING!\")\n",
             "standard": "bells = \"BELLS\"\n",
-            "challenge": ""
+            "challenge": "bells = \"BELLS\"\n"
           },
           "referenceSolution": "bells = \"BELLS\"\nfor letter in bells:\n    say(\"DING!\")\n",
           "testCode": "_want = ['DING!', 'DING!', 'DING!', 'DING!', 'DING!']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines, 'Nothing was shown yet! Make sure you call say(...).'\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
@@ -6170,7 +6171,7 @@
           "difficultyOverride": null,
           "requiredConstructs": [
             "for",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6186,7 +6187,7 @@
           "trialType": "code",
           "title": "Skill Rune: Call the Four Winds",
           "storyPrompt": "Gale calls the winds from each side of the map: `N`, `E`, `S`, and `W`. Inside the loop, glue the letter and the text `' wind'` together with `+`.",
-          "objective": "Write a `for` loop over `winds` that says each letter with `' wind'` glued on the end, one per line.",
+          "objective": "Loop over `winds` and say each letter with ' wind' glued onto the end, one per line.",
           "concepts": [
             "for_loops",
             "strings",
@@ -6196,9 +6197,9 @@
           "unlockId": null,
           "skillRuneFor": "trial-07-04",
           "starterCode": {
-            "explorer": "winds = \"NESW\"\nfor letter in winds:\n    say(letter + ???)\n",
+            "explorer": "winds = \"NESW\"\nfor ??? in winds:\n    say(letter + ???)\n",
             "standard": "winds = \"NESW\"\n",
-            "challenge": ""
+            "challenge": "winds = \"NESW\"\n"
           },
           "referenceSolution": "winds = \"NESW\"\nfor letter in winds:\n    say(letter + \" wind\")\n",
           "testCode": "_want = ['N wind', 'E wind', 'S wind', 'W wind']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines, 'Nothing was shown yet! Make sure you call say(...).'\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
@@ -6211,7 +6212,7 @@
           "requiredConstructs": [
             "for",
             "str_concat",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6227,7 +6228,7 @@
           "trialType": "code",
           "title": "Skill Rune: Fill the Sails",
           "storyPrompt": "Gale's sky ship needs speed. Start `speed` at 0, then add 3 on every turn of the loop. Say `speed` once after the loop, at 0 spaces.",
-          "objective": "Start the variable `speed` at 0. Loop over `sails` and add 3 to `speed` on each turn. Say `speed` once after the loop.",
+          "objective": "Start the variable `speed` at 0, loop over `sails` to add 3 to `speed` on each turn, and say `speed` once after the loop using +=.",
           "concepts": [
             "for_loops",
             "variables",
@@ -6240,7 +6241,7 @@
           "starterCode": {
             "explorer": "sails = \"SAILS\"\nspeed = 0\nfor letter in sails:\n    speed += ???\nsay(speed)\n",
             "standard": "sails = \"SAILS\"\nspeed = 0\nfor letter in sails:\n",
-            "challenge": ""
+            "challenge": "sails = \"SAILS\"\n"
           },
           "referenceSolution": "sails = \"SAILS\"\nspeed = 0\nfor letter in sails:\n    speed += 3\nsay(speed)\n",
           "testCode": "_want = 15\nassert speed == _want, f'Expected speed to be {_want!r}, got {speed!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = '15'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -6253,7 +6254,7 @@
           "requiredConstructs": [
             "for",
             "aug_assign",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6272,7 +6273,7 @@
           "trialType": "code",
           "title": "Skill Rune: Count Gale's Secret Name",
           "storyPrompt": "Gale whispers a secret name: `ZEPHYR`. Let a loop count its letters. Start `total` at 0 and add 1 on every turn.",
-          "objective": "Start the variable `total` at 0. Loop over `secret`, adding 1 to `total` on each turn with `+=`. Say `total` once after the loop.",
+          "objective": "Start the variable `total` at 0, loop over `secret` to add 1 to `total` on each turn, and say `total` once after the loop using +=.",
           "concepts": [
             "for_loops",
             "variables",
@@ -6285,7 +6286,7 @@
           "starterCode": {
             "explorer": "secret = \"ZEPHYR\"\ntotal = 0\nfor letter in secret:\n    total += ???\nsay(total)\n",
             "standard": "secret = \"ZEPHYR\"\n",
-            "challenge": ""
+            "challenge": "secret = \"ZEPHYR\"\n"
           },
           "referenceSolution": "secret = \"ZEPHYR\"\ntotal = 0\nfor letter in secret:\n    total += 1\nsay(total)\n",
           "testCode": "_want = 6\nassert total == _want, f'Expected total to be {_want!r}, got {total!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = '6'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -6298,7 +6299,7 @@
           "requiredConstructs": [
             "for",
             "aug_assign",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6321,21 +6322,21 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "glitch",
-            "text": "Halt, {heroName}! You think you can beat Obsidian Keep? My Logic Vault will hold Gale forever!"
+            "text": "Still climbing, {heroName}? Welcome to the top of Obsidian Keep! Five storm turbines hold Gale down, and typing one spell at a time will never spin them all!"
           },
           {
             "speaker": "Gale",
             "spriteKey": "spark",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "Spin up all five turbines with a `for` loop, {heroName}! Don't let Null keep me grounded!"
+            "text": "You don't need five spells when you have a `for` loop, {heroName}! Loop through every turbine, build up `total_wind`, and blow this lock sky-high!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Chirp! Show Lord Null what real Python can do, {heroName}! Let's free Gale!"
+            "text": "One `for` loop, five turbines! Keep both loop lines indented 4 spaces and `say(total_wind)` at the end, {heroName}. Let's set Gale free!"
           }
         ],
         "postBoss": [
@@ -6344,21 +6345,21 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "shatter",
-            "text": "Loops?! Fine! Come face me inside Null's Pixel Citadel, {heroName}! You'll never restore the 8th Bit!"
+            "text": "Five turbines, spun up in four lines of code?! Ugh! Back to my Pixel Citadel! Let's see your loops get past my 8-Bit Barrier, {heroName}!"
           },
           {
             "speaker": "Gale",
             "spriteKey": "spark",
             "side": "right",
             "vfx": "bit_restore",
-            "text": "I'm free! Take Bit 7, {heroName}, and feel the sky-winds clear the clouds!"
+            "text": "Whoosh, my wings can finally stretch! Take Bit 7, {heroName}! The storm clouds are clearing, and real Python error hints now fly beside Pip's tips!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "celebrate",
-            "text": "Seven dragons rescued! Only one Bit left before Pyria upgrades to 16-Bit! Step through to Null's Pixel Citadel!"
+            "text": "Seven dragons rescued, {heroName}! Only Nova and Bit 8 remain inside Null's Pixel Citadel. Ready for the big 8-Bit showdown?"
           }
         ]
       },
@@ -6397,7 +6398,7 @@
           "id": "trial-08-01",
           "trialType": "multiple_choice",
           "title": "Predict the Bit Scanner!",
-          "storyPrompt": "Welcome to Null's Pixel Citadel! Lord Null's barrier is made of bits, written as text like `\"1011\"`. Each bit is a `\"1\"` (on) or a `\"0\"` (off). You can put an `if` inside a loop to check every bit. The bits are text, so compare them with `\"1\"` in quotes. How many times will the code below say `ON`?",
+          "storyPrompt": "Welcome to Null's Pixel Citadel! Lord Null's barrier is made of bits written as text, like `\"1011\"`, where `\"1\"` means on and `\"0\"` means off. You can put an `if` check right inside a `for` loop! Watch the indent rule: **every colon `:` steps 4 spaces deeper**. That means 4 spaces for `for:`, and 8 spaces for `if:` inside it! Because the bits are text, compare them with `\"1\"` in quotes. How many times will the code below say `ON`?",
           "objective": "Predict how many times `ON` shows up when the loop checks the bits in `\"1011\"`.",
           "concepts": [
             "for_loops",
@@ -6441,7 +6442,7 @@
           "id": "trial-08-01b",
           "trialType": "code",
           "title": "Light Up the Bits (if / else in a Loop)",
-          "storyPrompt": "Turn the barrier's bits into lights! For each bit, say `ON` if it is `\"1\"`, and `OFF` if it is not. The `if` goes inside the loop, so the lines under it are indented 8 spaces.",
+          "storyPrompt": "Turn the barrier's bits into lights! Remember the stepping rule: **every colon `:` steps 4 spaces deeper** (4 spaces for `for:`, and 8 spaces for `if:` and `else:` inside it). Tap **⇥ Indent** twice to reach 8 spaces!",
           "objective": "Loop over `signal`. If a bit equals `'1'`, say `'ON'`; otherwise, say `'OFF'`.",
           "concepts": [
             "for_loops",
@@ -6454,7 +6455,7 @@
           "starterCode": {
             "explorer": "signal = \"1101\"\nfor bit in signal:\n    if bit == ???:\n        say(\"ON\")\n    else:\n        say(\"OFF\")\n",
             "standard": "signal = \"1101\"\nfor bit in signal:\n",
-            "challenge": ""
+            "challenge": "signal = \"1101\"\n"
           },
           "referenceSolution": "signal = \"1101\"\nfor bit in signal:\n    if bit == \"1\":\n        say(\"ON\")\n    else:\n        say(\"OFF\")\n",
           "testCode": "_want = ['ON', 'ON', 'OFF', 'ON']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
@@ -6469,7 +6470,7 @@
             "if",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6484,7 +6485,7 @@
           "id": "trial-08-02",
           "trialType": "fix_bug",
           "title": "The Citadel Counter Trap",
-          "storyPrompt": "Lord Null broke the bit counter! Python crashes with an indentation error before it can count. The line that adds to `count` belongs inside the `if`, and the `if` is inside the loop. That means the line needs 8 spaces.",
+          "storyPrompt": "Lord Null broke the bit counter! Python crashes with an indentation error before it can count. Remember: **every colon `:` steps 4 spaces deeper**: 4 spaces for `for:`, and 8 spaces for `if:` inside it! Indent the counting line to 8 spaces so it belongs inside the `if`.",
           "objective": "Fix the indentation so `count` counts the `'1'` bits in `bits` and Python says `4`.",
           "concepts": [
             "for_loops",
@@ -6510,7 +6511,7 @@
             "for",
             "if",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6542,7 +6543,7 @@
           "starterCode": {
             "explorer": "name = \"NOVA\"\npassword = \"\"\nfor letter in name:\n    password = password + ??? + \"*\"\nsay(password)\n",
             "standard": "name = \"NOVA\"\npassword = \"\"\n",
-            "challenge": ""
+            "challenge": "name = \"NOVA\"\n"
           },
           "referenceSolution": "name = \"NOVA\"\npassword = \"\"\nfor letter in name:\n    password = password + letter + \"*\"\nsay(password)\n",
           "testCode": "_want = 'N*O*V*A*'\nassert password == _want, f'Expected password == {_want!r}, got {password!r}'\n_want = 'N*O*V*A*'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
@@ -6555,7 +6556,7 @@
           "requiredConstructs": [
             "for",
             "str_concat",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6615,7 +6616,7 @@
           "starterCode": {
             "explorer": "pixels = \"RGB\"\nfor p in pixels:\n    if p == \"R\":\n        say(\"RED\")\n    elif p == ???:\n        say(\"GREEN\")\n    else:\n        say(\"BLUE\")\n",
             "standard": "pixels = \"RGB\"\nfor p in pixels:\n",
-            "challenge": ""
+            "challenge": "pixels = \"RGB\"\n"
           },
           "referenceSolution": "pixels = \"RGB\"\nfor p in pixels:\n    if p == \"R\":\n        say(\"RED\")\n    elif p == \"G\":\n        say(\"GREEN\")\n    else:\n        say(\"BLUE\")\n",
           "testCode": "_want = ['RED', 'GREEN', 'BLUE']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
@@ -6631,7 +6632,7 @@
             "elif",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6656,9 +6657,9 @@
           "shardReward": 70,
           "unlockId": null,
           "starterCode": {
-            "explorer": "bits_ready = 7\nhas_key = True\ndoor = \"LOCKED\"\nif bits_ready == 7 and has_key:\n    door = \"OPEN\"\n",
+            "explorer": "bits_ready = 7\nhas_key = True\ndoor = \"LOCKED\"\nif bits_ready == ??? and ???:\n    door = \"OPEN\"\n    say(\"ACCESS GRANTED\")\n",
             "standard": "bits_ready = 7\nhas_key = True\ndoor = \"LOCKED\"\n",
-            "challenge": ""
+            "challenge": "bits_ready = 7\nhas_key = True\ndoor = \"LOCKED\"\n"
           },
           "referenceSolution": "bits_ready = 7\nhas_key = True\ndoor = \"LOCKED\"\nif bits_ready == 7 and has_key:\n    door = \"OPEN\"\n    say(\"ACCESS GRANTED\")\n",
           "testCode": "assert isinstance(door, str) and door.strip().upper() == 'OPEN', f\"Expected door to be 'OPEN', got {door!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('ACCESS GRANTED'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('ACCESS GRANTED')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'ACCESS GRANTED', got {_got!r} (check your spelling!)\"\n",
@@ -6672,7 +6673,7 @@
             "if",
             "bool_op",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6698,7 +6699,7 @@
           "trialType": "code",
           "title": "Count the Star Letters (or)",
           "storyPrompt": "Count how many letters in `STARLIGHT` are an `A` or an `I`. Use `or` inside the `if` check, and write a full comparison on each side of `or`.",
-          "objective": "Start the variable `found` at 0. Loop over `word`: if a letter equals `'A'` or equals `'I'`, add 1 to `found`. Say `found` once after the loop.",
+          "objective": "Start the variable `found` at 0. Loop over `word`, and if a letter equals 'A' or equals 'I', add 1 to `found`. Say `found` once after the loop.",
           "concepts": [
             "for_loops",
             "boolean_logic",
@@ -6706,12 +6707,12 @@
             "variables",
             "print_output"
           ],
-          "shardReward": 45,
+          "shardReward": 40,
           "unlockId": null,
           "starterCode": {
             "explorer": "word = \"STARLIGHT\"\nfound = 0\nfor letter in word:\n    if (letter == \"A\") or (letter == ???):\n        found += 1\nsay(found)\n",
             "standard": "word = \"STARLIGHT\"\nfound = 0\n",
-            "challenge": ""
+            "challenge": "word = \"STARLIGHT\"\n"
           },
           "referenceSolution": "word = \"STARLIGHT\"\nfound = 0\nfor letter in word:\n    if (letter == \"A\") or (letter == \"I\"):\n        found += 1\nsay(found)\n",
           "testCode": "_want = 2\nassert found == _want, f'Expected found == {_want!r}, got {found!r}'\n_want = '2'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
@@ -6726,8 +6727,8 @@
             "if",
             "bool_op",
             "compare",
-            "aug_assign",
-            "call:say"
+            "math_op",
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6755,7 +6756,7 @@
           "trialType": "code",
           "title": "Power the Starlight Conduits",
           "storyPrompt": "Each starlight conduit is a bit. A `\"1\"` conduit gives 10 energy, and a `\"0\"` conduit still gives 5. Add up the energy from every conduit.",
-          "objective": "Start the variable `energy` at 0. Loop over `conduits`: if a bit equals `'1'`, add 10 to `energy`; otherwise, add 5. After the loop, say `energy`.",
+          "objective": "Start the variable `energy` at 0. Loop over `conduits`, adding 10 to `energy` if a bit equals '1' and 5 to `energy` otherwise. After the loop, say `energy`.",
           "concepts": [
             "for_loops",
             "conditionals_elif_else",
@@ -6767,7 +6768,7 @@
           "starterCode": {
             "explorer": "conduits = \"1101\"\nenergy = 0\nfor c in conduits:\n    if c == \"1\":\n        energy += 10\n    else:\n        energy += ???\nsay(energy)\n",
             "standard": "conduits = \"1101\"\nenergy = 0\n",
-            "challenge": ""
+            "challenge": "conduits = \"1101\"\n"
           },
           "referenceSolution": "conduits = \"1101\"\nenergy = 0\nfor c in conduits:\n    if c == \"1\":\n        energy += 10\n    else:\n        energy += 5\nsay(energy)\n",
           "testCode": "_want = 35\nassert energy == _want, f'Expected energy == {_want!r}, got {energy!r}'\n_want = '35'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
@@ -6781,8 +6782,8 @@
             "for",
             "if",
             "else",
-            "aug_assign",
-            "call:say"
+            "math_op",
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6810,19 +6811,19 @@
           "trialType": "code",
           "title": "Shatter the 8-Bit Null Barrier (Era 1 Boss)",
           "storyPrompt": "This is it! Null's barrier is 8 bits long. Every `\"1\"` bit you charge adds 5 to `shield_charge`. If the charge reaches at least 25, the barrier breaks and all 8 Bits come back!",
-          "objective": "Create the variables `shield_charge` (0) and `citadel_breached` (`False`). Loop over `barrier`, adding 5 to `shield_charge` for every bit that equals `'1'`. After the loop, if `shield_charge` is at least 25, update `citadel_breached` to `True` and say `'8-BIT RESTORED!'`.",
+          "objective": "Create `shield_charge` storing 0 and `citadel_breached` storing `False`. Loop over `barrier`, adding 5 to `shield_charge` for every bit that equals '1'. After the loop, if `shield_charge` is at least 25, update `citadel_breached` to `True` and say '8-BIT RESTORED!'.",
           "concepts": [
             "for_loops",
             "conditionals_if",
             "basic_math",
             "variables"
           ],
-          "shardReward": 100,
+          "shardReward": 85,
           "unlockId": null,
           "starterCode": {
-            "explorer": "barrier = \"10110111\"\nshield_charge = 0\ncitadel_breached = False\nfor bit in barrier:\n    if bit == \"1\":\n        shield_charge += 5\n\nif shield_charge >= 25:\n    citadel_breached = True\n",
+            "explorer": "barrier = \"10110111\"\nshield_charge = 0\ncitadel_breached = False\nfor bit in ???:\n    if bit == ???:\n        shield_charge += ???\n\nif shield_charge >= ???:\n    citadel_breached = True\n    say(\"8-BIT RESTORED!\")\n",
             "standard": "barrier = \"10110111\"\nshield_charge = 0\ncitadel_breached = False\n",
-            "challenge": ""
+            "challenge": "barrier = \"10110111\"\n"
           },
           "referenceSolution": "barrier = \"10110111\"\nshield_charge = 0\ncitadel_breached = False\nfor bit in barrier:\n    if bit == \"1\":\n        shield_charge += 5\n\nif shield_charge >= 25:\n    citadel_breached = True\n    say(\"8-BIT RESTORED!\")\n",
           "testCode": "_want = 30\nassert shield_charge == _want, f'Expected shield_charge == {_want!r}, got {shield_charge!r}'\nassert citadel_breached is True, f'Expected citadel_breached to be True, got {citadel_breached!r}'\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('8-BIT RESTORED!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('8-BIT RESTORED!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected '8-BIT RESTORED!', got {_got!r} (check your spelling!)\"\n",
@@ -6835,9 +6836,9 @@
           "requiredConstructs": [
             "for",
             "if",
-            "aug_assign",
+            "math_op",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6876,9 +6877,9 @@
           "shardReward": 65,
           "unlockId": null,
           "starterCode": {
-            "explorer": "stars = \"****\"\npower = 1\nfor star in stars:\n    power = power * 2\n",
+            "explorer": "stars = \"****\"\npower = 1\nfor star in ???:\n    power = power * ???\nsay(power)\n",
             "standard": "stars = \"****\"\npower = 1\n",
-            "challenge": ""
+            "challenge": "stars = \"****\"\n"
           },
           "referenceSolution": "stars = \"****\"\npower = 1\nfor star in stars:\n    power = power * 2\nsay(power)\n",
           "testCode": "_want = 16\nassert power == _want, f'Expected power == {_want!r}, got {power!r}'\n_want = '16'\nassert OUTPUT.strip() == _want, f'Expected {_want!r}, got {OUTPUT.strip()!r}'\n",
@@ -6891,7 +6892,7 @@
           "requiredConstructs": [
             "for",
             "math_op",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6932,7 +6933,7 @@
           "starterCode": {
             "explorer": "sky = \"*..*\"\nfor spot in sky:\n    if spot == ???:\n        say(\"STAR\")\n    else:\n        say(\"DARK\")\n",
             "standard": "sky = \"*..*\"\nfor spot in sky:\n",
-            "challenge": ""
+            "challenge": "sky = \"*..*\"\n"
           },
           "referenceSolution": "sky = \"*..*\"\nfor spot in sky:\n    if spot == \"*\":\n        say(\"STAR\")\n    else:\n        say(\"DARK\")\n",
           "testCode": "_want = ['STAR', 'DARK', 'DARK', 'STAR']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines, 'Nothing was shown yet! Make sure you call say(...).'\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
@@ -6947,7 +6948,7 @@
             "if",
             "else",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -6990,7 +6991,7 @@
             "for",
             "if",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -7022,7 +7023,7 @@
           "starterCode": {
             "explorer": "word = \"STAR\"\necho = \"\"\nfor letter in word:\n    echo = echo + letter + ???\nsay(echo)\n",
             "standard": "word = \"STAR\"\necho = \"\"\n",
-            "challenge": ""
+            "challenge": "word = \"STAR\"\n"
           },
           "referenceSolution": "word = \"STAR\"\necho = \"\"\nfor letter in word:\n    echo = echo + letter + letter\nsay(echo)\n",
           "testCode": "_want = 'SSTTAARR'\nassert echo == _want, f'Expected echo to be {_want!r}, got {echo!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = 'SSTTAARR'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -7035,7 +7036,7 @@
           "requiredConstructs": [
             "for",
             "str_concat",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -7066,7 +7067,7 @@
           "starterCode": {
             "explorer": "shards = 8\nnova_awake = True\nbridge = \"DOWN\"\nif shards == 8 and ???:\n    bridge = \"UP\"\n",
             "standard": "shards = 8\nnova_awake = True\nbridge = \"DOWN\"\n",
-            "challenge": ""
+            "challenge": "shards = 8\nnova_awake = True\nbridge = \"DOWN\"\n"
           },
           "referenceSolution": "shards = 8\nnova_awake = True\nbridge = \"DOWN\"\nif shards == 8 and nova_awake:\n    bridge = \"UP\"\n    say(\"BRIDGE READY\")\n",
           "testCode": "_want = 'UP'\nassert bridge == _want, f'Expected bridge to be {_want!r}, got {bridge!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = 'BRIDGE READY'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -7080,7 +7081,7 @@
             "if",
             "bool_op",
             "compare",
-            "call:say"
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -7108,7 +7109,7 @@
           "trialType": "code",
           "title": "Skill Rune: Count the Moon Letters",
           "storyPrompt": "Nova wants to know how many letters in `MOONBEAM` are an `O` or an `E`. Use `or` inside the `if`, with a full comparison on each side.",
-          "objective": "Start the variable `glow` at 0. Loop over `word`: if a letter equals `'O'` or equals `'E'`, add 1 to `glow`. Say `glow` once after the loop.",
+          "objective": "Start the variable `glow` at 0. Loop over `word`, and if a letter equals 'O' or equals 'E', add 1 to `glow`. Say `glow` once after the loop.",
           "concepts": [
             "for_loops",
             "boolean_logic",
@@ -7122,7 +7123,7 @@
           "starterCode": {
             "explorer": "word = \"MOONBEAM\"\nglow = 0\nfor letter in word:\n    if (letter == \"O\") or (letter == ???):\n        glow += 1\nsay(glow)\n",
             "standard": "word = \"MOONBEAM\"\nglow = 0\n",
-            "challenge": ""
+            "challenge": "word = \"MOONBEAM\"\n"
           },
           "referenceSolution": "word = \"MOONBEAM\"\nglow = 0\nfor letter in word:\n    if (letter == \"O\") or (letter == \"E\"):\n        glow += 1\nsay(glow)\n",
           "testCode": "_want = 3\nassert glow == _want, f'Expected glow to be {_want!r}, got {glow!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = '3'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -7137,8 +7138,8 @@
             "if",
             "bool_op",
             "compare",
-            "aug_assign",
-            "call:say"
+            "math_op",
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -7166,7 +7167,7 @@
           "trialType": "code",
           "title": "Skill Rune: Charge the Crystal Path",
           "storyPrompt": "Nova's crystal path is made of stars and dots. A `*` crystal gives 3 light, and a `.` crystal still gives 1. Add up the light from every crystal.",
-          "objective": "Start the variable `light` at 0. Loop over `crystals`: if a letter equals `'*'`, add 3 to `light`; otherwise, add 1. After the loop, say `light`.",
+          "objective": "Start the variable `light` at 0. Loop over `crystals`, adding 3 to `light` if a letter equals '*' and 1 to `light` otherwise. After the loop, say `light`.",
           "concepts": [
             "for_loops",
             "conditionals_elif_else",
@@ -7179,7 +7180,7 @@
           "starterCode": {
             "explorer": "crystals = \"**.*\"\nlight = 0\nfor c in crystals:\n    if c == \"*\":\n        light += 3\n    else:\n        light += ???\nsay(light)\n",
             "standard": "crystals = \"**.*\"\nlight = 0\n",
-            "challenge": ""
+            "challenge": "crystals = \"**.*\"\n"
           },
           "referenceSolution": "crystals = \"**.*\"\nlight = 0\nfor c in crystals:\n    if c == \"*\":\n        light += 3\n    else:\n        light += 1\nsay(light)\n",
           "testCode": "_want = 10\nassert light == _want, f'Expected light to be {_want!r}, got {light!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = '10'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
@@ -7193,8 +7194,8 @@
             "for",
             "if",
             "else",
-            "aug_assign",
-            "call:say"
+            "math_op",
+            "call:say|call:print"
           ],
           "variants": [
             {
@@ -7226,21 +7227,21 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "glitch",
-            "text": "Halt, {heroName}! You think you can beat Null's Pixel Citadel? My Logic Vault will hold Nova forever!"
+            "text": "So you reached the heart of my Pixel Citadel, {heroName}! Behold my 8-Bit Barrier: mixed `\"1\"` and `\"0\"` bits that no ordinary loop can crack!"
           },
           {
             "speaker": "Nova",
             "spriteKey": "emberwing",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "Starlight shines bright, {heroName}! Charge every `1` bit in Null's barrier to break it!"
+            "text": "Every `\"1\"` bit is a spark of starlight waiting for you, {heroName}! Put an `if` check inside your `for` loop, charge up `shield_charge`, and break the barrier!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Chirp! Show Lord Null what real Python can do, {heroName}! Let's free Nova!"
+            "text": "Remember the stepping rule, {heroName}: 4 spaces for `for:`, 8 spaces for `if:` inside it! All seven rescued dragons are cheering for us. Let's save Nova!"
           }
         ],
         "postBoss": [
@@ -7249,28 +7250,28 @@
             "spriteKey": "lord_null",
             "side": "right",
             "vfx": "shatter",
-            "text": "No! All eight Bits?! My flat pixels are turning into... 16-Bit color?! Back to the Sunken Isles!"
+            "text": "My 8-Bit Barrier, shattered?! Wait... why are my flat pixels glowing with... 16-Bit color?! Retreat! To the Sunken Isles before my cape turns pastel!"
           },
           {
             "speaker": "Nova",
             "spriteKey": "emberwing",
             "side": "right",
             "vfx": "bit_restore",
-            "text": "All eight Bits are whole! Hold tight, {heroName}: Pyria is upgrading into the 16-Bit Era!"
+            "text": "All eight Bits shine together once more! Thank you, {heroName}. Feel the starlight sweep across Pyria as the whole world levels up to 16-Bit!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Code-Tamer secret, {heroName}: `say()` and `shout()` were training spells! In the 16-Bit Era, you'll use real Python's `print()`, the same command real programmers use."
+            "text": "Code-Tamer secret, {heroName}: `say()` and `shout()` were training spells! Starting in the 16-Bit Era, you'll cast real Python's `print()`, the exact command pro coders use!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "celebrate",
-            "text": "8-Bit Era complete! Step through the Golden Era Portal to sail into Coral Shallows in bright 16-Bit!"
+            "text": "8-Bit Era complete! Step through the Golden Era Portal whenever you're ready to sail into Coral Shallows!"
           }
         ]
       },
