@@ -14,6 +14,13 @@ import {
   getN64TextureAtlas,
 } from './n64Textures.js?v=20261127u';
 import { resolveTiledBiome, resolveN64Biome } from './cutsceneBiomes.js?v=20261130a';
+import {
+  FREEDOM_TOTAL_MS,
+  REDUCED_MOTION_HOLD_MS,
+  computeFreedomFrame,
+  drawFreedomFrame,
+} from './dragonFreedom.js?v=20261130a';
+import { drawProceduralDragon } from './bossArena.js?v=20261130c';
 import { drawCutscene3DStage } from './renderer3d.js?v=20261130a';
 
 function escapeHtml(str) {
@@ -1124,6 +1131,188 @@ export function playCutscene({
   };
 
   loadBeat(0);
+  rafId = requestAnimationFrame(renderFrame);
+  return promise;
+}
+
+// ==================== DRAGON FREEDOM ANIMATION OVERLAY ====================
+
+let activeFreedom = null;
+
+/** True while the dragon freedom animation is on screen. */
+export function isDragonFreedomActive() {
+  return Boolean(activeFreedom);
+}
+
+/** Honours the player's system setting for less motion, when the browser has one. */
+function prefersLessMotion() {
+  try {
+    return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+  } catch {
+    return false;
+  }
+}
+
+const FREEDOM_SFX = {
+  crack: () => audio.playForge(),
+  burst: () => audio.playVaultShatter(),
+  rise: () => audio.playDragonRescue(),
+  soar: () => audio.playPortal(),
+};
+
+/**
+ * Plays the short full-screen animation of a Dragon Guardian breaking out of its
+ * vault, and resolves when it ends or the player skips it.
+ *
+ * Idempotent in the same way playCutscene is: a second call while one is on
+ * screen resolves immediately instead of stacking two overlays.
+ */
+export function playDragonFreedom({
+  dragonName = t('dragon.fallbackName'),
+  element = 'Starlight',
+  spriteKey = null,
+  eraKey = '8bit',
+  sprites = null,
+  realmName = '',
+} = {}) {
+  if (activeFreedom || activeCutscene) {
+    return Promise.resolve(false);
+  }
+
+  const reducedMotion = prefersLessMotion();
+  let resolvePromise;
+  const promise = new Promise((resolve) => {
+    resolvePromise = resolve;
+  });
+  activeFreedom = { promise };
+
+  const is64 = eraKey === '64bit';
+  const overlay = document.createElement('div');
+  overlay.className = 'cutscene-overlay freedom-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('tabindex', '-1');
+  overlay.innerHTML = `
+      <div class="cutscene-bar cutscene-top">
+        <div class="cutscene-title-wrap">
+          <div class="cutscene-title">${escapeHtml(t('freedom.title', { dragon: dragonName }))}</div>
+          ${realmName ? `<div class="cutscene-subtitle">${escapeHtml(realmName)}</div>` : ''}
+        </div>
+        <button id="freedom-skip-btn" type="button" class="btn btn-sm btn-ghost">${t('cutscene.btn.skip')}</button>
+      </div>
+
+      <div class="cutscene-stage-wrap">
+        <canvas id="freedom-canvas" width="640" height="296" class="${
+          is64 ? 'cutscene-canvas' : 'pixel-canvas cutscene-canvas'
+        }" role="img" aria-label="${escapeHtml(t('freedom.stageAriaLabel'))}"></canvas>
+      </div>
+
+      <div class="cutscene-bar cutscene-bottom">
+        <p id="freedom-caption" class="freedom-caption"></p>
+      </div>
+    `;
+  document.body.appendChild(overlay);
+  if (typeof overlay.focus === 'function') {
+    overlay.focus({ preventScroll: true });
+  }
+
+  const canvas = overlay.querySelector('#freedom-canvas');
+  const ctx = canvas.getContext('2d');
+  const captionEl = overlay.querySelector('#freedom-caption');
+  const skipBtn = overlay.querySelector('#freedom-skip-btn');
+
+  if (sprites) {
+    sprites.preloadCore(eraKey);
+  }
+
+  const startedAt = performance.now();
+  let rafId = null;
+  let finished = false;
+  let lastPhase = null;
+  let lastCaptionKey = null;
+
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    if (rafId) cancelAnimationFrame(rafId);
+    window.removeEventListener('keydown', onKeyDown, true);
+    document.removeEventListener('keydown', onKeyDown, true);
+    overlay.remove();
+    if (activeFreedom && activeFreedom.promise === promise) {
+      activeFreedom = null;
+    }
+    resolvePromise(true);
+  };
+
+  function onKeyDown(e) {
+    const isSkip =
+      e.key === ' ' ||
+      e.key === 'Spacebar' ||
+      e.code === 'Space' ||
+      e.key === 'Enter' ||
+      e.code === 'Enter' ||
+      e.key === 'Escape' ||
+      e.code === 'Escape';
+    if (!isSkip) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    if (e.repeat) return;
+    finish();
+  }
+
+  window.addEventListener('keydown', onKeyDown, true);
+  document.addEventListener('keydown', onKeyDown, true);
+  skipBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    audio.playClick();
+    finish();
+  });
+  overlay.addEventListener('click', (e) => {
+    if (e.target === skipBtn) return;
+    finish();
+  });
+
+  const renderFrame = (now) => {
+    if (finished) return;
+    const elapsed = now - startedAt;
+    const frame = computeFreedomFrame(elapsed, { reducedMotion });
+
+    if (frame.phase !== lastPhase) {
+      lastPhase = frame.phase;
+      const cue = frame.sfx ? FREEDOM_SFX[frame.sfx] : null;
+      if (cue) cue();
+    }
+    if (frame.captionKey !== lastCaptionKey) {
+      lastCaptionKey = frame.captionKey;
+      captionEl.textContent = t(frame.captionKey, { dragon: dragonName });
+      captionEl.classList.toggle('is-final', frame.phase === 'soar');
+    }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawFreedomFrame(ctx, canvas.width, canvas.height, frame, {
+      sprites,
+      spriteKey,
+      eraKey,
+      element,
+      timeMs: elapsed,
+      drawDragonFallback: (c, key, dx, dy, size, timeMs) =>
+        drawProceduralDragon(c, key, dx, dy, size, timeMs),
+    });
+
+    if (frame.done) {
+      // Let the last frame and the "is free" line sit for a beat before leaving.
+      window.setTimeout(finish, reducedMotion ? 120 : 480);
+      return;
+    }
+    rafId = requestAnimationFrame(renderFrame);
+  };
+
+  // Safety net: if requestAnimationFrame is throttled (a backgrounded tab), the
+  // overlay still clears itself rather than trapping the player behind it.
+  const guardMs = (reducedMotion ? REDUCED_MOTION_HOLD_MS : FREEDOM_TOTAL_MS) + 4000;
+  window.setTimeout(() => finish(), guardMs);
+
   rafId = requestAnimationFrame(renderFrame);
   return promise;
 }

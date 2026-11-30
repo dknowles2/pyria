@@ -2427,6 +2427,35 @@ textarea, input, pre, code {
   color: var(--text-muted);
 }
 
+/* ==================== DRAGON FREEDOM ANIMATION OVERLAY ==================== */
+/* Reuses the letterbox cut-scene frame; only the caption line is its own. */
+.freedom-overlay {
+  cursor: pointer;
+}
+
+.freedom-caption {
+  max-width: 760px;
+  margin: 0 auto;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-main);
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+}
+
+.freedom-caption.is-final {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--accent-gold);
+  text-shadow: 0 0 18px rgba(246, 201, 69, 0.55);
+}
+
 /* ==================== MULTIPLE-CHOICE & FIX-THE-BUG TRIALS ==================== */
 .mc-code-snippet {
   margin: 0;
