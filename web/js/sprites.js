@@ -296,6 +296,22 @@ export class SpriteManager {
   }
 
   /**
+   * Draws a sub-rectangle (in tile-local pixel coordinates) of a map tile.
+   */
+  drawTileRect(ctx, tileId, eraKey, sxOff, syOff, sw, sh, dx, dy, dw, dh) {
+    if (!tileId) return false;
+    const key = this.normalizeEra(eraKey);
+    const era = this.tilesetManifest.eras[key] || this.tilesetManifest.eras['8bit'];
+    const rect = era.tiles[tileId];
+    if (!rect) return false;
+    const img = this.getTilesetImage(key);
+    if (!img) return false;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, rect.x + sxOff, rect.y + syOff, sw, sh, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+    return true;
+  }
+
+  /**
    * Draws an NPC or Dragon sprite from npcs_and_dragons sheet (or 3D low-poly model in 32-bit/64-bit).
    */
   drawNpc(ctx, npcKey, eraKey, dx, dy, dw, dh, directionOrOpts = null) {
@@ -424,6 +440,29 @@ export class SpriteManager {
     glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, h);
+
+    if (eraKey === '16bit') {
+      // Subtle SNES sky/star details and warm beveled inner rim
+      if (theme === 'dragon' || theme === 'hud') {
+        ctx.fillStyle = 'rgba(254, 243, 199, 0.72)';
+        const stars = [[0.18, 0.2], [0.8, 0.16], [0.24, 0.38], [0.76, 0.34]];
+        for (const [sx, sy] of stars) {
+          ctx.fillRect(Math.round(w * sx), Math.round(h * sy), 2, 2);
+        }
+      } else {
+        // Soft SNES distant hills + tiny cloud puffs on meadow backdrop
+        ctx.fillStyle = 'rgba(255, 253, 245, 0.28)';
+        ctx.fillRect(Math.round(w * 0.12), Math.round(h * 0.2), Math.round(w * 0.22), 3);
+        ctx.fillRect(Math.round(w * 0.64), Math.round(h * 0.15), Math.round(w * 0.24), 3);
+        ctx.fillStyle = 'rgba(30, 92, 53, 0.42)';
+        ctx.fillRect(0, Math.round(h * 0.69), w, 2);
+      }
+      ctx.strokeStyle = 'rgba(253, 230, 138, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.42)';
+      ctx.strokeRect(1.5, 1.5, w - 3, h - 3);
+    }
   }
 
   /**

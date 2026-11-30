@@ -2960,3 +2960,69 @@ textarea, input, pre, code {
   background: rgba(15, 22, 40, 0.72);
   border: 1px solid var(--border-subtle);
 }
+
+/* ==================== 16-BIT SNES ERA RPG FRAMING ==================== */
+body.era-16bit .hud-bar {
+  background: linear-gradient(180deg, #1b2856 0%, #10193a 100%);
+  border-bottom: 2px solid #b45309;
+  box-shadow: inset 0 -1px 0 rgba(253, 230, 138, 0.45), 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+body.era-16bit .bottom-bar {
+  background: linear-gradient(180deg, #131c42 0%, #0b1129 100%);
+  border-top: 2px solid #b45309;
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.4);
+}
+
+body.era-16bit .hud-portrait-wrap {
+  border: 2px solid #d97706;
+  box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.45), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+body.era-16bit .region-banner {
+  background: linear-gradient(180deg, #1d2a5a 0%, #0f1738 100%);
+  border: 2px solid #d97706;
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.5), 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+body.era-16bit .toast {
+  background: linear-gradient(180deg, #1d2a5a 0%, #0f1738 100%);
+  border: 2px solid #d97706;
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.45), 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+body.era-16bit .interact-prompt {
+  background: linear-gradient(180deg, #1e2b5c 0%, #111938 100%);
+  border: 2px solid #d97706;
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.55), 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+body.era-16bit .interact-prompt:hover {
+  background: linear-gradient(180deg, #273772 0%, #162148 100%);
+}
+
+body.era-16bit .interact-prompt .keycap {
+  background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
+  color: #1f1300;
+  border: 1px solid #fef08a;
+}
+
+body.era-16bit .modal-card {
+  background: linear-gradient(180deg, #1d2a5a 0%, #121a3b 55%, #0c122a 100%);
+  border: 2.5px solid #d97706;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.45), 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+body.era-16bit .dialogue-box {
+  background: rgba(9, 14, 34, 0.68);
+  border: 1.5px solid rgba(251, 191, 36, 0.35);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+body.era-16bit .npc-portrait-canvas {
+  border: 2.5px solid #d97706;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.55), 0 4px 12px rgba(0, 0, 0, 0.5);
+}

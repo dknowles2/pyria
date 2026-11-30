@@ -215,56 +215,67 @@ def _make_dirt_64(canvas_cls):
 
 
 def _make_sand_64(canvas_cls):
-    s0, s1, s2, s3, s4 = RAMP["sand"]
-    c = canvas_cls(64, 64, s2)
-    # Organic tapering wind-rippled dunes (curved S-waves with noise break-up, zero cardboard stripes)
+    _, s1, s2, s3, s4 = RAMP["sand"]
+    s_warm = hx("#D19A60")
+    s_soft = hx("#E8BA7E")
+    c = canvas_cls(64, 64, s3)
+    # Warm sunlit coral-beach sand with gentle low-contrast dune swells (zero zebra stripes)
     for y in range(64):
         for x in range(64):
-            warp = fbm_tileable(x, y, 4, seed=31) * 5.0
-            wave = math.sin((y + warp) * (2 * math.pi / 16.0) + math.sin(x * (2 * math.pi / 64.0)) * 1.4)
-            mask = fbm_tileable(x, y, 8, seed=37)
-            if wave > 0.45 and mask > 0.35:
-                c.set(x, y, s3 if wave < 0.78 else s4)
-            elif wave < -0.52 and mask > 0.38:
-                c.set(x, y, s1)
-    # Two tiny pearlescent seashells across the 64x64 expanse
+            n_broad = fbm_tileable(x, y, 4, seed=31)
+            n_fine = fbm_tileable(x, y, 8, seed=37)
+            ripple = math.sin((y * 0.5 + n_broad * 6.0) * (2 * math.pi / 32.0) + math.sin(x * (2 * math.pi / 64.0)) * 0.9)
+            if ripple > 0.52 and n_fine > 0.44:
+                c.set(x, y, s4 if (ripple > 0.82 and n_fine > 0.62) else s_soft)
+            elif ripple < -0.45 and n_fine < 0.48:
+                c.set(x, y, s_warm if n_fine > 0.24 else s2)
+            elif n_fine > 0.68:
+                c.set(x, y, s_soft)
+            elif n_fine < 0.24:
+                c.set(x, y, s_warm)
+    # Subtle tiny pearlescent seashells & smooth beach pebbles
     shell = [
         ".H.",
         "HLD",
     ]
-    paint_cluster(c, 19, 22, shell, {"H": hx("#FFF7E6"), "L": s4, "D": s1}, wrap=True)
-    paint_cluster(c, 51, 47, shell, {"H": hx("#FFF7E6"), "L": s3, "D": s1}, wrap=True)
+    paint_cluster(c, 19, 22, shell, {"H": hx("#FFF7E6"), "L": s4, "D": s2}, wrap=True)
+    paint_cluster(c, 51, 47, shell, {"H": hx("#FFF7E6"), "L": s_soft, "D": s2}, wrap=True)
+    c.set(36, 12, s2); c.set(37, 12, s_soft)
     return c
 
 
 def _make_water_64(canvas_cls):
-    w0, w1, w2, w3, w4 = RAMP["water"]
+    _, _, w2, w3, _ = RAMP["water"]
+    w_deep = hx("#2274B0")
+    w_light = hx("#3392C9")
     c = canvas_cls(64, 64, w2)
-    # Organic layered lagoon depth & caustic eddies (exact integer period=8 -> 0px wrap seam!)
+    # Calm turquoise/cerulean lagoon gradient so world.js handles non-repeating sparkles
     for y in range(64):
         for x in range(64):
             n = fbm_tileable(x, y, 8, seed=41)
-            if n < 0.38:
-                c.set(x, y, w1)
-            elif n > 0.67:
-                c.set(x, y, w3)
-    # Staggered delicate curved SNES wavelets
+            if n < 0.28:
+                c.set(x, y, w_deep)
+            elif n > 0.72:
+                c.set(x, y, w_light)
+            elif n > 0.58:
+                c.set(x, y, w_light if (x + y) % 3 == 0 else w2)
+    # Soft subtle sunlit wavelet wisps (never loud white crescents)
     wave_pat = [
-        "..HHH..",
-        ".LLLLL.",
-        "DD...DD",
+        "..LL...",
+        ".MMMM..",
     ]
-    pal = {"H": w4, "L": w3, "D": w1}
-    for sx, sy in ((9, 9), (37, 6), (55, 19), (22, 26), (46, 36), (11, 44), (31, 53), (57, 58)):
+    pal = {"L": w3, "M": w_light}
+    for sx, sy in ((11, 12), (41, 22), (23, 44), (53, 54)):
         paint_cluster(c, sx, sy, wave_pat, pal, wrap=True)
     return c
 
 
 def _make_stone_floor_64(canvas_cls):
-    s0, s1, s2, s3, s4 = RAMP["stone"]
+    _, s1, s2, s3, s4 = RAMP["stone"]
+    s_mid_hi = hx("#758096")
     g1, g2, g3 = RAMP["grass"][1], RAMP["grass"][2], RAMP["grass"][3]
     c = canvas_cls(64, 64, s2)
-    # Irregular weathered flagstone courses (varied widths, soft sel-out mortar, zero grid wallpaper)
+    # Calm weathered flagstone courses with soft mortar and low-noise grain
     courses = [
         (0, 16, [(0, 18), (18, 14), (32, 20), (52, 12)]),
         (16, 16, [(0, 11), (11, 21), (32, 15), (47, 17)]),
@@ -273,39 +284,36 @@ def _make_stone_floor_64(canvas_cls):
     ]
     for cy, ch, segs in courses:
         for idx, (sx, sw) in enumerate(segs):
-            # Subtle per-stone value & surface grain
-            stone_col = s2 if (idx + cy) % 3 != 0 else s3
+            stone_col = s2 if (idx + cy) % 3 != 0 else s_mid_hi
             for y in range(cy, cy + ch):
                 for x in range(sx, sx + sw):
-                    n = fbm_tileable(x, y, 16, seed=53)
+                    n = fbm_tileable(x, y, 8, seed=53)
                     col = stone_col
-                    if n < 0.32:
-                        col = s1
-                    elif n > 0.72:
-                        col = s3
+                    if n < 0.24:
+                        col = s2
+                    elif n > 0.74:
+                        col = s3 if stone_col == s_mid_hi else s_mid_hi
                     c.set(x, y, col)
-            # Soft 1px recessed mortar (cool indigo-slate, broken slightly at corners)
-            c.rect(sx, cy, sw, 1, s0)
-            c.rect(sx, cy, 1, ch, s0)
-            # Warm sunlit 1px inner top/left rim (never harsh 2px bars)
+            # Soft 1px recessed mortar (s1 instead of harsh s0)
+            c.rect(sx, cy, sw, 1, s1)
+            c.rect(sx, cy, 1, ch, s1)
+            # Gentle sunlit 1px inner top/left rim
             if sw > 3:
-                c.rect(sx + 2, cy + 1, sw - 3, 1, s4 if stone_col == s3 else s3)
+                c.rect(sx + 2, cy + 1, sw - 3, 1, s3)
             if ch > 3:
                 c.rect(sx + 1, cy + 2, 1, ch - 3, s3)
-            # Subtle bottom-right shadow
-            c.rect(sx + 1, cy + ch - 1, sw - 1, 1, s1)
-    # Sparse hairline cracks & subtle moss tucked into only 2 crevices across 64x64
+    # Subtle tiny moss tucked into 2 crevices across 64x64
     for cx, cy in ((18, 16), (47, 32)):
-        paint_cluster(c, cx, cy, [".L.", "DML", ".D."], {"L": g3, "M": g2, "D": g1}, wrap=True)
-    for x0, y0 in ((24, 6), (25, 7), (26, 7), (41, 40), (42, 41), (42, 42)):
-        c.set(x0, y0, s0)
+        paint_cluster(c, cx, cy, [".L.", "DM."], {"L": g3, "M": g2, "D": g1}, wrap=True)
     return c
 
 
 def _make_brass_floor_64(canvas_cls):
-    b0, b1, b2, b3, b4 = RAMP["brass"]
+    _, b1, b2, b3, b4 = RAMP["brass"]
+    b_seam = hx("#522416")
+    b_brushed = hx("#C77B26")
     c = canvas_cls(64, 64, b2)
-    # Large staggered clockwork bronze deck plates wrapped cleanly across x=64 (zero vent spam!)
+    # Sleek Chrono Trigger clockwork bronze deck plates with soft seams and brushed sheen
     plates = [
         (0, 0, 32, 22), (32, 0, 32, 22),
         (16, 22, 32, 20), (48, 22, 32, 20),
@@ -318,26 +326,26 @@ def _make_brass_floor_64(canvas_cls):
                 x = (px + dx) % 64
                 n = fbm_tileable(x, y, 8, seed=67)
                 col = b2
-                if n > 0.66:
+                if n > 0.62:
+                    col = b_brushed
+                elif n > 0.78:
                     col = b3
-                elif n < 0.30:
-                    col = b1
                 c.set(x, y, col)
-        # Clean 1px wrapped plate seam + warm top-left chamfer
+        # Soft warm dark-bronze 1px plate seam + gentle top-left chamfer
         for dx in range(pw):
-            c.set((px + dx) % 64, py % 64, b0)
+            c.set((px + dx) % 64, py % 64, b_seam)
             c.set((px + dx) % 64, (py + ph - 1) % 64, b1)
             if 1 <= dx < pw - 1:
-                c.set((px + dx) % 64, (py + 1) % 64, b3)
+                c.set((px + dx) % 64, (py + 1) % 64, b_brushed)
         for dy in range(ph):
-            c.set(px % 64, (py + dy) % 64, b0)
+            c.set(px % 64, (py + dy) % 64, b_seam)
             if 1 <= dy < ph - 1:
-                c.set((px + 1) % 64, (py + dy) % 64, b3)
-        # Muted aged rivets at plate corners
+                c.set((px + 1) % 64, (py + dy) % 64, b_brushed)
+        # Subtle low-contrast corner rivets
         for rx_off, ry_off in ((3, 3), (pw - 4, 3), (3, ph - 4), (pw - 4, ph - 4)):
             rx, ry = (px + rx_off) % 64, (py + ry_off) % 64
-            c.set(rx, ry, b4)
-            c.set((rx + 1) % 64, (ry + 1) % 64, b0)
+            c.set(rx, ry, b3)
+            c.set((rx + 1) % 64, (ry + 1) % 64, b1)
     return c
 
 
@@ -397,19 +405,16 @@ def _make_ice_floor_64(canvas_cls):
 def _make_lava_64(canvas_cls):
     ba0, ba1, ba2, ba3, _ = RAMP["basalt"]
     m0, m1, m2, m3, m4 = RAMP["magma"]
-    c = canvas_cls(64, 64, m2)
-    # Tileable Voronoi/cellular basalt crust islands floating over glowing convective magma veins!
-    # 12 organic cell centers in [0, 64)
+    c = canvas_cls(64, 64, ba1)
+    # 7 larger organic volcanic crust plates over deep crimson/burnt-orange convective channels (minimal blinding m4)
     pts = [
-        (8, 9), (26, 6), (48, 10), (60, 22),
-        (16, 25), (37, 23), (53, 36), (6, 41),
-        (24, 44), (41, 49), (58, 56), (14, 58),
+        (10, 10), (35, 7), (55, 22),
+        (22, 31), (45, 39), (9, 51), (34, 56),
     ]
     for y in range(64):
         for x in range(64):
-            # Subtle organic domain warp so crust edges look molten, not polygonal
-            wx = x + (fbm_tileable(x, y, 8, seed=97) - 0.5) * 4.5
-            wy = y + (fbm_tileable(x, y, 8, seed=103) - 0.5) * 4.5
+            wx = x + (fbm_tileable(x, y, 8, seed=97) - 0.5) * 5.0
+            wy = y + (fbm_tileable(x, y, 8, seed=103) - 0.5) * 5.0
             d1 = 1e9
             d2 = 1e9
             for px, py in pts:
@@ -426,64 +431,57 @@ def _make_lava_64(canvas_cls):
                 elif d < d2:
                     d2 = d
             edge = d2 - d1
-            if edge < 1.3:
-                c.set(x, y, m4 if edge < 0.55 else m3)
-            elif edge < 2.6:
+            heat = fbm_tileable(x, y, 8, seed=109)
+            if edge < 0.65:
+                c.set(x, y, m3 if heat > 0.50 else m2)
+            elif edge < 1.8:
                 c.set(x, y, m2)
-            elif edge < 3.7:
+            elif edge < 3.1:
                 c.set(x, y, m1)
-            elif edge < 4.7:
+            elif edge < 4.5:
                 c.set(x, y, m0)
             else:
-                # Cooled dark basalt crust plate with subtle top-left bevel
-                c.set(x, y, ba2 if edge < 6.4 else (ba1 if (x + y) % 5 != 0 else ba0))
+                # Calm cooled dark basalt crust plate
+                c.set(x, y, ba2 if edge < 5.8 else ba1)
     return c
 
 
 def _make_cloud_64(canvas_cls):
-    c0, c1, c2, c3, c4 = RAMP["cloud"]
-    c = canvas_cls(64, 64, c2)
-    # Volumetric 3/4 billowy cumulus puffs (warm cream tops, cool periwinkle undersides)
+    _, _, c2, c3, c4 = RAMP["cloud"]
+    c_mid = hx("#D9ECF9")
+    c = canvas_cls(64, 64, c3)
+    # Airy luminous cream/pastel-sky cumulus puffs (zero dark cow spots!)
     for y in range(64):
         for x in range(64):
             n = fbm_tileable(x, y, 6, seed=113)
             n_up = fbm_tileable(x, (y - 3) % 64, 6, seed=113)
-            if n > 0.62:
-                c.set(x, y, c4 if n > 0.74 else c3)
-            elif n < 0.36:
-                c.set(x, y, c0 if n < 0.25 else c1)
+            if n > 0.60:
+                c.set(x, y, c4)
+            elif n < 0.28:
+                c.set(x, y, c2)
+            elif n < 0.44:
+                c.set(x, y, c_mid)
             elif n - n_up > 0.08:
-                c.set(x, y, c3)
-            elif n_up - n > 0.08:
-                c.set(x, y, c1)
+                c.set(x, y, c4)
+            elif n_up - n > 0.09:
+                c.set(x, y, c_mid)
     return c
 
 
 def _make_star_64(canvas_cls):
-    a0, a1, a2, a3, a4 = RAMP["astral"]
+    a0, a1, a2, a3, _ = RAMP["astral"]
     c = canvas_cls(64, 64, a0)
-    # Deep organic cosmic indigo-violet nebula wisps (zero repeating diamond plaid!)
+    # Quiet deep cosmic midnight with subtle a1 wisps (non-repeating stars drawn in world.js)
     for y in range(64):
         for x in range(64):
             n = fbm_tileable(x, y, 4, seed=127)
-            if n > 0.64:
-                c.set(x, y, a2)
-            elif n > 0.48:
+            if n > 0.56:
                 c.set(x, y, a1)
-    # Fine varied 1px star dust
-    for i in range(28):
+    # Ultra-subtle distant 1px cosmic dust
+    for i in range(14):
         sx = int(_h2(i, 1, 131) * 64) % 64
         sy = int(_h2(i, 2, 131) * 64) % 64
-        c.set(sx, sy, a4 if i % 3 == 0 else a3)
-    # Just 3 delicate 4-point twinkles across the full 64x64
-    for sx, sy, core, halo in (
-        (14, 12, hx("#FFF7D6"), hx("#DE9E32")),
-        (46, 27, hx("#E6FAFF"), hx("#5CB8DE")),
-        (26, 51, hx("#FCE8FF"), hx("#9E4CE0")),
-    ):
-        c.set(sx, sy, core)
-        for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-            c.set((sx + ox) % 64, (sy + oy) % 64, halo)
+        c.set(sx, sy, a3 if i % 4 == 0 else a2)
     return c
 
 
@@ -1157,7 +1155,7 @@ def _build_snes_torch(canvas_cls):
 
 def _build_snes_bridge(canvas_cls, water_v0, broken: bool):
     w0, w1, w2, w3, w4 = RAMP["wood"]
-    c = water_v0.copy() if broken else canvas_cls(32, 32, w1)
+    c = canvas_cls(32, 32, TRANSPARENT) if broken else canvas_cls(32, 32, w1)
     y_ranges = (0, 4, 24, 28) if broken else range(0, 32, 4)
     for y in y_ranges:
         c.rect(3, y, 26, 1, w0)
@@ -1183,12 +1181,13 @@ def _build_snes_bridge(canvas_cls, water_v0, broken: bool):
             c.rect(rx + 1, py + 1, 2, 3, w3)
             c.rect(rx + 1, py + 1, 2, 1, w4)
     if broken:
-        # Jagged organic wood splinters jutting over water + foam on both broken edges
+        # Jagged organic wood splinters jutting over transparent gap + subtle drop shadow (no baked blue water!)
+        drop_shadow = (10, 12, 24, 110)
         for sx, sw, sh in ((3, 6, 4), (10, 3, 2), (22, 7, 3)):
             c.rect(sx, 8, sw, sh, w3); c.rect(sx, 8 + sh - 1, sw, 1, w0)
-            c.rect(sx, 8 + sh, sw, 1, RAMP["water"][4])
+            c.rect(sx, 8 + sh, sw, 1, drop_shadow, blend=True)
         for sx, sw, sh in ((4, 5, 3), (20, 8, 4)):
-            c.rect(sx, 24 - sh - 1, sw, 1, RAMP["water"][4])
+            c.rect(sx, 24 - sh - 1, sw, 1, drop_shadow, blend=True)
             c.rect(sx, 24 - sh, sw, sh, w2)
             c.rect(sx, 24 - sh, sw, 1, w0)
             c.rect(sx + 1, 24 - sh + 1, max(1, sw - 2), 1, w4)

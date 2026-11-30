@@ -389,6 +389,9 @@ export class WorldEngine {
   syncEraBodyClass() {
     if (typeof document !== 'undefined') {
       document.getElementById('app')?.classList.toggle('era-8bit', this.eraKey === '8bit');
+      if (document.body) {
+        document.body.classList.toggle('era-16bit', this.eraKey === '16bit');
+      }
     }
   }
 
@@ -1131,6 +1134,8 @@ export class WorldEngine {
         const groundTile = this.getEffectiveGroundTile(x, y, dynamicOverrides);
         if (this.eraKey === '8bit') {
           draw8BitGroundTile(this, ctx, x, y, sx, sy, groundTile, dynamicOverrides);
+        } else if (is16Bit && (groundTile === 'bridge_broken' || groundTile === 'bridge_wood')) {
+          this.drawSnesBridgeTile(ctx, groundTile, x, y, sx, sy, dynamicOverrides, lightSources);
         } else {
           const renderGroundId = is16Bit ? this.sprites.getTileVariantId(groundTile, this.eraKey, x, y) : groundTile;
           this.sprites.drawTile(ctx, renderGroundId, this.eraKey, sx, sy, TILE_PX, TILE_PX);
@@ -1147,27 +1152,34 @@ export class WorldEngine {
               }
             }
           } else if (groundTile === 'lava') {
-            if (!is16Bit) {
+            if (is16Bit) {
+              this.drawSnesLavaAnimation(ctx, x, y, sx, sy);
+              if (x % 2 === 0 && y % 2 === 0) {
+                lightSources.push({ x: sx + TILE_PX * 0.5, y: sy + TILE_PX * 0.5, r: TILE_PX * 1.5, rgb: '249, 115, 22', alpha: 0.11 });
+              }
+            } else {
               const pulse = Math.sin(this.time * 4 + x * 1.1 + y * 0.8);
               if (pulse > 0.4) {
                 ctx.fillStyle = 'rgba(253, 224, 71, 0.42)';
                 ctx.fillRect(sx + 10, sy + 16, 14, 5);
               }
-            } else if (x % 2 === 0 && y % 2 === 0) {
-              lightSources.push({ x: sx + TILE_PX * 0.5, y: sy + TILE_PX * 0.5, r: TILE_PX * 1.5, rgb: '249, 115, 22', alpha: 0.11 });
             }
           } else if (groundTile === 'star_tile') {
-            const twinkle = Math.sin(this.time * 5 + x * 2.3 + y * 1.7);
-            if (twinkle > 0.65) {
-              ctx.fillStyle = 'rgba(254, 240, 138, 0.75)';
-              ctx.fillRect(sx + ((x * 13) % 34) + 4, sy + ((y * 17) % 34) + 4, 4, 4);
+            if (is16Bit) {
+              this.drawSnesStarDetails(ctx, x, y, sx, sy);
+            } else {
+              const twinkle = Math.sin(this.time * 5 + x * 2.3 + y * 1.7);
+              if (twinkle > 0.65) {
+                ctx.fillStyle = 'rgba(254, 240, 138, 0.75)';
+                ctx.fillRect(sx + ((x * 13) % 34) + 4, sy + ((y * 17) % 34) + 4, 4, 4);
+              }
             }
           }
+        }
 
-          // 16-Bit SNES organic terrain transitions & non-repeating micro-variation
-          if (is16Bit) {
-            this.drawSnesGroundDetails(ctx, x, y, sx, sy, groundTile, dynamicOverrides);
-          }
+        // 16-Bit SNES organic terrain transitions & non-repeating micro-variation
+        if (is16Bit) {
+          this.drawSnesGroundDetails(ctx, x, y, sx, sy, groundTile, dynamicOverrides);
         }
 
         // Bit 1 visual upgrade: swaying flower pixels after Spark is rescued
@@ -1347,6 +1359,18 @@ export class WorldEngine {
       'realm-16-02-market': '253, 224, 71',    // harbor sunlit dust
       'realm-16-03-grotto': '196, 181, 253',   // iridescent pearl glints
       'realm-16-04-lighthouse': '186, 230, 253',
+      'realm-16-05-courtyard': '251, 191, 36', // warm brass clockwork sparks
+      'realm-16-06-pendulum': '253, 186, 116', // copper pendulum motes
+      'realm-16-07-foundry': '251, 146, 60',   // rising furnace embers
+      'realm-16-08-chronometer': '147, 197, 253', // astral clockwork motes
+      'realm-16-09-terrace': '248, 113, 113',  // volcanic magma embers
+      'realm-16-10-alembic': '125, 211, 252',  // frost-alchemy glints
+      'realm-16-11-vault': '251, 146, 60',     // caldera forge embers
+      'realm-16-12-core': '232, 121, 249',     // violet core sparks
+      'realm-16-13-clouddock': '224, 242, 254', // luminous cloud motes
+      'realm-16-14-starbridge': '186, 230, 253', // starlight motes
+      'realm-16-15-bastion': '254, 240, 138',  // sunlit sky-citadel motes
+      'realm-16-16-throne': '192, 132, 252',   // amethyst cosmic wisps
     };
     const anyRescued = rescued.size > 0;
     const isAtmosphericBiome = ['realm-03-cavern', 'realm-04-hollow', 'realm-05-woods', 'realm-06-crypt'].includes(
@@ -1473,12 +1497,16 @@ export class WorldEngine {
         ice_floor: { lip: '#e0f2fe', undercut: '#0369a1', bank: '#38bdf8' },
         obsidian_floor: { lip: '#4c1d95', undercut: '#0f0a1e', bank: '#1e1b4b' },
         brass_floor: { lip: '#d97706', undercut: '#451a03', bank: '#78350f' },
+        cloud_floor: { lip: '#ebf5fc', undercut: '#86a8d4', bank: '#c4def2' },
         default: { lip: '#3ea647', undercut: '#14331d', bank: '#6b4423' },
       };
       const shoreFor = (t) => SHORE_STYLES[t] || SHORE_STYLES.default;
+      const isLand = (t) => !isLiquid(t) && t !== 'bridge_wood' && t !== 'bridge_broken';
 
-      if (!isLiquid(n) && n !== 'bridge_wood' && n !== 'bridge_broken') {
+      if (isLand(n)) {
         const st = shoreFor(n);
+        ctx.fillStyle = 'rgba(103, 232, 249, 0.20)';
+        ctx.fillRect(sx, sy + 14, TILE_PX, 10);
         ctx.fillStyle = st.lip;
         ctx.fillRect(sx, sy, TILE_PX, 4);
         ctx.fillStyle = st.undercut;
@@ -1490,8 +1518,10 @@ export class WorldEngine {
         ctx.fillStyle = 'rgba(224, 247, 255, 0.72)';
         ctx.fillRect(sx + 2, sy + 15 + foamOffset, TILE_PX - 4, 2);
       }
-      if (!isLiquid(s) && s !== 'bridge_wood' && s !== 'bridge_broken') {
+      if (isLand(s)) {
         const st = shoreFor(s);
+        ctx.fillStyle = 'rgba(103, 232, 249, 0.16)';
+        ctx.fillRect(sx, sy + TILE_PX - 16, TILE_PX, 10);
         ctx.fillStyle = 'rgba(224, 247, 255, 0.58)';
         ctx.fillRect(sx + 3, sy + TILE_PX - 8 - foamOffset, TILE_PX - 6, 2);
         ctx.fillStyle = st.bank;
@@ -1499,8 +1529,10 @@ export class WorldEngine {
         ctx.fillStyle = st.lip;
         ctx.fillRect(sx, sy + TILE_PX - 3, TILE_PX, 3);
       }
-      if (!isLiquid(w) && w !== 'bridge_wood' && w !== 'bridge_broken') {
+      if (isLand(w)) {
         const st = shoreFor(w);
+        ctx.fillStyle = 'rgba(103, 232, 249, 0.18)';
+        ctx.fillRect(sx + 8, sy, 9, TILE_PX);
         ctx.fillStyle = st.lip;
         ctx.fillRect(sx, sy, 4, TILE_PX);
         ctx.fillStyle = st.bank;
@@ -1510,14 +1542,177 @@ export class WorldEngine {
         ctx.fillStyle = 'rgba(224, 247, 255, 0.65)';
         ctx.fillRect(sx + 10 + foamOffset, sy + 4, 2, TILE_PX - 8);
       }
-      if (!isLiquid(e) && e !== 'bridge_wood' && e !== 'bridge_broken') {
+      if (isLand(e)) {
         const st = shoreFor(e);
+        ctx.fillStyle = 'rgba(103, 232, 249, 0.18)';
+        ctx.fillRect(sx + TILE_PX - 17, sy, 9, TILE_PX);
         ctx.fillStyle = 'rgba(224, 247, 255, 0.62)';
         ctx.fillRect(sx + TILE_PX - 11 - foamOffset, sy + 4, 2, TILE_PX - 8);
         ctx.fillStyle = st.bank;
         ctx.fillRect(sx + TILE_PX - 8, sy, 4, TILE_PX);
         ctx.fillStyle = st.lip;
         ctx.fillRect(sx + TILE_PX - 4, sy, 4, TILE_PX);
+      }
+      // Soft rounded inner-corner reef shelves
+      if (isLand(n) && isLand(w)) {
+        const st = shoreFor(n);
+        ctx.fillStyle = st.lip;
+        ctx.fillRect(sx, sy, 9, 9);
+        ctx.fillStyle = st.bank;
+        ctx.fillRect(sx + 4, sy + 4, 7, 7);
+      }
+      if (isLand(n) && isLand(e)) {
+        const st = shoreFor(n);
+        ctx.fillStyle = st.lip;
+        ctx.fillRect(sx + TILE_PX - 9, sy, 9, 9);
+        ctx.fillStyle = st.bank;
+        ctx.fillRect(sx + TILE_PX - 11, sy + 4, 7, 7);
+      }
+      if (isLand(s) && isLand(w)) {
+        const st = shoreFor(s);
+        ctx.fillStyle = st.lip;
+        ctx.fillRect(sx, sy + TILE_PX - 9, 9, 9);
+      }
+      if (isLand(s) && isLand(e)) {
+        const st = shoreFor(s);
+        ctx.fillStyle = st.lip;
+        ctx.fillRect(sx + TILE_PX - 9, sy + TILE_PX - 9, 9, 9);
+      }
+    }
+
+    // 2b. Volcanic Cliff-Ledge Overhangs & Magma Underglow where solid platforms border lava
+    if (groundTile === 'lava') {
+      const isPlatform = (t) => !isLiquid(t) && t !== 'bridge_wood' && t !== 'bridge_broken' && t !== 'star_tile';
+      const ledgeStyle = (t) => {
+        if (t === 'brass_floor') return { rim: '#de9e32', face: '#6e301b', deep: '#2e1414' };
+        if (t === 'obsidian_floor') return { rim: '#635785', face: '#261c40', deep: '#120c21' };
+        if (t === 'dirt_path' || t === 'sand') return { rim: '#ba8352', face: '#633d2b', deep: '#36201d' };
+        return { rim: '#949ba3', face: '#39415e', deep: '#1c2038' };
+      };
+      if (isPlatform(n)) {
+        const st = ledgeStyle(n);
+        ctx.fillStyle = st.rim;
+        ctx.fillRect(sx, sy, TILE_PX, 2);
+        ctx.fillStyle = st.face;
+        ctx.fillRect(sx, sy + 2, TILE_PX, 7);
+        ctx.fillStyle = st.deep;
+        ctx.fillRect(sx, sy + 9, TILE_PX, 2);
+        ctx.fillStyle = 'rgba(251, 146, 60, 0.34)';
+        ctx.fillRect(sx, sy + 11, TILE_PX, 5);
+      }
+      if (isPlatform(s)) {
+        const st = ledgeStyle(s);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.28)';
+        ctx.fillRect(sx, sy + TILE_PX - 7, TILE_PX, 4);
+        ctx.fillStyle = st.deep;
+        ctx.fillRect(sx, sy + TILE_PX - 3, TILE_PX, 3);
+      }
+      if (isPlatform(w)) {
+        const st = ledgeStyle(w);
+        ctx.fillStyle = st.deep;
+        ctx.fillRect(sx, sy, 3, TILE_PX);
+        ctx.fillStyle = st.face;
+        ctx.fillRect(sx + 3, sy, 2, TILE_PX);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.26)';
+        ctx.fillRect(sx + 5, sy, 4, TILE_PX);
+      }
+      if (isPlatform(e)) {
+        const st = ledgeStyle(e);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.26)';
+        ctx.fillRect(sx + TILE_PX - 9, sy, 4, TILE_PX);
+        ctx.fillStyle = st.face;
+        ctx.fillRect(sx + TILE_PX - 5, sy, 2, TILE_PX);
+        ctx.fillStyle = st.deep;
+        ctx.fillRect(sx + TILE_PX - 3, sy, 3, TILE_PX);
+      }
+    }
+
+    // 2c. Skyway Cumulus Cloud Overhangs & Astral Stone Walkway Bevels over star_tile
+    if (groundTile === 'star_tile') {
+      const drawCloudPuff = (cx, cy, rx, ry) => {
+        ctx.fillStyle = 'rgba(78, 106, 153, 0.42)';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 3, rx + 1, ry + 1, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#86a8d4';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 1.5, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#c4def2';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx * 0.92, ry * 0.85, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ebf5fc';
+        ctx.beginPath();
+        ctx.ellipse(cx - 1, cy - 1.5, rx * 0.72, ry * 0.65, 0, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      const j0 = (hash % 5) - 2;
+      const j1 = ((hash >> 3) % 5) - 2;
+      const j2 = ((hash >> 6) % 5) - 2;
+      if (n === 'cloud_floor') {
+        drawCloudPuff(sx + 8 + j0, sy + 2 + (hash & 1), 10 + (hash & 1), 8 + (hash % 3));
+        drawCloudPuff(sx + 24 + j1, sy + 3 + ((hash >> 1) & 1), 11 + ((hash >> 2) & 1), 9 + ((hash >> 3) % 3));
+        drawCloudPuff(sx + 40 + j2, sy + 2 + ((hash >> 4) & 1), 10 + ((hash >> 5) & 1), 8 + ((hash >> 4) % 3));
+      }
+      if (s === 'cloud_floor') {
+        ctx.fillStyle = '#ebf5fc';
+        ctx.beginPath();
+        ctx.ellipse(sx + 9 + j0, sy + TILE_PX - 1, 10 + (hash & 1), 6 + (hash & 1), 0, 0, Math.PI * 2);
+        ctx.ellipse(sx + 25 + j1, sy + TILE_PX - 2, 11 + ((hash >> 1) & 1), 7 + ((hash >> 2) & 1), 0, 0, Math.PI * 2);
+        ctx.ellipse(sx + 40 + j2, sy + TILE_PX - 1, 10 + ((hash >> 3) & 1), 6 + ((hash >> 4) & 1), 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fffdf5';
+        ctx.fillRect(sx + 4, sy + TILE_PX - 4, TILE_PX - 8, 2);
+      }
+      if (w === 'cloud_floor') {
+        drawCloudPuff(sx + 1 + (hash & 1), sy + 9 + j0, 8 + (hash % 3), 10 + (hash & 1));
+        drawCloudPuff(sx + 2 + ((hash >> 1) & 1), sy + 24 + j1, 9 + ((hash >> 2) % 3), 11 + ((hash >> 3) & 1));
+        drawCloudPuff(sx + 1 + ((hash >> 4) & 1), sy + 39 + j2, 8 + ((hash >> 5) % 3), 10 + ((hash >> 6) & 1));
+      }
+      if (e === 'cloud_floor') {
+        drawCloudPuff(sx + TILE_PX - 1 - (hash & 1), sy + 9 + j0, 8 + (hash % 3), 10 + (hash & 1));
+        drawCloudPuff(sx + TILE_PX - 2 - ((hash >> 1) & 1), sy + 24 + j1, 9 + ((hash >> 2) % 3), 11 + ((hash >> 3) & 1));
+        drawCloudPuff(sx + TILE_PX - 1 - ((hash >> 4) & 1), sy + 39 + j2, 8 + ((hash >> 5) % 3), 10 + ((hash >> 6) & 1));
+      }
+
+      const isWalkway = (t) => t === 'stone_floor' || t === 'obsidian_floor' || t === 'brass_floor' || t === 'dirt_path';
+      const astralColors = (t) => {
+        if (t === 'obsidian_floor') return { face: '#261c40', rim: '#635785', glow: 'rgba(168, 85, 247, 0.34)' };
+        if (t === 'brass_floor') return { face: '#6e301b', rim: '#de9e32', glow: 'rgba(251, 191, 36, 0.28)' };
+        return { face: '#2f374d', rim: '#8792a8', glow: 'rgba(139, 92, 246, 0.30)' };
+      };
+      if (isWalkway(n)) {
+        const ac = astralColors(n);
+        ctx.fillStyle = ac.rim;
+        ctx.fillRect(sx, sy, TILE_PX, 2);
+        ctx.fillStyle = ac.face;
+        ctx.fillRect(sx, sy + 2, TILE_PX, 7);
+        ctx.fillStyle = '#090c1c';
+        ctx.fillRect(sx, sy + 9, TILE_PX, 2);
+        ctx.fillStyle = ac.glow;
+        ctx.fillRect(sx, sy + 11, TILE_PX, 3);
+      }
+      if (isWalkway(s)) {
+        const ac = astralColors(s);
+        ctx.fillStyle = ac.glow;
+        ctx.fillRect(sx, sy + TILE_PX - 4, TILE_PX, 2);
+        ctx.fillStyle = ac.rim;
+        ctx.fillRect(sx, sy + TILE_PX - 2, TILE_PX, 2);
+      }
+      if (isWalkway(w)) {
+        const ac = astralColors(w);
+        ctx.fillStyle = ac.face;
+        ctx.fillRect(sx, sy, 3, TILE_PX);
+        ctx.fillStyle = ac.glow;
+        ctx.fillRect(sx + 3, sy, 2, TILE_PX);
+      }
+      if (isWalkway(e)) {
+        const ac = astralColors(e);
+        ctx.fillStyle = ac.glow;
+        ctx.fillRect(sx + TILE_PX - 5, sy, 2, TILE_PX);
+        ctx.fillStyle = ac.face;
+        ctx.fillRect(sx + TILE_PX - 3, sy, 3, TILE_PX);
       }
     }
 
@@ -1599,7 +1794,7 @@ export class WorldEngine {
       }
     }
 
-    // 4. Subtle stone floor curb & drop shadow when bordering grass/dirt
+    // 4. Subtle stone floor curb & drop shadow when bordering grass/dirt, plus cloud/sand/path feathering
     if (groundTile === 'stone_floor' || groundTile === 'brass_floor') {
       if (isGrass(s) || s === 'dirt_path') {
         ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
@@ -1609,7 +1804,171 @@ export class WorldEngine {
         ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
         ctx.fillRect(sx + TILE_PX - 3, sy, 3, TILE_PX);
       }
+    } else if (groundTile === 'cloud_floor') {
+      // Soft tufted grass planter borders when sky-garden grass pockets sit on clouds
+      const step = 6;
+      if (isGrass(n)) {
+        for (let i = 0; i < TILE_PX; i += step) {
+          const d = 3 + ((x * 5 + i) % 3);
+          ctx.fillStyle = 'rgba(30, 92, 53, 0.36)';
+          ctx.fillRect(sx + i, sy + d, step, 2);
+          ctx.fillStyle = '#3c8d3b';
+          ctx.fillRect(sx + i, sy, step, d);
+        }
+      }
+      if (isGrass(s)) {
+        for (let i = 0; i < TILE_PX; i += step) {
+          const d = 3 + ((x * 7 + i) % 3);
+          ctx.fillStyle = 'rgba(30, 92, 53, 0.36)';
+          ctx.fillRect(sx + i, sy + TILE_PX - d - 2, step, 2);
+          ctx.fillStyle = '#3c8d3b';
+          ctx.fillRect(sx + i, sy + TILE_PX - d, step, d);
+        }
+      }
+      if (isGrass(w)) {
+        for (let i = 0; i < TILE_PX; i += step) {
+          const d = 3 + ((y * 5 + i) % 3);
+          ctx.fillStyle = '#3c8d3b';
+          ctx.fillRect(sx, sy + i, d, step);
+        }
+      }
+      if (isGrass(e)) {
+        for (let i = 0; i < TILE_PX; i += step) {
+          const d = 3 + ((y * 7 + i) % 3);
+          ctx.fillStyle = '#3c8d3b';
+          ctx.fillRect(sx + TILE_PX - d, sy + i, d, step);
+        }
+      }
+    } else if (groundTile === 'dirt_path') {
+      // Warm sandy bevel when dirt_path borders sand, or soft stone curb near stone/brass
+      if (n === 'sand') {
+        ctx.fillStyle = 'rgba(221, 169, 111, 0.42)';
+        ctx.fillRect(sx, sy, TILE_PX, 4);
+      }
+      if (s === 'sand') {
+        ctx.fillStyle = 'rgba(221, 169, 111, 0.42)';
+        ctx.fillRect(sx, sy + TILE_PX - 4, TILE_PX, 4);
+      }
+      if (w === 'sand') {
+        ctx.fillStyle = 'rgba(221, 169, 111, 0.36)';
+        ctx.fillRect(sx, sy, 4, TILE_PX);
+      }
+      if (e === 'sand') {
+        ctx.fillStyle = 'rgba(221, 169, 111, 0.36)';
+        ctx.fillRect(sx + TILE_PX - 4, sy, 4, TILE_PX);
+      }
+      if (n === 'stone_floor' || n === 'brass_floor') {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
+        ctx.fillRect(sx, sy, TILE_PX, 3);
+      }
     }
+  }
+
+  /**
+   * Infer liquid/void underneath a 16-bit bridge tile from nearby non-bridge ground tiles.
+   */
+  inferSnesBridgeUnderTile(x, y, dynamicOverrides) {
+    const isUnder = (t) => t === 'lava' || t === 'star_tile' || t === 'water';
+    for (let r = 1; r <= 3; r++) {
+      const candidates = [
+        [x, y - r], [x, y + r], [x - r, y], [x + r, y],
+        [x - r, y - r], [x + r, y - r], [x - r, y + r], [x + r, y + r],
+      ];
+      for (const [cx, cy] of candidates) {
+        if (cx < 0 || cy < 0 || cx >= this.map.width || cy >= this.map.height) continue;
+        const t = this.getEffectiveGroundTile(cx, cy, dynamicOverrides);
+        if (isUnder(t)) return t;
+      }
+    }
+    return 'water';
+  }
+
+  /**
+   * Detect whether a 16-bit bridge tile spans East-West (horizontal) rather than North-South.
+   */
+  isSnesBridgeHorizontal(x, y, dynamicOverrides) {
+    const isBridge = (t) => t === 'bridge_wood' || t === 'bridge_broken';
+    const isSpan = (t) => t === 'water' || t === 'lava' || t === 'star_tile';
+    const traceEdge = (dx, dy) => {
+      for (let step = 1; step <= 8; step++) {
+        const tx = x + dx * step;
+        const ty = y + dy * step;
+        if (tx < 0 || ty < 0 || tx >= this.map.width || ty >= this.map.height) return null;
+        const t = this.getEffectiveGroundTile(tx, ty, dynamicOverrides);
+        if (!isBridge(t)) return t;
+      }
+      return null;
+    };
+    const endN = traceEdge(0, -1);
+    const endS = traceEdge(0, 1);
+    const endW = traceEdge(-1, 0);
+    const endE = traceEdge(1, 0);
+    const voidNS = isSpan(endN) || isSpan(endS);
+    const voidWE = isSpan(endW) || isSpan(endE);
+    if (voidNS && !voidWE) return true;
+    if (voidWE && !voidNS) return false;
+    return isSpan(endN) && isSpan(endS);
+  }
+
+  /**
+   * Render a 16-bit SNES bridge over its true underlying liquid/void, oriented N-S or E-W
+   * with outer-only timber rails across multi-tile wide spans.
+   */
+  drawSnesBridgeTile(ctx, groundTile, x, y, sx, sy, dynamicOverrides, lightSources) {
+    const underTile = this.inferSnesBridgeUnderTile(x, y, dynamicOverrides);
+    const underVariant = this.sprites.getTileVariantId(underTile, this.eraKey, x, y);
+    this.sprites.drawTile(ctx, underVariant, this.eraKey, sx, sy, TILE_PX, TILE_PX);
+
+    if (underTile === 'water') {
+      this.drawSnesWaterAnimation(ctx, x, y, sx, sy);
+    } else if (underTile === 'lava') {
+      this.drawSnesLavaAnimation(ctx, x, y, sx, sy);
+      if (lightSources && x % 2 === 0 && y % 2 === 0) {
+        lightSources.push({ x: sx + TILE_PX * 0.5, y: sy + TILE_PX * 0.5, r: TILE_PX * 1.4, rgb: '249, 115, 22', alpha: 0.10 });
+      }
+    } else if (underTile === 'star_tile') {
+      this.drawSnesStarDetails(ctx, x, y, sx, sy);
+    }
+
+    const isHorizontal = this.isSnesBridgeHorizontal(x, y, dynamicOverrides);
+    const isBridge = (t) => t === 'bridge_wood' || t === 'bridge_broken';
+    const nTile = this.getEffectiveGroundTile(x, y - 1, dynamicOverrides);
+    const sTile = this.getEffectiveGroundTile(x, y + 1, dynamicOverrides);
+    const wTile = this.getEffectiveGroundTile(x - 1, y, dynamicOverrides);
+    const eTile = this.getEffectiveGroundTile(x + 1, y, dynamicOverrides);
+
+    // Subtle cast shadow onto liquid/void beneath the bridge deck
+    ctx.fillStyle = 'rgba(8, 12, 24, 0.28)';
+    if (isHorizontal) {
+      if (!isBridge(sTile)) ctx.fillRect(sx + 2, sy + TILE_PX - 3, TILE_PX - 4, 5);
+    } else if (!isBridge(eTile)) {
+      ctx.fillRect(sx + TILE_PX - 3, sy + 2, 5, TILE_PX - 4);
+    }
+
+    const hideLeftRail = isHorizontal ? isBridge(nTile) : isBridge(wTile);
+    const hideRightRail = isHorizontal ? isBridge(sTile) : isBridge(eTile);
+    const railPx = Math.round((4 / 32) * TILE_PX); // 6px out of 48px
+
+    ctx.save();
+    if (isHorizontal) {
+      ctx.translate(sx + TILE_PX * 0.5, sy + TILE_PX * 0.5);
+      ctx.rotate(Math.PI / 2);
+      ctx.translate(-TILE_PX * 0.5, -TILE_PX * 0.5);
+    } else {
+      ctx.translate(sx, sy);
+    }
+
+    if (typeof this.sprites.drawTileRect === 'function') {
+      // Center planks (src x=4..28 -> dst x=railPx..TILE_PX-railPx)
+      this.sprites.drawTileRect(ctx, groundTile, this.eraKey, 4, 0, 24, 32, railPx, 0, TILE_PX - railPx * 2, TILE_PX);
+      // Left strip: outer rail or seamless interior plank slice
+      this.sprites.drawTileRect(ctx, groundTile, this.eraKey, hideLeftRail ? 8 : 0, 0, 4, 32, 0, 0, railPx, TILE_PX);
+      // Right strip: outer rail or seamless interior plank slice
+      this.sprites.drawTileRect(ctx, groundTile, this.eraKey, hideRightRail ? 20 : 28, 0, 4, 32, TILE_PX - railPx, 0, railPx, TILE_PX);
+    } else {
+      this.sprites.drawTile(ctx, groundTile, this.eraKey, 0, 0, TILE_PX, TILE_PX);
+    }
+    ctx.restore();
   }
 
   /**
@@ -1618,9 +1977,9 @@ export class WorldEngine {
   drawSnesWaterAnimation(ctx, x, y, sx, sy) {
     const wave = Math.sin(this.time * 2.6 + x * 0.8 + y * 0.6);
     const shiftX = Math.round(Math.sin(this.time * 1.8 + y * 1.1) * 4);
-    ctx.fillStyle = 'rgba(158, 224, 255, 0.28)';
+    ctx.fillStyle = 'rgba(158, 224, 255, 0.24)';
     ctx.fillRect(sx + 8 + shiftX, sy + 12 + Math.round(wave * 2), 18, 3);
-    ctx.fillStyle = 'rgba(186, 230, 253, 0.22)';
+    ctx.fillStyle = 'rgba(186, 230, 253, 0.18)';
     ctx.fillRect(sx + 20 - shiftX, sy + 30 - Math.round(wave * 2), 14, 2);
 
     const glint = Math.sin(this.time * 4.5 + x * 2.1 + y * 1.7);
@@ -1630,6 +1989,46 @@ export class WorldEngine {
       const gy = sy + 10 + ((x * 5 + y * 11) % 26);
       ctx.fillRect(gx, gy, 4, 2);
       ctx.fillRect(gx + 1, gy - 1, 2, 4);
+    }
+  }
+
+  /**
+   * 16-Bit SNES animated molten ember shimmer on lava tiles.
+   */
+  drawSnesLavaAnimation(ctx, x, y, sx, sy) {
+    const hash = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+    const pulse = 0.5 + 0.5 * Math.sin(this.time * 2.8 + (hash % 17) * 0.7);
+    if (hash % 3 === 0) {
+      const gx = sx + 10 + (hash % 24);
+      const gy = sy + 12 + ((hash >> 4) % 22);
+      ctx.fillStyle = `rgba(251, 146, 60, ${(0.12 + pulse * 0.22).toFixed(2)})`;
+      ctx.fillRect(gx, gy, 6, 3);
+      if (pulse > 0.78) {
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.55)';
+        ctx.fillRect(gx + 2, gy, 2, 2);
+      }
+    }
+  }
+
+  /**
+   * 16-Bit SNES non-repeating world-hashed twinkling stars & faint nebula flecks.
+   */
+  drawSnesStarDetails(ctx, x, y, sx, sy) {
+    const hash = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+    const starCount = (hash % 3) + 1;
+    for (let i = 0; i < starCount; i++) {
+      const h = ((hash >> (i * 5)) + i * 2654435761) >>> 0;
+      const px = sx + 4 + (h % (TILE_PX - 8));
+      const py = sy + 4 + ((h >> 6) % (TILE_PX - 8));
+      const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(this.time * (2.2 + (h % 4) * 0.6) + (h % 31)));
+      const palette = i === 0 ? '254, 243, 199' : i === 1 ? '186, 230, 253' : '216, 180, 254';
+      ctx.fillStyle = `rgba(${palette}, ${(twinkle * 0.78).toFixed(2)})`;
+      ctx.fillRect(px, py, 2, 2);
+      if (h % 13 === 0 && twinkle > 0.72) {
+        ctx.fillStyle = `rgba(${palette}, ${(twinkle * 0.45).toFixed(2)})`;
+        ctx.fillRect(px - 2, py, 6, 2);
+        ctx.fillRect(px, py - 2, 2, 6);
+      }
     }
   }
 
@@ -1698,26 +2097,35 @@ export class WorldEngine {
   }
 
   /**
-   * 16-Bit SNES atmospheric pass: dynamic radial point lights (campfires, torches,
-   * portals, shrines), slow drifting cloud shadows, and warm golden-hour sunlight wash.
+   * 16-Bit SNES atmospheric pass: biome-aware lighting, dynamic radial point lights
+   * (campfires, torches, portals, shrines), and coastal/sky/volcanic/cosmic mood.
    */
   renderSnesAtmosphere(ctx, lightSources, camX, camY) {
     const W = this.canvas.width;
     const H = this.canvas.height;
+    const realmId = this.map?.realmId || '';
+    const isAct1 = /^realm-16-0[1-4]/.test(realmId) || /^realm-0[1-8]/.test(realmId);
+    const isAct2 = /^realm-16-0[5-8]/.test(realmId);
+    const isAlembic = realmId === 'realm-16-10-alembic';
+    const isAct3 = /^realm-16-(09|10|11|12)/.test(realmId);
+    const isThrone = realmId === 'realm-16-16-throne';
+
     ctx.save();
 
-    // 1. Subtle slow-drifting SNES cloud shadows wrapped cleanly by exact 440px stride
-    const stride = 440;
-    const cloudOffset = (this.time * 18) % stride;
-    const camShiftX = ((camX * 0.25) % stride + stride) % stride;
-    const maxCols = Math.ceil(W / stride) + 1;
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.055)';
-    for (let i = -1; i <= maxCols; i++) {
-      const cx = i * stride + cloudOffset - camShiftX;
-      const cy = (((i * 190 + 120 - camY * 0.2) % (H + 260)) + (H + 260)) % (H + 260) - 100;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, 170, 62, -0.22, 0, Math.PI * 2);
-      ctx.fill();
+    // 1. Drifting cloud shadows ONLY on sunny coastal / outdoor Act 1 realms
+    if (isAct1) {
+      const stride = 440;
+      const cloudOffset = (this.time * 18) % stride;
+      const camShiftX = ((camX * 0.25) % stride + stride) % stride;
+      const maxCols = Math.ceil(W / stride) + 1;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.05)';
+      for (let i = -1; i <= maxCols; i++) {
+        const cx = i * stride + cloudOffset - camShiftX;
+        const cy = (((i * 190 + 120 - camY * 0.2) % (H + 260)) + (H + 260)) % (H + 260) - 100;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 170, 62, -0.22, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     // 2. Dynamic point-light glow halos (cached offscreen radial sprites)
@@ -1731,13 +2139,56 @@ export class WorldEngine {
       ctx.globalCompositeOperation = 'source-over';
     }
 
-    // 3. Warm SNES top-left sunlight wash + soft edge depth
-    const sunGrad = ctx.createLinearGradient(0, 0, W, H);
-    sunGrad.addColorStop(0, 'rgba(254, 243, 199, 0.08)');
-    sunGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
-    sunGrad.addColorStop(1, 'rgba(15, 23, 42, 0.14)');
-    ctx.fillStyle = sunGrad;
-    ctx.fillRect(0, 0, W, H);
+    // 3. Per-Act SNES atmospheric lighting wash
+    if (isAct2) {
+      // Clockwork Spire: warm amber-copper furnace bounce glow + subtle industrial depth
+      const furnace = ctx.createLinearGradient(0, 0, 0, H);
+      furnace.addColorStop(0, 'rgba(15, 23, 42, 0.16)');
+      furnace.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
+      furnace.addColorStop(1, 'rgba(234, 88, 12, 0.10)');
+      ctx.fillStyle = furnace;
+      ctx.fillRect(0, 0, W, H);
+    } else if (isAlembic) {
+      // Glacial Alembic: crisp cool frost-crystal shimmer
+      const frost = ctx.createLinearGradient(0, 0, W, H);
+      frost.addColorStop(0, 'rgba(186, 230, 253, 0.08)');
+      frost.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
+      frost.addColorStop(1, 'rgba(15, 23, 42, 0.20)');
+      ctx.fillStyle = frost;
+      ctx.fillRect(0, 0, W, H);
+    } else if (isAct3) {
+      // Alchemist's Caldera: volcanic magma heat-glow + deeper dungeon contrast
+      const caldera = ctx.createLinearGradient(0, 0, 0, H);
+      caldera.addColorStop(0, 'rgba(15, 10, 28, 0.20)');
+      caldera.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
+      caldera.addColorStop(1, 'rgba(239, 68, 68, 0.10)');
+      ctx.fillStyle = caldera;
+      ctx.fillRect(0, 0, W, H);
+    } else if (isThrone) {
+      // Null's 16-Bit Throne: deep royal-indigo cosmic vignette + subtle astral purple mist
+      const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.22, W * 0.5, H * 0.5, W * 0.68);
+      vig.addColorStop(0, 'rgba(168, 85, 247, 0.05)');
+      vig.addColorStop(0.65, 'rgba(15, 12, 41, 0.10)');
+      vig.addColorStop(1, 'rgba(9, 6, 26, 0.28)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+    } else if (isAct1) {
+      // Tideglass Archipelago: warm SNES top-left sunlight wash + soft edge depth
+      const sunGrad = ctx.createLinearGradient(0, 0, W, H);
+      sunGrad.addColorStop(0, 'rgba(254, 243, 199, 0.08)');
+      sunGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
+      sunGrad.addColorStop(1, 'rgba(15, 23, 42, 0.13)');
+      ctx.fillStyle = sunGrad;
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      // Shattered Skyway (clouddock / starbridge / bastion): ethereal sky-blue & gold sunbeams
+      const skyBeam = ctx.createLinearGradient(0, 0, W, H);
+      skyBeam.addColorStop(0, 'rgba(254, 243, 199, 0.08)');
+      skyBeam.addColorStop(0.45, 'rgba(186, 230, 253, 0.05)');
+      skyBeam.addColorStop(1, 'rgba(15, 23, 42, 0.15)');
+      ctx.fillStyle = skyBeam;
+      ctx.fillRect(0, 0, W, H);
+    }
 
     ctx.restore();
   }
@@ -1830,18 +2281,46 @@ export class WorldEngine {
     this.wayfinderRect = { x: px, y: py, w: pillW, h: pillH };
 
     const pulse = 0.78 + 0.22 * Math.sin(this.time * 5);
-    ctx.fillStyle = 'rgba(11, 16, 32, 0.86)';
-    ctx.beginPath();
-    ctx.roundRect(px, py, pillW, pillH, 999);
-    ctx.fill();
-    ctx.strokeStyle =
-      next.kind === 'portal'
-        ? `rgba(56, 189, 248, ${pulse.toFixed(2)})`
-        : next.kind === 'vault'
-          ? `rgba(251, 113, 133, ${pulse.toFixed(2)})`
-          : `rgba(250, 204, 21, ${pulse.toFixed(2)})`;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    if (this.eraKey === '16bit') {
+      // Ornate SNES royal-indigo & beveled gold-trimmed wayfinder plaque
+      ctx.fillStyle = 'rgba(6, 10, 20, 0.45)';
+      ctx.beginPath();
+      ctx.roundRect(px + 2, py + 3, pillW, pillH, 6);
+      ctx.fill();
+
+      const wfBg = ctx.createLinearGradient(px, py, px, py + pillH);
+      wfBg.addColorStop(0, 'rgba(30, 41, 82, 0.95)');
+      wfBg.addColorStop(1, 'rgba(13, 19, 44, 0.96)');
+      ctx.fillStyle = wfBg;
+      ctx.beginPath();
+      ctx.roundRect(px, py, pillW, pillH, 6);
+      ctx.fill();
+
+      ctx.strokeStyle = next.kind === 'portal' ? '#38bdf8' : '#b45309';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.strokeStyle = next.kind === 'portal'
+        ? `rgba(186, 230, 253, ${pulse.toFixed(2)})`
+        : `rgba(253, 230, 138, ${pulse.toFixed(2)})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(px + 1.5, py + 1.5, pillW - 3, pillH - 3, 4.5);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = 'rgba(11, 16, 32, 0.86)';
+      ctx.beginPath();
+      ctx.roundRect(px, py, pillW, pillH, 999);
+      ctx.fill();
+      ctx.strokeStyle =
+        next.kind === 'portal'
+          ? `rgba(56, 189, 248, ${pulse.toFixed(2)})`
+          : next.kind === 'vault'
+            ? `rgba(251, 113, 133, ${pulse.toFixed(2)})`
+            : `rgba(250, 204, 21, ${pulse.toFixed(2)})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
 
     ctx.fillStyle = next.kind === 'portal' ? '#bae6fd' : next.kind === 'vault' ? '#fecdd3' : '#fef08a';
     ctx.textAlign = 'left';
@@ -2569,9 +3048,22 @@ export class WorldEngine {
 
         const px = x * 2;
         const py = y * 2;
-        const baseColor = MINIMAP_COLORS[groundTile] || '#1e293b';
+        let baseColor = MINIMAP_COLORS[groundTile] || '#1e293b';
+        if (this.eraKey === '16bit' && groundTile === 'lava') {
+          baseColor = '#991b1b';
+        } else if (this.eraKey === '16bit' && groundTile === 'star_tile') {
+          baseColor = '#0f122b';
+        }
         octx.fillStyle = baseColor;
         octx.fillRect(px, py, 2, 2);
+
+        if (this.eraKey === '16bit' && groundTile === 'lava' && ((x + y) % 5 === 0)) {
+          octx.fillStyle = '#f97316';
+          octx.fillRect(px, py, 1, 1);
+        } else if (this.eraKey === '16bit' && groundTile === 'star_tile' && (((x * 11 + y * 17) & 15) === 0)) {
+          octx.fillStyle = '#818cf8';
+          octx.fillRect(px, py, 1, 1);
+        }
 
         // Subtle 16-bit SNES terrain relief & shoreline shallows
         if (groundTile === 'grass' || groundTile === 'grass_flower' || groundTile === 'flower_bed') {
@@ -3036,22 +3528,70 @@ export class WorldEngine {
       this.sprites.drawNpc(ctx, ent.spriteKey, this.eraKey, sx, sy - 4 + bob, TILE_PX, TILE_PX);
     } else if (ent.type === 'vault') {
       const isRescued = rescued.has(ent.refId);
-      // Glowing magic circle under dragon
-      ctx.fillStyle = isRescued ? 'rgba(52, 211, 153, 0.25)' : 'rgba(246, 201, 69, 0.28)';
-      ctx.beginPath();
-      ctx.arc(sx + TILE_PX / 2, sy + TILE_PX / 2, TILE_PX * 0.55, 0, Math.PI * 2);
-      ctx.fill();
       if (this.eraKey === '16bit') {
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.32)';
+        // Layered glowing SNES arcane rune ring + grander 1.32x Dragon scale
+        const cx = sx + TILE_PX * 0.5;
+        const cy = sy + TILE_PX * 0.62;
+        const pulse = 0.5 + 0.5 * Math.sin(this.time * 4);
+        const rgb = isRescued ? '52, 211, 153' : '250, 204, 21';
+
+        ctx.save();
+        ctx.fillStyle = `rgba(${rgb}, ${(0.18 + pulse * 0.14).toFixed(2)})`;
         ctx.beginPath();
-        ctx.ellipse(sx + TILE_PX * 0.5, sy + TILE_PX * 0.84, TILE_PX * 0.36, TILE_PX * 0.14, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx, cy, TILE_PX * 0.64, TILE_PX * 0.36, 0, 0, Math.PI * 2);
         ctx.fill();
-      } else if (this.eraKey === '8bit') {
-        draw8BitPixelShadow(ctx, sx + TILE_PX * 0.5, sy + TILE_PX * 0.84, 30);
+        ctx.strokeStyle = `rgba(${rgb}, ${(0.62 + pulse * 0.3).toFixed(2)})`;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, TILE_PX * 0.54, TILE_PX * 0.28, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Orbiting arcane diamond accents around the rune ring
+        for (let i = 0; i < 4; i++) {
+          const ang = this.time * 1.6 + (i * Math.PI) / 2;
+          const rx = cx + Math.cos(ang) * (TILE_PX * 0.54);
+          const ry = cy + Math.sin(ang) * (TILE_PX * 0.28);
+          ctx.fillStyle = isRescued ? '#a7f3d0' : '#fef08a';
+          ctx.fillRect(Math.round(rx) - 2, Math.round(ry) - 2, 4, 4);
+        }
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.38)';
+        ctx.beginPath();
+        ctx.ellipse(cx, sy + TILE_PX * 0.84, TILE_PX * 0.42, TILE_PX * 0.16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        const dragonSize = TILE_PX * 1.32;
+        const dx = sx - (dragonSize - TILE_PX) * 0.5;
+        const dy = sy - (dragonSize - TILE_PX) - 4 + bob;
+        this.sprites.drawNpc(ctx, ent.spriteKey, this.eraKey, dx, dy, dragonSize, dragonSize);
+      } else {
+        // Glowing magic circle under dragon
+        ctx.fillStyle = isRescued ? 'rgba(52, 211, 153, 0.25)' : 'rgba(246, 201, 69, 0.28)';
+        ctx.beginPath();
+        ctx.arc(sx + TILE_PX / 2, sy + TILE_PX / 2, TILE_PX * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+        if (this.eraKey === '8bit') {
+          draw8BitPixelShadow(ctx, sx + TILE_PX * 0.5, sy + TILE_PX * 0.84, 30);
+        }
+        this.sprites.drawNpc(ctx, ent.spriteKey, this.eraKey, sx, sy - 6 + bob, TILE_PX, TILE_PX);
       }
-      this.sprites.drawNpc(ctx, ent.spriteKey, this.eraKey, sx, sy - 6 + bob, TILE_PX, TILE_PX);
     } else if (ent.type === 'portal') {
       const unlocked = !ent.requiredTrialId || completed.has(ent.requiredTrialId);
+      if (this.eraKey === '16bit') {
+        // Carved stone/astral ground plinth anchoring the portal
+        const cx = sx + TILE_PX * 0.5;
+        const cy = sy + TILE_PX * 0.56;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.46)';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 3, TILE_PX * 0.52, TILE_PX * 0.38, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = unlocked ? 'rgba(125, 211, 252, 0.55)' : 'rgba(148, 163, 184, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, TILE_PX * 0.48, TILE_PX * 0.35, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       this.sprites.drawTile(ctx, 'portal', this.eraKey, sx, sy, TILE_PX, TILE_PX);
       if (unlocked) {
         if (this.eraKey === '8bit') {
@@ -3059,9 +3599,19 @@ export class WorldEngine {
         } else if (this.eraKey === '16bit') {
           ctx.strokeStyle = `rgba(140, 232, 255, ${(0.5 + 0.4 * Math.sin(this.time * 5)).toFixed(2)})`;
           ctx.lineWidth = 2.5;
+          const cx = sx + TILE_PX * 0.5;
+          const cy = sy + TILE_PX * 0.52;
           ctx.beginPath();
-          ctx.ellipse(sx + TILE_PX * 0.5, sy + TILE_PX * 0.52, TILE_PX * 0.44, TILE_PX * 0.34, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx, cy, TILE_PX * 0.44, TILE_PX * 0.34, 0, 0, Math.PI * 2);
           ctx.stroke();
+          // Orbiting cyan & violet sparks
+          for (let i = 0; i < 3; i++) {
+            const ang = this.time * 2.8 + (i * Math.PI * 2) / 3;
+            const px = Math.round(cx + Math.cos(ang) * TILE_PX * 0.44);
+            const py = Math.round(cy + Math.sin(ang) * TILE_PX * 0.32);
+            ctx.fillStyle = i % 2 === 0 ? '#bae6fd' : '#e879f9';
+            ctx.fillRect(px - 1, py - 1, 3, 3);
+          }
         } else {
           ctx.strokeStyle = `rgba(140, 232, 255, ${(0.5 + 0.4 * Math.sin(this.time * 5)).toFixed(2)})`;
           ctx.lineWidth = 2.5;
@@ -3190,6 +3740,39 @@ export class WorldEngine {
     if (isNear) {
       if (this.eraKey === '8bit') {
         draw8BitInteractBrackets(ctx, sx, sy, this.time);
+      } else if (this.eraKey === '16bit') {
+        const inset = Math.round(1 + Math.sin(this.time * 6) * 1.5);
+        const x0 = Math.round(sx + inset);
+        const y0 = Math.round(sy + inset);
+        const x1 = Math.round(sx + TILE_PX - inset);
+        const y1 = Math.round(sy + TILE_PX - inset);
+        const len = 10;
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.14)';
+        ctx.beginPath();
+        ctx.ellipse(sx + TILE_PX * 0.5, sy + TILE_PX * 0.78, TILE_PX * 0.42, TILE_PX * 0.18, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Animated golden SNES corner brackets with crisp dark outline
+        ctx.lineCap = 'square';
+        const drawBrackets = (strokeStyle, lineWidth) => {
+          ctx.strokeStyle = strokeStyle;
+          ctx.lineWidth = lineWidth;
+          ctx.beginPath();
+          // Top-left
+          ctx.moveTo(x0, y0 + len); ctx.lineTo(x0, y0); ctx.lineTo(x0 + len, y0);
+          // Top-right
+          ctx.moveTo(x1 - len, y0); ctx.lineTo(x1, y0); ctx.lineTo(x1, y0 + len);
+          // Bottom-left
+          ctx.moveTo(x0, y1 - len); ctx.lineTo(x0, y1); ctx.lineTo(x0 + len, y1);
+          // Bottom-right
+          ctx.moveTo(x1 - len, y1); ctx.lineTo(x1, y1); ctx.lineTo(x1, y1 - len);
+          ctx.stroke();
+        };
+        drawBrackets('#0f172a', 4);
+        drawBrackets('#fde047', 2);
+        ctx.restore();
       } else {
         ctx.strokeStyle = '#f6c945';
         ctx.lineWidth = 2;
