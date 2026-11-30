@@ -2799,3 +2799,379 @@ textarea, input, pre, code {
   padding-top: 14px;
   border-top: 1px solid var(--border-subtle);
 }
+
+/* ==================== 8-BIT BOSS BATTLE MODAL ==================== */
+.modal-card.modal-boss {
+  max-width: 1040px;
+  max-height: 94dvh;
+  overflow-y: auto;
+}
+
+.boss-modal-header {
+  align-items: center;
+}
+
+.boss-header-main {
+  min-width: 0;
+}
+
+.boss-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.boss-hp-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(11, 16, 32, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.boss-hp-pip {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #f43f5e, #fb923c);
+  border: 1px solid #fecdd3;
+  box-shadow: 0 0 8px rgba(244, 63, 94, 0.55);
+  transition: transform 0.2s ease, opacity 0.25s ease, background 0.25s ease;
+}
+
+.boss-hp-pip.active {
+  transform: scale(1.12);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.85);
+}
+
+.boss-hp-pip.broken {
+  background: #1e293b;
+  border-color: #475569;
+  box-shadow: none;
+  opacity: 0.45;
+  transform: scale(0.85);
+}
+
+.boss-intro-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(49, 46, 129, 0.52), rgba(15, 23, 42, 0.88));
+  border: 2px solid rgba(167, 139, 250, 0.5);
+}
+
+.boss-recap-canvas {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--accent-violet);
+  background: #0f172a;
+}
+
+.boss-intro-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--accent-gold);
+  margin-bottom: 4px;
+}
+
+.boss-intro-quote {
+  margin: 0;
+  font-size: 15px;
+  color: #f8fafc;
+  line-height: 1.5;
+}
+
+.boss-recap-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.boss-recap-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent-sky);
+}
+
+.boss-recap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.boss-recap-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 13px;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-subtle);
+}
+
+.boss-recap-skill {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+
+.boss-recap-example {
+  margin: 0;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-code);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: #bae6fd;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.boss-recap-tip {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.boss-battle-grid {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 859px) {
+  .boss-battle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.boss-col-left,
+.boss-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.boss-arena-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: #070b16;
+  border: 2px solid var(--border-bright);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+}
+
+.boss-arena-canvas {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.boss-playback-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+}
+
+.boss-playback-btns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.boss-step-readout {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #bae6fd;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boss-dialogue-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel-alt);
+  border: 2px solid rgba(167, 139, 250, 0.5);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.boss-dialogue-box.state-hit {
+  border-color: var(--accent-emerald);
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.boss-dialogue-box.state-fail {
+  border-color: var(--accent-rose);
+  background: rgba(251, 113, 133, 0.14);
+}
+
+.boss-speaker-canvas {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-bright);
+  background: #0f172a;
+}
+
+.boss-dialogue-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.boss-speaker-name {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-gold);
+  margin-bottom: 2px;
+}
+
+.boss-dialogue-text {
+  margin: 0;
+  font-size: 14px;
+  color: #f8fafc;
+  line-height: 1.45;
+}
+
+.boss-pip-tip {
+  margin-top: 7px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(56, 189, 248, 0.12);
+  border-left: 3px solid var(--accent-sky);
+  font-size: 12.5px;
+  color: #dbeafe;
+  line-height: 1.4;
+}
+
+.boss-objective-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(30, 41, 72, 0.94), rgba(22, 31, 56, 0.94));
+  border: 1px solid rgba(246, 201, 69, 0.32);
+  border-left: 4px solid var(--accent-gold);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #f8fafc;
+}
+
+.boss-api-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.boss-api-chip {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(14, 116, 144, 0.22);
+  color: #bae6fd;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.boss-api-chip:hover {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: var(--accent-sky);
+  color: #ffffff;
+}
+
+.boss-editor-shell .boss-code-editor {
+  min-height: 145px;
+}
+
+.boss-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.boss-hint-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.boss-output-strip {
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(10, 15, 30, 0.85);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: #dbeafe;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.boss-variant-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.boss-variant-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.boss-variant-pill.ok {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(52, 211, 153, 0.6);
+  color: #a7f3d0;
+}
+
+.boss-variant-pill.fail {
+  background: rgba(244, 63, 94, 0.2);
+  border: 1px solid rgba(251, 113, 133, 0.6);
+  color: #fecdd3;
+}
+
+.boss-msg-ok {
+  color: #34d399;
+}
+
+.boss-msg-err {
+  color: #fda4af;
+}
+
+.boss-stdout {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #93c5fd;
+  white-space: pre-wrap;
+}

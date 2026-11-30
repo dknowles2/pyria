@@ -349,10 +349,10 @@
         },
         {
           "id": "trial-01-06",
-          "trialType": "code",
-          "title": "Unseal Spark's Lightning Vault",
-          "storyPrompt": "You reached Spark's Lightning Vault! Use both spells you learned in Whispering Meadow: shout the ready signal on line 1, then glue two strings together on line 2 to open the vault!",
-          "objective": "Line 1: use `shout()` with `Spark ready!` (`shout()` prints it in all caps). Line 2: use `say()` with `+` to join `\"Open\"` and `\"the vault!\"` with a space between them.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Static Sentinel",
+          "storyPrompt": "Static Sentinel guards Spark's Lightning Vault! Walk your hero across the 8-bit arena and cast Python spells to crack its shield.",
+          "objective": "Defeat Static Sentinel across 2 phases using movement commands, quotes, and string gluing with +.",
           "concepts": [
             "function_calls",
             "strings",
@@ -360,24 +360,193 @@
           ],
           "shardReward": 45,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "shout(\"Spark ready!\")\nsay(\"Open\" + \"???\")\n",
-            "standard": "# Line 1: shout the ready signal\n# Line 2: glue two strings with say()\n",
-            "challenge": ""
-          },
-          "referenceSolution": "shout(\"Spark ready!\")\nsay(\"Open\" + \" the vault!\")\n",
-          "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_lines = [l.strip() for l in OUTPUT.splitlines() if l.strip()]\nassert _lines, \"Nothing was printed yet! Make sure you call shout/say(...).\"\nassert len(_lines) == 2, f\"Expected 2 lines of output, got {len(_lines)}: {_lines!r}\"\nif _norm(_lines[0]) != _norm('SPARK READY!'):\n    if \"\".join(_norm(_lines[0])) == \"\".join(_norm('SPARK READY!')):\n        assert False, f'Almost on line 1! Some words got squished together (got {_lines[0]!r}). Check the spaces between words!'\n    assert False, f\"Line 1: expected 'SPARK READY!', got {_lines[0]!r}\"\nif _norm(_lines[1]) != _norm('Open the vault!'):\n    if \"\".join(_norm(_lines[1])) == \"\".join(_norm('Open the vault!')):\n        assert False, f'Almost on line 2! \"Open\" and \"the vault!\" got squished together (got {_lines[1]!r}). Put a space at the end of \"Open \" or at the start of \" the vault!\"!'\n    assert False, f\"Line 2: expected 'Open the vault!', got {_lines[1]!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip sparks with excitement: \"Use `shout()` on line 1, and on line 2 glue two strings with `+`, keeping a space inside one of the quotes.\"",
-            "tier2_pattern": "shout(\"<ready signal>\")\nsay(\"<first part>\" + \"<second part>\")",
-            "tier3_walkthrough": "Write both lines:\nshout(\"Spark ready!\")\nsay(\"Open\" + \" the vault!\")"
+            "tier1_nudge": "Use move_up(), move_right(), interact(), and cast_spell(...) to clear each phase.",
+            "tier2_pattern": "Move onto the glowing pad, then call cast_spell(\"<text>\").",
+            "tier3_walkthrough": "Check the Phase Goal and tap the command chips above the editor to help build each line."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "call:shout",
-            "call:say",
-            "str_concat"
-          ]
+          "bossBattle": {
+            "boss": {
+              "id": "boss-static-sentinel",
+              "name": "Static Sentinel",
+              "title": "Meadow Volt Guard",
+              "spriteKey": "boss_static_sentinel",
+              "element": "Lightning",
+              "maxHp": 2,
+              "introLine": "I locked Spark inside this vault! Let us see if your Python spells can even reach me.",
+              "defeatLine": "My circuits are popping! You beat me, and Spark's cage is opening!"
+            },
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "Empty-Parentheses Commands",
+                  "example": "move_right()\ninteract()",
+                  "tip": "Some commands do not need any text inside (). Just type the name with empty parentheses!"
+                },
+                {
+                  "skill": "Text Strings in Quotes",
+                  "example": "cast_spell(\"Zap!\")",
+                  "tip": "Wrap text words in matching quotes \"...\" so Python knows it is a string."
+                },
+                {
+                  "skill": "Gluing Strings with +",
+                  "example": "\"Spark \" + \"Free!\"",
+                  "tip": "Use + to join two strings together, and keep a space inside one of the quotes."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step 1 tile up"
+              },
+              {
+                "fn": "move_down()",
+                "insert": "move_down()",
+                "desc": "Step 1 tile down"
+              },
+              {
+                "fn": "move_left()",
+                "insert": "move_left()",
+                "desc": "Step 1 tile left"
+              },
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Flip a switch on your tile"
+              },
+              {
+                "fn": "cast_spell(\"...\")",
+                "insert": "cast_spell(\"\")",
+                "desc": "Launch a spell bolt at the boss"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Reach the Lightning Pad",
+                "mode": "maze_spell",
+                "taunt": "You cannot even walk around one static block to hit me!",
+                "pipTip": "Count the grid tiles! Step up first, then right twice onto the glowing pad, then cast your spell.",
+                "objective": "Move up once and right twice onto the glowing pad, then call `cast_spell(\"Zap!\")`.",
+                "hitReaction": "Ouch! My antenna! That spell had real spark!",
+                "failTaunt": "Nice try! Check your moves and keep quotes around your spell text.",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "meadow",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#.#.#"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "move_up()\nmove_right()\n# Add one more move_right() and cast_spell(\"Zap!\")\n",
+                  "standard": "# Walk to the glowing pad and cast \"Zap!\"\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "move_up()\nmove_right()\nmove_right()\ncast_spell(\"Zap!\")",
+                "testCode": "assert ARENA['hero'] == {'x': 3, 'y': 1}, 'Walk up once and right twice to stand on the glowing pad!'\nassert 'Zap!' in ARENA['spellsOnPad'], 'Call cast_spell(\"Zap!\") while standing on the glowing pad!'",
+                "requiredConstructs": [
+                  "call:move_up",
+                  "call:move_right",
+                  "call:cast_spell"
+                ],
+                "variants": [],
+                "hints": {
+                  "tier1_nudge": "Move up around the wall, walk right two tiles onto the pad, and call cast_spell with the spell word in quotes.",
+                  "tier2_pattern": "move_up()\nmove_right()\nmove_right()\ncast_spell(\"<word>\")",
+                  "tier3_walkthrough": "Type:\nmove_up()\nmove_right()\nmove_right()\ncast_spell(\"Zap!\")"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Glue the Break Spell",
+                "mode": "maze_spell",
+                "taunt": "My Word Shield only cracks if you glue two words together with a space!",
+                "pipTip": "Step onto the gold switch first and call `interact()`, then step onto the pad and glue the two strings with `+`.",
+                "objective": "Move right onto the switch, call `interact()`, move right to the pad, and call `cast_spell()` gluing `\"Spark \"` and `\"Free!\"` with `+`.",
+                "hitReaction": "No! My circuits are popping! Spark's cage is opening!",
+                "failTaunt": "Almost! Did you flip the switch and leave a space inside one of the strings?",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "meadow",
+                  "tiles": [
+                    "####D",
+                    "#.SGB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 2,
+                      "y": 1,
+                      "id": "sw1"
+                    }
+                  ],
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "move_right()\ninteract()\nmove_right()\n# Glue \"Spark \" + \"Free!\" inside cast_spell(...)\n",
+                  "standard": "# Flip the switch, step to the pad, and glue the spell!\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "move_right()\ninteract()\nmove_right()\ncast_spell(\"Spark \" + \"Free!\")",
+                "testCode": "assert 'sw1' in ARENA['switches'], 'Step onto the gold switch and call interact() first!'\nassert 'Spark Free!' in ARENA['spellsOnPad'], 'Glue \"Spark \" + \"Free!\" inside cast_spell() on the pad!'",
+                "requiredConstructs": [
+                  "call:interact",
+                  "call:cast_spell",
+                  "str_concat"
+                ],
+                "variants": [],
+                "hints": {
+                  "tier1_nudge": "Move right to the switch, call interact(), move right to the pad, and use + to join two quoted strings.",
+                  "tier2_pattern": "move_right()\ninteract()\nmove_right()\ncast_spell(\"<word1> \" + \"<word2>\")",
+                  "tier3_walkthrough": "Type:\nmove_right()\ninteract()\nmove_right()\ncast_spell(\"Spark \" + \"Free!\")"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-01-bonus",
@@ -1079,10 +1248,10 @@
         },
         {
           "id": "trial-02-06",
-          "trialType": "code",
-          "title": "Unlock Pebble's Sanctum (Variables Capstone)",
-          "storyPrompt": "You made it to Pebble's Logic Vault! Put everything from Mossy Ruins together: store Pebble's name in a string variable, add the two stone keys into `vault_code`, then call `shout(guardian)` on line 1 and `say(vault_code)` on line 2.",
-          "objective": "Store 'Pebble' in the variable `guardian`, 12 in `key_a`, and 8 in `key_b`. Add `key_a` and `key_b` into the variable `vault_code`. On line 1, call `shout()` with `guardian`. On line 2, call `say()` with `vault_code`.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Gravel Golem",
+          "storyPrompt": "Gravel Golem blocks Pebble's stone vault! Use variables and whole-number math to crack its boulder armor.",
+          "objective": "Defeat Gravel Golem across 2 phases using variables, text strings, and addition.",
           "concepts": [
             "variables",
             "strings",
@@ -1091,38 +1260,190 @@
           ],
           "shardReward": 55,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "guardian = \"Pebble\"\nkey_a = 12\nkey_b = 8\nvault_code = \nshout(guardian)\nsay(vault_code)\n",
-            "standard": "guardian = \"Pebble\"\nkey_a = 12\nkey_b = 8\n",
-            "challenge": ""
-          },
-          "referenceSolution": "guardian = \"Pebble\"\nkey_a = 12\nkey_b = 8\nvault_code = key_a + key_b\nshout(guardian)\nsay(vault_code)\n",
-          "testCode": "assert guardian == \"Pebble\"\nassert vault_code == 20, f'Expected 20, got {vault_code!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == [\"PEBBLE\", \"20\"], f'Expected [\"PEBBLE\", \"20\"], got {lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip cheers: \"Add the two key variables into `vault_code`, then pass `guardian` to `shout()` and `vault_code` to `say()` with no quotes.\"",
-            "tier2_pattern": "vault_code = <key1> + <key2>\nshout(<guardian>)\nsay(<code_var>)",
-            "tier3_walkthrough": "Complete with:\nvault_code = key_a + key_b\nshout(guardian)\nsay(vault_code)"
+            "tier1_nudge": "Store values in variable boxes with =, and leave quotes off variable names when you cast a spell.",
+            "tier2_pattern": "name = \"<text>\"\ncast_spell(name)",
+            "tier3_walkthrough": "Follow each phase goal and use variables without quotes inside cast_spell()."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "assign",
-            "math_op",
-            "call:shout",
-            "call:say"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "guardian": "Pebble",
-                "key_a": 15,
-                "key_b": 10
+          "bossBattle": {
+            "boss": {
+              "id": "boss-gravel-golem",
+              "name": "Gravel Golem",
+              "title": "Ruins Boulder Warden",
+              "spriteKey": "boss_gravel_golem",
+              "element": "Earth",
+              "maxHp": 2,
+              "introLine": "My mossy armor is solid rock! Only a Code-Tamer who knows variable boxes can crack it.",
+              "defeatLine": "My stone armor is crumbling! Pebble's sanctum is yours!"
+            },
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "Variable Boxes with =",
+                  "example": "dragon = \"Pebble\"\nkey_a = 12",
+                  "tip": "Use = to store text (in quotes) or whole numbers (no quotes) inside a named box."
+                },
+                {
+                  "skill": "No Quotes on Variables",
+                  "example": "cast_spell(dragon)",
+                  "tip": "Pass the variable name without quotes so Python opens the box and uses what is inside."
+                },
+                {
+                  "skill": "Adding Variables with +",
+                  "example": "total = key_a + key_b",
+                  "tip": "Add two number variables together instead of typing the final answer by hand."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step 1 tile up"
               },
-              "expectOutput": "PEBBLE\n25",
-              "expectVars": {
-                "vault_code": 25
+              {
+                "fn": "move_down()",
+                "insert": "move_down()",
+                "desc": "Step 1 tile down"
+              },
+              {
+                "fn": "move_left()",
+                "insert": "move_left()",
+                "desc": "Step 1 tile left"
+              },
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell with a value or variable"
               }
-            }
-          ]
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Speak the Dragon's Box",
+                "mode": "maze_spell",
+                "taunt": "I bet you put quotes around your variable name by mistake!",
+                "pipTip": "Walk up twice and right twice around the stone pillars to reach the pad, then pass `dragon` without quotes.",
+                "objective": "Move up twice and right twice to the pad, store `\"Pebble\"` in the variable `dragon`, and call `cast_spell(dragon)`.",
+                "hitReaction": "Rumble! You opened that variable box cleanly!",
+                "failTaunt": "Haha! Make sure you reach the pad and leave quotes off dragon!",
+                "arena": {
+                  "width": 5,
+                  "height": 4,
+                  "theme": "ruins",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#.##.",
+                    "#.##."
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 3
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "move_up()\nmove_up()\nmove_right()\nmove_right()\ndragon = \"Pebble\"\n# Call cast_spell with the dragon variable\n",
+                  "standard": "# Walk to the pad, store \"Pebble\" in dragon, and cast it!\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "move_up()\nmove_up()\nmove_right()\nmove_right()\ndragon = \"Pebble\"\ncast_spell(dragon)",
+                "testCode": "assert ARENA['hero'] == {'x': 3, 'y': 1}, 'Move up twice and right twice to reach the casting pad!'\nassert dragon == 'Pebble', 'Store \"Pebble\" in the variable dragon!'\nassert 'Pebble' in ARENA['spellsOnPad'], 'Call cast_spell(dragon) on the pad with no quotes around dragon!'",
+                "requiredConstructs": [
+                  "assign",
+                  "call:cast_spell"
+                ],
+                "variants": [],
+                "hints": {
+                  "tier1_nudge": "Move up twice and right twice, create the variable dragon, and pass it to cast_spell without quotes.",
+                  "tier2_pattern": "move_up()\nmove_up()\nmove_right()\nmove_right()\ndragon = \"<name>\"\ncast_spell(<var>)",
+                  "tier3_walkthrough": "Type:\nmove_up()\nmove_up()\nmove_right()\nmove_right()\ndragon = \"Pebble\"\ncast_spell(dragon)"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Smash the Stone Armor",
+                "mode": "arena",
+                "taunt": "Two stone keys guard my armor: 12 and 8. Add them up if you can!",
+                "pipTip": "Add `key_a` and `key_b` with `+` so your spell still works even if Gravel Golem swaps the numbers!",
+                "objective": "Store `12` in `key_a` and `8` in `key_b`, add them into `vault_code`, and call `cast_spell(vault_code)`.",
+                "hitReaction": "Crack! My stone armor is crumbling!",
+                "failTaunt": "Too weak! Add key_a and key_b into vault_code before casting!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "ruins",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "key_a = 12\nkey_b = 8\nvault_code = key_a + key_b\n# Cast vault_code at Gravel Golem!\n",
+                  "standard": "key_a = 12\nkey_b = 8\n# Add key_a and key_b into vault_code, then cast_spell(vault_code)\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "key_a = 12\nkey_b = 8\nvault_code = key_a + key_b\ncast_spell(vault_code)",
+                "testCode": "assert vault_code == key_a + key_b, 'Store key_a + key_b in vault_code!'\nassert (key_a + key_b) in ARENA['spellsOnPad'], 'Call cast_spell(vault_code)!'",
+                "requiredConstructs": [
+                  "assign",
+                  "math_op",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Swapped Keys",
+                    "overrides": {
+                      "key_a": 15,
+                      "key_b": 10
+                    },
+                    "testCode": "assert vault_code == 25 and 25 in ARENA['spellsOnPad'], 'Add key_a + key_b instead of typing 20 directly!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Create vault_code by adding key_a and key_b with +, then pass vault_code to cast_spell.",
+                  "tier2_pattern": "key_a = 12\nkey_b = 8\nvault_code = <var1> + <var2>\ncast_spell(<var>)",
+                  "tier3_walkthrough": "Type:\nkey_a = 12\nkey_b = 8\nvault_code = key_a + key_b\ncast_spell(vault_code)"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-02-bonus",
@@ -1713,10 +2034,10 @@
         },
         {
           "id": "trial-03-06",
-          "trialType": "code",
-          "title": "Unchain Emberwing (Conditionals Capstone)",
-          "storyPrompt": "Emberwing's magma lock stands before you! Your dragon-key holds 75 ember power, and the lock has 60 lock power. Combine variables, comparisons, and an `if / else` decision to break the lock and free Emberwing!",
-          "objective": "Compare `ember_power` (75) and `lock_power` (60). If `ember_power` is greater than `lock_power`, store `'OPEN'` in the variable `gate_status` and shout `'Emberwing is free!'`. Otherwise, store `'LOCKED'` in the variable `gate_status`.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Magma Mech",
+          "storyPrompt": "Magma Mech guards Emberwing's fiery prison! Use `if`, `else`, comparisons, and `True`/`False` switches to outsmart its shifting attacks.",
+          "objective": "Defeat Magma Mech across 3 phases using if/else, comparisons (> and ==), and booleans.",
           "concepts": [
             "variables",
             "comparisons",
@@ -1725,35 +2046,299 @@
           ],
           "shardReward": 55,
           "unlockId": "hat-dragon-helm",
-          "starterCode": {
-            "explorer": "ember_power = 75\nlock_power = 60\nif ember_power > lock_power:\n    gate_status = \"OPEN\"\n    shout(\"Emberwing is free!\")\nelse:\n    \n",
-            "standard": "ember_power = 75\nlock_power = 60\n",
-            "challenge": ""
-          },
-          "referenceSolution": "ember_power = 75\nlock_power = 60\nif ember_power > lock_power:\n    gate_status = \"OPEN\"\n    shout(\"Emberwing is free!\")\nelse:\n    gate_status = \"LOCKED\"\n",
-          "testCode": "assert isinstance(gate_status, str) and gate_status.strip().upper() == 'OPEN', f\"Expected gate_status to be 'OPEN', got {gate_status!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call shout(...).\"\nif _norm(_got) != _norm('EMBERWING IS FREE!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('EMBERWING IS FREE!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'EMBERWING IS FREE!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
-            "tier1_nudge": "Pip glows orange: \"Compare `ember_power` and `lock_power` with `>`, and write the backup plan indented 4 spaces under `else:`.\"",
-            "tier2_pattern": "if <power> > <lock>:\n    gate_status = \"OPEN\"\n    shout(\"<message>\")\nelse:\n    gate_status = \"LOCKED\"",
-            "tier3_walkthrough": "Complete with:\nif ember_power > lock_power:\n    gate_status = \"OPEN\"\n    shout(\"Emberwing is free!\")\nelse:\n    gate_status = \"LOCKED\""
+            "tier1_nudge": "Use if and else with 4 spaces of indentation to handle every case when Magma Mech changes its values.",
+            "tier2_pattern": "if <condition>:\n    <action>\nelse:\n    <other_action>",
+            "tier3_walkthrough": "Check the Phase Goal and test both branches of your if/else block."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "if",
-            "else",
-            "compare",
-            "call:shout"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "ember_power": 40,
-                "lock_power": 60
+          "bossBattle": {
+            "boss": {
+              "id": "boss-magma-mech",
+              "name": "Magma Mech",
+              "title": "Cinder Furnace Guardian",
+              "spriteKey": "boss_magma_mech",
+              "element": "Fire",
+              "maxHp": 3,
+              "introLine": "My furnace changes heat every second! Only smart if and else spells can break my armor.",
+              "defeatLine": "My lock melted! Emberwing is breaking out!"
+            },
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "True and False",
+                  "example": "unlocked = True",
+                  "tip": "True and False have capital first letters and no quotes."
+                },
+                {
+                  "skill": "Comparing with > and ==",
+                  "example": "heat > 50\nspot == \"CORE\"",
+                  "tip": "Use > for greater than, and double == to check if two values match."
+                },
+                {
+                  "skill": "if / else with 4 Spaces",
+                  "example": "if heat > 50:\n    cast_spell(\"ICE\")\nelse:\n    cast_spell(\"FLAME\")",
+                  "tip": "Put a colon : at the end of if and else, and indent the lines inside by 4 spaces."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step 1 tile up"
               },
-              "expectOutput": "",
-              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert isinstance(gate_status, str) and gate_status.strip().upper() == 'LOCKED'\n"
-            }
-          ]
+              {
+                "fn": "move_down()",
+                "insert": "move_down()",
+                "desc": "Step 1 tile down"
+              },
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Flip the cooling switch"
+              },
+              {
+                "fn": "cast_spell(\"...\")",
+                "insert": "cast_spell(\"\")",
+                "desc": "Launch a spell at Magma Mech"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Dodge the Shifting Lava",
+                "mode": "maze",
+                "taunt": "My lava shifts every second! Pick the open path with if and else!",
+                "pipTip": "Check the `path_up_clear` box! If it is `True`, step up; otherwise, step down. Then move right and call `interact()`.",
+                "objective": "If `path_up_clear == True`, call `move_up()`; otherwise, call `move_down()`. After that, call `move_right()` and `interact()`.",
+                "hitReaction": "Hiss! You cooled my magma bridge!",
+                "failTaunt": "Too hot! Check path_up_clear with if and else so your code works on either lane!",
+                "arena": {
+                  "width": 6,
+                  "height": 5,
+                  "theme": "cavern",
+                  "tiles": [
+                    "#####D",
+                    "#.S..B",
+                    "#.#..#",
+                    "##S..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 5,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 2,
+                      "y": 1,
+                      "id": "sw_top"
+                    },
+                    {
+                      "x": 2,
+                      "y": 3,
+                      "id": "sw_bot"
+                    }
+                  ],
+                  "envVars": {
+                    "path_up_clear": true
+                  }
+                },
+                "starterCode": {
+                  "explorer": "path_up_clear = True\nif path_up_clear == True:\n    move_up()\nelse:\n    # Move down when up is blocked\n    \nmove_right()\ninteract()\n",
+                  "standard": "path_up_clear = True\n# Use if/else to move_up() or move_down(), then move_right() and interact()\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "if path_up_clear == True:\n    move_up()\nelse:\n    move_down()\nmove_right()\ninteract()",
+                "testCode": "assert 'sw_top' in ARENA['switches'] and ARENA['bumps'] == 0, 'Move up when path_up_clear is True, then move_right() and interact()!'",
+                "requiredConstructs": [
+                  "if",
+                  "else",
+                  "call:interact"
+                ],
+                "variants": [
+                  {
+                    "label": "Bottom Lane Open",
+                    "overrides": {
+                      "path_up_clear": false
+                    },
+                    "envVars": {
+                      "path_up_clear": false
+                    },
+                    "arena": {
+                      "tiles": [
+                        "#####D",
+                        "##S..B",
+                        "#.#..#",
+                        "#.S..#",
+                        "######"
+                      ]
+                    },
+                    "testCode": "assert 'sw_bot' in ARENA['switches'] and ARENA['bumps'] == 0, 'When path_up_clear is False, move_down(), then move_right() and interact()!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Use if path_up_clear == True to choose between move_up() and move_down(), then run move_right() and interact() after.",
+                  "tier2_pattern": "if path_up_clear == True:\n    <up_move>\nelse:\n    <down_move>\nmove_right()\ninteract()",
+                  "tier3_walkthrough": "Type:\nif path_up_clear == True:\n    move_up()\nelse:\n    move_down()\nmove_right()\ninteract()"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Counter the Heat Shield",
+                "mode": "arena",
+                "taunt": "Check my heat! Over 50 means hit me with ICE, otherwise hit me with FLAME!",
+                "pipTip": "Use `heat > 50` inside your `if` check so your spell counters both high heat and low heat.",
+                "objective": "If `heat > 50`, call `cast_spell(\"ICE\")`; otherwise, call `cast_spell(\"FLAME\")`.",
+                "hitReaction": "Steam everywhere! My armor cracked!",
+                "failTaunt": "Wrong element! Use heat > 50 with if and else!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "cavern",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "heat": 75
+                  }
+                },
+                "starterCode": {
+                  "explorer": "heat = 75\nif heat > 50:\n    cast_spell(\"ICE\")\nelse:\n    # Cast \"FLAME\" when heat is not over 50\n    \n",
+                  "standard": "heat = 75\n# If heat > 50 cast \"ICE\", else cast \"FLAME\"\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "if heat > 50:\n    cast_spell(\"ICE\")\nelse:\n    cast_spell(\"FLAME\")",
+                "testCode": "assert ARENA['spellsOnPad'] == ['ICE'], 'When heat is 75, cast_spell(\"ICE\")!'",
+                "requiredConstructs": [
+                  "if",
+                  "else",
+                  "compare",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Cool Shield (30)",
+                    "overrides": {
+                      "heat": 30
+                    },
+                    "envVars": {
+                      "heat": 30
+                    },
+                    "testCode": "assert ARENA['spellsOnPad'] == ['FLAME'], 'When heat is 30, cast_spell(\"FLAME\")!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Compare heat > 50 in an if statement, and add an else branch for the other spell.",
+                  "tier2_pattern": "if heat > 50:\n    cast_spell(\"<spell1>\")\nelse:\n    cast_spell(\"<spell2>\")",
+                  "tier3_walkthrough": "Type:\nif heat > 50:\n    cast_spell(\"ICE\")\nelse:\n    cast_spell(\"FLAME\")"
+                }
+              },
+              {
+                "id": "p3",
+                "title": "Unlock Emberwing's Core",
+                "mode": "arena",
+                "taunt": "Only the exact weak spot \"CORE\" can shatter my lock!",
+                "pipTip": "Remember `==` compares two values, while `=` stores a value in `unlocked`.",
+                "objective": "If `spot == \"CORE\"`, store `True` in `unlocked` and call `cast_spell(\"FREE\")`; otherwise, store `False` in `unlocked`.",
+                "hitReaction": "My lock melted! Emberwing is breaking out!",
+                "failTaunt": "Use == to check if spot equals \"CORE\", and check your 4-space indent!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "cavern",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "spot": "CORE"
+                  }
+                },
+                "starterCode": {
+                  "explorer": "spot = \"CORE\"\nif spot == \"CORE\":\n    unlocked = True\n    cast_spell(\"FREE\")\nelse:\n    # Store False in unlocked\n    \n",
+                  "standard": "spot = \"CORE\"\n# Check spot == \"CORE\" with if and else\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "if spot == \"CORE\":\n    unlocked = True\n    cast_spell(\"FREE\")\nelse:\n    unlocked = False",
+                "testCode": "assert unlocked is True and ARENA['spellsOnPad'] == ['FREE'], 'When spot is \"CORE\", set unlocked = True and cast_spell(\"FREE\")!'",
+                "requiredConstructs": [
+                  "if",
+                  "else",
+                  "compare",
+                  "bool",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Armor Hit",
+                    "overrides": {
+                      "spot": "ARMOR"
+                    },
+                    "envVars": {
+                      "spot": "ARMOR"
+                    },
+                    "testCode": "assert unlocked is False and ARENA['spellsOnPad'] == [], 'When spot is \"ARMOR\", set unlocked = False and do not cast!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Check if spot == \"CORE\". Inside if, set unlocked to True and cast \"FREE\". Inside else, set unlocked to False.",
+                  "tier2_pattern": "if spot == \"<word>\":\n    unlocked = True\n    cast_spell(\"<spell>\")\nelse:\n    unlocked = False",
+                  "tier3_walkthrough": "Type:\nif spot == \"CORE\":\n    unlocked = True\n    cast_spell(\"FREE\")\nelse:\n    unlocked = False"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-03-bonus",
@@ -2376,10 +2961,10 @@
         },
         {
           "id": "trial-04-06",
-          "trialType": "code",
-          "title": "Free Glacier (Multi-Branch Capstone)",
-          "storyPrompt": "Glacier's crystal vault needs at least 20 frost crystals! You found 4 clusters with 5 crystals each. Multiply to get the total, then use a three-way branch where each path does something different: the vault opens, it warns you that you are short, or it stays silent.",
-          "objective": "Create the variable `crystals` storing `4 * 5`. Then write an `if / elif / else` chain: if `crystals` is at least 20, store `True` in `vault_open` and print `'Glacier is free!'`; else if `crystals` is at least 10, store `False` in `vault_open` and print `'Not enough crystals!'`; otherwise, store `False` in `vault_open`.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Frostbite Turret",
+          "storyPrompt": "Frostbite Turret froze Glacier's vault! Use `if`, `elif`, `else`, `>=`, multiplication `*`, and `print()` to shatter its ice core.",
+          "objective": "Defeat Frostbite Turret across 3 phases using if/elif/else, >=, *, and print().",
           "concepts": [
             "variables",
             "basic_math",
@@ -2389,48 +2974,315 @@
           ],
           "shardReward": 60,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "crystals = 4 * 5\nif crystals >= 20:\n    vault_open = True\n    \nelif crystals >= 10:\n    vault_open = False\n    \nelse:\n    vault_open = False\n",
-            "standard": "crystals = 4 * 5\n",
-            "challenge": ""
-          },
-          "referenceSolution": "crystals = 4 * 5\nif crystals >= 20:\n    vault_open = True\n    print(\"Glacier is free!\")\nelif crystals >= 10:\n    vault_open = False\n    print(\"Not enough crystals!\")\nelse:\n    vault_open = False\n",
-          "testCode": "assert crystals == 20, f\"Expected crystals == 20, got {crystals!r}\"\nassert vault_open is True, f\"Expected vault_open is True, got {vault_open!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('Glacier is free!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Glacier is free!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Glacier is free!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
-            "tier1_nudge": "Pip glows blue: \"`4 * 5` is 20, which matches the first branch, and each of the three paths should handle its own case.\"",
-            "tier2_pattern": "if <crystals> >= <open_limit>:\n    vault_open = True\n    print(\"<free_message>\")\nelif <crystals> >= <warn_limit>:\n    vault_open = False\n    print(\"<short_message>\")\nelse:\n    vault_open = False",
-            "tier3_walkthrough": "Complete with:\nif crystals >= 20:\n    vault_open = True\n    print(\"Glacier is free!\")\nelif crystals >= 10:\n    vault_open = False\n    print(\"Not enough crystals!\")\nelse:\n    vault_open = False"
+            "tier1_nudge": "Use if, elif, and else to handle three temperature levels, and * to multiply numbers.",
+            "tier2_pattern": "if <cond1>:\n    ...\nelif <cond2>:\n    ...\nelse:\n    ...",
+            "tier3_walkthrough": "Check all three branches carefully and remember print() is the real Python name of say()."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "if",
-            "elif",
-            "else",
-            "compare",
-            "math_op",
-            "bool",
-            "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "crystals": 12
-              },
-              "expectOutput": "Not enough crystals!",
-              "expectVars": {
-                "vault_open": false
-              }
+          "bossBattle": {
+            "boss": {
+              "id": "boss-frostbite-turret",
+              "name": "Frostbite Turret",
+              "title": "Hollow Prism Cannon",
+              "spriteKey": "boss_frostbite_turret",
+              "element": "Ice",
+              "maxHp": 3,
+              "introLine": "Three frozen layers protect Glacier! Only three-way Python logic can thaw my core.",
+              "defeatLine": "My ice shell shattered! Glacier is free!"
             },
-            {
-              "overrides": {
-                "crystals": 5
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "print() and Multiplying *",
+                  "example": "crystals = 4 * 5\nprint(crystals)",
+                  "tip": "Use * to multiply whole numbers and print() to show values."
+                },
+                {
+                  "skill": "Three-Way if / elif / else",
+                  "example": "if frost >= 20:\n    cast_spell(\"MELT\")\nelif frost >= 10:\n    cast_spell(\"WARM\")\nelse:\n    cast_spell(\"TAP\")",
+                  "tip": "Python checks if first, then elif, then else when there are three choices."
+                },
+                {
+                  "skill": "At Least (>=)",
+                  "example": "temp >= 20",
+                  "tip": ">= means greater than or equal to (20 or higher)."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step 1 tile up"
               },
-              "expectOutput": "",
-              "expectVars": {
-                "vault_open": false
+              {
+                "fn": "move_down()",
+                "insert": "move_down()",
+                "desc": "Step 1 tile down"
+              },
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Activate switch or grab crystals"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Frostbite Turret"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print()",
+                "desc": "Print a value to the console"
               }
-            }
-          ]
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "The Three-Way Ice Fork",
+                "mode": "maze",
+                "taunt": "Three icy gates! Check the temperature to pick the right switch!",
+                "pipTip": "Use `if temp >= 20`, `elif temp >= 10`, and `else` to step onto the matching switch, then call `interact()`.",
+                "objective": "If `temp >= 20`, call `move_up()`; else if `temp >= 10`, call `move_right()`; otherwise, call `move_down()`. Then call `interact()`.",
+                "hitReaction": "Snap! You shattered my frost switch!",
+                "failTaunt": "Brrr! Check all three paths with if, elif, and else!",
+                "arena": {
+                  "width": 6,
+                  "height": 5,
+                  "theme": "hollow",
+                  "tiles": [
+                    "#####D",
+                    "##S..B",
+                    "#..S.#",
+                    "##S..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 5,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 2,
+                      "y": 1,
+                      "id": "sw_high"
+                    },
+                    {
+                      "x": 3,
+                      "y": 2,
+                      "id": "sw_mid"
+                    },
+                    {
+                      "x": 2,
+                      "y": 3,
+                      "id": "sw_low"
+                    }
+                  ],
+                  "envVars": {
+                    "temp": 25
+                  }
+                },
+                "starterCode": {
+                  "explorer": "temp = 25\nif temp >= 20:\n    move_up()\nelif temp >= 10:\n    move_right()\nelse:\n    # Move down for low temp\n    \ninteract()\n",
+                  "standard": "temp = 25\n# Use if / elif / else to pick the switch, then call interact()\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "if temp >= 20:\n    move_up()\nelif temp >= 10:\n    move_right()\nelse:\n    move_down()\ninteract()",
+                "testCode": "assert 'sw_high' in ARENA['switches'], 'When temp is 25, move_up() and interact()!'",
+                "requiredConstructs": [
+                  "if",
+                  "elif",
+                  "else",
+                  "compare",
+                  "call:interact"
+                ],
+                "variants": [
+                  {
+                    "label": "Mid Temp (15)",
+                    "overrides": {
+                      "temp": 15
+                    },
+                    "envVars": {
+                      "temp": 15
+                    },
+                    "testCode": "assert 'sw_mid' in ARENA['switches'], 'When temp is 15, move_right() and interact()!'"
+                  },
+                  {
+                    "label": "Low Temp (5)",
+                    "overrides": {
+                      "temp": 5
+                    },
+                    "envVars": {
+                      "temp": 5
+                    },
+                    "testCode": "assert 'sw_low' in ARENA['switches'], 'When temp is 5, move_down() and interact()!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Write three branches with if, elif, and else to pick move_up(), move_right(), or move_down(), then call interact() at the end.",
+                  "tier2_pattern": "if temp >= 20:\n    <move1>\nelif temp >= 10:\n    <move2>\nelse:\n    <move3>\ninteract()",
+                  "tier3_walkthrough": "Type:\nif temp >= 20:\n    move_up()\nelif temp >= 10:\n    move_right()\nelse:\n    move_down()\ninteract()"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Multiply the Frost Crystals",
+                "mode": "maze_spell",
+                "taunt": "4 clusters with 5 crystals each! Multiply them before you cast!",
+                "pipTip": "Grab the crystal pack on the switch first, step onto the pad, multiply `4 * 5` into `crystals`, print it, and cast it!",
+                "objective": "Move right, call `interact()`, move right to the pad, store `4 * 5` in `crystals`, `print(crystals)`, and call `cast_spell(crystals)`.",
+                "hitReaction": "Whoa! 20 frost crystals blasted my shield!",
+                "failTaunt": "Multiply with * and make sure you grab the crystals first!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "hollow",
+                  "tiles": [
+                    "####D",
+                    "#.SGB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 2,
+                      "y": 1,
+                      "id": "sw_crystals"
+                    }
+                  ],
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "move_right()\ninteract()\nmove_right()\ncrystals = 4 * 5\n# Print crystals and call cast_spell(crystals)\n",
+                  "standard": "# Grab the crystals, step to the pad, multiply 4 * 5, print, and cast!\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "move_right()\ninteract()\nmove_right()\ncrystals = 4 * 5\nprint(crystals)\ncast_spell(crystals)",
+                "testCode": "assert 'sw_crystals' in ARENA['switches'], 'Call interact() on the crystal switch first!'\nassert crystals == 20 and OUTPUT.strip() == '20', 'Store 4 * 5 in crystals and print(crystals)!'\nassert 20 in ARENA['spellsOnPad'], 'Call cast_spell(crystals) on the pad!'",
+                "requiredConstructs": [
+                  "math_op",
+                  "call:print",
+                  "call:cast_spell",
+                  "call:interact"
+                ],
+                "variants": [],
+                "hints": {
+                  "tier1_nudge": "Step right, call interact(), step right to the pad, multiply with *, print the variable, and cast it.",
+                  "tier2_pattern": "move_right()\ninteract()\nmove_right()\ncrystals = <num1> * <num2>\nprint(<var>)\ncast_spell(<var>)",
+                  "tier3_walkthrough": "Type:\nmove_right()\ninteract()\nmove_right()\ncrystals = 4 * 5\nprint(crystals)\ncast_spell(crystals)"
+                }
+              },
+              {
+                "id": "p3",
+                "title": "Break the Crystal Core",
+                "mode": "arena",
+                "taunt": "My ice shield changes power every round! Match it with three branches!",
+                "pipTip": "Check `frost >= 20` first, then `elif frost >= 10`, then `else`.",
+                "objective": "If `frost >= 20`, call `cast_spell(\"MELT\")`; else if `frost >= 10`, call `cast_spell(\"WARM\")`; otherwise, call `cast_spell(\"TAP\")`.",
+                "hitReaction": "My ice shell shattered! Glacier is free!",
+                "failTaunt": "Test all three levels with >= 20, >= 10, and else!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "hollow",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "frost": 25
+                  }
+                },
+                "starterCode": {
+                  "explorer": "frost = 25\nif frost >= 20:\n    cast_spell(\"MELT\")\nelif frost >= 10:\n    cast_spell(\"WARM\")\nelse:\n    # Cast \"TAP\" for low frost\n    \n",
+                  "standard": "frost = 25\n# Use if / elif / else on frost to cast MELT, WARM, or TAP\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "if frost >= 20:\n    cast_spell(\"MELT\")\nelif frost >= 10:\n    cast_spell(\"WARM\")\nelse:\n    cast_spell(\"TAP\")",
+                "testCode": "assert ARENA['spellsOnPad'] == ['MELT'], 'When frost is 25, cast_spell(\"MELT\")!'",
+                "requiredConstructs": [
+                  "if",
+                  "elif",
+                  "else",
+                  "compare",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Medium Frost (12)",
+                    "overrides": {
+                      "frost": 12
+                    },
+                    "envVars": {
+                      "frost": 12
+                    },
+                    "testCode": "assert ARENA['spellsOnPad'] == ['WARM'], 'When frost is 12, cast_spell(\"WARM\")!'"
+                  },
+                  {
+                    "label": "Light Frost (4)",
+                    "overrides": {
+                      "frost": 4
+                    },
+                    "envVars": {
+                      "frost": 4
+                    },
+                    "testCode": "assert ARENA['spellsOnPad'] == ['TAP'], 'When frost is 4, cast_spell(\"TAP\")!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Use if, elif, and else with >= to choose between MELT, WARM, and TAP.",
+                  "tier2_pattern": "if frost >= 20:\n    cast_spell(\"<s1>\")\nelif frost >= 10:\n    cast_spell(\"<s2>\")\nelse:\n    cast_spell(\"<s3>\")",
+                  "tier3_walkthrough": "Type:\nif frost >= 20:\n    cast_spell(\"MELT\")\nelif frost >= 10:\n    cast_spell(\"WARM\")\nelse:\n    cast_spell(\"TAP\")"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-04-bonus",
@@ -3102,10 +3954,10 @@
         },
         {
           "id": "trial-05-06",
-          "trialType": "code",
-          "title": "Awaken Bramble (Logic & Strings Capstone)",
-          "storyPrompt": "Bramble's treetop vault captured a messy whisper with extra spaces and lowercase letters. Clean the whisper into uppercase, then check both that it matches the secret chant and has more than 5 letters to free Bramble!",
-          "objective": "Create the variable `chant` from `raw_chant` with no outer spaces and all uppercase letters. If `chant` equals `'BRAMBLE WAKE'` and has more than 5 characters, update the variable `gate_open` to `True` and print `'Bramble is free!'`.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Tangle-Bot",
+          "storyPrompt": "Tangle-Bot wrapped Bramble in thorny vines! Use text cleaning, `len()`, and `and`/`not` logic with new arena sensor commands to break free.",
+          "objective": "Defeat Tangle-Bot across 3 phases using .strip(), .upper(), len(), and/not, and arena sensors.",
           "concepts": [
             "string_methods",
             "boolean_logic",
@@ -3114,38 +3966,326 @@
           ],
           "shardReward": 65,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "raw_chant = \"  bramble wake  \"\nchant = raw_chant.strip().upper()\ngate_open = False\nif (chant == \"BRAMBLE WAKE\") and (len(chant) > 5):\n    gate_open = True\n",
-            "standard": "raw_chant = \"  bramble wake  \"\ngate_open = False\n",
-            "challenge": ""
-          },
-          "referenceSolution": "raw_chant = \"  bramble wake  \"\nchant = raw_chant.strip().upper()\ngate_open = False\nif (chant == \"BRAMBLE WAKE\") and (len(chant) > 5):\n    gate_open = True\n    print(\"Bramble is free!\")\n",
-          "testCode": "assert not callable(chant), \"Don't forget the parentheses () at the end of .upper() so Python actually runs it!\"\nassert isinstance(chant, str), f\"Expected chant to be a string, got {chant!r}\"\nif chant != 'BRAMBLE WAKE':\n    if chant != chant.strip():\n        assert False, f\"Almost! chant still has extra spaces at the edges ({chant!r}) — make sure you called .strip()!\"\n    if chant.lower() == 'bramble wake':\n        assert False, f\"Almost! Check the capitalization of chant ({chant!r}) — make sure you called .upper()!\"\n    assert False, f\"Expected chant == 'BRAMBLE WAKE', got {chant!r}\"\nassert gate_open is True, f\"Expected gate_open is True, got {gate_open!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('Bramble is free!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Bramble is free!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Bramble is free!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
-            "tier1_nudge": "Pip cheers: \"Clean the string with `.strip().upper()`, then check both conditions with `and`.\"",
-            "tier2_pattern": "chant = raw_chant.strip().upper()\nif (chant == \"<secret>\") and (len(chant) > <min_len>):\n    gate_open = True\n    print(\"<message>\")",
-            "tier3_walkthrough": "Complete with:\nchant = raw_chant.strip().upper()\nif (chant == \"BRAMBLE WAKE\") and (len(chant) > 5):\n    gate_open = True\n    print(\"Bramble is free!\")"
+            "tier1_nudge": "Use scan_rune(), read_boss_shield(), can_move(), and is_hazard() to sense the arena before acting.",
+            "tier2_pattern": "clean = scan_rune().strip().upper()",
+            "tier3_walkthrough": "Clean messy text with .strip().upper() and combine checks using and / not."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "method_call:strip",
-            "method_call:upper",
-            "call:len",
-            "bool_op",
-            "if",
-            "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "raw_chant": "  wrong  "
+          "bossBattle": {
+            "boss": {
+              "id": "boss-tangle-bot",
+              "name": "Tangle-Bot",
+              "title": "Echo Vine Clockwork",
+              "spriteKey": "boss_tangle_bot",
+              "element": "Forest",
+              "maxHp": 3,
+              "introLine": "My thorny vines scramble every chant! Clean your text and watch where you step.",
+              "defeatLine": "My vines unraveled! Bramble is waking up!"
+            },
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "Arena Sensor Commands",
+                  "example": "raw = scan_rune()\ncan_move(\"right\")\nis_hazard(\"right\")",
+                  "tip": "Just like len() gives back a number, these commands give back a value you can store or check in an if!"
+                },
+                {
+                  "skill": "Cleaning Text & Length",
+                  "example": "code = read_boss_shield().strip().upper()\nlen(code) > 5",
+                  "tip": ".strip() removes extra spaces, .upper() makes ALL CAPS, and len() counts letters."
+                },
+                {
+                  "skill": "Combining Checks (and / not)",
+                  "example": "if can_move(\"right\") and not is_hazard(\"right\"):",
+                  "tip": "and means both must be True; not flips True to False."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step 1 tile up"
               },
-              "expectOutput": "",
-              "expectVars": {
-                "gate_open": false
+              {
+                "fn": "move_down()",
+                "insert": "move_down()",
+                "desc": "Step 1 tile down"
+              },
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Activate Echo Stone or root switch"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the rune text on this tile"
+              },
+              {
+                "fn": "can_move(\"right\")",
+                "insert": "can_move(\"right\")",
+                "desc": "True if the tile is not a wall"
+              },
+              {
+                "fn": "is_hazard(\"right\")",
+                "insert": "is_hazard(\"right\")",
+                "desc": "True if thorns are in that direction"
+              },
+              {
+                "fn": "read_boss_shield()",
+                "insert": "read_boss_shield()",
+                "desc": "Read the boss's shield code"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Tangle-Bot"
               }
-            }
-          ]
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Clean the Whisper Rune",
+                "mode": "maze_spell",
+                "taunt": "I messed up your forest chant with extra spaces and tiny letters!",
+                "pipTip": "Step up and right onto the Echo Stone, call `interact()`, then clean `scan_rune()` with `.strip().upper()`.",
+                "objective": "Move up and right, call `interact()`, store `scan_rune()` in `raw`, clean it with `.strip().upper()` into `chant`, and call `cast_spell(chant)`.",
+                "hitReaction": "Gah! That clean chant snapped my vines!",
+                "failTaunt": "Still messy! Use .strip() and .upper() before calling cast_spell!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "woods",
+                  "tiles": [
+                    "####D",
+                    "#..SB",
+                    "#.#.#"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 2,
+                      "y": 1,
+                      "id": "sw_echo"
+                    }
+                  ],
+                  "rune": "  forest song  "
+                },
+                "starterCode": {
+                  "explorer": "move_up()\nmove_right()\ninteract()\nraw = scan_rune()\n# Clean raw with .strip().upper() into chant, then cast_spell(chant)\n",
+                  "standard": "# Move up and right, interact(), read scan_rune(), clean it, and cast!\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "move_up()\nmove_right()\ninteract()\nraw = scan_rune()\nchant = raw.strip().upper()\ncast_spell(chant)",
+                "testCode": "assert 'sw_echo' in ARENA['switches'], 'Move up and right onto the Echo Stone and call interact()!'\nassert ARENA['spells'] == ['FOREST SONG'], 'Clean the rune text with .strip().upper() and cast it!'",
+                "requiredConstructs": [
+                  "method_call:strip",
+                  "method_call:upper",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Echo Pulse Rune",
+                    "arena": {
+                      "rune": "  echo pulse  "
+                    },
+                    "testCode": "assert ARENA['spells'] == ['ECHO PULSE'], 'Make sure you read scan_rune() instead of hardcoding the chant!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Move up and right, call interact(), read scan_rune() into raw, then chain .strip() and .upper().",
+                  "tier2_pattern": "move_up()\nmove_right()\ninteract()\nraw = scan_rune()\nchant = raw.<clean1>().<clean2>()\ncast_spell(<var>)",
+                  "tier3_walkthrough": "Type:\nmove_up()\nmove_right()\ninteract()\nraw = scan_rune()\nchant = raw.strip().upper()\ncast_spell(chant)"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Dodge the Thorn Trap",
+                "mode": "maze",
+                "taunt": "Watch out! Even an open path might hide thorns!",
+                "pipTip": "Combine `can_move(\"right\")` and `not is_hazard(\"right\")` with `and` so your hero skips thorns AND walls!",
+                "objective": "If `can_move(\"right\") and not is_hazard(\"right\")`, call `move_right()`; otherwise, call `move_down()`. Then call `interact()`.",
+                "hitReaction": "Hey! You dodged my thorn trap and cut the root lock!",
+                "failTaunt": "Ouch! Check both can_move(\"right\") and not is_hazard(\"right\")!",
+                "arena": {
+                  "width": 5,
+                  "height": 4,
+                  "theme": "woods",
+                  "tiles": [
+                    "####D",
+                    "#...B",
+                    "#.H.#",
+                    "#S###"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 2,
+                      "y": 2,
+                      "id": "sw_right"
+                    },
+                    {
+                      "x": 1,
+                      "y": 3,
+                      "id": "sw_down"
+                    }
+                  ],
+                  "hazards": [
+                    {
+                      "x": 2,
+                      "y": 2,
+                      "kind": "thorns"
+                    }
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "if can_move(\"right\") and not is_hazard(\"right\"):\n    move_right()\nelse:\n    # Step down when right has thorns or a wall\n    \ninteract()\n",
+                  "standard": "# Check can_move(\"right\") and not is_hazard(\"right\"), then interact()\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "if can_move(\"right\") and not is_hazard(\"right\"):\n    move_right()\nelse:\n    move_down()\ninteract()",
+                "testCode": "assert 'sw_down' in ARENA['switches'] and ARENA['hazardsHit'] == 0, 'Avoid the thorns on the right by stepping down and calling interact()!'",
+                "requiredConstructs": [
+                  "if",
+                  "else",
+                  "bool_op",
+                  "call:can_move",
+                  "call:is_hazard",
+                  "call:interact"
+                ],
+                "variants": [
+                  {
+                    "label": "Clear Right Path",
+                    "arena": {
+                      "tiles": [
+                        "####D",
+                        "#...B",
+                        "#.S.#",
+                        "#S###"
+                      ],
+                      "hazards": []
+                    },
+                    "testCode": "assert 'sw_right' in ARENA['switches'] and ARENA['hazardsHit'] == 0, 'When right is clear, move_right() and interact()!'"
+                  },
+                  {
+                    "label": "Wall on Right",
+                    "arena": {
+                      "tiles": [
+                        "####D",
+                        "#...B",
+                        "#.#.#",
+                        "#S###"
+                      ],
+                      "hazards": []
+                    },
+                    "testCode": "assert 'sw_down' in ARENA['switches'] and ARENA['bumps'] == 0, 'When right is a wall, move_down() and interact()!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Use and with not to make sure right is both open (can_move) and safe (not is_hazard).",
+                  "tier2_pattern": "if can_move(\"right\") and not is_hazard(\"right\"):\n    <move1>\nelse:\n    <move2>\ninteract()",
+                  "tier3_walkthrough": "Type:\nif can_move(\"right\") and not is_hazard(\"right\"):\n    move_right()\nelse:\n    move_down()\ninteract()"
+                }
+              },
+              {
+                "id": "p3",
+                "title": "Awaken Bramble",
+                "mode": "arena",
+                "taunt": "My lock needs the cleaned word \"BRAMBLE\" AND more than 5 letters!",
+                "pipTip": "Clean `read_boss_shield()` into `code`, then check `code == \"BRAMBLE\" and len(code) > 5`.",
+                "objective": "Store `read_boss_shield().strip().upper()` in `code`. If `code == \"BRAMBLE\" and len(code) > 5`, call `cast_spell(\"AWAKEN\")`; otherwise, call `cast_spell(\"WAIT\")`.",
+                "hitReaction": "My vines unraveled! Bramble is waking up!",
+                "failTaunt": "Clean the shield text first, then check both code == \"BRAMBLE\" and len(code) > 5!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "woods",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "shield": "  bramble  "
+                },
+                "starterCode": {
+                  "explorer": "code = read_boss_shield().strip().upper()\nif code == \"BRAMBLE\" and len(code) > 5:\n    cast_spell(\"AWAKEN\")\nelse:\n    # Cast \"WAIT\" otherwise\n    \n",
+                  "standard": "# Clean read_boss_shield() into code, then check == \"BRAMBLE\" and len(code) > 5\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "code = read_boss_shield().strip().upper()\nif code == \"BRAMBLE\" and len(code) > 5:\n    cast_spell(\"AWAKEN\")\nelse:\n    cast_spell(\"WAIT\")",
+                "testCode": "assert code == 'BRAMBLE' and ARENA['spellsOnPad'] == ['AWAKEN'], 'When shield is \"  bramble  \", cast_spell(\"AWAKEN\")!'",
+                "requiredConstructs": [
+                  "method_call:strip",
+                  "method_call:upper",
+                  "call:len",
+                  "bool_op",
+                  "if",
+                  "else",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Short Decoy",
+                    "arena": {
+                      "shield": "  bug  "
+                    },
+                    "testCode": "assert code == 'BUG' and ARENA['spellsOnPad'] == ['WAIT'], 'When shield is \"  bug  \", cast_spell(\"WAIT\")!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Clean read_boss_shield() with .strip().upper(), then combine code == \"BRAMBLE\" and len(code) > 5 using and.",
+                  "tier2_pattern": "code = read_boss_shield().strip().upper()\nif code == \"<word>\" and len(code) > 5:\n    cast_spell(\"<s1>\")\nelse:\n    cast_spell(\"<s2>\")",
+                  "tier3_walkthrough": "Type:\ncode = read_boss_shield().strip().upper()\nif code == \"BRAMBLE\" and len(code) > 5:\n    cast_spell(\"AWAKEN\")\nelse:\n    cast_spell(\"WAIT\")"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-05-bonus",
@@ -3724,10 +4864,10 @@
         },
         {
           "id": "trial-06-06",
-          "trialType": "code",
-          "title": "Release Mire (Sunken Crypt Capstone)",
-          "storyPrompt": "Mire's underwater bell-chamber needs both enough bubble power (5 groups of 6) and Mire's messy name cleaned into uppercase! Combine math, string cleanup, and Boolean logic to free Mire!",
-          "objective": "Create the variables `bubbles` (`5 * 6`), `call` (`'  mire  '` stripped and uppercased), and `mire_free` (`False`). If `bubbles` is at least 25 and `call` equals `'MIRE'`, update the variable `mire_free` to `True` and print `'Mire is free!'`.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Abyssal Dredger",
+          "storyPrompt": "Abyssal Dredger guards Mire's sunken vault! Combine math, `str()`, `or`, and text cleaning to breach its brass hull.",
+          "objective": "Defeat Abyssal Dredger across 3 phases using str(), math, or/and, and text cleaning.",
           "concepts": [
             "variables",
             "basic_math",
@@ -3738,38 +4878,298 @@
           ],
           "shardReward": 70,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "bubbles = 5 * 6\ncall = \"  mire  \".strip().upper()\nmire_free = False\nif (bubbles >= 25) and (call == \"MIRE\"):\n    mire_free = True\n",
-            "standard": "bubbles = 5 * 6\ncall = \"  mire  \".strip().upper()\nmire_free = False\n",
-            "challenge": ""
-          },
-          "referenceSolution": "bubbles = 5 * 6\ncall = \"  mire  \".strip().upper()\nmire_free = False\nif (bubbles >= 25) and (call == \"MIRE\"):\n    mire_free = True\n    print(\"Mire is free!\")\n",
-          "testCode": "assert bubbles == 30, f\"Expected bubbles == 30, got {bubbles!r}\"\nassert not callable(call), \"Don't forget the parentheses () at the end of .upper() so Python actually runs it!\"\nassert isinstance(call, str), f\"Expected call to be a string, got {call!r}\"\nif call != 'MIRE':\n    if call != call.strip():\n        assert False, f\"Almost! call still has extra spaces at the edges ({call!r}) — make sure you called .strip()!\"\n    if call.lower() == 'mire':\n        assert False, f\"Almost! Check the capitalization of call ({call!r}) — make sure you called .upper()!\"\n    assert False, f\"Expected call == 'MIRE', got {call!r}\"\nassert mire_free is True, f\"Expected mire_free is True, got {mire_free!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('Mire is free!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('Mire is free!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'Mire is free!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
-            "tier1_nudge": "Pip cheers in a bubble helmet: \"Compare `bubbles` with `>=` and `call` with `==`, then join both checks with `and`.\"",
-            "tier2_pattern": "if (<bubbles_check>) and (<call_check>):\n    mire_free = True\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nif (bubbles >= 25) and (call == \"MIRE\"):\n    mire_free = True\n    print(\"Mire is free!\")"
+            "tier1_nudge": "Wrap numbers in str() before gluing them to text with +, and use or when either warning triggers a drain.",
+            "tier2_pattern": "cast_spell(\"POWER:\" + str(<num>))",
+            "tier3_walkthrough": "Follow each phase goal carefully and test every sensor branch."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "math_op",
-            "method_call:strip",
-            "method_call:upper",
-            "bool_op",
-            "if",
-            "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "bubbles": 10
+          "bossBattle": {
+            "boss": {
+              "id": "boss-abyssal-dredger",
+              "name": "Abyssal Dredger",
+              "title": "Sunken Sub-Bot",
+              "spriteKey": "boss_abyssal_dredger",
+              "element": "Water",
+              "maxHp": 3,
+              "introLine": "My brass hull holds back the whole ocean! Mix text and numbers wrong and your spell will sink.",
+              "defeatLine": "Hull breached! Mire is swimming free!"
+            },
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "Turning Numbers into Text with str()",
+                  "example": "\"POWER:\" + str(bubbles)",
+                  "tip": "Wrap a number in str() before gluing it onto a string with +."
+                },
+                {
+                  "skill": "Checking Either Condition with or",
+                  "example": "if pressure >= 50 or leak:",
+                  "tip": "or is True if at least one of the two checks is True."
+                },
+                {
+                  "skill": "Full Crypt Combo",
+                  "example": "power = tanks * 6\ncall = read_boss_shield().strip().upper()",
+                  "tip": "Combine math, cleaned text, and and to unlock the final hull!"
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
               },
-              "expectOutput": "",
-              "expectVars": {
-                "mire_free": false
+              {
+                "fn": "move_down()",
+                "insert": "move_down()",
+                "desc": "Step 1 tile down"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the tank pressure number"
+              },
+              {
+                "fn": "is_hazard(\"up\")",
+                "insert": "is_hazard(\"up\")",
+                "desc": "True if water is leaking above"
+              },
+              {
+                "fn": "read_boss_shield()",
+                "insert": "read_boss_shield()",
+                "desc": "Read the hull seal text"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Abyssal Dredger"
               }
-            }
-          ]
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Tag the Bubble Blast",
+                "mode": "maze_spell",
+                "taunt": "Try gluing text and a number without str() and watch your spell crash!",
+                "pipTip": "Walk right twice and down once around the water pit to reach the pad, compute `5 * 6`, and glue with `str()`.",
+                "objective": "Move right twice and down once to the pad, store `5 * 6` in `bubbles`, and call `cast_spell(\"POWER:\" + str(bubbles))`.",
+                "hitReaction": "Glug! 30 bubble power flooded my engine!",
+                "failTaunt": "Remember to wrap bubbles in str() before gluing it with +!",
+                "arena": {
+                  "width": 6,
+                  "height": 4,
+                  "theme": "crypt",
+                  "tiles": [
+                    "#####D",
+                    "#...#B",
+                    "#H.G.#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 5,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "hazards": [
+                    {
+                      "x": 1,
+                      "y": 2,
+                      "kind": "water_pit"
+                    }
+                  ],
+                  "castPad": {
+                    "x": 3,
+                    "y": 2
+                  }
+                },
+                "starterCode": {
+                  "explorer": "move_right()\nmove_right()\nmove_down()\nbubbles = 5 * 6\n# Glue \"POWER:\" + str(bubbles) inside cast_spell(...)\n",
+                  "standard": "# Walk to the pad, compute bubbles = 5 * 6, and cast \"POWER:\" + str(bubbles)\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "move_right()\nmove_right()\nmove_down()\nbubbles = 5 * 6\ncast_spell(\"POWER:\" + str(bubbles))",
+                "testCode": "assert ARENA['hero'] == {'x': 3, 'y': 2} and ARENA['hazardsHit'] == 0, 'Move right twice and down once to reach the pad safely!'\nassert bubbles == 30 and 'POWER:30' in ARENA['spellsOnPad'], 'Store 5 * 6 in bubbles and cast \"POWER:\" + str(bubbles)!'",
+                "requiredConstructs": [
+                  "math_op",
+                  "str_call",
+                  "str_concat",
+                  "call:cast_spell"
+                ],
+                "variants": [],
+                "hints": {
+                  "tier1_nudge": "Move right twice, move down once, multiply 5 * 6 into bubbles, and use str(bubbles) when gluing with +.",
+                  "tier2_pattern": "move_right()\nmove_right()\nmove_down()\nbubbles = <a_num> * <b_num>\ncast_spell(\"POWER:\" + str(<var>))",
+                  "tier3_walkthrough": "Type:\nmove_right()\nmove_right()\nmove_down()\nbubbles = 5 * 6\ncast_spell(\"POWER:\" + str(bubbles))"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Emergency Drain",
+                "mode": "arena",
+                "taunt": "If pressure is at least 50 OR water is leaking above, you had better drain!",
+                "pipTip": "Read `scan_rune()` into `pressure` and `is_hazard(\"up\")` into `leak`, then check `pressure >= 50 or leak`.",
+                "objective": "Store `scan_rune()` in `pressure` and `is_hazard(\"up\")` in `leak`. If `pressure >= 50 or leak`, call `cast_spell(\"DRAIN\")`; otherwise, call `cast_spell(\"HOLD\")`.",
+                "hitReaction": "Swoosh! You drained my flood tank!",
+                "failTaunt": "Use or so either high pressure or a leak triggers DRAIN!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "crypt",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "rune": 60,
+                  "hazards": []
+                },
+                "starterCode": {
+                  "explorer": "pressure = scan_rune()\nleak = is_hazard(\"up\")\nif pressure >= 50 or leak:\n    cast_spell(\"DRAIN\")\nelse:\n    # Cast \"HOLD\" when safe\n    \n",
+                  "standard": "# Read pressure = scan_rune() and leak = is_hazard(\"up\"), then check with or\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "pressure = scan_rune()\nleak = is_hazard(\"up\")\nif pressure >= 50 or leak:\n    cast_spell(\"DRAIN\")\nelse:\n    cast_spell(\"HOLD\")",
+                "testCode": "assert ARENA['spellsOnPad'] == ['DRAIN'], 'High pressure (60) should cast DRAIN!'",
+                "requiredConstructs": [
+                  "if",
+                  "else",
+                  "bool_op",
+                  "compare",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Overhead Leak",
+                    "arena": {
+                      "rune": 20,
+                      "hazards": [
+                        {
+                          "x": 3,
+                          "y": 0,
+                          "kind": "water_pit"
+                        }
+                      ]
+                    },
+                    "testCode": "assert ARENA['spellsOnPad'] == ['DRAIN'], 'A leak above should cast DRAIN even when pressure is 20!'"
+                  },
+                  {
+                    "label": "All Clear",
+                    "arena": {
+                      "rune": 20,
+                      "hazards": []
+                    },
+                    "testCode": "assert ARENA['spellsOnPad'] == ['HOLD'], 'When pressure is 20 and no leak, cast HOLD!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Store scan_rune() in pressure and is_hazard(\"up\") in leak, then combine them with or.",
+                  "tier2_pattern": "pressure = scan_rune()\nleak = is_hazard(\"up\")\nif pressure >= 50 or leak:\n    cast_spell(\"<s1>\")\nelse:\n    cast_spell(\"<s2>\")",
+                  "tier3_walkthrough": "Type:\npressure = scan_rune()\nleak = is_hazard(\"up\")\nif pressure >= 50 or leak:\n    cast_spell(\"DRAIN\")\nelse:\n    cast_spell(\"HOLD\")"
+                }
+              },
+              {
+                "id": "p3",
+                "title": "Release Mire",
+                "mode": "arena",
+                "taunt": "You need at least 25 bubble power AND Mire's clean name to break my hull!",
+                "pipTip": "Multiply `tanks * 6` into `power` and clean `read_boss_shield()` into `call`, then check both with `and`.",
+                "objective": "Store `tanks * 6` in `power` and `read_boss_shield().strip().upper()` in `call`. If `power >= 25 and call == \"MIRE\"`, call `cast_spell(\"FREE MIRE\")`; otherwise, call `cast_spell(\"CHARGE\")`.",
+                "hitReaction": "Hull breached! Mire is swimming free!",
+                "failTaunt": "Check both power >= 25 and call == \"MIRE\" with and!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "crypt",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "shield": "  mire  ",
+                  "envVars": {
+                    "tanks": 5
+                  }
+                },
+                "starterCode": {
+                  "explorer": "tanks = 5\npower = tanks * 6\ncall = read_boss_shield().strip().upper()\nif power >= 25 and call == \"MIRE\":\n    cast_spell(\"FREE MIRE\")\nelse:\n    # Cast \"CHARGE\" otherwise\n    \n",
+                  "standard": "tanks = 5\n# Compute power = tanks * 6 and clean read_boss_shield() into call\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "power = tanks * 6\ncall = read_boss_shield().strip().upper()\nif power >= 25 and call == \"MIRE\":\n    cast_spell(\"FREE MIRE\")\nelse:\n    cast_spell(\"CHARGE\")",
+                "testCode": "assert power == 30 and call == 'MIRE' and ARENA['spellsOnPad'] == ['FREE MIRE'], 'With 5 tanks and mire shield, cast FREE MIRE!'",
+                "requiredConstructs": [
+                  "math_op",
+                  "method_call:strip",
+                  "method_call:upper",
+                  "bool_op",
+                  "if",
+                  "else",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Low Tanks (3)",
+                    "overrides": {
+                      "tanks": 3
+                    },
+                    "envVars": {
+                      "tanks": 3
+                    },
+                    "arena": {
+                      "shield": "  mire  "
+                    },
+                    "testCode": "assert power == 18 and ARENA['spellsOnPad'] == ['CHARGE'], 'With 3 tanks (power 18), cast CHARGE!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Multiply tanks * 6 into power, clean read_boss_shield() into call, and use and to check both.",
+                  "tier2_pattern": "power = tanks * 6\ncall = read_boss_shield().strip().upper()\nif power >= 25 and call == \"<name>\":\n    cast_spell(\"<s1>\")\nelse:\n    cast_spell(\"<s2>\")",
+                  "tier3_walkthrough": "Type:\npower = tanks * 6\ncall = read_boss_shield().strip().upper()\nif power >= 25 and call == \"MIRE\":\n    cast_spell(\"FREE MIRE\")\nelse:\n    cast_spell(\"CHARGE\")"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-06-bonus",
@@ -4295,10 +5695,10 @@
         },
         {
           "id": "trial-07-06",
-          "trialType": "code",
-          "title": "Charge Gale's Five Wind Turbines (Boss)",
-          "storyPrompt": "Gale's storm vault is powered by 5 wind turbines numbered 1 through 5! Loop through all five turbines, add up their power into `total_wind` using `+=`, and announce each ready turbine to free Gale!",
-          "objective": "Start `total_wind` at 0, loop through numbers 1 to 5 adding each number to `total_wind` and printing `'Turbine ready!'` on every step.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Storm Crusher",
+          "storyPrompt": "Storm Crusher guards Gale at the top of Obsidian Keep! Use `for` loops, `range()`, and `+=` totals to blow past its wind shields.",
+          "objective": "Defeat Storm Crusher across 3 phases using for loops, range(), and +=.",
           "concepts": [
             "for_loops",
             "range_function",
@@ -4307,25 +5707,236 @@
           ],
           "shardReward": 75,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "total_wind = 0\nfor power in range(1, 6):\n    total_wind += power\n",
-            "standard": "total_wind = 0\n",
-            "challenge": ""
-          },
-          "referenceSolution": "total_wind = 0\nfor power in range(1, 6):\n    total_wind += power\n    print(\"Turbine ready!\")\n",
-          "testCode": "assert total_wind == 15, f\"Expected total_wind == 15, got {total_wind!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_lines = [l.strip() for l in OUTPUT.splitlines() if l.strip()]\nassert _lines, \"Nothing was printed yet! Make sure you call print(...) inside your loop.\"\nassert len(_lines) == 5, f\"Expected 5 lines of output, got {len(_lines)}: {_lines!r}\"\nfor _i, _line in enumerate(_lines, 1):\n    if _norm(_line) != _norm('Turbine ready!'):\n        if \"\".join(_norm(_line)) == \"\".join(_norm('Turbine ready!')):\n            assert False, f\"Almost on line {_i}! Some words got squished together (got {_line!r}). Check your spaces!\"\n        assert False, f\"Line {_i}: expected 'Turbine ready!', got {_line!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip spins in the wind: \"Indent both the `+=` line and the `print(...)` line 4 spaces so they both run on every turn of the loop.\"",
-            "tier2_pattern": "total_wind = 0\nfor <p> in range(1, 6):\n    total_wind += <p>\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\ntotal_wind = 0\nfor power in range(1, 6):\n    total_wind += power\n    print(\"Turbine ready!\")"
+            "tier1_nudge": "Use a for loop with range() to repeat moves, repeat spells, and add numbers with +=.",
+            "tier2_pattern": "for step in range(<n>):\n    <action>",
+            "tier3_walkthrough": "Remember to un-indent lines that should run once after the loop finishes."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "for",
-            "call:range",
-            "aug_assign",
-            "call:print"
-          ]
+          "bossBattle": {
+            "boss": {
+              "id": "boss-storm-crusher",
+              "name": "Storm Crusher",
+              "title": "Keep Turbine Sentinel",
+              "spriteKey": "boss_storm_crusher",
+              "element": "Wind",
+              "maxHp": 3,
+              "introLine": "My wind bridge and 4 gale shields are too tough for one-by-one code! Show me your loops!",
+              "defeatLine": "15 wind power?! I am blowing away! Gale is free!"
+            },
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "Repeating with for and range(n)",
+                  "example": "for step in range(5):\n    move_right()",
+                  "tip": "Indent the lines inside the loop by 4 spaces. Put lines that run once after the loop at 0 spaces."
+                },
+                {
+                  "skill": "Counting 1 to 5 with range(1, 6)",
+                  "example": "for power in range(1, 6):",
+                  "tip": "range(1, 6) stops right before 6, so it counts 1, 2, 3, 4, 5."
+                },
+                {
+                  "skill": "Adding Totals with +=",
+                  "example": "total_wind = 0\ntotal_wind += power",
+                  "tip": "+= adds the new number onto the running total."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Flip the wind bridge switch"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Storm Crusher"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print()",
+                "desc": "Print a message"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Sprint the Wind Bridge",
+                "mode": "maze",
+                "taunt": "That bridge is 5 tiles long! Too far without a for loop!",
+                "pipTip": "Put `move_right()` inside `for step in range(5):`, then put `interact()` outside the loop at the left edge!",
+                "objective": "Use a `for` loop with `range(5)` to call `move_right()` 5 times, then call `interact()` after the loop.",
+                "hitReaction": "Whoa! You crossed the whole bridge in two lines of code!",
+                "failTaunt": "Use for step in range(5): to move right 5 times, then interact() outside the loop!",
+                "arena": {
+                  "width": 8,
+                  "height": 3,
+                  "theme": "keep",
+                  "tiles": [
+                    "#######D",
+                    "#.....SB",
+                    "########"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 7,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 7,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 6,
+                      "y": 1,
+                      "id": "sw_bridge"
+                    }
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "for step in range(5):\n    move_right()\n# Call interact() after the loop!\n",
+                  "standard": "# Loop 5 times to move_right(), then call interact()\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "for step in range(5):\n    move_right()\ninteract()",
+                "testCode": "assert ARENA['hero'] == {'x': 6, 'y': 1} and 'sw_bridge' in ARENA['switches'], 'Cross all 5 tiles and call interact() on the switch!'",
+                "requiredConstructs": [
+                  "for",
+                  "call:range",
+                  "call:move_right",
+                  "call:interact"
+                ],
+                "variants": [],
+                "hints": {
+                  "tier1_nudge": "Use for step in range(5): with move_right() indented inside, then interact() un-indented below.",
+                  "tier2_pattern": "for step in range(<count>):\n    <move_cmd>\ninteract()",
+                  "tier3_walkthrough": "Type:\nfor step in range(5):\n    move_right()\ninteract()"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Four-Hit Gale Barrage",
+                "mode": "arena",
+                "taunt": "I have 4 Wind Shields! One spell will never break them all!",
+                "pipTip": "Use `for i in range(4):` and call `cast_spell(\"GUST\")` inside the loop.",
+                "objective": "Use a `for` loop with `range(4)` to call `cast_spell(\"GUST\")` 4 times.",
+                "hitReaction": "Four hits in a row! All my shields are gone!",
+                "failTaunt": "Loop 4 times with range(4) and call cast_spell(\"GUST\") inside the loop!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "keep",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "for hit in range(4):\n    # Cast \"GUST\" inside the loop\n    \n",
+                  "standard": "# Use a for loop with range(4) to cast \"GUST\" 4 times\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "for hit in range(4):\n    cast_spell(\"GUST\")",
+                "testCode": "assert ARENA['spellsOnPad'] == ['GUST', 'GUST', 'GUST', 'GUST'], 'Cast \"GUST\" exactly 4 times using a loop!'",
+                "requiredConstructs": [
+                  "for",
+                  "call:range",
+                  "call:cast_spell"
+                ],
+                "variants": [],
+                "hints": {
+                  "tier1_nudge": "Write a for loop with range(4) and indent cast_spell(\"GUST\") inside it.",
+                  "tier2_pattern": "for hit in range(<n>):\n    cast_spell(\"<word>\")",
+                  "tier3_walkthrough": "Type:\nfor hit in range(4):\n    cast_spell(\"GUST\")"
+                }
+              },
+              {
+                "id": "p3",
+                "title": "Charge the Five Wind Turbines",
+                "mode": "arena",
+                "taunt": "Add up turbines 1 through 5 if you dare! You will never reach 15!",
+                "pipTip": "Start `total_wind = 0`, loop `power` over `range(1, 6)`, add with `+=`, print `\"Turbine ready!\"`, then cast `total_wind` after the loop.",
+                "objective": "Start `total_wind` at `0`. Loop `power` through `range(1, 6)`, adding `power` to `total_wind` with `+=` and printing `\"Turbine ready!\"` each step. After the loop, call `cast_spell(total_wind)`.",
+                "hitReaction": "15 wind power?! I am blowing away! Gale is free!",
+                "failTaunt": "Use range(1, 6) and total_wind += power, then cast_spell(total_wind) after the loop!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "keep",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "total_wind = 0\nfor power in range(1, 6):\n    total_wind += power\n    print(\"Turbine ready!\")\n# Call cast_spell(total_wind) after the loop\n",
+                  "standard": "total_wind = 0\n# Loop power in range(1, 6), add to total_wind, print, then cast_spell(total_wind)\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "total_wind = 0\nfor power in range(1, 6):\n    total_wind += power\n    print(\"Turbine ready!\")\ncast_spell(total_wind)",
+                "testCode": "assert total_wind == 15, 'total_wind should add up 1+2+3+4+5 to equal 15!'\nassert OUTPUT.strip().splitlines() == ['Turbine ready!'] * 5, 'Print \"Turbine ready!\" once on each of the 5 steps!'\nassert ARENA['spellsOnPad'] == [15], 'Call cast_spell(total_wind) once after the loop!'",
+                "requiredConstructs": [
+                  "for",
+                  "call:range",
+                  "aug_assign",
+                  "call:print",
+                  "call:cast_spell"
+                ],
+                "variants": [],
+                "hints": {
+                  "tier1_nudge": "Start total_wind at 0, loop power in range(1, 6), add with += and print inside the loop, then cast_spell after.",
+                  "tier2_pattern": "total_wind = 0\nfor power in range(1, 6):\n    total_wind += <var>\n    print(\"<msg>\")\ncast_spell(<total>)",
+                  "tier3_walkthrough": "Type:\ntotal_wind = 0\nfor power in range(1, 6):\n    total_wind += power\n    print(\"Turbine ready!\")\ncast_spell(total_wind)"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-07-bonus",
@@ -4844,10 +6455,10 @@
         },
         {
           "id": "trial-08-06",
-          "trialType": "code",
-          "title": "Shatter the 8-Bit Null Barrier (Era 1 Boss)",
-          "storyPrompt": "Lord Null's barrier pulses with 8 bits numbered 1 through 8! Only the even bits charge your Dragon Prism. Loop through all 8 bits, add the even ones into `shield_charge`, and if `shield_charge` reaches at least 20, break through the citadel and celebrate!",
-          "objective": "Create the variables `shield_charge` (0) and `citadel_breached` (`False`). Loop through bits 1 to 8, adding each even bit to `shield_charge`. After the loop, if `shield_charge` is at least 20, update the variable `citadel_breached` to `True` and print `'8-BIT RESTORED!'`.",
+          "trialType": "boss_battle",
+          "title": "Era 1 Boss: Lord Null (8-Bit Form)",
+          "storyPrompt": "Lord Null stands before Nova's Starlight Vault! Bring together every 8-Bit Python skill to shatter his barrier and restore the 16-Bit Era!",
+          "objective": "Defeat Lord Null across 3 phases using loops, if/else, text cleaning, in, % 2 == 0, and +=.",
           "concepts": [
             "for_loops",
             "range_function",
@@ -4856,28 +6467,286 @@
           ],
           "shardReward": 100,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "shield_charge = 0\ncitadel_breached = False\nfor bit in range(1, 9):\n    if bit % 2 == 0:\n        shield_charge += bit\n\nif shield_charge >= 20:\n    citadel_breached = True\n",
-            "standard": "shield_charge = 0\ncitadel_breached = False\n",
-            "challenge": ""
-          },
-          "referenceSolution": "shield_charge = 0\ncitadel_breached = False\nfor bit in range(1, 9):\n    if bit % 2 == 0:\n        shield_charge += bit\n\nif shield_charge >= 20:\n    citadel_breached = True\n    print(\"8-BIT RESTORED!\")\n",
-          "testCode": "assert shield_charge == 20, f\"Expected shield_charge == 20, got {shield_charge!r}\"\nassert citadel_breached is True, \"Expected citadel_breached to be True\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call print(...).\"\nif _norm(_got) != _norm('8-BIT RESTORED!'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('8-BIT RESTORED!')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected '8-BIT RESTORED!', got {_got!r} (check your spelling!)\"\n",
           "hints": {
-            "tier1_nudge": "Pip glows bright gold: \"A number is even when `% 2 == 0`. Add the even bits inside the loop, then check the total after the loop.\"",
-            "tier2_pattern": "for bit in range(1, 9):\n    if <even_check>:\n        shield_charge += bit\nif shield_charge >= <target>:\n    citadel_breached = True\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nfor bit in range(1, 9):\n    if bit % 2 == 0:\n        shield_charge += bit\nif shield_charge >= 20:\n    citadel_breached = True\n    print(\"8-BIT RESTORED!\")"
+            "tier1_nudge": "Combine for loops with if/else, check words inside strings with in, and test even numbers with % 2 == 0.",
+            "tier2_pattern": "for bit in range(1, 9):\n    if bit % 2 == 0:\n        shield_charge += bit",
+            "tier3_walkthrough": "Take each phase one step at a time and check indentation inside every loop and if block."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "for",
-            "call:range",
-            "if",
-            "math_op",
-            "aug_assign",
-            "compare",
-            "call:print"
-          ]
+          "bossBattle": {
+            "boss": {
+              "id": "boss-lord-null-8bit",
+              "name": "Lord Null (8-Bit Form)",
+              "title": "Drainer of Bits",
+              "spriteKey": "lord_null",
+              "element": "Void",
+              "maxHp": 3,
+              "introLine": "Welcome to my Pixel Citadel! You will never break my shifting walls, firewall, and 8-Bit Barrier!",
+              "defeatLine": "No! My 8-Bit Barrier shattered! Fine, I am retreating to the 16-Bit Era!"
+            },
+            "skillRecap": {
+              "title": "Era 1 Finale Skills",
+              "items": [
+                {
+                  "skill": "Loops + Decisions",
+                  "example": "for step in range(6):\n    if can_move(\"right\"):\n        move_right()\n    else:\n        move_down()",
+                  "tip": "Indent if/else inside the loop (4 spaces), and the moves inside if/else (8 spaces)."
+                },
+                {
+                  "skill": "Checking Text with in",
+                  "example": "if \"NULL\" in log and len(log) >= 8:",
+                  "tip": "in checks whether one piece of text appears inside another."
+                },
+                {
+                  "skill": "Even Bits with % 2 == 0",
+                  "example": "if bit % 2 == 0:\n    shield_charge += bit",
+                  "tip": "% gives the remainder after dividing by 2. Even numbers have remainder 0."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "move_down()",
+                "insert": "move_down()",
+                "desc": "Step 1 tile down"
+              },
+              {
+                "fn": "can_move(\"right\")",
+                "insert": "can_move(\"right\")",
+                "desc": "True if the right tile is open"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Activate the Prism Switch"
+              },
+              {
+                "fn": "read_boss_shield()",
+                "insert": "read_boss_shield()",
+                "desc": "Read Lord Null's firewall log"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Lord Null"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print()",
+                "desc": "Print a message"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "The Shifting Pixel Corridor",
+                "mode": "maze",
+                "taunt": "Welcome to my Citadel! My walls bend every time! Walk 6 steps with a loop and if!",
+                "pipTip": "Put `if can_move(\"right\"):` inside `for step in range(6):` so your hero adapts when Lord Null shifts the walls!",
+                "objective": "Loop 6 times with `range(6)`. Inside the loop, if `can_move(\"right\")`, call `move_right()`; otherwise, call `move_down()`. After the loop, call `interact()`.",
+                "hitReaction": "No way! You solved my shifting corridor!",
+                "failTaunt": "Put if can_move(\"right\"): move_right() else: move_down() inside for step in range(6):!",
+                "arena": {
+                  "width": 7,
+                  "height": 5,
+                  "theme": "citadel",
+                  "tiles": [
+                    "######D",
+                    "#...##B",
+                    "###..##",
+                    "####.S#",
+                    "#######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 6,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 6,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 5,
+                      "y": 3,
+                      "id": "sw_prism"
+                    }
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "for step in range(6):\n    if can_move(\"right\"):\n        move_right()\n    else:\n        # Move down when right is blocked\n        \ninteract()\n",
+                  "standard": "# Loop 6 times: if can_move(\"right\") move_right(), else move_down(). Then interact().\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "for step in range(6):\n    if can_move(\"right\"):\n        move_right()\n    else:\n        move_down()\ninteract()",
+                "testCode": "assert 'sw_prism' in ARENA['switches'] and ARENA['bumps'] == 0, 'Navigate the 6-step corridor to the Prism Switch and call interact()!'",
+                "requiredConstructs": [
+                  "for",
+                  "call:range",
+                  "if",
+                  "else",
+                  "call:can_move",
+                  "call:interact"
+                ],
+                "variants": [
+                  {
+                    "label": "Shifted Walls",
+                    "arena": {
+                      "tiles": [
+                        "######D",
+                        "#..###B",
+                        "##..###",
+                        "###..S#",
+                        "#######"
+                      ]
+                    },
+                    "testCode": "assert 'sw_prism' in ARENA['switches'] and ARENA['bumps'] == 0, 'Your loop must use can_move(\"right\") so it works when the walls shift!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Put an if/else using can_move(\"right\") inside a for loop over range(6), then call interact() after the loop.",
+                  "tier2_pattern": "for step in range(6):\n    if can_move(\"right\"):\n        <move1>\n    else:\n        <move2>\ninteract()",
+                  "tier3_walkthrough": "Type:\nfor step in range(6):\n    if can_move(\"right\"):\n        move_right()\n    else:\n        move_down()\ninteract()"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Crack the Glitch Firewall",
+                "mode": "arena",
+                "taunt": "My firewall hides my name inside messy text! You will never spot it!",
+                "pipTip": "Clean `read_boss_shield()` with `.strip().upper()` into `log`, then check `\"NULL\" in log and len(log) >= 8`.",
+                "objective": "Store `read_boss_shield().strip().upper()` in `log`. If `\"NULL\"` is in `log` and `len(log) >= 8`, call `cast_spell(\"PURGE\")`; otherwise, call `cast_spell(\"SCAN\")`.",
+                "hitReaction": "Argh! My firewall crashed! Only my 8-Bit Barrier is left!",
+                "failTaunt": "Clean the text with .strip().upper(), then check \"NULL\" in log and len(log) >= 8!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "citadel",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "shield": "  lord null lock  "
+                },
+                "starterCode": {
+                  "explorer": "log = read_boss_shield().strip().upper()\nif \"NULL\" in log and len(log) >= 8:\n    cast_spell(\"PURGE\")\nelse:\n    # Cast \"SCAN\" otherwise\n    \n",
+                  "standard": "# Clean read_boss_shield() into log, then check \"NULL\" in log and len(log) >= 8\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "log = read_boss_shield().strip().upper()\nif \"NULL\" in log and len(log) >= 8:\n    cast_spell(\"PURGE\")\nelse:\n    cast_spell(\"SCAN\")",
+                "testCode": "assert log == 'LORD NULL LOCK' and ARENA['spellsOnPad'] == ['PURGE'], 'When log contains NULL and has length >= 8, cast PURGE!'",
+                "requiredConstructs": [
+                  "method_call:strip",
+                  "method_call:upper",
+                  "in_op",
+                  "call:len",
+                  "bool_op",
+                  "if",
+                  "else",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Safe Log",
+                    "arena": {
+                      "shield": "  safe  "
+                    },
+                    "testCode": "assert log == 'SAFE' and ARENA['spellsOnPad'] == ['SCAN'], 'When shield is \"  safe  \", cast SCAN!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Clean read_boss_shield() into log, then use in and len() together with and.",
+                  "tier2_pattern": "log = read_boss_shield().strip().upper()\nif \"<word>\" in log and len(log) >= 8:\n    cast_spell(\"<s1>\")\nelse:\n    cast_spell(\"<s2>\")",
+                  "tier3_walkthrough": "Type:\nlog = read_boss_shield().strip().upper()\nif \"NULL\" in log and len(log) >= 8:\n    cast_spell(\"PURGE\")\nelse:\n    cast_spell(\"SCAN\")"
+                }
+              },
+              {
+                "id": "p3",
+                "title": "Shatter the 8-Bit Null Barrier",
+                "mode": "arena",
+                "taunt": "My barrier holds 8 bits! Only the even bits charge your prism!",
+                "pipTip": "Start `shield_charge = 0`, loop `bit` in `range(1, 9)`, add even bits (`bit % 2 == 0`) with `+=`, then check `shield_charge >= 20` after the loop!",
+                "objective": "Start `shield_charge` at `0`. Loop `bit` through `range(1, 9)`. If `bit % 2 == 0`, add `bit` to `shield_charge` with `+=`. After the loop, if `shield_charge >= 20`, print `\"8-BIT RESTORED!\"` and call `cast_spell(shield_charge)`.",
+                "hitReaction": "No! My 8-Bit Barrier shattered! Fine, I am retreating to the 16-Bit Era!",
+                "failTaunt": "Check bit % 2 == 0 inside range(1, 9), add with +=, then print and cast_spell(shield_charge)!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "citadel",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "shield_charge = 0\nfor bit in range(1, 9):\n    if bit % 2 == 0:\n        shield_charge += bit\nif shield_charge >= 20:\n    print(\"8-BIT RESTORED!\")\n    # Call cast_spell(shield_charge)\n    \n",
+                  "standard": "shield_charge = 0\n# Loop bit in range(1, 9), add even bits with +=, then print and cast_spell(shield_charge)\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "shield_charge = 0\nfor bit in range(1, 9):\n    if bit % 2 == 0:\n        shield_charge += bit\nif shield_charge >= 20:\n    print(\"8-BIT RESTORED!\")\n    cast_spell(shield_charge)",
+                "testCode": "assert shield_charge == 20, 'Even numbers from 1 to 8 (2+4+6+8) add up to 20!'\nassert OUTPUT.strip() == '8-BIT RESTORED!', 'Print \"8-BIT RESTORED!\" after the loop!'\nassert ARENA['spellsOnPad'] == [20], 'Call cast_spell(shield_charge) to shatter the barrier!'",
+                "requiredConstructs": [
+                  "for",
+                  "call:range",
+                  "if",
+                  "math_op",
+                  "aug_assign",
+                  "compare",
+                  "call:print",
+                  "call:cast_spell"
+                ],
+                "variants": [],
+                "hints": {
+                  "tier1_nudge": "Start shield_charge at 0, loop bit through range(1, 9), use bit % 2 == 0 to add even bits with +=, then check >= 20 after.",
+                  "tier2_pattern": "shield_charge = 0\nfor bit in range(1, 9):\n    if bit % 2 == 0:\n        shield_charge += <var>\nif shield_charge >= 20:\n    print(\"<msg>\")\n    cast_spell(<total>)",
+                  "tier3_walkthrough": "Type:\nshield_charge = 0\nfor bit in range(1, 9):\n    if bit % 2 == 0:\n        shield_charge += bit\nif shield_charge >= 20:\n    print(\"8-BIT RESTORED!\")\n    cast_spell(shield_charge)"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-08-bonus",

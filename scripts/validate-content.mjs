@@ -14,7 +14,8 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT_DIR = path.join(ROOT, 'content');
 
-const VALID_TRIAL_TYPES = new Set(['code', 'multiple_choice', 'fix_bug']);
+const VALID_TRIAL_TYPES = new Set(['code', 'multiple_choice', 'fix_bug', 'boss_battle']);
+const VALID_BOSS_MODES = new Set(['maze', 'arena', 'maze_spell']);
 const VALID_SIMPLE_CONSTRUCTS = new Set([
   'if', 'elif', 'else', 'for', 'while', 'while_true', 'break', 'continue',
   'def', 'return', 'class', 'try', 'except', 'with', 'list_comp', 'gen_exp', 'lambda',
@@ -205,6 +206,72 @@ function main() {
             typeof trial.correctChoiceId === 'string' && choiceIds.has(trial.correctChoiceId),
             `Multiple-choice trial "${trial.id}" correctChoiceId "${trial.correctChoiceId}" not in choices`
           );
+        } else if (trialType === 'boss_battle') {
+          const bb = isPlainObject(trial.bossBattle) ? trial.bossBattle : null;
+          check(bb !== null, `Boss battle trial "${trial.id}" missing bossBattle object`);
+          if (bb) {
+            check(isPlainObject(bb.boss) && typeof bb.boss.name === 'string' && bb.boss.name.length > 0, `Boss battle "${trial.id}" missing bossBattle.boss.name`);
+            check(isPlainObject(bb.boss) && typeof bb.boss.spriteKey === 'string' && bb.boss.spriteKey.length > 0, `Boss battle "${trial.id}" missing bossBattle.boss.spriteKey`);
+            check(isPlainObject(bb.skillRecap) && Array.isArray(bb.skillRecap.items) && bb.skillRecap.items.length > 0, `Boss battle "${trial.id}" missing skillRecap.items`);
+            check(Array.isArray(bb.apiDocs) && bb.apiDocs.length > 0, `Boss battle "${trial.id}" missing apiDocs`);
+            const phases = Array.isArray(bb.phases) ? bb.phases : null;
+            check(phases !== null && phases.length > 0, `Boss battle "${trial.id}" must have at least one phase`);
+            const seenPhaseIds = new Set();
+            for (const [pIdx, phase] of (phases || []).entries()) {
+              const pLabel = `${trial.id}.phases[${pIdx}]`;
+              if (!isPlainObject(phase)) {
+                errors.push(`Boss battle ${pLabel} must be an object`);
+                continue;
+              }
+              check(typeof phase.id === 'string' && phase.id.length > 0, `Boss battle ${pLabel} missing id`);
+              check(!seenPhaseIds.has(phase.id), `Boss battle ${trial.id} duplicate phase id "${phase.id}"`);
+              seenPhaseIds.add(phase.id);
+              check(VALID_BOSS_MODES.has(phase.mode), `Boss battle ${pLabel} invalid mode "${phase.mode}"`);
+              check(typeof phase.title === 'string' && phase.title.length > 0, `Boss battle ${pLabel} missing title`);
+              check(typeof phase.objective === 'string' && phase.objective.length > 0, `Boss battle ${pLabel} missing objective`);
+              check(isPlainObject(phase.starterCode), `Boss battle ${pLabel} missing starterCode`);
+              if (isPlainObject(phase.starterCode)) {
+                for (const tier of ['explorer', 'standard', 'challenge']) {
+                  check(typeof phase.starterCode[tier] === 'string', `Boss battle ${pLabel} starterCode.${tier} must be a string`);
+                }
+              }
+              check(typeof phase.referenceSolution === 'string' && phase.referenceSolution.trim().length > 0, `Boss battle ${pLabel} missing referenceSolution`);
+              check(typeof phase.testCode === 'string' && phase.testCode.trim().length > 0, `Boss battle ${pLabel} missing testCode`);
+              check(
+                isPlainObject(phase.hints) &&
+                  typeof phase.hints.tier1_nudge === 'string' &&
+                  typeof phase.hints.tier2_pattern === 'string' &&
+                  typeof phase.hints.tier3_walkthrough === 'string',
+                `Boss battle ${pLabel} missing 3-tier hints`
+              );
+              const arena = isPlainObject(phase.arena) ? phase.arena : null;
+              check(arena !== null, `Boss battle ${pLabel} missing arena`);
+              if (arena) {
+                check(Number.isInteger(arena.width) && arena.width >= 3, `Boss battle ${pLabel} invalid arena.width`);
+                check(Number.isInteger(arena.height) && arena.height >= 3, `Boss battle ${pLabel} invalid arena.height`);
+                check(Array.isArray(arena.tiles) && arena.tiles.length === arena.height, `Boss battle ${pLabel} arena.tiles row count mismatch`);
+                if (Array.isArray(arena.tiles)) {
+                  for (let r = 0; r < arena.tiles.length; r += 1) {
+                    check(typeof arena.tiles[r] === 'string' && arena.tiles[r].length === arena.width, `Boss battle ${pLabel} arena.tiles[${r}] width mismatch`);
+                  }
+                }
+                check(isPlainObject(arena.heroStart) && Number.isInteger(arena.heroStart.x) && Number.isInteger(arena.heroStart.y), `Boss battle ${pLabel} missing arena.heroStart`);
+                check(isPlainObject(arena.bossPos) && Number.isInteger(arena.bossPos.x) && Number.isInteger(arena.bossPos.y), `Boss battle ${pLabel} missing arena.bossPos`);
+              }
+              if (phase.requiredConstructs !== undefined) {
+                check(Array.isArray(phase.requiredConstructs), `Boss battle ${pLabel} requiredConstructs must be an array`);
+                for (const tok of phase.requiredConstructs || []) {
+                  check(isValidConstructToken(tok), `Boss battle ${pLabel} has invalid requiredConstructs token "${tok}"`);
+                }
+              }
+              if (phase.variants !== undefined) {
+                check(Array.isArray(phase.variants), `Boss battle ${pLabel} variants must be an array`);
+                (phase.variants || []).forEach((v, vIdx) => {
+                  check(isPlainObject(v), `Boss battle ${pLabel} variants[${vIdx}] must be an object`);
+                });
+              }
+            }
+          }
         } else if (VALID_TRIAL_TYPES.has(trialType)) {
           check(isPlainObject(trial.starterCode), `Trial "${trial.id}" missing starterCode object`);
           if (isPlainObject(trial.starterCode)) {
@@ -264,6 +331,7 @@ function main() {
           testCode: typeof trial.testCode === 'string' ? trial.testCode : '',
           requiredConstructs: Array.isArray(trial.requiredConstructs) ? trial.requiredConstructs : [],
           variants: Array.isArray(trial.variants) ? trial.variants : [],
+          bossBattle: trialType === 'boss_battle' && isPlainObject(trial.bossBattle) ? trial.bossBattle : null,
         });
       }
     }
@@ -518,8 +586,243 @@ def run_trial_code(code, test_code, required, variants):
             exec(compile(v["testCode"], f"<variant_{idx}>", "exec"), v_ns)
     return True, None, ns
 
+def build_arena_env(arena_cfg, extra_env=None):
+    tiles = list(arena_cfg.get("tiles") or [])
+    height = len(tiles)
+    width = len(tiles[0]) if height > 0 else 0
+    hero_start = arena_cfg.get("heroStart") or {"x": 0, "y": 0}
+    boss_pos = arena_cfg.get("bossPos") or {"x": width - 1, "y": 0}
+    cast_pad = arena_cfg.get("castPad")
+    switches_list = list(arena_cfg.get("switches") or [])
+    hazards_list = list(arena_cfg.get("hazards") or [])
+    shield_val = arena_cfg.get("shield")
+    rune_val = arena_cfg.get("rune")
+
+    switch_by_pos = {(int(s["x"]), int(s["y"])): s.get("id", f"sw_{i}") for i, s in enumerate(switches_list)}
+    hazard_by_pos = {(int(h["x"]), int(h["y"])): h.get("kind", "hazard") for h in hazards_list}
+    dirs = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
+
+    state = {
+        "x": int(hero_start.get("x", 0)),
+        "y": int(hero_start.get("y", 0)),
+        "switches": [],
+        "spells": [],
+        "spellsOnPad": [],
+        "bumps": 0,
+        "hazardsHit": 0,
+        "steps": 0,
+        "actions": [],
+    }
+    MAX_STEPS = 120
+
+    def tile_at(x, y):
+        if y < 0 or y >= height or x < 0 or x >= width:
+            return "#"
+        return tiles[y][x]
+
+    def is_hazard_pos(x, y):
+        return tile_at(x, y) == "H" or (x, y) in hazard_by_pos
+
+    def is_blocked_pos(x, y):
+        t = tile_at(x, y)
+        if t in ("#", "B", "D"):
+            return True
+        if x == int(boss_pos.get("x", -1)) and y == int(boss_pos.get("y", -1)):
+            return True
+        return False
+
+    def bump_step():
+        state["steps"] += 1
+        if state["steps"] > MAX_STEPS:
+            raise RuntimeError("Too many arena actions! Check your loop so your hero does not move forever.")
+
+    def do_move(d):
+        bump_step()
+        dx, dy = dirs[d]
+        hx, hy = state["x"], state["y"]
+        nx, ny = hx + dx, hy + dy
+        if is_blocked_pos(nx, ny):
+            state["bumps"] += 1
+            state["actions"].append({"type": "bump", "dir": d, "x": hx, "y": hy, "tx": nx, "ty": ny})
+            return False
+        if is_hazard_pos(nx, ny):
+            state["hazardsHit"] += 1
+            state["actions"].append({"type": "hazard", "dir": d, "x": hx, "y": hy, "tx": nx, "ty": ny, "kind": hazard_by_pos.get((nx, ny), "hazard")})
+            return False
+        state["x"], state["y"] = nx, ny
+        state["actions"].append({"type": "move", "dir": d, "from": [hx, hy], "to": [nx, ny]})
+        return True
+
+    def parse_dir(direction):
+        if not isinstance(direction, str):
+            raise TypeError('Direction must be text like "up", "down", "left", or "right"')
+        key = direction.strip().lower()
+        if key not in dirs:
+            raise ValueError(f'Unknown direction "{direction}". Use "up", "down", "left", or "right".')
+        return key
+
+    def can_move(direction):
+        key = parse_dir(direction)
+        dx, dy = dirs[key]
+        return not is_blocked_pos(state["x"] + dx, state["y"] + dy)
+
+    def is_hazard(direction):
+        key = parse_dir(direction)
+        dx, dy = dirs[key]
+        return is_hazard_pos(state["x"] + dx, state["y"] + dy)
+
+    def interact():
+        bump_step()
+        pos = (state["x"], state["y"])
+        hit = False
+        sw_id = None
+        if pos in switch_by_pos:
+            sw_id = switch_by_pos[pos]
+            hit = True
+        elif tile_at(pos[0], pos[1]) == "S":
+            sw_id = f"sw_{pos[0]}_{pos[1]}"
+            hit = True
+        if hit and sw_id not in state["switches"]:
+            state["switches"].append(sw_id)
+        state["actions"].append({"type": "interact", "x": pos[0], "y": pos[1], "hit": hit, "switchId": sw_id})
+        return hit
+
+    def cast_spell(value):
+        bump_step()
+        on_pad = True
+        if isinstance(cast_pad, dict):
+            on_pad = (state["x"] == int(cast_pad.get("x", -1)) and state["y"] == int(cast_pad.get("y", -1)))
+        state["spells"].append(value)
+        if on_pad:
+            state["spellsOnPad"].append(value)
+        state["actions"].append({"type": "spell", "x": state["x"], "y": state["y"], "value": value, "onPad": on_pad})
+        return value
+
+    def read_boss_shield():
+        return shield_val
+
+    def scan_rune():
+        return rune_val
+
+    ns = {
+        "say": print,
+        "shout": shout_fn,
+        "move_up": lambda: do_move("up"),
+        "move_down": lambda: do_move("down"),
+        "move_left": lambda: do_move("left"),
+        "move_right": lambda: do_move("right"),
+        "interact": interact,
+        "cast_spell": cast_spell,
+        "can_move": can_move,
+        "is_hazard": is_hazard,
+        "read_boss_shield": read_boss_shield,
+        "scan_rune": scan_rune,
+    }
+    if isinstance(arena_cfg.get("envVars"), dict):
+        ns.update(copy.deepcopy(arena_cfg["envVars"]))
+    if isinstance(extra_env, dict):
+        ns.update(copy.deepcopy(extra_env))
+
+    def finalize_arena():
+        on_pad = True
+        if isinstance(cast_pad, dict):
+            on_pad = (state["x"] == int(cast_pad.get("x", -1)) and state["y"] == int(cast_pad.get("y", -1)))
+        return {
+            "hero": {"x": state["x"], "y": state["y"]},
+            "switches": list(state["switches"]),
+            "allSwitches": len(switches_list),
+            "spells": list(state["spells"]),
+            "spellsOnPad": list(state["spellsOnPad"]),
+            "bumps": state["bumps"],
+            "hazardsHit": state["hazardsHit"],
+            "steps": state["steps"],
+            "onCastPad": on_pad,
+            "actions": list(state["actions"]),
+        }
+
+    return ns, finalize_arena
+
+def run_boss_phase(code, phase):
+    required = phase.get("requiredConstructs") or []
+    missing = check_constructs(code, required)
+    if missing:
+        return False, f"Missing required constructs: {missing}"
+    arena_cfg = copy.deepcopy(phase.get("arena") or {})
+    ns, finalize = build_arena_env(arena_cfg)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        exec(compile(code, "<student>", "exec"), ns)
+    ns["OUTPUT"] = buf.getvalue()
+    arena_out = finalize()
+    ns["ARENA"] = arena_out
+    ns["ACTIONS"] = arena_out["actions"]
+    exec(compile(phase.get("testCode") or "", "<test>", "exec"), ns)
+
+    for idx, v in enumerate(phase.get("variants") or []):
+        overrides = v.get("overrides") or {}
+        v_arena = copy.deepcopy(arena_cfg)
+        if isinstance(v.get("arena"), dict):
+            v_arena.update(copy.deepcopy(v["arena"]))
+        v_ns, v_finalize = build_arena_env(v_arena, v.get("envVars"))
+        v_ns.update(copy.deepcopy(overrides))
+        v_buf = io.StringIO()
+        compiled = rewrite_overrides(code, overrides) if overrides else compile(code, f"<variant_{idx}>", "exec")
+        with contextlib.redirect_stdout(v_buf):
+            exec(compiled, v_ns)
+        v_out = v_buf.getvalue().strip()
+        v_ns["OUTPUT"] = v_buf.getvalue()
+        v_arena_out = v_finalize()
+        v_ns["ARENA"] = v_arena_out
+        v_ns["ACTIONS"] = v_arena_out["actions"]
+        if "expectOutput" in v and v["expectOutput"] is not None:
+            if v_out != str(v["expectOutput"]).strip():
+                return False, f"Variant[{idx}] output mismatch: expected {v['expectOutput']!r}, got {v_out!r}"
+        if "expectVars" in v and v["expectVars"]:
+            for k, expected_val in v["expectVars"].items():
+                if k not in v_ns or not values_match(v_ns[k], expected_val):
+                    return False, f"Variant[{idx}] var {k!r} mismatch: expected {expected_val!r}, got {v_ns.get(k)!r}"
+        v_test = v.get("testCode") or phase.get("testCode") or ""
+        if v_test.strip():
+            exec(compile(v_test, f"<variant_{idx}_test>", "exec"), v_ns)
+    return True, None
+
 for t in trials:
     tid = f"{t['eraId']}/{t['id']}"
+    if t["trialType"] == "boss_battle" and t.get("bossBattle"):
+        phases = t["bossBattle"].get("phases") or []
+        all_phase_feats = set()
+        for p_idx, phase in enumerate(phases):
+            pid = f"{tid}[{phase.get('id', p_idx)}]"
+            p_code = phase.get("referenceSolution") or ""
+            all_phase_feats |= extract_features(p_code)
+            coding += 1
+            try:
+                ast.parse(p_code)
+            except SyntaxError as e:
+                errs.append(f"Boss phase {pid} referenceSolution SyntaxError: {e}")
+                continue
+            try:
+                ok, msg = run_boss_phase(p_code, phase)
+                if ok:
+                    passed += 1
+                else:
+                    errs.append(f"Boss phase {pid} referenceSolution failed: {msg}")
+            except Exception as e:
+                errs.append(f"Boss phase {pid} referenceSolution failed: {type(e).__name__}: {e}")
+            starter_std = (phase.get("starterCode") or {}).get("standard", "")
+            if starter_std.strip():
+                try:
+                    s_ok, _ = run_boss_phase(starter_std, phase)
+                    if s_ok:
+                        errs.append(f"Boss phase {pid}: starterCode.standard already passes without player edits!")
+                except Exception:
+                    pass
+        if t["isBoss"] or t["isBonus"]:
+            new_feats = sorted(all_phase_feats - seen_features)
+            if new_feats:
+                errs.append(f"Trial {tid}: debuts features in boss trial: {', '.join(new_feats)}")
+        continue
+
     code = t["referenceSolution"]
     code_for_feats = code or t["codeSnippet"]
     feats = extract_features(code_for_feats)

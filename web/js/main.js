@@ -32,7 +32,7 @@ import { pyRunner } from './pyRunner.js?v=20261127j';
 import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261127i';
 import { SpriteManager } from './sprites.js?v=20261128b';
 import { WorldEngine } from './world.js?v=20261128b';
-import { ModalManager, attachCodeEditorKeys, attachCodeGutter } from './modals.js?v=20261127x';
+import { ModalManager, attachCodeEditorKeys, attachCodeGutter } from './modals.js?v=20261130a';
 import { playCutscene, isCutsceneActive, STORY_CUTSCENES } from './cutscene.js?v=20261128b';
 import { AppRouter } from './router.js?v=20261127l';
 import {

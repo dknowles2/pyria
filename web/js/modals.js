@@ -2,7 +2,8 @@
 
 import { audio } from './audio.js?v=20261127i';
 import { music } from './music.js?v=20261127j';
-import { pyRunner } from './pyRunner.js?v=20261127j';
+import { pyRunner } from './pyRunner.js?v=20261130a';
+import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261130a';
 import {
   attachAutocomplete,
   buildTrialSuggestions,
@@ -713,6 +714,8 @@ export class ModalManager {
         trialOpenedAt = Date.now();
         if (trial.trialType === 'multiple_choice') {
           renderMultipleChoiceView(true);
+        } else if (trial.trialType === 'boss_battle' && trial.bossBattle) {
+          renderBossBattleRecapView(true, false);
         } else if (hasIntroChoice) {
           renderIntroChoiceView(true);
         } else {
@@ -1510,10 +1513,588 @@ export class ModalManager {
       });
     };
 
+    // ==================== BOSS BATTLE MODAL VIEWS ====================
+    const bossCfg = trial.trialType === 'boss_battle' && trial.bossBattle ? trial.bossBattle : null;
+    const bossPhases = Array.isArray(bossCfg?.phases) ? bossCfg.phases : [];
+    const bossSession = {
+      activePhaseIdx: 0,
+      clearedPhases: new Set(),
+      phaseDrafts: new Map(),
+      phaseHintsUsed: new Map(),
+      phaseFailedAttempts: new Map(),
+      speed: 1,
+    };
+
+    const getDragonKeyForRealm = () => {
+      const raw = String(realm?.dragon?.id || 'spark');
+      return raw.replace(/^dragon-/, '');
+    };
+
+    const getArenaThemeForRealm = () => {
+      const id = String(realm?.id || '');
+      if (id.includes('meadow')) return 'meadow';
+      if (id.includes('ruins')) return 'ruins';
+      if (id.includes('cavern')) return 'cavern';
+      if (id.includes('hollow')) return 'hollow';
+      if (id.includes('woods')) return 'woods';
+      if (id.includes('crypt')) return 'crypt';
+      if (id.includes('keep')) return 'keep';
+      if (id.includes('citadel')) return 'citadel';
+      return 'meadow';
+    };
+
+    const renderBossBattleRecapView = (isPractice, returnToBattle = false) => {
+      if (!bossCfg) return;
+      const boss = bossCfg.boss;
+      const recap = bossCfg.skillRecap || { title: 'Skills for This Battle', items: [] };
+      const dragonName = realm?.dragon?.name || 'the Dragon';
+
+      this.open(
+        `
+        <div class="modal-header boss-modal-header">
+          <div>
+            <h2>⚔️ ${escapeHtml(boss.name)}: ${escapeHtml(boss.title)}</h2>
+            <div class="modal-badges">
+              <span class="pill pill-violet">⚔️ Boss Battle (${bossPhases.length} Phases)</span>
+              <span class="pill pill-blue">${escapeHtml(realm.name)}</span>
+              <span class="pill pill-gold">Element: ${escapeHtml(boss.element)}</span>
+              ${
+                isPractice
+                  ? '<span class="pill pill-green">✓ Practice Replay</span>'
+                  : `<span class="pill pill-gold">+${trial.shardReward} Byte Shards</span>`
+              }
+            </div>
+          </div>
+          <button class="btn btn-sm btn-ghost" data-close>✕</button>
+        </div>
+
+        <div class="boss-intro-banner">
+          <canvas id="boss-recap-portrait" width="72" height="72" class="pixel-canvas boss-recap-canvas"></canvas>
+          <div class="boss-intro-copy">
+            <div class="boss-intro-name">${escapeHtml(boss.name)} guards ${escapeHtml(dragonName)}!</div>
+            <p class="boss-intro-quote">"${escapeHtml(boss.introLine)}"</p>
+          </div>
+        </div>
+
+        <section class="boss-recap-section">
+          <h3 class="boss-recap-title">📖 ${escapeHtml(recap.title)}</h3>
+          <div class="boss-recap-grid">
+            ${(recap.items || [])
+              .map(
+                (item) => `
+              <div class="boss-recap-card">
+                <div class="boss-recap-skill">${escapeHtml(item.skill)}</div>
+                <pre class="boss-recap-example"><code>${escapeHtml(item.example)}</code></pre>
+                <div class="boss-recap-tip">${renderSafeMarkdown(item.tip)}</div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close>Not Yet</button>
+          <button id="btn-boss-start" class="btn btn-gold btn-lg">
+            ${returnToBattle ? '⚔️ Back to Battle!' : '⚔️ Start Boss Battle!'}
+          </button>
+        </div>
+        `,
+        'modal-wide modal-boss',
+        { allowBackdropClose: false }
+      );
+
+      const portraitCanvas = this.content.querySelector('#boss-recap-portrait');
+      let recapRaf = null;
+      const animPortrait = (now) => {
+        drawBossPortrait(portraitCanvas, boss, this.sprites, now, 'idle');
+        recapRaf = requestAnimationFrame(animPortrait);
+      };
+      recapRaf = requestAnimationFrame(animPortrait);
+      this.addCleanup(() => {
+        if (recapRaf) cancelAnimationFrame(recapRaf);
+      });
+
+      this.content.querySelector('#btn-boss-start')?.addEventListener('click', () => {
+        if (!returnToBattle) {
+          audio.playBossIntro();
+        } else {
+          audio.playClick();
+        }
+        renderBossBattleView(isPractice);
+      });
+      this.content.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => this.close());
+      });
+    };
+
+    const renderBossBattleView = (isPractice) => {
+      if (!bossCfg || bossPhases.length === 0) return;
+      const boss = bossCfg.boss;
+      const phaseIdx = Math.max(0, Math.min(bossSession.activePhaseIdx, bossPhases.length - 1));
+      const phase = bossPhases[phaseIdx];
+      const totalPhases = bossPhases.length;
+      const isFinalPhase = phaseIdx === totalPhases - 1;
+      const phaseCleared = bossSession.clearedPhases.has(phase.id);
+      const dragonName = realm?.dragon?.name || 'Dragon';
+
+      const hpPipsHtml = bossPhases
+        .map((p, idx) => {
+          const broken = bossSession.clearedPhases.has(p.id);
+          const active = idx === phaseIdx && !broken;
+          return `<span class="boss-hp-pip${broken ? ' broken' : ''}${active ? ' active' : ''}" title="Phase ${idx + 1}: ${escapeHtml(p.title)}"></span>`;
+        })
+        .join('');
+
+      const apiDocs = Array.isArray(bossCfg.apiDocs) ? bossCfg.apiDocs : [];
+      const phaseHintsUsed = bossSession.phaseHintsUsed.get(phase.id) || 0;
+      const phaseFailed = bossSession.phaseFailedAttempts.get(phase.id) || 0;
+
+      const getStarterForPhase = (mode) => {
+        if (mode === 'challenge') return phase.starterCode?.challenge || '';
+        if (mode === 'explorer') return phase.starterCode?.explorer || phase.starterCode?.standard || '';
+        return phase.starterCode?.standard || '';
+      };
+
+      const initialCode = bossSession.phaseDrafts.has(phase.id)
+        ? bossSession.phaseDrafts.get(phase.id)
+        : getStarterForPhase(currentMode);
+
+      const useTrainingSpells = (realm?.number || 1) <= 3;
+      const quickKeys = getQuickKeysForContext({ useTrainingSpells });
+
+      this.open(
+        `
+        <div class="modal-header boss-modal-header">
+          <div class="boss-header-main">
+            <h2>⚔️ ${escapeHtml(boss.name)}</h2>
+            <div class="modal-badges">
+              <span class="pill pill-violet">Phase ${phaseIdx + 1} of ${totalPhases}</span>
+              <span class="boss-hp-bar" aria-label="Boss Shield Pips">${hpPipsHtml}</span>
+              <span class="pill pill-blue">${escapeHtml(phase.title)}</span>
+            </div>
+          </div>
+          <div class="boss-header-actions">
+            <button id="btn-boss-recap" type="button" class="btn btn-sm btn-ghost">📖 Skill Recap</button>
+            <button class="btn btn-sm btn-ghost" data-close>✕</button>
+          </div>
+        </div>
+
+        <div class="boss-battle-grid">
+          <div class="boss-col-left">
+            <div class="boss-arena-stage">
+              <canvas id="boss-arena-canvas" class="pixel-canvas boss-arena-canvas"></canvas>
+            </div>
+            <div class="boss-playback-strip">
+              <div class="boss-playback-btns">
+                <button id="btn-boss-replay" type="button" class="btn btn-xs btn-ghost" disabled>▶ Replay</button>
+                <button id="btn-boss-speed" type="button" class="btn btn-xs btn-ghost">${bossSession.speed}×</button>
+              </div>
+              <div id="boss-step-readout" class="boss-step-readout">Ready to run your Python spell!</div>
+            </div>
+
+            <div id="boss-dialogue-box" class="boss-dialogue-box state-taunt">
+              <canvas id="boss-speaker-canvas" width="48" height="48" class="pixel-canvas boss-speaker-canvas"></canvas>
+              <div class="boss-dialogue-copy">
+                <div id="boss-speaker-name" class="boss-speaker-name">${escapeHtml(boss.name)}</div>
+                <p id="boss-dialogue-text" class="boss-dialogue-text">"${escapeHtml(phase.taunt)}"</p>
+                <div class="boss-pip-tip"><strong>🐉 Pip:</strong> ${renderSafeMarkdown(phase.pipTip)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="boss-col-right">
+            <div class="boss-objective-box">
+              <span class="trial-goal-label">✓ Phase ${phaseIdx + 1} Goal:</span>
+              <span class="boss-objective-text">${renderSafeMarkdown(phase.objective)}</span>
+            </div>
+
+            <div class="boss-api-chips" aria-label="Arena Commands">
+              ${apiDocs
+                .map(
+                  (doc, idx) => `
+                <button type="button" class="boss-api-chip" data-api-idx="${idx}" title="${escapeHtml(doc.desc)}">
+                  <code>${escapeHtml(doc.fn)}</code>
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div class="mode-bar">
+              <span class="muted-text">Starter Mode:</span>
+              <div class="mode-pills">
+                ${['explorer', 'standard', 'challenge']
+                  .map(
+                    (m) => `
+                  <button type="button" class="mode-pill${m === currentMode ? ' active' : ''}" data-boss-mode="${m}">
+                    ${m === 'explorer' ? '🌱 Explorer' : m === 'standard' ? '⚔️ Standard' : '🔥 Challenge'}
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            ${renderQuickKeysHtml('boss-quick-keys', quickKeys)}
+
+            <div class="code-editor-shell boss-editor-shell">
+              <div id="boss-code-gutter" class="code-gutter" aria-hidden="true"></div>
+              <div class="code-editor-stage">
+                <div id="boss-code-highlights" class="code-highlights" aria-hidden="true"></div>
+                <textarea id="boss-code" class="code-editor boss-code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">${escapeHtml(initialCode)}</textarea>
+              </div>
+            </div>
+
+            <div class="editor-actions boss-editor-actions">
+              <button id="btn-boss-run" type="button" class="btn btn-gold">⚡ Cast Spell / Run Code</button>
+              <button id="btn-boss-hint" type="button" class="btn btn-ghost">💡 Ask Pip (${Math.min(phaseHintsUsed + 1, 3)}/3)</button>
+              <button id="btn-boss-reset" type="button" class="btn btn-ghost">↺ Reset</button>
+              <button id="btn-boss-next" type="button" class="btn btn-primary${phaseCleared ? '' : ' hidden'}">
+                ${isFinalPhase ? `🐉 Free ${escapeHtml(dragonName)}!` : '➡ Next Phase!'}
+              </button>
+            </div>
+
+            <div id="boss-hint-area" class="boss-hint-area hidden"></div>
+
+            <div id="boss-output-strip" class="boss-output-strip">
+              <div id="boss-variant-pills" class="boss-variant-pills hidden"></div>
+              <div id="boss-console-msg" class="boss-console-msg">Write your Python spell above and press <strong>⚡ Cast Spell / Run Code</strong>!</div>
+            </div>
+          </div>
+        </div>
+        `,
+        'modal-wide modal-boss',
+        { allowBackdropClose: false }
+      );
+
+      const arenaCanvas = this.content.querySelector('#boss-arena-canvas');
+      const speakerCanvas = this.content.querySelector('#boss-speaker-canvas');
+      const dialogueBox = this.content.querySelector('#boss-dialogue-box');
+      const speakerNameEl = this.content.querySelector('#boss-speaker-name');
+      const dialogueTextEl = this.content.querySelector('#boss-dialogue-text');
+      const stepReadoutEl = this.content.querySelector('#boss-step-readout');
+      const replayBtn = this.content.querySelector('#btn-boss-replay');
+      const speedBtn = this.content.querySelector('#btn-boss-speed');
+      const codeEl = this.content.querySelector('#boss-code');
+      const gutterEl = this.content.querySelector('#boss-code-gutter');
+      const hlEl = this.content.querySelector('#boss-code-highlights');
+      const runBtn = this.content.querySelector('#btn-boss-run');
+      const hintBtn = this.content.querySelector('#btn-boss-hint');
+      const resetBtn = this.content.querySelector('#btn-boss-reset');
+      const nextBtn = this.content.querySelector('#btn-boss-next');
+      const hintArea = this.content.querySelector('#boss-hint-area');
+      const variantPillsEl = this.content.querySelector('#boss-variant-pills');
+      const consoleMsgEl = this.content.querySelector('#boss-console-msg');
+
+      const renderer = new BossArenaRenderer(arenaCanvas, {
+        sprites: this.sprites,
+        appearance: save?.appearance || {},
+        boss,
+        dragonKey: getDragonKeyForRealm(),
+        phase,
+        phaseIndex: phaseIdx,
+        theme: getArenaThemeForRealm(),
+      });
+      renderer.setSpeed(bossSession.speed);
+
+      let speakerState = 'taunt';
+      let speakerRaf = null;
+      const animSpeaker = (now) => {
+        drawBossPortrait(speakerCanvas, boss, this.sprites, now, speakerState === 'taunt' ? 'taunt' : 'idle');
+        speakerRaf = requestAnimationFrame(animSpeaker);
+      };
+      speakerRaf = requestAnimationFrame(animSpeaker);
+
+      this.addCleanup(() => {
+        renderer.destroy();
+        if (speakerRaf) cancelAnimationFrame(speakerRaf);
+      });
+
+      const gutter = attachCodeGutter(codeEl, gutterEl, hlEl);
+      wireQuickKeysBar(this.content.querySelector('#boss-quick-keys'), codeEl, quickKeys);
+
+      // Autocomplete with arena commands
+      const baseSuggestions = buildTrialSuggestions({ trial, realm, era });
+      const arenaSuggestions = apiDocs.map((doc) => ({
+        label: doc.fn,
+        insert: doc.insert || doc.fn,
+        kind: 'fn',
+        detail: doc.desc,
+      }));
+      const detachAc = attachAutocomplete(codeEl, [...arenaSuggestions, ...baseSuggestions]);
+      this.addCleanup(detachAc);
+
+      codeEl.addEventListener('input', () => {
+        bossSession.phaseDrafts.set(phase.id, codeEl.value);
+      });
+
+      // Clickable apiDocs chips
+      this.content.querySelectorAll('.boss-api-chip').forEach((btn) => {
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const doc = apiDocs[Number(btn.dataset.apiIdx)];
+          if (!doc) return;
+          audio.playClick();
+          const insertText = doc.insert || doc.fn;
+          codeEl.focus();
+          const start = codeEl.selectionStart ?? codeEl.value.length;
+          const end = codeEl.selectionEnd ?? start;
+          const val = codeEl.value;
+          const needsNewline = start > 0 && val[start - 1] !== '\n' && val[start - 1] !== ' ' && val[start - 1] !== '(';
+          const toInsert = (needsNewline ? '\n' : '') + insertText;
+          codeEl.value = val.slice(0, start) + toInsert + val.slice(end);
+          let cursorPos = start + toInsert.length;
+          const emptyQuoteIdx = toInsert.indexOf('""');
+          if (emptyQuoteIdx !== -1) {
+            cursorPos = start + emptyQuoteIdx + 1;
+          }
+          codeEl.selectionStart = codeEl.selectionEnd = cursorPos;
+          codeEl.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      });
+
+      // Mode switcher
+      this.content.querySelectorAll('[data-boss-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          audio.playClick();
+          currentMode = btn.dataset.bossMode;
+          const nextStarter = getStarterForPhase(currentMode);
+          codeEl.value = nextStarter;
+          bossSession.phaseDrafts.set(phase.id, nextStarter);
+          codeEl.dispatchEvent(new Event('input', { bubbles: true }));
+          this.content.querySelectorAll('[data-boss-mode]').forEach((b) => {
+            b.classList.toggle('active', b.dataset.bossMode === currentMode);
+          });
+        });
+      });
+
+      // Speed toggle
+      speedBtn.addEventListener('click', () => {
+        audio.playClick();
+        bossSession.speed = bossSession.speed === 1 ? 2 : 1;
+        speedBtn.textContent = `${bossSession.speed}×`;
+        renderer.setSpeed(bossSession.speed);
+      });
+
+      const formatActionStep = (act) => {
+        if (!act) return '';
+        if (act.type === 'move') return `move_${act.dir}()`;
+        if (act.type === 'bump') return `move_${act.dir}() -> BONK!`;
+        if (act.type === 'hazard') return `move_${act.dir}() -> OUCH!`;
+        if (act.type === 'interact') return act.hit ? 'interact() -> Switch ON!' : 'interact()';
+        if (act.type === 'spell') return `cast_spell(${JSON.stringify(act.value)})`;
+        return act.type;
+      };
+
+      let isRunning = false;
+
+      replayBtn.addEventListener('click', async () => {
+        if (isRunning) return;
+        isRunning = true;
+        replayBtn.disabled = true;
+        runBtn.disabled = true;
+        await renderer.replay({
+          onStep: (idx, total, act) => {
+            stepReadoutEl.textContent = `Step ${idx}/${total}: ${formatActionStep(act)}`;
+          },
+          onDone: () => {
+            isRunning = false;
+            replayBtn.disabled = false;
+            runBtn.disabled = false;
+          },
+        });
+      });
+
+      // Progressive 3-tier hints per phase
+      const renderPhaseHints = () => {
+        const used = bossSession.phaseHintsUsed.get(phase.id) || 0;
+        if (used <= 0) {
+          hintArea.classList.add('hidden');
+          return;
+        }
+        const tiers = [
+          { label: 'Hint 1: Clue', text: phase.hints?.tier1_nudge },
+          { label: 'Hint 2: Pattern', text: phase.hints?.tier2_pattern },
+          { label: 'Hint 3: Walkthrough', text: phase.hints?.tier3_walkthrough },
+        ];
+        const cards = [];
+        for (let i = 0; i < Math.min(used, 3); i += 1) {
+          if (tiers[i].text) {
+            cards.push(
+              `<div class="hint-box"><div class="hint-box-title">💡 ${tiers[i].label}</div><div>${renderSafeMarkdown(tiers[i].text)}</div></div>`
+            );
+          }
+        }
+        if (used >= 3 && currentMode !== 'challenge' && phase.referenceSolution) {
+          cards.push(
+            `<div class="hint-box"><div class="hint-box-title">✨ Pip's Worked Example</div><pre class="boss-recap-example"><code>${escapeHtml(phase.referenceSolution)}</code></pre></div>`
+          );
+        }
+        hintArea.innerHTML = cards.join('');
+        hintArea.classList.remove('hidden');
+        hintBtn.textContent = used >= 3 ? '💡 All Hints Shown' : `💡 Ask Pip (${used + 1}/3)`;
+      };
+      renderPhaseHints();
+
+      hintBtn.addEventListener('click', () => {
+        audio.playClick();
+        const used = bossSession.phaseHintsUsed.get(phase.id) || 0;
+        const failed = bossSession.phaseFailedAttempts.get(phase.id) || 0;
+        if (used >= 3) {
+          renderPhaseHints();
+          return;
+        }
+        if (used === 1 && failed < 1) {
+          consoleMsgEl.innerHTML = '<strong>🐉 Pip:</strong> Try running your code at least once before unlocking Hint 2!';
+          return;
+        }
+        bossSession.phaseHintsUsed.set(phase.id, used + 1);
+        hintsUsed += 1;
+        renderPhaseHints();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        audio.playClick();
+        const starter = getStarterForPhase(currentMode);
+        codeEl.value = starter;
+        bossSession.phaseDrafts.set(phase.id, starter);
+        codeEl.dispatchEvent(new Event('input', { bubbles: true }));
+        gutter.setMarks(new Map());
+        renderer.reset();
+        stepReadoutEl.textContent = 'Arena reset! Ready for your next spell.';
+      });
+
+      const runBossSpell = async () => {
+        if (isRunning) return;
+        isRunning = true;
+        runBtn.disabled = true;
+        replayBtn.disabled = true;
+        gutter.setMarks(new Map());
+        stepReadoutEl.textContent = 'Running Python spell...';
+        variantPillsEl.classList.add('hidden');
+        variantPillsEl.innerHTML = '';
+
+        const studentCode = codeEl.value;
+        const result = await pyRunner.runBossPhase(studentCode, phase, Boolean(diff.showRawTracebacks));
+
+        if (onAttempt) {
+          onAttempt({
+            trialId: trial.id,
+            passed: Boolean(result.passed && isFinalPhase),
+            hintsUsed,
+            difficultyMode: currentMode,
+            durationMs: computeDurationMs(),
+            errorType: sanitizeAttemptErrorType(result.errorType),
+          });
+        }
+
+        const actions = Array.isArray(result.actions) ? result.actions : [];
+        if (actions.length > 0) {
+          replayBtn.disabled = false;
+        }
+
+        await renderer.playSequence(
+          actions,
+          { passed: Boolean(result.passed), isFinalPhase },
+          {
+            onStep: (idx, total, act) => {
+              stepReadoutEl.textContent = `Step ${idx}/${total}: ${formatActionStep(act)}`;
+            },
+          }
+        );
+
+        // Render variant check pills when present
+        if (Array.isArray(result.variantResults) && result.variantResults.length > 0) {
+          variantPillsEl.innerHTML = result.variantResults
+            .map(
+              (v) =>
+                `<span class="boss-variant-pill ${v.passed ? 'ok' : 'fail'}">${v.passed ? '✓' : '✕'} ${escapeHtml(v.label)}</span>`
+            )
+            .join('');
+          variantPillsEl.classList.remove('hidden');
+        }
+
+        if (result.passed) {
+          bossSession.clearedPhases.add(phase.id);
+          speakerState = 'hit';
+          dialogueBox.className = 'boss-dialogue-box state-hit';
+          speakerNameEl.textContent = boss.name;
+          dialogueTextEl.textContent = `"${isFinalPhase ? boss.defeatLine : phase.hitReaction}"`;
+          stepReadoutEl.textContent = isFinalPhase ? 'Victory! Boss defeated!' : `Phase ${phaseIdx + 1} cleared!`;
+          const outLine = result.stdout && result.stdout.trim() ? `<div class="boss-stdout">Output: ${escapeHtml(result.stdout.trim())}</div>` : '';
+          consoleMsgEl.innerHTML = `<strong class="boss-msg-ok">✓ All arena checks passed!</strong> ${isFinalPhase ? `You defeated ${escapeHtml(boss.name)}!` : 'Press Next Phase to continue!'}${outLine}`;
+
+          // Update HP pips in header immediately
+          this.content.querySelectorAll('.boss-hp-pip').forEach((pipEl, i) => {
+            const p = bossPhases[i];
+            if (p && bossSession.clearedPhases.has(p.id)) {
+              pipEl.classList.add('broken');
+              pipEl.classList.remove('active');
+            }
+          });
+
+          nextBtn.classList.remove('hidden');
+
+          if (isFinalPhase && !isPractice && onSolved) {
+            await onSolved(trial);
+          }
+        } else {
+          bossSession.phaseFailedAttempts.set(phase.id, (bossSession.phaseFailedAttempts.get(phase.id) || 0) + 1);
+          failedAttempts += 1;
+          speakerState = 'taunt';
+          dialogueBox.className = 'boss-dialogue-box state-fail';
+          speakerNameEl.textContent = boss.name;
+          dialogueTextEl.textContent = `"${phase.failTaunt}"`;
+          stepReadoutEl.textContent = result.errorType ? `${result.errorType}` : 'Spell fizzled! Try again.';
+
+          if (result.errorLine) {
+            gutter.setMarks(new Map([[result.errorLine, { kind: 'err', icon: '⚠', badge: result.errorType || 'Error' }]]));
+            gutter.scrollToLine(result.errorLine);
+          }
+          const outLine = result.stdout && result.stdout.trim() ? `<div class="boss-stdout">Output: ${escapeHtml(result.stdout.trim())}</div>` : '';
+          consoleMsgEl.innerHTML = `<strong class="boss-msg-err">🐉 Pip:</strong> ${escapeHtml(result.pipMessage || 'Check your spell and try again!')}${outLine}`;
+        }
+
+        isRunning = false;
+        runBtn.disabled = false;
+        if (actions.length > 0) replayBtn.disabled = false;
+      };
+
+      runBtn.addEventListener('click', runBossSpell);
+      attachCodeEditorKeys(codeEl, runBossSpell);
+
+      nextBtn.addEventListener('click', () => {
+        audio.playClick();
+        if (isFinalPhase) {
+          renderCelebrationView({
+            stdout: '',
+            explanation: `${boss.name} has been defeated! Walk up to ${dragonName}'s vault to free your dragon friend!`,
+            isPractice,
+            solvedInChallenge: currentMode === 'challenge' && !isPractice,
+          });
+        } else {
+          bossSession.activePhaseIdx = phaseIdx + 1;
+          renderBossBattleView(isPractice);
+        }
+      });
+
+      this.content.querySelector('#btn-boss-recap')?.addEventListener('click', () => {
+        audio.playClick();
+        renderBossBattleRecapView(isPractice, true);
+      });
+
+      this.content.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => this.close());
+      });
+    };
+
     if (alreadySolved) {
       renderCompletedSummary();
     } else if (trial.trialType === 'multiple_choice') {
       renderMultipleChoiceView(false);
+    } else if (trial.trialType === 'boss_battle' && trial.bossBattle) {
+      renderBossBattleRecapView(false, false);
     } else if (hasIntroChoice && !hasExistingDraft) {
       renderIntroChoiceView(false);
     } else {

@@ -932,6 +932,356 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
         })
 `;
 
+  const BOSS_BATTLE_HARNESS_PY = `
+import ast
+import copy
+import io
+import json
+import contextlib
+import traceback
+
+def _pyria_build_arena_env(arena_cfg, extra_env=None):
+    tiles = list(arena_cfg.get("tiles") or [])
+    height = len(tiles)
+    width = len(tiles[0]) if height > 0 else 0
+    hero_start = arena_cfg.get("heroStart") or {"x": 0, "y": 0}
+    boss_pos = arena_cfg.get("bossPos") or {"x": width - 1, "y": 0}
+    cast_pad = arena_cfg.get("castPad")
+    switches_list = list(arena_cfg.get("switches") or [])
+    hazards_list = list(arena_cfg.get("hazards") or [])
+    shield_val = arena_cfg.get("shield")
+    rune_val = arena_cfg.get("rune")
+
+    switch_by_pos = {(int(s["x"]), int(s["y"])): s.get("id", f"sw_{i}") for i, s in enumerate(switches_list)}
+    hazard_by_pos = {(int(h["x"]), int(h["y"])): h.get("kind", "hazard") for h in hazards_list}
+    dirs = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
+
+    state = {
+        "x": int(hero_start.get("x", 0)),
+        "y": int(hero_start.get("y", 0)),
+        "switches": [],
+        "spells": [],
+        "spellsOnPad": [],
+        "bumps": 0,
+        "hazardsHit": 0,
+        "steps": 0,
+        "actions": [],
+    }
+    MAX_STEPS = 120
+
+    def tile_at(x, y):
+        if y < 0 or y >= height or x < 0 or x >= width:
+            return "#"
+        return tiles[y][x]
+
+    def is_hazard_pos(x, y):
+        return tile_at(x, y) == "H" or (x, y) in hazard_by_pos
+
+    def is_blocked_pos(x, y):
+        t = tile_at(x, y)
+        if t in ("#", "B", "D"):
+            return True
+        if x == int(boss_pos.get("x", -1)) and y == int(boss_pos.get("y", -1)):
+            return True
+        return False
+
+    def bump_step():
+        state["steps"] += 1
+        if state["steps"] > MAX_STEPS:
+            raise RuntimeError("Too many arena actions! Check your loop so your hero does not keep moving forever.")
+
+    def do_move(d):
+        bump_step()
+        dx, dy = dirs[d]
+        hx, hy = state["x"], state["y"]
+        nx, ny = hx + dx, hy + dy
+        if is_blocked_pos(nx, ny):
+            state["bumps"] += 1
+            state["actions"].append({"type": "bump", "dir": d, "x": hx, "y": hy, "tx": nx, "ty": ny})
+            return False
+        if is_hazard_pos(nx, ny):
+            state["hazardsHit"] += 1
+            state["actions"].append({"type": "hazard", "dir": d, "x": hx, "y": hy, "tx": nx, "ty": ny, "kind": hazard_by_pos.get((nx, ny), "hazard")})
+            return False
+        state["x"], state["y"] = nx, ny
+        state["actions"].append({"type": "move", "dir": d, "from": [hx, hy], "to": [nx, ny]})
+        return True
+
+    def parse_dir(direction):
+        if not isinstance(direction, str):
+            raise TypeError('Direction must be text like "up", "down", "left", or "right"')
+        key = direction.strip().lower()
+        if key not in dirs:
+            raise ValueError(f'Unknown direction "{direction}". Use "up", "down", "left", or "right".')
+        return key
+
+    def can_move(direction):
+        key = parse_dir(direction)
+        dx, dy = dirs[key]
+        return not is_blocked_pos(state["x"] + dx, state["y"] + dy)
+
+    def is_hazard(direction):
+        key = parse_dir(direction)
+        dx, dy = dirs[key]
+        return is_hazard_pos(state["x"] + dx, state["y"] + dy)
+
+    def interact():
+        bump_step()
+        pos = (state["x"], state["y"])
+        hit = False
+        sw_id = None
+        if pos in switch_by_pos:
+            sw_id = switch_by_pos[pos]
+            hit = True
+        elif tile_at(pos[0], pos[1]) == "S":
+            sw_id = f"sw_{pos[0]}_{pos[1]}"
+            hit = True
+        if hit and sw_id not in state["switches"]:
+            state["switches"].append(sw_id)
+        state["actions"].append({"type": "interact", "x": pos[0], "y": pos[1], "hit": hit, "switchId": sw_id})
+        return hit
+
+    def cast_spell(value):
+        bump_step()
+        on_pad = True
+        if isinstance(cast_pad, dict):
+            on_pad = (state["x"] == int(cast_pad.get("x", -1)) and state["y"] == int(cast_pad.get("y", -1)))
+        state["spells"].append(value)
+        if on_pad:
+            state["spellsOnPad"].append(value)
+        state["actions"].append({"type": "spell", "x": state["x"], "y": state["y"], "value": value, "onPad": on_pad})
+        return value
+
+    def read_boss_shield():
+        return shield_val
+
+    def scan_rune():
+        return rune_val
+
+    ns = {
+        "say": print,
+        "shout": _pyria_shout,
+        "move_up": lambda: do_move("up"),
+        "move_down": lambda: do_move("down"),
+        "move_left": lambda: do_move("left"),
+        "move_right": lambda: do_move("right"),
+        "interact": interact,
+        "cast_spell": cast_spell,
+        "can_move": can_move,
+        "is_hazard": is_hazard,
+        "read_boss_shield": read_boss_shield,
+        "scan_rune": scan_rune,
+    }
+    if isinstance(arena_cfg.get("envVars"), dict):
+        ns.update(copy.deepcopy(arena_cfg["envVars"]))
+    if isinstance(extra_env, dict):
+        ns.update(copy.deepcopy(extra_env))
+
+    def finalize_arena():
+        on_pad = True
+        if isinstance(cast_pad, dict):
+            on_pad = (state["x"] == int(cast_pad.get("x", -1)) and state["y"] == int(cast_pad.get("y", -1)))
+        return {
+            "hero": {"x": state["x"], "y": state["y"]},
+            "switches": list(state["switches"]),
+            "allSwitches": len(switches_list),
+            "spells": list(state["spells"]),
+            "spellsOnPad": list(state["spellsOnPad"]),
+            "bumps": state["bumps"],
+            "hazardsHit": state["hazardsHit"],
+            "steps": state["steps"],
+            "onCastPad": on_pad,
+            "actions": list(state["actions"]),
+        }
+
+    return ns, finalize_arena
+
+def _pyria_safe_json_val(v):
+    if v is None or isinstance(v, (bool, int, float, str)):
+        return v
+    return str(v)
+
+def _pyria_serialize_actions(actions):
+    out = []
+    for a in actions:
+        item = {}
+        for k, v in a.items():
+            if isinstance(v, list):
+                item[k] = [_pyria_safe_json_val(x) for x in v]
+            else:
+                item[k] = _pyria_safe_json_val(v)
+        out.append(item)
+    return out
+
+def _pyria_run_boss_battle(payload_json, emit_stdout=None):
+    payload = json.loads(payload_json)
+    student_code = payload.get("studentCode", "")
+    test_code = payload.get("testCode", "")
+    arena_cfg = payload.get("arena") or {}
+    required_constructs = payload.get("requiredConstructs") or []
+    variants = payload.get("variants") or []
+
+    ns, finalize = _pyria_build_arena_env(copy.deepcopy(arena_cfg))
+    buf = _PyriaStreamingBuffer(emit_stdout)
+    err_buf = io.StringIO()
+    stage = "student"
+    arena_snapshot = finalize()
+    variant_results = []
+
+    try:
+        student_ast = ast.parse(student_code, "<your_spell>")
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(err_buf):
+            exec(compile(student_ast, "<your_spell>", "exec"), ns)
+        buf.flush()
+        arena_snapshot = finalize()
+        ns["OUTPUT"] = buf.getvalue()
+        ns["ARENA"] = arena_snapshot
+        ns["ACTIONS"] = arena_snapshot["actions"]
+
+        stage = "test"
+        if test_code:
+            with contextlib.redirect_stderr(err_buf):
+                exec(compile(test_code, "<trial_check>", "exec"), ns)
+
+        stage = "constructs"
+        if isinstance(required_constructs, list):
+            for spec in required_constructs:
+                if not _pyria_has_construct(student_ast, spec):
+                    raise AssertionError(_pyria_construct_hint(spec))
+
+        stage = "variants"
+        if isinstance(variants, list) and len(variants) > 0:
+            variant_results.append({"index": 0, "label": "Test 1", "passed": True})
+            for idx, variant in enumerate(variants):
+                if not isinstance(variant, dict):
+                    continue
+                v_label = variant.get("label") or f"Test {idx + 2}"
+                overrides = variant.get("overrides") or {}
+                if not isinstance(overrides, dict):
+                    overrides = {}
+                default_msg = (
+                    variant.get("message")
+                    or "The boss shifted the arena for a second test and your spell missed! Check your conditions so your code handles every case."
+                )
+                v_arena = copy.deepcopy(arena_cfg)
+                if isinstance(variant.get("arena"), dict):
+                    v_arena.update(copy.deepcopy(variant["arena"]))
+                v_ns, v_finalize = _pyria_build_arena_env(v_arena, variant.get("envVars"))
+                v_ns.update(copy.deepcopy(overrides))
+                variant_code = _pyria_apply_variant_overrides(student_code, overrides) if overrides else compile(student_ast, "<your_spell>", "exec")
+                v_buf = io.StringIO()
+                v_err = io.StringIO()
+                try:
+                    with contextlib.redirect_stdout(v_buf), contextlib.redirect_stderr(v_err):
+                        exec(variant_code, v_ns)
+                except Exception:
+                    variant_results.append({"index": idx + 1, "label": v_label, "passed": False})
+                    raise AssertionError(default_msg)
+                v_out = v_buf.getvalue()
+                v_snap = v_finalize()
+                v_ns["OUTPUT"] = v_out
+                v_ns["ARENA"] = v_snap
+                v_ns["ACTIONS"] = v_snap["actions"]
+
+                if "expectOutput" in variant and variant["expectOutput"] is not None:
+                    if v_out.replace("\\r\\n", "\\n").strip() != str(variant["expectOutput"]).replace("\\r\\n", "\\n").strip():
+                        variant_results.append({"index": idx + 1, "label": v_label, "passed": False})
+                        raise AssertionError(default_msg)
+
+                expect_vars = variant.get("expectVars")
+                if isinstance(expect_vars, dict):
+                    for k, expected_val in expect_vars.items():
+                        if k not in v_ns or not _pyria_values_match(v_ns[k], expected_val):
+                            variant_results.append({"index": idx + 1, "label": v_label, "passed": False})
+                            raise AssertionError(default_msg)
+
+                v_test = variant.get("testCode") or test_code or ""
+                if isinstance(v_test, str) and v_test.strip():
+                    try:
+                        with contextlib.redirect_stderr(v_err):
+                            exec(compile(v_test, "<variant_check>", "exec"), v_ns)
+                    except AssertionError as ae:
+                        variant_results.append({"index": idx + 1, "label": v_label, "passed": False})
+                        raise AssertionError(str(ae) or default_msg)
+                    except Exception:
+                        variant_results.append({"index": idx + 1, "label": v_label, "passed": False})
+                        raise AssertionError(default_msg)
+                variant_results.append({"index": idx + 1, "label": v_label, "passed": True})
+
+        return json.dumps({
+            "passed": True,
+            "stdout": buf.getvalue(),
+            "stderr": err_buf.getvalue(),
+            "actions": _pyria_serialize_actions(arena_snapshot["actions"]),
+            "arena": {
+                "hero": arena_snapshot["hero"],
+                "switches": arena_snapshot["switches"],
+                "bumps": arena_snapshot["bumps"],
+                "hazardsHit": arena_snapshot["hazardsHit"],
+                "steps": arena_snapshot["steps"],
+                "onCastPad": arena_snapshot["onCastPad"],
+            },
+            "variantResults": variant_results,
+            "errorType": None,
+            "errorMessage": None,
+            "errorLine": None,
+            "rawTraceback": None,
+            "stage": "done",
+        })
+    except SyntaxError as e:
+        buf.flush()
+        arena_snapshot = finalize()
+        return json.dumps({
+            "passed": False,
+            "stdout": buf.getvalue(),
+            "stderr": err_buf.getvalue(),
+            "actions": _pyria_serialize_actions(arena_snapshot["actions"]),
+            "arena": {
+                "hero": arena_snapshot["hero"],
+                "switches": arena_snapshot["switches"],
+                "bumps": arena_snapshot["bumps"],
+                "hazardsHit": arena_snapshot["hazardsHit"],
+                "steps": arena_snapshot["steps"],
+                "onCastPad": arena_snapshot["onCastPad"],
+            },
+            "variantResults": variant_results,
+            "errorType": type(e).__name__,
+            "errorMessage": e.msg or str(e),
+            "errorLine": e.lineno,
+            "rawTraceback": traceback.format_exc(),
+            "stage": stage,
+        })
+    except Exception as e:
+        buf.flush()
+        arena_snapshot = finalize()
+        tb = e.__traceback__
+        line_no = None
+        while tb is not None:
+            if tb.tb_frame.f_code.co_filename == "<your_spell>":
+                line_no = tb.tb_lineno
+            tb = tb.tb_next
+        return json.dumps({
+            "passed": False,
+            "stdout": buf.getvalue(),
+            "stderr": err_buf.getvalue(),
+            "actions": _pyria_serialize_actions(arena_snapshot["actions"]),
+            "arena": {
+                "hero": arena_snapshot["hero"],
+                "switches": arena_snapshot["switches"],
+                "bumps": arena_snapshot["bumps"],
+                "hazardsHit": arena_snapshot["hazardsHit"],
+                "steps": arena_snapshot["steps"],
+                "onCastPad": arena_snapshot["onCastPad"],
+            },
+            "variantResults": variant_results,
+            "errorType": type(e).__name__,
+            "errorMessage": str(e),
+            "errorLine": line_no,
+            "rawTraceback": traceback.format_exc(),
+            "stage": stage,
+        })
+`;
+
   function buildWorkerSource() {
     return [
       `'use strict';`,
@@ -941,6 +1291,7 @@ def _pyria_run_workshop(payload_json, emit_stdout=None):
       `const TRIAL_HARNESS_PY = ${JSON.stringify(TRIAL_HARNESS_PY)};`,
       `const CHARCREATE_HARNESS_PY = ${JSON.stringify(CHARCREATE_HARNESS_PY)};`,
       `const WORKSHOP_HARNESS_PY = ${JSON.stringify(WORKSHOP_HARNESS_PY)};`,
+      `const BOSS_BATTLE_HARNESS_PY = ${JSON.stringify(BOSS_BATTLE_HARNESS_PY)};`,
       `
 let pyodide = null;
 let initPromise = null;
@@ -974,6 +1325,7 @@ async function loadHarnesses(py) {
       await py.runPythonAsync(TRIAL_HARNESS_PY);
       await py.runPythonAsync(CHARCREATE_HARNESS_PY);
       await py.runPythonAsync(WORKSHOP_HARNESS_PY);
+      await py.runPythonAsync(BOSS_BATTLE_HARNESS_PY);
     })().catch((err) => {
       harnessesPromise = null;
       throw err;
@@ -1004,6 +1356,7 @@ self.onmessage = async (event) => {
     let fnName = '_pyria_run_trial';
     if (msg.mode === 'charcreate') fnName = '_pyria_run_charcreate';
     else if (msg.mode === 'workshop') fnName = '_pyria_run_workshop';
+    else if (msg.mode === 'boss_battle') fnName = '_pyria_run_boss_battle';
 
     let resultJson;
     py.runPython('_pyria_enter_sandbox()');

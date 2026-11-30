@@ -399,6 +399,7 @@ function extractSandboxPythonConstants() {
     guard: extract('SANDBOX_GUARD_PY'),
     trial: extract('TRIAL_HARNESS_PY'),
     workshop: extract('WORKSHOP_HARNESS_PY'),
+    boss: extract('BOSS_BATTLE_HARNESS_PY'),
   };
 }
 
@@ -609,4 +610,127 @@ print("ANTI_CHEAT_OK")
 `;
   const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });
   assert.ok(out.includes('ANTI_CHEAT_OK'));
+});
+
+test('boss battle: PyRunner.runBossPhase sanitizes actions, arena, and variantResults', async () => {
+  const runner = new PyRunner({ executionTimeoutMs: 200, bootTimeoutMs: 200 });
+  await flushMicrotasks();
+
+  const iframe = iframes.at(-1);
+  const port = iframe.receivedPorts[0];
+  port.postMessage({ type: 'ready' });
+  await flushMicrotasks();
+
+  let captured = null;
+  port.onmessage = (ev) => {
+    captured = ev.data;
+    port.postMessage({
+      type: 'result',
+      id: ev.data.id,
+      result: {
+        passed: true,
+        stdout: 'ok\n',
+        stderr: '',
+        actions: [
+          { type: 'move', dir: 'right', from: [1, 1], to: [2, 1] },
+          { type: 'spell', x: 2, y: 1, value: 'Zap!', onPad: true },
+        ],
+        arena: { hero: { x: 2, y: 1 }, switches: ['sw1'], bumps: 0, hazardsHit: 0, steps: 2, onCastPad: true },
+        variantResults: [
+          { index: 0, label: 'Test 1', passed: true },
+          { index: 1, label: 'Test 2', passed: true },
+        ],
+      },
+    });
+  };
+
+  const res = await runner.runBossPhase('move_right()\ncast_spell("Zap!")', {
+    arena: { width: 5, height: 3, tiles: ['#####', '#.G.B', '#####'], heroStart: { x: 1, y: 1 }, bossPos: { x: 4, y: 1 } },
+    testCode: 'assert ARENA["spellsOnPad"] == ["Zap!"]',
+    requiredConstructs: ['call:cast_spell'],
+    variants: [],
+  });
+  assert.equal(captured.mode, 'boss_battle');
+  assert.equal(res.passed, true);
+  assert.equal(res.actions.length, 2);
+  assert.equal(res.arena.hero.x, 2);
+  assert.equal(res.variantResults.length, 2);
+
+  runner._teardownSandbox();
+});
+
+test('boss battle: embedded Python arena simulator handles moves, bumps, hazards, switches, spells, sensors, variants, and step cap', () => {
+  const { guard, trial, boss } = extractSandboxPythonConstants();
+  const pyTestScript = `
+${guard}
+${trial}
+${boss}
+
+arena = {
+    "width": 5,
+    "height": 4,
+    "tiles": [
+        "#####",
+        "#H.GB",
+        "#S..#",
+        "#####",
+    ],
+    "heroStart": {"x": 1, "y": 2},
+    "bossPos": {"x": 4, "y": 1},
+    "switches": [{"x": 1, "y": 2, "id": "sw1"}],
+    "hazards": [{"x": 1, "y": 1, "kind": "thorns"}],
+    "castPad": {"x": 3, "y": 1},
+    "shield": 75,
+    "rune": "  echo  ",
+}
+
+# Successful path with sensors, interact, spell, and variant check
+r_ok = json.loads(_pyria_run_boss_battle(json.dumps({
+    "studentCode": '''
+if can_move("up") and not is_hazard("up"):
+    move_up()
+else:
+    interact()
+    move_right()
+    move_up()
+    move_right()
+if read_boss_shield() > 50:
+    cast_spell("ICE")
+else:
+    cast_spell("FLAME")
+''',
+    "arena": arena,
+    "testCode": 'assert "sw1" in ARENA["switches"] and ARENA["spellsOnPad"] == ["ICE"] and ARENA["hazardsHit"] == 0',
+    "requiredConstructs": ["if", "else", "call:can_move", "call:is_hazard", "call:read_boss_shield", "call:cast_spell"],
+    "variants": [
+        {
+            "label": "Low Shield",
+            "arena": {"shield": 30},
+            "testCode": 'assert ARENA["spellsOnPad"] == ["FLAME"]',
+        }
+    ],
+})))
+assert r_ok["passed"], r_ok
+assert len(r_ok["variantResults"]) == 2 and all(v["passed"] for v in r_ok["variantResults"]), r_ok
+
+# Wall bump and hazard hit are recorded without crashing
+r_bump = json.loads(_pyria_run_boss_battle(json.dumps({
+    "studentCode": "move_left()\\nmove_up()",
+    "arena": arena,
+    "testCode": "assert ARENA['bumps'] == 1 and ARENA['hazardsHit'] == 1",
+})))
+assert r_bump["passed"], r_bump
+assert [a["type"] for a in r_bump["actions"]] == ["bump", "hazard"], r_bump["actions"]
+
+# Step cap stops runaway loops cleanly
+r_cap = json.loads(_pyria_run_boss_battle(json.dumps({
+    "studentCode": "for i in range(150):\\n    move_left()",
+    "arena": arena,
+    "testCode": "assert True",
+})))
+assert not r_cap["passed"] and r_cap["errorType"] == "RuntimeError", r_cap
+print("BOSS_ARENA_HARNESS_OK")
+`;
+  const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });
+  assert.ok(out.includes('BOSS_ARENA_HARNESS_OK'));
 });
