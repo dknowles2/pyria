@@ -525,7 +525,7 @@
           "referenceSolution": "shout(\"Look over here!\")\nshout(\"Cross the bridge!\")\n",
           "testCode": "_lines = [l.strip() for l in OUTPUT.splitlines() if l.strip()]\nassert _lines, 'Nothing was shouted yet! Make sure you call shout(...).'\nassert len(_lines) == 2, f'Expected 2 lines of output, got {len(_lines)}: {_lines!r}'\nassert _lines[0] == 'LOOK OVER HERE!', f\"Line 1: expected 'LOOK OVER HERE!', got {_lines[0]!r}\"\nassert _lines[1] == 'CROSS THE BRIDGE!', f\"Line 2: expected 'CROSS THE BRIDGE!', got {_lines[1]!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip cups his paws: \"Put one `shout()` on line 1 and a second `shout()` on line 2 so each call gets its own line.\"",
+            "tier1_nudge": "Pip cups his claws around his mouth: \"Put one `shout()` on line 1 and a second `shout()` on line 2 so each call gets its own line.\"",
             "tier2_pattern": "shout(\"<first message>\")\nshout(\"<second message>\")",
             "tier3_walkthrough": "Write both lines:\nshout(\"Look over here!\")\nshout(\"Cross the bridge!\")"
           },
@@ -1359,7 +1359,7 @@
           "id": "trial-02-06",
           "trialType": "code",
           "title": "Unlock Pebble's Sanctum (Variables Capstone)",
-          "storyPrompt": "You made it to Pebble's Logic Vault! Put everything from Mossy Ruins together: store Pebble's name in a string variable, add the two stone keys into `vault_code`, then call `shout(guardian)` on line 1 and `say(vault_code)` on line 2.",
+          "storyPrompt": "You made it to Pebble's Logic Vault! Combine what you learned in Mossy Ruins: keep the guardian's name in a string box, add the two stone keys into a code box, and announce both to open the sanctum!",
           "objective": "Store 'Pebble' in `guardian`, 12 in `key_a`, and 8 in `key_b`. Add `key_a` and `key_b` into `vault_code`. On the first output line, shout `guardian`; on the second line, say `vault_code`.",
           "concepts": [
             "variables",
@@ -2001,7 +2001,7 @@
             }
           ],
           "introChoice": {
-            "title": "What Is a Boolean (True / False)?",
+            "title": "Store a Boolean in a Box",
             "prompt": "A variable box can store `True` or `False` directly as an on/off switch! Remember: Python Booleans always start with a capital letter (`True` or `False`) and never have quotes around them.",
             "question": "Which line correctly stores a Boolean `True` in the variable `shield_up`?",
             "choices": [
@@ -2197,7 +2197,7 @@
           "trialType": "code",
           "title": "The Secret Word Lock (if / else)",
           "storyPrompt": "New superpower: adding `else:` gives Python a backup plan that runs whenever the `if` check is `False`! The `if` check for `\"EMBER\"` is already written for you. Add an `else:` block underneath so that if the password is wrong, `seal` is set to `\"INTACT\"`.",
-          "objective": "Under the existing check, add an otherwise branch that stores 'INTACT' in the variable `seal`.",
+          "objective": "Under the existing check, add a backup branch for when the check is `False` that stores 'INTACT' in the variable `seal`.",
           "concepts": [
             "variables",
             "strings",
@@ -2593,7 +2593,7 @@
           "trialType": "code",
           "title": "Skill Rune: Torches in the Tunnel",
           "storyPrompt": "Bram says the deep tunnel is only bright with more than 5 torches. The `if` part is already written. Give Python a backup plan with `else:` for when there are not enough torches.",
-          "objective": "Under the existing check, add an otherwise branch that stores 'DARK' in the variable `tunnel`.",
+          "objective": "Under the existing check, add a backup branch for when the check is `False` that stores 'DARK' in the variable `tunnel`.",
           "concepts": [
             "variables",
             "comparisons",
@@ -4039,7 +4039,7 @@
           "trialType": "code",
           "title": "Flip It Around: not",
           "storyPrompt": "Python's `not` keyword flips a Boolean upside down: `not False` becomes `True`, and `not True` becomes `False`! Check if Bramble is `not is_asleep` so you can talk to him.",
-          "objective": "If `is_asleep` is `False` using not, update the variable `status` to 'AWAKE' and say 'Bramble hears you!'.",
+          "objective": "Use `not` to check that `is_asleep` is `False`. If it is, update `status` to 'AWAKE' and say 'Bramble hears you!'.",
           "concepts": [
             "boolean_logic",
             "booleans",
@@ -4154,7 +4154,7 @@
           "trialType": "code",
           "title": "Awaken Bramble (Logic Capstone)",
           "storyPrompt": "Bramble sleeps behind a treetop gate with two rules. You must sing at least 5 forest songs, and it must not be night. Use `and` to join the rules, and `not` to flip the night check.",
-          "objective": "If `songs` is at least 5 and it is not night using not on `is_night`, update the variable `gate_open` to `True` and say 'Bramble is free!'.",
+          "objective": "Use `not` on `is_night` to check that `songs` is at least 5 and it is not night. If both hold, update `gate_open` to `True` and say 'Bramble is free!'.",
           "concepts": [
             "boolean_logic",
             "comparisons",
@@ -4484,7 +4484,7 @@
           "trialType": "code",
           "title": "Skill Rune: No Rain, Warm Fire",
           "storyPrompt": "Pip wants a campfire in the woods, but it only lights when it is not raining. Use `not` to flip `is_raining`, so `False` becomes `True`.",
-          "objective": "If `is_raining` is `False` using not, update the variable `campfire` to 'LIT' and say 'The fire is warm!'.",
+          "objective": "Use `not` to check that `is_raining` is `False`. If it is, update `campfire` to 'LIT' and say 'The fire is warm!'.",
           "concepts": [
             "boolean_logic",
             "booleans",
@@ -5045,7 +5045,7 @@
           "trialType": "code",
           "title": "Crypt Ferry Weight Check",
           "storyPrompt": "A wooden boat carries 3 stone chests weighing 15 units each across the marsh. Multiply to find `total_weight`, then use `if / else` to make sure it is `<= 50`!",
-          "objective": "Under the existing check, add an otherwise branch that stores 'TOO HEAVY' in `boat`, then say `boat` after both branches.",
+          "objective": "Under the existing check, add a backup branch for when the check is `False` that stores 'TOO HEAVY' in `boat`, then say `boat` after both branches.",
           "concepts": [
             "variables",
             "basic_math",
@@ -5382,7 +5382,7 @@
           "unlockId": null,
           "skillRuneFor": "trial-06-04",
           "starterCode": {
-            "explorer": "lamps = 3 * 4\nhas_glowworm = False\nhall_lit = False\nif (lamps > 10) or ???:\n    hall_lit = True\n",
+            "explorer": "lamps = 3 * 4\nhas_glowworm = False\nhall_lit = False\nif (lamps > 10) or ???:\n    hall_lit = True\n    say(\"The hall is bright!\")\n",
             "standard": "lamps = 3 * 4\nhas_glowworm = False\nhall_lit = False\n",
             "challenge": ""
           },
@@ -5486,7 +5486,7 @@
           "trialType": "code",
           "title": "Skill Rune: Sandbag Wall Check",
           "storyPrompt": "Water is leaking into the crypt! Bram stacks 3 sandbags that hold 8 units of sand each. Multiply to find `total_sand`, then use `if / else` to see if the wall holds.",
-          "objective": "Under the existing check, add an otherwise branch that stores 'LEAKING' in `wall`, then say `wall` after both branches.",
+          "objective": "Under the existing check, add a backup branch for when the check is `False` that stores 'LEAKING' in `wall`, then say `wall` after both branches.",
           "concepts": [
             "variables",
             "basic_math",
@@ -5598,7 +5598,7 @@
         7
       ],
       "storyIntro": "Atop the jagged Obsidian Keep, wind dragon Gale is bound by five spinning storm turbines. Writing the same command again and again is too slow: time for Python `for` loops!",
-      "storyOutro": "Gale sends a happy tailwind across the sky and restores Bit 7! Real Python error messages now appear alongside Pip's hints so you can fix bugs like a pro.",
+      "storyOutro": "Gale sends a happy tailwind across the sky and restores Bit 7! Drifting pixel clouds and wind-streak trails sweep across Pyria.",
       "primaryConcepts": [
         "for_loops"
       ],
@@ -5863,7 +5863,7 @@
           "trialType": "code",
           "title": "Charge Up With += in a Loop",
           "storyPrompt": "Now use a loop to build up a total! Start `charge` at 0, then add 5 on every turn of the loop. Say `charge` once after the loop, at 0 spaces, so it only says the final total.",
-          "objective": "Start the variable `charge` at 0, loop over `wind` to add 5 to `charge` on each turn, and say `charge` once after the loop using +=.",
+          "objective": "Using +=, start `charge` at 0 and add 5 on each turn as you loop over `wind`. Say `charge` once after the loop.",
           "concepts": [
             "for_loops",
             "variables",
@@ -5936,7 +5936,7 @@
           "trialType": "code",
           "title": "Count the Rune Letters",
           "storyPrompt": "A loop can count things for you! Start `count` at 0 and add 1 on every turn. When the loop ends, `count` holds how many letters the storm rune has.",
-          "objective": "Start the variable `count` at 0, loop over `rune` to add 1 to `count` on each turn, and say `count` once after the loop using +=.",
+          "objective": "Using +=, start `count` at 0 and add 1 on each turn as you loop over `rune`. Say `count` once after the loop.",
           "concepts": [
             "for_loops",
             "variables",
@@ -5979,7 +5979,7 @@
           "id": "trial-07-06",
           "trialType": "code",
           "title": "Charge Gale's Five Wind Turbines (Boss)",
-          "storyPrompt": "Gale is bound by five storm turbines, one for each letter in `turbines`. Loop through them: on every turn, add 10 to `total_wind` and say `Turbine ready!`. Then say the final `total_wind` once after the loop.",
+          "storyPrompt": "Five storm turbines hold Gale down atop Obsidian Keep, one for each letter in `turbines`. Spin up every turbine in a single loop and build enough wind power to break Lord Null's chains!",
           "objective": "Start `total_wind` at 0. Loop over `turbines`, adding 10 to `total_wind` and saying 'Turbine ready!' on each turn. After the loop, say `total_wind`.",
           "concepts": [
             "for_loops",
@@ -6228,7 +6228,7 @@
           "trialType": "code",
           "title": "Skill Rune: Fill the Sails",
           "storyPrompt": "Gale's sky ship needs speed. Start `speed` at 0, then add 3 on every turn of the loop. Say `speed` once after the loop, at 0 spaces.",
-          "objective": "Start the variable `speed` at 0, loop over `sails` to add 3 to `speed` on each turn, and say `speed` once after the loop using +=.",
+          "objective": "Using +=, start `speed` at 0 and add 3 on each turn as you loop over `sails`. Say `speed` once after the loop.",
           "concepts": [
             "for_loops",
             "variables",
@@ -6273,7 +6273,7 @@
           "trialType": "code",
           "title": "Skill Rune: Count Gale's Secret Name",
           "storyPrompt": "Gale whispers a secret name: `ZEPHYR`. Let a loop count its letters. Start `total` at 0 and add 1 on every turn.",
-          "objective": "Start the variable `total` at 0, loop over `secret` to add 1 to `total` on each turn, and say `total` once after the loop using +=.",
+          "objective": "Using +=, start `total` at 0 and add 1 on each turn as you loop over `secret`. Say `total` once after the loop.",
           "concepts": [
             "for_loops",
             "variables",
@@ -6329,14 +6329,14 @@
             "spriteKey": "spark",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "You don't need five spells when you have a `for` loop, {heroName}! Loop through every turbine, build up `total_wind`, and blow this lock sky-high!"
+            "text": "You don't need five separate spells when you know loops, {heroName}! Spin up all five turbines on the roof and blow this lock sky-high!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "One `for` loop, five turbines! Keep both loop lines indented 4 spaces and `say(total_wind)` at the end, {heroName}. Let's set Gale free!"
+            "text": "The storm winds are howling, {heroName}! Show Lord Null how fast a loop tamer works. Let's set Gale free!"
           }
         ],
         "postBoss": [
@@ -6352,7 +6352,7 @@
             "spriteKey": "spark",
             "side": "right",
             "vfx": "bit_restore",
-            "text": "Whoosh, my wings can finally stretch! Take Bit 7, {heroName}! The storm clouds are clearing, and real Python error hints now fly beside Pip's tips!"
+            "text": "Whoosh, my wings can finally stretch! Take Bit 7, {heroName}, and watch drifting pixel clouds and wind-streak trails sweep across the sky!"
           },
           {
             "speaker": "Pip",
@@ -6398,7 +6398,7 @@
           "id": "trial-08-01",
           "trialType": "multiple_choice",
           "title": "Predict the Bit Scanner!",
-          "storyPrompt": "Welcome to Null's Pixel Citadel! Lord Null's barrier is made of bits written as text, like `\"1011\"`, where `\"1\"` means on and `\"0\"` means off. You can put an `if` check right inside a `for` loop! Watch the indent rule: **every colon `:` steps 4 spaces deeper**. That means 4 spaces for `for:`, and 8 spaces for `if:` inside it! Because the bits are text, compare them with `\"1\"` in quotes. How many times will the code below say `ON`?",
+          "storyPrompt": "Welcome to Null's Pixel Citadel! Lord Null's barrier is made of bits written as text, like `\"1011\"`, where `\"1\"` means on and `\"0\"` means off. You can put an `if` check right inside a `for` loop! Watch the indent rule: **every colon `:` steps 4 spaces deeper**: 4 spaces under the `for` line, and 8 spaces under an `if` line inside it! Because the bits are text, compare them with `\"1\"` in quotes. How many times will the code below say `ON`?",
           "objective": "Predict how many times `ON` shows up when the loop checks the bits in `\"1011\"`.",
           "concepts": [
             "for_loops",
@@ -6442,7 +6442,7 @@
           "id": "trial-08-01b",
           "trialType": "code",
           "title": "Light Up the Bits (if / else in a Loop)",
-          "storyPrompt": "Turn the barrier's bits into lights! Remember the stepping rule: **every colon `:` steps 4 spaces deeper** (4 spaces for `for:`, and 8 spaces for `if:` and `else:` inside it). Tap **⇥ Indent** twice to reach 8 spaces!",
+          "storyPrompt": "Turn the barrier's bits into lights! Remember the stepping rule: **every colon `:` steps 4 spaces deeper**, so put 4 spaces under the `for` line, and 8 spaces under the `if` and `else` lines inside it. Tap **⇥ Indent** twice to reach 8 spaces!",
           "objective": "Loop over `signal`. If a bit equals `'1'`, say `'ON'`; otherwise, say `'OFF'`.",
           "concepts": [
             "for_loops",
@@ -6485,7 +6485,7 @@
           "id": "trial-08-02",
           "trialType": "fix_bug",
           "title": "The Citadel Counter Trap",
-          "storyPrompt": "Lord Null broke the bit counter! Python crashes with an indentation error before it can count. Remember: **every colon `:` steps 4 spaces deeper**: 4 spaces for `for:`, and 8 spaces for `if:` inside it! Indent the counting line to 8 spaces so it belongs inside the `if`.",
+          "storyPrompt": "Lord Null broke the bit counter! Python stops with an indentation error before it can count. Remember: **every colon `:` steps 4 spaces deeper**: 4 spaces under the `for` line, and 8 spaces under an `if` line inside it! Indent the counting line to 8 spaces so it belongs inside the `if`.",
           "objective": "Fix the indentation so `count` counts the `'1'` bits in `bits` and Python says `4`.",
           "concepts": [
             "for_loops",
@@ -7065,7 +7065,7 @@
           "unlockId": null,
           "skillRuneFor": "trial-08-04",
           "starterCode": {
-            "explorer": "shards = 8\nnova_awake = True\nbridge = \"DOWN\"\nif shards == 8 and ???:\n    bridge = \"UP\"\n",
+            "explorer": "shards = 8\nnova_awake = True\nbridge = \"DOWN\"\nif shards == 8 and ???:\n    bridge = \"UP\"\n    say(\"BRIDGE READY\")\n",
             "standard": "shards = 8\nnova_awake = True\nbridge = \"DOWN\"\n",
             "challenge": "shards = 8\nnova_awake = True\nbridge = \"DOWN\"\n"
           },
@@ -7234,14 +7234,14 @@
             "spriteKey": "emberwing",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "Every `\"1\"` bit is a spark of starlight waiting for you, {heroName}! Put an `if` check inside your `for` loop, charge up `shield_charge`, and break the barrier!"
+            "text": "Every glowing bit in Null's wall holds a spark of starlight, {heroName}! Gather their power and shatter this barrier!"
           },
           {
             "speaker": "Pip",
             "spriteKey": "pip",
             "side": "left",
             "vfx": "none",
-            "text": "Remember the stepping rule, {heroName}: 4 spaces for `for:`, 8 spaces for `if:` inside it! All seven rescued dragons are cheering for us. Let's save Nova!"
+            "text": "All seven rescued dragons are cheering for us, {heroName}! Everything we practiced across the 8-Bit Flatlands leads right here. Let's save Nova!"
           }
         ],
         "postBoss": [
