@@ -82,6 +82,11 @@ const ALLOW = [
   },
   {
     file: 'web/i18n/en.js',
+    text: '32-BIT ISOMETRIC!',
+    why: 'era-transition title card naming the same fixed hardware era as the label above',
+  },
+  {
+    file: 'web/i18n/en.js',
     text: 'Forge Your Hero — Pyria',
     why: 'browser tab title; the dash separates the page from the game name rather than joining a sentence',
   },

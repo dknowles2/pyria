@@ -13,7 +13,7 @@ Tracking issue: https://github.com/dknowles2/pyria/issues/194
 | --- | --- |
 | Locale resolution, catalogs, `t()`, `tPlural()`, DOM hydration | [web/js/i18n.js](../web/js/i18n.js) |
 | Which content strings may be translated, how they are keyed, overlay merge | [web/js/contentI18n.js](../web/js/contentI18n.js) |
-| English UI catalog (612 keys) | [web/i18n/en.js](../web/i18n/en.js) |
+| English UI catalog (659 keys) | [web/i18n/en.js](../web/i18n/en.js) |
 | Content overlay loading and the per-locale overlay manifest | `fetchEra` / `fetchMap` / `localizeConfig` in [web/js/api.js](../web/js/api.js) |
 | Per-hero `locale` preference | [worker/types.ts](../worker/types.ts), [worker/validation.ts](../worker/validation.ts) |
 | Marks `data-i18n` in the HTML, converts template-literal text in `web/js`, and writes overlay manifests | [scripts/i18n-extract.mjs](../scripts/i18n-extract.mjs) |
@@ -58,10 +58,24 @@ handling:
    a translator handed `You now have` and `to spend.` as separate keys cannot
    reorder them. The extractor deliberately skips them; a human groups them.
 
-All three shapes are converted in `modals.js` and `main.js`. What remains in
-those two files is developer-facing (`console.warn`), CSS selectors, inline
-styles, the arena action trace (`move_down() -> BONK!`, which reads as program
-output), and the `'Error'` fallback for a Python error type.
+All three shapes are converted in `modals.js`, `main.js` and `cutscene.js`.
+What remains in those files is developer-facing (`console.warn`), CSS selectors,
+inline styles, the arena action trace (`move_down() -> BONK!`, which reads as
+program output), and the `'Error'` fallback for a Python error type.
+
+### A module-level const cannot hold translated text
+
+`t()` has to run after `init()` settles the locale, so a translated string in a
+module-level object freezes English at import time. Two of these came up:
+
+- `VISUAL_ERA_LABELS` in `main.js` became a map of catalog **keys** plus a
+  `visualEraLabel()` helper that resolves at the call site.
+- `STORY_CUTSCENES` in `cutscene.js` became `getStoryCutscenes()`, a function
+  that rebuilds the object per call. Its callers already read it fresh, and
+  5 scenes with 22 beats is nothing to rebuild.
+
+Default parameter values are fine, because they are evaluated per call:
+`title = t('boss.encounterTitle')` in `playCutscene()` works.
 
 ### A placeholder carries data, never words or markup
 

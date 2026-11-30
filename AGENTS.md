@@ -70,6 +70,11 @@ English is the **single source of truth**. Translations are overlays in
   fails if the code itself changed.
 - Backtick code spans, `**bold**` markers, `{placeholder}` names and line counts
   must match the English string exactly. `test:i18n` enforces this.
+- **Never call `t()` at module scope.** The locale is settled by `init()`, which
+  runs after imports, so a translated string in a module-level const freezes
+  English. Hold catalog keys instead and resolve at the call site (see
+  `visualEraLabel()` in `main.js`), or make the whole thing a function (see
+  `getStoryCutscenes()` in `cutscene.js`). Default parameter values are fine.
 - **A `{placeholder}` carries data, never words or markup.** Put the whole
   sentence, including any `<strong>`, in the catalog value and pass only
   numbers, names and content strings. Building `<strong>${n} more</strong>` in
