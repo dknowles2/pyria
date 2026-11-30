@@ -1,7 +1,7 @@
 // Interactive Modals: NPC Dialogue, Chest Pickup, Python Trial, Bram's Workshop, Dragon Rescue
 
 import { audio } from './audio.js?v=20261127i';
-import { t, tPlural } from './i18n.js?v=20261130b';
+import { t, tPlural } from './i18n.js?v=20261130c';
 import { music } from './music.js?v=20261127j';
 import { pyRunner } from './pyRunner.js?v=20261130b';
 import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261130b';
@@ -100,7 +100,10 @@ function renderTrialBriefHtml({
               ${showGoalRow ? `<div${objectiveId ? ` id="${objectiveId}"` : ''} class="trial-goal-row">${goalInner}</div>` : ''}
               ${
                 unlockItem
-                  ? `<div class="trial-unlock-note">Unlocks in Bram's Workshop: <strong>${escapeHtml(unlockItem.name)}</strong> (<code class="trial-inline-code">${escapeHtml(unlockItem.functionCall)}</code>)</div>`
+                  ? `<div class="trial-unlock-note">${t('trial.unlockNote', {
+            item: escapeHtml(unlockItem.name),
+            call: escapeHtml(unlockItem.functionCall),
+          })}</div>`
                   : ''
               }
             </div>
@@ -412,9 +415,9 @@ export class ModalManager {
       </div>
       <div class="dragon-rescue-banner">
         <p class="dialogue-text">
-          You found <strong style="color: var(--accent-gold);">+${Number(shardReward) || 0} Byte Shards</strong>!
+          ${t('chest.youFound', { shards: Number(shardReward) || 0 })}
         </p>
-        <p class="muted-text">You now have <strong>${Number(totalShards) || 0} Byte Shards</strong> to spend at Bram's Workshop.</p>
+        <p class="muted-text">${t('chest.youNowHave', { shards: Number(totalShards) || 0 })}</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-primary" data-close>${t('modal.awesome')}</button>
@@ -437,8 +440,8 @@ export class ModalManager {
     const toNextHint = totalEggs % 2 === 1 ? 1 : 2;
     const hintLine =
       !alreadyFound && totalEggs % 2 === 0
-        ? '✨ You discovered 2 Easter Eggs and unlocked <strong>+1 Bonus Hint</strong>!'
-        : `Find <strong>${toNextHint} more</strong> Easter Egg${toNextHint === 1 ? '' : 's'} to earn your next Bonus Hint! (Current Bonus Hints: <strong>${bonusHints}</strong>)`;
+        ? t('egg.unlockedBonusHint')
+        : tPlural('egg.findMore', toNextHint, { hints: bonusHints });
 
     this.open(
       `
@@ -507,14 +510,14 @@ export class ModalManager {
     const getHintGateMessage = (nextTierNum, isMc) => {
       if (nextTierNum === 2 && failedAttempts < 1) {
         return isMc
-          ? 'Try picking an answer first! Make at least <strong>1 attempt</strong> before unlocking <strong>Hint 2: Pattern</strong>. Guessing and checking helps you learn!'
-          : 'Give your code a try first! Press <strong>▶ Run Python Spell</strong> at least once before unlocking <strong>Hint 2: Pattern</strong>. Making mistakes is how Code-Tamers learn!';
+          ? t('hint.gate.firstAnswer')
+          : t('hint.gate.firstRun');
       }
       if (nextTierNum >= 3 && failedAttempts < 2) {
         const remaining = 2 - failedAttempts;
         return isMc
-          ? `Almost! Try <strong>${remaining} more answer${remaining === 1 ? '' : 's'}</strong> (2 attempts total) before unlocking <strong>Hint ${nextTierNum}</strong>. You've got this!`
-          : `Almost! Try running your code <strong>${remaining} more time${remaining === 1 ? '' : 's'}</strong> (2 attempts total) before unlocking <strong>Hint ${nextTierNum}</strong>. You've got this!`;
+          ? tPlural('hint.gate.moreAnswers', remaining, { tier: nextTierNum })
+          : tPlural('hint.gate.moreRuns', remaining, { tier: nextTierNum });
       }
       return null;
     };
@@ -532,10 +535,10 @@ export class ModalManager {
       if (trial.trialType === 'multiple_choice') {
         const right = (trial.choices || []).find((c) => c.id === trial.correctChoiceId);
         return right
-          ? `Secret Answer: "${right.label}". ${right.explanation || ''}`
+          ? t('hint.secretAnswer', { label: right.label, explanation: right.explanation || '' })
           : t('trial.choice.retryHint');
       }
-      return `Pip's Secret Solution Guide:\n${trial.referenceSolution || ''}`;
+      return t('hint.secretSolutionGuide', { solution: trial.referenceSolution || '' });
     };
 
     const hintTiers = [
@@ -571,7 +574,9 @@ export class ModalManager {
         return `
           <div class="hint-box" style="margin-bottom:8px; border-color: var(--accent-emerald);">
             <div class="hint-box-title">${t('modal.pip-s-worked-example')}</div>
-            <div style="margin-bottom:6px;">All hints used! Here is how to solve this one: <strong>${escapeHtml(right.label)}</strong></div>
+            <div style="margin-bottom:6px;">${t('hint.allUsedChoice', {
+              answer: `<strong>${escapeHtml(right.label)}</strong>`,
+            })}</div>
             ${right.code ? `<pre class="mc-code-snippet" style="margin-bottom:6px;"><code>${escapeHtml(right.code)}</code></pre>` : ''}
             <div>${renderSafeMarkdown(right.explanation || '')}</div>
           </div>
@@ -624,7 +629,7 @@ export class ModalManager {
             <div class="modal-badges">
               <span class="pill pill-green">✓ COMPLETED</span>
               <span class="pill pill-blue">${escapeHtml(realm.name)}</span>
-              ${bonusHints > 0 ? `<span class="pill pill-violet">✨ +${bonusHints} Bonus Hint${bonusHints === 1 ? '' : 's'}</span>` : ''}
+              ${bonusHints > 0 ? `<span class="pill pill-violet">${tPlural('trial.pill.bonusHints', bonusHints)}</span>` : ''}
               ${conceptLabels.map((l) => `<span class="pill pill-concept">${escapeHtml(l)}</span>`).join('')}
             </div>
           </div>
@@ -635,7 +640,7 @@ export class ModalManager {
           <div class="trial-complete-icon">✓</div>
           <h3 class="trial-complete-title">${t('modal.trial-already-mastered')}</h3>
           <p class="dialogue-text">
-            You've already mastered this Trial and claimed its <strong>${trial.shardReward} Byte Shards</strong>!
+            ${t('trial.alreadyMasteredNote', { shards: trial.shardReward })}
           </p>
           <p class="muted-text" style="margin:0;">
             <strong>${t('modal.goal')}</strong> ${renderSafeMarkdown(trial.objective)}
@@ -681,7 +686,7 @@ export class ModalManager {
             <h2>✓ ${escapeHtml(trial.title)}</h2>
             <div class="modal-badges">
               <span class="pill pill-green">${isPractice ? t('trial.done.pillPractice') : trial.isBonus ? t('trial.done.pillBonus') : trial.skillRuneFor ? t('trial.done.pillRune') : t('trial.done.pill')}</span>
-              ${solvedInChallenge ? `<span class="pill pill-violet">🏆 CHALLENGE MASTERED (+${CHALLENGE_BONUS_SHARDS} Bonus 💎)</span>` : ''}
+              ${solvedInChallenge ? `<span class="pill pill-violet">${t('trial.pill.challengeMastered', { bonus: CHALLENGE_BONUS_SHARDS })}</span>` : ''}
               <span class="pill pill-blue">${escapeHtml(realm.name)}</span>
             </div>
           </div>
@@ -696,8 +701,11 @@ export class ModalManager {
               isPractice
                 ? t('trial.done.alreadyClaimed')
                 : solvedInChallenge
-                  ? `Chirp! Pip does a double backflip! You conquered Challenge Mode and earned <strong style="color: var(--accent-gold);">+${totalAwardedShards} Byte Shards</strong> (including <strong>+${CHALLENGE_BONUS_SHARDS} Challenge Bonus</strong>)!`
-                  : `Chirp! Pip does a backflip! You earned <strong style="color: var(--accent-gold);">+${trial.shardReward} Byte Shards</strong> and saved your progress!`
+                  ? t('trial.done.rewardChallenge', {
+                      shards: totalAwardedShards,
+                      bonus: CHALLENGE_BONUS_SHARDS,
+                    })
+                  : t('trial.done.reward', { shards: trial.shardReward })
             }
           </p>
           ${
@@ -713,10 +721,10 @@ export class ModalManager {
               `
               : ''
           }
-          ${explanation ? `<div class="objective-box" style="width:100%; text-align:left;"><strong>🐉 Pip explains:</strong> ${renderSafeMarkdown(explanation)}</div>` : ''}
+          ${explanation ? `<div class="objective-box" style="width:100%; text-align:left;"><strong>${t('trial.pipExplains')}</strong> ${renderSafeMarkdown(explanation)}</div>` : ''}
           ${!isPractice && unlockNote ? `<div class="upgrade-callout" style="width:100%;">✨ ${renderSafeMarkdown(unlockNote)}</div>` : ''}
-          ${!isPractice && unlockItem ? `<p class="muted-text" style="margin:0;">New blueprint ready in Bram's Workshop: <strong>${escapeHtml(unlockItem.name)}</strong> (<code>${escapeHtml(unlockItem.functionCall)}</code>)</p>` : ''}
-          ${stdout ? `<div class="console-stdout" style="width:100%; text-align:left;">Output:\n${escapeHtml(stdout)}</div>` : ''}
+          ${!isPractice && unlockItem ? `<p class="muted-text" style="margin:0;">${t('trial.newBlueprint', { item: escapeHtml(unlockItem.name), call: escapeHtml(unlockItem.functionCall) })}</p>` : ''}
+          ${stdout ? `<div class="console-stdout" style="width:100%; text-align:left;">${t('editor.outputLabel')}\n${escapeHtml(stdout)}</div>` : ''}
         </div>
 
         <div class="modal-footer">
@@ -755,10 +763,10 @@ export class ModalManager {
               <span class="pill pill-blue">${escapeHtml(realm.name)}</span>
               ${
                 isPractice
-                  ? '<span class="pill pill-green">✓ COMPLETED · Practice Mode (No Extra Shards)</span>'
+                  ? `<span class="pill pill-green">${t('trial.pill.completedPractice')}</span>`
                   : `<span class="pill pill-gold">+${trial.shardReward} Byte Shards</span>`
               }
-              ${bonusHints > 0 ? `<span class="pill pill-violet">✨ +${bonusHints} Bonus Hint${bonusHints === 1 ? '' : 's'}</span>` : ''}
+              ${bonusHints > 0 ? `<span class="pill pill-violet">${tPlural('trial.pill.bonusHints', bonusHints)}</span>` : ''}
               ${conceptLabels.map((l) => `<span class="pill pill-concept">${escapeHtml(l)}</span>`).join('')}
             </div>
           </div>
@@ -787,7 +795,7 @@ export class ModalManager {
 
         <div class="editor-actions">
           <button id="btn-trial-hint" class="btn btn-gold" ${maxHints === 0 ? 'disabled' : ''}>
-            💡 Ask Pip (Hint 1/${maxHints})
+            ${t('hint.btn.ask', { n: 1, max: maxHints })}
           </button>
         </div>
 
@@ -846,11 +854,11 @@ export class ModalManager {
             hintBtn.textContent = t('hint.btn.showExample');
             hintBtn.disabled = false;
           } else {
-            hintBtn.textContent = `💡 All ${effMax} Hint${effMax === 1 ? '' : 's'} Shown`;
+            hintBtn.textContent = tPlural('hint.btn.allShown', effMax);
             hintBtn.disabled = true;
           }
         } else {
-          hintBtn.textContent = `💡 Ask Pip (Hint ${hintsUsed + 1}/${effMax})`;
+          hintBtn.textContent = t('hint.btn.ask', { n: hintsUsed + 1, max: effMax });
         }
       });
 
@@ -918,7 +926,9 @@ export class ModalManager {
       const intro = trial.introChoice;
       const choices = Array.isArray(intro.choices) ? intro.choices : [];
       const letters = ['A', 'B', 'C', 'D'];
-      const stepTitle = intro.title ? `${trial.title} — ${intro.title}` : trial.title;
+      const stepTitle = intro.title
+        ? t('trial.stepTitle', { trial: trial.title, step: intro.title })
+        : trial.title;
 
       this.open(
         `
@@ -930,7 +940,7 @@ export class ModalManager {
               <span class="pill pill-blue">${escapeHtml(realm.name)}</span>
               ${
                 isPractice
-                  ? '<span class="pill pill-green">✓ COMPLETED · Practice Mode</span>'
+                  ? `<span class="pill pill-green">${t('trial.pill.completedPracticeShort')}</span>`
                   : `<span class="pill pill-gold">+${trial.shardReward} Byte Shards (after Step 2)</span>`
               }
               ${conceptLabels.map((l) => `<span class="pill pill-muted">${escapeHtml(l)}</span>`).join('')}
@@ -1056,7 +1066,7 @@ export class ModalManager {
             trial.bugSummary || t('trial.bug.defaultCode')
           );
         }
-        return 'Lord Null broke this code! Read it carefully, spot what is wrong, and run your fix. <em>(A detailed bug clue unlocks after your first test run, or in Explorer mode.)</em>';
+        return t('trial.bug.lockedClue');
       };
 
       const renderObjectiveInnerHtml = () => {
@@ -1074,16 +1084,18 @@ export class ModalManager {
           <div>
             <h2>${isPractice ? '✓ ' : isFixBug ? '🐛 ' : '★ '}${escapeHtml(trial.title)}</h2>
             <div class="modal-badges">
-              ${hasIntroChoice ? '<span class="pill pill-green">✓ Step 1 Done · ⌨️ Step 2 of 2: Code It!</span>' : ''}
+              ${hasIntroChoice ? `<span class="pill pill-green">${t('trial.pill.step2')}</span>` : ''}
               <span class="pill pill-blue">${escapeHtml(realm.name)}</span>
-              <span class="pill pill-muted" id="trial-diff-badge">Mode: ${escapeHtml(currentMode)}</span>
+              <span class="pill pill-muted" id="trial-diff-badge">${t('trial.mode.badge', {
+                mode: escapeHtml(currentMode),
+              })}</span>
               ${
                 isPractice
-                  ? '<span class="pill pill-green">✓ COMPLETED · Practice Mode (No Extra Shards)</span>'
+                  ? `<span class="pill pill-green">${t('trial.pill.completedPractice')}</span>`
                   : `<span class="pill pill-gold">+${trial.shardReward} Byte Shards</span>`
               }
               <span id="trial-draft-badge" class="pill pill-gold ${hasRestoredDraft ? '' : 'hidden'}">${t('modal.restored-your-saved-draft')}</span>
-              ${bonusHints > 0 ? `<span class="pill pill-violet">✨ +${bonusHints} Bonus Hint${bonusHints === 1 ? '' : 's'}</span>` : ''}
+              ${bonusHints > 0 ? `<span class="pill pill-violet">${tPlural('trial.pill.bonusHints', bonusHints)}</span>` : ''}
               ${conceptLabels.map((l) => `<span class="pill pill-concept">${escapeHtml(l)}</span>`).join('')}
             </div>
           </div>
@@ -1102,13 +1114,17 @@ export class ModalManager {
         })}
 
         <div id="trial-challenge-banner" class="challenge-banner ${currentMode === 'challenge' ? '' : 'hidden'}">
-          <span>🏆 <strong>${t('modal.challenge-mode-active')}</strong>: Blank starter box · Hints capped at Hint 1</span>
-          <span class="pill pill-gold">+${CHALLENGE_BONUS_SHARDS} Bonus Shards &amp; 🏆 Badge</span>
+          <span>${t('trial.challengeBanner', {
+            mode: `<strong>${t('modal.challenge-mode-active')}</strong>`,
+          })}</span>
+          <span class="pill pill-gold">${t('trial.challengeBonusPill', {
+            shards: CHALLENGE_BONUS_SHARDS,
+          })}</span>
         </div>
 
         <div id="trial-comment-tip" class="comment-tip-banner ${showCommentTip ? '' : 'hidden'}">
-          <strong>💬 What are <code>#</code> lines?</strong>
-          Lines starting with <code>#</code> are <strong>comments</strong> (notes that Python skips). Type your real Python code on a <strong>new line without <code>#</code></strong>!
+          <strong>${t('trial.commentTipTitle')}</strong>
+          ${t('trial.commentTipBody')}
         </div>
 
         ${
@@ -1151,17 +1167,19 @@ export class ModalManager {
         <div class="editor-actions">
           <button id="btn-trial-run" class="btn btn-primary">${t('modal.run-python-spell')}</button>
           <button id="btn-trial-hint" class="btn btn-gold" ${initialMaxHints === 0 ? 'disabled' : ''}>
-            💡 Ask Pip (Hint 1/${initialMaxHints})
+            ${t('hint.btn.ask', { n: 1, max: initialMaxHints })}
           </button>
           <button id="btn-trial-reset" class="btn btn-ghost">${t('modal.reset-code')}</button>
-          ${hasIntroChoice ? '<button id="btn-review-intro" class="btn btn-ghost">← Review Concept</button>' : ''}
+          ${hasIntroChoice ? `<button id="btn-review-intro" class="btn btn-ghost">${t('trial.btn.reviewConcept')}</button>` : ''}
         </div>
 
         <div id="trial-hints-area" class="hidden"></div>
 
         <div id="trial-output" class="pip-console">
           <div class="pip-console-header">${t('modal.pip-is-watching-your')}</div>
-          <div class="pip-console-body">Write your Python code above and press <strong>${t('modal.run-python-spell-2')}</strong>!</div>
+          <div class="pip-console-body">${t('editor.writeThenRun', {
+            run: `<strong>${t('modal.run-python-spell-2')}</strong>`,
+          })}</div>
         </div>
         `,
         'modal-wide'
@@ -1365,11 +1383,11 @@ export class ModalManager {
             nonEmptyLines.length === 0
               ? `
                 <div class="pip-console-header">${t('modal.pip-points-at-the')}</div>
-                <div class="pip-console-body">Your coding box is empty! Click or tap inside the <strong>${t('modal.type-your-python-code')}</strong> box, type your Python spell, and press <strong>${t('modal.run-python-spell-3')}</strong>!</div>
+                <div class="pip-console-body">${t('editor.emptyBox', { box: `<strong>${t('modal.type-your-python-code')}</strong>`, run: `<strong>${t('modal.run-python-spell-3')}</strong>` })}</div>
               `
               : `
                 <div class="pip-console-header">${t('modal.pip-spots-a-comment')}</div>
-                <div class="pip-console-body">Every line in the coding box starts with <code>#</code>. Those are <strong>comments</strong> (notes that Python skips)! Click inside the coding box, start a new line <strong>without <code>#</code></strong>, type your Python code, and press <strong>${t('modal.run-python-spell-4')}</strong>!</div>
+                <div class="pip-console-body">${t('editor.allComments', { run: `<strong>${t('modal.run-python-spell-4')}</strong>` })}</div>
               `;
           codeEl.focus();
           const endPos = codeEl.value.length;
@@ -1521,12 +1539,12 @@ export class ModalManager {
           <div>
             <h2>⚔️ ${escapeHtml(boss.name)}: ${escapeHtml(boss.title)}</h2>
             <div class="modal-badges">
-              <span class="pill pill-violet">⚔️ Boss Battle (${bossPhases.length} Phases)</span>
+              <span class="pill pill-violet">${t('boss.pill.phases', { count: bossPhases.length })}</span>
               <span class="pill pill-blue">${escapeHtml(realm.name)}</span>
               <span class="pill pill-gold">Element: ${escapeHtml(boss.element)}</span>
               ${
                 isPractice
-                  ? '<span class="pill pill-green">✓ Practice Replay</span>'
+                  ? `<span class="pill pill-green">${t('boss.pill.practiceReplay')}</span>`
                   : `<span class="pill pill-gold">+${trial.shardReward} Byte Shards</span>`
               }
             </div>
@@ -1635,7 +1653,10 @@ export class ModalManager {
           <div class="boss-header-main">
             <h2>⚔️ ${escapeHtml(boss.name)}</h2>
             <div class="modal-badges">
-              <span class="pill pill-violet">Phase ${phaseIdx + 1} of ${totalPhases}</span>
+              <span class="pill pill-violet">${t('boss.pill.phaseOf', {
+              n: phaseIdx + 1,
+              total: totalPhases,
+            })}</span>
               <span class="boss-hp-bar" aria-label="${t('boss.hp.ariaLabel')}">${hpPipsHtml}</span>
               <span class="pill pill-blue">${escapeHtml(phase.title)}</span>
             </div>
@@ -1671,7 +1692,7 @@ export class ModalManager {
 
           <div class="boss-col-right">
             <div class="boss-objective-box">
-              <span class="trial-goal-label">✓ Phase ${phaseIdx + 1} Goal:</span>
+              <span class="trial-goal-label">${t('boss.phaseGoal', { n: phaseIdx + 1 })}</span>
               <span class="boss-objective-text">${renderSafeMarkdown(phase.objective)}</span>
             </div>
 
@@ -1716,7 +1737,9 @@ export class ModalManager {
 
             <div class="editor-actions boss-editor-actions">
               <button id="btn-boss-run" type="button" class="btn btn-gold">${t('modal.cast-spell-run-code')}</button>
-              <button id="btn-boss-hint" type="button" class="btn btn-ghost">💡 Ask Pip (${Math.min(phaseHintsUsed + 1, 3)}/3)</button>
+              <button id="btn-boss-hint" type="button" class="btn btn-ghost">${t('hint.btn.askBoss', {
+            n: Math.min(phaseHintsUsed + 1, 3),
+          })}</button>
               <button id="btn-boss-reset" type="button" class="btn btn-ghost">${t('modal.reset')}</button>
               <button id="btn-boss-next" type="button" class="btn btn-primary${phaseCleared ? '' : ' hidden'}">
                 ${isFinalPhase ? t('boss.btn.free', { dragon: escapeHtml(dragonName) }) : t('boss.btn.nextPhase')}
@@ -1727,7 +1750,9 @@ export class ModalManager {
 
             <div id="boss-output-strip" class="boss-output-strip">
               <div id="boss-variant-pills" class="boss-variant-pills hidden"></div>
-              <div id="boss-console-msg" class="boss-console-msg">Write your Python spell above and press <strong>${t('modal.cast-spell-run-code-2')}</strong>!</div>
+              <div id="boss-console-msg" class="boss-console-msg">${t('boss.writeThenCast', {
+            cast: `<strong>${t('modal.cast-spell-run-code-2')}</strong>`,
+          })}</div>
             </div>
           </div>
         </div>
@@ -1915,7 +1940,7 @@ export class ModalManager {
           return;
         }
         if (used === 1 && failed < 1) {
-          consoleMsgEl.innerHTML = '<strong>🐉 Pip:</strong> Try running your code at least once before unlocking Hint 2!';
+          consoleMsgEl.innerHTML = t('boss.hintGate');
           return;
         }
         bossSession.phaseHintsUsed.set(phase.id, used + 1);
@@ -1994,7 +2019,7 @@ export class ModalManager {
         ? t('boss.arena.victory')
         : t('boss.arena.phaseCleared', { n: phaseIdx + 1 });
           const outLine = result.stdout && result.stdout.trim() ? `<div class="boss-stdout">Output: ${escapeHtml(result.stdout.trim())}</div>` : '';
-          consoleMsgEl.innerHTML = `<strong class="boss-msg-ok">${t('modal.all-arena-checks-passed')}</strong> ${isFinalPhase ? `You defeated ${escapeHtml(boss.name)}!` : 'Press Next Phase to continue!'}${outLine}`;
+          consoleMsgEl.innerHTML = `<strong class="boss-msg-ok">${t('modal.all-arena-checks-passed')}</strong> ${isFinalPhase ? t('boss.defeatedMsg', { boss: escapeHtml(boss.name) }) : t('boss.nextPhaseMsg')}${outLine}`;
 
           // Update HP pips in header immediately
           this.content.querySelectorAll('.boss-hp-pip').forEach((pipEl, i) => {
@@ -2040,7 +2065,7 @@ export class ModalManager {
         if (isFinalPhase) {
           renderCelebrationView({
             stdout: '',
-            explanation: `${boss.name} has been defeated! Walk up to ${dragonName}'s vault to free your dragon friend!`,
+            explanation: t('boss.defeatedExplanation', { boss: boss.name, dragon: dragonName }),
             isPractice,
             solvedInChallenge: currentMode === 'challenge' && !isPractice,
           });
@@ -2133,7 +2158,7 @@ export class ModalManager {
         const qty = Math.max(1, Math.min(50, arrowMatch[1] ? Number(arrowMatch[1]) : 1));
         return {
           id: 'consumable-arrows',
-          name: `Rune Arrows ×${qty}`,
+          name: t('workshop.item.arrows', { qty }),
           shardCost: 5 * qty,
           stackable: true,
         };
@@ -2143,7 +2168,7 @@ export class ModalManager {
         const qty = Math.max(1, Math.min(50, potionMatch[1] ? Number(potionMatch[1]) : 1));
         return {
           id: 'consumable-potions',
-          name: `Starlight Potion ×${qty}`,
+          name: t('workshop.item.potion', { qty }),
           shardCost: 10 * qty,
           stackable: true,
         };
@@ -2278,8 +2303,8 @@ export class ModalManager {
               : Number(workingSave.stats[item.inventoryKey]) || 0;
           const stateClass = canAfford ? 'affordable' : 'unaffordable';
           const badge = canAfford
-            ? `<span class="pill pill-gold">💎 ${cost} each · Owned: ${count}</span>`
-            : `<span class="pill pill-rose">💎 ${cost} each · Owned: ${count}</span>`;
+            ? `<span class="pill pill-gold">${t('workshop.pill.each', { cost, count })}</span>`
+            : `<span class="pill pill-rose">${t('workshop.pill.each', { cost, count })}</span>`;
           return `
             <div class="catalog-item ${stateClass}" data-call="${escapeHtml(item.functionCall)}" data-stackable="1">
               <div>
@@ -2312,14 +2337,14 @@ export class ModalManager {
                   ? 'affordable'
                   : 'unaffordable';
           const badge = isOwned
-            ? '<span class="pill pill-green">✓ Owned (Free to Equip)</span>'
+            ? `<span class="pill pill-green">${t('workshop.pill.owned')}</span>`
             : !realmUnlocked
               ? `<span class="pill pill-muted">🔒 Reach ${escapeHtml(realmLabel)} (${cost} 💎)</span>`
               : isQueued
-                ? `<span class="pill pill-sky">🛒 In Code (${cost} 💎)</span>`
+                ? `<span class="pill pill-sky">${t('workshop.pill.inCode', { cost })}</span>`
                 : canAfford
-                  ? `<span class="pill pill-gold">💎 ${cost} Shards · Ready to Forge!</span>`
-                  : `<span class="pill pill-rose">${cost} 💎 · 🔒 Need ${missing} more</span>`;
+                  ? `<span class="pill pill-gold">${t('workshop.pill.readyToForge', { cost })}</span>`
+                  : `<span class="pill pill-rose">${t('workshop.pill.needMore', { cost, missing })}</span>`;
           return `
             <div class="catalog-item ${stateClass}" data-call="${escapeHtml(item.functionCall)}" ${!realmUnlocked ? `data-locked-realm="${escapeHtml(realmLabel)}"` : ''}>
               <div>
@@ -2338,7 +2363,7 @@ export class ModalManager {
 
     const renderRecipesHtml = () => {
       if (recipes.length === 0) {
-        return '<div class="muted-text">No recipes available yet.</div>';
+        return `<div class="muted-text">${t('workshop.noRecipes')}</div>`;
       }
       return recipes
         .map((r) => {
@@ -2346,8 +2371,8 @@ export class ModalManager {
           const trialsOk = solvedCount >= (Number(r.minSolvedTrials) || 0);
           const unlocked = realmOk && trialsOk;
           const lockLabel = !realmOk
-            ? `🔒 Unlocks when you reach ${getRealmLabel(r.unlockRealmId)}`
-            : `🔒 Solve ${r.minSolvedTrials} Trials to unlock (${solvedCount}/${r.minSolvedTrials})`;
+            ? t('workshop.lockRealm', { realm: getRealmLabel(r.unlockRealmId) })
+            : t('workshop.lockTrials', { needed: r.minSolvedTrials, solved: solvedCount });
           return `
             <div class="ws-recipe-card">
               <div class="ws-card-top">
@@ -2358,7 +2383,7 @@ export class ModalManager {
               ${
                 unlocked
                   ? `<pre class="ws-card-code">${escapeHtml(r.starterCode.trim())}</pre>`
-                  : `<div class="ws-locked-note">${escapeHtml(lockLabel)}. Keep exploring so you learn this Python skill first!</div>`
+                  : `<div class="ws-locked-note">${t('workshop.lockedNote', { label: escapeHtml(lockLabel) })}</div>`
               }
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <span class="muted-text" style="font-size:12px; margin:0;">
@@ -2377,7 +2402,7 @@ export class ModalManager {
     const renderChallengesHtml = () => {
       const doneSet = new Set(workingSave.stats.completedWorkshopChallenges || []);
       if (challenges.length === 0) {
-        return '<div class="muted-text">No review challenges available yet.</div>';
+        return `<div class="muted-text">${t('workshop.noChallenges')}</div>`;
       }
       return challenges
         .map((c) => {
@@ -2401,7 +2426,7 @@ export class ModalManager {
                 ${
                   realmOk
                     ? renderSafeMarkdown(c.prompt)
-                    : `Reach <strong>${escapeHtml(realmLabel)}</strong> to unlock this review challenge!`
+                    : `${t('workshop.reachForChallenge', { realm: escapeHtml(realmLabel) })}`
                 }
               </div>
               <div style="display:flex; justify-content:flex-end;">
@@ -2423,15 +2448,15 @@ export class ModalManager {
         <div>
           <h2>${t('modal.bram-s-tinkerer-workshop')}</h2>
           <div class="modal-badges">
-            <span class="pill pill-gold" id="ws-shards-pill">💎 ${Number(workingSave.byteShards) || 0} Byte Shards</span>
-            <span class="pill pill-blue" id="ws-stats-pill">Charisma: ${Number(workingSave.stats?.charisma) || 0} · Courage: ${Number(workingSave.stats?.courage) || 0}</span>
+            <span class="pill pill-gold" id="ws-shards-pill">${t('workshop.pill.shards', { shards: Number(workingSave.byteShards) || 0 })}</span>
+            <span class="pill pill-blue" id="ws-stats-pill">${t('workshop.pill.stats', { charisma: Number(workingSave.stats?.charisma) || 0, courage: Number(workingSave.stats?.courage) || 0 })}</span>
           </div>
         </div>
         <button class="btn btn-sm btn-ghost" data-close>✕</button>
       </div>
 
       <p class="muted-text" style="margin-top:-6px;">
-        "No buttons in my shop, kid! Write real Python (loops, <code>if</code> checks, functions, or classes) to forge gear, stock stackable items, or try spaced-review challenges!"
+        ${t('workshop.bramPitch')}
       </p>
 
       <div class="workshop-grid">
@@ -2443,7 +2468,7 @@ export class ModalManager {
             </div>
           </div>
           <div id="ws-balance-banner" class="ws-balance-banner">
-            💎 Your Byte Shards: <strong id="ws-balance-value">${Number(workingSave.byteShards) || 0}</strong>
+            ${t('workshop.balanceBanner', { shards: Number(workingSave.byteShards) || 0 })}
           </div>
           <div id="ws-inventory-bar" class="ws-inventory-bar">
             ${renderInventoryHtml()}
@@ -2472,7 +2497,7 @@ export class ModalManager {
               <div id="ws-code-gutter" class="code-gutter" aria-hidden="true"></div>
               <div class="code-textarea-wrap">
                 <div id="ws-code-highlights" class="code-line-highlights" aria-hidden="true"></div>
-                <textarea id="ws-code" class="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" inputmode="text" placeholder="Click a blueprint, load a recipe, or write Python (loops, if, def, class)..."></textarea>
+                <textarea id="ws-code" class="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" inputmode="text" placeholder="${t('workshop.codePlaceholder')}"></textarea>
               </div>
             </div>
           </div>
@@ -2483,7 +2508,7 @@ export class ModalManager {
           </div>
           <div id="ws-output" class="pip-console">
             <div class="pip-console-header">${t('modal.bram-says')}</div>
-            <div class="pip-console-body">Click a blueprint, try a <strong>${t('modal.concept-recipe')}</strong> (like a <code>for</code> loop with <code>forge_arrows(1)</code>), or earn extra shards in <strong>${t('modal.challenges')}</strong>!</div>
+            <div class="pip-console-body">${t('workshop.pipIntro', { recipe: `<strong>${t('modal.concept-recipe')}</strong>`, challenges: `<strong>${t('modal.challenges')}</strong>` })}</div>
           </div>
         </div>
       </div>
@@ -2545,7 +2570,7 @@ export class ModalManager {
         challengeBannerEl.classList.remove('hidden');
         challengeBannerEl.innerHTML = `
           <div>
-            <strong>🎯 Review Challenge: ${escapeHtml(activeChallenge.title)}</strong>
+            <strong>${t('workshop.reviewChallenge', { title: escapeHtml(activeChallenge.title) })}</strong>
             <div style="margin-top:3px;">${renderSafeMarkdown(activeChallenge.prompt)}</div>
           </div>
           <span class="pill pill-gold">+${activeChallenge.shardReward} 💎 Reward</span>
@@ -2614,7 +2639,7 @@ export class ModalManager {
             marks.set(it.lineNumber, {
               kind: 'hl-error',
               icon: '⚠️',
-              badge: `⚠️ OVER BUDGET (need ${need} more 💎)`,
+              badge: t('workshop.overBudgetBadge', { need }),
             });
           } else if (it.overBudget) {
             marks.set(it.lineNumber, {
@@ -2636,14 +2661,14 @@ export class ModalManager {
           cartBarEl.className = 'ws-cart-bar';
           cartBarEl.innerHTML = `
             <span>💎 Have: <strong>${cart.currentShards}</strong></span>
-            <span class="muted-text">Add blueprints or run loops, <code>if</code>, <code>def</code>, or <code>class</code> code!</span>
+            <span class="muted-text">${t('workshop.cartEmptyHint')}</span>
           `;
         } else if (cart.remaining >= 0) {
           cartBarEl.className = 'ws-cart-bar ok';
           cartBarEl.innerHTML = `
             <span>💎 Have: <strong>${cart.currentShards}</strong></span>
             <span>− 🛒 Order (${cart.items.length}): <strong>${cart.totalCost}</strong></span>
-            <span>= ✨ Left After: <strong>${cart.remaining}</strong></span>
+            <span>${t('workshop.cartLeftAfter', { remaining: cart.remaining })}</span>
           `;
         } else {
           const shortBy = Math.abs(cart.remaining);
@@ -2651,16 +2676,34 @@ export class ModalManager {
           const lineRows = cart.items
             .map((it) => {
               if (it.alreadyOwned) {
-                return `<div class="ws-cart-line ok">Line ${it.lineNumber}: ${escapeHtml(it.name)} (Owned · 0 💎) ✓</div>`;
+                return `<div class="ws-cart-line ok">${t('workshop.cart.owned', {
+              line: it.lineNumber,
+              name: escapeHtml(it.name),
+            })}</div>`;
               }
               if (it.wentOverHere) {
                 const need = Math.max(1, it.cost - Math.max(0, it.shardsBefore));
-                return `<div class="ws-cart-line over-trigger">⚠️ <strong>Line ${it.lineNumber}</strong>: ${escapeHtml(it.name)} (−${it.cost} 💎): <strong>went over budget here!</strong> (had ${Math.max(0, it.shardsBefore)} 💎, need ${need} more)</div>`;
+                return `<div class="ws-cart-line over-trigger">${t('workshop.cart.overTrigger', {
+              line: it.lineNumber,
+              name: escapeHtml(it.name),
+              cost: it.cost,
+              had: Math.max(0, it.shardsBefore),
+              need,
+            })}</div>`;
               }
               if (it.overBudget) {
-                return `<div class="ws-cart-line over-after">Line ${it.lineNumber}: ${escapeHtml(it.name)} (−${it.cost} 💎): still over budget</div>`;
+                return `<div class="ws-cart-line over-after">${t('workshop.cart.overAfter', {
+              line: it.lineNumber,
+              name: escapeHtml(it.name),
+              cost: it.cost,
+            })}</div>`;
               }
-              return `<div class="ws-cart-line ok">Line ${it.lineNumber}: ${escapeHtml(it.name)} (−${it.cost} 💎 → ${it.shardsAfter} left) ✓</div>`;
+              return `<div class="ws-cart-line ok">${t('workshop.cart.spent', {
+              line: it.lineNumber,
+              name: escapeHtml(it.name),
+              cost: it.cost,
+              left: it.shardsAfter,
+            })}</div>`;
             })
             .join('');
           cartBarEl.className = 'ws-cart-bar over';
@@ -2668,7 +2711,12 @@ export class ModalManager {
             <div class="ws-cart-summary">
               <span>💎 Have: <strong>${cart.currentShards}</strong></span>
               <span>− 🛒 Order (${cart.items.length}): <strong>${cart.totalCost}</strong></span>
-              <span>= 🔒 <strong>Short by ${shortBy} 💎</strong>${overLine ? ` (over budget on <strong>Line ${overLine.lineNumber}</strong>)` : ''}</span>
+              <span>${t('workshop.cartShortBy', {
+              short: shortBy,
+              where: overLine
+                ? t('workshop.cartOverOnLine', { line: overLine.lineNumber })
+                : '',
+            })}</span>
             </div>
             <div class="ws-cart-lines">${lineRows}</div>
           `;
@@ -2686,7 +2734,7 @@ export class ModalManager {
             outputEl.className = 'pip-console error';
             outputEl.innerHTML = `
               <div class="pip-console-header">${t('modal.blueprint-sealed')}</div>
-              <div class="pip-console-body">Bram taps his map: Keep rescuing dragons and reach <strong>${escapeHtml(lockedRealm)}</strong> to unlock this blueprint!</div>
+              <div class="pip-console-body">${t('workshop.bramLockedRealm', { realm: escapeHtml(lockedRealm) })}</div>
             `;
             return;
           }
@@ -2778,7 +2826,7 @@ export class ModalManager {
             doneList.push(chal.id);
             workingSave.stats.completedWorkshopChallenges = doneList;
             workingSave.byteShards = (Number(workingSave.byteShards) || 0) + (Number(chal.shardReward) || 0);
-            shardsPill.textContent = `💎 ${workingSave.byteShards} Byte Shards`;
+            shardsPill.textContent = t('workshop.pill.shards', { shards: workingSave.byteShards });
             if (balanceVal) balanceVal.textContent = String(workingSave.byteShards);
             if (onSaveUpdated) {
               onSaveUpdated(workingSave);
@@ -2792,10 +2840,13 @@ export class ModalManager {
             <div class="pip-console-body">
               ${
                 firstTime
-                  ? `Bram rings the anvil! You earned <strong style="color:var(--accent-gold);">+${chal.shardReward} Byte Shards</strong> for completing <strong>${escapeHtml(chal.title)}</strong>!`
-                  : `Spot-on practice run on <strong>${escapeHtml(chal.title)}</strong>! (Bonus shards already claimed.)`
+                  ? t('workshop.challengeReward', {
+                      shards: chal.shardReward,
+                      title: escapeHtml(chal.title),
+                    })
+                  : t('workshop.challengePractice', { title: escapeHtml(chal.title) })
               }
-              ${res.stdout ? `<div class="console-stdout" style="margin-top:6px;">Output:\n${escapeHtml(res.stdout)}</div>` : ''}
+              ${res.stdout ? `<div class="console-stdout" style="margin-top:6px;">${t('editor.outputLabel')}\n${escapeHtml(res.stdout)}</div>` : ''}
             </div>
           `;
         } else {
@@ -2856,9 +2907,9 @@ export class ModalManager {
         workingSave.ownedUnlockIds = [...res.ownedUnlockIds];
         workingSave.byteShards = res.byteShards;
 
-        shardsPill.textContent = `💎 ${workingSave.byteShards} Byte Shards`;
+        shardsPill.textContent = t('workshop.pill.shards', { shards: workingSave.byteShards });
         if (balanceVal) balanceVal.textContent = String(workingSave.byteShards);
-        statsPill.textContent = `Charisma: ${workingSave.stats.charisma} · Courage: ${workingSave.stats.courage}`;
+        statsPill.textContent = t('workshop.pill.stats', { charisma: workingSave.stats.charisma, courage: workingSave.stats.courage });
         codeEl.value = '';
         refreshCartAndCatalog();
 
@@ -2883,22 +2934,41 @@ export class ModalManager {
           const leftAtFailure = Number(shardMatch[3]);
           const spentEarlier = Math.max(0, startShards - leftAtFailure);
           const missing = Math.max(1, neededCost - leftAtFailure);
-          const lineTag = res.errorLine ? ` on <strong>Line ${Number(res.errorLine)}</strong>` : '';
+          const lineTag = res.errorLine
+          ? t('workshop.onLine', { line: Number(res.errorLine) })
+          : '';
           if (res.errorLine) {
             const errLn = Number(res.errorLine);
             wsGutter.setMarks(
-              new Map([[errLn, { kind: 'hl-error', icon: '⚠️', badge: `⚠️ OVER BUDGET (need ${missing} more 💎)` }]])
+              new Map([[errLn, { kind: 'hl-error', icon: '⚠️', badge: t('workshop.overBudgetBadge', { need: missing }) }]])
             );
             wsGutter.scrollToLine(errLn);
           }
           outputEl.className = 'pip-console error ws-insufficient-alert';
           outputEl.innerHTML = `
-            <div class="pip-console-header">🔒 Over budget${lineTag} — nothing was spent!</div>
+            <div class="pip-console-header">${t('workshop.overBudgetHeader', { line: lineTag })}</div>
             <div class="pip-console-body">
               ${
                 spentEarlier > 0
-                  ? `You have <strong>${startShards} 💎</strong> total. Earlier lines used <strong>${spentEarlier} 💎</strong> (leaving <strong>${leftAtFailure} 💎</strong>), then <strong>${escapeHtml(itemName)}</strong>${lineTag} costs <strong>${neededCost} 💎</strong> (short by <strong>${missing} 💎</strong>). Delete${res.errorLine ? ` Line ${Number(res.errorLine)}` : ' a line'} and run again!`
-                  : `You have <strong>${startShards} 💎</strong>, and <strong>${escapeHtml(itemName)}</strong>${lineTag} costs <strong>${neededCost} 💎</strong>. Earn <strong>${missing} more Byte Shards</strong> from Trials or hidden chests!`
+                  ? t('workshop.budget.afterEarlier', {
+                      start: startShards,
+                      spent: spentEarlier,
+                      left: leftAtFailure,
+                      item: escapeHtml(itemName),
+                      where: lineTag,
+                      cost: neededCost,
+                      missing,
+                      del: res.errorLine
+                        ? t('workshop.budget.deleteLine', { line: Number(res.errorLine) })
+                        : t('workshop.budget.deleteAnyLine'),
+                    })
+                  : t('workshop.budget.tooExpensive', {
+                      start: startShards,
+                      item: escapeHtml(itemName),
+                      where: lineTag,
+                      cost: neededCost,
+                      missing,
+                    })
               }
             </div>
           `;
@@ -3054,7 +3124,7 @@ export class ModalManager {
           <div class="modal-badges">
             <span class="pill pill-gold">${t('modal.64-bit-crown-champion')}</span>
             <span class="pill pill-green">🧙 ${escapeHtml(heroName)}</span>
-            <span class="pill pill-blue">💎 ${shards} Byte Shards</span>
+            <span class="pill pill-blue">${t('workshop.pill.shards', { shards })}</span>
           </div>
         </div>
         <button class="btn btn-sm btn-ghost" data-close aria-label="Close">✕</button>
@@ -3089,7 +3159,7 @@ export class ModalManager {
         </div>
         <div class="hof-stat-card">
           <div class="hof-stat-value">✦ ${stats.totalSecrets}</div>
-          <div class="hof-stat-label">Secrets (${stats.solvedBonusCount} Bonus · ${stats.foundEggsCount} Eggs)</div>
+          <div class="hof-stat-label">${t('hof.secretsLabel', { bonus: stats.solvedBonusCount, eggs: stats.foundEggsCount })}</div>
         </div>
       </div>
 
@@ -3174,7 +3244,7 @@ export class ModalManager {
         qrSvg = renderQrSvg(linkUrl, {
           size: 168,
           quietZone: 4,
-          label: `Scan to link ${heroName || 'Hero'} to Parent Console`,
+          label: t('qr.scanToLink', { hero: heroName || t('hero.genericName') }),
         });
       } catch {
         qrSvg = '';
@@ -3212,9 +3282,9 @@ export class ModalManager {
             ? `
             <div id="hero-code-parent-zone" class="parent-link-zone">
               <div class="hero-code-zone-label">👤 Back Up &amp; Track Progress</div>
-              <h3>Scan to Link to an Account</h3>
+              <h3>${t('link.scanHeading')}</h3>
               <p class="muted-text" style="margin:0; font-size:12.5px;">
-                Connect to your account or a parent's phone to sync progress, tune difficulty &amp; Pip hints, and recover this hero anytime.
+                ${t('link.scanNote')}
               </p>
               ${qrSvg ? `<div class="qr-card">${qrSvg}</div>` : ''}
               <a href="${escapeHtml(linkUrl)}" class="parent-same-device-link">
@@ -3227,7 +3297,10 @@ export class ModalManager {
       </div>
 
       <p class="muted-text" style="margin-top:6px; font-size:12.5px;">
-        <strong>${t('modal.want-to-link-later')}</strong> No problem — tap <strong>${t('modal.link-account')}</strong> on the title screen anytime.
+        ${t('heroCode.linkLaterNote', {
+              question: `<strong>${t('modal.want-to-link-later')}</strong>`,
+              link: `<strong>${t('modal.link-account')}</strong>`,
+            })}
       </p>
 
       <div class="modal-footer">
@@ -3303,7 +3376,7 @@ export class ModalManager {
       qrSvg = renderQrSvg(linkUrl, {
         size: 184,
         quietZone: 4,
-        label: `Scan to link ${heroName || 'Hero'} to Parent Console`,
+        label: t('qr.scanToLink', { hero: heroName || t('hero.genericName') }),
       });
     } catch {
       qrSvg = '';
@@ -3314,9 +3387,9 @@ export class ModalManager {
       `
       <div class="modal-header">
         <div>
-          <h2>🔗 Link ${escapeHtml(heroName || 'Hero')} to an Account</h2>
+          <h2>${t('link.modalTitle', { hero: escapeHtml(heroName || t('hero.genericName')) })}</h2>
           <div class="modal-badges">
-            <span class="pill pill-blue">Valid for ${mins} minutes</span>
+            <span class="pill pill-blue">${tPlural('link.validFor', mins)}</span>
           </div>
         </div>
         <button class="btn btn-sm btn-ghost" data-close aria-label="Close">✕</button>
@@ -3495,7 +3568,7 @@ export class ModalManager {
       </div>
 
       <p class="dialogue-text">
-        Your Hero Code session for <strong>${escapeHtml(heroName || 'your hero')}</strong> was updated or expired.
+        ${t('heroCode.sessionUpdated', { hero: escapeHtml(heroName || t('hero.yourHeroFallback')) })}
       </p>
       <p class="muted-text">${t('modal.don-t-worry-pip')}</p>
 
@@ -3563,7 +3636,7 @@ export class ModalManager {
         <button id="btn-menu-workshop" type="button" class="btn btn-gold">${t('modal.open-bram-s-workshop')}</button>
         ${
           isGuestCloudflare
-            ? '<button id="btn-menu-hero-code" type="button" class="btn btn-sky">☁️ Save to Cloud (Get Hero Code)</button>'
+            ? `<button id="btn-menu-hero-code" type="button" class="btn btn-sky">${t('menu.btn.saveToCloud')}</button>`
             : ''
         }
         <button id="btn-menu-save" type="button" class="btn btn-ghost">${t('modal.save-progress-now')}</button>
@@ -3715,14 +3788,17 @@ export class ModalManager {
       <p class="dialogue-text">
         ${
           isSwitching
-            ? `Switch from <strong>${escapeHtml(currentHeroName)}</strong> to <strong>${escapeHtml(heroName || 'Hero')}</strong> on this device?`
-            : `Ready to play as <strong>${escapeHtml(heroName || 'Hero')}</strong> on this device?`
+            ? t('play.switchFromTo', {
+              from: escapeHtml(currentHeroName),
+              to: escapeHtml(heroName || t('hero.genericName')),
+            })
+          : t('play.readyToPlayAs', { hero: escapeHtml(heroName || t('hero.genericName')) })
         }
       </p>
       <p class="muted-text" style="margin-top:0;">
         ${
           isSwitching
-            ? `${escapeHtml(currentHeroName)}'s cloud progress stays completely safe.`
+            ? t('play.currentHeroSafe', { hero: escapeHtml(currentHeroName) })
             : t('play.autoSaveNote')
         }
       </p>
@@ -3818,7 +3894,9 @@ export class ModalManager {
       </div>
 
       <p class="dialogue-text">
-        Choose a new name for <strong>${escapeHtml(initialName || 'your hero')}</strong>!
+        ${t('rename.chooseFor', {
+            hero: escapeHtml(initialName || t('hero.yourHeroFallback')),
+          })}
       </p>
 
       <div style="display:flex; flex-direction:column; gap:10px;">

@@ -85,6 +85,14 @@ const ALLOW = [
     text: 'Forge Your Hero — Pyria',
     why: 'browser tab title; the dash separates the page from the game name rather than joining a sentence',
   },
+  // Pure separator templates: no words of their own, only placeholders and the
+  // punctuation between them, in a tab title or a modal subtitle. Listed one by
+  // one rather than as a blanket " — " rule so a real sentence with an em-dash
+  // still fails.
+  { file: 'web/i18n/en.js', text: '{hero} — Pyria', why: 'tab title separator, no prose' },
+  { file: 'web/i18n/en.js', text: '{hero} · {realm} — Pyria', why: 'tab title separator, no prose' },
+  { file: 'web/i18n/en.js', text: '{realm} — {trial}', why: 'cutscene subtitle separator, no prose' },
+  { file: 'web/i18n/en.js', text: '{trial} — {step}', why: 'trial step title separator, no prose' },
 ];
 const allowUsed = new Set();
 

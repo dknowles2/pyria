@@ -2,7 +2,7 @@
 // (<iframe sandbox="allow-scripts">, NO allow-same-origin) with 3-second hard timeout
 // & Pip's Kid-Friendly Error Translator.
 
-import { t } from './i18n.js?v=20261130b';
+import { t } from './i18n.js?v=20261130c';
 
 const EXECUTION_TIMEOUT_MS = 3000;
 const BOOT_TIMEOUT_MS = 20000;

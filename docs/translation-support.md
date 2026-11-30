@@ -13,7 +13,7 @@ Tracking issue: https://github.com/dknowles2/pyria/issues/194
 | --- | --- |
 | Locale resolution, catalogs, `t()`, `tPlural()`, DOM hydration | [web/js/i18n.js](../web/js/i18n.js) |
 | Which content strings may be translated, how they are keyed, overlay merge | [web/js/contentI18n.js](../web/js/contentI18n.js) |
-| English UI catalog (436 keys) | [web/i18n/en.js](../web/i18n/en.js) |
+| English UI catalog (612 keys) | [web/i18n/en.js](../web/i18n/en.js) |
 | Content overlay loading and the per-locale overlay manifest | `fetchEra` / `fetchMap` / `localizeConfig` in [web/js/api.js](../web/js/api.js) |
 | Per-hero `locale` preference | [worker/types.ts](../worker/types.ts), [worker/validation.ts](../worker/validation.ts) |
 | Marks `data-i18n` in the HTML, converts template-literal text in `web/js`, and writes overlay manifests | [scripts/i18n-extract.mjs](../scripts/i18n-extract.mjs) |
@@ -58,14 +58,42 @@ handling:
    a translator handed `You now have` and `to spend.` as separate keys cannot
    reorder them. The extractor deliberately skips them; a human groups them.
 
-The first two shapes are converted in `modals.js` and `main.js`. What remains in
-those two files is shape 3 plus a handful of fallbacks, and the ratchet in
-`test:i18n` keeps counting it.
+All three shapes are converted in `modals.js` and `main.js`. What remains in
+those two files is developer-facing (`console.warn`), CSS selectors, inline
+styles, the arena action trace (`move_down() -> BONK!`, which reads as program
+output), and the `'Error'` fallback for a Python error type.
 
-**The ratchet counts all three shapes.** An earlier version only scanned quoted
-JS literals, which made it blind to shapes 2 and 3 — it reported 145 when the
-real figure was 423. If you change that heuristic, expect the number to move a
-long way.
+### A placeholder carries data, never words or markup
+
+This is the rule that is easy to get wrong. Build the sentence in the catalog
+and pass only values:
+
+```js
+// Wrong: "more" and the <strong> are built in JS, so no translation can reach
+// them. The es test run rendered "1 more" in the middle of a Spanish sentence.
+tPlural('egg.findMore', n, { more: `<strong>${n} more</strong>` })
+
+// Right: the markup and the word live in the template.
+tPlural('egg.findMore', n, { hints: bonusHints })
+// 'egg.findMore.one': 'Find <strong>{count} more</strong> Easter Egg to …'
+```
+
+Markup inside a key is fine — these strings go through `innerHTML` already, and
+`test:i18n` checks that a translation keeps the same `{placeholders}`.
+
+**The ratchet counts all three shapes.** Getting that heuristic right took three
+passes, and each one moved the number a long way:
+
+| Heuristic | Reported |
+| --- | --- |
+| quoted JS literals only | 145 |
+| plus HTML text in template literals | 338 |
+| plus interpolated sentences | 423 |
+| plus sentences containing inline markup (it rejected any string with `<`) | 465 |
+
+If you change it again, expect another jump. What it counts now is: a string
+whose words survive stripping `${...}` and `<...>`, that is not a CSS selector,
+a class list, a style declaration or a bare call.
 
 The other known gap is assertion messages inside `testCode`, which section 5
 covers.
