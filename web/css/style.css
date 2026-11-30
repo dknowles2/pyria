@@ -3111,6 +3111,51 @@ textarea, input, pre, code {
   min-height: 145px;
 }
 
+.mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+
+.mode-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.mode-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-panel-alt);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.mode-pill:hover {
+  border-color: var(--accent-sky);
+  color: var(--text-main);
+}
+
+.mode-pill.active {
+  border-color: var(--accent-gold);
+  background: rgba(246, 201, 69, 0.18);
+  color: var(--accent-gold);
+}
+
+.btn-xs {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
 .boss-editor-actions {
   display: flex;
   flex-wrap: wrap;

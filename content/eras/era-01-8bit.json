@@ -2332,7 +2332,7 @@
                   }
                 ],
                 "hints": {
-                  "tier1_nudge": "Check if spot == \"CORE\". Inside if, set unlocked to True and cast \"FREE\". Inside else, set unlocked to False.",
+                  "tier1_nudge": "Compare spot with == inside an if/else to set unlocked to True or False, and cast the unlock spell only when it matches.",
                   "tier2_pattern": "if spot == \"<word>\":\n    unlocked = True\n    cast_spell(\"<spell>\")\nelse:\n    unlocked = False",
                   "tier3_walkthrough": "Type:\nif spot == \"CORE\":\n    unlocked = True\n    cast_spell(\"FREE\")\nelse:\n    unlocked = False"
                 }
@@ -3276,7 +3276,7 @@
                   }
                 ],
                 "hints": {
-                  "tier1_nudge": "Use if, elif, and else with >= to choose between MELT, WARM, and TAP.",
+                  "tier1_nudge": "Use if, elif, and else with >= to pick the right spell for high, medium, or low frost.",
                   "tier2_pattern": "if frost >= 20:\n    cast_spell(\"<s1>\")\nelif frost >= 10:\n    cast_spell(\"<s2>\")\nelse:\n    cast_spell(\"<s3>\")",
                   "tier3_walkthrough": "Type:\nif frost >= 20:\n    cast_spell(\"MELT\")\nelif frost >= 10:\n    cast_spell(\"WARM\")\nelse:\n    cast_spell(\"TAP\")"
                 }
@@ -4279,7 +4279,7 @@
                   }
                 ],
                 "hints": {
-                  "tier1_nudge": "Clean read_boss_shield() with .strip().upper(), then combine code == \"BRAMBLE\" and len(code) > 5 using and.",
+                  "tier1_nudge": "Clean read_boss_shield() with .strip() and .upper(), then use and to check both the word and its length with len().",
                   "tier2_pattern": "code = read_boss_shield().strip().upper()\nif code == \"<word>\" and len(code) > 5:\n    cast_spell(\"<s1>\")\nelse:\n    cast_spell(\"<s2>\")",
                   "tier3_walkthrough": "Type:\ncode = read_boss_shield().strip().upper()\nif code == \"BRAMBLE\" and len(code) > 5:\n    cast_spell(\"AWAKEN\")\nelse:\n    cast_spell(\"WAIT\")"
                 }
@@ -5006,7 +5006,7 @@
                 ],
                 "variants": [],
                 "hints": {
-                  "tier1_nudge": "Move right twice, move down once, multiply 5 * 6 into bubbles, and use str(bubbles) when gluing with +.",
+                  "tier1_nudge": "Walk right twice and down once to the pad, multiply the two numbers into bubbles, and turn bubbles into text with str() before gluing with +.",
                   "tier2_pattern": "move_right()\nmove_right()\nmove_down()\nbubbles = <a_num> * <b_num>\ncast_spell(\"POWER:\" + str(<var>))",
                   "tier3_walkthrough": "Type:\nmove_right()\nmove_right()\nmove_down()\nbubbles = 5 * 6\ncast_spell(\"POWER:\" + str(bubbles))"
                 }
@@ -5820,7 +5820,7 @@
                 ],
                 "variants": [],
                 "hints": {
-                  "tier1_nudge": "Use for step in range(5): with move_right() indented inside, then interact() un-indented below.",
+                  "tier1_nudge": "Put your right-step command inside a for loop with range(), then call interact() un-indented after the loop.",
                   "tier2_pattern": "for step in range(<count>):\n    <move_cmd>\ninteract()",
                   "tier3_walkthrough": "Type:\nfor step in range(5):\n    move_right()\ninteract()"
                 }
@@ -5874,7 +5874,7 @@
                 ],
                 "variants": [],
                 "hints": {
-                  "tier1_nudge": "Write a for loop with range(4) and indent cast_spell(\"GUST\") inside it.",
+                  "tier1_nudge": "Write a for loop with range() and indent cast_spell() inside it so the spell fires once per shield.",
                   "tier2_pattern": "for hit in range(<n>):\n    cast_spell(\"<word>\")",
                   "tier3_walkthrough": "Type:\nfor hit in range(4):\n    cast_spell(\"GUST\")"
                 }

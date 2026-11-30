@@ -2,8 +2,8 @@
 
 import { audio } from './audio.js?v=20261127i';
 import { music } from './music.js?v=20261127j';
-import { pyRunner } from './pyRunner.js?v=20261130a';
-import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261130a';
+import { pyRunner } from './pyRunner.js?v=20261130b';
+import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261130b';
 import {
   attachAutocomplete,
   buildTrialSuggestions,
@@ -1739,10 +1739,12 @@ export class ModalManager {
             ${renderQuickKeysHtml('boss-quick-keys', quickKeys)}
 
             <div class="code-editor-shell boss-editor-shell">
-              <div id="boss-code-gutter" class="code-gutter" aria-hidden="true"></div>
-              <div class="code-editor-stage">
-                <div id="boss-code-highlights" class="code-highlights" aria-hidden="true"></div>
-                <textarea id="boss-code" class="code-editor boss-code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">${escapeHtml(initialCode)}</textarea>
+              <div class="code-editor-body">
+                <div id="boss-code-gutter" class="code-gutter" aria-hidden="true"></div>
+                <div class="code-textarea-wrap">
+                  <div id="boss-code-highlights" class="code-line-highlights" aria-hidden="true"></div>
+                  <textarea id="boss-code" class="code-editor boss-code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">${escapeHtml(initialCode)}</textarea>
+                </div>
               </div>
             </div>
 

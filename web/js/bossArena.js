@@ -19,7 +19,7 @@ const ELEMENT_COLORS = {
 const THEME_TILES = {
   meadow: { floor: 'grass', wall: 'tree', floorBg: '#1c4d2e', wallBg: '#102a1d' },
   ruins: { floor: 'stone_floor', wall: 'stone_wall', floorBg: '#374151', wallBg: '#1f2937' },
-  cavern: { floor: 'stone_floor', wall: 'lava_wall', floorBg: '#3b1d1a', wallBg: '#5c1a12' },
+  cavern: { floor: 'stone_floor', wall: 'obsidian_wall', floorBg: '#3b1d1a', wallBg: '#5c1a12' },
   hollow: { floor: 'ice_floor', wall: 'ice_wall', floorBg: '#164e63', wallBg: '#0c2d48' },
   woods: { floor: 'grass', wall: 'tree', floorBg: '#143d27', wallBg: '#0a2216' },
   crypt: { floor: 'stone_floor', wall: 'stone_wall', floorBg: '#132f3f', wallBg: '#0b1e2b' },
