@@ -9,6 +9,19 @@ import {
   buildWorkshopSuggestions,
 } from './autocomplete.js?v=20261127i';
 import { renderQrSvg } from './qr.js?v=20261127n';
+import {
+  buildChallengeObjectiveHtml,
+  renderSafeMarkdown,
+  resolveBonusKitEquip,
+  resolveDifficulty,
+} from './onboarding.js?v=20261130b';
+
+export {
+  buildChallengeObjectiveHtml,
+  renderSafeMarkdown,
+  resolveBonusKitEquip,
+  resolveDifficulty,
+};
 
 function sanitizeAttemptErrorType(raw) {
   if (typeof raw !== 'string') return null;
@@ -29,80 +42,6 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-export function renderSafeMarkdown(str) {
-  const escaped = escapeHtml(str);
-  const codeSpans = [];
-  const withPlaceholders = escaped.replace(/`([^`\n]+)`/g, (_match, code) => {
-    const token = `\u0000CODE${codeSpans.length}\u0000`;
-    codeSpans.push(`<code class="inline-md-code">${code}</code>`);
-    return token;
-  });
-  const withBold = withPlaceholders.replace(/\*\*(?=\S)([^*\n]*?\S)\*\*/g, '<strong>$1</strong>');
-  return withBold
-    .replace(/\u0000CODE(\d+)\u0000/g, (_match, idx) => codeSpans[Number(idx)] || '')
-    .replace(/\n/g, '<br>');
-}
-
-export function buildChallengeObjectiveHtml(trial) {
-  if (trial?.challengeObjective) {
-    return renderSafeMarkdown(trial.challengeObjective);
-  }
-  const raw = String(trial?.objective || '');
-  if (!raw) return '';
-  const sol = String(trial?.referenceSolution || '').trim();
-  if (sol && sol.length >= 6 && !sol.includes('\n')) {
-    const exactSpan = `\`${sol}\``;
-    if (raw.includes(exactSpan)) {
-      const redacted = raw.split(exactSpan).join('your Python code');
-      return renderSafeMarkdown(redacted);
-    }
-  }
-  return renderSafeMarkdown(raw);
-}
-
-export function resolveBonusKitEquip(kit) {
-  if (!kit || typeof kit !== 'object') return null;
-  const layer = String(kit.equipLayer || '').trim();
-  const key = String(kit.equipKey || '').trim();
-  const name = String(kit.name || '').trim();
-  const cleanLabel = name.replace(/\s*\(\+\d+\s*Hints?\)\s*/gi, '').trim() || 'Bonus Relic';
-
-  if (layer && layer !== 'tunic' && key) {
-    return { slot: layer, value: key, relicLabel: null };
-  }
-  if (layer === 'tunic') {
-    if (/\b(tunic|shirt|robe|vest|jerkin)\b/i.test(name) && key) {
-      return { slot: 'tunic', value: key, relicLabel: null };
-    }
-    if (/\b(crown|tiara)\b/i.test(name)) {
-      return { slot: 'hat', value: 'hat_crown_64', relicLabel: cleanLabel };
-    }
-    if (/\b(helm|helmet)\b/i.test(name)) {
-      return { slot: 'hat', value: 'hat_dragon_helm', relicLabel: cleanLabel };
-    }
-    if (/\b(goggles|visor)\b/i.test(name)) {
-      return { slot: 'hat', value: 'hat_prism_visor', relicLabel: cleanLabel };
-    }
-    if (/\b(cap|hat)\b/i.test(name)) {
-      return { slot: 'hat', value: 'hat_explorer', relicLabel: cleanLabel };
-    }
-    if (/\bscarf\b/i.test(name)) {
-      return { slot: 'pipScarf', value: 'pip_scarf_sky', relicLabel: cleanLabel };
-    }
-    if (/\b(cloak|cape|mantle)\b/i.test(name)) {
-      return { slot: 'cloak', value: 'cloak_starlight', relicLabel: cleanLabel };
-    }
-    if (/\b(shield|buckler|aegis)\b/i.test(name)) {
-      return { slot: 'shield', value: 'shield_prism', relicLabel: cleanLabel };
-    }
-    if (/\b(boots|greaves)\b/i.test(name)) {
-      return { slot: 'boots', value: 'boots_swift', relicLabel: cleanLabel };
-    }
-    return { slot: 'aura', value: 'aura_crown_64', relicLabel: cleanLabel };
-  }
-  return null;
 }
 
 function renderTrialBriefHtml({
@@ -325,58 +264,6 @@ export function attachCodeGutter(textarea, gutterEl, highlightsEl) {
     update: render,
     scrollToLine,
   };
-}
-
-export function resolveDifficulty(gameConfig, realm, trial, save = null) {
-  const base = {
-    mode: 'standard',
-    showRawTracebacks: false,
-    maxHintsAllowed: 3,
-  };
-  const cfgPrefs =
-    gameConfig?.heroPreferences && typeof gameConfig.heroPreferences === 'object'
-      ? gameConfig.heroPreferences
-      : {};
-  const savePrefs =
-    save?.preferences && typeof save.preferences === 'object' ? save.preferences : {};
-  const prefs = { ...cfgPrefs, ...savePrefs };
-  const isGuestSave = Boolean(
-    save?.isGuest || String(save?.id || '').startsWith('guest-')
-  );
-
-  // Start from globalDifficultyOverride, but strip any worker-merged false traceback default
-  // when neither Parent Console nor non-guest preferences explicitly disabled tracebacks,
-  // so realm.difficultyOverride.showRawTracebacks turns on raw tracebacks in Realm 7+!
-  const globalOv = { ...(gameConfig?.globalDifficultyOverride || {}) };
-  if (globalOv.showRawTracebacks === false && typeof prefs.showRawTracebacks !== 'boolean') {
-    delete globalOv.showRawTracebacks;
-  }
-
-  const merged = {
-    ...base,
-    ...globalOv,
-    ...(realm?.difficultyOverride || {}),
-    ...(trial?.difficultyOverride || {}),
-  };
-  if (prefs.difficulty === 'explorer' || prefs.difficulty === 'standard' || prefs.difficulty === 'challenge') {
-    merged.mode = prefs.difficulty;
-  }
-  if (prefs.showRawTracebacks === true) {
-    merged.showRawTracebacks = true;
-  } else if (
-    prefs.showRawTracebacks === false &&
-    (!isGuestSave || typeof cfgPrefs.showRawTracebacks === 'boolean')
-  ) {
-    merged.showRawTracebacks = false;
-  }
-  if (
-    prefs.maxPipHints !== null &&
-    prefs.maxPipHints !== undefined &&
-    Number.isFinite(Number(prefs.maxPipHints))
-  ) {
-    merged.maxHintsAllowed = Math.max(0, Math.min(3, Number(prefs.maxPipHints)));
-  }
-  return merged;
 }
 
 export class ModalManager {

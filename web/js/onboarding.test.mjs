@@ -1,35 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-{
-  const store = new Map();
-  Object.defineProperty(globalThis, 'localStorage', {
-    configurable: true,
-    writable: true,
-    value: {
-      getItem: (k) => (store.has(k) ? store.get(k) : null),
-      setItem: (k, v) => store.set(k, String(v)),
-      removeItem: (k) => store.delete(k),
-    },
-  });
-}
-
 import {
   DEFAULT_FAMILIARITY_ID,
   PYTHON_FAMILIARITY_LEVELS,
+  buildChallengeObjectiveHtml,
   buildPreferencesForFamiliarity,
   getFamiliarityOption,
+  renderSafeMarkdown,
+  resolveBonusKitEquip,
+  resolveDifficulty,
 } from './onboarding.js';
 import {
   buildCleanSavePayload,
   createDefaultSaveState,
   normalizeSave,
 } from './api.js';
-const {
-  resolveDifficulty,
-  buildChallengeObjectiveHtml,
-  resolveBonusKitEquip,
-} = await import('./modals.js');
 
 test('familiarity presets map cleanly to difficulty, tracebacks, and Pip hints', () => {
   assert.equal(PYTHON_FAMILIARITY_LEVELS.length, 3);
@@ -126,9 +112,18 @@ test('buildChallengeObjectiveHtml keeps required variable and output names reada
   });
   assert.match(oneLine, /your Python code/);
   assert.doesNotMatch(oneLine, /Hello, Pyria!/);
+
+  assert.equal(buildChallengeObjectiveHtml({}), '');
+  assert.match(
+    buildChallengeObjectiveHtml({ challengeObjective: 'Write **clean** `<code`>' }),
+    /<strong>clean<\/strong>/
+  );
+  assert.match(renderSafeMarkdown('Line 1\n**Bold** & `x < 3`'), /<br><strong>Bold<\/strong> &amp;/);
 });
 
 test('resolveBonusKitEquip maps non-tunic bonus rewards without overwriting shirt color', () => {
+  assert.equal(resolveBonusKitEquip(null), null);
+  assert.equal(resolveBonusKitEquip({ name: 'Mystery' }), null);
   assert.deepEqual(
     resolveBonusKitEquip({
       name: 'Crown of 16 Bits (+1 Hint)',
@@ -136,6 +131,14 @@ test('resolveBonusKitEquip maps non-tunic bonus rewards without overwriting shir
       equipKey: 'amber',
     }),
     { slot: 'hat', value: 'hat_crown_64', relicLabel: 'Crown of 16 Bits' }
+  );
+  assert.deepEqual(
+    resolveBonusKitEquip({
+      name: 'Tinkerer Goggles (+1 Hint)',
+      equipLayer: 'tunic',
+      equipKey: 'slate',
+    }),
+    { slot: 'hat', value: 'hat_prism_visor', relicLabel: 'Tinkerer Goggles' }
   );
   assert.deepEqual(
     resolveBonusKitEquip({

@@ -38,8 +38,8 @@ import {
   attachCodeEditorKeys,
   attachCodeGutter,
   resolveBonusKitEquip,
-   wireQuickKeysBar,
-} from './modals.js?v=20261130a';
+  wireQuickKeysBar,
+} from './modals.js?v=20261130b';
 import { playCutscene, isCutsceneActive, STORY_CUTSCENES } from './cutscene.js?v=20261130a';
 import { AppRouter } from './router.js?v=20261127l';
 import {
@@ -47,7 +47,7 @@ import {
   PYTHON_FAMILIARITY_LEVELS,
   buildPreferencesForFamiliarity,
   getFamiliarityOption,
-} from './onboarding.js?v=20261130a';
+} from './onboarding.js?v=20261130b';
 import {
   describeSkillRuneNeed,
   getCoreTrials,

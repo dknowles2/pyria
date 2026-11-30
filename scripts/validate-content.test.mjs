@@ -16,8 +16,9 @@ function copyContent() {
 }
 
 function runValidator(contentDir) {
+  const { NODE_TEST_CONTEXT: _testCtx, ...cleanEnv } = process.env;
   const res = spawnSync('node', [VALIDATOR], {
-    env: { ...process.env, PYRIA_CONTENT_DIR: contentDir },
+    env: { ...cleanEnv, PYRIA_CONTENT_DIR: contentDir },
     encoding: 'utf-8',
     maxBuffer: 20 * 1024 * 1024,
   });
