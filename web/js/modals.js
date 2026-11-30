@@ -1423,6 +1423,7 @@ export class ModalManager {
         const result = await pyRunner.runTrial(code, trial.testCode, diff.showRawTracebacks, {
           requiredConstructs: trial.requiredConstructs,
           variants: trial.variants,
+          mockInputs: trial.mockInputs || null,
         });
         if (!result.passed) {
           runBtn.disabled = false;
@@ -2126,6 +2127,7 @@ export class ModalManager {
 
         const res = await pyRunner.runTrial(code, chal.testCode, false, {
           requiredConstructs: chal.requiredConstructs,
+          mockInputs: chal.mockInputs || null,
         });
         runBtn.disabled = false;
         runBtn.textContent = '▶ Check Challenge Code';

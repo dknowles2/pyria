@@ -326,6 +326,13 @@ function main() {
           }
         }
 
+        if (trial.mockInputs !== undefined) {
+          check(
+            Array.isArray(trial.mockInputs) && trial.mockInputs.every((item) => typeof item === 'string'),
+            `Trial "${trial.id}" mockInputs must be an array of strings`
+          );
+        }
+
         if (trial.variants !== undefined) {
           check(Array.isArray(trial.variants), `Trial "${trial.id}" variants must be an array`);
           if (Array.isArray(trial.variants)) {
@@ -334,6 +341,12 @@ function main() {
                 isPlainObject(v) && isPlainObject(v.overrides),
                 `Trial "${trial.id}" variants[${idx}] must have an overrides object`
               );
+              if (isPlainObject(v) && v.mockInputs !== undefined) {
+                check(
+                  Array.isArray(v.mockInputs) && v.mockInputs.every((item) => typeof item === 'string'),
+                  `Trial "${trial.id}" variants[${idx}].mockInputs must be an array of strings`
+                );
+              }
             });
           }
         }
@@ -376,6 +389,7 @@ function main() {
           testCode: typeof trial.testCode === 'string' ? trial.testCode : '',
           requiredConstructs: Array.isArray(trial.requiredConstructs) ? trial.requiredConstructs : [],
           variants: Array.isArray(trial.variants) ? trial.variants : [],
+          mockInputs: Array.isArray(trial.mockInputs) ? trial.mockInputs : [],
         });
       }
 
@@ -930,11 +944,23 @@ def values_match(actual, expected):
         return math.isclose(float(actual), expected, rel_tol=1e-6, abs_tol=1e-6)
     return actual == expected
 
-def run_trial_code(code, test_code, required, variants):
+def make_mock_input(values):
+    queue = [str(v) for v in values]
+    def _mock_input(prompt=""):
+        if not queue:
+            raise EOFError(
+                "Your spell called input() again after every input line was already read! Check your loop stopping rule (like breaking on 'STOP' or 'END')."
+            )
+        return queue.pop(0)
+    return _mock_input
+
+def run_trial_code(code, test_code, required, variants, mock_inputs=None):
     missing = check_constructs(code, required)
     if missing:
         return False, f"Missing required constructs: {missing}", {}
     ns = {"say": print, "shout": shout_fn}
+    if isinstance(mock_inputs, list) and len(mock_inputs) > 0:
+        ns["input"] = make_mock_input(mock_inputs)
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         exec(compile(code, "<student>", "exec"), ns)
@@ -942,10 +968,23 @@ def run_trial_code(code, test_code, required, variants):
     exec(compile(test_code, "<test>", "exec"), ns)
     for idx, v in enumerate(variants or []):
         overrides = v.get("overrides", {})
+        if not isinstance(overrides, dict):
+            overrides = {}
+        v_mock_inputs = None
+        overrides_for_vars = overrides
+        if isinstance(v.get("mockInputs"), list):
+            v_mock_inputs = v.get("mockInputs")
+        elif isinstance(overrides.get("mockInputs"), list):
+            v_mock_inputs = overrides.get("mockInputs")
+            overrides_for_vars = {k: val for k, val in overrides.items() if k != "mockInputs"}
+        elif isinstance(mock_inputs, list) and len(mock_inputs) > 0:
+            v_mock_inputs = mock_inputs
         v_ns = {"say": print, "shout": shout_fn}
-        v_ns.update(copy.deepcopy(overrides))
+        if isinstance(v_mock_inputs, list):
+            v_ns["input"] = make_mock_input(v_mock_inputs)
+        v_ns.update(copy.deepcopy(overrides_for_vars))
         v_buf = io.StringIO()
-        compiled = rewrite_overrides(code, overrides)
+        compiled = rewrite_overrides(code, overrides_for_vars)
         with contextlib.redirect_stdout(v_buf):
             exec(compiled, v_ns)
         v_out = v_buf.getvalue().strip()
@@ -1000,7 +1039,13 @@ for t in trials:
             }
         except SyntaxError:
             top_names = set()
-        if top_names and not any(
+        trial_mocks = t.get("mockInputs") or []
+        has_mock_variant = bool(trial_mocks) and any(
+            (isinstance((v or {}).get("mockInputs"), list) and (v or {}).get("mockInputs") != trial_mocks)
+            or (isinstance(((v or {}).get("overrides") or {}).get("mockInputs"), list) and ((v or {}).get("overrides") or {}).get("mockInputs") != trial_mocks)
+            for v in (t["variants"] or [])
+        )
+        if top_names and not has_mock_variant and not any(
             set((v or {}).get("overrides") or {}) & top_names for v in (t["variants"] or [])
         ):
             errs.append(
@@ -1041,7 +1086,7 @@ for t in trials:
             f"(concepts={sorted(concepts)})"
         )
     try:
-        ok, msg, ns = run_trial_code(code, t["testCode"], t.get("requiredConstructs") or [], t.get("variants") or [])
+        ok, msg, ns = run_trial_code(code, t["testCode"], t.get("requiredConstructs") or [], t.get("variants") or [], t.get("mockInputs") or [])
         if ok:
             passed += 1
         else:
@@ -1060,7 +1105,7 @@ for t in trials:
             if not starter.strip():
                 continue
             try:
-                s_ok, _, _ = run_trial_code(starter, t["testCode"], t.get("requiredConstructs") or [], t.get("variants") or [])
+                s_ok, _, _ = run_trial_code(starter, t["testCode"], t.get("requiredConstructs") or [], t.get("variants") or [], t.get("mockInputs") or [])
             except BaseException:
                 s_ok = False
             if s_ok:
@@ -1069,7 +1114,7 @@ for t in trials:
     if check_cheats:
         cheat_lines = []
         for k, v in ns.items():
-            if k in ("__builtins__", "say", "shout", "OUTPUT"):
+            if k in ("__builtins__", "say", "shout", "input", "OUTPUT"):
                 continue
             if isinstance(v, (int, float, str, bool, type(None), list, dict, tuple)):
                 cheat_lines.append(f"{k} = {v!r}")
@@ -1079,7 +1124,7 @@ for t in trials:
                 cheat_lines.append(f"print({line!r})")
         cheat_code = "\\n".join(cheat_lines) + "\\n"
         try:
-            c_ok, _, _ = run_trial_code(cheat_code, t["testCode"], t.get("requiredConstructs") or [], t.get("variants") or [])
+            c_ok, _, _ = run_trial_code(cheat_code, t["testCode"], t.get("requiredConstructs") or [], t.get("variants") or [], t.get("mockInputs") or [])
             if c_ok:
                 cheat_passed.append(tid)
         except Exception:

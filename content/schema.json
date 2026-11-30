@@ -230,6 +230,13 @@
             "type": "string"
           }
         },
+        "mockInputs": {
+          "type": "array",
+          "description": "Optional pre-loaded string lines returned one by one when student code calls input().",
+          "items": {
+            "type": "string"
+          }
+        },
         "variants": {
           "type": "array",
           "description": "Alternate input test cases re-executed with top-level starter variables rebound to override values to prevent hard-coded solutions.",
@@ -242,6 +249,13 @@
               "overrides": {
                 "type": "object",
                 "description": "Map of variable names to alternate literal values."
+              },
+              "mockInputs": {
+                "type": "array",
+                "description": "Optional alternate pre-loaded string lines for input() during this variant run.",
+                "items": {
+                  "type": "string"
+                }
               },
               "expectOutput": {
                 "type": "string",

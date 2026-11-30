@@ -548,12 +548,14 @@ test('#85: runTrial forwards requiredConstructs and variants in sandbox payload'
   const res = await runner.runTrial('a = 3\nb = 4\ntotal = a + b\nprint(total)', 'assert total == 7', false, {
     requiredConstructs: ['math_op'],
     variants: [{ overrides: { a: 10, b: 5 }, expectOutput: '15', expectVars: { total: 15 } }],
+    mockInputs: ['WIND', 'STOP'],
   });
   assert.equal(res.passed, true);
   assert.deepEqual(capturedPayload.requiredConstructs, ['math_op']);
   assert.deepEqual(capturedPayload.variants, [
     { overrides: { a: 10, b: 5 }, expectOutput: '15', expectVars: { total: 15 } },
   ]);
+  assert.deepEqual(capturedPayload.mockInputs, ['WIND', 'STOP']);
 
   runner._teardownSandbox();
 });
@@ -613,6 +615,23 @@ r_real = json.loads(_pyria_run_trial(json.dumps({
     "variants": [{"overrides": {"a": 10, "b": 5}, "expectOutput": "15", "expectVars": {"total": 15}}],
 })))
 assert r_real["passed"], r_real
+
+# mockInputs supplies fresh input() lines per run and per variant, and raises friendly EOFError if over-read
+r_mock = json.loads(_pyria_run_trial(json.dumps({
+    "studentCode": "done = 0\\nwhile True:\\n    cmd = input('Command: ')\\n    if cmd == 'STOP':\\n        break\\n    done += 1\\nprint(done)",
+    "testCode": "assert done == 2 and OUTPUT.strip() == '2'",
+    "requiredConstructs": ["while_true", "break", "call:input"],
+    "mockInputs": ["WIND", "WIND", "STOP"],
+    "variants": [{"overrides": {}, "mockInputs": ["WIND", "STOP"], "expectOutput": "1", "expectVars": {"done": 1}}],
+})))
+assert r_mock["passed"], r_mock
+
+r_mock_eof = json.loads(_pyria_run_trial(json.dumps({
+    "studentCode": "while True:\\n    print(input('Command: '))",
+    "testCode": "",
+    "mockInputs": ["WIND"],
+})))
+assert not r_mock_eof["passed"] and r_mock_eof["errorType"] == "EOFError" and "input()" in r_mock_eof["errorMessage"], r_mock_eof
 print("ANTI_CHEAT_OK")
 `;
   const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });

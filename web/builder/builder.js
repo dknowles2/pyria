@@ -1387,6 +1387,7 @@ async function saveCurrentTrial() {
 
   const existing = (realm.trials || []).find((t) => t.id === trialId);
   const payload = {
+    ...(existing || {}),
     id: trialId,
     title: $('#te-title').value.trim(),
     storyPrompt: $('#te-story').value,
@@ -1486,11 +1487,17 @@ async function testCurrentTrialSolution() {
   const code = $('#te-reference').value;
   const testCode = $('#te-test').value;
 
+  const { realm } = getSelectedRealmObj();
+  const existing = (realm?.trials || []).find((t) => t.id === state.selectedTrialId);
   btn.disabled = true;
   btn.textContent = 'Testing in Pyodide...';
   try {
-    const { pyRunner } = await import('/js/pyRunner.js?v=20261127j');
-    const res = await pyRunner.runTrial(code, testCode, true);
+    const { pyRunner } = await import('/js/pyRunner.js?v=20261130a');
+    const res = await pyRunner.runTrial(code, testCode, true, {
+      requiredConstructs: existing?.requiredConstructs,
+      variants: existing?.variants,
+      mockInputs: existing?.mockInputs || null,
+    });
     const stderrText =
       res.rawTraceback ||
       (!res.passed && res.errorMessage

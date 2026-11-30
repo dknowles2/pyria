@@ -4,7 +4,7 @@
 
 const EXECUTION_TIMEOUT_MS = 3000;
 const BOOT_TIMEOUT_MS = 20000;
-const SANDBOX_IFRAME_URL = '/py-sandbox.html?v=20261127m';
+const SANDBOX_IFRAME_URL = '/py-sandbox.html?v=20261130a';
 const MAX_PARTIAL_STDOUT_BYTES = 16384;
 const MAX_PARTIAL_STDOUT_LINES = 200;
 const STDOUT_TRUNCATED_NOTICE = '\n... (output truncated)';
@@ -135,6 +135,10 @@ export function translateErrorForPip(result, showRawTracebacks = false) {
 
     case 'KeyError':
       pipMessage = `Pip peeked inside your dictionary${linePart} and couldn't find the key ${msg}. Check the exact spelling!`;
+      break;
+
+    case 'EOFError':
+      pipMessage = `Whoa${linePart}! ${msg || 'Your spell called input() again after every input line was already read. Check your loop stopping rule!'}`;
       break;
 
     case 'AssertionError':
@@ -496,6 +500,9 @@ export class PyRunner {
     }
     if (options && Array.isArray(options.variants) && options.variants.length > 0) {
       payload.variants = options.variants;
+    }
+    if (options && Array.isArray(options.mockInputs) && options.mockInputs.length > 0) {
+      payload.mockInputs = options.mockInputs.map((item) => String(item));
     }
     const result = await this.execute('trial', payload);
     const pip = translateErrorForPip(result, showRawTracebacks);

@@ -376,17 +376,30 @@ def _pyria_values_match(actual, expected):
         return math.isclose(float(actual), expected, rel_tol=1e-6, abs_tol=1e-6)
     return actual == expected
 
+def _pyria_make_input(values):
+    queue = [str(v) for v in values]
+    def _mock_input(prompt=""):
+        if not queue:
+            raise EOFError(
+                "Your spell called input() again after every input line was already read! Check your loop stopping rule (like breaking on 'STOP' or 'END')."
+            )
+        return queue.pop(0)
+    return _mock_input
+
 def _pyria_run_trial(payload_json, emit_stdout=None):
     payload = json.loads(payload_json)
     student_code = payload.get("studentCode", "")
     test_code = payload.get("testCode", "")
     required_constructs = payload.get("requiredConstructs") or []
     variants = payload.get("variants") or []
+    mock_inputs = payload.get("mockInputs")
 
     ns = {
         "say": print,
         "shout": _pyria_shout,
     }
+    if isinstance(mock_inputs, list) and len(mock_inputs) > 0:
+        ns["input"] = _pyria_make_input(mock_inputs)
     buf = _PyriaStreamingBuffer(emit_stdout)
     err_buf = io.StringIO()
     stage = "student"
@@ -415,16 +428,27 @@ def _pyria_run_trial(payload_json, emit_stdout=None):
                 overrides = variant.get("overrides") or {}
                 if not isinstance(overrides, dict):
                     overrides = {}
+                v_mock_inputs = None
+                overrides_for_vars = overrides
+                if isinstance(variant.get("mockInputs"), list):
+                    v_mock_inputs = variant.get("mockInputs")
+                elif isinstance(overrides.get("mockInputs"), list):
+                    v_mock_inputs = overrides.get("mockInputs")
+                    overrides_for_vars = {k: v for k, v in overrides.items() if k != "mockInputs"}
+                elif isinstance(mock_inputs, list) and len(mock_inputs) > 0:
+                    v_mock_inputs = mock_inputs
                 default_msg = (
                     variant.get("message")
                     or "Pip tested your spell with different starting values and got a different result! Make sure your code uses the variables instead of typing the final answer directly."
                 )
-                variant_code = _pyria_apply_variant_overrides(student_code, overrides)
+                variant_code = _pyria_apply_variant_overrides(student_code, overrides_for_vars)
                 variant_ns = {
                     "say": print,
                     "shout": _pyria_shout,
                 }
-                variant_ns.update(copy.deepcopy(overrides))
+                if isinstance(v_mock_inputs, list):
+                    variant_ns["input"] = _pyria_make_input(v_mock_inputs)
+                variant_ns.update(copy.deepcopy(overrides_for_vars))
                 v_buf = io.StringIO()
                 v_err = io.StringIO()
                 try:
