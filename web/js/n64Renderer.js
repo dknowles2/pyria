@@ -361,12 +361,12 @@ const WORLD_FS = `
     if (vAnim < -0.5) {
       float dz = vWorldPos.z - uHeroPos.z;
       float dy = vWorldPos.y - uHeroPos.y;
-      if (dz > 0.45 && dy > 0.20) {
-        float zMask = smoothstep(0.45, 1.10, dz);
-        float yMask = smoothstep(0.20, 0.55, dy);
+      if (dz > 0.18 && dy > 0.10) {
+        float zMask = smoothstep(0.18, 0.65, dz);
+        float yMask = smoothstep(0.10, 0.42, dy);
         float dx = abs(vWorldPos.x - uHeroPos.x);
-        float xMask = 1.0 - smoothstep(1.15, 2.35, dx);
-        float fade = zMask * yMask * xMask * 0.72;
+        float xMask = 1.0 - smoothstep(0.45, 0.90, dx);
+        float fade = zMask * yMask * xMask * 0.85;
         if (fade > 0.02) {
           vec2 p = mod(floor(gl_FragCoord.xy), 4.0);
           vec2 b2 = mod(p, 2.0);
@@ -445,7 +445,7 @@ const BILLBOARD_FS = `
   varying float vDepth;
   void main() {
     vec4 c = texture2D(uTex, vUV);
-    if (c.a < 0.02) discard;
+    if (c.a < 0.004) discard;
     float fogT = clamp((vDepth - uFogStart) / max(0.001, uFogEnd - uFogStart), 0.0, 1.0);
     vec3 rgb = mix(c.rgb, uFogColor, fogT * 0.65);
     gl_FragColor = vec4(rgb, c.a);
@@ -746,7 +746,9 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
 
   // Align each connected bridge component flush with the highest adjacent non-bridge walkable platform
   // so bridges spanning elevated platforms (elev 2..4) never sit down in a pit!
+  // Also record the underlying liquid/void medium so water/lava flows seamlessly under bridges.
   const visitedBridge = new Uint8Array(W * H);
+  const bridgeUnder = new Array(W * H).fill(null);
   const isBridgeTile = (g) => g === 'bridge_wood' || g === 'bridge_broken';
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
@@ -756,6 +758,8 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
       const queue = [[x, y]];
       visitedBridge[startIdx] = 1;
       let maxNeighborH = tileH[startIdx];
+      let underType = null;
+      let underY = 0;
       while (queue.length > 0) {
         const [cx, cy] = queue.pop();
         const cIdx = cy * W + cx;
@@ -763,18 +767,30 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
         for (const [nx, ny] of [[cx - 1, cy], [cx + 1, cy], [cx, cy - 1], [cx, cy + 1]]) {
           if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
           const nIdx = ny * W + nx;
-          if (isBridgeTile(ground[nIdx])) {
+          const ng = ground[nIdx];
+          if (isBridgeTile(ng)) {
             if (!visitedBridge[nIdx]) {
               visitedBridge[nIdx] = 1;
               queue.push([nx, ny]);
             }
-          } else if (!LIQUID_TILES.has(ground[nIdx]) && !isVoid[nIdx]) {
+          } else if (LIQUID_TILES.has(ng)) {
+            underType = ng;
+            underY = tileH[nIdx];
+          } else if (isVoid[nIdx]) {
+            if (!underType) {
+              underType = 'void';
+              underY = tileH[nIdx];
+            }
+          } else {
             if (tileH[nIdx] > maxNeighborH) maxNeighborH = tileH[nIdx];
           }
         }
       }
       for (const cIdx of comp) {
         tileH[cIdx] = maxNeighborH;
+        if (underType) {
+          bridgeUnder[cIdx] = { type: underType, y: underY };
+        }
       }
     }
   }
@@ -820,8 +836,8 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
   const canBlendGround = (gA, gB, voidA, voidB) => {
     if (voidA || voidB || LIQUID_TILES.has(gA) || LIQUID_TILES.has(gB)) return false;
     if (gA === 'bridge_wood' || gA === 'bridge_broken' || gB === 'bridge_wood' || gB === 'bridge_broken') return false;
-    // Architectural masonry/sci-fi/clockwork floors keep crisp edges against each other and against star/void floors
-    if (CRISP_FLOOR_TILES.has(gA) && CRISP_FLOOR_TILES.has(gB)) return false;
+    // Architectural masonry/sci-fi/clockwork floors keep crisp edges against all adjacent tiles (including grass/dirt)
+    if (CRISP_FLOOR_TILES.has(gA) || CRISP_FLOOR_TILES.has(gB)) return false;
     return true;
   };
 
@@ -963,8 +979,24 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
       emitFanTri(x + 1, h11, y + 1, c11, cbSE, x, h01, y + 1, c01, cbSW);
       emitFanTri(x, h01, y + 1, c01, cbSW, x, h00, y, c00, cbNW);
 
-      // Bridge railings / support posts on any outer bridge edge bordering liquid, cosmic void, or lower drop-off
+      // Bridge railings, beam aprons, pilings & continuous liquid plane underneath
       if (g === 'bridge_wood' || g === 'bridge_broken') {
+        const under = bridgeUnder[idx];
+        if (under && (under.type === 'water' || under.type === 'lava')) {
+          const uTex = under.type === 'lava' ? TEX.LAVA : TEX.WATER;
+          const uAnim = under.type === 'lava' ? 2 : 1;
+          const uc = [
+            (amb[0] + sunCol[0] * 0.45) * 0.88,
+            (amb[1] + sunCol[1] * 0.45) * 0.88,
+            (amb[2] + sunCol[2] * 0.45) * 0.88,
+          ];
+          mesh.quad(
+            [x,     under.y, y,     x * UV_TILE_SCALE,       y * UV_TILE_SCALE,       uc[0], uc[1], uc[2], uTex, uTex, 0, uAnim],
+            [x + 1, under.y, y,     (x + 1) * UV_TILE_SCALE, y * UV_TILE_SCALE,       uc[0], uc[1], uc[2], uTex, uTex, 0, uAnim],
+            [x + 1, under.y, y + 1, (x + 1) * UV_TILE_SCALE, (y + 1) * UV_TILE_SCALE, uc[0], uc[1], uc[2], uTex, uTex, 0, uAnim],
+            [x,     under.y, y + 1, x * UV_TILE_SCALE,       (y + 1) * UV_TILE_SCALE, uc[0], uc[1], uc[2], uTex, uTex, 0, uAnim]
+          );
+        }
         const isBridgeAt = (bx, by) => {
           if (bx < 0 || by < 0 || bx >= W || by >= H) return false;
           return isBridgeTile(ground[by * W + bx]);
@@ -975,31 +1007,37 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
           return LIQUID_TILES.has(ground[bIdx]) || isVoid[bIdx] === 1 || tileH[bIdx] < hc - 0.12;
         };
         const postH = g === 'bridge_wood' ? 0.44 : 0.24;
+        const beamBot = hc - 0.14;
+        const pilingBot = under ? under.y - 0.12 : hc - 0.55;
         if (isDropOff(x, y - 1) && !isBridgeAt(x, y - 1)) {
-          mesh.addBox(x + 0.06, hc, y + 0.04, x + 0.18, hc + postH, y + 0.16, TEX.TREE_BARK, sunDir, sunCol, amb);
-          mesh.addBox(x + 0.82, hc, y + 0.04, x + 0.94, hc + postH, y + 0.16, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.06, pilingBot, y + 0.04, x + 0.18, hc + postH, y + 0.16, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.82, pilingBot, y + 0.04, x + 0.94, hc + postH, y + 0.16, TEX.TREE_BARK, sunDir, sunCol, amb);
           if (g === 'bridge_wood') {
+            mesh.addBox(x, beamBot, y + 0.02, x + 1, hc, y + 0.14, TEX.TREE_BARK, sunDir, sunCol, amb);
             mesh.addBox(x, hc + postH - 0.1, y + 0.06, x + 1, hc + postH - 0.02, y + 0.14, TEX.BRIDGE_WOOD, sunDir, sunCol, amb);
           }
         }
         if (isDropOff(x, y + 1) && !isBridgeAt(x, y + 1)) {
-          mesh.addBox(x + 0.06, hc, y + 0.84, x + 0.18, hc + postH, y + 0.96, TEX.TREE_BARK, sunDir, sunCol, amb);
-          mesh.addBox(x + 0.82, hc, y + 0.84, x + 0.94, hc + postH, y + 0.96, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.06, pilingBot, y + 0.84, x + 0.18, hc + postH, y + 0.96, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.82, pilingBot, y + 0.84, x + 0.94, hc + postH, y + 0.96, TEX.TREE_BARK, sunDir, sunCol, amb);
           if (g === 'bridge_wood') {
+            mesh.addBox(x, beamBot, y + 0.86, x + 1, hc, y + 0.98, TEX.TREE_BARK, sunDir, sunCol, amb);
             mesh.addBox(x, hc + postH - 0.1, y + 0.86, x + 1, hc + postH - 0.02, y + 0.94, TEX.BRIDGE_WOOD, sunDir, sunCol, amb);
           }
         }
         if (isDropOff(x - 1, y) && !isBridgeAt(x - 1, y)) {
-          mesh.addBox(x + 0.04, hc, y + 0.06, x + 0.16, hc + postH, y + 0.18, TEX.TREE_BARK, sunDir, sunCol, amb);
-          mesh.addBox(x + 0.04, hc, y + 0.82, x + 0.16, hc + postH, y + 0.94, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.04, pilingBot, y + 0.06, x + 0.16, hc + postH, y + 0.18, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.04, pilingBot, y + 0.82, x + 0.16, hc + postH, y + 0.94, TEX.TREE_BARK, sunDir, sunCol, amb);
           if (g === 'bridge_wood') {
+            mesh.addBox(x + 0.02, beamBot, y, x + 0.14, hc, y + 1, TEX.TREE_BARK, sunDir, sunCol, amb);
             mesh.addBox(x + 0.06, hc + postH - 0.1, y, x + 0.14, hc + postH - 0.02, y + 1, TEX.BRIDGE_WOOD, sunDir, sunCol, amb);
           }
         }
         if (isDropOff(x + 1, y) && !isBridgeAt(x + 1, y)) {
-          mesh.addBox(x + 0.84, hc, y + 0.06, x + 0.96, hc + postH, y + 0.18, TEX.TREE_BARK, sunDir, sunCol, amb);
-          mesh.addBox(x + 0.84, hc, y + 0.82, x + 0.96, hc + postH, y + 0.94, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.84, pilingBot, y + 0.06, x + 0.96, hc + postH, y + 0.18, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.84, pilingBot, y + 0.82, x + 0.96, hc + postH, y + 0.94, TEX.TREE_BARK, sunDir, sunCol, amb);
           if (g === 'bridge_wood') {
+            mesh.addBox(x + 0.86, beamBot, y, x + 0.98, hc, y + 1, TEX.TREE_BARK, sunDir, sunCol, amb);
             mesh.addBox(x + 0.86, hc + postH - 0.1, y, x + 0.94, hc + postH - 0.02, y + 1, TEX.BRIDGE_WOOD, sunDir, sunCol, amb);
           }
         }
@@ -1201,8 +1239,9 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
     }
   }
 
-  // 3. Outer World Skirt extending 16 units beyond all 4 map borders so edges never slice off into empty sky
-  const SKIRT_PAD = 16;
+  // 3. Outer World Skirt extending 12 units beyond all 4 map borders with gentle horizon drop
+  // so edges never slice into empty sky while distant N64 mountain peaks stay cleanly visible
+  const SKIRT_PAD = 12;
   const SKIRT_STEP = 4;
   const skirtTex = theme.skirtTex ?? TEX.WATER;
   const skirtAnim = theme.skirtAnim ?? 0;
@@ -1217,7 +1256,7 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
     const tone = (px, pz) => {
       const d = Math.min(1, dist(px, pz) / SKIRT_PAD);
       const k = 1.0 - d * 0.22;
-      const yDrop = skirtAnim === 1 ? 0 : d * -0.35;
+      const yDrop = d * -0.40;
       return {
         y: skirtY + yDrop,
         r: (amb[0] + sunCol[0] * 0.45) * skirtTint[0] * k,
@@ -1257,7 +1296,7 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
 
 // ---- N64 Sky, Drifting Clouds & Layered Low-Poly Mountain Backdrop ----
 function drawN64SkyBackdrop(ctx, W, H, theme, heroX, time) {
-  const horizonY = Math.round(H * 0.24);
+  const horizonY = Math.round(H * 0.21);
 
   // Sky gradient
   const sky = ctx.createLinearGradient(0, 0, 0, horizonY + 34);
@@ -1282,14 +1321,17 @@ function drawN64SkyBackdrop(ctx, W, H, theme, heroX, time) {
   ctx.fillStyle = `rgb(${Math.round(fc[0] * 255)}, ${Math.round(fc[1] * 255)}, ${Math.round(fc[2] * 255)})`;
   ctx.fillRect(0, horizonY + 28, W, H - horizonY - 28);
 
-  // Twinkling cosmic stars for Observatory, Atelier & Sanctum
+  // Twinkling cosmic stars for Observatory, Atelier & Sanctum (uncorrelated deterministic hashes)
   if (theme.stars) {
-    for (let i = 0; i < 60; i++) {
-      const sx = ((i * 197.3 - heroX * 4.5) % W + W) % W;
-      const sy = ((i * 89.7) % (horizonY * 0.90));
+    const fract = (v) => v - Math.floor(v);
+    for (let i = 0; i < 65; i++) {
+      const hx = fract(Math.sin(i * 127.1 + 311.7) * 43758.5453123);
+      const hy = fract(Math.sin(i * 269.5 + 183.3) * 43758.5453123);
+      const sx = ((hx * W - heroX * 4.5) % W + W) % W;
+      const sy = hy * (horizonY * 0.88);
       const twinkle = 0.4 + 0.6 * Math.abs(Math.sin(time * 2.2 + i * 1.7));
       ctx.fillStyle = `rgba(254, 249, 195, ${twinkle.toFixed(2)})`;
-      const sz = i % 5 === 0 ? 3 : 2;
+      const sz = i % 6 === 0 ? 3 : 2;
       ctx.fillRect(Math.round(sx), Math.round(sy), sz, sz);
     }
   }
@@ -1556,15 +1598,16 @@ class WebGLN64Renderer {
   createRadialTex(innerColor, midColor, outerColor) {
     const gl = this.gl;
     const c = document.createElement('canvas');
-    c.width = 32;
-    c.height = 32;
+    c.width = 64;
+    c.height = 64;
     const sctx = c.getContext('2d');
-    const grad = sctx.createRadialGradient(16, 16, 2, 16, 16, 15);
+    const grad = sctx.createRadialGradient(32, 32, 2, 32, 32, 27);
     grad.addColorStop(0, innerColor);
-    grad.addColorStop(0.60, midColor);
+    grad.addColorStop(0.45, midColor);
+    grad.addColorStop(0.78, outerColor);
     grad.addColorStop(1, outerColor);
     sctx.fillStyle = grad;
-    sctx.fillRect(0, 0, 32, 32);
+    sctx.fillRect(0, 0, 64, 64);
 
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -1626,7 +1669,7 @@ class WebGLN64Renderer {
     const hw = width * 0.5;
     const v = this.quadVerts;
     if (flatGround) {
-      const y = baseY + 0.03;
+      const y = baseY + 0.04;
       v[0]  = cx - hw; v[1]  = y; v[2]  = cz - hw; v[3]  = 0; v[4]  = 0;
       v[5]  = cx + hw; v[6]  = y; v[7]  = cz - hw; v[8]  = 1; v[9]  = 0;
       v[10] = cx + hw; v[11] = y; v[12] = cz + hw; v[13] = 1; v[14] = 1;
@@ -1992,6 +2035,20 @@ export function pickN64Entity(cx, cy) {
 }
 
 export function renderN64WebGL(engine, ctx, dynamicOverrides, completed, openedChests) {
+  if (typeof document !== 'undefined') {
+    document.body?.classList.add('era-64bit');
+    document.getElementById('app')?.classList.add('era-64bit');
+    if (engine && !engine._n64EraSyncPatched && typeof engine.syncEraBodyClass === 'function') {
+      engine._n64EraSyncPatched = true;
+      const origSync = engine.syncEraBodyClass.bind(engine);
+      engine.syncEraBodyClass = () => {
+        origSync();
+        const is64 = engine.eraKey === '64bit';
+        document.body?.classList.toggle('era-64bit', is64);
+        document.getElementById('app')?.classList.toggle('era-64bit', is64);
+      };
+    }
+  }
   try {
     if (!singleton) {
       singleton = new WebGLN64Renderer();

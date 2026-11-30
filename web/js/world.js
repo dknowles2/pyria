@@ -391,6 +391,7 @@ export class WorldEngine {
       document.getElementById('app')?.classList.toggle('era-8bit', this.eraKey === '8bit');
       document.body?.classList.toggle('era-16bit', this.eraKey === '16bit');
       document.body?.classList.toggle('era-32bit', this.eraKey === '32bit');
+      document.body?.classList.toggle('era-64bit', this.eraKey === '64bit');
     }
   }
 

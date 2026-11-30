@@ -3116,3 +3116,72 @@ body.era-32bit .hud-right .btn-sm,
   font-size: 11.5px;
   white-space: nowrap;
 }
+
+/* ==================== 64-BIT N64 3D ERA HUD, TOAST & PORTRAIT FRAMING ==================== */
+body.era-64bit .hud-bar,
+#app.era-64bit .hud-bar {
+  padding: 6px 12px;
+  gap: 8px;
+}
+
+body.era-64bit .hud-left,
+body.era-64bit .hud-center,
+body.era-64bit .hud-right,
+#app.era-64bit .hud-left,
+#app.era-64bit .hud-center,
+#app.era-64bit .hud-right {
+  gap: 6px;
+}
+
+body.era-64bit .hud-realm-name,
+#app.era-64bit .hud-realm-name {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+body.era-64bit .hud-stat,
+body.era-64bit .hud-trials-progress,
+body.era-64bit .hud-secrets-pill,
+#app.era-64bit .hud-stat,
+#app.era-64bit .hud-trials-progress,
+#app.era-64bit .hud-secrets-pill {
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+body.era-64bit .hud-dragons,
+#app.era-64bit .hud-dragons {
+  gap: 4px;
+}
+
+body.era-64bit .dragon-badge,
+#app.era-64bit .dragon-badge {
+  padding: 3px 8px;
+  font-size: 11.5px;
+}
+
+body.era-64bit .hud-right .btn-sm,
+#app.era-64bit .hud-right .btn-sm {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+
+@media (min-width: 1220px) {
+  body.era-64bit .hud-bar,
+  #app.era-64bit .hud-bar {
+    flex-wrap: nowrap;
+  }
+}
+
+body.era-64bit .toast-container,
+#app.era-64bit .toast-container {
+  top: 52px;
+  left: 14px;
+}
+
+body.era-64bit .dragon-rescue-canvas,
+#app.era-64bit .dragon-rescue-canvas {
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(246, 201, 69, 0.55);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}

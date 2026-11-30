@@ -373,25 +373,35 @@ export class CharMeshBuilder {
   // Ribbed multi-panel dragon wing (wing bone + scalloped web membranes angled to read boldly in 3D)
   addDragonWing(side, rootX, rootY, rootZ, span, chord, webCol, boneCol, flapAngle) {
     const xf = this.makeLocalXform(-0.34, side * flapAngle, [rootX, rootY, rootZ]);
-    const pRootF = xf.pt(rootX, rootY + 0.04, rootZ + chord * 0.16);
-    const pRootB = xf.pt(rootX, rootY - 0.18, rootZ - chord * 0.42);
-    const pElbow = xf.pt(rootX + side * span * 0.46, rootY + 0.22, rootZ + chord * 0.14);
-    const pTip   = xf.pt(rootX + side * span, rootY + 0.14, rootZ - chord * 0.20);
-    const pMid1  = xf.pt(rootX + side * span * 0.64, rootY - 0.12, rootZ - chord * 0.52);
-    const pMid2  = xf.pt(rootX + side * span * 0.30, rootY - 0.16, rootZ - chord * 0.48);
+    const emitMembrane = (offY, offZ, norm, col, reverseFront) => {
+      const pRootF = xf.pt(rootX, rootY + 0.04 + offY, rootZ + chord * 0.16 + offZ);
+      const pRootB = xf.pt(rootX, rootY - 0.18 + offY, rootZ - chord * 0.42 + offZ);
+      const pElbow = xf.pt(rootX + side * span * 0.46, rootY + 0.22 + offY, rootZ + chord * 0.14 + offZ);
+      const pTip   = xf.pt(rootX + side * span, rootY + 0.14 + offY, rootZ - chord * 0.20 + offZ);
+      const pMid1  = xf.pt(rootX + side * span * 0.64, rootY - 0.12 + offY, rootZ - chord * 0.52 + offZ);
+      const pMid2  = xf.pt(rootX + side * span * 0.30, rootY - 0.16 + offY, rootZ - chord * 0.48 + offZ);
 
-    const nUp = xf.nm(0, 0.85, 0.52);
+      const tris = [
+        [pRootF, pElbow, pMid2],
+        [pRootF, pMid2, pRootB],
+        [pElbow, pTip, pMid1],
+        [pElbow, pMid1, pMid2],
+      ];
+      for (const [a, b, c] of tris) {
+        if (reverseFront) {
+          this.pushTri(a, c, b, norm, norm, norm, col);
+        } else {
+          this.pushTri(a, b, c, norm, norm, norm, col);
+        }
+      }
+    };
 
-    // 4 scalloped wing panels (single-sided geometry; CHAR_FS flips normal via gl_FrontFacing for crisp two-sided shading!)
-    const tris = [
-      [pRootF, pElbow, pMid2],
-      [pRootF, pMid2, pRootB],
-      [pElbow, pTip, pMid1],
-      [pElbow, pMid1, pMid2],
-    ];
-    for (const [a, b, c] of tris) {
-      this.pushTri(a, b, c, nUp, nUp, nUp, webCol);
-    }
+    // Dual-layer thin membrane with consistent outward CCW winding on both left (-1) and right (+1) wings
+    // so neither wing ever flips to dark backface lighting from front or back camera views.
+    const nFront = xf.nm(0, 0.85, 0.52);
+    const nBack = xf.nm(0, 0.85, -0.52);
+    emitMembrane(-0.002,  0.005, nFront, webCol, side > 0);
+    emitMembrane( 0.002, -0.005, nBack, tint(webCol, 0.94), side < 0);
 
     // Leading-edge wing arm ridge aligned cleanly with the wing membrane
     this.addBox(rootX + side * span * 0.23, rootY + 0.12, rootZ + chord * 0.15, span * 0.24, 0.022, 0.022, boneCol, -0.34, side * (flapAngle + 0.38), [rootX, rootY, rootZ]);

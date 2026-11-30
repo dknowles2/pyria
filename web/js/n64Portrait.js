@@ -278,9 +278,9 @@ export function drawNpc3DPortrait(ctx, npcKey, direction, dx, dy, dw, dh) {
     buildNpc3D(mesh, npcKey, 0, 0, 0, t, yaw);
     const isDragon = DRAGON_KEYS.has(npcKey);
     const isNull = npcKey === 'lord_null';
-    const camDist = isDragon ? 3.2 : isNull ? 2.75 : 2.15;
-    const camY = isDragon ? 0.98 : 0.88;
-    const lookY = isDragon ? 0.70 : 0.68;
+    const camDist = isDragon ? 2.5 : isNull ? 2.75 : 2.15;
+    const camY = isDragon ? 0.94 : 0.88;
+    const lookY = isDragon ? 0.74 : 0.68;
     if (!r.renderMeshToCanvas(mesh, camDist, camY, lookY)) return false;
     r.blit(ctx, dx, dy, dw, dh);
     return true;
