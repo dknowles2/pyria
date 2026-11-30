@@ -16,9 +16,11 @@ import {
   draw8BitPixelShadow,
   draw8BitTrialMarker,
   draw8BitSecretMarker,
+  draw8BitInteractBrackets,
+  draw8BitPortalGlow,
   render8BitWayfinder,
   render8BitMinimapFrame,
-} from './render8bit.js?v=20261129a';
+} from './render8bit.js?v=20261129b';
 
 const BASE_TILE_PX = 16;
 const RENDER_SCALE = 3; // 48x48 screen px per 16x16 map tile
@@ -3052,13 +3054,17 @@ export class WorldEngine {
       const unlocked = !ent.requiredTrialId || completed.has(ent.requiredTrialId);
       this.sprites.drawTile(ctx, 'portal', this.eraKey, sx, sy, TILE_PX, TILE_PX);
       if (unlocked) {
-        ctx.strokeStyle = `rgba(140, 232, 255, ${(0.5 + 0.4 * Math.sin(this.time * 5)).toFixed(2)})`;
-        ctx.lineWidth = 2.5;
-        if (this.eraKey === '16bit') {
+        if (this.eraKey === '8bit') {
+          draw8BitPortalGlow(ctx, sx, sy, this.time);
+        } else if (this.eraKey === '16bit') {
+          ctx.strokeStyle = `rgba(140, 232, 255, ${(0.5 + 0.4 * Math.sin(this.time * 5)).toFixed(2)})`;
+          ctx.lineWidth = 2.5;
           ctx.beginPath();
           ctx.ellipse(sx + TILE_PX * 0.5, sy + TILE_PX * 0.52, TILE_PX * 0.44, TILE_PX * 0.34, 0, 0, Math.PI * 2);
           ctx.stroke();
         } else {
+          ctx.strokeStyle = `rgba(140, 232, 255, ${(0.5 + 0.4 * Math.sin(this.time * 5)).toFixed(2)})`;
+          ctx.lineWidth = 2.5;
           ctx.strokeRect(sx + 4, sy + 4, TILE_PX - 8, TILE_PX - 8);
         }
       }
@@ -3080,9 +3086,7 @@ export class WorldEngine {
         const pulse = 0.5 + 0.5 * Math.sin(this.time * 5 + ent.x);
         draw8BitTrialMarker(ctx, sx, sy, isDone, hasDecor || drewSprite, pulse, bob);
         if (isNear) {
-          ctx.strokeStyle = '#f6c945';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(sx + 2, sy + 2, TILE_PX - 4, TILE_PX - 4);
+          draw8BitInteractBrackets(ctx, sx, sy, this.time);
         }
         return;
       }
@@ -3184,9 +3188,13 @@ export class WorldEngine {
 
     // Highlight ring when hero is close enough to interact
     if (isNear) {
-      ctx.strokeStyle = '#f6c945';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(sx + 2, sy + 2, TILE_PX - 4, TILE_PX - 4);
+      if (this.eraKey === '8bit') {
+        draw8BitInteractBrackets(ctx, sx, sy, this.time);
+      } else {
+        ctx.strokeStyle = '#f6c945';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(sx + 2, sy + 2, TILE_PX - 4, TILE_PX - 4);
+      }
     }
   }
 }

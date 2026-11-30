@@ -23,7 +23,14 @@ const SHADOW_PROPS = new Set([
 ]);
 
 const WALL_TILES = new Set(['stone_wall', 'obsidian_wall', 'ice_wall']);
-const TURF_OR_STONE_TILES = new Set(['grass', 'grass_flower', 'flower_bed', 'ice_floor', 'stone_floor']);
+const TURF_OR_STONE_TILES = new Set([
+  'grass',
+  'grass_flower',
+  'flower_bed',
+  'ice_floor',
+  'stone_floor',
+  'obsidian_floor',
+]);
 
 function tileHash(x, y) {
   return ((x * 73856093) ^ (y * 19349663)) >>> 0;
@@ -37,6 +44,10 @@ function isBridgeTile(tile) {
   return tile === 'bridge_wood' || tile === 'bridge_broken';
 }
 
+function isSpanTile(tile) {
+  return isLiquidTile(tile) || tile === 'star_tile';
+}
+
 function isShoreLandTile(tile) {
   return Boolean(tile) && !isLiquidTile(tile) && !isBridgeTile(tile);
 }
@@ -44,6 +55,7 @@ function isShoreLandTile(tile) {
 function turfCornerFill(tile) {
   if (tile === 'ice_floor') return '#88C4E8';
   if (tile === 'stone_floor') return '#78808C';
+  if (tile === 'obsidian_floor') return '#18152B';
   return '#2A9D38';
 }
 
@@ -62,18 +74,41 @@ export function draw8BitPixelShadow(ctx, xPx, yPx, widthPx = 30) {
   ctx.fillRect(cx - Math.floor(innerW / 2), cy + s, innerW, s);
 }
 
-/**
- * Draws an 8-bit ground tile with liquid underlay for broken bridges, crisp NES shorelines,
- * animated 2-frame stepped wave/magma glints, path corner rounding, and subtle micro-details.
- */
-export function draw8BitGroundTile(engine, ctx, x, y, sx, sy, groundTile, dynamicOverrides) {
+function is8BitBridgeHorizontal(engine, x, y, dynamicOverrides) {
+  const traceEdge = (dx, dy) => {
+    for (let step = 1; step <= 8; step++) {
+      const tx = x + dx * step;
+      const ty = y + dy * step;
+      if (tx < 0 || ty < 0 || tx >= engine.map.width || ty >= engine.map.height) {
+        return { ground: null, decor: null };
+      }
+      const gt = engine.getEffectiveGroundTile(tx, ty, dynamicOverrides);
+      if (!isBridgeTile(gt)) {
+        return { ground: gt, decor: engine.getEffectiveDecorTile(tx, ty, dynamicOverrides) };
+      }
+    }
+    return { ground: null, decor: null };
+  };
+  const endN = traceEdge(0, -1);
+  const endS = traceEdge(0, 1);
+  const endW = traceEdge(-1, 0);
+  const endE = traceEdge(1, 0);
+  const spanNS = isSpanTile(endN.ground) || isSpanTile(endS.ground);
+  const spanWE = isSpanTile(endW.ground) || isSpanTile(endE.ground);
+  if (spanNS && !spanWE) return true;
+  if (spanWE && !spanNS) return false;
+
+  const wallNS = WALL_TILES.has(endN.decor) || WALL_TILES.has(endS.decor);
+  const wallWE = WALL_TILES.has(endW.decor) || WALL_TILES.has(endE.decor);
+  if (wallNS && !wallWE) return true;
+  if (wallWE && !wallNS) return false;
+
+  return isSpanTile(endN.ground) && isSpanTile(endS.ground);
+}
+
+function draw8BitBridgeTile(engine, ctx, x, y, sx, sy, groundTile, n, sTile, w, e, dynamicOverrides) {
   const s = SCALE_8BIT;
   const T = TILE_PX_8BIT;
-  const hash = tileHash(x, y);
-  const n = y > 0 ? engine.getEffectiveGroundTile(x, y - 1, dynamicOverrides) : groundTile;
-  const sTile = y + 1 < engine.map.height ? engine.getEffectiveGroundTile(x, y + 1, dynamicOverrides) : groundTile;
-  const w = x > 0 ? engine.getEffectiveGroundTile(x - 1, y, dynamicOverrides) : groundTile;
-  const e = x + 1 < engine.map.width ? engine.getEffectiveGroundTile(x + 1, y, dynamicOverrides) : groundTile;
 
   if (groundTile === 'bridge_broken') {
     let underTile = 'water';
@@ -96,7 +131,47 @@ export function draw8BitGroundTile(engine, ctx, x, y, sx, sy, groundTile, dynami
       }
     }
     engine.sprites.drawTile(ctx, underTile, '8bit', sx, sy, T, T);
-    engine.sprites.drawTile(ctx, 'bridge_broken', '8bit', sx, sy, T, T);
+  }
+
+  const isHorizontal = is8BitBridgeHorizontal(engine, x, y, dynamicOverrides);
+  const hideLeftRail = isHorizontal ? isBridgeTile(n) : isBridgeTile(w);
+  const hideRightRail = isHorizontal ? isBridgeTile(sTile) : isBridgeTile(e);
+  const railW = s * 2;
+
+  ctx.save();
+  if (isHorizontal) {
+    ctx.translate(sx + T * 0.5, sy + T * 0.5);
+    ctx.rotate(Math.PI / 2);
+    ctx.translate(-T * 0.5, -T * 0.5);
+  } else {
+    ctx.translate(sx, sy);
+  }
+
+  if (typeof engine.sprites.drawTileRect === 'function') {
+    engine.sprites.drawTileRect(ctx, groundTile, '8bit', 2, 0, 12, 16, railW, 0, T - railW * 2, T);
+    engine.sprites.drawTileRect(ctx, groundTile, '8bit', hideLeftRail ? 6 : 0, 0, 2, 16, 0, 0, railW, T);
+    engine.sprites.drawTileRect(ctx, groundTile, '8bit', hideRightRail ? 6 : 14, 0, 2, 16, T - railW, 0, railW, T);
+  } else {
+    engine.sprites.drawTile(ctx, groundTile, '8bit', 0, 0, T, T);
+  }
+  ctx.restore();
+}
+
+/**
+ * Draws an 8-bit ground tile with liquid underlay for broken bridges, crisp NES shorelines,
+ * animated 2-frame stepped wave/magma glints, path corner rounding, and subtle micro-details.
+ */
+export function draw8BitGroundTile(engine, ctx, x, y, sx, sy, groundTile, dynamicOverrides) {
+  const s = SCALE_8BIT;
+  const T = TILE_PX_8BIT;
+  const hash = tileHash(x, y);
+  const n = y > 0 ? engine.getEffectiveGroundTile(x, y - 1, dynamicOverrides) : groundTile;
+  const sTile = y + 1 < engine.map.height ? engine.getEffectiveGroundTile(x, y + 1, dynamicOverrides) : groundTile;
+  const w = x > 0 ? engine.getEffectiveGroundTile(x - 1, y, dynamicOverrides) : groundTile;
+  const e = x + 1 < engine.map.width ? engine.getEffectiveGroundTile(x + 1, y, dynamicOverrides) : groundTile;
+
+  if (isBridgeTile(groundTile)) {
+    draw8BitBridgeTile(engine, ctx, x, y, sx, sy, groundTile, n, sTile, w, e, dynamicOverrides);
     return;
   }
 
@@ -271,9 +346,190 @@ export function draw8BitGroundTile(engine, ctx, x, y, sx, sy, groundTile, dynami
   }
 }
 
+function draw8BitOctagonGlow(ctx, cx, cy, rx, ry, cutSteps, fillStyle) {
+  const s = SCALE_8BIT;
+  ctx.fillStyle = fillStyle;
+  if (cutSteps >= 2 && rx > s * 2 && ry > s * 2) {
+    ctx.fillRect(cx - rx + s * 2, cy - ry, (rx - s * 2) * 2, s);
+    ctx.fillRect(cx - rx + s, cy - ry + s, (rx - s) * 2, s);
+    ctx.fillRect(cx - rx, cy - ry + s * 2, rx * 2, (ry - s * 2) * 2);
+    ctx.fillRect(cx - rx + s, cy + ry - s * 2, (rx - s) * 2, s);
+    ctx.fillRect(cx - rx + s * 2, cy + ry - s, (rx - s * 2) * 2, s);
+    return;
+  }
+  ctx.fillRect(cx - rx + s, cy - ry, (rx - s) * 2, s);
+  ctx.fillRect(cx - rx, cy - ry + s, rx * 2, (ry - s) * 2);
+  ctx.fillRect(cx - rx + s, cy + ry - s, (rx - s) * 2, s);
+}
+
+function draw8BitGateTile(engine, ctx, x, y, sx, sy, dynamicOverrides) {
+  const s = SCALE_8BIT;
+  const T = TILE_PX_8BIT;
+  const nDecor = y > 0 ? engine.getEffectiveDecorTile(x, y - 1, dynamicOverrides) : null;
+  const sDecor = y + 1 < engine.map.height ? engine.getEffectiveDecorTile(x, y + 1, dynamicOverrides) : null;
+  const wDecor = x > 0 ? engine.getEffectiveDecorTile(x - 1, y, dynamicOverrides) : null;
+  const eDecor = x + 1 < engine.map.width ? engine.getEffectiveDecorTile(x + 1, y, dynamicOverrides) : null;
+
+  const nSame = nDecor === 'mossy_gate_closed';
+  const sSame = sDecor === 'mossy_gate_closed';
+  const wSame = wDecor === 'mossy_gate_closed';
+  const eSame = eDecor === 'mossy_gate_closed';
+
+  const groundTile = engine.getEffectiveGroundTile(x, y, dynamicOverrides);
+  const isObsidianGate =
+    groundTile === 'obsidian_floor' ||
+    nDecor === 'obsidian_wall' ||
+    sDecor === 'obsidian_wall' ||
+    wDecor === 'obsidian_wall' ||
+    eDecor === 'obsidian_wall';
+
+  if (isObsidianGate) {
+    // Dark iron portcullis with obsidian frame & subtle violet rune accents
+    ctx.fillStyle = '#111322';
+    ctx.fillRect(sx, sy, T, T);
+
+    // Continuous vertical iron bars aligned across multi-row gates
+    for (const col of [2, 6, 10, 14]) {
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(sx + col * s, sy, s, T);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(sx + col * s, sy + s * 2, s, s * 2);
+      ctx.fillRect(sx + col * s, sy + s * 8, s, s * 2);
+    }
+
+    // Continuous horizontal cross-beams
+    for (const row of [4, 11]) {
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(sx, sy + row * s, T, s);
+      ctx.fillStyle = '#101018';
+      ctx.fillRect(sx, sy + (row + 1) * s, T, s);
+      // Subtle violet rune rivets on bar intersections
+      ctx.fillStyle = '#5B21B6';
+      ctx.fillRect(sx + s * 2, sy + row * s, s, s);
+      ctx.fillRect(sx + s * 10, sy + row * s, s, s);
+    }
+
+    // Center violet rune clasp on middle row (or single-row gate)
+    if ((nSame && sSame) || (!nSame && !sSame)) {
+      ctx.fillStyle = '#1A153E';
+      ctx.fillRect(sx + s * 6, sy + s * 6, s * 4, s * 4);
+      ctx.fillStyle = '#5B21B6';
+      ctx.fillRect(sx + s * 6, sy + s * 7, s * 4, s * 2);
+      ctx.fillRect(sx + s * 7, sy + s * 6, s * 2, s * 4);
+      ctx.fillStyle = '#7C3AED';
+      ctx.fillRect(sx + s * 7, sy + s * 7, s * 2, s * 2);
+    }
+
+    // Outer obsidian & iron perimeter only on exposed edges
+    if (!nSame) {
+      ctx.fillStyle = '#101018';
+      ctx.fillRect(sx, sy, T, s);
+      ctx.fillStyle = '#261252';
+      ctx.fillRect(sx, sy + s, T, s);
+      ctx.fillStyle = '#1A153E';
+      ctx.fillRect(sx, sy + s * 2, T, s);
+      ctx.fillStyle = '#7C3AED';
+      ctx.fillRect(sx + s * 3, sy + s, s, s);
+      ctx.fillRect(sx + s * 12, sy + s, s, s);
+    }
+    if (!sSame) {
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(sx, sy + s * 13, T, s);
+      ctx.fillStyle = '#1E2436';
+      ctx.fillRect(sx, sy + s * 14, T, s);
+      ctx.fillStyle = '#101018';
+      ctx.fillRect(sx, sy + s * 15, T, s);
+    }
+    if (!wSame) {
+      ctx.fillStyle = '#101018';
+      ctx.fillRect(sx, sy, s, T);
+      ctx.fillStyle = '#261252';
+      ctx.fillRect(sx + s, sy + (nSame ? 0 : s), s, T - (nSame ? 0 : s) - (sSame ? 0 : s));
+      ctx.fillStyle = '#5B21B6';
+      ctx.fillRect(sx + s, sy + s * 7, s, s);
+    }
+    if (!eSame) {
+      ctx.fillStyle = '#261252';
+      ctx.fillRect(sx + s * 14, sy + (nSame ? 0 : s), s, T - (nSame ? 0 : s) - (sSame ? 0 : s));
+      ctx.fillStyle = '#5B21B6';
+      ctx.fillRect(sx + s * 14, sy + s * 7, s, s);
+      ctx.fillStyle = '#101018';
+      ctx.fillRect(sx + s * 15, sy, s, T);
+    }
+    return;
+  }
+
+  engine.sprites.drawTile(ctx, 'mossy_gate_closed', '8bit', sx, sy, T, T);
+
+  if (!nSame && !sSame && !wSame && !eSame) return;
+
+  // Suppress interior stone frames on merged multi-tile mossy gates
+  const fillWoodBand = (bx, by, bw, rows) => {
+    for (let r = 0; r < rows; r++) {
+      const row = Math.floor((by - sy) / s) + r;
+      const isCrossbar = row === 4 || row === 7 || row === 10 || row === 14;
+      ctx.fillStyle = isCrossbar ? '#7C4820' : '#451A03';
+      ctx.fillRect(bx, by + r * s, bw, s);
+      if (!isCrossbar) {
+        ctx.fillStyle = '#7C4820';
+        ctx.fillRect(bx + s, by + r * s, Math.max(0, bw - s * 2), s);
+      }
+    }
+  };
+
+  if (wSame) fillWoodBand(sx, sy + s * 2, s * 3, 11);
+  if (eSame) fillWoodBand(sx + s * 13, sy + s * 2, s * 3, 11);
+  if (nSame) {
+    const lx = wSame ? sx : sx + s * 3;
+    const rx = eSame ? sx + T : sx + s * 13;
+    fillWoodBand(lx, sy, rx - lx, 2);
+    if (!wSame) {
+      ctx.fillStyle = '#101018';
+      ctx.fillRect(sx, sy, s, s * 2);
+      ctx.fillStyle = '#78808C';
+      ctx.fillRect(sx + s, sy, s, s * 2);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(sx + s * 2, sy, s, s * 2);
+    }
+    if (!eSame) {
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(sx + s * 13, sy, s, s * 2);
+      ctx.fillStyle = '#78808C';
+      ctx.fillRect(sx + s * 14, sy, s, s * 2);
+      ctx.fillStyle = '#101018';
+      ctx.fillRect(sx + s * 15, sy, s, s * 2);
+    }
+  }
+  if (sSame) {
+    const lx = wSame ? sx : sx + s * 3;
+    const rx = eSame ? sx + T : sx + s * 13;
+    fillWoodBand(lx, sy + s * 13, rx - lx, 3);
+    if (!wSame) {
+      ctx.fillStyle = '#101018';
+      ctx.fillRect(sx, sy + s * 13, s, s * 3);
+      ctx.fillStyle = '#78808C';
+      ctx.fillRect(sx + s, sy + s * 13, s, s * 3);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(sx + s * 2, sy + s * 13, s, s * 3);
+    }
+    if (!eSame) {
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(sx + s * 13, sy + s * 13, s, s * 3);
+      ctx.fillStyle = '#78808C';
+      ctx.fillRect(sx + s * 14, sy + s * 13, s, s * 3);
+      ctx.fillStyle = '#101018';
+      ctx.fillRect(sx + s * 15, sy + s * 13, s, s * 3);
+    }
+  }
+  if (nSame || wSame) {
+    ctx.fillStyle = '#7C4820';
+    ctx.fillRect(sx + s * 7, sy + s * 5, s * 2, s * 2);
+  }
+}
+
 /**
  * Draws an 8-bit decor tile with pixel-snapped ground shadows, wall top/front joins,
- * and stepped pixel flame flicker & glow halos for torches and campfires.
+ * merged citadel/wood gates, and stepped pixel flame flicker & octagonal glow halos.
  */
 export function draw8BitDecorTile(engine, ctx, x, y, sx, sy, decorTile, dynamicOverrides) {
   const s = SCALE_8BIT;
@@ -281,18 +537,25 @@ export function draw8BitDecorTile(engine, ctx, x, y, sx, sy, decorTile, dynamicO
 
   if (SHADOW_PROPS.has(decorTile)) {
     const wide = decorTile === 'tree' || decorTile === 'pine_tree' || decorTile === 'vault_shrine';
-    draw8BitPixelShadow(ctx, sx + T * 0.5, sy + T - s * 2, wide ? 36 : 28);
+    const isChest = decorTile === 'chest_closed' || decorTile === 'chest_open';
+    const shadowY = isChest ? sy + T - s * 3 : sy + T - s * 2;
+    draw8BitPixelShadow(ctx, sx + T * 0.5, shadowY, wide ? 36 : 28);
   }
 
-  // Pixel-snapped warm square halo around campfire and torch (zero smooth radial gradients)
+  // Smaller 3px-snapped octagonal/diamond NES flame glow (zero square Post-it boxes)
   if (decorTile === 'campfire' || decorTile === 'torch') {
     const flicker = Math.floor(engine.time * 6 + x * 0.7 + y) % 2;
-    const outerPad = flicker === 0 ? s * 4 : s * 3;
-    const innerPad = s * 1;
-    ctx.fillStyle = 'rgba(251, 146, 60, 0.09)';
-    ctx.fillRect(sx - outerPad, sy - outerPad, T + outerPad * 2, T + outerPad * 2);
-    ctx.fillStyle = 'rgba(251, 146, 60, 0.14)';
-    ctx.fillRect(sx - innerPad, sy - innerPad, T + innerPad * 2, T + innerPad * 2);
+    const cx = sx + s * 8;
+    const cy = sy + (decorTile === 'campfire' ? s * 4 : s * 3);
+    const outerRx = decorTile === 'campfire' ? (flicker === 0 ? s * 6 : s * 5) : (flicker === 0 ? s * 5 : s * 4);
+    const outerRy = decorTile === 'campfire' ? (flicker === 0 ? s * 5 : s * 4) : s * 4;
+    draw8BitOctagonGlow(ctx, cx, cy, outerRx, outerRy, 2, 'rgba(251, 146, 60, 0.05)');
+    draw8BitOctagonGlow(ctx, cx, cy, s * 3, s * 3, 1, 'rgba(253, 186, 116, 0.08)');
+  }
+
+  if (decorTile === 'mossy_gate_closed') {
+    draw8BitGateTile(engine, ctx, x, y, sx, sy, dynamicOverrides);
+    return;
   }
 
   engine.sprites.drawTile(ctx, decorTile, '8bit', sx, sy, T, T);
@@ -580,4 +843,94 @@ export function render8BitMinimapFrame(ctx, boxX, boxY, boxW, boxH, pad, mapW, m
   ctx.strokeStyle = '#1e3a5f';
   ctx.lineWidth = 1;
   ctx.strokeRect(boxX + pad - 1.5, boxY + pad + headerH - 1.5, mapW + 3, mapH + 3);
+}
+
+/**
+ * Draws 3px pixel-snapped dark-outlined gold NES corner brackets around an interactive entity.
+ */
+export function draw8BitInteractBrackets(ctx, sx, sy, time = 0) {
+  const s = SCALE_8BIT;
+  const T = TILE_PX_8BIT;
+  const pad = Math.floor(time * 4) % 2 === 0 ? 0 : s;
+  const x0 = Math.round(sx) - pad;
+  const y0 = Math.round(sy) - pad;
+  const x1 = Math.round(sx) + T - s + pad;
+  const y1 = Math.round(sy) + T - s + pad;
+  const arm = s * 3;
+  const corners = [
+    [x0, y0, 1, 1],
+    [x1, y0, -1, 1],
+    [x0, y1, 1, -1],
+    [x1, y1, -1, -1],
+  ];
+
+  for (const [cx, cy, dirX, dirY] of corners) {
+    const hx = dirX > 0 ? cx : cx - (arm - s);
+    const vy = dirY > 0 ? cy : cy - (arm - s);
+    const ihx = dirX > 0 ? cx + s : cx - (arm - s);
+    const ivy = dirY > 0 ? cy + s : cy - (arm - s);
+
+    ctx.fillStyle = '#0b1020';
+    ctx.fillRect(hx, cy - dirY * s, arm, s);
+    ctx.fillRect(cx - dirX * s, vy, s, arm);
+    ctx.fillRect(cx + dirX * arm, cy, s, s);
+    ctx.fillRect(cx, cy + dirY * arm, s, s);
+    ctx.fillRect(ihx, cy + dirY * s, arm - s, s);
+    ctx.fillRect(cx + dirX * s, ivy, s, arm - s);
+
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(hx, cy, arm, s);
+    ctx.fillRect(cx, vy, s, arm);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(cx, cy, s, s);
+  }
+}
+
+/**
+ * Draws a 3px pixel-snapped cut-corner ring and stepped pixel sparkles around an unlocked 8-bit portal.
+ */
+export function draw8BitPortalGlow(ctx, sx, sy, time = 0) {
+  const s = SCALE_8BIT;
+  const px = Math.round(sx);
+  const py = Math.round(sy);
+  const frame = Math.floor(time * 4) % 4;
+  const step = (frame % 2) * s;
+
+  ctx.save();
+  ctx.fillStyle = frame % 2 === 0 ? 'rgba(56, 189, 248, 0.85)' : 'rgba(186, 230, 253, 0.9)';
+  // Top & bottom edges
+  ctx.fillRect(px + s * 4, py - s, s * 8, s);
+  ctx.fillRect(px + s * 4, py + s * 13, s * 8, s);
+  // Left & right edges
+  ctx.fillRect(px - s, py + s * 4, s, s * 5);
+  ctx.fillRect(px + s * 16, py + s * 4, s, s * 5);
+  // Cut-corner diagonal steps hugging the 16x13 portal sprite
+  ctx.fillRect(px + s * 2, py, s * 2, s);
+  ctx.fillRect(px + s, py + s, s, s);
+  ctx.fillRect(px, py + s * 2, s, s * 2);
+
+  ctx.fillRect(px + s * 12, py, s * 2, s);
+  ctx.fillRect(px + s * 14, py + s, s, s);
+  ctx.fillRect(px + s * 15, py + s * 2, s, s * 2);
+
+  ctx.fillRect(px, py + s * 9, s, s * 2);
+  ctx.fillRect(px + s, py + s * 11, s, s);
+  ctx.fillRect(px + s * 2, py + s * 12, s * 2, s);
+
+  ctx.fillRect(px + s * 15, py + s * 9, s, s * 2);
+  ctx.fillRect(px + s * 14, py + s * 11, s, s);
+  ctx.fillRect(px + s * 12, py + s * 12, s * 2, s);
+
+  // Stepped corner pixel sparkles
+  const sparks = [
+    [px + s - step, py - step, frame % 2 === 0 ? '#bae6fd' : '#e879f9'],
+    [px + s * 14 + step, py - step, frame % 2 === 0 ? '#e879f9' : '#bae6fd'],
+    [px + s - step, py + s * 12 + step, frame % 2 === 0 ? '#e879f9' : '#fef08a'],
+    [px + s * 14 + step, py + s * 12 + step, frame % 2 === 0 ? '#bae6fd' : '#e879f9'],
+  ];
+  for (const [spX, spY, col] of sparks) {
+    ctx.fillStyle = col;
+    ctx.fillRect(spX, spY, s, s);
+  }
+  ctx.restore();
 }
