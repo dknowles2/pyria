@@ -13,7 +13,7 @@ import {
 } from './n64Characters.js?v=20261127v';
 
 const PORTRAIT_SIZE = 160;
-const DRAGON_KEYS = new Set(['spark', 'pebble', 'emberwing', 'glacier', 'bramble', 'mire']);
+const DRAGON_KEYS = new Set(['spark', 'pebble', 'emberwing', 'glacier', 'bramble', 'mire', 'nova']);
 
 function mat4Perspective(fovRad, aspect, near, far) {
   const f = 1.0 / Math.tan(fovRad * 0.5);
@@ -180,9 +180,9 @@ class N64PortraitRenderer {
 
     gl.useProgram(this.prog);
     gl.uniformMatrix4fv(this.loc.uVP, false, vp);
-    gl.uniform3f(this.loc.uSunDir, 0.45, 0.72, 0.65);
-    gl.uniform3f(this.loc.uSunColor, 1.12, 1.06, 0.98);
-    gl.uniform3f(this.loc.uAmbient, 0.56, 0.58, 0.66);
+    gl.uniform3f(this.loc.uSunDir, 0.35, 0.58, 0.78);
+    gl.uniform3f(this.loc.uSunColor, 1.20, 1.12, 1.00);
+    gl.uniform3f(this.loc.uAmbient, 0.64, 0.64, 0.70);
     gl.uniform3f(this.loc.uFogColor, 0.0, 0.0, 0.0);
     gl.uniform1f(this.loc.uFogStart, 50.0);
     gl.uniform1f(this.loc.uFogEnd, 100.0);
@@ -240,7 +240,11 @@ export function drawHero3DPortrait(ctx, appearance, direction, frameIndex, dx, d
     const t = ((typeof performance !== 'undefined' ? performance.now() : 0) * 0.001) % 628.31853;
     const moving = frameIndex > 0 && (frameIndex % 2 === 1);
     buildHero3D(mesh, 0, 0, 0, yaw, appearance, moving, t);
-    if (!r.renderMeshToCanvas(mesh, 2.75, 0.92, 0.72)) return false;
+    const isHudBust = dw <= 72;
+    const camDist = isHudBust ? 1.55 : 2.50;
+    const camY = isHudBust ? 1.02 : 0.92;
+    const lookY = isHudBust ? 0.90 : 0.72;
+    if (!r.renderMeshToCanvas(mesh, camDist, camY, lookY)) return false;
     r.blit(ctx, dx, dy, dw, dh);
     return true;
   } catch {
@@ -274,9 +278,9 @@ export function drawNpc3DPortrait(ctx, npcKey, direction, dx, dy, dw, dh) {
     buildNpc3D(mesh, npcKey, 0, 0, 0, t, yaw);
     const isDragon = DRAGON_KEYS.has(npcKey);
     const isNull = npcKey === 'lord_null';
-    const camDist = isDragon ? 3.85 : isNull ? 3.25 : 2.65;
-    const camY = isDragon ? 1.12 : isNull ? 1.05 : 0.88;
-    const lookY = isDragon ? 0.88 : isNull ? 0.82 : 0.68;
+    const camDist = isDragon ? 3.2 : isNull ? 2.75 : 2.15;
+    const camY = isDragon ? 0.98 : 0.88;
+    const lookY = isDragon ? 0.70 : 0.68;
     if (!r.renderMeshToCanvas(mesh, camDist, camY, lookY)) return false;
     r.blit(ctx, dx, dy, dw, dh);
     return true;

@@ -12,45 +12,45 @@
       ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
       ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
       ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","bridge_broken","bridge_broken","bridge_broken","bridge_broken","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","bridge_broken","bridge_broken","bridge_broken","bridge_broken","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","bridge_broken","bridge_broken","bridge_broken","bridge_broken","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","bridge_broken","bridge_broken","bridge_broken","bridge_broken","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","bridge_broken","bridge_broken","bridge_broken","bridge_broken","grass_flower","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","bridge_broken","bridge_broken","bridge_broken","bridge_broken","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
-      ["stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","dirt_path","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","bridge_broken","bridge_broken","bridge_broken","bridge_broken","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","bridge_broken","bridge_broken","bridge_broken","bridge_broken","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","bridge_broken","bridge_broken","bridge_broken","bridge_broken","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","bridge_broken","bridge_broken","bridge_broken","bridge_broken","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","bridge_broken","bridge_broken","bridge_broken","bridge_broken","grass_flower","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","bridge_broken","bridge_broken","bridge_broken","bridge_broken","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
+      ["stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","brass_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
       ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
       ["stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor"],
       ["stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","grass_flower","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor","stone_floor"],
@@ -72,7 +72,7 @@
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"mossy_gate_closed","mossy_gate_closed","mossy_gate_closed","mossy_gate_closed",null,null,null,"torch",null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,"pine_tree",null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,"pine_tree",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
-      ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,"statue",null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
+      ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,"gear_prop",null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,"column",null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
@@ -80,19 +80,19 @@
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,"pine_tree",null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"torch",null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,"torch",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
-      ["stone_wall","stone_wall","stone_wall",null,"pine_tree",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,"statue",null,"stone_wall","stone_wall","stone_wall"],
+      ["stone_wall","stone_wall","stone_wall",null,"pine_tree",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,"gear_prop",null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","mossy_gate_closed","mossy_gate_closed","mossy_gate_closed","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","mossy_gate_closed","mossy_gate_closed","mossy_gate_closed","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","mossy_gate_closed","mossy_gate_closed","mossy_gate_closed","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,"chest_closed",null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","mossy_gate_closed","mossy_gate_closed","mossy_gate_closed","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","mossy_gate_closed","mossy_gate_closed","mossy_gate_closed","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","mossy_gate_closed","mossy_gate_closed","mossy_gate_closed","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","mossy_gate_closed","mossy_gate_closed","mossy_gate_closed","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","mossy_gate_closed","mossy_gate_closed","mossy_gate_closed","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"column",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
-      ["stone_wall","stone_wall","stone_wall",null,"statue",null,null,null,null,null,null,null,null,null,null,"statue",null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"torch",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"column",null,"stone_wall","stone_wall","stone_wall"],
+      ["stone_wall","stone_wall","stone_wall",null,"gear_prop",null,null,null,null,null,null,null,null,null,null,"gear_prop",null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"torch",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"column",null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,"torch",null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,"torch",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"torch",null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
-      ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,"statue",null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
+      ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,"gear_prop",null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"column",null,"stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
@@ -102,7 +102,7 @@
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"mossy_gate_closed","mossy_gate_closed","mossy_gate_closed",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,"chest_closed",null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,"campfire",null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,"chest_closed",null,null,"stone_wall","stone_wall","stone_wall"],
-      ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,"statue",null,"stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,"statue",null,null,null,null,null,null,null,null,null,null,null,null,null,"chest_closed",null,null,"stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
+      ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,"gear_prop",null,"stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,"gear_prop",null,null,null,null,null,null,null,null,null,null,null,null,null,"chest_closed",null,null,"stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall"],
       ["stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall","stone_wall"],
@@ -160,43 +160,990 @@
     ]
   },
   "regions": [
-    {"id": "realm-64-02-courtyard-r0", "name": "Poly-Forge Arena Camp", "x": 20, "y": 35, "width": 24, "height": 11},
-    {"id": "realm-64-02-courtyard-r1", "name": "First Crossing", "x": 3, "y": 27, "width": 14, "height": 18},
-    {"id": "realm-64-02-courtyard-r2", "name": "Outer Sanctum", "x": 3, "y": 6, "width": 15, "height": 17},
-    {"id": "realm-64-02-courtyard-r3", "name": "Central Terrace", "x": 22, "y": 18, "width": 20, "height": 13},
-    {"id": "realm-64-02-courtyard-r4", "name": "Upper Approach", "x": 46, "y": 27, "width": 15, "height": 18},
-    {"id": "realm-64-02-courtyard-r5", "name": "Inner Bastion", "x": 46, "y": 6, "width": 15, "height": 17},
-    {"id": "realm-64-02-courtyard-r6", "name": "Vector's Logic Vault", "x": 22, "y": 2, "width": 20, "height": 12}
+    {
+      "id": "realm-64-02-courtyard-r0",
+      "name": "Poly-Forge Arena Camp",
+      "x": 20,
+      "y": 35,
+      "width": 24,
+      "height": 11
+    },
+    {
+      "id": "realm-64-02-courtyard-r1",
+      "name": "First Crossing",
+      "x": 3,
+      "y": 27,
+      "width": 14,
+      "height": 18
+    },
+    {
+      "id": "realm-64-02-courtyard-r2",
+      "name": "Outer Sanctum",
+      "x": 3,
+      "y": 6,
+      "width": 15,
+      "height": 17
+    },
+    {
+      "id": "realm-64-02-courtyard-r3",
+      "name": "Central Terrace",
+      "x": 22,
+      "y": 18,
+      "width": 20,
+      "height": 13
+    },
+    {
+      "id": "realm-64-02-courtyard-r4",
+      "name": "Upper Approach",
+      "x": 46,
+      "y": 27,
+      "width": 15,
+      "height": 18
+    },
+    {
+      "id": "realm-64-02-courtyard-r5",
+      "name": "Inner Bastion",
+      "x": 46,
+      "y": 6,
+      "width": 15,
+      "height": 17
+    },
+    {
+      "id": "realm-64-02-courtyard-r6",
+      "name": "Vector's Logic Vault",
+      "x": 22,
+      "y": 2,
+      "width": 20,
+      "height": 12
+    }
   ],
   "entities": [
-    {"id": "npc-elder-ada", "type": "npc", "x": 29, "y": 38, "label": "Elder Ada", "refId": "elder-ada", "spriteKey": "elder_ada"},
-    {"id": "npc-bram", "type": "npc", "x": 34, "y": 39, "label": "Bram the Tinkerer", "refId": "bram", "spriteKey": "bram"},
-    {"id": "workshop-bram-anvil", "type": "workshop", "x": 36, "y": 39, "label": "Bram's Workshop", "refId": "bram", "spriteKey": "anvil"},
-    {"id": "portal-back-realm-64-12-crest", "type": "portal", "x": 23, "y": 40, "label": "Portal back to Crest Hall", "refId": "realm-64-12-crest", "spriteKey": "portal"},
-    {"id": "trigger-trial-64-05-01", "type": "trial", "x": 20, "y": 39, "label": "Drawing Different 3D Shapes", "refId": "trial-64-05-01", "spriteKey": "mossy_gate_closed", "dynamicTiles": [{"x": 17, "y": 38, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 17, "y": 39, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 17, "y": 40, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 18, "y": 38, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 18, "y": 39, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 18, "y": 40, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 19, "y": 38, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 19, "y": 39, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 19, "y": 40, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}]},
-    {"id": "trigger-trial-64-05-02", "type": "trial", "x": 10, "y": 27, "label": "The Silent Arena Cone", "refId": "trial-64-05-02", "spriteKey": "mossy_gate_closed", "dynamicTiles": [{"x": 9, "y": 23, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 10, "y": 23, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 11, "y": 23, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 9, "y": 24, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 10, "y": 24, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 11, "y": 24, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 9, "y": 25, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 10, "y": 25, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 11, "y": 25, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 9, "y": 26, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 10, "y": 26, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 11, "y": 26, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}], "requiredTrialId": "trial-64-05-01"},
-    {"id": "trigger-trial-64-05-03", "type": "trial", "x": 17, "y": 20, "label": "Find a 3D Box's Volume", "refId": "trial-64-05-03", "spriteKey": "bridge_broken", "dynamicTiles": [{"x": 18, "y": 19, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 18, "y": 20, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 18, "y": 21, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 19, "y": 19, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 19, "y": 20, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 19, "y": 21, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 20, "y": 19, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 20, "y": 20, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 20, "y": 21, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 21, "y": 19, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 21, "y": 20, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 21, "y": 21, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}], "requiredTrialId": "trial-64-05-02"},
-    {"id": "trigger-trial-64-05-04", "type": "trial", "x": 41, "y": 28, "label": "Render Shapes in a Scene", "refId": "trial-64-05-04", "spriteKey": "bridge_broken", "dynamicTiles": [{"x": 42, "y": 27, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 42, "y": 28, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 42, "y": 29, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 43, "y": 27, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 43, "y": 28, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 43, "y": 29, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 44, "y": 27, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 44, "y": 28, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 44, "y": 29, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 45, "y": 27, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 45, "y": 28, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 45, "y": 29, "layer": "ground", "tileWhenLocked": "bridge_broken", "tileWhenUnlocked": "bridge_wood", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}], "requiredTrialId": "trial-64-05-03"},
-    {"id": "trigger-trial-64-05-05", "type": "trial", "x": 53, "y": 27, "label": "Update Every Prop in One Loop", "refId": "trial-64-05-05", "spriteKey": "mossy_gate_closed", "dynamicTiles": [{"x": 52, "y": 23, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 53, "y": 23, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 54, "y": 23, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 52, "y": 24, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 53, "y": 24, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 54, "y": 24, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 52, "y": 25, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 53, "y": 25, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 54, "y": 25, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 52, "y": 26, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 53, "y": 26, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 54, "y": 26, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}], "requiredTrialId": "trial-64-05-04"},
-    {"id": "trigger-trial-64-05-06", "type": "trial", "x": 46, "y": 21, "label": "Two Props, One Action Name", "refId": "trial-64-05-06", "spriteKey": "statue", "requiredTrialId": "trial-64-05-05"},
-    {"id": "trigger-trial-64-01-04", "type": "trial", "x": 49, "y": 22, "label": "Let a Shape Say Its Own Name", "refId": "trial-64-01-04", "spriteKey": "statue", "requiredTrialId": "trial-64-05-06"},
-    {"id": "trigger-trial-64-05-07", "type": "trial", "x": 46, "y": 9, "label": "Light Up Vector's Poly-Forge (Boss)", "refId": "trial-64-05-07", "spriteKey": "mossy_gate_closed", "dynamicTiles": [{"x": 42, "y": 8, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 42, "y": 9, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 42, "y": 10, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 43, "y": 8, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 43, "y": 9, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 43, "y": 10, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 44, "y": 8, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 44, "y": 9, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 44, "y": 10, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 45, "y": 8, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 45, "y": 9, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}, {"x": 45, "y": 10, "layer": "decor", "tileWhenLocked": "mossy_gate_closed", "tileWhenUnlocked": "mossy_gate_open", "collisionWhenLocked": 1, "collisionWhenUnlocked": 0}], "requiredTrialId": "trial-64-01-04"},
-    {"id": "vault-dragon-vector", "type": "vault", "x": 31, "y": 7, "label": "Vector's Logic Vault", "refId": "dragon-vector", "spriteKey": "nova", "requiredTrialId": "trial-64-05-07"},
-    {"id": "portal-to-realm-64-13-signal", "type": "portal", "x": 31, "y": 3, "label": "Portal to Signal Gate", "refId": "realm-64-13-signal", "spriteKey": "portal", "requiredTrialId": "trial-64-05-07"},
-    {"id": "chest-64-05-1", "type": "chest", "x": 41, "y": 43, "label": "Poly-Forge Arena Chest #1", "refId": null, "spriteKey": "chest_closed", "shardReward": 25},
-    {"id": "chest-64-05-2", "type": "chest", "x": 5, "y": 42, "label": "Poly-Forge Arena Chest #2", "refId": null, "spriteKey": "chest_closed", "shardReward": 30, "requiredTrialId": "trial-64-05-01"},
-    {"id": "chest-64-05-3", "type": "chest", "x": 5, "y": 8, "label": "Poly-Forge Arena Chest #3", "refId": null, "spriteKey": "chest_closed", "shardReward": 35, "requiredTrialId": "trial-64-05-02"},
-    {"id": "chest-64-05-4", "type": "chest", "x": 31, "y": 24, "label": "Poly-Forge Arena Chest #4", "refId": null, "spriteKey": "chest_closed", "shardReward": 40, "requiredTrialId": "trial-64-05-03"},
-    {"id": "chest-64-05-5", "type": "chest", "x": 58, "y": 42, "label": "Poly-Forge Arena Chest #5", "refId": null, "spriteKey": "chest_closed", "shardReward": 45, "requiredTrialId": "trial-64-05-04"},
-    {"id": "chest-64-05-6", "type": "chest", "x": 58, "y": 8, "label": "Poly-Forge Arena Chest #6", "refId": null, "spriteKey": "chest_closed", "shardReward": 50, "requiredTrialId": "trial-64-05-05"},
-    {"id": "bonus-realm-64-05-workshop", "type": "bonus_trial", "x": 22, "y": 43, "label": "Secret Rune: Vector's Shared-Action Riddle", "refId": "trial-64-05-bonus", "spriteKey": "torch", "requiredTrialId": "trial-64-05-01"},
-    {"id": "egg-realm-64-05-workshop-a", "type": "easter_egg", "x": 15, "y": 8, "label": "Blocky Crafting Table", "refId": null, "spriteKey": "statue", "title": "Four Planks Make a Bench", "message": "Nine neat squares are carved into the stone tabletop. Pip whispers: 'Two sticks and three diamonds make a pickaxe, right?'", "shardReward": 20},
-    {"id": "egg-realm-64-05-workshop-b", "type": "easter_egg", "x": 48, "y": 42, "label": "Cube With Corners Sanded", "refId": null, "spriteKey": "torch", "title": "Null's Round Square", "message": "A lopsided wooden block bears Null's signature: 'Behold my 1-sided sphere-cube! Update: Vector says that is called a potato.'", "shardReward": 20},
-    {"id": "rune-64-05-r1", "type": "skill_rune", "x": 20, "y": 36, "label": "Skill Rune: Paint the Arena Shapes", "refId": "trial-64-05-r1", "spriteKey": "statue", "requiredTrialId": "trial-64-05-01"},
-    {"id": "rune-64-05-r2", "type": "skill_rune", "x": 7, "y": 27, "label": "Skill Rune: The Tower Height Bug", "refId": "trial-64-05-r2", "spriteKey": "statue", "requiredTrialId": "trial-64-05-02"},
-    {"id": "rune-64-05-r3", "type": "skill_rune", "x": 14, "y": 20, "label": "Skill Rune: Measure a Cube", "refId": "trial-64-05-r3", "spriteKey": "statue", "requiredTrialId": "trial-64-05-03"},
-    {"id": "rune-64-05-r4", "type": "skill_rune", "x": 38, "y": 28, "label": "Skill Rune: Stage Sound Check", "refId": "trial-64-05-r4", "spriteKey": "statue", "requiredTrialId": "trial-64-05-04"},
-    {"id": "rune-64-05-r5", "type": "skill_rune", "x": 50, "y": 27, "label": "Skill Rune: Power Up the Props", "refId": "trial-64-05-r5", "spriteKey": "statue", "requiredTrialId": "trial-64-05-05"},
-    {"id": "rune-64-05-r6", "type": "skill_rune", "x": 46, "y": 18, "label": "Skill Rune: Both Props Report In", "refId": "trial-64-05-r6", "spriteKey": "statue", "requiredTrialId": "trial-64-05-06"}
+    {
+      "id": "npc-elder-ada",
+      "type": "npc",
+      "x": 29,
+      "y": 38,
+      "label": "Elder Ada",
+      "refId": "elder-ada",
+      "spriteKey": "elder_ada"
+    },
+    {
+      "id": "npc-bram",
+      "type": "npc",
+      "x": 34,
+      "y": 39,
+      "label": "Bram the Tinkerer",
+      "refId": "bram",
+      "spriteKey": "bram"
+    },
+    {
+      "id": "workshop-bram-anvil",
+      "type": "workshop",
+      "x": 36,
+      "y": 39,
+      "label": "Bram's Workshop",
+      "refId": "bram",
+      "spriteKey": "anvil"
+    },
+    {
+      "id": "portal-back-realm-64-12-crest",
+      "type": "portal",
+      "x": 23,
+      "y": 40,
+      "label": "Portal back to Crest Hall",
+      "refId": "realm-64-12-crest",
+      "spriteKey": "portal"
+    },
+    {
+      "id": "trigger-trial-64-05-01",
+      "type": "trial",
+      "x": 20,
+      "y": 39,
+      "label": "Drawing Different 3D Shapes",
+      "refId": "trial-64-05-01",
+      "spriteKey": "mossy_gate_closed",
+      "dynamicTiles": [
+        {
+          "x": 17,
+          "y": 38,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 17,
+          "y": 39,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 17,
+          "y": 40,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 18,
+          "y": 38,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 18,
+          "y": 39,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 18,
+          "y": 40,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 19,
+          "y": 38,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 19,
+          "y": 39,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 19,
+          "y": 40,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        }
+      ]
+    },
+    {
+      "id": "trigger-trial-64-05-02",
+      "type": "trial",
+      "x": 10,
+      "y": 27,
+      "label": "The Silent Arena Cone",
+      "refId": "trial-64-05-02",
+      "spriteKey": "mossy_gate_closed",
+      "dynamicTiles": [
+        {
+          "x": 9,
+          "y": 23,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 10,
+          "y": 23,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 11,
+          "y": 23,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 9,
+          "y": 24,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 10,
+          "y": 24,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 11,
+          "y": 24,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 9,
+          "y": 25,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 10,
+          "y": 25,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 11,
+          "y": 25,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 9,
+          "y": 26,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 10,
+          "y": 26,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 11,
+          "y": 26,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        }
+      ],
+      "requiredTrialId": "trial-64-05-01"
+    },
+    {
+      "id": "trigger-trial-64-05-03",
+      "type": "trial",
+      "x": 17,
+      "y": 20,
+      "label": "Find a 3D Box's Volume",
+      "refId": "trial-64-05-03",
+      "spriteKey": "bridge_broken",
+      "dynamicTiles": [
+        {
+          "x": 18,
+          "y": 19,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 18,
+          "y": 20,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 18,
+          "y": 21,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 19,
+          "y": 20,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 19,
+          "y": 21,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 20,
+          "y": 19,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 20,
+          "y": 20,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 20,
+          "y": 21,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 21,
+          "y": 19,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 21,
+          "y": 20,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 21,
+          "y": 21,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        }
+      ],
+      "requiredTrialId": "trial-64-05-02"
+    },
+    {
+      "id": "trigger-trial-64-05-04",
+      "type": "trial",
+      "x": 41,
+      "y": 28,
+      "label": "Render Shapes in a Scene",
+      "refId": "trial-64-05-04",
+      "spriteKey": "bridge_broken",
+      "dynamicTiles": [
+        {
+          "x": 42,
+          "y": 27,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 42,
+          "y": 28,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 42,
+          "y": 29,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 43,
+          "y": 27,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 43,
+          "y": 28,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 43,
+          "y": 29,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 44,
+          "y": 27,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 44,
+          "y": 28,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 44,
+          "y": 29,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 45,
+          "y": 27,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 45,
+          "y": 28,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 45,
+          "y": 29,
+          "layer": "ground",
+          "tileWhenLocked": "bridge_broken",
+          "tileWhenUnlocked": "bridge_wood",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        }
+      ],
+      "requiredTrialId": "trial-64-05-03"
+    },
+    {
+      "id": "trigger-trial-64-05-05",
+      "type": "trial",
+      "x": 53,
+      "y": 27,
+      "label": "Update Every Prop in One Loop",
+      "refId": "trial-64-05-05",
+      "spriteKey": "mossy_gate_closed",
+      "dynamicTiles": [
+        {
+          "x": 52,
+          "y": 23,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 53,
+          "y": 23,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 54,
+          "y": 23,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 52,
+          "y": 24,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 53,
+          "y": 24,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 54,
+          "y": 24,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 52,
+          "y": 25,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 53,
+          "y": 25,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 54,
+          "y": 25,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 52,
+          "y": 26,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 53,
+          "y": 26,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 54,
+          "y": 26,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        }
+      ],
+      "requiredTrialId": "trial-64-05-04"
+    },
+    {
+      "id": "trigger-trial-64-05-06",
+      "type": "trial",
+      "x": 46,
+      "y": 21,
+      "label": "Two Props, One Action Name",
+      "refId": "trial-64-05-06",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-64-05-05"
+    },
+    {
+      "id": "trigger-trial-64-01-04",
+      "type": "trial",
+      "x": 49,
+      "y": 22,
+      "label": "Let a Shape Say Its Own Name",
+      "refId": "trial-64-01-04",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-64-05-06"
+    },
+    {
+      "id": "trigger-trial-64-05-07",
+      "type": "trial",
+      "x": 46,
+      "y": 9,
+      "label": "Light Up Vector's Poly-Forge (Boss)",
+      "refId": "trial-64-05-07",
+      "spriteKey": "mossy_gate_closed",
+      "dynamicTiles": [
+        {
+          "x": 42,
+          "y": 8,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 42,
+          "y": 9,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 42,
+          "y": 10,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 43,
+          "y": 8,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 43,
+          "y": 9,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 43,
+          "y": 10,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 44,
+          "y": 8,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 44,
+          "y": 9,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 44,
+          "y": 10,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 45,
+          "y": 8,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 45,
+          "y": 9,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        },
+        {
+          "x": 45,
+          "y": 10,
+          "layer": "decor",
+          "tileWhenLocked": "mossy_gate_closed",
+          "tileWhenUnlocked": "mossy_gate_open",
+          "collisionWhenLocked": 1,
+          "collisionWhenUnlocked": 0
+        }
+      ],
+      "requiredTrialId": "trial-64-01-04"
+    },
+    {
+      "id": "vault-dragon-vector",
+      "type": "vault",
+      "x": 31,
+      "y": 7,
+      "label": "Vector's Logic Vault",
+      "refId": "dragon-vector",
+      "spriteKey": "nova",
+      "requiredTrialId": "trial-64-05-07"
+    },
+    {
+      "id": "portal-to-realm-64-13-signal",
+      "type": "portal",
+      "x": 31,
+      "y": 3,
+      "label": "Portal to Signal Gate",
+      "refId": "realm-64-13-signal",
+      "spriteKey": "portal",
+      "requiredTrialId": "trial-64-05-07"
+    },
+    {
+      "id": "chest-64-05-1",
+      "type": "chest",
+      "x": 41,
+      "y": 43,
+      "label": "Poly-Forge Arena Chest #1",
+      "refId": null,
+      "spriteKey": "chest_closed",
+      "shardReward": 25
+    },
+    {
+      "id": "chest-64-05-2",
+      "type": "chest",
+      "x": 5,
+      "y": 42,
+      "label": "Poly-Forge Arena Chest #2",
+      "refId": null,
+      "spriteKey": "chest_closed",
+      "shardReward": 30,
+      "requiredTrialId": "trial-64-05-01"
+    },
+    {
+      "id": "chest-64-05-3",
+      "type": "chest",
+      "x": 5,
+      "y": 8,
+      "label": "Poly-Forge Arena Chest #3",
+      "refId": null,
+      "spriteKey": "chest_closed",
+      "shardReward": 35,
+      "requiredTrialId": "trial-64-05-02"
+    },
+    {
+      "id": "chest-64-05-4",
+      "type": "chest",
+      "x": 31,
+      "y": 24,
+      "label": "Poly-Forge Arena Chest #4",
+      "refId": null,
+      "spriteKey": "chest_closed",
+      "shardReward": 40,
+      "requiredTrialId": "trial-64-05-03"
+    },
+    {
+      "id": "chest-64-05-5",
+      "type": "chest",
+      "x": 58,
+      "y": 42,
+      "label": "Poly-Forge Arena Chest #5",
+      "refId": null,
+      "spriteKey": "chest_closed",
+      "shardReward": 45,
+      "requiredTrialId": "trial-64-05-04"
+    },
+    {
+      "id": "chest-64-05-6",
+      "type": "chest",
+      "x": 58,
+      "y": 8,
+      "label": "Poly-Forge Arena Chest #6",
+      "refId": null,
+      "spriteKey": "chest_closed",
+      "shardReward": 50,
+      "requiredTrialId": "trial-64-05-05"
+    },
+    {
+      "id": "bonus-realm-64-05-workshop",
+      "type": "bonus_trial",
+      "x": 22,
+      "y": 43,
+      "label": "Secret Rune: Vector's Shared-Action Riddle",
+      "refId": "trial-64-05-bonus",
+      "spriteKey": "torch",
+      "requiredTrialId": "trial-64-05-01"
+    },
+    {
+      "id": "egg-realm-64-05-workshop-a",
+      "type": "easter_egg",
+      "x": 15,
+      "y": 8,
+      "label": "Blocky Crafting Table",
+      "refId": null,
+      "spriteKey": "statue",
+      "title": "Four Planks Make a Bench",
+      "message": "Nine neat squares are carved into the stone tabletop. Pip whispers: 'Two sticks and three diamonds make a pickaxe, right?'",
+      "shardReward": 20
+    },
+    {
+      "id": "egg-realm-64-05-workshop-b",
+      "type": "easter_egg",
+      "x": 48,
+      "y": 42,
+      "label": "Cube With Corners Sanded",
+      "refId": null,
+      "spriteKey": "torch",
+      "title": "Null's Round Square",
+      "message": "A lopsided wooden block bears Null's signature: 'Behold my 1-sided sphere-cube! Update: Vector says that is called a potato.'",
+      "shardReward": 20
+    },
+    {
+      "id": "rune-64-05-r1",
+      "type": "skill_rune",
+      "x": 20,
+      "y": 36,
+      "label": "Skill Rune: Paint the Arena Shapes",
+      "refId": "trial-64-05-r1",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-64-05-01"
+    },
+    {
+      "id": "rune-64-05-r2",
+      "type": "skill_rune",
+      "x": 7,
+      "y": 27,
+      "label": "Skill Rune: The Tower Height Bug",
+      "refId": "trial-64-05-r2",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-64-05-02"
+    },
+    {
+      "id": "rune-64-05-r3",
+      "type": "skill_rune",
+      "x": 14,
+      "y": 20,
+      "label": "Skill Rune: Measure a Cube",
+      "refId": "trial-64-05-r3",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-64-05-03"
+    },
+    {
+      "id": "rune-64-05-r4",
+      "type": "skill_rune",
+      "x": 38,
+      "y": 28,
+      "label": "Skill Rune: Stage Sound Check",
+      "refId": "trial-64-05-r4",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-64-05-04"
+    },
+    {
+      "id": "rune-64-05-r5",
+      "type": "skill_rune",
+      "x": 50,
+      "y": 27,
+      "label": "Skill Rune: Power Up the Props",
+      "refId": "trial-64-05-r5",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-64-05-05"
+    },
+    {
+      "id": "rune-64-05-r6",
+      "type": "skill_rune",
+      "x": 46,
+      "y": 18,
+      "label": "Skill Rune: Both Props Report In",
+      "refId": "trial-64-05-r6",
+      "spriteKey": "statue",
+      "requiredTrialId": "trial-64-05-06"
+    }
   ]
 }
