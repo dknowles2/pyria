@@ -43,7 +43,13 @@ import {
   resolveBonusKitEquip,
   wireQuickKeysBar,
 } from './modals.js?v=20261130f';
-import { playCutscene, isCutsceneActive, getStoryCutscenes } from './cutscene.js?v=20261130c';
+import {
+  getStoryCutscenes,
+  isCutsceneActive,
+  isDragonFreedomActive,
+  playCutscene,
+  playDragonFreedom,
+} from './cutscene.js?v=20261130d';
 import { AppRouter } from './router.js?v=20261127l';
 import {
   DEFAULT_FAMILIARITY_ID,
@@ -762,7 +768,7 @@ function renderAdminRealmJump() {
 }
 
 async function runStoryCutsceneById(cutsceneId, { markSeen = false } = {}) {
-  if (isCutsceneActive()) return;
+  if (isCutsceneActive() || isDragonFreedomActive()) return;
   const cs = getStoryCutscenes()[cutsceneId];
   if (!cs) return;
   const save = state.activeSave;
@@ -2006,7 +2012,7 @@ async function enterOverworld(save) {
 let interactionInFlight = false;
 
 async function handleEntityInteract(entity) {
-  if (!entity || interactionInFlight || isCutsceneActive()) return;
+  if (!entity || interactionInFlight || isCutsceneActive() || isDragonFreedomActive()) return;
   const modalOpen = !$('#modal-backdrop')?.classList.contains('hidden');
   if (modalOpen) return;
 
@@ -2357,12 +2363,24 @@ async function handleEntityInteractInner(entity) {
     const upgradeNote = realm?.miniVisualUpgrade || t('portal.unlocked');
     const isFinalRealm = realm?.id === 'realm-64-04-sanctum';
 
-    // Post-Boss Cut-Scene trigger on first rescue of a Realm's Dragon, followed immediately by
-    // the Dragon Rescue Modal so dragon.rescueDialogue and realm.storyOutro are always surfaced!
+    // On the first rescue of a Realm's Dragon: the freedom animation (the vault
+    // cracking open and the dragon flying out), then the Post-Boss Cut-Scene,
+    // then the Dragon Rescue Modal so dragon.rescueDialogue and realm.storyOutro
+    // are always surfaced!
+    if (!alreadyRescued) {
+      state.world.setPaused(true);
+      await playDragonFreedom({
+        dragonName,
+        element: realm?.dragon?.element || 'Starlight',
+        spriteKey: entity.spriteKey,
+        eraKey,
+        sprites: state.sprites,
+        realmName: realm?.name || '',
+      });
+    }
+
     if (!alreadyRescued && Array.isArray(postBossBeats) && postBossBeats.length > 0) {
       state.world.setPaused(true);
-      audio.playVaultShatter();
-      audio.playDragonRescue();
 
       await playCutscene({
         id: `${realm.id}:postBoss`,

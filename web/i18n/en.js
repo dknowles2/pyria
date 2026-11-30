@@ -141,6 +141,13 @@ export const messages = {
   'forge.previewUpdated': 'Preview updated!',
   'forge.title': 'Hero Forge',
   'forge.titlePython': 'Hero Forge (Python)',
+  // ---- Dragon freedom animation (web/js/dragonFreedom.js, cutscene.js) ----
+  'freedom.title': '🐉 {dragon} Breaks Free',
+  'freedom.stageAriaLabel': 'The dragon breaking out of its vault',
+  'freedom.caption.locked': '{dragon} is locked inside the vault.',
+  'freedom.caption.crack': 'The lock cracks and the vault bursts open!',
+  'freedom.caption.rise': '{dragon} stands up and opens both wings.',
+  'freedom.caption.soar': '{dragon} is free!',
   'gate.bridgeRepaired': 'The broken bridge is repaired. You can cross now!',
   'gate.gateOpened': 'The mossy gate slid open. The path ahead is clear!',
   'gate.solveEarlierTrial': 'Solve the earlier Trial first to unlock this path!',

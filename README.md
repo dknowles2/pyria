@@ -21,7 +21,7 @@
 Every single Realm follows a **slow-growth scaffolded cadence** so new concepts never feel like a cliff:
 1. **Multiple Choice (`Predict & Choose`)** — Read real Python and predict the output or spot valid syntax first.
 2. **Fix the Bug (`🐛`)** — Repair one targeted sabotage from Lord Null (missing quotes, colons `:`, 4-space indentation, `=` vs `==`, etc.).
-3. **Guided Coding Trials** — Build up gradually from Explorer/Standard/Challenge starters to the **Realm Boss Trial** with pre-boss and post-boss **Cutscenes**.
+3. **Guided Coding Trials** — Build up gradually from Explorer/Standard/Challenge starters to the **Realm Boss Trial** with pre-boss and post-boss **Cutscenes**. Opening the Logic Vault afterwards plays the **Dragon Freedom Animation**: the vault cracks, bursts into pixel shards, and the Dragon Guardian climbs out and flies free.
 4. **Skill Runes (`✦`)** — 6 optional practice challenges per Realm, each repeating an earlier lesson in a new situation. Solve at least **2** to open the Realm Boss Trial.
 5. **Hidden Bonus Trial & 2 Easter Eggs** — Explore off the main path to unlock free Personal Kit gear and earn **+1 Bonus Hint** (unlocking Pip's Tier 4 Secret Solution Guide).
 
