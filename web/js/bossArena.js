@@ -1,5 +1,7 @@
 // Animated 8-Bit Boss Arena Renderer, Procedural Boss Sprites & Step-by-Step Action Playback
 
+import { t } from './i18n.js?v=20261130c';
+
 import { audio } from './audio.js?v=20261127i';
 
 const TILE_PX = 40;
@@ -571,7 +573,13 @@ export class BossArenaRenderer {
         audio.playVaultShatter();
         this.bossState = 'hit';
         this.bossStateAt = performance.now();
-        this._addPopup(hadSpellAction ? 'HIT!' : 'SHIELD CRACKED!', bp.x, bp.y, '#34d399', 950);
+        this._addPopup(
+          hadSpellAction ? t('arena.popup.hit') : t('arena.popup.shieldCracked'),
+          bp.x,
+          bp.y,
+          '#34d399',
+          950
+        );
         this._spawnBurst((bp.x + 0.5) * TILE_PX, (bp.y + 0.5) * TILE_PX, elem.main, 14, 70);
         await sleep(520);
         if (isStale()) return;
@@ -581,7 +589,7 @@ export class BossArenaRenderer {
       // Failed without casting a spell -> boss taunts
       this.bossState = 'taunt';
       this.bossStateAt = performance.now();
-      this._addPopup('TRY AGAIN!', bp.x, bp.y, '#f87171', 900);
+      this._addPopup(t('arena.popup.tryAgain'), bp.x, bp.y, '#f87171', 900);
     }
 
     if (onDone && !isStale()) onDone();

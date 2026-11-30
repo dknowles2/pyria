@@ -46,6 +46,10 @@ English is the **single source of truth**. Translations are overlays in
   ratchets how many prose strings are still hardcoded in `web/js` so the count
   can only go down. It also fails if a `t('key')` call names a key the catalog
   does not define.
+- **Reuse a key only where the text is genuinely the same.** The era wipe in
+  `cutscene.js` spells its labels in capitals and the HUD spells them in mixed
+  case; pointing both at one key silently changed what the banner showed. When
+  in doubt, give the second site its own key.
 - To move text out of a `web/js` module, run
   `node scripts/i18n-extract.mjs --js web/js/<file>.js <namespace> --write`. It
   converts HTML text inside template literals where an element's whole content

@@ -81,9 +81,17 @@ const ALLOW = [
     why: 'fixed hardware-era label, matching README.md and the era visualStyle, not lesson prose',
   },
   {
+    // Covers the title card, and the from/to labels on the era wipe, which all
+    // spell the era in capitals. Narrow enough that a sentence merely using the
+    // word still fails: it has to contain this exact era name.
     file: 'web/i18n/en.js',
-    text: '32-BIT ISOMETRIC!',
-    why: 'era-transition title card naming the same fixed hardware era as the label above',
+    text: '32-BIT ISOMETRIC',
+    why: 'cutscene era cards naming the same fixed hardware era as the label above',
+  },
+  {
+    file: 'web/i18n/en.js',
+    text: '64-BIT N64 GOURAUD 3D',
+    why: "minimap renderer badge, matching era-04's visualStyle; graphics jargon in a HUD label, so worth a copy review of its own",
   },
   {
     file: 'web/i18n/en.js',

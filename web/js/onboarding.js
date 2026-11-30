@@ -1,15 +1,24 @@
 // Player onboarding Python familiarity presets & lesson calibration
 
+import { t } from './i18n.js?v=20261130c';
+
 export const DEFAULT_FAMILIARITY_ID = 'new';
 
+/**
+ * The three onboarding presets.
+ *
+ * The text fields hold catalog KEYS, not strings: this is a module-level
+ * const, so a t() call here would run before init() settles the locale and
+ * freeze English. `getFamiliarityLevels()` and `getFamiliarityOption()` return
+ * copies with the text resolved.
+ */
 export const PYTHON_FAMILIARITY_LEVELS = [
   {
     id: 'new',
     badge: '🌱',
-    label: 'Brand new to coding',
-    description: 'Never written code before',
-    calibrationSummary:
-      'Starts in Explorer mode with guided fill-in-the-blank starter spells, friendly Pip clues, and 3 hints.',
+    labelKey: 'onboarding.new.label',
+    descriptionKey: 'onboarding.new.description',
+    calibrationSummaryKey: 'onboarding.new.summary',
     preferences: {
       difficulty: 'explorer',
       maxPipHints: 3,
@@ -18,10 +27,9 @@ export const PYTHON_FAMILIARITY_LEVELS = [
   {
     id: 'some',
     badge: '⚡',
-    label: 'Some coding or a little Python',
-    description: 'Tried Scratch, another language, or a bit of Python',
-    calibrationSummary:
-      'Starts in Standard mode with scaffolded starter code, friendly Pip clues, and 3 hints.',
+    labelKey: 'onboarding.some.label',
+    descriptionKey: 'onboarding.some.description',
+    calibrationSummaryKey: 'onboarding.some.summary',
     preferences: {
       difficulty: 'standard',
       maxPipHints: 3,
@@ -30,10 +38,9 @@ export const PYTHON_FAMILIARITY_LEVELS = [
   {
     id: 'comfortable',
     badge: '🐉',
-    label: 'Comfortable with Python',
-    description: 'Used variables, if/else, or loops in Python',
-    calibrationSummary:
-      'Starts in Challenge mode with real Python tracebacks and 1 Pip hint. Tip: try Advanced Mode above to forge your hero in Python!',
+    labelKey: 'onboarding.comfortable.label',
+    descriptionKey: 'onboarding.comfortable.description',
+    calibrationSummaryKey: 'onboarding.comfortable.summary',
     preferences: {
       difficulty: 'challenge',
       showRawTracebacks: true,
@@ -42,11 +49,26 @@ export const PYTHON_FAMILIARITY_LEVELS = [
   },
 ];
 
+/** A preset with its text resolved for the active locale. */
+function resolveFamiliarityLevel(level) {
+  return {
+    ...level,
+    label: t(level.labelKey),
+    description: t(level.descriptionKey),
+    calibrationSummary: t(level.calibrationSummaryKey),
+  };
+}
+
+/** Every preset, text resolved. Used to build the Hero Forge picker. */
+export function getFamiliarityLevels() {
+  return PYTHON_FAMILIARITY_LEVELS.map(resolveFamiliarityLevel);
+}
+
 export function getFamiliarityOption(id) {
-  return (
+  return resolveFamiliarityLevel(
     PYTHON_FAMILIARITY_LEVELS.find((item) => item.id === id) ||
-    PYTHON_FAMILIARITY_LEVELS.find((item) => item.id === DEFAULT_FAMILIARITY_ID) ||
-    PYTHON_FAMILIARITY_LEVELS[0]
+      PYTHON_FAMILIARITY_LEVELS.find((item) => item.id === DEFAULT_FAMILIARITY_ID) ||
+      PYTHON_FAMILIARITY_LEVELS[0]
   );
 }
 
@@ -95,7 +117,7 @@ export function buildChallengeObjectiveHtml(trial) {
   if (sol && sol.length >= 6 && !sol.includes('\n')) {
     const exactSpan = `\`${sol}\``;
     if (raw.includes(exactSpan)) {
-      const redacted = raw.split(exactSpan).join('your Python code');
+      const redacted = raw.split(exactSpan).join(t('hint.redactedCode'));
       return renderSafeMarkdown(redacted);
     }
   }

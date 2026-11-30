@@ -2,6 +2,8 @@
 // Supports identifiers, dot-methods, string-argument completions, $0 caret placement,
 // desktop keyboard navigation, and iPadOS Safari touch selection without keyboard blur.
 
+import { t } from './i18n.js?v=20261130c';
+
 const MAX_ITEMS = 8;
 
 function escapeHtml(str) {
@@ -315,11 +317,11 @@ export function attachAutocomplete(textarea, getSuggestions) {
 export function buildCharCreateSuggestions(catalog) {
   const cc = catalog?.characterCreation;
   const list = [
-    { label: 'set_name("Rowan")', matchText: 'set_name', snippet: 'set_name("$0")', category: 'fn', description: "Set your hero's display name (2–16 chars)" },
-    { label: 'preview_skin("warm_tan")', matchText: 'preview_skin', snippet: 'preview_skin("$0")', category: 'fn', description: 'Change hero skin tone' },
-    { label: 'preview_hair("spiky")', matchText: 'preview_hair', snippet: 'preview_hair("$0")', category: 'fn', description: 'Change hero hairstyle' },
-    { label: 'preview_tunic("emerald")', matchText: 'preview_tunic', snippet: 'preview_tunic("$0")', category: 'fn', description: 'Change starter tunic color' },
-    { label: 'confirm_hero()', matchText: 'confirm_hero', snippet: 'confirm_hero()', category: 'fn', description: 'Lock in your hero & start the adventure!' },
+    { label: 'set_name("Rowan")', matchText: 'set_name', snippet: 'set_name("$0")', category: 'fn', description: t('forge.suggest.setName') },
+    { label: 'preview_skin("warm_tan")', matchText: 'preview_skin', snippet: 'preview_skin("$0")', category: 'fn', description: t('forge.suggest.skin') },
+    { label: 'preview_hair("spiky")', matchText: 'preview_hair', snippet: 'preview_hair("$0")', category: 'fn', description: t('forge.suggest.hair') },
+    { label: 'preview_tunic("emerald")', matchText: 'preview_tunic', snippet: 'preview_tunic("$0")', category: 'fn', description: t('forge.suggest.tunic') },
+    { label: 'confirm_hero()', matchText: 'confirm_hero', snippet: 'confirm_hero()', category: 'fn', description: t('forge.suggest.confirm') },
   ];
 
   const allowed = cc?.allowedValues || {};
@@ -426,7 +428,7 @@ export function buildTrialSuggestions({ realm, era, trial }) {
       matchText: name,
       snippet: name,
       category: 'keyword',
-      description: 'Variable in this Trial',
+      description: t('editor.suggest.variable'),
     });
   }
 
@@ -447,7 +449,7 @@ export function buildTrialSuggestions({ realm, era, trial }) {
       matchText: name,
       snippet: `${name}($0)`,
       category: 'fn',
-      description: 'Function mentioned in this Trial',
+      description: t('editor.suggest.function'),
     });
   }
 
@@ -460,7 +462,7 @@ export function buildWorkshopSuggestions(catalog, save) {
 
   for (const item of catalog?.unlockables || []) {
     const isOwned = owned.has(item.id);
-    const costLabel = isOwned ? '✓ Owned (free to equip)' : `✦ ${item.shardCost} Shards`;
+    const costLabel = isOwned ? t('editor.suggest.owned') : `✦ ${item.shardCost} Shards`;
     const call = item.functionCall || '';
     const fnMatch = call.match(/^([a-zA-Z_]\w*)\((.*)\)$/);
     const fnName = fnMatch ? fnMatch[1] : call;
@@ -498,7 +500,7 @@ export function buildWorkshopSuggestions(catalog, save) {
       snippet: c,
       category: 'arg',
       fnName: 'set_tunic_color',
-      description: 'Starter tunic color (free)',
+      description: t('editor.suggest.starterTunic'),
     });
   }
 
@@ -512,7 +514,7 @@ export function buildWorkshopSuggestions(catalog, save) {
       matchText: baseName,
       snippet: callText,
       category: 'workshop',
-      description: 'Secret Dragon Spell (free)',
+      description: t('editor.suggest.secretSpell'),
     });
   }
 

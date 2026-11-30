@@ -1,5 +1,7 @@
 // Crisp HTML5 Canvas Overworld Engine for Pyria (8-Bit, 16-Bit, 32-Bit Isometric 2.5D, 64-Bit N64 3D)
 
+import { t } from './i18n.js?v=20261130c';
+
 import { audio } from './audio.js?v=20261127i';
 import { pickN64Entity, renderN64WebGL } from './n64Renderer.js?v=20261127v';
 import {
@@ -7,7 +9,7 @@ import {
   renderIsometric32Bit,
   renderN643D,
   pickEntityAtScreenPoint,
-} from './renderer3d.js?v=20261128b';
+} from './renderer3d.js?v=20261130a';
 import { getSkillRuneStatus, isSkillRuneUnlocked } from './skillRunes.js?v=20261128a';
 import {
   MINIMAP_HEADER_H_8BIT,
@@ -20,7 +22,7 @@ import {
   draw8BitPortalGlow,
   render8BitWayfinder,
   render8BitMinimapFrame,
-} from './render8bit.js?v=20261129b';
+} from './render8bit.js?v=20261130a';
 
 const BASE_TILE_PX = 16;
 const RENDER_SCALE = 3; // 48x48 screen px per 16x16 map tile
@@ -2368,24 +2370,28 @@ export class WorldEngine {
             const rune = this.getNearestOpenSkillRune(completed);
             if (rune) {
               const done = Math.min(runeStatus.solvedCount, runeStatus.required);
-              return { entity: rune, kind: 'skill_rune', text: `Skill Rune ${done}/${runeStatus.required}` };
+              return {
+          entity: rune,
+          kind: 'skill_rune',
+          text: t('nav.skillRuneProgress', { done, total: runeStatus.required }),
+        };
             }
           }
-          return { entity: ent, kind: 'trial', text: ent.label || 'Next Trial' };
+          return { entity: ent, kind: 'trial', text: ent.label || t('nav.nextTrialFallback') };
         }
       }
     }
     // 2. Dragon Vault if not yet rescued
     const vault = ents.find((e) => e.type === 'vault' && !rescued.has(e.refId));
     if (vault) {
-      return { entity: vault, kind: 'vault', text: vault.label || 'Dragon Vault' };
+      return { entity: vault, kind: 'vault', text: vault.label || t('nav.vaultFallback') };
     }
     // 3. Forward portal to the next Realm
     const portal = ents.find(
       (e) => e.type === 'portal' && !String(e.id || '').startsWith('portal-back-')
     );
     if (portal) {
-      return { entity: portal, kind: 'portal', text: portal.label || 'Next Realm Portal' };
+      return { entity: portal, kind: 'portal', text: portal.label || t('nav.portalFallback') };
     }
     return null;
   }
@@ -2426,8 +2432,8 @@ export class WorldEngine {
     const steps = Math.round(dist);
     const shortName = next.text.length > 24 ? `${next.text.slice(0, 22)}…` : next.text;
     const label = this.autoPath
-      ? `🧭 Walking to ${shortName} (${steps}m) · Click to stop`
-      : `${arrow} ${shortName} (${steps}m) · Click to walk`;
+      ? t('nav.hud.walking', { name: shortName, steps })
+      : t('nav.hud.walkTo', { arrow, name: shortName, steps });
 
     if (this.eraKey === '8bit') {
       render8BitWayfinder(this, ctx, next, label);
@@ -2927,7 +2933,7 @@ export class WorldEngine {
     ctx.font = 'bold 8.5px monospace';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText('◆ 32-BIT ISO MAP', boxX + 9, boxY + 9);
+    ctx.fillText(t('map.label.32bitIso'), boxX + 9, boxY + 9);
 
     // Compact Isometric North compass indicator (top-right of header: -Y points up-right)
     const compX = boxX + boxW - 18;
