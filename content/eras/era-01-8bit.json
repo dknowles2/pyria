@@ -4154,7 +4154,7 @@
           "trialType": "code",
           "title": "Awaken Bramble (Logic Capstone)",
           "storyPrompt": "Bramble sleeps behind a treetop gate with two rules. You must sing at least 5 forest songs, and it must not be night. Use `and` to join the rules, and `not` to flip the night check.",
-          "objective": "Use `not` on `is_night` to check that `songs` is at least 5 and it is not night. If both hold, update `gate_open` to `True` and say 'Bramble is free!'.",
+          "objective": "If `songs` is at least 5 and it is not night, update `gate_open` to `True` and say 'Bramble is free!'. Use `not` on `is_night`.",
           "concepts": [
             "boolean_logic",
             "comparisons",
@@ -5863,7 +5863,7 @@
           "trialType": "code",
           "title": "Charge Up With += in a Loop",
           "storyPrompt": "Now use a loop to build up a total! Start `charge` at 0, then add 5 on every turn of the loop. Say `charge` once after the loop, at 0 spaces, so it only says the final total.",
-          "objective": "Using +=, start `charge` at 0 and add 5 on each turn as you loop over `wind`. Say `charge` once after the loop.",
+          "objective": "Start `charge` at 0 and loop over `wind`. On each turn, use += to add 5, then say the final total once after the loop.",
           "concepts": [
             "for_loops",
             "variables",
@@ -5936,7 +5936,7 @@
           "trialType": "code",
           "title": "Count the Rune Letters",
           "storyPrompt": "A loop can count things for you! Start `count` at 0 and add 1 on every turn. When the loop ends, `count` holds how many letters the storm rune has.",
-          "objective": "Using +=, start `count` at 0 and add 1 on each turn as you loop over `rune`. Say `count` once after the loop.",
+          "objective": "Start `count` at 0 and loop over `rune`. On each turn, use += to add 1, then say the final count once after the loop.",
           "concepts": [
             "for_loops",
             "variables",
@@ -6228,7 +6228,7 @@
           "trialType": "code",
           "title": "Skill Rune: Fill the Sails",
           "storyPrompt": "Gale's sky ship needs speed. Start `speed` at 0, then add 3 on every turn of the loop. Say `speed` once after the loop, at 0 spaces.",
-          "objective": "Using +=, start `speed` at 0 and add 3 on each turn as you loop over `sails`. Say `speed` once after the loop.",
+          "objective": "Start `speed` at 0 and loop over `sails`. On each turn, use += to add 3, then say the final speed once after the loop.",
           "concepts": [
             "for_loops",
             "variables",
@@ -6273,7 +6273,7 @@
           "trialType": "code",
           "title": "Skill Rune: Count Gale's Secret Name",
           "storyPrompt": "Gale whispers a secret name: `ZEPHYR`. Let a loop count its letters. Start `total` at 0 and add 1 on every turn.",
-          "objective": "Using +=, start `total` at 0 and add 1 on each turn as you loop over `secret`. Say `total` once after the loop.",
+          "objective": "Start `total` at 0 and loop over `secret`. On each turn, use += to add 1, then say the final total once after the loop.",
           "concepts": [
             "for_loops",
             "variables",
