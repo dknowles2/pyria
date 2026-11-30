@@ -1299,7 +1299,7 @@ async function refreshSavesList() {
             : '';
       card.innerHTML = `
         <div class="save-card-info">
-          <div class="save-card-name">${escapeHtml(s.heroName)}</div>
+          <div class="save-card-name" title="${escapeHtml(s.heroName)}">${escapeHtml(s.heroName)}</div>
           <div class="save-card-meta">
             ${t('save.cardMeta', {
               realm: escapeHtml(realm ? realm.name : s.realmId),
@@ -1559,7 +1559,8 @@ async function createHeroForCurrentAuth(newSavePayload) {
 
 async function launchAdventureFromHeroForge(errorEl) {
   const cleanedName = String(state.ccAppearance.name || '').trim();
-  if (cleanedName.length < 2 || cleanedName.length > 16) {
+  const cleanedNameChars = Array.from(cleanedName).length;
+  if (cleanedNameChars < 2 || cleanedNameChars > 24) {
     audio.playError();
     if (errorEl) {
       errorEl.textContent = t('rename.lengthError');
