@@ -87,7 +87,7 @@ export class SpriteManager {
   getTilesetImage(eraKey = '8bit') {
     const key = this.normalizeEra(eraKey);
     const era = this.tilesetManifest.eras[key] || this.tilesetManifest.eras['8bit'];
-    const ver = key === '8bit' ? '20261129a' : '20261128a';
+    const ver = key === '8bit' ? '20261129a' : '20261129b';
     const entry = this.loadImage(`/assets/tilesets/${era.tilesetImage}?v=${ver}`);
     return entry.loaded ? entry.img : null;
   }

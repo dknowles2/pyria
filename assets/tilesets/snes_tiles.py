@@ -378,27 +378,32 @@ def _make_obsidian_floor_64(canvas_cls):
 
 
 def _make_ice_floor_64(canvas_cls):
-    i0, i1, i2, i3, i4 = RAMP["ice"]
-    i_soft = hx("#63B8E0")  # gentle translucent mid-ice between i2 and i3
-    c = canvas_cls(64, 64, i3)
-    # Soft translucent subsurface glacial depth shifts (zero harsh puddle blobs or diagonal stripes!)
+    _, _, i2, i3, i4 = RAMP["ice"]
+    i_deep = hx("#4B9FCF")
+    i_mid = hx("#5DB6DF")
+    i_lit = hx("#70C5E8")
+    c = canvas_cls(64, 64, i_mid)
+    # Calm glassy glacial sheen with smooth low-contrast depth shifts (zero grainy static)
     for y in range(64):
         for x in range(64):
-            n = fbm_tileable(x, y, 6, seed=89)
-            if n < 0.34:
-                c.set(x, y, i_soft)
+            n = fbm_tileable(x, y, 4, seed=89)
+            if n < 0.32:
+                c.set(x, y, i_deep)
             elif n > 0.66:
-                c.set(x, y, i4)
-    # Organic branching hairline frost fractures (subtle i2 + i4 shimmer, zero straight needles)
+                c.set(x, y, i_lit)
+    # Subtle branching hairline frost fractures with delicate 1px specular glints
     cracks = [
         [(9, 10), (10, 10), (11, 11), (13, 11), (14, 12), (14, 13), (12, 12), (11, 13)],
         [(43, 18), (42, 19), (42, 20), (40, 21), (39, 21), (41, 22), (41, 23)],
         [(20, 45), (21, 45), (22, 46), (24, 46), (25, 45), (23, 47)],
     ]
     for path in cracks:
-        for cx, cy in path:
+        for idx, (cx, cy) in enumerate(path):
             c.set(cx, cy, i2)
-            c.set((cx + 1) % 64, cy, i4)
+            if idx % 2 == 0:
+                c.set((cx + 1) % 64, cy, i3)
+        hx0, hy0 = path[1]
+        c.set((hx0 + 1) % 64, hy0, i4)
     return c
 
 
@@ -469,19 +474,25 @@ def _make_cloud_64(canvas_cls):
 
 
 def _make_star_64(canvas_cls):
-    a0, a1, a2, a3, _ = RAMP["astral"]
+    a0, a1, a2, _, _ = RAMP["astral"]
+    a_neb = hx("#0D122A")  # ultra-soft midnight indigo veil between a0 and a1
     c = canvas_cls(64, 64, a0)
-    # Quiet deep cosmic midnight with subtle a1 wisps (non-repeating stars drawn in world.js)
+    # Velvety deep cosmic midnight with soft dithered nebula wisps (zero vertical stripes!)
     for y in range(64):
         for x in range(64):
-            n = fbm_tileable(x, y, 4, seed=127)
-            if n > 0.56:
+            n1 = fbm_tileable(x, y, 8, seed=137)
+            n2 = fbm_tileable((x + 23) % 64, (y + 41) % 64, 8, seed=151)
+            n = 0.55 * n1 + 0.45 * n2
+            dither = 0.035 if ((x + y) & 1) == 0 else -0.035
+            if n + dither > 0.69:
                 c.set(x, y, a1)
-    # Ultra-subtle distant 1px cosmic dust
-    for i in range(14):
-        sx = int(_h2(i, 1, 131) * 64) % 64
-        sy = int(_h2(i, 2, 131) * 64) % 64
-        c.set(sx, sy, a3 if i % 4 == 0 else a2)
+            elif n + dither > 0.57:
+                c.set(x, y, a_neb)
+    # Sparse ultra-faint distant dust (non-repeating stars drawn in world.js)
+    for i in range(6):
+        sx = int(_h2(i, 1, 139) * 64) % 64
+        sy = int(_h2(i, 2, 139) * 64) % 64
+        c.set(sx, sy, a2 if i % 3 == 0 else a1)
     return c
 
 
@@ -566,16 +577,22 @@ def _build_ice_walls(canvas_cls) -> Dict[str, object]:
         front.set(gx, gy, i4); front.set(gx, gy + 1, i3)
     front.rect(0, 30, 32, 2, i0)
 
-    # Unified snow-packed glacier roof (_mid & _top match in value -> zero zebra stripes!)
-    mid = canvas_cls(32, 32, i3)
+    # Unified calm snow-packed glacier roof (_mid & _top match in value -> zero noisy static or zebra stripes!)
+    i_roof_dk = hx("#58AFDA")
+    i_roof_mid = hx("#72C2E6")
+    i_roof_lt = hx("#8AD2EE")
+    mid = canvas_cls(32, 32, i_roof_mid)
     for y in range(32):
         for x in range(32):
-            n = fbm_tileable(x * 2, y * 2, 8, seed=173)
-            mid.set(x, y, i4 if n > 0.58 else (i2 if n < 0.25 else i3))
+            n = fbm_tileable(x, y, 4, seed=173)
+            if n > 0.66:
+                mid.set(x, y, i_roof_lt)
+            elif n < 0.28:
+                mid.set(x, y, i_roof_dk)
 
     top = mid.copy()
     top.rect(0, 0, 32, 2, i1)
-    top.rect(0, 2, 32, 2, i4)
+    top.rect(0, 2, 32, 2, i3)
 
     # Sparse dark-outlined icicle cluster accent on front face
     accent = front.copy()

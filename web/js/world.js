@@ -1217,6 +1217,17 @@ export class WorldEngine {
               ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
               ctx.fillRect(sx + TILE_PX - 2, sy, 2, TILE_PX);
             }
+            if (decorTile === 'ice_wall') {
+              const sSame = y + 1 < this.map.height && this.getEffectiveDecorTile(x, y + 1, dynamicOverrides) === decorTile;
+              if (!wSame) {
+                ctx.fillStyle = 'rgba(186, 230, 253, 0.26)';
+                ctx.fillRect(sx - 3, sy, 3, TILE_PX);
+              }
+              if (!sSame) {
+                ctx.fillStyle = 'rgba(186, 230, 253, 0.28)';
+                ctx.fillRect(sx, sy + TILE_PX, TILE_PX, 4);
+              }
+            }
           } else {
             this.sprites.drawTile(ctx, decorTile, this.eraKey, sx, sy, TILE_PX, TILE_PX);
           }
@@ -1675,6 +1686,23 @@ export class WorldEngine {
         drawCloudPuff(sx + TILE_PX - 2 - ((hash >> 1) & 1), sy + 24 + j1, 9 + ((hash >> 2) % 3), 11 + ((hash >> 3) & 1));
         drawCloudPuff(sx + TILE_PX - 1 - ((hash >> 4) & 1), sy + 39 + j2, 8 + ((hash >> 5) % 3), 10 + ((hash >> 6) & 1));
       }
+      // Diagonal outer-corner cloud puffs so sky islands look billowy instead of pinched
+      const nw = this.getEffectiveGroundTile(x - 1, y - 1, dynamicOverrides);
+      const ne = this.getEffectiveGroundTile(x + 1, y - 1, dynamicOverrides);
+      const sw = this.getEffectiveGroundTile(x - 1, y + 1, dynamicOverrides);
+      const se = this.getEffectiveGroundTile(x + 1, y + 1, dynamicOverrides);
+      if (nw === 'cloud_floor' && n !== 'cloud_floor' && w !== 'cloud_floor') {
+        drawCloudPuff(sx + 2, sy + 2, 9, 8);
+      }
+      if (ne === 'cloud_floor' && n !== 'cloud_floor' && e !== 'cloud_floor') {
+        drawCloudPuff(sx + TILE_PX - 2, sy + 2, 9, 8);
+      }
+      if (sw === 'cloud_floor' && s !== 'cloud_floor' && w !== 'cloud_floor') {
+        drawCloudPuff(sx + 2, sy + TILE_PX - 2, 9, 7);
+      }
+      if (se === 'cloud_floor' && s !== 'cloud_floor' && e !== 'cloud_floor') {
+        drawCloudPuff(sx + TILE_PX - 2, sy + TILE_PX - 2, 9, 7);
+      }
 
       const isWalkway = (t) => t === 'stone_floor' || t === 'obsidian_floor' || t === 'brass_floor' || t === 'dirt_path';
       const astralColors = (t) => {
@@ -1714,6 +1742,63 @@ export class WorldEngine {
         ctx.fillStyle = ac.face;
         ctx.fillRect(sx + TILE_PX - 3, sy, 3, TILE_PX);
       }
+    }
+
+    // 2d. Frosted Ledge Bevels where obsidian/stone platforms border ice_floor
+    if (groundTile === 'ice_floor') {
+      const isPlatform = (t) => t === 'obsidian_floor' || t === 'stone_floor' || t === 'brass_floor';
+      const ledgePalette = (t) => {
+        if (t === 'obsidian_floor') return { rim: '#635785', face: '#261c40', deep: '#120c21' };
+        if (t === 'brass_floor') return { rim: '#de9e32', face: '#6e301b', deep: '#2e1414' };
+        return { rim: '#949ba3', face: '#39415e', deep: '#1c2038' };
+      };
+      if (isPlatform(n)) {
+        const st = ledgePalette(n);
+        ctx.fillStyle = st.rim;
+        ctx.fillRect(sx, sy, TILE_PX, 2);
+        ctx.fillStyle = st.face;
+        ctx.fillRect(sx, sy + 2, TILE_PX, 5);
+        ctx.fillStyle = st.deep;
+        ctx.fillRect(sx, sy + 7, TILE_PX, 2);
+        ctx.fillStyle = 'rgba(27, 88, 145, 0.24)';
+        ctx.fillRect(sx, sy + 9, TILE_PX, 4);
+        ctx.fillStyle = 'rgba(230, 250, 255, 0.45)';
+        ctx.fillRect(sx + 2, sy + 9, TILE_PX - 4, 2);
+      }
+      if (isPlatform(s)) {
+        const st = ledgePalette(s);
+        ctx.fillStyle = 'rgba(230, 250, 255, 0.50)';
+        ctx.fillRect(sx + 1, sy + TILE_PX - 5, TILE_PX - 2, 3);
+        ctx.fillStyle = st.rim;
+        ctx.fillRect(sx, sy + TILE_PX - 2, TILE_PX, 2);
+      }
+      if (isPlatform(w)) {
+        const st = ledgePalette(w);
+        ctx.fillStyle = st.deep;
+        ctx.fillRect(sx, sy, 2, TILE_PX);
+        ctx.fillStyle = st.face;
+        ctx.fillRect(sx + 2, sy, 2, TILE_PX);
+        ctx.fillStyle = 'rgba(27, 88, 145, 0.20)';
+        ctx.fillRect(sx + 4, sy, 3, TILE_PX);
+        ctx.fillStyle = 'rgba(230, 250, 255, 0.40)';
+        ctx.fillRect(sx + 4, sy + 2, 2, TILE_PX - 4);
+      }
+      if (isPlatform(e)) {
+        const st = ledgePalette(e);
+        ctx.fillStyle = 'rgba(230, 250, 255, 0.42)';
+        ctx.fillRect(sx + TILE_PX - 5, sy + 2, 2, TILE_PX - 4);
+        ctx.fillStyle = st.face;
+        ctx.fillRect(sx + TILE_PX - 3, sy, 2, TILE_PX);
+        ctx.fillStyle = st.deep;
+        ctx.fillRect(sx + TILE_PX - 1, sy, 1, TILE_PX);
+      }
+    } else if (groundTile === 'obsidian_floor' || groundTile === 'stone_floor') {
+      // Subtle frost dusting along platform edges touching ice_floor
+      ctx.fillStyle = 'rgba(224, 247, 255, 0.22)';
+      if (n === 'ice_floor') ctx.fillRect(sx, sy, TILE_PX, 2);
+      if (s === 'ice_floor') ctx.fillRect(sx, sy + TILE_PX - 2, TILE_PX, 2);
+      if (w === 'ice_floor') ctx.fillRect(sx, sy, 2, TILE_PX);
+      if (e === 'ice_floor') ctx.fillRect(sx + TILE_PX - 2, sy, 2, TILE_PX);
     }
 
     // 3. Organic Feathered Grass-over-Dirt / Grass-over-Sand Path Edges (matched to RAMP["grass"])
@@ -1807,38 +1892,72 @@ export class WorldEngine {
     } else if (groundTile === 'cloud_floor') {
       // Soft tufted grass planter borders when sky-garden grass pockets sit on clouds
       const step = 6;
+      const nw = this.getEffectiveGroundTile(x - 1, y - 1, dynamicOverrides);
+      const ne = this.getEffectiveGroundTile(x + 1, y - 1, dynamicOverrides);
+      const sw = this.getEffectiveGroundTile(x - 1, y + 1, dynamicOverrides);
+      const se = this.getEffectiveGroundTile(x + 1, y + 1, dynamicOverrides);
       if (isGrass(n)) {
-        for (let i = 0; i < TILE_PX; i += step) {
+        const startI = isGrass(nw) ? 0 : 6;
+        const endI = isGrass(ne) ? TILE_PX : TILE_PX - 6;
+        for (let i = startI; i < endI; i += step) {
           const d = 3 + ((x * 5 + i) % 3);
-          ctx.fillStyle = 'rgba(30, 92, 53, 0.36)';
+          ctx.fillStyle = 'rgba(30, 92, 53, 0.34)';
           ctx.fillRect(sx + i, sy + d, step, 2);
           ctx.fillStyle = '#3c8d3b';
           ctx.fillRect(sx + i, sy, step, d);
         }
       }
       if (isGrass(s)) {
-        for (let i = 0; i < TILE_PX; i += step) {
+        const startI = isGrass(sw) ? 0 : 6;
+        const endI = isGrass(se) ? TILE_PX : TILE_PX - 6;
+        for (let i = startI; i < endI; i += step) {
           const d = 3 + ((x * 7 + i) % 3);
-          ctx.fillStyle = 'rgba(30, 92, 53, 0.36)';
+          ctx.fillStyle = 'rgba(30, 92, 53, 0.34)';
           ctx.fillRect(sx + i, sy + TILE_PX - d - 2, step, 2);
           ctx.fillStyle = '#3c8d3b';
           ctx.fillRect(sx + i, sy + TILE_PX - d, step, d);
         }
       }
       if (isGrass(w)) {
-        for (let i = 0; i < TILE_PX; i += step) {
+        const startI = isGrass(nw) ? 0 : 6;
+        const endI = isGrass(sw) ? TILE_PX : TILE_PX - 6;
+        for (let i = startI; i < endI; i += step) {
           const d = 3 + ((y * 5 + i) % 3);
+          ctx.fillStyle = 'rgba(30, 92, 53, 0.28)';
+          ctx.fillRect(sx + d, sy + i, 2, step);
           ctx.fillStyle = '#3c8d3b';
           ctx.fillRect(sx, sy + i, d, step);
         }
       }
       if (isGrass(e)) {
-        for (let i = 0; i < TILE_PX; i += step) {
+        const startI = isGrass(ne) ? 0 : 6;
+        const endI = isGrass(se) ? TILE_PX : TILE_PX - 6;
+        for (let i = startI; i < endI; i += step) {
           const d = 3 + ((y * 7 + i) % 3);
+          ctx.fillStyle = 'rgba(30, 92, 53, 0.28)';
+          ctx.fillRect(sx + TILE_PX - d - 2, sy + i, 2, step);
           ctx.fillStyle = '#3c8d3b';
           ctx.fillRect(sx + TILE_PX - d, sy + i, d, step);
         }
       }
+    } else if (isGrass(groundTile)) {
+      // Softly round off sharp 90-degree corners of sky-garden grass planters sitting on cloud_floor
+      const drawCloudCorner = (isLeft, isTop) => {
+        const px = (offX, w) => (isLeft ? sx + offX : sx + TILE_PX - offX - w);
+        const py = (offY, h) => (isTop ? sy + offY : sy + TILE_PX - offY - h);
+        // Stepped 16-bit curved cloud cutout + dark turf rim
+        ctx.fillStyle = '#ebf5fc';
+        ctx.fillRect(px(0, 8), py(0, 3), 8, 3);
+        ctx.fillRect(px(0, 5), py(3, 3), 5, 3);
+        ctx.fillRect(px(0, 3), py(6, 2), 3, 2);
+        ctx.fillStyle = '#1e5c35';
+        ctx.fillRect(px(5, 3), py(3, 2), 3, 2);
+        ctx.fillRect(px(3, 2), py(5, 3), 2, 3);
+      };
+      if (n === 'cloud_floor' && w === 'cloud_floor') drawCloudCorner(true, true);
+      if (n === 'cloud_floor' && e === 'cloud_floor') drawCloudCorner(false, true);
+      if (s === 'cloud_floor' && w === 'cloud_floor') drawCloudCorner(true, false);
+      if (s === 'cloud_floor' && e === 'cloud_floor') drawCloudCorner(false, false);
     } else if (groundTile === 'dirt_path') {
       // Warm sandy bevel when dirt_path borders sand, or soft stone curb near stone/brass
       if (n === 'sand') {
@@ -1937,17 +2056,34 @@ export class WorldEngine {
     const wTile = this.getEffectiveGroundTile(x - 1, y, dynamicOverrides);
     const eTile = this.getEffectiveGroundTile(x + 1, y, dynamicOverrides);
 
-    // Subtle cast shadow onto liquid/void beneath the bridge deck
-    ctx.fillStyle = 'rgba(8, 12, 24, 0.28)';
-    if (isHorizontal) {
-      if (!isBridge(sTile)) ctx.fillRect(sx + 2, sy + TILE_PX - 3, TILE_PX - 4, 5);
-    } else if (!isBridge(eTile)) {
-      ctx.fillRect(sx + TILE_PX - 3, sy + 2, 5, TILE_PX - 4);
-    }
+    const isBroken = groundTile === 'bridge_broken';
+    // In local unrotated coords: top edge (syOff=0) is N when vertical, E when rotated +90 deg;
+    // bottom edge (syOff=19) is S when vertical, W when rotated +90 deg.
+    const drawStartStub = !isBroken || (isHorizontal ? !isBridge(eTile) : !isBridge(nTile));
+    const drawEndStub = !isBroken || (isHorizontal ? !isBridge(wTile) : !isBridge(sTile));
 
     const hideLeftRail = isHorizontal ? isBridge(nTile) : isBridge(wTile);
     const hideRightRail = isHorizontal ? isBridge(sTile) : isBridge(eTile);
     const railPx = Math.round((4 / 32) * TILE_PX); // 6px out of 48px
+    const stubPx = Math.round((13 / 32) * TILE_PX); // 20px out of 48px (y=0..12 or y=19..31)
+
+    // Subtle cast shadow onto liquid/void beneath the bridge deck (or stubs only when broken)
+    ctx.fillStyle = 'rgba(8, 12, 24, 0.28)';
+    if (!isBroken) {
+      if (isHorizontal) {
+        if (!isBridge(sTile)) ctx.fillRect(sx + 2, sy + TILE_PX - 3, TILE_PX - 4, 5);
+      } else if (!isBridge(eTile)) {
+        ctx.fillRect(sx + TILE_PX - 3, sy + 2, 5, TILE_PX - 4);
+      }
+    } else if (!hideRightRail) {
+      if (isHorizontal) {
+        if (drawEndStub) ctx.fillRect(sx + 2, sy + TILE_PX - 3, stubPx - 3, 5);
+        if (drawStartStub) ctx.fillRect(sx + TILE_PX - stubPx + 1, sy + TILE_PX - 3, stubPx - 3, 5);
+      } else {
+        if (drawStartStub) ctx.fillRect(sx + TILE_PX - 3, sy + 2, 5, stubPx - 3);
+        if (drawEndStub) ctx.fillRect(sx + TILE_PX - 3, sy + TILE_PX - stubPx + 1, 5, stubPx - 3);
+      }
+    }
 
     ctx.save();
     if (isHorizontal) {
@@ -1959,13 +2095,36 @@ export class WorldEngine {
     }
 
     if (typeof this.sprites.drawTileRect === 'function') {
-      // Center planks (src x=4..28 -> dst x=railPx..TILE_PX-railPx)
-      this.sprites.drawTileRect(ctx, groundTile, this.eraKey, 4, 0, 24, 32, railPx, 0, TILE_PX - railPx * 2, TILE_PX);
-      // Left strip: outer rail or seamless interior plank slice
-      this.sprites.drawTileRect(ctx, groundTile, this.eraKey, hideLeftRail ? 8 : 0, 0, 4, 32, 0, 0, railPx, TILE_PX);
-      // Right strip: outer rail or seamless interior plank slice
-      this.sprites.drawTileRect(ctx, groundTile, this.eraKey, hideRightRail ? 20 : 28, 0, 4, 32, TILE_PX - railPx, 0, railPx, TILE_PX);
-    } else {
+      const drawSlice = (syOff, sh, dy, dh) => {
+        // Center planks (src x=4..28 -> dst x=railPx..TILE_PX-railPx)
+        this.sprites.drawTileRect(ctx, groundTile, this.eraKey, 4, syOff, 24, sh, railPx, dy, TILE_PX - railPx * 2, dh);
+        // Left strip: outer rail or seamless interior plank slice
+        this.sprites.drawTileRect(ctx, groundTile, this.eraKey, hideLeftRail ? 8 : 0, syOff, 4, sh, 0, dy, railPx, dh);
+        // Right strip: outer rail or seamless interior plank slice
+        this.sprites.drawTileRect(ctx, groundTile, this.eraKey, hideRightRail ? 20 : 28, syOff, 4, sh, TILE_PX - railPx, dy, railPx, dh);
+      };
+      if (!isBroken) {
+        drawSlice(0, 32, 0, TILE_PX);
+      } else {
+        if (drawStartStub) drawSlice(0, 13, 0, stubPx);
+        if (drawEndStub) drawSlice(19, 13, TILE_PX - stubPx, stubPx);
+        if (!drawStartStub && !drawEndStub) {
+          // Sparse subtle drifting splinter on open interior chasm tiles
+          const h = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+          if (h % 4 === 0) {
+            const px = 10 + (h % 20);
+            const py = 18 + ((h >> 3) % 10);
+            const bob = underTile === 'star_tile' ? 0 : Math.round(Math.sin(this.time * 2.1 + x + y) * 1.5);
+            ctx.fillStyle = 'rgba(8, 12, 24, 0.35)';
+            ctx.fillRect(px + 1, py + 2 + bob, 9, 3);
+            ctx.fillStyle = '#572e20';
+            ctx.fillRect(px, py + bob, 9, 3);
+            ctx.fillStyle = '#b87846';
+            ctx.fillRect(px + 1, py + bob, 7, 1);
+          }
+        }
+      }
+    } else if (!isBroken || drawStartStub || drawEndStub) {
       this.sprites.drawTile(ctx, groundTile, this.eraKey, 0, 0, TILE_PX, TILE_PX);
     }
     ctx.restore();
@@ -3708,13 +3867,21 @@ export class WorldEngine {
         ctx.textBaseline = 'alphabetic';
       } else if (ent.type === 'bonus_trial' && this.isBonusTrialLocked(ent, completed)) {
         // Sealed secret bonus rune (unlocked after defeating the realm boss / core trials)
-        ctx.fillStyle = 'rgba(100, 116, 139, 0.34)';
+        const is16Bit = this.eraKey === '16bit';
+        ctx.fillStyle = is16Bit ? 'rgba(15, 23, 42, 0.72)' : 'rgba(100, 116, 139, 0.34)';
         ctx.beginPath();
-        ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+        ctx.arc(cx, cy, is16Bit ? 13 : 12, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.7)';
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = is16Bit ? 'rgba(217, 179, 92, 0.85)' : 'rgba(148, 163, 184, 0.7)';
+        ctx.lineWidth = is16Bit ? 2 : 1.5;
         ctx.stroke();
+        if (is16Bit) {
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 10.5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
         ctx.fillStyle = '#e2e8f0';
         ctx.font = 'bold 13px sans-serif';
         ctx.textAlign = 'center';
