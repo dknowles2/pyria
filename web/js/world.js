@@ -9,6 +9,16 @@ import {
   pickEntityAtScreenPoint,
 } from './renderer3d.js?v=20261128b';
 import { getSkillRuneStatus, isSkillRuneUnlocked } from './skillRunes.js?v=20261128a';
+import {
+  MINIMAP_HEADER_H_8BIT,
+  draw8BitGroundTile,
+  draw8BitDecorTile,
+  draw8BitPixelShadow,
+  draw8BitTrialMarker,
+  draw8BitSecretMarker,
+  render8BitWayfinder,
+  render8BitMinimapFrame,
+} from './render8bit.js?v=20261129a';
 
 const BASE_TILE_PX = 16;
 const RENDER_SCALE = 3; // 48x48 screen px per 16x16 map tile
@@ -374,14 +384,22 @@ export class WorldEngine {
     return ['8bit', '16bit', '32bit', '64bit'].includes(eraKey) ? eraKey : '8bit';
   }
 
+  syncEraBodyClass() {
+    if (typeof document !== 'undefined') {
+      document.getElementById('app')?.classList.toggle('era-8bit', this.eraKey === '8bit');
+    }
+  }
+
   setEraKey(eraKey) {
     this.eraKey = this.normalizeEraKey(eraKey);
+    this.syncEraBodyClass();
     this.sprites.preloadCore(this.eraKey);
   }
 
   setSave(save) {
     this.save = save;
     this.eraKey = this.normalizeEraKey(save?.visualEra);
+    this.syncEraBodyClass();
     this.sprites.preloadCore(this.eraKey);
   }
 
@@ -394,6 +412,7 @@ export class WorldEngine {
     this.map = mapData;
     this.save = save;
     this.eraKey = this.normalizeEraKey(save?.visualEra);
+    this.syncEraBodyClass();
     this.sprites.preloadCore(this.eraKey);
 
     const startX = (spawnOverride?.x ?? mapData.spawn.x) + 0.5;
@@ -1108,41 +1127,45 @@ export class WorldEngine {
         const sx = x * TILE_PX - camX;
         const sy = y * TILE_PX - camY;
         const groundTile = this.getEffectiveGroundTile(x, y, dynamicOverrides);
-        const renderGroundId = is16Bit ? this.sprites.getTileVariantId(groundTile, this.eraKey, x, y) : groundTile;
-        this.sprites.drawTile(ctx, renderGroundId, this.eraKey, sx, sy, TILE_PX, TILE_PX);
+        if (this.eraKey === '8bit') {
+          draw8BitGroundTile(this, ctx, x, y, sx, sy, groundTile, dynamicOverrides);
+        } else {
+          const renderGroundId = is16Bit ? this.sprites.getTileVariantId(groundTile, this.eraKey, x, y) : groundTile;
+          this.sprites.drawTile(ctx, renderGroundId, this.eraKey, sx, sy, TILE_PX, TILE_PX);
 
-        // Animated water, lava & starfield shimmer (before SNES shoreline banks so glints stay in water)
-        if (groundTile === 'water') {
+          // Animated water, lava & starfield shimmer (before SNES shoreline banks so glints stay in water)
+          if (groundTile === 'water') {
+            if (is16Bit) {
+              this.drawSnesWaterAnimation(ctx, x, y, sx, sy);
+            } else {
+              const shimmer = Math.sin(this.time * 3 + x * 0.9 + y * 0.7);
+              if (shimmer > 0.55) {
+                ctx.fillStyle = 'rgba(186, 230, 253, 0.28)';
+                ctx.fillRect(sx + 8, sy + 14 + Math.round(shimmer * 4), 16, 4);
+              }
+            }
+          } else if (groundTile === 'lava') {
+            if (!is16Bit) {
+              const pulse = Math.sin(this.time * 4 + x * 1.1 + y * 0.8);
+              if (pulse > 0.4) {
+                ctx.fillStyle = 'rgba(253, 224, 71, 0.42)';
+                ctx.fillRect(sx + 10, sy + 16, 14, 5);
+              }
+            } else if (x % 2 === 0 && y % 2 === 0) {
+              lightSources.push({ x: sx + TILE_PX * 0.5, y: sy + TILE_PX * 0.5, r: TILE_PX * 1.5, rgb: '249, 115, 22', alpha: 0.11 });
+            }
+          } else if (groundTile === 'star_tile') {
+            const twinkle = Math.sin(this.time * 5 + x * 2.3 + y * 1.7);
+            if (twinkle > 0.65) {
+              ctx.fillStyle = 'rgba(254, 240, 138, 0.75)';
+              ctx.fillRect(sx + ((x * 13) % 34) + 4, sy + ((y * 17) % 34) + 4, 4, 4);
+            }
+          }
+
+          // 16-Bit SNES organic terrain transitions & non-repeating micro-variation
           if (is16Bit) {
-            this.drawSnesWaterAnimation(ctx, x, y, sx, sy);
-          } else {
-            const shimmer = Math.sin(this.time * 3 + x * 0.9 + y * 0.7);
-            if (shimmer > 0.55) {
-              ctx.fillStyle = 'rgba(186, 230, 253, 0.28)';
-              ctx.fillRect(sx + 8, sy + 14 + Math.round(shimmer * 4), 16, 4);
-            }
+            this.drawSnesGroundDetails(ctx, x, y, sx, sy, groundTile, dynamicOverrides);
           }
-        } else if (groundTile === 'lava') {
-          if (!is16Bit) {
-            const pulse = Math.sin(this.time * 4 + x * 1.1 + y * 0.8);
-            if (pulse > 0.4) {
-              ctx.fillStyle = 'rgba(253, 224, 71, 0.42)';
-              ctx.fillRect(sx + 10, sy + 16, 14, 5);
-            }
-          } else if (x % 2 === 0 && y % 2 === 0) {
-            lightSources.push({ x: sx + TILE_PX * 0.5, y: sy + TILE_PX * 0.5, r: TILE_PX * 1.5, rgb: '249, 115, 22', alpha: 0.11 });
-          }
-        } else if (groundTile === 'star_tile') {
-          const twinkle = Math.sin(this.time * 5 + x * 2.3 + y * 1.7);
-          if (twinkle > 0.65) {
-            ctx.fillStyle = 'rgba(254, 240, 138, 0.75)';
-            ctx.fillRect(sx + ((x * 13) % 34) + 4, sy + ((y * 17) % 34) + 4, 4, 4);
-          }
-        }
-
-        // 16-Bit SNES organic terrain transitions & non-repeating micro-variation
-        if (is16Bit) {
-          this.drawSnesGroundDetails(ctx, x, y, sx, sy, groundTile, dynamicOverrides);
         }
 
         // Bit 1 visual upgrade: swaying flower pixels after Spark is rescued
@@ -1211,6 +1234,8 @@ export class WorldEngine {
               alpha: 0.28,
             });
           }
+        } else if (this.eraKey === '8bit') {
+          draw8BitDecorTile(this, ctx, x, y, sx, sy, decorTile, dynamicOverrides);
         } else {
           this.sprites.drawTile(ctx, decorTile, this.eraKey, sx, sy, TILE_PX, TILE_PX);
         }
@@ -1260,6 +1285,8 @@ export class WorldEngine {
           ctx.beginPath();
           ctx.ellipse(px, py + 2, pipSize * 0.3, pipSize * 0.13, 0, 0, Math.PI * 2);
           ctx.fill();
+        } else if (this.eraKey === '8bit') {
+          draw8BitPixelShadow(ctx, px, py, 24);
         }
         this.sprites.drawPip(
           ctx,
@@ -1785,6 +1812,11 @@ export class WorldEngine {
     const label = this.autoPath
       ? `🧭 Walking to ${shortName} (${steps}m) · Click to stop`
       : `${arrow} ${shortName} (${steps}m) · Click to walk`;
+
+    if (this.eraKey === '8bit') {
+      render8BitWayfinder(this, ctx, next, label);
+      return;
+    }
 
     ctx.save();
     ctx.font = 'bold 12px system-ui, -apple-system, sans-serif';
@@ -2616,9 +2648,10 @@ export class WorldEngine {
     const scale = this.map.width >= 48 ? 3 : 4;
     const mapW = this.map.width * scale;
     const mapH = this.map.height * scale;
-    const pad = is64 ? 8 : isRich ? 7 : 6;
+    const pad = is64 ? 8 : isRich ? 7 : 7;
+    const headerH = isRich ? 0 : MINIMAP_HEADER_H_8BIT;
     const boxW = mapW + pad * 2;
-    const boxH = mapH + pad * 2;
+    const boxH = mapH + pad * 2 + headerH;
     const boxX = this.canvas.width - boxW - 14;
     const boxY = 14;
 
@@ -2725,16 +2758,11 @@ export class WorldEngine {
         ctx.fillRect(rx, ry, 1.5, 1.5);
       }
     } else {
-      // Classic 8-bit translucent dark RPG frame
-      ctx.fillStyle = 'rgba(11, 16, 32, 0.82)';
-      ctx.fillRect(boxX, boxY, boxW, boxH);
-      ctx.strokeStyle = 'rgba(75, 97, 150, 0.9)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(boxX, boxY, boxW, boxH);
+      render8BitMinimapFrame(ctx, boxX, boxY, boxW, boxH, pad, mapW, mapH, headerH);
     }
 
     const mx = boxX + pad;
-    const my = boxY + pad;
+    const my = boxY + pad + headerH;
 
     // Terrain bitmap (smooth N64 bilinear filtering in 64-bit, crisp pixel art in 8/16/32-bit)
     const terrain = this.ensureMinimapTerrainCache(dynamicOverrides, completed);
@@ -2936,10 +2964,10 @@ export class WorldEngine {
       ctx.stroke();
       ctx.restore();
     } else {
+      ctx.fillStyle = '#0b1020';
+      ctx.fillRect(hx - 3, hy - 3, 6, 6);
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(hx, hy, 2.4, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillRect(hx - 2, hy - 2, 4, 4);
     }
 
     ctx.restore();
@@ -3000,6 +3028,8 @@ export class WorldEngine {
         ctx.beginPath();
         ctx.ellipse(sx + TILE_PX * 0.5, sy + TILE_PX * 0.86, TILE_PX * 0.32, TILE_PX * 0.13, 0, 0, Math.PI * 2);
         ctx.fill();
+      } else if (this.eraKey === '8bit') {
+        draw8BitPixelShadow(ctx, sx + TILE_PX * 0.5, sy + TILE_PX * 0.86, 26);
       }
       this.sprites.drawNpc(ctx, ent.spriteKey, this.eraKey, sx, sy - 4 + bob, TILE_PX, TILE_PX);
     } else if (ent.type === 'vault') {
@@ -3014,6 +3044,8 @@ export class WorldEngine {
         ctx.beginPath();
         ctx.ellipse(sx + TILE_PX * 0.5, sy + TILE_PX * 0.84, TILE_PX * 0.36, TILE_PX * 0.14, 0, 0, Math.PI * 2);
         ctx.fill();
+      } else if (this.eraKey === '8bit') {
+        draw8BitPixelShadow(ctx, sx + TILE_PX * 0.5, sy + TILE_PX * 0.84, 30);
       }
       this.sprites.drawNpc(ctx, ent.spriteKey, this.eraKey, sx, sy - 6 + bob, TILE_PX, TILE_PX);
     } else if (ent.type === 'portal') {
@@ -3037,9 +3069,22 @@ export class WorldEngine {
       }
     } else if (ent.type === 'trial') {
       const isDone = completed.has(ent.refId);
+      const hasDecor = Boolean(this.map.layers.decor[ent.y]?.[ent.x]);
       // Only draw spriteKey if it's not a dynamicTile trigger (whose actual gate/bridge is on adjacent tiles)
-      if (!ent.dynamicTiles && !this.map.layers.decor[ent.y]?.[ent.x] && ent.spriteKey) {
+      const drewSprite = !ent.dynamicTiles && !hasDecor && Boolean(ent.spriteKey);
+      if (drewSprite) {
         this.sprites.drawTile(ctx, ent.spriteKey, this.eraKey, sx, sy, TILE_PX, TILE_PX);
+      }
+
+      if (this.eraKey === '8bit') {
+        const pulse = 0.5 + 0.5 * Math.sin(this.time * 5 + ent.x);
+        draw8BitTrialMarker(ctx, sx, sy, isDone, hasDecor || drewSprite, pulse, bob);
+        if (isNear) {
+          ctx.strokeStyle = '#f6c945';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx + 2, sy + 2, TILE_PX - 4, TILE_PX - 4);
+        }
+        return;
       }
 
       const cx = sx + TILE_PX / 2;
@@ -3093,7 +3138,10 @@ export class WorldEngine {
       const cy = sy + TILE_PX / 2;
       const shimmer = 0.45 + 0.5 * Math.sin(this.time * 4.5 + ent.x * 1.3 + ent.y);
 
-      if (isFound) {
+      if (this.eraKey === '8bit') {
+        const isLocked = ent.type === 'bonus_trial' && this.isBonusTrialLocked(ent, completed);
+        draw8BitSecretMarker(ctx, sx, sy, isFound, isLocked, shimmer, bob);
+      } else if (isFound) {
         ctx.fillStyle = 'rgba(192, 132, 252, 0.25)';
         ctx.beginPath();
         ctx.arc(cx, cy, 10, 0, Math.PI * 2);

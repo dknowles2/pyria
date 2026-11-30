@@ -1379,6 +1379,24 @@ textarea, input, pre, code {
   pointer-events: none;
 }
 
+/* Era 1 (8-Bit NES) scoped HUD & portrait framing */
+#app.era-8bit .toast-container {
+  top: 52px;
+  left: 14px;
+}
+
+#app.era-8bit .hud-portrait-wrap {
+  border-radius: 0;
+  border: 2px solid #e2e8f0;
+  box-shadow: inset 0 0 0 2px #0b1020, 0 0 0 2px #0b1020;
+}
+
+#app.era-8bit .npc-portrait-canvas {
+  border-radius: 0;
+  border: 2px solid #e2e8f0;
+  box-shadow: inset 0 0 0 2px #0b1020, 0 0 0 2px #38bdf8;
+}
+
 .toast {
   padding: 10px 14px;
   border-radius: var(--radius-md);
