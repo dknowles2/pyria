@@ -1379,6 +1379,24 @@ textarea, input, pre, code {
   pointer-events: none;
 }
 
+/* Era 1 (8-Bit NES) scoped HUD & portrait framing */
+#app.era-8bit .toast-container {
+  top: 52px;
+  left: 14px;
+}
+
+#app.era-8bit .hud-portrait-wrap {
+  border-radius: 0;
+  border: 2px solid #e2e8f0;
+  box-shadow: inset 0 0 0 2px #0b1020, 0 0 0 2px #0b1020;
+}
+
+#app.era-8bit .npc-portrait-canvas {
+  border-radius: 0;
+  border: 2px solid #e2e8f0;
+  box-shadow: inset 0 0 0 2px #0b1020, 0 0 0 2px #38bdf8;
+}
+
 .toast {
   padding: 10px 14px;
   border-radius: var(--radius-md);
@@ -2798,6 +2816,374 @@ textarea, input, pre, code {
   margin-top: 14px;
   padding-top: 14px;
   border-top: 1px solid var(--border-subtle);
+}
+
+/* ==================== ACT / STORY BANNER & HALL OF FAME ==================== */
+.act-banner {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  max-width: min(620px, calc(100% - 32px));
+  padding: 10px 18px;
+  background: rgba(11, 16, 32, 0.94);
+  border: 2px solid var(--accent-sky);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 7;
+}
+
+.act-banner.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.act-banner-kicker {
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 2px;
+}
+
+.act-banner-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.act-banner-sub {
+  font-size: 12.5px;
+  color: #cbd5e1;
+  margin-top: 3px;
+  line-height: 1.38;
+}
+
+.ws-spells-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(167, 139, 250, 0.1);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  font-size: 12.5px;
+}
+
+.ws-spell-pill {
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: rgba(15, 23, 42, 0.85);
+  color: #fef08a;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ws-spell-pill:hover {
+  border-color: var(--accent-gold);
+  background: rgba(250, 204, 21, 0.18);
+}
+
+.catalog-item.locked-realm {
+  opacity: 0.62;
+  border-style: dashed;
+}
+
+.ws-locked-note {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px dashed var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.hof-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(246, 201, 69, 0.14), rgba(56, 189, 248, 0.12));
+  border: 2px solid var(--accent-gold);
+}
+
+.hof-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+
+.hof-stat-card {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel-alt);
+  border: 1.5px solid var(--border-subtle);
+  text-align: center;
+}
+
+.hof-stat-value {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--accent-gold);
+}
+
+.hof-stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.hof-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.hof-control-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: rgba(15, 22, 40, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ==================== 16-BIT SNES ERA RPG FRAMING ==================== */
+body.era-16bit .hud-bar {
+  background: linear-gradient(180deg, #1b2856 0%, #10193a 100%);
+  border-bottom: 2px solid #b45309;
+  box-shadow: inset 0 -1px 0 rgba(253, 230, 138, 0.45), 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+body.era-16bit .bottom-bar {
+  background: linear-gradient(180deg, #131c42 0%, #0b1129 100%);
+  border-top: 2px solid #b45309;
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.4);
+}
+
+body.era-16bit .hud-portrait-wrap {
+  border: 2px solid #d97706;
+  box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.45), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+body.era-16bit .region-banner {
+  background: linear-gradient(180deg, #1d2a5a 0%, #0f1738 100%);
+  border: 2px solid #d97706;
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.5), 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+body.era-16bit .toast-container {
+  top: 52px;
+  left: 14px;
+}
+
+body.era-16bit .toast {
+  background: linear-gradient(180deg, #1d2a5a 0%, #0f1738 100%);
+  border: 2px solid #d97706;
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.45), 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+body.era-16bit .interact-prompt {
+  background: linear-gradient(180deg, #1e2b5c 0%, #111938 100%);
+  border: 2px solid #d97706;
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.55), 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+body.era-16bit .interact-prompt:hover {
+  background: linear-gradient(180deg, #273772 0%, #162148 100%);
+}
+
+body.era-16bit .interact-prompt .keycap {
+  background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
+  color: #1f1300;
+  border: 1px solid #fef08a;
+}
+
+body.era-16bit .modal-card {
+  background: linear-gradient(180deg, #1d2a5a 0%, #121a3b 55%, #0c122a 100%);
+  border: 2.5px solid #d97706;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.45), 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+body.era-16bit .dialogue-box {
+  background: rgba(9, 14, 34, 0.68);
+  border: 1.5px solid rgba(251, 191, 36, 0.35);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+body.era-16bit .npc-portrait-canvas {
+  border: 2.5px solid #d97706;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.55), 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ==================== 32-BIT ISOMETRIC ERA HUD & TOAST LAYOUT ==================== */
+body.era-32bit .toast-container,
+#app.era-32bit .toast-container {
+  top: 52px;
+  left: 14px;
+}
+
+body.era-32bit .hud-bar,
+#app.era-32bit .hud-bar {
+  padding: 5px 10px;
+  gap: 6px;
+}
+
+@media (min-width: 1120px) {
+  body.era-32bit .hud-bar,
+  #app.era-32bit .hud-bar {
+    flex-wrap: nowrap;
+  }
+}
+
+body.era-32bit .hud-left,
+body.era-32bit .hud-center,
+body.era-32bit .hud-right,
+#app.era-32bit .hud-left,
+#app.era-32bit .hud-center,
+#app.era-32bit .hud-right {
+  gap: 5px;
+}
+
+body.era-32bit .hud-portrait-wrap,
+#app.era-32bit .hud-portrait-wrap {
+  width: 36px;
+  height: 36px;
+}
+
+body.era-32bit .hud-hero-name,
+#app.era-32bit .hud-hero-name {
+  font-size: 14px;
+}
+
+body.era-32bit #hud-era-badge,
+#app.era-32bit #hud-era-badge {
+  white-space: nowrap;
+  padding: 2px 7px;
+  font-size: 11px;
+}
+
+body.era-32bit .hud-realm-name,
+#app.era-32bit .hud-realm-name {
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+body.era-32bit .hud-stat,
+body.era-32bit .hud-trials-progress,
+body.era-32bit .hud-secrets-pill,
+#app.era-32bit .hud-stat,
+#app.era-32bit .hud-trials-progress,
+#app.era-32bit .hud-secrets-pill {
+  padding: 4px 8px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+body.era-32bit .hud-stat .stat-value,
+#app.era-32bit .hud-stat .stat-value {
+  font-size: 13px;
+}
+
+body.era-32bit .dragon-badge,
+#app.era-32bit .dragon-badge {
+  padding: 3px 7px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+body.era-32bit .hud-left .btn-sm,
+body.era-32bit .hud-right .btn-sm,
+#app.era-32bit .hud-left .btn-sm,
+#app.era-32bit .hud-right .btn-sm {
+  padding: 4px 8px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/* ==================== 64-BIT N64 3D ERA HUD, TOAST & PORTRAIT FRAMING ==================== */
+body.era-64bit .hud-bar,
+#app.era-64bit .hud-bar {
+  padding: 6px 12px;
+  gap: 8px;
+}
+
+body.era-64bit .hud-left,
+body.era-64bit .hud-center,
+body.era-64bit .hud-right,
+#app.era-64bit .hud-left,
+#app.era-64bit .hud-center,
+#app.era-64bit .hud-right {
+  gap: 6px;
+}
+
+body.era-64bit .hud-realm-name,
+#app.era-64bit .hud-realm-name {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+body.era-64bit .hud-stat,
+body.era-64bit .hud-trials-progress,
+body.era-64bit .hud-secrets-pill,
+#app.era-64bit .hud-stat,
+#app.era-64bit .hud-trials-progress,
+#app.era-64bit .hud-secrets-pill {
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+body.era-64bit .hud-dragons,
+#app.era-64bit .hud-dragons {
+  gap: 4px;
+}
+
+body.era-64bit .dragon-badge,
+#app.era-64bit .dragon-badge {
+  padding: 3px 8px;
+  font-size: 11.5px;
+}
+
+body.era-64bit .hud-right .btn-sm,
+#app.era-64bit .hud-right .btn-sm {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+
+@media (min-width: 1220px) {
+  body.era-64bit .hud-bar,
+  #app.era-64bit .hud-bar {
+    flex-wrap: nowrap;
+  }
+}
+
+body.era-64bit .toast-container,
+#app.era-64bit .toast-container {
+  top: 52px;
+  left: 14px;
+}
+
+body.era-64bit .dragon-rescue-canvas,
+#app.era-64bit .dragon-rescue-canvas {
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(246, 201, 69, 0.55);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
 
 /* ==================== 8-BIT BOSS BATTLE MODAL ==================== */

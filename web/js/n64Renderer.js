@@ -28,6 +28,7 @@ import {
   buildPip3D,
   dirToYaw,
 } from './n64Characters.js?v=20261127v';
+import { biomeKeyForMap } from './n64Biomes.js?v=20261129a';
 
 function lerpAngle(current, target, t) {
   let diff = ((target - current + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
@@ -110,95 +111,175 @@ function projectPoint(vp, x, y, z, width, height) {
 // ---- Biome Sky & Fog Themes ----
 const BIOME_THEMES = {
   valley: {
+    key: 'valley',
     skyTop: '#1d4ed8',
     skyMid: '#38bdf8',
     skyHorizon: '#bae6fd',
+    horizonGlow: 'rgba(254, 249, 195, 0.36)',
+    celestial: 'sun',
+    celestialColor: 'rgba(254, 243, 199, 0.95)',
+    celestialGlow: 'rgba(253, 224, 71, 0.28)',
     mountainFar: '#60a5fa',
+    mountainFarShade: '#4a8ce0',
     mountainNear: '#3b82f6',
+    mountainNearShade: '#2b65cc',
     cloudColor: 'rgba(255, 255, 255, 0.92)',
     cloudShade: 'rgba(186, 230, 253, 0.85)',
     fogColor: [0.68, 0.86, 0.98],
-    fogStart: 12.5,
-    fogEnd: 29.0,
+    fogStart: 16.0,
+    fogEnd: 36.0,
     sunDir: [0.45, 0.82, 0.35],
     sunColor: [1.06, 1.02, 0.92],
     ambient: [0.44, 0.48, 0.56],
     cliffTex: TEX.CLIFF_ROCK,
+    skirtTex: TEX.WATER,
+    skirtAnim: 1,
+    skirtY: 0.0,
+    skirtTint: [0.95, 0.98, 1.02],
     stars: false,
   },
   courtyard: {
+    key: 'courtyard',
     skyTop: '#1e40af',
     skyMid: '#60a5fa',
     skyHorizon: '#fde68a',
+    horizonGlow: 'rgba(253, 230, 138, 0.40)',
+    celestial: 'sun',
+    celestialColor: 'rgba(254, 240, 138, 0.95)',
+    celestialGlow: 'rgba(251, 191, 36, 0.28)',
     mountainFar: '#7c93b8',
+    mountainFarShade: '#62789c',
     mountainNear: '#4e6485',
+    mountainNearShade: '#3c4f6b',
     cloudColor: 'rgba(255, 251, 235, 0.9)',
     cloudShade: 'rgba(253, 230, 138, 0.72)',
     fogColor: [0.76, 0.84, 0.92],
-    fogStart: 13.0,
-    fogEnd: 30.0,
+    fogStart: 16.0,
+    fogEnd: 36.0,
     sunDir: [0.55, 0.76, 0.34],
     sunColor: [1.08, 1.0, 0.86],
     ambient: [0.46, 0.46, 0.52],
     cliffTex: TEX.STONE_WALL,
+    skirtTex: TEX.GRASS,
+    skirtAnim: 0,
+    skirtY: 0.15,
+    skirtTint: [0.84, 0.90, 0.86],
+    stars: false,
+  },
+  workshop: {
+    skyTop: '#2e1f5e',
+    skyMid: '#9a3412',
+    skyHorizon: '#fdba74',
+    horizonGlow: 'rgba(251, 146, 60, 0.44)',
+    celestial: 'sun',
+    celestialColor: 'rgba(254, 215, 170, 0.95)',
+    celestialGlow: 'rgba(249, 115, 22, 0.34)',
+    mountainFar: '#7b4d5e',
+    mountainFarShade: '#5d3748',
+    mountainNear: '#4c2c3b',
+    mountainNearShade: '#361f2b',
+    cloudColor: 'rgba(255, 228, 196, 0.82)',
+    cloudShade: 'rgba(180, 83, 9, 0.50)',
+    fogColor: [0.56, 0.42, 0.36],
+    fogStart: 15.5,
+    fogEnd: 35.0,
+    sunDir: [0.52, 0.72, 0.44],
+    sunColor: [1.14, 0.96, 0.78],
+    ambient: [0.46, 0.40, 0.44],
+    cliffTex: TEX.STONE_WALL,
+    skirtTex: TEX.STONE_FLOOR,
+    skirtAnim: 0,
+    skirtY: 0.12,
+    skirtTint: [0.72, 0.62, 0.58],
     stars: false,
   },
   observatory: {
+    key: 'observatory',
     skyTop: '#0b1026',
     skyMid: '#1e1b4b',
     skyHorizon: '#4c3f91',
-    mountainFar: '#312e81',
-    mountainNear: '#1e1b4b',
+    horizonGlow: 'rgba(129, 140, 248, 0.28)',
+    celestial: 'moon',
+    celestialColor: 'rgba(224, 231, 255, 0.92)',
+    celestialGlow: 'rgba(129, 140, 248, 0.26)',
+    mountainFar: '#3730a3',
+    mountainFarShade: '#28227a',
+    mountainNear: '#231f5e',
+    mountainNearShade: '#181545',
     cloudColor: 'rgba(165, 180, 252, 0.35)',
     cloudShade: 'rgba(99, 102, 241, 0.25)',
     fogColor: [0.22, 0.2, 0.44],
-    fogStart: 12.0,
-    fogEnd: 28.0,
+    fogStart: 15.0,
+    fogEnd: 34.5,
     sunDir: [0.3, 0.86, 0.4],
     sunColor: [0.88, 0.94, 1.12],
     ambient: [0.44, 0.46, 0.64],
     cliffTex: TEX.ICE_WALL,
+    skirtTex: TEX.STAR_TILE,
+    skirtAnim: 0,
+    skirtY: -0.85,
+    skirtTint: [0.44, 0.44, 0.58],
+    stars: true,
+  },
+  atelier: {
+    skyTop: '#071521',
+    skyMid: '#133146',
+    skyHorizon: '#38667d',
+    horizonGlow: 'rgba(56, 189, 248, 0.26)',
+    celestial: 'moon',
+    celestialColor: 'rgba(224, 242, 254, 0.92)',
+    celestialGlow: 'rgba(56, 189, 248, 0.24)',
+    mountainFar: '#1e4258',
+    mountainFarShade: '#142e3f',
+    mountainNear: '#102838',
+    mountainNearShade: '#0a1b27',
+    cloudColor: 'rgba(148, 210, 226, 0.32)',
+    cloudShade: 'rgba(30, 64, 86, 0.30)',
+    fogColor: [0.16, 0.28, 0.38],
+    fogStart: 15.0,
+    fogEnd: 34.5,
+    sunDir: [0.38, 0.80, 0.48],
+    sunColor: [1.06, 1.02, 0.92],
+    ambient: [0.42, 0.48, 0.58],
+    cliffTex: TEX.ICE_WALL,
+    skirtTex: TEX.STAR_TILE,
+    skirtAnim: 0,
+    skirtY: -0.85,
+    skirtTint: [0.42, 0.48, 0.58],
     stars: true,
   },
   sanctum: {
+    key: 'sanctum',
     skyTop: '#14081f',
     skyMid: '#3b0764',
     skyHorizon: '#991b1b',
+    horizonGlow: 'rgba(220, 38, 38, 0.30)',
+    celestial: 'moon',
+    celestialColor: 'rgba(243, 232, 255, 0.88)',
+    celestialGlow: 'rgba(168, 85, 247, 0.30)',
     mountainFar: '#4c1d95',
+    mountainFarShade: '#36136b',
     mountainNear: '#2e1065',
+    mountainNearShade: '#1f0947',
     cloudColor: 'rgba(192, 132, 252, 0.26)',
     cloudShade: 'rgba(127, 29, 29, 0.3)',
     fogColor: [0.28, 0.14, 0.36],
-    fogStart: 11.5,
-    fogEnd: 27.0,
+    fogStart: 14.5,
+    fogEnd: 33.5,
     sunDir: [0.35, 0.82, 0.45],
     sunColor: [1.05, 0.84, 1.08],
     ambient: [0.42, 0.34, 0.52],
     cliffTex: TEX.OBSIDIAN_WALL,
+    skirtTex: TEX.OBSIDIAN_FLOOR,
+    skirtAnim: 0,
+    skirtY: -0.85,
+    skirtTint: [0.44, 0.34, 0.52],
     stars: true,
   },
 };
 
-function pickBiomeTheme(map) {
-  const id = (map?.id || '').toLowerCase();
-  const name = (map?.name || '').toLowerCase();
-  if (
-    id.includes('sanctum') || id.includes('crypt') || id.includes('keep') ||
-    id.includes('citadel') || id.includes('throne') || id.includes('core') ||
-    name.includes('sanctum')
-  ) {
-    return BIOME_THEMES.sanctum;
-  }
-  if (
-    id.includes('observatory') || id.includes('star') || id.includes('cloud') ||
-    id.includes('cavern') || name.includes('observatory')
-  ) {
-    return BIOME_THEMES.observatory;
-  }
-  if (id.includes('courtyard') || id.includes('ruins') || id.includes('foundry') || name.includes('courtyard')) {
-    return BIOME_THEMES.courtyard;
-  }
-  return BIOME_THEMES.valley;
+export function pickBiomeTheme(map) {
+  return BIOME_THEMES[biomeKeyForMap(map)] || BIOME_THEMES.valley;
 }
 
 // ---- Shaders ----
@@ -276,16 +357,16 @@ const WORLD_FS = `
 
   void main() {
     // Authentic N64 4x4 Bayer screen-door translucency ONLY for foreground walls/props (vAnim < -0.5)
-    // standing between the camera and the Hero — ground floors & cliffs are never punched with holes!
+    // standing directly between the camera and the Hero — ground floors & cliffs are never punched with holes!
     if (vAnim < -0.5) {
       float dz = vWorldPos.z - uHeroPos.z;
       float dy = vWorldPos.y - uHeroPos.y;
-      if (dz > 0.20 && dy > 0.08) {
-        float zMask = smoothstep(0.20, 0.70, dz);
-        float yMask = smoothstep(0.08, 0.30, dy);
+      if (dz > 0.18 && dy > 0.10) {
+        float zMask = smoothstep(0.18, 0.65, dz);
+        float yMask = smoothstep(0.10, 0.42, dy);
         float dx = abs(vWorldPos.x - uHeroPos.x);
-        float xMask = 1.0 - smoothstep(3.8, 7.2, dx);
-        float fade = zMask * yMask * xMask * 0.84;
+        float xMask = 1.0 - smoothstep(0.45, 0.90, dx);
+        float fade = zMask * yMask * xMask * 0.85;
         if (fade > 0.02) {
           vec2 p = mod(floor(gl_FragCoord.xy), 4.0);
           vec2 b2 = mod(p, 2.0);
@@ -319,16 +400,17 @@ const WORLD_FS = `
     vec3 texRgb = colA.rgb;
     if (vTexInfo.z > 0.01) {
       vec4 colB = sampleSlot(vTexInfo.y, uvB);
-      texRgb = mix(colA.rgb, colB.rgb, vTexInfo.z);
+      float blendT = smoothstep(0.06, 0.50, vTexInfo.z);
+      texRgb = mix(colA.rgb, colB.rgb, blendT);
     }
 
     // Gouraud vertex lighting + optional emissive boost
     vec3 lit = texRgb * (vColor + vec3(glowBoost));
 
-    // Iconic N64 linear distance fog
+    // Iconic N64 linear distance fog (capped at 0.78 so distant landmarks retain silhouette depth)
     float fogT = clamp((vDepth - uFogStart) / max(0.001, uFogEnd - uFogStart), 0.0, 1.0);
     fogT = fogT * fogT * (3.0 - 2.0 * fogT);
-    vec3 finalRgb = mix(lit, uFogColor, fogT * 0.92);
+    vec3 finalRgb = mix(lit, uFogColor, fogT * 0.78);
 
     gl_FragColor = vec4(finalRgb, 1.0);
   }
@@ -363,7 +445,7 @@ const BILLBOARD_FS = `
   varying float vDepth;
   void main() {
     vec4 c = texture2D(uTex, vUV);
-    if (c.a < 0.15) discard;
+    if (c.a < 0.004) discard;
     float fogT = clamp((vDepth - uFogStart) / max(0.001, uFogEnd - uFogStart), 0.0, 1.0);
     vec3 rgb = mix(c.rgb, uFogColor, fogT * 0.65);
     gl_FragColor = vec4(rgb, c.a);
@@ -621,6 +703,8 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
       extraEntityDecor.set(key, 'portal');
     } else if (ent.type === 'workshop') {
       extraEntityDecor.set(key, 'anvil');
+    } else if (ent.type === 'skill_rune') {
+      extraEntityDecor.set(key, ent.spriteKey || 'statue');
     }
   }
 
@@ -662,7 +746,9 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
 
   // Align each connected bridge component flush with the highest adjacent non-bridge walkable platform
   // so bridges spanning elevated platforms (elev 2..4) never sit down in a pit!
+  // Also record the underlying liquid/void medium so water/lava flows seamlessly under bridges.
   const visitedBridge = new Uint8Array(W * H);
+  const bridgeUnder = new Array(W * H).fill(null);
   const isBridgeTile = (g) => g === 'bridge_wood' || g === 'bridge_broken';
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
@@ -672,6 +758,8 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
       const queue = [[x, y]];
       visitedBridge[startIdx] = 1;
       let maxNeighborH = tileH[startIdx];
+      let underType = null;
+      let underY = 0;
       while (queue.length > 0) {
         const [cx, cy] = queue.pop();
         const cIdx = cy * W + cx;
@@ -679,18 +767,30 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
         for (const [nx, ny] of [[cx - 1, cy], [cx + 1, cy], [cx, cy - 1], [cx, cy + 1]]) {
           if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
           const nIdx = ny * W + nx;
-          if (isBridgeTile(ground[nIdx])) {
+          const ng = ground[nIdx];
+          if (isBridgeTile(ng)) {
             if (!visitedBridge[nIdx]) {
               visitedBridge[nIdx] = 1;
               queue.push([nx, ny]);
             }
-          } else if (!LIQUID_TILES.has(ground[nIdx]) && !isVoid[nIdx]) {
+          } else if (LIQUID_TILES.has(ng)) {
+            underType = ng;
+            underY = tileH[nIdx];
+          } else if (isVoid[nIdx]) {
+            if (!underType) {
+              underType = 'void';
+              underY = tileH[nIdx];
+            }
+          } else {
             if (tileH[nIdx] > maxNeighborH) maxNeighborH = tileH[nIdx];
           }
         }
       }
       for (const cIdx of comp) {
         tileH[cIdx] = maxNeighborH;
+        if (underType) {
+          bridgeUnder[cIdx] = { type: underType, y: underY };
+        }
       }
     }
   }
@@ -730,22 +830,54 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
     return h;
   };
 
-  // Helper: get blendable neighbor texture for a specific tile edge (constant per triangle!)
-  const edgeNeighborTex = (nx, ny, selfGround, selfTex, selfVoid) => {
+  const CRISP_FLOOR_TILES = new Set(['stone_floor', 'obsidian_floor', 'brass_floor', 'ice_floor', 'star_tile', 'cloud_floor']);
+
+  // Helper: check if two ground tiles can smoothly blend across their shared boundary
+  const canBlendGround = (gA, gB, voidA, voidB) => {
+    if (voidA || voidB || LIQUID_TILES.has(gA) || LIQUID_TILES.has(gB)) return false;
+    if (gA === 'bridge_wood' || gA === 'bridge_broken' || gB === 'bridge_wood' || gB === 'bridge_broken') return false;
+    // Architectural masonry/sci-fi/clockwork floors keep crisp edges against all adjacent tiles (including grass/dirt)
+    if (CRISP_FLOOR_TILES.has(gA) || CRISP_FLOOR_TILES.has(gB)) return false;
+    return true;
+  };
+
+  // Helper: compute smooth corner blend target & weight from the 4 tiles meeting at corner (vx, vz)
+  // Using identical corner blends across adjacent triangles of a tile eliminates 45-degree sawtooth seams!
+  const cornerBlendInfo = (tx, ty, selfGround, selfTex, selfVoid, vx, vz) => {
     if (selfVoid || LIQUID_TILES.has(selfGround) || selfGround === 'bridge_wood' || selfGround === 'bridge_broken') {
-      return { texB: selfTex, blend: 0 };
+      return { tex: selfTex, weight: 0 };
     }
-    if (nx < 0 || ny < 0 || nx >= W || ny >= H) {
-      return { texB: selfTex, blend: 0 };
+    const counts = new Map();
+    const coords = [
+      [vx - 1, vz - 1],
+      [vx, vz - 1],
+      [vx - 1, vz],
+      [vx, vz],
+    ];
+    let diffCount = 0;
+    for (const [nx, ny] of coords) {
+      if (nx === tx && ny === ty) continue;
+      if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      const nIdx = ny * W + nx;
+      const ng = ground[nIdx];
+      if (!canBlendGround(selfGround, ng, selfVoid, isVoid[nIdx])) continue;
+      const nt = GROUND_TO_TEX[ng] ?? TEX.GRASS;
+      if (nt === selfTex) continue;
+      diffCount++;
+      counts.set(nt, (counts.get(nt) || 0) + 1);
     }
-    const nIdx = ny * W + nx;
-    const ng = ground[nIdx];
-    if (isVoid[nIdx] || LIQUID_TILES.has(ng) || ng === 'bridge_wood' || ng === 'bridge_broken') {
-      return { texB: selfTex, blend: 0 };
+    if (diffCount === 0) return { tex: selfTex, weight: 0 };
+    let bestTex = selfTex;
+    let bestCnt = 0;
+    for (const [t, c] of counts.entries()) {
+      if (c > bestCnt) {
+        bestTex = t;
+        bestCnt = c;
+      }
     }
-    const nt = GROUND_TO_TEX[ng] ?? TEX.GRASS;
-    if (nt === selfTex) return { texB: selfTex, blend: 0 };
-    return { texB: nt, blend: 0.48 };
+    // 1 neighbor -> gentle 0.24 corner rounding; 2+ neighbors (straight edge or inside corner) -> 0.48
+    const weight = bestCnt >= 2 ? 0.48 : 0.24;
+    return { tex: bestTex, weight };
   };
 
   // Helper: ambient occlusion darkening near walls, trees, and higher cliffs
@@ -818,27 +950,53 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
       const cc = shadeAt(x + 0.5, y + 0.5, 1.0);
 
       const uScale = g === 'bridge_wood' || g === 'bridge_broken' ? 1.0 : UV_TILE_SCALE;
-      const bN = edgeNeighborTex(x, y - 1, g, texA, isVoid[idx]);
-      const bE = edgeNeighborTex(x + 1, y, g, texA, isVoid[idx]);
-      const bS = edgeNeighborTex(x, y + 1, g, texA, isVoid[idx]);
-      const bW = edgeNeighborTex(x - 1, y, g, texA, isVoid[idx]);
+      const cbNW = cornerBlendInfo(x, y, g, texA, isVoid[idx], x, y);
+      const cbNE = cornerBlendInfo(x, y, g, texA, isVoid[idx], x + 1, y);
+      const cbSE = cornerBlendInfo(x, y, g, texA, isVoid[idx], x + 1, y + 1);
+      const cbSW = cornerBlendInfo(x, y, g, texA, isVoid[idx], x, y + 1);
 
-      // 4-triangle fan per tile: texA and texB are constant across all 3 vertices of each triangle
-      // so vTexInfo.y never interpolates across unrelated atlas slots!
-      const emitFanTri = (ax, ah, az, ac, bx, bh, bz, bc, edgeB) => {
+      // 4-triangle fan per tile: each triangle picks a single texB from its outer corners
+      // and preserves identical blend weights at shared corners so diagonal seams vanish!
+      const emitFanTri = (ax, ah, az, ac, cbA, bx, bh, bz, bc, cbB) => {
+        let triTexB = texA;
+        if (cbA.weight > 0 && cbB.weight > 0) {
+          triTexB = cbA.weight >= cbB.weight ? cbA.tex : cbB.tex;
+        } else if (cbA.weight > 0) {
+          triTexB = cbA.tex;
+        } else if (cbB.weight > 0) {
+          triTexB = cbB.tex;
+        }
+        const blendA = cbA.tex === triTexB ? cbA.weight : 0;
+        const blendB = cbB.tex === triTexB ? cbB.weight : 0;
         mesh.tri(
-          [x + 0.5, hc, y + 0.5, (x + 0.5) * uScale, (y + 0.5) * uScale, cc[0], cc[1], cc[2], texA, edgeB.texB, 0, anim],
-          [ax, ah, az, ax * uScale, az * uScale, ac[0], ac[1], ac[2], texA, edgeB.texB, edgeB.blend, anim],
-          [bx, bh, bz, bx * uScale, bz * uScale, bc[0], bc[1], bc[2], texA, edgeB.texB, edgeB.blend, anim]
+          [x + 0.5, hc, y + 0.5, (x + 0.5) * uScale, (y + 0.5) * uScale, cc[0], cc[1], cc[2], texA, triTexB, 0, anim],
+          [ax, ah, az, ax * uScale, az * uScale, ac[0], ac[1], ac[2], texA, triTexB, blendA, anim],
+          [bx, bh, bz, bx * uScale, bz * uScale, bc[0], bc[1], bc[2], texA, triTexB, blendB, anim]
         );
       };
-      emitFanTri(x, h00, y, c00, x + 1, h10, y, c10, bN);
-      emitFanTri(x + 1, h10, y, c10, x + 1, h11, y + 1, c11, bE);
-      emitFanTri(x + 1, h11, y + 1, c11, x, h01, y + 1, c01, bS);
-      emitFanTri(x, h01, y + 1, c01, x, h00, y, c00, bW);
+      emitFanTri(x, h00, y, c00, cbNW, x + 1, h10, y, c10, cbNE);
+      emitFanTri(x + 1, h10, y, c10, cbNE, x + 1, h11, y + 1, c11, cbSE);
+      emitFanTri(x + 1, h11, y + 1, c11, cbSE, x, h01, y + 1, c01, cbSW);
+      emitFanTri(x, h01, y + 1, c01, cbSW, x, h00, y, c00, cbNW);
 
-      // Bridge railings / support posts on any outer bridge edge bordering liquid, cosmic void, or lower drop-off
+      // Bridge railings, beam aprons, pilings & continuous liquid plane underneath
       if (g === 'bridge_wood' || g === 'bridge_broken') {
+        const under = bridgeUnder[idx];
+        if (under && (under.type === 'water' || under.type === 'lava')) {
+          const uTex = under.type === 'lava' ? TEX.LAVA : TEX.WATER;
+          const uAnim = under.type === 'lava' ? 2 : 1;
+          const uc = [
+            (amb[0] + sunCol[0] * 0.45) * 0.88,
+            (amb[1] + sunCol[1] * 0.45) * 0.88,
+            (amb[2] + sunCol[2] * 0.45) * 0.88,
+          ];
+          mesh.quad(
+            [x,     under.y, y,     x * UV_TILE_SCALE,       y * UV_TILE_SCALE,       uc[0], uc[1], uc[2], uTex, uTex, 0, uAnim],
+            [x + 1, under.y, y,     (x + 1) * UV_TILE_SCALE, y * UV_TILE_SCALE,       uc[0], uc[1], uc[2], uTex, uTex, 0, uAnim],
+            [x + 1, under.y, y + 1, (x + 1) * UV_TILE_SCALE, (y + 1) * UV_TILE_SCALE, uc[0], uc[1], uc[2], uTex, uTex, 0, uAnim],
+            [x,     under.y, y + 1, x * UV_TILE_SCALE,       (y + 1) * UV_TILE_SCALE, uc[0], uc[1], uc[2], uTex, uTex, 0, uAnim]
+          );
+        }
         const isBridgeAt = (bx, by) => {
           if (bx < 0 || by < 0 || bx >= W || by >= H) return false;
           return isBridgeTile(ground[by * W + bx]);
@@ -849,31 +1007,37 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
           return LIQUID_TILES.has(ground[bIdx]) || isVoid[bIdx] === 1 || tileH[bIdx] < hc - 0.12;
         };
         const postH = g === 'bridge_wood' ? 0.44 : 0.24;
+        const beamBot = hc - 0.14;
+        const pilingBot = under ? under.y - 0.12 : hc - 0.55;
         if (isDropOff(x, y - 1) && !isBridgeAt(x, y - 1)) {
-          mesh.addBox(x + 0.06, hc, y + 0.04, x + 0.18, hc + postH, y + 0.16, TEX.TREE_BARK, sunDir, sunCol, amb);
-          mesh.addBox(x + 0.82, hc, y + 0.04, x + 0.94, hc + postH, y + 0.16, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.06, pilingBot, y + 0.04, x + 0.18, hc + postH, y + 0.16, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.82, pilingBot, y + 0.04, x + 0.94, hc + postH, y + 0.16, TEX.TREE_BARK, sunDir, sunCol, amb);
           if (g === 'bridge_wood') {
+            mesh.addBox(x, beamBot, y + 0.02, x + 1, hc, y + 0.14, TEX.TREE_BARK, sunDir, sunCol, amb);
             mesh.addBox(x, hc + postH - 0.1, y + 0.06, x + 1, hc + postH - 0.02, y + 0.14, TEX.BRIDGE_WOOD, sunDir, sunCol, amb);
           }
         }
         if (isDropOff(x, y + 1) && !isBridgeAt(x, y + 1)) {
-          mesh.addBox(x + 0.06, hc, y + 0.84, x + 0.18, hc + postH, y + 0.96, TEX.TREE_BARK, sunDir, sunCol, amb);
-          mesh.addBox(x + 0.82, hc, y + 0.84, x + 0.94, hc + postH, y + 0.96, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.06, pilingBot, y + 0.84, x + 0.18, hc + postH, y + 0.96, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.82, pilingBot, y + 0.84, x + 0.94, hc + postH, y + 0.96, TEX.TREE_BARK, sunDir, sunCol, amb);
           if (g === 'bridge_wood') {
+            mesh.addBox(x, beamBot, y + 0.86, x + 1, hc, y + 0.98, TEX.TREE_BARK, sunDir, sunCol, amb);
             mesh.addBox(x, hc + postH - 0.1, y + 0.86, x + 1, hc + postH - 0.02, y + 0.94, TEX.BRIDGE_WOOD, sunDir, sunCol, amb);
           }
         }
         if (isDropOff(x - 1, y) && !isBridgeAt(x - 1, y)) {
-          mesh.addBox(x + 0.04, hc, y + 0.06, x + 0.16, hc + postH, y + 0.18, TEX.TREE_BARK, sunDir, sunCol, amb);
-          mesh.addBox(x + 0.04, hc, y + 0.82, x + 0.16, hc + postH, y + 0.94, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.04, pilingBot, y + 0.06, x + 0.16, hc + postH, y + 0.18, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.04, pilingBot, y + 0.82, x + 0.16, hc + postH, y + 0.94, TEX.TREE_BARK, sunDir, sunCol, amb);
           if (g === 'bridge_wood') {
+            mesh.addBox(x + 0.02, beamBot, y, x + 0.14, hc, y + 1, TEX.TREE_BARK, sunDir, sunCol, amb);
             mesh.addBox(x + 0.06, hc + postH - 0.1, y, x + 0.14, hc + postH - 0.02, y + 1, TEX.BRIDGE_WOOD, sunDir, sunCol, amb);
           }
         }
         if (isDropOff(x + 1, y) && !isBridgeAt(x + 1, y)) {
-          mesh.addBox(x + 0.84, hc, y + 0.06, x + 0.96, hc + postH, y + 0.18, TEX.TREE_BARK, sunDir, sunCol, amb);
-          mesh.addBox(x + 0.84, hc, y + 0.82, x + 0.96, hc + postH, y + 0.94, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.84, pilingBot, y + 0.06, x + 0.96, hc + postH, y + 0.18, TEX.TREE_BARK, sunDir, sunCol, amb);
+          mesh.addBox(x + 0.84, pilingBot, y + 0.82, x + 0.96, hc + postH, y + 0.94, TEX.TREE_BARK, sunDir, sunCol, amb);
           if (g === 'bridge_wood') {
+            mesh.addBox(x + 0.86, beamBot, y, x + 0.98, hc, y + 1, TEX.TREE_BARK, sunDir, sunCol, amb);
             mesh.addBox(x + 0.86, hc + postH - 0.1, y, x + 0.94, hc + postH - 0.02, y + 1, TEX.BRIDGE_WOOD, sunDir, sunCol, amb);
           }
         }
@@ -927,28 +1091,31 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
           );
         };
 
+        const outerSkirtLow = theme.skirtY;
         // Compare against neighbor's base elevation only when there is a real step (not smooth undulation)
         if (y + 1 < H) {
           const nIdx = (y + 1) * W + x;
           if (tileH[idx] - tileH[nIdx] > 0.20) emitCliff(x, y + 1, h01, x + 1, y + 1, h11, tileH[nIdx], 0, 1);
         } else if (!isVoid[idx]) {
-          emitCliff(x, y + 1, h01, x + 1, y + 1, h11, -0.5, 0, 1);
+          emitCliff(x, y + 1, h01, x + 1, y + 1, h11, outerSkirtLow, 0, 1);
         }
         if (y - 1 >= 0) {
           const nIdx = (y - 1) * W + x;
           if (tileH[idx] - tileH[nIdx] > 0.20) emitCliff(x + 1, y, h10, x, y, h00, tileH[nIdx], 0, -1);
+        } else if (!isVoid[idx]) {
+          emitCliff(x + 1, y, h10, x, y, h00, outerSkirtLow, 0, -1);
         }
         if (x - 1 >= 0) {
           const nIdx = y * W + (x - 1);
           if (tileH[idx] - tileH[nIdx] > 0.20) emitCliff(x, y, h00, x, y + 1, h01, tileH[nIdx], -1, 0);
         } else if (!isVoid[idx]) {
-          emitCliff(x, y, h00, x, y + 1, h01, -0.5, -1, 0);
+          emitCliff(x, y, h00, x, y + 1, h01, outerSkirtLow, -1, 0);
         }
         if (x + 1 < W) {
           const nIdx = y * W + (x + 1);
           if (tileH[idx] - tileH[nIdx] > 0.20) emitCliff(x + 1, y + 1, h11, x + 1, y, h10, tileH[nIdx], 1, 0);
         } else if (!isVoid[idx]) {
-          emitCliff(x + 1, y + 1, h11, x + 1, y, h10, -0.5, 1, 0);
+          emitCliff(x + 1, y + 1, h11, x + 1, y, h10, outerSkirtLow, 1, 0);
         }
       }
 
@@ -994,11 +1161,14 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
           mesh.addBox(x + 0.2, hc - 0.02, y + 0.44, x + 0.8, hc + 1.24, y + 0.58, TEX.MOSSY_GATE, sunDir, sunCol, amb, {}, 1, [1, 1, 1], -1);
         }
       } else if (d === 'vault_shrine') {
-        // Stepped temple pedestal + rear runic obelisk (leaving front of pedestal clear for the perched Vault Dragon!)
-        mesh.addBox(x + 0.04, hc - 0.04, y + 0.04, x + 0.96, hc + 0.28, y + 0.96, TEX.STONE_FLOOR, sunDir, sunCol, amb);
-        mesh.addBox(x + 0.16, hc + 0.28, y + 0.04, x + 0.84, hc + 0.56, y + 0.42, TEX.SHRINE_STONE, sunDir, sunCol, amb, {}, 1, [1, 1, 1], -1);
-        mesh.addCylinder(cx, hc + 0.56, y + 0.22, 0.24, 0.12, 1.32, 4, TEX.SHRINE_STONE, sunDir, sunCol, amb, Math.PI * 0.25, [1, 1, 1], -1);
-        animProps.push({ type: 'shrine_crystal', x: cx, y: hc + 2.12, z: y + 0.22 });
+        // Stepped temple pedestal + twin flanking temple pillars + higher floating crystal (frames perched Vault Dragon!)
+        mesh.addBox(x + 0.02, hc - 0.04, y + 0.02, x + 0.98, hc + 0.28, y + 0.98, TEX.STONE_FLOOR, sunDir, sunCol, amb);
+        mesh.addBox(x + 0.06, hc + 0.28, y + 0.04, x + 0.94, hc + 0.42, y + 0.34, TEX.SHRINE_STONE, sunDir, sunCol, amb, {}, 1, [1, 1, 1], -1);
+        mesh.addBox(x + 0.06, hc + 0.42, y + 0.06, x + 0.24, hc + 1.88, y + 0.28, TEX.SHRINE_STONE, sunDir, sunCol, amb, {}, 1, [1, 1, 1], -1);
+        mesh.addBox(x + 0.76, hc + 0.42, y + 0.06, x + 0.94, hc + 1.88, y + 0.28, TEX.SHRINE_STONE, sunDir, sunCol, amb, {}, 1, [1, 1, 1], -1);
+        mesh.addBox(x + 0.04, hc + 1.88, y + 0.04, x + 0.26, hc + 2.02, y + 0.30, TEX.MARBLE_COLUMN, sunDir, sunCol, amb, {}, 1, [1.05, 1.02, 0.95], -1);
+        mesh.addBox(x + 0.74, hc + 1.88, y + 0.04, x + 0.96, hc + 2.02, y + 0.30, TEX.MARBLE_COLUMN, sunDir, sunCol, amb, {}, 1, [1.05, 1.02, 0.95], -1);
+        animProps.push({ type: 'shrine_crystal', x: cx, y: hc + 2.35, z: y + 0.22 });
       } else if (d === 'column') {
         mesh.addBox(x + 0.18, hc - 0.04, y + 0.18, x + 0.82, hc + 0.2, y + 0.82, TEX.MARBLE_COLUMN, sunDir, sunCol, amb, {}, 1, [1, 1, 1], -1);
         mesh.addCylinder(cx, hc + 0.2, cz, 0.23, 0.2, 1.35, 6, TEX.MARBLE_COLUMN, sunDir, sunCol, amb, 0, [1, 1, 1], -1);
@@ -1009,6 +1179,7 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
         mesh.addCylinder(cx, hc + 1.11, cz, 0.22, 0, 0.62, 6, TEX.CRYSTAL, sunDir, sunCol, amb, 0.2, [1.2, 1.2, 1.3], 3);
         // Side crystal shard
         mesh.addCylinder(cx + 0.24, hc - 0.04, cz + 0.14, 0.14, 0, 0.72, 5, TEX.CRYSTAL, sunDir, sunCol, amb, 0.8, [1.0, 1.1, 1.2], 3);
+        animProps.push({ type: 'arcane_glow', x: cx, y: hc, z: cz, scale: 1.55 });
       } else if (d === 'chest_closed' || d === 'chest_open') {
         const tint = d === 'chest_open' ? [0.78, 0.78, 0.78] : [1.08, 1.04, 0.96];
         mesh.addBox(x + 0.2, hc - 0.02, y + 0.26, x + 0.8, hc + 0.34, y + 0.74, TEX.CHEST_WOOD, sunDir, sunCol, amb, {}, 1.0, tint);
@@ -1021,7 +1192,7 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
       } else if (d === 'torch') {
         mesh.addCylinder(cx, hc - 0.02, cz, 0.07, 0.06, 0.82, 5, TEX.TREE_BARK, sunDir, sunCol, amb);
         mesh.addBox(cx - 0.1, hc + 0.78, cz - 0.1, cx + 0.1, hc + 0.9, cz + 0.1, TEX.STONE_WALL, sunDir, sunCol, amb);
-        animProps.push({ type: 'flame', x: cx, y: hc + 0.9, z: cz, scale: 0.15 });
+        animProps.push({ type: 'flame', x: cx, y: hc + 0.9, z: cz, groundY: hc, scale: 0.16 });
       } else if (d === 'campfire') {
         // Stone ring + crossed logs + animated flame
         for (let i = 0; i < 6; i++) {
@@ -1032,13 +1203,18 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
         }
         mesh.addBox(cx - 0.22, hc, cz - 0.07, cx + 0.22, hc + 0.12, cz + 0.07, TEX.TREE_BARK, sunDir, sunCol, amb);
         mesh.addBox(cx - 0.07, hc, cz - 0.22, cx + 0.07, hc + 0.12, cz + 0.22, TEX.TREE_BARK, sunDir, sunCol, amb);
-        animProps.push({ type: 'flame', x: cx, y: hc + 0.12, z: cz, scale: 0.28 });
+        animProps.push({ type: 'flame', x: cx, y: hc + 0.12, z: cz, groundY: hc, scale: 0.30 });
       } else if (d === 'portal') {
-        // Carved twin portal pillars + arch + animated swirling vortex
-        mesh.addBox(x + 0.06, hc - 0.04, y + 0.38, x + 0.24, hc + 1.38, y + 0.62, TEX.MARBLE_COLUMN, sunDir, sunCol, amb);
-        mesh.addBox(x + 0.76, hc - 0.04, y + 0.38, x + 0.94, hc + 1.38, y + 0.62, TEX.MARBLE_COLUMN, sunDir, sunCol, amb);
-        mesh.addBox(x + 0.04, hc + 1.28, y + 0.34, x + 0.96, hc + 1.5, y + 0.66, TEX.MARBLE_COLUMN, sunDir, sunCol, amb);
-        animProps.push({ type: 'portal', x: cx, y: hc + 0.68, z: cz });
+        // Stepped plinth bases + carved marble pillars + keystone arch crown + twin glowing crystal finials
+        mesh.addBox(x + 0.02, hc - 0.04, y + 0.32, x + 0.28, hc + 0.16, y + 0.68, TEX.STONE_FLOOR, sunDir, sunCol, amb);
+        mesh.addBox(x + 0.72, hc - 0.04, y + 0.32, x + 0.98, hc + 0.16, y + 0.68, TEX.STONE_FLOOR, sunDir, sunCol, amb);
+        mesh.addBox(x + 0.06, hc + 0.16, y + 0.38, x + 0.24, hc + 1.36, y + 0.62, TEX.MARBLE_COLUMN, sunDir, sunCol, amb);
+        mesh.addBox(x + 0.76, hc + 0.16, y + 0.38, x + 0.94, hc + 1.36, y + 0.62, TEX.MARBLE_COLUMN, sunDir, sunCol, amb);
+        mesh.addBox(x + 0.03, hc + 1.28, y + 0.33, x + 0.97, hc + 1.48, y + 0.67, TEX.MARBLE_COLUMN, sunDir, sunCol, amb);
+        mesh.addBox(x + 0.36, hc + 1.44, y + 0.30, x + 0.64, hc + 1.66, y + 0.70, TEX.SHRINE_STONE, sunDir, sunCol, amb, {}, 1.0, [1.0, 1.05, 1.18]);
+        mesh.addCylinder(x + 0.15, hc + 1.48, cz, 0.10, 0, 0.26, 4, TEX.CRYSTAL, sunDir, sunCol, amb, 0.4, [1.15, 1.2, 1.35], 3);
+        mesh.addCylinder(x + 0.85, hc + 1.48, cz, 0.10, 0, 0.26, 4, TEX.CRYSTAL, sunDir, sunCol, amb, 0.4, [1.15, 1.2, 1.35], 3);
+        animProps.push({ type: 'portal', x: cx, y: hc + 0.72, z: cz, groundY: hc });
       } else if (d === 'bush') {
         mesh.addCrown(cx, hc + 0.26, cz, 0.38, 0.28, 0.36, TEX.BUSH_LEAF, sunDir, sunCol, amb);
       } else if (d === 'statue') {
@@ -1046,14 +1222,65 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
         mesh.addBox(x + 0.28, hc + 0.32, y + 0.28, x + 0.72, hc + 1.05, y + 0.72, TEX.MARBLE_COLUMN, sunDir, sunCol, amb);
         mesh.addCrown(cx, hc + 1.22, cz, 0.2, 0.22, 0.2, TEX.MARBLE_COLUMN, sunDir, sunCol, amb);
       } else if (d === 'anvil') {
-        mesh.addBox(x + 0.26, hc - 0.02, y + 0.3, x + 0.74, hc + 0.22, y + 0.7, TEX.OBSIDIAN_FLOOR, sunDir, sunCol, amb);
-        mesh.addBox(x + 0.16, hc + 0.22, y + 0.28, x + 0.86, hc + 0.44, y + 0.72, TEX.STONE_WALL, sunDir, sunCol, amb, {}, 1.0, [0.75, 0.8, 0.88]);
+        // Recognizable blacksmith anvil silhouette: stepped timber/iron base, tapered waist, broad face, tapered horn
+        mesh.addBox(x + 0.20, hc - 0.02, y + 0.24, x + 0.80, hc + 0.18, y + 0.76, TEX.TREE_BARK, sunDir, sunCol, amb, {}, 1.0, [0.82, 0.76, 0.72]);
+        mesh.addBox(x + 0.28, hc + 0.18, y + 0.30, x + 0.72, hc + 0.28, y + 0.70, TEX.OBSIDIAN_FLOOR, sunDir, sunCol, amb, {}, 1.0, [0.9, 0.95, 1.05]);
+        mesh.addBox(x + 0.36, hc + 0.28, y + 0.35, x + 0.64, hc + 0.44, y + 0.65, TEX.OBSIDIAN_FLOOR, sunDir, sunCol, amb, {}, 1.0, [0.85, 0.9, 1.0]);
+        mesh.addBox(x + 0.22, hc + 0.44, y + 0.28, x + 0.72, hc + 0.60, y + 0.72, TEX.STONE_WALL, sunDir, sunCol, amb, {}, 1.0, [0.68, 0.74, 0.84]);
+        // Tapered anvil horn & heel
+        mesh.addBox(x + 0.72, hc + 0.48, y + 0.36, x + 0.88, hc + 0.58, y + 0.64, TEX.STONE_WALL, sunDir, sunCol, amb, {}, 1.0, [0.72, 0.78, 0.88]);
+        mesh.addBox(x + 0.88, hc + 0.51, y + 0.42, x + 0.98, hc + 0.56, y + 0.58, TEX.STONE_WALL, sunDir, sunCol, amb, {}, 1.0, [0.76, 0.82, 0.92]);
       } else if (d === 'coral') {
         mesh.addCylinder(cx - 0.12, hc - 0.02, cz, 0.14, 0.06, 0.62, 5, TEX.CORAL, sunDir, sunCol, amb);
         mesh.addCylinder(cx + 0.14, hc - 0.02, cz + 0.08, 0.12, 0.05, 0.48, 5, TEX.CORAL, sunDir, sunCol, amb);
       } else if (d === 'gear_prop') {
         mesh.addCylinder(cx, hc - 0.02, cz, 0.38, 0.38, 0.24, 8, TEX.GEAR_METAL, sunDir, sunCol, amb);
       }
+    }
+  }
+
+  // 3. Outer World Skirt extending 12 units beyond all 4 map borders with gentle horizon drop
+  // so edges never slice into empty sky while distant N64 mountain peaks stay cleanly visible
+  const SKIRT_PAD = 12;
+  const SKIRT_STEP = 4;
+  const skirtTex = theme.skirtTex ?? TEX.WATER;
+  const skirtAnim = theme.skirtAnim ?? 0;
+  const skirtY = theme.skirtY ?? 0.0;
+  const skirtTint = theme.skirtTint ?? [0.9, 0.9, 0.95];
+  const emitSkirtPatch = (x0, z0, x1, z1) => {
+    const dist = (px, pz) => {
+      const dx = px < 0 ? -px : px > W ? px - W : 0;
+      const dz = pz < 0 ? -pz : pz > H ? pz - H : 0;
+      return Math.hypot(dx, dz);
+    };
+    const tone = (px, pz) => {
+      const d = Math.min(1, dist(px, pz) / SKIRT_PAD);
+      const k = 1.0 - d * 0.22;
+      const yDrop = d * -0.40;
+      return {
+        y: skirtY + yDrop,
+        r: (amb[0] + sunCol[0] * 0.45) * skirtTint[0] * k,
+        g: (amb[1] + sunCol[1] * 0.45) * skirtTint[1] * k,
+        b: (amb[2] + sunCol[2] * 0.45) * skirtTint[2] * k,
+      };
+    };
+    const p00 = tone(x0, z0);
+    const p10 = tone(x1, z0);
+    const p11 = tone(x1, z1);
+    const p01 = tone(x0, z1);
+    mesh.quad(
+      [x0, p00.y, z0, x0 * UV_TILE_SCALE, z0 * UV_TILE_SCALE, p00.r, p00.g, p00.b, skirtTex, skirtTex, 0, skirtAnim],
+      [x1, p10.y, z0, x1 * UV_TILE_SCALE, z0 * UV_TILE_SCALE, p10.r, p10.g, p10.b, skirtTex, skirtTex, 0, skirtAnim],
+      [x1, p11.y, z1, x1 * UV_TILE_SCALE, z1 * UV_TILE_SCALE, p11.r, p11.g, p11.b, skirtTex, skirtTex, 0, skirtAnim],
+      [x0, p01.y, z1, x0 * UV_TILE_SCALE, z1 * UV_TILE_SCALE, p01.r, p01.g, p01.b, skirtTex, skirtTex, 0, skirtAnim]
+    );
+  };
+  for (let sz = -SKIRT_PAD; sz < H + SKIRT_PAD; sz += SKIRT_STEP) {
+    const nz = Math.min(H + SKIRT_PAD, sz + SKIRT_STEP);
+    for (let sx = -SKIRT_PAD; sx < W + SKIRT_PAD; sx += SKIRT_STEP) {
+      const nx = Math.min(W + SKIRT_PAD, sx + SKIRT_STEP);
+      if (sx >= 0 && nx <= W && sz >= 0 && nz <= H) continue;
+      emitSkirtPatch(sx, sz, nx, nz);
     }
   }
 
@@ -1069,40 +1296,72 @@ function buildWorldGeometry(map, dynamicOverrides, openedChests, theme) {
 
 // ---- N64 Sky, Drifting Clouds & Layered Low-Poly Mountain Backdrop ----
 function drawN64SkyBackdrop(ctx, W, H, theme, heroX, time) {
-  const horizonY = Math.round(H * 0.44);
+  const horizonY = Math.round(H * 0.21);
 
   // Sky gradient
-  const sky = ctx.createLinearGradient(0, 0, 0, horizonY + 30);
+  const sky = ctx.createLinearGradient(0, 0, 0, horizonY + 34);
   sky.addColorStop(0, theme.skyTop);
-  sky.addColorStop(0.58, theme.skyMid);
+  sky.addColorStop(0.56, theme.skyMid);
   sky.addColorStop(1, theme.skyHorizon);
   ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, horizonY + 30);
+  ctx.fillRect(0, 0, W, horizonY + 34);
+
+  // Soft horizon atmospheric glow band
+  if (theme.horizonGlow) {
+    const hGlow = ctx.createLinearGradient(0, horizonY - 40, 0, horizonY + 26);
+    hGlow.addColorStop(0, 'rgba(255, 255, 255, 0)');
+    hGlow.addColorStop(0.65, theme.horizonGlow);
+    hGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = hGlow;
+    ctx.fillRect(0, horizonY - 40, W, 66);
+  }
 
   // Lower fog fill behind terrain edges
   const fc = theme.fogColor;
   ctx.fillStyle = `rgb(${Math.round(fc[0] * 255)}, ${Math.round(fc[1] * 255)}, ${Math.round(fc[2] * 255)})`;
   ctx.fillRect(0, horizonY + 28, W, H - horizonY - 28);
 
-  // Twinkling cosmic stars for Observatory & Sanctum
+  // Twinkling cosmic stars for Observatory, Atelier & Sanctum (uncorrelated deterministic hashes)
   if (theme.stars) {
-    for (let i = 0; i < 55; i++) {
-      const sx = ((i * 197.3 - heroX * 4.5) % W + W) % W;
-      const sy = ((i * 89.7) % (horizonY * 0.85));
+    const fract = (v) => v - Math.floor(v);
+    for (let i = 0; i < 65; i++) {
+      const hx = fract(Math.sin(i * 127.1 + 311.7) * 43758.5453123);
+      const hy = fract(Math.sin(i * 269.5 + 183.3) * 43758.5453123);
+      const sx = ((hx * W - heroX * 4.5) % W + W) % W;
+      const sy = hy * (horizonY * 0.88);
       const twinkle = 0.4 + 0.6 * Math.abs(Math.sin(time * 2.2 + i * 1.7));
       ctx.fillStyle = `rgba(254, 249, 195, ${twinkle.toFixed(2)})`;
-      const sz = i % 5 === 0 ? 3 : 2;
+      const sz = i % 6 === 0 ? 3 : 2;
       ctx.fillRect(Math.round(sx), Math.round(sy), sz, sz);
     }
+  }
+
+  // Sun or Moon celestial disc
+  if (theme.celestial) {
+    const cx = Math.round(W * 0.78 - ((heroX * 1.8) % (W * 0.25)));
+    const cy = Math.round(horizonY * 0.42);
+    const rad = theme.celestial === 'sun' ? 22 : 18;
+    const halo = ctx.createRadialGradient(cx, cy, rad * 0.3, cx, cy, rad * 2.8);
+    halo.addColorStop(0, theme.celestialGlow || 'rgba(255, 255, 255, 0.25)');
+    halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad * 2.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = theme.celestialColor || '#fffbeb';
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.fill();
   }
 
   // Chunky low-poly N64 clouds drifting gently
   const cloudDrift = time * 6 - heroX * 8;
   for (let i = 0; i < 7; i++) {
     const cx = (((i * 230 + cloudDrift) % (W + 260)) + (W + 260)) % (W + 260) - 130;
-    const cy = 28 + (i % 3) * 38 + Math.sin(i * 2.1) * 10;
+    const cy = 18 + (i % 3) * 24 + Math.sin(i * 2.1) * 6;
     const cw = 72 + (i % 3) * 28;
-    const ch = 20 + (i % 2) * 8;
+    const ch = 16 + (i % 2) * 7;
 
     // Cloud underside shade
     ctx.fillStyle = theme.cloudShade;
@@ -1125,25 +1384,49 @@ function drawN64SkyBackdrop(ctx, W, H, theme, heroX, time) {
     ctx.fill();
   }
 
-  // Far mountain range (parallax with heroX)
-  const drawRange = (color, baseH, amp, freq, parallax, seed) => {
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(0, horizonY + 32);
-    const steps = 16;
-    for (let i = 0; i <= steps; i++) {
-      const mx = (W / steps) * i;
+  // Dual-tone faceted low-poly N64 mountain ranges (sunlit left face + shaded right face)
+  const drawFacetedRange = (litCol, shadeCol, baseH, amp, freq, parallax, seed, peaksCount) => {
+    const stepW = W / peaksCount;
+    const baseY = horizonY + 26;
+    const pts = [];
+    for (let i = 0; i <= peaksCount; i++) {
+      const mx = stepW * i;
       const sample = i + heroX * parallax;
-      const peak = baseH + Math.abs(Math.sin(sample * freq + seed)) * amp + Math.cos(sample * (freq * 1.9) + seed) * (amp * 0.32);
-      ctx.lineTo(mx, horizonY + 12 - peak);
+      const peakH = baseH + Math.abs(Math.sin(sample * freq + seed)) * amp + Math.cos(sample * (freq * 1.7) + seed) * (amp * 0.28);
+      const valleyH = baseH * 0.45 + Math.abs(Math.cos(sample * freq + seed * 1.3)) * (amp * 0.22);
+      pts.push({
+        vx: mx,
+        vy: horizonY + 12 - valleyH,
+        px: mx + stepW * 0.48,
+        py: horizonY + 10 - peakH,
+      });
     }
-    ctx.lineTo(W, horizonY + 32);
-    ctx.closePath();
-    ctx.fill();
+    for (let i = 0; i < peaksCount; i++) {
+      const cur = pts[i];
+      const nxt = pts[i + 1];
+      // Sunlit left slope
+      ctx.fillStyle = litCol;
+      ctx.beginPath();
+      ctx.moveTo(cur.vx, baseY);
+      ctx.lineTo(cur.vx, cur.vy);
+      ctx.lineTo(cur.px, cur.py);
+      ctx.lineTo(cur.px, baseY);
+      ctx.closePath();
+      ctx.fill();
+      // Shaded right slope
+      ctx.fillStyle = shadeCol;
+      ctx.beginPath();
+      ctx.moveTo(cur.px, baseY);
+      ctx.lineTo(cur.px, cur.py);
+      ctx.lineTo(nxt.vx, nxt.vy);
+      ctx.lineTo(nxt.vx, baseY);
+      ctx.closePath();
+      ctx.fill();
+    }
   };
 
-  drawRange(theme.mountainFar, 26, 48, 0.62, 0.08, 1.2);
-  drawRange(theme.mountainNear, 12, 34, 0.85, 0.16, 3.7);
+  drawFacetedRange(theme.mountainFar, theme.mountainFarShade || theme.mountainFar, 34, 58, 0.72, 0.08, 1.2, 11);
+  drawFacetedRange(theme.mountainNear, theme.mountainNearShade || theme.mountainNear, 18, 42, 0.95, 0.16, 3.7, 9);
 }
 
 // ---- WebGL N64 Renderer Singleton ----
@@ -1195,12 +1478,14 @@ class WebGLN64Renderer {
     this.initPrograms();
     if (!this.available) return;
     this.initAtlasTexture();
-    this.shadowTex = this.createShadowTexture();
+    this.shadowTex = this.createRadialTex('rgba(10, 14, 24, 0.55)', 'rgba(10, 14, 24, 0.28)', 'rgba(10, 14, 24, 0.0)');
+    this.fireGlowTex = this.createRadialTex('rgba(255, 196, 78, 0.42)', 'rgba(249, 115, 22, 0.18)', 'rgba(249, 115, 22, 0.0)');
+    this.arcaneGlowTex = this.createRadialTex('rgba(125, 211, 252, 0.36)', 'rgba(139, 92, 246, 0.15)', 'rgba(139, 92, 246, 0.0)');
     this.staticBuf = gl.createBuffer();
     this.dynamicBuf = gl.createBuffer();
     this.billboardBuf = gl.createBuffer();
     this.charBuf = gl.createBuffer();
-    if (!this.atlasTex || !this.shadowTex || !this.staticBuf || !this.dynamicBuf || !this.billboardBuf || !this.charBuf) {
+    if (!this.atlasTex || !this.shadowTex || !this.fireGlowTex || !this.arcaneGlowTex || !this.staticBuf || !this.dynamicBuf || !this.billboardBuf || !this.charBuf) {
       this.available = false;
     }
   }
@@ -1310,18 +1595,19 @@ class WebGLN64Renderer {
     this.atlasTex = tex;
   }
 
-  createShadowTexture() {
+  createRadialTex(innerColor, midColor, outerColor) {
     const gl = this.gl;
     const c = document.createElement('canvas');
-    c.width = 32;
-    c.height = 32;
+    c.width = 64;
+    c.height = 64;
     const sctx = c.getContext('2d');
-    const grad = sctx.createRadialGradient(16, 16, 2, 16, 16, 15);
-    grad.addColorStop(0, 'rgba(10, 14, 24, 0.55)');
-    grad.addColorStop(0.65, 'rgba(10, 14, 24, 0.28)');
-    grad.addColorStop(1, 'rgba(10, 14, 24, 0.0)');
+    const grad = sctx.createRadialGradient(32, 32, 2, 32, 32, 27);
+    grad.addColorStop(0, innerColor);
+    grad.addColorStop(0.45, midColor);
+    grad.addColorStop(0.78, outerColor);
+    grad.addColorStop(1, outerColor);
     sctx.fillStyle = grad;
-    sctx.fillRect(0, 0, 32, 32);
+    sctx.fillRect(0, 0, 64, 64);
 
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -1383,7 +1669,7 @@ class WebGLN64Renderer {
     const hw = width * 0.5;
     const v = this.quadVerts;
     if (flatGround) {
-      const y = baseY + 0.03;
+      const y = baseY + 0.04;
       v[0]  = cx - hw; v[1]  = y; v[2]  = cz - hw; v[3]  = 0; v[4]  = 0;
       v[5]  = cx + hw; v[6]  = y; v[7]  = cz - hw; v[8]  = 1; v[9]  = 0;
       v[10] = cx + hw; v[11] = y; v[12] = cz + hw; v[13] = 1; v[14] = 1;
@@ -1502,39 +1788,62 @@ class WebGLN64Renderer {
     this.bindWorldAttributes(this.staticBuf);
     gl.drawArrays(gl.TRIANGLES, 0, world.vertexCount);
 
-    // Build & draw animated 3D props (flames, portals, floating shrine crystals)
-    if (world.animProps.length > 0) {
-      const dyn = new MeshBuilder();
-      for (const p of world.animProps) {
-        if (Math.abs(p.x - this.cam.x) > 18 || Math.abs(p.z - this.cam.z) > 26) continue;
-        if (p.type === 'flame') {
-          const flicker = 0.85 + 0.25 * Math.sin(time * 13 + p.x * 3.1 + p.z * 2.7);
-          const s = p.scale * flicker;
-          dyn.addCylinder(p.x, p.y, p.z, s, 0, s * 2.4, 4, TEX.FLAME, theme.sunDir, [1.2, 1.1, 0.9], [0.85, 0.75, 0.5], time * 3.2, [1.1, 1.1, 1.0], 3);
-        } else if (p.type === 'shrine_crystal') {
-          const bob = Math.sin(time * 3.2 + p.x) * 0.14;
-          const rot = time * 1.6;
-          dyn.addCylinder(p.x, p.y + bob, p.z, 0.2, 0, 0.36, 4, TEX.CRYSTAL, theme.sunDir, [1.2, 1.2, 1.3], [0.7, 0.7, 0.9], rot, [1.2, 1.2, 1.3], 3);
-          dyn.addCylinder(p.x, p.y + bob - 0.28, p.z, 0.01, 0.2, 0.28, 4, TEX.CRYSTAL, theme.sunDir, [1.2, 1.2, 1.3], [0.6, 0.6, 0.8], rot, [1.1, 1.1, 1.2], 3, false);
-        } else if (p.type === 'portal') {
-          const pulse = 0.95 + 0.06 * Math.sin(time * 4.5);
-          const hw = 0.34 * pulse;
-          const hh = 0.56 * pulse;
-          dyn.quad(
-            [p.x - hw, p.y + hh, p.z, 0, 0, 1.1, 1.2, 1.3, TEX.PORTAL_VORTEX, TEX.PORTAL_VORTEX, 0, 3],
-            [p.x + hw, p.y + hh, p.z, 1, 0, 1.1, 1.2, 1.3, TEX.PORTAL_VORTEX, TEX.PORTAL_VORTEX, 0, 3],
-            [p.x + hw, p.y - hh, p.z, 1, 1, 1.0, 1.1, 1.3, TEX.PORTAL_VORTEX, TEX.PORTAL_VORTEX, 0, 3],
-            [p.x - hw, p.y - hh, p.z, 0, 1, 1.0, 1.1, 1.3, TEX.PORTAL_VORTEX, TEX.PORTAL_VORTEX, 0, 3]
-          );
-        }
+    // Build & draw animated 3D props (dual-cone flames, portals, floating shrine crystals & unsolved trial beacons)
+    const groundGlows = [];
+    const dyn = new MeshBuilder();
+    for (const p of world.animProps) {
+      if (Math.abs(p.x - this.cam.x) > 18 || Math.abs(p.z - this.cam.z) > 26) continue;
+      if (p.type === 'flame') {
+        const flicker = 0.88 + 0.22 * Math.sin(time * 13 + p.x * 3.1 + p.z * 2.7);
+        const s = p.scale * flicker;
+        // Dual nested counter-rotating flame cones (warm orange outer + bright yellow core)
+        dyn.addCylinder(p.x, p.y, p.z, s, 0, s * 2.4, 4, TEX.FLAME, theme.sunDir, [1.2, 0.9, 0.55], [0.9, 0.65, 0.35], time * 3.2, [1.15, 0.85, 0.55], 3);
+        dyn.addCylinder(p.x, p.y + 0.02, p.z, s * 0.58, 0, s * 1.9, 4, TEX.FLAME, theme.sunDir, [1.3, 1.25, 0.9], [1.1, 1.0, 0.7], -time * 4.8, [1.35, 1.30, 0.80], 3);
+        groundGlows.push({ tex: this.fireGlowTex, x: p.x, y: p.groundY ?? p.y, z: p.z, size: s > 0.22 ? 2.4 * flicker : 1.55 * flicker });
+      } else if (p.type === 'shrine_crystal') {
+        const bob = Math.sin(time * 3.2 + p.x) * 0.14;
+        const rot = time * 1.6;
+        dyn.addCylinder(p.x, p.y + bob, p.z, 0.2, 0, 0.36, 4, TEX.CRYSTAL, theme.sunDir, [1.2, 1.2, 1.3], [0.7, 0.7, 0.9], rot, [1.2, 1.2, 1.3], 3);
+        dyn.addCylinder(p.x, p.y + bob - 0.28, p.z, 0.01, 0.2, 0.28, 4, TEX.CRYSTAL, theme.sunDir, [1.2, 1.2, 1.3], [0.6, 0.6, 0.8], rot, [1.1, 1.1, 1.2], 3, false);
+      } else if (p.type === 'portal') {
+        const pulse = 0.95 + 0.06 * Math.sin(time * 4.5);
+        const hw = 0.34 * pulse;
+        const hh = 0.54 * pulse;
+        dyn.quad(
+          [p.x - hw, p.y + hh, p.z, 0, 0, 1.1, 1.2, 1.3, TEX.PORTAL_VORTEX, TEX.PORTAL_VORTEX, 0, 3],
+          [p.x + hw, p.y + hh, p.z, 1, 0, 1.1, 1.2, 1.3, TEX.PORTAL_VORTEX, TEX.PORTAL_VORTEX, 0, 3],
+          [p.x + hw, p.y - hh, p.z, 1, 1, 1.0, 1.1, 1.3, TEX.PORTAL_VORTEX, TEX.PORTAL_VORTEX, 0, 3],
+          [p.x - hw, p.y - hh, p.z, 0, 1, 1.0, 1.1, 1.3, TEX.PORTAL_VORTEX, TEX.PORTAL_VORTEX, 0, 3]
+        );
+        groundGlows.push({ tex: this.arcaneGlowTex, x: p.x, y: p.groundY ?? p.y, z: p.z, size: 1.95 * pulse });
+      } else if (p.type === 'arcane_glow') {
+        groundGlows.push({ tex: this.arcaneGlowTex, x: p.x, y: p.y, z: p.z, size: p.scale || 1.5 });
       }
-      if (dyn.data.length > 0) {
-        const arr = dyn.toFloat32Array();
-        gl.bindBuffer(gl.ARRAY_BUFFER, this.dynamicBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STREAM_DRAW);
-        this.bindWorldAttributes(this.dynamicBuf);
-        gl.drawArrays(gl.TRIANGLES, 0, dyn.data.length / STRIDE_FLOATS);
-      }
+    }
+
+    // Subtle spinning low-poly golden/amethyst N64 diamond beacons above unsolved trial tiles
+    for (const ent of map.entities || []) {
+      if (ent.type !== 'trial' && ent.type !== 'bonus_trial') continue;
+      if (ent.refId && completed.has(ent.refId)) continue;
+      if (Math.abs(ent.x - hero.x) > 16 || Math.abs(ent.y - hero.y) > 20) continue;
+      const ex = ent.x + 0.5;
+      const ez = ent.y + 0.5;
+      const ey = this.sampleGroundHeight(world, ex, ez);
+      const bob = Math.sin(time * 3.8 + ex) * 0.08;
+      const rot = time * 2.2 + ez;
+      const isBonus = ent.type === 'bonus_trial';
+      const tex = isBonus ? TEX.CRYSTAL : TEX.GEAR_METAL;
+      const col = isBonus ? [1.1, 0.72, 1.35] : [1.3, 1.08, 0.35];
+      dyn.addCylinder(ex, ey + 1.04 + bob, ez, 0.14, 0, 0.22, 4, tex, theme.sunDir, col, [0.9, 0.8, 0.5], rot, col, 3);
+      dyn.addCylinder(ex, ey + 0.86 + bob, ez, 0.01, 0.14, 0.18, 4, tex, theme.sunDir, col, [0.8, 0.7, 0.4], rot, col, 3, false);
+    }
+
+    if (dyn.data.length > 0) {
+      const arr = dyn.toFloat32Array();
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.dynamicBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STREAM_DRAW);
+      this.bindWorldAttributes(this.dynamicBuf);
+      gl.drawArrays(gl.TRIANGLES, 0, dyn.data.length / STRIDE_FLOATS);
     }
 
     // Disable worldProg attribs before switching shaders
@@ -1544,7 +1853,7 @@ class WebGLN64Renderer {
     gl.disableVertexAttribArray(this.wLoc.aTexInfo);
     gl.disableVertexAttribArray(this.wLoc.aAnim);
 
-    // 3. Ground Contact Shadows + True Low-Poly Gouraud-Shaded 3D Characters (Hero, Pip, NPCs, Dragons)
+    // 3. Ground Firelight/Arcane Glows, Contact Shadows + True Low-Poly Gouraud-Shaded 3D Characters
     gl.useProgram(this.billboardProg);
     gl.uniformMatrix4fv(this.bLoc.uVP, false, vp);
     gl.uniform3fv(this.bLoc.uFogColor, theme.fogColor);
@@ -1555,6 +1864,10 @@ class WebGLN64Renderer {
     // Preserve destination alpha=1.0 over opaque terrain so bright sky never bleeds through shadows!
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthMask(false);
+
+    for (const g of groundGlows) {
+      this.drawBillboardQuad(g.tex, g.x, g.y, g.z, g.size, g.size, true);
+    }
 
     const floatingMarkers = [];
     this.hitTargets = [];
@@ -1590,15 +1903,18 @@ class WebGLN64Renderer {
         this.drawBillboardQuad(this.shadowTex, ex, ey, ez, 0.78, 0.78, true);
         buildNpc3D(charMesh, ent.spriteKey, ex, ey, ez, safeTime);
       } else if (ent.type === 'vault') {
-        // Perch Vault Dragon cleanly atop the stepped pedestal in front of the rear obelisk
-        this.drawBillboardQuad(this.shadowTex, ex, ey + 0.28, ez + 0.14, 1.15, 1.15, true);
-        buildNpc3D(charMesh, ent.spriteKey, ex, ey + 0.28, ez + 0.14, safeTime);
+        // Perch Vault Dragon cleanly centered atop the stepped pedestal framed by twin pillars at a heroic 3/4 angle
+        this.drawBillboardQuad(this.shadowTex, ex, ey + 0.28, ez + 0.22, 1.15, 1.15, true);
+        buildNpc3D(charMesh, ent.spriteKey, ex, ey + 0.28, ez + 0.22, safeTime, 0.24);
       }
 
       if (ent.type === 'trial' && !isSolved) {
         floatingMarkers.push({ kind: 'trial', x: ex, y: ey + 1.55, z: ez });
       } else if (ent.type === 'bonus_trial' && !isSolved) {
         floatingMarkers.push({ kind: 'bonus', x: ex, y: ey + 1.5, z: ez });
+      } else if (ent.type === 'skill_rune' && !isSolved) {
+        const open = !ent.requiredTrialId || completed.has(ent.requiredTrialId);
+        floatingMarkers.push({ kind: open ? 'rune' : 'rune_locked', x: ex, y: ey + 1.5, z: ez });
       } else if (ent.type === 'chest' && !isOpened) {
         floatingMarkers.push({ kind: 'chest', x: ex, y: ey + 0.95, z: ez });
       } else if (ent.type === 'easter_egg') {
@@ -1680,6 +1996,17 @@ class WebGLN64Renderer {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('★', p.sx, p.sy + 1);
+      } else if (m.kind === 'rune' || m.kind === 'rune_locked') {
+        const open = m.kind === 'rune';
+        ctx.fillStyle = open ? '#14b8a6' : 'rgba(100, 116, 139, 0.6)';
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, r * (open ? 0.9 : 0.75), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = `bold ${Math.max(9, Math.round(r * (open ? 1.1 : 0.9)))}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(open ? '✦' : '🔒', p.sx, p.sy + 1);
       } else if (m.kind === 'chest') {
         ctx.font = `${Math.max(12, Math.round(r * 1.25))}px sans-serif`;
         ctx.textAlign = 'center';
@@ -1696,16 +2023,6 @@ class WebGLN64Renderer {
     }
     ctx.textBaseline = 'alphabetic';
 
-    // 64-Bit N64 Era HUD stamp
-    ctx.save();
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.74)';
-    ctx.fillRect(12, H - 34, 214, 22);
-    ctx.fillStyle = '#facc15';
-    ctx.font = 'bold 11px monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText('64-BIT N64 TEXTURED 3D', 20, H - 19);
-    ctx.restore();
-
     return true;
   }
 }
@@ -1718,6 +2035,20 @@ export function pickN64Entity(cx, cy) {
 }
 
 export function renderN64WebGL(engine, ctx, dynamicOverrides, completed, openedChests) {
+  if (typeof document !== 'undefined') {
+    document.body?.classList.add('era-64bit');
+    document.getElementById('app')?.classList.add('era-64bit');
+    if (engine && !engine._n64EraSyncPatched && typeof engine.syncEraBodyClass === 'function') {
+      engine._n64EraSyncPatched = true;
+      const origSync = engine.syncEraBodyClass.bind(engine);
+      engine.syncEraBodyClass = () => {
+        origSync();
+        const is64 = engine.eraKey === '64bit';
+        document.body?.classList.toggle('era-64bit', is64);
+        document.getElementById('app')?.classList.toggle('era-64bit', is64);
+      };
+    }
+  }
   try {
     if (!singleton) {
       singleton = new WebGLN64Renderer();

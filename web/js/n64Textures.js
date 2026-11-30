@@ -191,24 +191,29 @@ export function getN64TextureAtlas() {
   // 1: GRASS_FLOWER
   paintCell(data, TEX.GRASS_FLOWER, (u, v) => {
     let c = grassPixel(u, v, 23);
-    const fx = u * 4;
-    const fy = v * 4;
+    const fx = u * 3;
+    const fy = v * 3;
     const cx = Math.floor(fx);
     const cy = Math.floor(fy);
     const lx = fx - cx - 0.5;
     const ly = fy - cy - 0.5;
-    const jx = (hash2(cx, cy, 401) - 0.5) * 0.42;
-    const jy = (hash2(cx, cy, 402) - 0.5) * 0.42;
+    const jx = (hash2(cx, cy, 401) - 0.5) * 0.34;
+    const jy = (hash2(cx, cy, 402) - 0.5) * 0.34;
     const d = Math.hypot(lx - jx, ly - jy);
-    if (hash2(cx, cy, 403) > 0.35 && d < 0.16) {
-      const palette = [
-        [254, 240, 138],
-        [255, 255, 255],
-        [249, 168, 212],
-        [253, 186, 116],
-      ];
-      const pick = palette[Math.floor(hash2(cx, cy, 404) * palette.length)];
-      c = d < 0.06 ? [250, 204, 21] : mixRgb(c, pick, 1 - d / 0.16);
+    if (hash2(cx, cy, 403) > 0.34) {
+      // Dark-green leaf cushion under blossom so bilinear filtering keeps flowers crisp
+      if (d < 0.24 && d >= 0.14) {
+        c = mixRgb(c, [24, 78, 28], (1 - (d - 0.14) / 0.10) * 0.85);
+      } else if (d < 0.16) {
+        const palette = [
+          [254, 240, 120],
+          [255, 255, 255],
+          [244, 130, 196],
+          [251, 168, 88],
+        ];
+        const pick = palette[Math.floor(hash2(cx, cy, 404) * palette.length)];
+        c = d < 0.06 ? [250, 196, 20] : mixRgb([28, 86, 32], pick, Math.min(1, (1 - d / 0.16) * 1.45));
+      }
     }
     return c;
   });
@@ -393,35 +398,63 @@ export function getN64TextureAtlas() {
     return c;
   }, true);
 
-  // 16: OBSIDIAN_FLOOR — dark volcanic stone with glowing purple rune seams
+  // 16: OBSIDIAN_FLOOR — dark basalt flagstones with subtle amethyst rune seams
   paintCell(data, TEX.OBSIDIAN_FLOOR, (u, v) => {
-    const n = fbm(u, v, 6, 3, 313);
-    const lu = (u * 2) % 1;
-    const lv = (v * 2) % 1;
+    const row = Math.floor(v * 3);
+    const uShift = (u + (row % 2) * 0.5) % 1;
+    const col = Math.floor(uShift * 3);
+    const lu = (uShift * 3) % 1;
+    const lv = (v * 3) % 1;
     const edge = Math.min(lu, 1 - lu, lv, 1 - lv);
-    let c = mixRgb([34, 28, 54], [66, 56, 98], n);
-    if (edge < 0.05) c = mixRgb([138, 72, 232], c, edge / 0.05);
+    const n = fbm(u, v, 6, 3, 313);
+    const tileVar = (hash2(col, row, 317) - 0.5) * 16;
+    let c = mixRgb([26, 22, 46], [52, 44, 82], n);
+    c = [c[0] + tileVar, c[1] + tileVar, c[2] + tileVar * 1.1];
+    if (edge < 0.06) {
+      c = mixRgb([92, 54, 152], [18, 14, 34], edge / 0.06);
+    } else if (edge < 0.13 && (lu < 0.13 || lv < 0.13)) {
+      c = mixRgb(c, [84, 72, 126], 0.28);
+    }
     return c;
   });
 
-  // 17: OBSIDIAN_WALL — dark carved monolith with violet crystal veins
+  // 17: OBSIDIAN_WALL — bold carved dark-obsidian masonry blocks with subtle amethyst rune seams
   paintCell(data, TEX.OBSIDIAN_WALL, (u, v) => {
-    const n = fbm(u, v, 6, 3, 331);
-    const crack = Math.abs(fbm(u, v, 8, 2, 337) - 0.5) * 2;
-    let c = mixRgb([44, 22, 76], [98, 48, 168], n);
-    if (crack < 0.11) c = mixRgb([216, 128, 255], c, crack / 0.11);
+    const row = Math.floor(v * 4);
+    const uShift = (u + (row % 2) * 0.5) % 1;
+    const col = Math.floor(uShift * 2);
+    const lu = (uShift * 2) % 1;
+    const lv = (v * 4) % 1;
+    const mortar = lu < 0.05 || lu > 0.95 || lv < 0.09 || lv > 0.91;
+    const rock = fbm(u, v, 8, 3, 331);
+    const blockTint = (hash2(col, row, 337) - 0.5) * 18;
+    let c = mixRgb([30, 20, 52], [66, 44, 108], rock);
+    c = [c[0] + blockTint, c[1] + blockTint * 0.8, c[2] + blockTint * 1.1];
+    if (mortar) {
+      const runePulse = (row % 2 === 1 && lv < 0.09) || hash2(col, row, 341) > 0.65;
+      c = runePulse ? [136, 76, 212] : [18, 12, 34];
+    } else if (lv < 0.20) {
+      c = mixRgb(c, [108, 76, 164], 0.32);
+    } else if (lv > 0.82) {
+      c = mixRgb(c, [18, 12, 32], 0.45);
+    }
     return c;
   });
 
-  // 18: BRASS_FLOOR — warm riveted steampunk brass plates
+  // 18: BRASS_FLOOR — warm riveted burnished brass clockwork plates
   paintCell(data, TEX.BRASS_FLOOR, (u, v) => {
     const n = fbm(u * 2.0, v, 6, 3, 349);
     const lu = (u * 2) % 1;
     const lv = (v * 2) % 1;
-    let c = mixRgb([148, 92, 24], [224, 166, 62], n);
-    if (lu < 0.04 || lv < 0.04) c = [92, 54, 14];
-    const rDist = Math.hypot(Math.min(lu, 1 - lu) - 0.12, Math.min(lv, 1 - lv) - 0.12);
-    if (rDist < 0.05) c = [248, 214, 118];
+    const edge = Math.min(lu, 1 - lu, lv, 1 - lv);
+    let c = mixRgb([128, 82, 30], [194, 138, 58], n);
+    if (edge < 0.05) {
+      c = [76, 46, 16];
+    } else if (edge < 0.11 && (lu < 0.11 || lv < 0.11)) {
+      c = mixRgb(c, [232, 188, 96], 0.35);
+    }
+    const rDist = Math.hypot(Math.min(lu, 1 - lu) - 0.13, Math.min(lv, 1 - lv) - 0.13);
+    if (rDist < 0.045) c = [236, 198, 104];
     return c;
   });
 
@@ -431,27 +464,50 @@ export function getN64TextureAtlas() {
     return mixRgb([186, 226, 252], [252, 254, 255], Math.pow(n, 0.75));
   });
 
-  // 20: STAR_TILE — deep cosmic indigo nebula with stardust
+  // 20: STAR_TILE — deep cosmic indigo with crisp sparse multicolored pinpoint stars
   paintCell(data, TEX.STAR_TILE, (u, v) => {
     const neb = fbm(u, v, 4, 3, 367);
-    const star = periodicNoise(u, v, 24, 373);
-    let c = mixRgb([16, 18, 52], [58, 48, 124], neb);
-    if (neb > 0.65) c = mixRgb(c, [66, 132, 214], (neb - 0.65) * 1.5);
-    if (star > 0.91) c = [254, 248, 198];
+    let c = mixRgb([8, 12, 36], [30, 30, 78], neb);
+    if (neb > 0.62) c = mixRgb(c, [36, 86, 152], (neb - 0.62) * 1.15);
+    const grid = 14;
+    const gx = u * grid;
+    const gy = v * grid;
+    const cx = Math.floor(gx);
+    const cy = Math.floor(gy);
+    const lx = gx - cx - 0.5;
+    const ly = gy - cy - 0.5;
+    const pick = hash2(cx, cy, 373);
+    if (pick > 0.86) {
+      const jx = (hash2(cx, cy, 375) - 0.5) * 0.46;
+      const jy = (hash2(cx, cy, 377) - 0.5) * 0.46;
+      const d = Math.hypot(lx - jx, ly - jy);
+      const rad = pick > 0.96 ? 0.20 : 0.14;
+      if (d < rad) {
+        const starColors = [
+          [250, 252, 255],
+          [148, 232, 255],
+          [254, 224, 136],
+        ];
+        const scol = starColors[Math.floor(hash2(cx, cy, 379) * starColors.length)];
+        c = mixRgb(c, scol, Math.pow(1 - d / rad, 1.5));
+      }
+    }
     return c;
   });
 
-  // 21: FLOWER_BED — lush colorful garden blossoms
+  // 21: FLOWER_BED — lush colorful garden blossoms with dark leaf cushions
   paintCell(data, TEX.FLOWER_BED, (u, v) => {
     let c = grassPixel(u, v, 383);
-    const fx = u * 5;
-    const fy = v * 5;
+    const fx = u * 4;
+    const fy = v * 4;
     const cx = Math.floor(fx);
     const cy = Math.floor(fy);
     const lx = fx - cx - 0.5;
     const ly = fy - cy - 0.5;
     const d = Math.hypot(lx, ly);
-    if (d < 0.24) {
+    if (d < 0.30 && d >= 0.20) {
+      c = mixRgb(c, [22, 76, 28], (1 - (d - 0.20) / 0.10) * 0.85);
+    } else if (d < 0.22) {
       const cols = [
         [244, 63, 94],
         [250, 204, 21],
@@ -460,7 +516,7 @@ export function getN64TextureAtlas() {
         [251, 146, 60],
       ];
       const pick = cols[Math.floor(hash2(cx, cy, 389) * cols.length)];
-      c = d < 0.08 ? [254, 240, 138] : mixRgb(c, pick, 1 - d / 0.24);
+      c = d < 0.08 ? [254, 240, 138] : mixRgb([24, 82, 30], pick, Math.min(1, (1 - d / 0.22) * 1.4));
     }
     return c;
   });

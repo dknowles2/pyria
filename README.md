@@ -1,6 +1,6 @@
 # Pyria: Return of the Bits
 
-**Pyria** is a browser-based Python-learning RPG designed for a 10-year-old adventurer. Lord Null has drained the magical world of Pyria down to flat 8-bit pixels and caged its guardian dragons inside **Logic Vaults**. As the young **Code-Tamer**—joined by **Pip**, a tiny glitch-hatchling dragon sidekick—you write real Python 3 (running safely in-browser via **Pyodide** WebAssembly) to solve dungeon trials, rescue **36 Dragon Guardians**, earn **Byte Shards**, uncover hidden bonus rounds and Easter eggs, and watch the entire game evolve across video game history:
+**Pyria** is a browser-based Python-learning RPG designed for a 10-year-old adventurer. Lord Null has drained the magical world of Pyria down to flat 8-bit pixels and caged its guardian dragons inside **Logic Vaults**. As the young **Code-Tamer**—joined by **Pip**, a tiny glitch-hatchling dragon sidekick—you write real Python 3 (running safely in-browser via **Pyodide** WebAssembly) to solve dungeon trials, rescue **44 Dragon Guardians**, earn **Byte Shards**, uncover hidden bonus rounds and Easter eggs, and watch the entire game evolve across video game history:
 
 **8-Bit NES → 16-Bit SNES → 32-Bit PS1/GBA Isometric 2.5D → 64-Bit Nintendo 64 3D** *(with concept roadmap through 128-Bit, HD, and Modern 4K Sandbox!)*
 
@@ -11,62 +11,65 @@
 | **1. 8-Bit Era (NES 2D)** — *Whispering Meadow* | **2. 16-Bit Era (SNES 2D)** — *Coral Shallows* |
 | :---: | :---: |
 | ![8-Bit NES Gameplay](assets/screenshots/gameplay-8bit.png) | ![16-Bit SNES Gameplay](assets/screenshots/gameplay-16bit.png) |
-| **3. 32-Bit Era (PS1 / GBA Isometric 2.5D)** — *Blockstone Highlands* | **4. 64-Bit Era (Nintendo 64 Gouraud 3D)** — *Polygon Valley* |
+| **3. 32-Bit Era (PS1 / GBA Isometric 2.5D)** — *Blockstone Highlands* | **4. 64-Bit Era (Nintendo 64 Textured 3D)** — *Polygon Valley* |
 | ![32-Bit Isometric 2.5D Gameplay](assets/screenshots/gameplay-32bit-iso.png) | ![64-Bit Nintendo 64 3D Gameplay](assets/screenshots/gameplay-64bit-n64.png) |
 
 ---
 
-## The 4 Playable Eras & 36 Realms (`311 Trials`)
+## The 4 Playable Eras & 44 Realms (`600+ Trials`)
 
 Every single Realm follows a **slow-growth scaffolded cadence** so new concepts never feel like a cliff:
 1. **Multiple Choice (`Predict & Choose`)** — Read real Python and predict the output or spot valid syntax first.
 2. **Fix the Bug (`🐛`)** — Repair one targeted sabotage from Lord Null (missing quotes, colons `:`, 4-space indentation, `=` vs `==`, etc.).
-3. **Guided Coding Trials (4 steps)** — Build up gradually from Explorer/Standard/Challenge starters to the **Realm Boss Trial** with pre-boss and post-boss **Cutscenes**.
-4. **Hidden Bonus Trial & 2 Easter Eggs** — Explore off the main path to unlock free Personal Kit gear and earn **+1 Bonus Hint** (unlocking Pip's Tier 4 Secret Solution Guide).
+3. **Guided Coding Trials** — Build up gradually from Explorer/Standard/Challenge starters to the **Realm Boss Trial** with pre-boss and post-boss **Cutscenes**.
+4. **Skill Runes (`✦`)** — 6 optional practice challenges per Realm, each repeating an earlier lesson in a new situation. Solve at least **2** to open the Realm Boss Trial.
+5. **Hidden Bonus Trial & 2 Easter Eggs** — Explore off the main path to unlock free Personal Kit gear and earn **+1 Bonus Hint** (unlocking Pip's Tier 4 Secret Solution Guide).
 
 ---
 
-### Era 1: The 8-Bit Era — *The Flatlands of Pixels* (NES · 8 Realms · 83 Trials)
-*Early Realms 1–3 use friendly `say()` and `shout()` training spells before graduating to real `print()` in Realm 4. Rescuing all 8 Dragons restores all 8 Bits and upgrades Pyria to 16-Bit SNES!*
+### Era 1: The 8-Bit Era — *The Flatlands of Pixels* (NES · 8 Realms)
+*The whole 8-Bit Era uses friendly `say()` and `shout()` training spells. Real Python `print()` arrives at the start of the 16-Bit Era. Rescuing all 8 Dragons restores all 8 Bits and upgrades Pyria to 16-Bit SNES!*
 
 | # | Realm | Dragon Guardian | Python Focus | Mini World Upgrade |
 | :-: | :--- | :--- | :--- | :--- |
 | **1** | **Whispering Meadow** | **Spark** *(Lightning)* | `say()`, `shout()`, strings & string joining (`+`) | Swaying meadow grass & firefly pixels |
-| **2** | **Mossy Ruins** | **Pebble** *(Earth)* | Variables (number & word boxes), basic math (`+`, `*`) | Shaded cliff edges & ruin dust particles |
+| **2** | **Mossy Ruins** | **Pebble** *(Earth)* | Variables (number & word boxes), basic math (`+`, `-`, `*`) | Shaded cliff edges & ruin dust particles |
 | **3** | **Cinder Cavern** | **Emberwing** *(Fire)* | Booleans, `:` colons, 4-space indentation, `=` vs `==`, `if` / `else` | Flickering torchlight & rising embers |
-| **4** | **Frostbite Hollow** | **Glacier** *(Ice)* | Graduating to `print()`, `if` / `elif` / `else` branching | Falling pixel snowflakes & ice highlights |
-| **5** | **Echo Woods** | **Bramble** *(Forest)* | Logical operators (`and`, `or`, `not`) & string methods (`.strip()`, `.upper()`) | Swaying forest canopy & glowing wisps |
-| **6** | **Sunken Crypt** | **Mire** *(Water)* | Multi-branch conditionals, math & string cleanup combined, `str()` to glue text onto numbers | Rippling water & misty crypt spores |
-| **7** | **Obsidian Keep** | **Gale** *(Wind)* | `for` loops & `range()` | Drifting sky-clouds & wind trails |
-| **8** | **Null's Pixel Citadel** | **Nova** *(Starlight)* | 8-Bit Era Capstone (loops + conditionals + modulo `%` + strings) | **All 8 Bits Restored → Upgrades to 16-Bit SNES!** |
+| **4** | **Frostbite Hollow** | **Glacier** *(Ice)* | `<=` / `>=`, `if` / `elif` / `else` branching | Falling pixel snowflakes & ice highlights |
+| **5** | **Echo Woods** | **Bramble** *(Forest)* | Logical operators (`and`, `or`, `not`) | Swaying forest canopy & glowing wisps |
+| **6** | **Sunken Crypt** | **Mire** *(Water)* | Review: math, multi-branch conditionals & `and` / `or` combined | Rippling water & misty crypt spores |
+| **7** | **Obsidian Keep** | **Gale** *(Wind)* | `for` loops over the letters of a word, running totals with `+=` | Drifting sky-clouds & wind trails |
+| **8** | **Null's Pixel Citadel** | **Nova** *(Starlight)* | 8-Bit Era Capstone (`if` / `elif` / `else` and `and` / `or` inside loops, building text in a loop) | **All 8 Bits Restored → Upgrades to 16-Bit SNES!** |
 
 ![Whispering Meadow — 8-Bit vs 16-Bit Evolution](assets/world/realm01_meadow_comparison.png)
 
 ---
 
-### Era 2: The 16-Bit Era — *The Sunken Isles & Beyond* (SNES · 4 Acts · 16 Realms · 128 Trials)
+### Era 2: The 16-Bit Era — *The Sunken Isles & Beyond* (SNES · 4 Acts · 16 Realms)
 *Organized into 4 themed Acts of 4 Realms each, with lush 16-bit SNES pixel art and multi-voice synth music:*
 
 | Act | Realms (1–16) | Dragons | Python Focus |
 | :--- | :--- | :--- | :--- |
-| **Act I — Tideglass Archipelago** | 1. Coral Shallows · 2. Driftwood Market · 3. Pearl Grotto · 4. Maelstrom Lighthouse | Ripple, Gullwing, Nacre, Tempest | Lists (`[...]`), zero-based & negative indexing, `.append()`, `len()`/`max()`/`min()`/`sum()`, `/` division & floats, slicing, `for` over lists & filtering |
-| **Act II — Clockwork Spire** | 5. Brass Courtyard · 6. Pendulum Halls · 7. Steam Foundry · 8. Grand Chronometer | Sprocket, Tock, Piston, Aether | `while` loops, `break` & `continue`, defining functions (`def`), parameters, default arguments & `return` |
+| **Act I — Tideglass Archipelago** | 1. Coral Shallows · 2. Driftwood Market · 3. Pearl Grotto · 4. Maelstrom Lighthouse | Ripple, Gullwing, Nacre, Tempest | Meet real `print()`, lists (`[...]`), zero-based & negative indexing, `.append()`, `len()`/`max()`/`min()`/`sum()`, `/` division & floats, slicing, `for` over lists & filtering, `in` checks, `range()` |
+| **Act II — Clockwork Spire** | 5. Brass Courtyard · 6. Pendulum Halls · 7. Steam Foundry · 8. Grand Chronometer | Sprocket, Tock, Piston, Aether | `while` loops, `break`, `continue` & interactive `input()`, defining functions (`def`), parameters, default arguments & `return` |
 | **Act III — Alchemist's Caldera** | 9. Sulfur Terrace · 10. Crystal Alembic · 11. Potion Vault · 12. Magma Core | Cinderel, Prism, Elixir, Crucible | Dictionaries (`{...}`), `.get()`, `.values()`, f-strings (`f"{...}"`), lists of dictionaries & frequency counting |
-| **Act IV — Shattered Skyway** | 13. Cloud Dock · 14. Starlight Bridge · 15. Storm Bastion · 16. Null's 16-Bit Throne | Nimbus, Comet, Fulmin, Zenith | Nested loops & 2D grids, intro Classes (`class`, `__init__`, `self`, methods), object lists & **16-Bit Finale → Upgrades to 32-Bit Isometric!** |
+| **Act IV — Shattered Skyway** | 13. Cloud Dock · 14. Starlight Bridge · 15. Storm Bastion · 16. Null's 16-Bit Throne | Nimbus, Comet, Fulmin, Zenith | Nested loops & 2D grids, cleaning and checking text (`.strip()`, `.lower()`, `.upper()`, `len()`, `in`), building one program out of helpers over a dictionary & **16-Bit Finale → Upgrades to 32-Bit Isometric!** |
 
 ---
 
-### Era 3: The 32-Bit Era — *The Isometric Frontier* (PS1 / GBA 2.5D · 6 Realms · 52 Trials)
-*Pyria tilts into an **Isometric 2.5D Diorama** with elevated terrain terraces (`elevation` heightmaps), extruded 3D stone blocks, and crystalline 32-bit synth music:*
+### Era 3: The 32-Bit Era — *The 3D Block Frontier* (PS1 / GBA 2.5D · 8 Realms)
+*Pyria tilts into an **Isometric 2.5D Diorama** with sculpted 3D avatars, elevated terrain terraces (`elevation` heightmaps), an angled 32-bit isometric minimap, and crystalline 32-bit synth music:*
 
 | # | Realm | Dragon Guardian | Python Focus |
 | :-: | :--- | :--- | :--- |
 | **1** | **Blockstone Highlands** | **Terracrest** *(Earth)* | Tuples `(x, y, z)`, tuple unpacking, 3D elevation math |
-| **2** | **Sky-Forge Foundry** | **Anvilwing** *(Fire)* | List comprehensions (`[x * 2 for x in ... if ...]`), generator expressions & 2D/3D coordinate grids |
-| **3** | **Prism Caverns** | **Lumina** *(Light)* | Sets (`set()`, `&` intersection, `|` union) & nested dictionary maps |
-| **4** | **The Crystal Archives** | **Chronis** *(Crystal)* | Nested dictionaries (`rooms["hall"]["gems"]`), updating & adding inner keys, `.values()` / `.items()` loops |
-| **5** | **Shieldwall Bastion** | **Aegis** *(Prism)* | Error shields: `try` / `except ValueError` / `KeyError` / `ZeroDivisionError` with safe fallbacks |
-| **6** | **Null's Polygon Citadel** | **Vortex** *(Gravity)* | Error handling (`try` / `except`), safe parsers, 3D distance & **32-Bit Finale → Upgrades to 64-Bit N64 3D!** |
+| **2** | **Stepstone Ridge** | **Tally** *(Sand)* | `enumerate()`: walking a list with each item's position number, counting from 0 or 1 |
+| **3** | **Sky-Forge Foundry** | **Anvilwing** *(Fire)* | List comprehensions (`[x * 2 for x in ... if ...]`), generator expressions & 2D/3D coordinate grids |
+| **4** | **Prism Caverns** | **Lumina** *(Light)* | Sets: `set()` to drop repeats, `&` intersection, `|` union, `-` difference |
+| **5** | **The Crystal Archives** | **Chronis** *(Crystal)* | Reading nested dictionaries (`rooms["hall"]["gems"]`) and looping over a room map |
+| **6** | **Deepvault Archive** | **Scribe** *(Ink)* | Changing nested dictionaries: updating inner values, adding rooms & `.items()` loops |
+| **7** | **Shieldwall Bastion** | **Aegis** *(Prism)* | Error shields: `try` / `except ValueError` / `KeyError` / `ZeroDivisionError` with safe fallbacks |
+| **8** | **Null's Polygon Citadel** | **Vortex** *(Gravity)* | Error handling (`try` / `except`), safe parsers, 3D distance & **32-Bit Finale → Upgrades to 64-Bit N64 3D!** |
 
 | Blockstone Highlands | Sky-Forge Foundry | Prism Caverns | Null's Polygon Citadel |
 | :---: | :---: | :---: | :---: |
@@ -74,17 +77,23 @@ Every single Realm follows a **slow-growth scaffolded cadence** so new concepts 
 
 ---
 
-### Era 4: The 64-Bit Era — *The Nintendo 64 Realm of Polygons* (N64 3D · 6 Realms · 48 Trials)
-*Pyria bursts into chunky **Nintendo 64 Gouraud-shaded perspective 3D** with a 3rd-person follow camera, cobalt skies, distant low-poly mountains, distance fog, and N64 orchestral synth music:*
+### Era 4: The 64-Bit Era — *The Nintendo 64 Realm of Polygons* (N64 3D · 12 Realms)
+*Pyria bursts into **WebGL Nintendo 64 textured 3D** with sculpted 3D characters, 3D N64 HUD portraits, an N64 3D elevation-relief radar minimap, a 3rd-person follow camera, distance fog, and N64 orchestral synth music:*
 
 | # | Realm | Dragon Guardian | Python Focus |
 | :-: | :--- | :--- | :--- |
-| **1** | **Polygon Valley** | **Polywing** *(Sky)* | 3D Entity Classes (`class Hero3D`, `__str__`, camera & movement methods) |
-| **2** | **Gouraud Courtyard** | **Vertex** *(Stone)* | Class Inheritance (`class Sub(Parent):`), `super().__init__()`, method overrides & polymorphism |
-| **3** | **Poly-Forge Arena** | **Vector** *(Light)* | Object composition (a `Scene` holding entities), polymorphic `.tick()` / `.draw()` loops & 3D volume methods |
-| **4** | **Clockwork Testing Lab** | **Verify** *(Lightning)* | `assert` self-tests, off-by-one bugs, empty-list edge cases & clamping |
-| **5** | **Star-Mesh Observatory** | **Quasar** *(Starlight)* | Debugging off-by-one bugs, `assert` self-tests, `sorted(..., key=lambda ...)` Painter's Algorithm |
-| **6** | **Null's 64-Bit Sanctum** | **Aurelion** *(Crown)* | **Grand 64-Bit Boss Gauntlet** combining Classes, 3D Paths, Sorting & Error Shields to claim the **64-Bit Crown!** |
+| **1** | **Polygon Valley** | **Polywing** *(Sky)* | Your first blueprint: `class`, `__init__`, `self`, building an object & reading its data |
+| **2** | **Mesh Workshop** | **Facet** *(Glass)* | Actions that change the object's own data, actions that work a value out & guarding a limit |
+| **3** | **Beacon Terrace** | **Cluster** *(Signal)* | Lists of objects: totaling, filtering & passing one object to a helper |
+| **4** | **Mounting Bay** | **Mount** *(Brass)* | One object holding another: reaching through with a second dot, and changing the thing you hold |
+| **5** | **Hive Gallery** | **Hive** *(Amber)* | An object holding a list of objects: counting, totaling & taking in new ones |
+| **6** | **Scale Court** | **Scale** *(Iron)* | An action given another object of the same kind: comparing two, returning a winner & same-object versus matching |
+| **7** | **Crest Hall** | **Crest** *(Silver)* | Data the blueprint shares versus data each object owns |
+| **8** | **Poly-Forge Arena** | **Vector** *(Light)* | Shared `.tick()` / `.draw()` action names, a `Scene` holding entities, `__str__` labels & 3D volume actions |
+| **9** | **Signal Gate** | **Latch** *(Copper)* | An object that tracks its own state, and actions that read it before deciding or refusing |
+| **10** | **Stonelight Courtyard** | **Vertex** *(Stone)* | Class Inheritance (`class Sub(Parent):`) & replacing a parent action |
+| **11** | **Keystone Arch** | **Keystone** *(Granite)* | `super().__init__()`: letting the parent set up first, then adding the child's own |
+| **12** | **Null's 64-Bit Sanctum** | **Aurelion** *(Crown)* | **64-Bit Boss Gauntlet** combining Classes, Inheritance & Error Shields to restore all **64 Bits**, step through the **64-Bit Victory Portal**, and enter the **Grand Code-Tamer Hall of Fame!** |
 
 ---
 
@@ -104,12 +113,12 @@ Pyria's long-term visual ladder spans 7 eras of video game history (see [docs/ga
 
 ## Core Mechanics & Kid-Friendly UX
 
-- **Visual-First Hero Forge (with Python Toggle)**: Pick your hero's name, skin, hair, and tunic visually—or flip on **Advanced Python Mode** to run `set_name()`, `preview_skin()`, `preview_hair()`, `preview_tunic()`, and `confirm_hero()`.
+- **Visual-First Hero Forge (with Python Toggle & Calibration)**: Pick your starting Python familiarity (brand new, some coding, or comfortable with Python) and customize your hero's name, skin, hair, and tunic visually—or flip on **Advanced Python Mode** (with Quick Keys) to run `set_name()`, `preview_skin()`, `preview_hair()`, `preview_tunic()`, and `confirm_hero()`. Rename your hero (`2–16` characters) anytime.
 - **Kid-Friendly Python Editor**: Line-number gutters, inline red highlighting on syntax/runtime error lines, automatic 4-space indentation after `:`, plain-English **Quick Symbol Buttons** (`⇥ Indent`, `( )`, `" "`, `:`, `==`), IDE autocomplete, `#` comment callouts in early realms, and automatic draft saving.
-- **Bram's Tinkerer Workshop**: Earn **Byte Shards** from Trials and chests, then forge gear by writing Python (`wear_hat("explorer")`, `set_tunic_color("crimson")`, `equip_boots("swift")`, `add_charisma(1)`). Features a **live shard budget bar** and inline over-budget line highlighting right inside the editor.
+- **Bram's Tinkerer Workshop & Secret Spells**: Earn **Byte Shards** from Trials and chests, then forge progressive Era 1–4 gear by writing Python (`wear_hat("explorer")`, `set_tunic_color("crimson")`, `equip_boots("swift")`, `equip_shield("aegis_64")`, `wear_hat("crown_64")`, `add_charisma(2)`), cast unlocked secret dragon spells (`fire_spark()`, `ice_shimmer()`, `echo_call()`, `tide_wave()`), and practice progressive concept recipes and spaced-review challenges—with a **live shard budget bar** and inline over-budget line highlighting.
 - **Pip's 3-Tier (+ Secret Tier 4) Help System**: Every Trial includes progressive hints plus warm, plain-English Python error translations.
 - **iPad & Touch Ready**: Installable Home Screen PWA with a 360° analog virtual thumbstick and touch-friendly action buttons.
-- **Instant Guest Play, Kid-Friendly Hero Codes & Dual-Mode Parent Console**: Players can start playing immediately in guest mode (`localStorage`) with zero sign-up. Kids can upgrade to cloud saves with a memorable **Hero Code** (e.g. `EMBER-DRAGON-4821`)—never needing a parent Google login on their device—while parents sign in with Google at `/console` to monitor real-time progress, tune per-hero difficulty/hints, override trials, and rotate codes. Locally, `/builder` retains full Story/Trial authoring and client-side Pyodide solution testing.
+- **Instant Guest Play, Kid-Friendly Hero Codes & Dual-Mode Parent Console**: Players can start playing immediately in guest mode (`localStorage`) with zero sign-up. Kids can upgrade to cloud saves with a memorable **Hero Code** (e.g. `EMBER-DRAGON-4821`) or **Scan-to-Play QR code**—never needing a parent login on their device—while parents sign in with Google or a passwordless Email Magic Link at `/console` to monitor real-time progress, opt into weekly progress digest emails, tune per-hero difficulty/hints, override trials, and rotate codes. Locally, `/builder` retains full Story/Trial authoring, Trial Calibration analytics, and client-side Pyodide solution testing.
 
 ![Pyria Parent & Builder Console](assets/screenshots/builder-console.png)
 
@@ -123,19 +132,22 @@ Pyria's long-term visual ladder spans 7 eras of video game history (see [docs/ga
 pyria/
 ├── docs/              # Game design blueprint & 7-Era architecture docs
 ├── content/           # Data-driven JSON curriculum, economy & tilemaps
-│   ├── game.json              # Metadata, NPCs, 4-era eraOrder & 33-concept progression
+│   ├── game.json              # Metadata, NPCs, 4-era eraOrder & concept progression
 │   ├── catalog.json           # Python character creation & Byte Shard unlockables
 │   ├── schema.json            # JSON Schema + Python OUTPUT test harness convention
-│   ├── eras/                  # era-01-8bit (8R), era-02-16bit (16R), era-03-32bit (6R), era-04-64bit (6R)
-│   └── maps/                  # 36 playable 64x48 Realm tilemaps (with 3D elevation layers for 32/64-Bit)
+│   ├── eras/                  # era-01-8bit (8R), era-02-16bit (16R), era-03-32bit (8R), era-04-64bit (12R)
+│   └── maps/                  # 44 playable 64x48 Realm tilemaps (with 3D elevation layers for 32/64-Bit)
 ├── assets/            # Visual art, screenshots, pixel-art generators & previewers
 │   ├── screenshots/           # Live 8-Bit, 16-Bit, 32-Bit, 64-Bit & /builder screenshots
 │   ├── concept-art/           # 7-Era progression renders, 32-Bit biomes & sprite dimension specs
 │   ├── sprites/               # Modular 8-bit/16-bit Hero + Pip generator & preview.html
 │   ├── tilesets/              # 8-bit/16-bit tilesets + NPC/Dragon sheets
 │   └── world/                 # Interactive walkable world previewer & 8-bit/16-bit comparison
-├── server/            # Zero-dependency Python 3 + SQLite backend (local dev & elzar deploy)
-└── web/               # Playable browser RPG (HTML5 Canvas + 2.5D/3D Renderers + Pyodide) & /builder
+├── scripts/           # Asset bundling, content/text/parse validators, screenshot capture & calibration reports
+├── server/            # Zero-dependency Python 3 + SQLite backend (local dev & authoring)
+├── site/              # Self-contained marketing & parent-info website (https://pyria.dev)
+├── web/               # Playable browser RPG (2D/2.5D/WebGL 3D Renderers + Pyodide) & /builder
+└── worker/            # Production Cloudflare Worker + D1 backend (auth, saves, Parent Console)
 ```
 
 ---
@@ -185,7 +197,7 @@ Pushing to `main` automatically runs tests, bundles static assets, and deploys v
 Pyria tracks privacy-safe per-trial telemetry (`difficultyMode`, `isPractice`, normalized `errorType`, and elapsed `durationMs`) and rolls up daily aggregates into `trial_stats_daily` so calibration history survives attempt pruning.
 
 - **Trial Calibration Dashboard** (`/builder` locally, and Admin `/console` in Cloudflare production; strictly hidden for non-admin parents):
-  - Displays KPIs (Trials with Data, 🔴 Too Hard, 🟡 Too Easy, 🟣 Possible Bug, Overall Median Attempts, Total Overrides) and a sortable table across all 311 trials.
+  - Displays KPIs (Trials with Data, 🔴 Too Hard, 🟡 Too Easy, 🟣 Possible Bug, Overall Median Attempts, Total Overrides) and a sortable table across every trial.
   - Filter by **Era**, **Realm**, **Trial Type**, **Difficulty** (`explorer` / `standard` / `challenge`), **Time Window** (`7d` / `30d` / `90d` / `all`), optional **Since** date (`YYYY-MM-DD`), **Flag status**, and **Include Practice Replays**, or click **Export CSV** (`format=csv`).
   - Click any trial row to open the **Drill-Down Modal** showing hint-tier breakdown (`tier0`–`tier3`), top failure error types / wrong multiple-choice options, daily trend with a **Before vs. After** cutoff date check, and (in local `/builder`) a direct **Edit Trial** jump into **Story & Trials**.
 - **CLI Calibration Report** (`scripts/calibration_report.py`):
@@ -202,9 +214,33 @@ Pyria tracks privacy-safe per-trial telemetry (`difficultyMode`, `isPractice`, n
 
 ### 4. Run Tests
 ```bash
-python3 -m unittest discover -s server -v
-node --test web/js/pyRunner.test.mjs
+npm run test:all        # Full verification pipeline (assets, typecheck, worker, web, content, parse, text, python)
 ```
+
+Or run individual suites:
+```bash
+npm run test:content    # Validate content JSON schemas, AST constructs & curriculum rules
+npm run test:parse      # Parse-check every browser JS module
+npm run test:text       # Check player-facing text for kid-friendly plain English
+npm run test:web        # Web client & build script unit tests
+npm run typecheck       # TypeScript check for worker/
+npm test                # Cloudflare Worker + D1 Vitest suite
+npm run test:python     # Local Python server unit tests
+```
+
+### 5. Recapture Screenshots
+
+The gameplay and console screenshots in this README and on [pyria.dev](https://pyria.dev) are captured from the running game at `1024x608`. After changing a captured realm's map, renderer, sprites or HUD, refresh them:
+
+```bash
+npm run capture:screenshots                 # all five
+```
+
+```bash
+npm run capture:screenshots -- 64bit 32bit  # just these two
+```
+
+It starts the local dev server on a throwaway database, seeds a fresh hero in each realm, and drives whichever Chrome is already installed (set `CHROME_PATH` to pick another), writing each PNG to both `assets/screenshots/` and `site/assets/`. Pass `--list` to see the scenes and `--keep-open` to leave the browser up. Look at every PNG afterwards: no check can tell you the camera landed somewhere odd.
 
 ---
 

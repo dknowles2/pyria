@@ -451,6 +451,13 @@
             "type": "string"
           }
         },
+        "mockInputs": {
+          "type": "array",
+          "description": "Optional pre-loaded string lines returned one by one when student code calls input().",
+          "items": {
+            "type": "string"
+          }
+        },
         "variants": {
           "type": "array",
           "description": "Alternate input test cases re-executed with top-level starter variables rebound to override values to prevent hard-coded solutions.",
@@ -463,6 +470,13 @@
               "overrides": {
                 "type": "object",
                 "description": "Map of variable names to alternate literal values."
+              },
+              "mockInputs": {
+                "type": "array",
+                "description": "Optional alternate pre-loaded string lines for input() during this variant run.",
+                "items": {
+                  "type": "string"
+                }
               },
               "expectOutput": {
                 "type": "string",
@@ -552,6 +566,10 @@
               ]
             }
           }
+        },
+        "skillRuneFor": {
+          "type": "string",
+          "description": "Marks this trial as a Skill Rune: an optional repetition challenge that repeats the named earlier lesson in the same realm. It unlocks once that lesson is solved and appears on the map as a skill_rune marker."
         }
       }
     },
@@ -589,6 +607,15 @@
         "miniVisualUpgrade": {
           "type": "string"
         },
+        "bitsRestored": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "description": "The Bits this realm restores, shown to the player on rescue. Stated per realm because it cannot be derived from the realm's position: the 8-bit era restores one Bit per realm, the 32-bit era two, the 64-bit era four or eight, and the 16-bit era's Act III and IV realms restore none (an empty list)."
+        },
         "storyIntro": {
           "type": "string"
         },
@@ -610,6 +637,11 @@
           "items": {
             "$ref": "#/$defs/trial"
           }
+        },
+        "skillRunesRequired": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many of this realm's Skill Runes the player must solve before the boss trial opens."
         }
       }
     },

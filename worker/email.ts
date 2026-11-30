@@ -161,6 +161,11 @@ export function createEmailSender(env: Env, fetchImpl?: typeof fetch): EmailSend
     const apiUrl = (env.EMAIL_API_URL || '').trim() || DEFAULT_EMAIL_API_URL;
     return new HttpApiEmailSender(apiKey, apiUrl, fetchImpl ?? fetch);
   }
+  const resendApiKey = (env.RESEND_API_KEY || '').trim();
+  if (resendApiKey) {
+    const apiUrl = (env.RESEND_API_URL || '').trim() || DEFAULT_EMAIL_API_URL;
+    return new HttpApiEmailSender(resendApiKey, apiUrl, fetchImpl ?? fetch);
+  }
   if (env.SEND_EMAIL && typeof env.SEND_EMAIL.send === 'function') {
     return new CloudflareEmailBindingSender(env.SEND_EMAIL);
   }

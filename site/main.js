@@ -19,17 +19,17 @@
     },
     "32bit": {
       src: "assets/gameplay-32bit-iso.png",
-      alt: "Pyria 32-Bit Isometric 2.5D gameplay in Blockstone Highlands with elevated terrain",
+      alt: "Pyria 32-Bit Isometric 2.5D gameplay in Blockstone Highlands with sculpted 3D characters and isometric minimap",
       title: "Era 3: 32-Bit Isometric 2.5D — Blockstone Highlands",
-      desc: "The world tilts into an isometric PS1/GBA diorama with 3D stone terraces, tuples, comprehensions, and sets.",
-      caption: "Era 3 (32-Bit Isometric 2.5D): Blockstone Highlands — tilted diorama perspective with elevated 3D terrain terraces.",
+      desc: "The world tilts into an isometric PS1/GBA world with sculpted 3D avatars, stone terraces, tuples, comprehensions, and sets.",
+      caption: "Era 3 (32-Bit Isometric 2.5D): Blockstone Highlands — sculpted 3D avatars, elevated terrain terraces, and an isometric 32-bit minimap.",
     },
     "64bit": {
       src: "assets/gameplay-64bit-n64.png",
-      alt: "Pyria 64-Bit Nintendo 64 3D gameplay in Polygon Valley with third-person perspective camera",
+      alt: "Pyria 64-Bit Nintendo 64 textured 3D gameplay in Polygon Valley with sculpted 3D characters and N64 radar minimap",
       title: "Era 4: 64-Bit N64 3D — Polygon Valley",
-      desc: "Burst into chunky Gouraud-shaded 3D with a follow camera while mastering 3D classes, inheritance, and assert tests.",
-      caption: "Era 4 (64-Bit N64 3D): Polygon Valley — Gouraud-shaded 3D perspective with a third-person follow camera and distant mountains.",
+      desc: "Burst into WebGL N64 textured 3D across 12 realms of object-oriented Python—from your first class blueprint and inheritance to the 64-Bit Victory Finale.",
+      caption: "Era 4 (64-Bit N64 3D): Polygon Valley — WebGL textured 3D with sculpted 3D characters, a third-person follow camera, and an N64 3D radar minimap.",
     },
   };
 
