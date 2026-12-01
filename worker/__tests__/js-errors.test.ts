@@ -297,7 +297,19 @@ describe('GitHub App auth', () => {
     const pkcs1Pem = toPem(pkcs1.buffer as ArrayBuffer, 'RSA PRIVATE KEY');
 
     const now = Date.parse('2026-11-30T12:00:00Z');
-    for (const pem of [pkcs8Pem, pkcs1Pem, pkcs1Pem.replace(/\n/g, '\\n')]) {
+    // However the secret was entered: from the file, pasted into a textarea
+    // (Windows line endings), or pasted into a one-line field that dropped the
+    // line breaks or turned them into spaces, or with literal "\n" escapes.
+    const variants = [
+      pkcs8Pem,
+      pkcs1Pem,
+      pkcs1Pem.replace(/\n/g, '\r\n'),
+      pkcs1Pem.replace(/\n/g, ''),
+      pkcs1Pem.replace(/\n/g, ' '),
+      `  ${pkcs1Pem.trim()}  `,
+      pkcs1Pem.replace(/\n/g, '\\n'),
+    ];
+    for (const pem of variants) {
       const jwt = await createGitHubAppJwt('123', pem, now);
       const [h, p, s] = jwt.split('.');
       const decode = (x: string) =>
