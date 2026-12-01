@@ -323,6 +323,16 @@ Per locale, fail on:
 - **Coverage** — report percent per surface; gate the language picker on a
   threshold (suggest ≥95% of era prose) rather than requiring 100%.
 
+It also checks how `web/js` calls `t()` and `tPlural()`, in
+[scripts/i18n-code-checks.mjs](../scripts/i18n-code-checks.mjs), with tests in
+[scripts/i18n-code-checks.test.mjs](../scripts/i18n-code-checks.test.mjs). It
+fails when a call does not reach the `i18n.js` import, runs at module scope,
+names a missing key, or passes values that do not match the text's
+`{placeholders}`, and when modules import `i18n.js` under different `?v=` tags.
+Two of these shipped as crashes (a missing import, then a parameter named `t`
+hiding the import) before the checks existed. CI runs `test:i18n` in the web
+job and before every deploy.
+
 `npm run test:text` stays English-only. Rule 0 in
 `.agents/rules/lesson-authoring.md` does not transfer: the em-dash ban, the
 British-spelling list, and the jargon list are all facts about English. Each

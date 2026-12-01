@@ -11,7 +11,9 @@
  *   2. Every data-i18n key in web/index.html exists in the catalog and matches
  *      the English text still inline in the markup.
  *   3. Every UI catalog key is reachable (no orphans) and every locale catalog
- *      only uses keys English defines.
+ *      only uses keys English defines. How web/js calls t() and tPlural() is
+ *      checked by scripts/i18n-code-checks.mjs: the import resolves, no call
+ *      runs at module scope, keys exist, and placeholders get their values.
  *   4. Content overlays: no stale entries (the English string changed), no
  *      orphan keys, nothing pointing at a frozen field.
  *   5. Markup parity: backtick code spans, **bold** markers, {placeholders}
@@ -31,6 +33,7 @@ import {
 } from '../web/js/contentI18n.js';
 import { SUPPORTED_LOCALES } from '../web/js/i18n.js';
 import { messages as englishUi } from '../web/i18n/en.js';
+import { checkI18nCalls } from './i18n-code-checks.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const problems = [];
@@ -119,49 +122,16 @@ const readJson = (rel) => JSON.parse(read(rel));
     }
   }
 
-  // The reverse of the orphan check: a t() call naming a key the catalog does
-  // not have renders as the raw key in front of a child, and nothing else
-  // would catch it until someone opened that exact screen.
-  for (const name of fs.readdirSync(jsDir).filter((f) => f.endsWith('.js'))) {
-    const src = fs.readFileSync(path.join(jsDir, name), 'utf8');
-    for (const m of src.matchAll(/\bt\(\s*'([^']+)'/g)) {
-      if (!(m[1] in englishUi)) {
-        fail(`web/js/${name}`, `t('${m[1]}') names a key that web/i18n/en.js does not define`);
-      }
-    }
-    for (const m of src.matchAll(/\btPlural\(\s*'([^']+)'/g)) {
-      const hasForm = Object.keys(englishUi).some((key) => key.startsWith(`${m[1]}.`));
-      if (!hasForm) {
-        fail(
-          `web/js/${name}`,
-          `tPlural('${m[1]}') has no '${m[1]}.one' / '${m[1]}.other' entries in web/i18n/en.js`
-        );
-      }
-    }
-  }
-
-  // A module that calls t() or tPlural() without importing it throws a
-  // ReferenceError the moment that line runs, which may be deep in a realm
-  // nobody opens during a test. Parsing cannot see it, so check it here.
-  for (const name of fs.readdirSync(jsDir).filter((f) => f.endsWith('.js') && f !== 'i18n.js')) {
-    const src = fs.readFileSync(path.join(jsDir, name), 'utf8');
-    const imported = new Set();
-    for (const m of src.matchAll(/import\s*\{([^}]*)\}\s*from\s*'[^']*\bi18n\.js[^']*'/g)) {
-      for (const part of m[1].split(',')) {
-        const local = part.trim().split(/\s+as\s+/).pop().trim();
-        if (local) imported.add(local);
-      }
-    }
-    for (const helper of ['t', 'tPlural']) {
-      const calls = new RegExp(`\\b${helper}\\(\\s*'[^']+'`).test(src);
-      if (!calls || imported.has(helper)) continue;
-      const declared = new RegExp(`\\b(?:function|const|let|var)\\s+${helper}\\b`).test(src);
-      if (declared) continue;
-      fail(
-        `web/js/${name}`,
-        `calls ${helper}() but never imports it from i18n.js, so that line throws at runtime`
-      );
-    }
+  // How the code calls t() and tPlural(): the import resolves, nothing runs at
+  // module scope, literal keys exist, placeholders and passed values match.
+  // These need a parser; see scripts/i18n-code-checks.mjs for why each exists.
+  const jsSources = fs
+    .readdirSync(jsDir)
+    .filter((f) => f.endsWith('.js') && f !== 'i18n.js')
+    .map((f) => ({ rel: `web/js/${f}`, text: fs.readFileSync(path.join(jsDir, f), 'utf8') }));
+  for (const problem of checkI18nCalls(jsSources, englishUi)) {
+    const [where, ...rest] = problem.split(': ');
+    fail(where, rest.join(': '));
   }
 
   const orphans = Object.keys(englishUi).filter((key) => !usedKeys.has(key));

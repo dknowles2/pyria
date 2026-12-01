@@ -44,8 +44,12 @@ English is the **single source of truth**. Translations are overlays in
 - Player-facing UI chrome belongs in `web/i18n/en.js`, not inline in `web/js`.
   `npm run test:text` lints that catalog under rule 0, and `npm run test:i18n`
   ratchets how many prose strings are still hardcoded in `web/js` so the count
-  can only go down. It also fails if a `t('key')` call names a key the catalog
-  does not define.
+  can only go down. It also parses every `t()` and `tPlural()` call
+  (`scripts/i18n-code-checks.mjs`) and fails when the call does not reach the
+  import from `i18n.js` (a missing import, or a local `t` such as a time
+  parameter hiding it), runs at module scope, names a key the catalog does not
+  define, or passes values that do not match the text's `{placeholders}`. Each
+  of those broke the game at run time where no other test looked.
 - **Reuse a key only where the text is genuinely the same.** The era wipe in
   `cutscene.js` spells its labels in capitals and the HUD spells them in mixed
   case; pointing both at one key silently changed what the banner showed. When
@@ -118,7 +122,7 @@ Run the relevant test suites before completing changes:
 npm run test:content   # Validate content JSON schemas, AST constructs & curriculum rules
 npm run test:parse     # Parse-check every browser JS module (test:web only loads some), and catch locals that hide imports such as t()
 npm run test:text      # Check player-facing text against rule 0 (plain English for ~10yo)
-npm run test:i18n      # Translation catalogs & content overlays (stale, frozen fields, parity)
+npm run test:i18n      # Translation catalogs & content overlays (stale, frozen fields, parity), and t() calls
 npm run test:web       # Web client & build script unit tests
 npm run typecheck      # TypeScript check for worker/
 npm test               # Cloudflare Worker + D1 Vitest suite
