@@ -698,7 +698,7 @@ export class ModalManager {
               <span class="pill pill-blue">${escapeHtml(realm.name)}</span>
             </div>
           </div>
-          <button class="btn btn-sm btn-ghost" data-close>✕</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-close>✕</button>
         </div>
 
         <div class="trial-complete-card">
@@ -736,7 +736,7 @@ export class ModalManager {
         </div>
 
         <div class="modal-footer">
-          <button class="btn btn-primary btn-lg" data-close>${t('modal.continue-exploring')}</button>
+          <button type="button" class="btn btn-primary btn-lg" data-close>${t('modal.continue-exploring')}</button>
         </div>
         `,
         'modal-compact'
@@ -755,6 +755,11 @@ export class ModalManager {
       this.content.querySelectorAll('[data-close]').forEach((btn) => {
         btn.addEventListener('click', () => this.close());
       });
+
+      // Focus the footer dismiss button, never the kit equip button, so Enter
+      // leaves the celebration instead of firing a side effect.
+      const dismissBtn = this.content.querySelector('.modal-footer [data-close]');
+      dismissBtn?.focus();
     };
 
     const renderMultipleChoiceView = (isPractice) => {
