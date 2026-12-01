@@ -234,7 +234,7 @@ When Pyria's own JavaScript throws (not the player's Python), `web/js/errorGuard
    npx wrangler secret put GITHUB_ISSUE_LABELS      # optional, comma separated, labels must already exist
    ```
    The PEM GitHub downloads (`BEGIN RSA PRIVATE KEY`, PKCS#1) works as is; PKCS#8 works too.
-4. Apply the migration (`npx wrangler d1 migrations apply pyria-db --remote`) and deploy.
+4. Merge to `main`. The deploy workflow applies D1 migrations (including `0007_js_error_reports.sql`) before `wrangler deploy`, so no manual step is needed. Secrets can be set before or after the deploy; the next hourly run picks them up.
 
 ### 5. Run Tests
 ```bash
