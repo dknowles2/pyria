@@ -31,7 +31,7 @@ import {
 } from './api.js?v=20261128a';
 import { audio } from './audio.js?v=20261127zb';
 import { music, resolveRegionTheme } from './music.js?v=20261127j';
-import { pyRunner } from './pyRunner.js?v=20261130b';
+import { pyRunner } from './pyRunner.js?v=20261130c';
 import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261130b';
 import { SpriteManager } from './sprites.js?v=20261130a';
 import {
@@ -47,14 +47,14 @@ import {
   attachCodeGutter,
   resolveBonusKitEquip,
   wireQuickKeysBar,
-} from './modals.js?v=20261130g';
+} from './modals.js?v=20261130i';
 import {
   getStoryCutscenes,
   isCutsceneActive,
   isDragonFreedomActive,
   playCutscene,
   playDragonFreedom,
-} from './cutscene.js?v=20261130d';
+} from './cutscene.js?v=20261130e';
 import { AppRouter } from './router.js?v=20261127l';
 import {
   DEFAULT_FAMILIARITY_ID,

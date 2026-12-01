@@ -1574,8 +1574,6 @@ textarea, input, pre, code {
 .touch-interact-sub {
   font-size: 10.5px;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   line-height: 1;
 }
 
@@ -3446,6 +3444,81 @@ body.era-64bit .dragon-rescue-canvas,
   border-radius: 4px;
 }
 
+.boss-tests {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+}
+
+.boss-tests-intro {
+  font-size: 12.5px;
+  color: #fde68a;
+  font-weight: 600;
+}
+
+.boss-test-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.boss-test-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  flex: 1 1 0;
+  min-width: 120px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(30, 41, 59, 0.9);
+  border: 2px solid var(--border-subtle);
+  color: #cbd5e1;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.boss-test-tab:hover {
+  border-color: rgba(250, 204, 21, 0.6);
+}
+
+.boss-test-tab.active {
+  border-color: #facc15;
+  background: rgba(66, 52, 10, 0.85);
+  color: #fef3c7;
+}
+
+.boss-test-tab.ok .boss-test-status {
+  color: #34d399;
+}
+
+.boss-test-tab.fail {
+  border-color: rgba(251, 113, 133, 0.8);
+}
+
+.boss-test-tab.fail .boss-test-status {
+  color: #fb7185;
+}
+
+.boss-test-name {
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.boss-test-var {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fef3c7;
+  background: none;
+  padding: 0;
+}
+
 .boss-playback-strip {
   display: flex;
   align-items: center;
@@ -3643,31 +3716,6 @@ body.era-64bit .dragon-rescue-canvas,
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.boss-variant-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.boss-variant-pill {
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
-}
-
-.boss-variant-pill.ok {
-  background: rgba(16, 185, 129, 0.2);
-  border: 1px solid rgba(52, 211, 153, 0.6);
-  color: #a7f3d0;
-}
-
-.boss-variant-pill.fail {
-  background: rgba(244, 63, 94, 0.2);
-  border: 1px solid rgba(251, 113, 133, 0.6);
-  color: #fecdd3;
 }
 
 .boss-msg-ok {
