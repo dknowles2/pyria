@@ -244,7 +244,7 @@ npm run test:all        # Full verification pipeline (assets, typecheck, worker,
 Or run individual suites:
 ```bash
 npm run test:content    # Validate content JSON schemas, AST constructs & curriculum rules
-npm run test:parse      # Parse-check every browser JS module
+npm run test:parse      # Parse-check every browser JS module, and catch locals that hide imports
 npm run test:text       # Check player-facing text for kid-friendly plain English
 npm run test:web        # Web client & build script unit tests
 npm run typecheck       # TypeScript check for worker/

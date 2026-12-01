@@ -875,7 +875,7 @@ export class OpeningCutsceneRenderer {
     ctx.restore();
   }
 
-  drawSwitchEraBadge(ctx, width, t) {
+  drawSwitchEraBadge(ctx, width, nowSec) {
     ctx.save();
     const padX = 24;
     const padY = 20;
@@ -889,7 +889,7 @@ export class OpeningCutsceneRenderer {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    const pulse = 0.65 + 0.35 * Math.sin(t * 4);
+    const pulse = 0.65 + 0.35 * Math.sin(nowSec * 4);
     ctx.fillStyle = `rgba(74, 222, 128, ${pulse.toFixed(2)})`;
     ctx.beginPath();
     ctx.arc(padX + 22, padY + bh / 2, 6, 0, Math.PI * 2);
