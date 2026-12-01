@@ -3,6 +3,8 @@
 // for the Switch-era opening vista, then collapses the 3rd dimension and kicks Pyria
 // backward through every console era down to flat blocky 8-bit NES!
 
+import { t } from './i18n.js?v=20261130c';
+
 // label/shortLabel hold catalog KEYS, not text: this is a module-level const,
 // so a t() call here would run before init() settles the locale and freeze
 // English. They are resolved where they are drawn.

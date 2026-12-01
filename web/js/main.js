@@ -73,6 +73,7 @@ import {
   resolveLocale,
   storeLocale,
   t,
+  tPlural,
 } from './i18n.js?v=20261130c';
 
 function escapeHtml(str) {
