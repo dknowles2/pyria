@@ -238,7 +238,7 @@ When Pyria's own JavaScript throws (not the player's Python), `web/js/errorGuard
 
 ### 5. Run Tests
 ```bash
-npm run test:all        # Full verification pipeline (assets, typecheck, worker, web, content, parse, text, python)
+npm run test:all        # Full verification pipeline (assets, typecheck, worker, web, content, parse, text, i18n, python)
 ```
 
 Or run individual suites:
@@ -246,6 +246,7 @@ Or run individual suites:
 npm run test:content    # Validate content JSON schemas, AST constructs & curriculum rules
 npm run test:parse      # Parse-check every browser JS module, and catch locals that hide imports
 npm run test:text       # Check player-facing text for kid-friendly plain English
+npm run test:i18n       # Translation catalogs, overlays, and how the code calls t()
 npm run test:web        # Web client & build script unit tests
 npm run typecheck       # TypeScript check for worker/
 npm test                # Cloudflare Worker + D1 Vitest suite

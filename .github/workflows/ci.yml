@@ -72,12 +72,16 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      # test:parse uses the TypeScript checker to catch locals that hide imports.
+      # test:parse and test:i18n use the TypeScript parser to check imports
+      # and how the code calls t() and tPlural().
       - name: Install dependencies
         run: npm ci
 
       - name: Parse-check every browser JS module
         run: npm run test:parse
+
+      - name: Check translation catalogs and t() calls
+        run: npm run test:i18n
 
       - name: Run Web JS unit tests with coverage
         run: npm run test:web:coverage

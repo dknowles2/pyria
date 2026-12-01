@@ -51,6 +51,9 @@ jobs:
       - name: Check player-facing text against rule 0
         run: npm run test:text
 
+      - name: Check translation catalogs and t() calls
+        run: npm run test:i18n
+
   deploy:
     name: Deploy to Cloudflare Workers
     needs: test-and-build
