@@ -15,6 +15,7 @@ import {
   logAttempt,
   logGuestTrialAttempt,
   logUsageEvent,
+  postJsErrorReport,
   createDefaultSaveState,
   isGuestMode,
   listGuestSaves,
@@ -28,7 +29,7 @@ import {
   previewHeroPlayToken,
   redeemHeroPlayToken,
   logoutSession,
-} from './api.js?v=20261128a';
+} from './api.js?v=20261130a';
 import { audio } from './audio.js?v=20261127zb';
 import { music, resolveRegionTheme } from './music.js?v=20261127j';
 import { pyRunner } from './pyRunner.js?v=20261130c';
@@ -38,8 +39,9 @@ import {
   installGlobalErrorHandlers,
   reportGameError,
   setErrorNotifier,
-} from './errorGuard.js?v=20261130a';
-import { WorldEngine } from './world.js?v=20261130d';
+  setErrorReporter,
+} from './errorGuard.js?v=20261130b';
+import { WorldEngine } from './world.js?v=20261130e';
 import {
   HERO_FORGE_QUICK_KEYS,
   ModalManager,
@@ -3258,6 +3260,18 @@ async function init() {
   // toast they can read instead of a game that stops responding.
   installGlobalErrorHandlers();
   setErrorNotifier(() => showGlitchNotice(t('error.glitch')));
+  // A new kind of break is reported once, anonymously, so it can be fixed
+  // without a player having to tell anyone. The local dev server has no
+  // endpoint for it. errorGuard.js scrubs the report; `redact` names strings
+  // that must never leave the browser even inside an error message.
+  setErrorReporter(
+    (report) => (state.me?.mode === 'local' ? false : postJsErrorReport(report)),
+    () => ({
+      era: state.activeSave?.eraId || state.era?.id || '',
+      realm: state.activeRealm?.id || '',
+      redact: [state.activeSave?.heroName, state.activeSave?.id, state.me?.auth?.heroName],
+    })
+  );
 
   const pendingPlayToken = capturePendingPlayToken();
   try {

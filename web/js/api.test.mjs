@@ -25,6 +25,7 @@ import {
   logoutSession,
   normalizeMe,
   normalizeSave,
+  postJsErrorReport,
   redeemHeroCode,
   resetMeCache,
   updateGuestSave,
@@ -398,6 +399,59 @@ test('remote API helpers send expected requests, normalize responses, and surfac
       (err) => err instanceof Error && err.status === 502 && err.detail === '502 Bad Gateway'
     );
   } finally {
+    globalThis.fetch = prevFetch;
+  }
+});
+
+test('postJsErrorReport sends with sendBeacon when the browser has it', () => {
+  const prevNav = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const prevFetch = globalThis.fetch;
+  const beacons = [];
+  Object.defineProperty(globalThis, 'navigator', {
+    configurable: true,
+    value: { sendBeacon: (url, blob) => (beacons.push([url, blob]), true) },
+  });
+  globalThis.fetch = () => {
+    throw new Error('fetch should not run');
+  };
+  try {
+    assert.equal(postJsErrorReport({ name: 'Error', message: 'x' }), true);
+    assert.equal(beacons.length, 1);
+    assert.equal(beacons[0][0], '/api/telemetry/js-error');
+    assert.equal(beacons[0][1].type, 'application/json');
+  } finally {
+    if (prevNav) Object.defineProperty(globalThis, 'navigator', prevNav);
+    else delete globalThis.navigator;
+    globalThis.fetch = prevFetch;
+  }
+});
+
+test('postJsErrorReport falls back to a keepalive fetch and never throws', async () => {
+  const prevNav = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const prevFetch = globalThis.fetch;
+  const calls = [];
+  Object.defineProperty(globalThis, 'navigator', {
+    configurable: true,
+    value: { sendBeacon: () => false },
+  });
+  globalThis.fetch = (url, opts) => {
+    calls.push([url, opts]);
+    return Promise.reject(new Error('offline'));
+  };
+  try {
+    assert.equal(postJsErrorReport({ name: 'Error', message: 'x' }), true);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0][1].keepalive, true);
+    assert.equal(calls[0][1].credentials, 'omit');
+    assert.deepEqual(JSON.parse(calls[0][1].body), { name: 'Error', message: 'x' });
+    await new Promise((r) => setTimeout(r, 0));
+    assert.equal(postJsErrorReport(null), false);
+    const cyclic = {};
+    cyclic.self = cyclic;
+    assert.equal(postJsErrorReport(cyclic), false);
+  } finally {
+    if (prevNav) Object.defineProperty(globalThis, 'navigator', prevNav);
+    else delete globalThis.navigator;
     globalThis.fetch = prevFetch;
   }
 });

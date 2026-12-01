@@ -183,6 +183,7 @@ Configure these in your Cloudflare Workers project (via `wrangler secret put` or
 | `GOOGLE_CLIENT_ID` | Google OAuth 2.0 Web Client ID (authorized redirect URI: `https://<your-domain>/api/auth/google/callback`) |
 | `GOOGLE_CLIENT_SECRET` | Google OAuth 2.0 Web Client Secret |
 | `PYRIA_ADMIN_EMAILS` | Comma-separated list of admin email addresses (grants All Accounts view & `assign-owner` in `/console`) |
+| `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY`, `GITHUB_ISSUE_REPO` | *Optional.* Turn on auto-filed GitHub issues for uncaught browser errors. See [Crash Reports](#4-crash-reports-auto-filed-github-issues). |
 
 #### D1 Migrations & Deploy
 ```bash
@@ -212,7 +213,30 @@ Pyria tracks privacy-safe per-trial telemetry (`difficultyMode`, `isPractice`, n
   - Prioritize 🟣 **Possible Bug** and 🔴 **Too Hard** trials (high Tier-3 hint usage, elevated parent overrides, or `AssertionError` spikes), then check 🟡 **Too Easy** trials.
   - Adjust prompts, starter code, hints, or tests in local `/builder`, commit & push to `main`, and compare before vs. after using the drill-down **Cutoff Date** (with **Since** cleared and a wide enough Time Window) 2–4 weeks later.
 
-### 4. Run Tests
+### 4. Crash Reports (Auto-Filed GitHub Issues)
+When Pyria's own JavaScript throws (not the player's Python), `web/js/errorGuard.js` keeps the game running and, the first time a given break is seen in a page load, sends **one anonymous report** to `POST /api/telemetry/js-error` (at most 10 per session, via `navigator.sendBeacon` with a `keepalive` fetch fallback).
+
+- **What is sent**: only `name` (e.g. `ReferenceError`), a scrubbed `message` (≤200 chars; quoted values, URLs, emails, Hero Codes, UUIDs, hex ids, long numbers and the hero's name are removed in the browser), up to two `frames` reduced to `module.js:line` from Pyria's own origin, `where` (the guarded call site), `build` (the `?v=` stamp), and the `era` / `realm` ids. Never the stack, hero name, Hero Code, save id, page URL or locale query, cookies, or player code. Errors whose stack runs only through another origin (browser extensions) and opaque `Script error.` events are not sent.
+- **What the worker does**: same-origin check, a per-IP rate limit (30 per 10 minutes), and a strict field allowlist (`validateJsErrorPayload` in `worker/validation.ts`; any other field is a `400`), plus a second server-side scrub of the message. The route runs before auth is resolved, so a report is never linked to a hero, save, or parent even if a session cookie rides along. The IP address is used only as the key of the shared `rate_limits` counter (pruned after about a day) and is never stored with a report.
+- **Storage** (`js_error_reports`, `migrations/0007_js_error_reports.sql`): one row per fingerprint (SHA-256 of name, message and top frame) holding first/last seen, a count, one sample payload, and the GitHub issue number once filed. At most 500 distinct breaks are held; rows are deleted **90 days** after a break was last seen.
+- **Issue filing** (`worker/jsErrors.ts`, hourly cron `17 * * * *`): files one GitHub issue per new fingerprint (max 5 per run) and, for a fingerprint that already has an issue, adds a comment once it has at least 10 new reports and at least doubled since the last update (max 10 per run). It never opens a second issue for the same break. Issues are public in `GITHUB_ISSUE_REPO` and contain only the scrubbed fields above.
+
+**Turning it on** (until all four are set, the cron only prunes old rows):
+
+1. Create a GitHub App (Settings → Developer settings → GitHub Apps) with **Repository permissions → Issues: Read and write** and nothing else; no webhook needed. Generate a private key and note the App ID.
+2. Install the App on the repository that should receive issues, and note the installation id from the installation URL (`.../settings/installations/<id>`).
+3. Store the values as Worker secrets (never in `wrangler.jsonc` or any committed file):
+   ```bash
+   npx wrangler secret put GITHUB_APP_ID
+   npx wrangler secret put GITHUB_APP_INSTALLATION_ID
+   npx wrangler secret put GITHUB_APP_PRIVATE_KEY < path/to/app.private-key.pem
+   npx wrangler secret put GITHUB_ISSUE_REPO        # e.g. owner/pyria
+   npx wrangler secret put GITHUB_ISSUE_LABELS      # optional, comma separated, labels must already exist
+   ```
+   The PEM GitHub downloads (`BEGIN RSA PRIVATE KEY`, PKCS#1) works as is; PKCS#8 works too.
+4. Apply the migration (`npx wrangler d1 migrations apply pyria-db --remote`) and deploy.
+
+### 5. Run Tests
 ```bash
 npm run test:all        # Full verification pipeline (assets, typecheck, worker, web, content, parse, text, python)
 ```
@@ -228,7 +252,7 @@ npm test                # Cloudflare Worker + D1 Vitest suite
 npm run test:python     # Local Python server unit tests
 ```
 
-### 5. Recapture Screenshots
+### 6. Recapture Screenshots
 
 The gameplay and console screenshots in this README and on [pyria.dev](https://pyria.dev) are captured from the running game at `1024x608`. After changing a captured realm's map, renderer, sprites or HUD, refresh them:
 
