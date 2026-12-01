@@ -3,7 +3,7 @@
 import { audio } from './audio.js?v=20261127i';
 import { t, tPlural } from './i18n.js?v=20261130c';
 import { music } from './music.js?v=20261127j';
-import { pyRunner } from './pyRunner.js?v=20261130c';
+import { pyRunner } from './pyRunner.js?v=20261130d';
 import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261130d';
 import { phaseTests, runsFromResult } from './bossTests.js?v=20261130a';
 import {
