@@ -1,5 +1,6 @@
 // Crisp HTML5 Canvas Overworld Engine for Pyria (8-Bit, 16-Bit, 32-Bit Isometric 2.5D, 64-Bit N64 3D)
 
+import { reportGameError, safeCall } from './errorGuard.js?v=20261130a';
 import { t } from './i18n.js?v=20261130c';
 
 import { audio } from './audio.js?v=20261127i';
@@ -213,9 +214,7 @@ export class WorldEngine {
         const dHero = Math.hypot(clicked.x + 0.5 - this.hero.x, clicked.y + 0.5 - this.hero.y);
         const maxDist = this.eraKey === '64bit' ? 3.6 : 3.2;
         if (dHero <= maxDist) {
-          if (this.callbacks.onInteract) {
-            this.callbacks.onInteract(clicked);
-          }
+          this.emit('onInteract', clicked);
           return;
         }
       }
@@ -489,14 +488,36 @@ export class WorldEngine {
     }
   }
 
+  /**
+   * Calls one of the host's callbacks without letting it take the engine down.
+   * The engine updates its own state before it emits, so a callback that
+   * throws costs its UI update and nothing more.
+   */
+  emit(name, ...args) {
+    const cb = this.callbacks?.[name];
+    if (typeof cb !== 'function') return undefined;
+    return safeCall(`world.${name}`, cb, ...args);
+  }
+
   startLoop() {
     if (this.rafId) cancelAnimationFrame(this.rafId);
     this.lastTimestamp = performance.now();
     const tick = (now) => {
       const dt = Math.min(0.05, (now - this.lastTimestamp) / 1000);
       this.lastTimestamp = now;
-      this.update(dt);
-      this.render();
+      // Each phase is guarded on its own, and the next frame is scheduled
+      // either way. A throw in here used to end the chain for good, which is
+      // what a frozen game actually was.
+      try {
+        this.update(dt);
+      } catch (err) {
+        reportGameError('world.update', err);
+      }
+      try {
+        this.render();
+      } catch (err) {
+        reportGameError('world.render', err);
+      }
       this.rafId = requestAnimationFrame(tick);
     };
     this.rafId = requestAnimationFrame(tick);
@@ -756,9 +777,7 @@ export class WorldEngine {
     const nextRegionId = activeRegion ? activeRegion.id : null;
     if (nextRegionId !== this.currentRegionId) {
       this.currentRegionId = nextRegionId;
-      if (this.callbacks.onRegionChange) {
-        this.callbacks.onRegionChange(activeRegion);
-      }
+      this.emit('onRegionChange', activeRegion);
     }
 
     // Nearest interactable entity
@@ -773,9 +792,7 @@ export class WorldEngine {
     }
     if (nearest?.id !== this.nearestEntity?.id) {
       this.nearestEntity = nearest;
-      if (this.callbacks.onNearestEntityChange) {
-        this.callbacks.onNearestEntityChange(nearest);
-      }
+      this.emit('onNearestEntityChange', nearest);
     }
   }
 
@@ -810,8 +827,8 @@ export class WorldEngine {
 
   triggerInteract() {
     if (this.isInputLocked()) return;
-    if (this.nearestEntity && this.callbacks.onInteract) {
-      this.callbacks.onInteract(this.nearestEntity);
+    if (this.nearestEntity) {
+      this.emit('onInteract', this.nearestEntity);
     }
   }
 
@@ -913,9 +930,7 @@ export class WorldEngine {
     this.trail = [];
     this.snapCameraToHero();
     audio.playPortal();
-    if (this.callbacks.onFastTravel) {
-      this.callbacks.onFastTravel(ent);
-    }
+    this.emit('onFastTravel', ent);
     return { ok: true, entity: ent };
   }
 
@@ -1020,9 +1035,7 @@ export class WorldEngine {
       label: targetEntity.label || 'Objective',
     };
     audio.playClick();
-    if (this.callbacks.onAutoPathChange) {
-      this.callbacks.onAutoPathChange(this.autoPath);
-    }
+    this.emit('onAutoPathChange', this.autoPath);
     return { ok: true, arrived: false, entity: targetEntity, steps: waypoints.length };
   }
 
@@ -1039,9 +1052,7 @@ export class WorldEngine {
   cancelAutoPath() {
     if (!this.autoPath) return;
     this.autoPath = null;
-    if (this.callbacks.onAutoPathChange) {
-      this.callbacks.onAutoPathChange(null);
-    }
+    this.emit('onAutoPathChange', null);
   }
 
   finishAutoPath() {
@@ -1056,9 +1067,7 @@ export class WorldEngine {
         this.hero.moveY = 0;
       }
     }
-    if (this.callbacks.onAutoPathChange) {
-      this.callbacks.onAutoPathChange(null);
-    }
+    this.emit('onAutoPathChange', null);
   }
 
   findMinimapMarkerAt(cx, cy) {
@@ -1083,9 +1092,7 @@ export class WorldEngine {
       this.fastTravelToEntity(marker.entity);
     } else {
       const res = this.startAutoPathToEntity(marker.entity);
-      if (this.callbacks.onMinimapAutoPath) {
-        this.callbacks.onMinimapAutoPath(marker.entity, res);
-      }
+      this.emit('onMinimapAutoPath', marker.entity, res);
     }
   }
 

@@ -34,7 +34,12 @@ import { music, resolveRegionTheme } from './music.js?v=20261127j';
 import { pyRunner } from './pyRunner.js?v=20261130b';
 import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261130b';
 import { SpriteManager } from './sprites.js?v=20261130a';
-import { WorldEngine } from './world.js?v=20261130c';
+import {
+  installGlobalErrorHandlers,
+  reportGameError,
+  setErrorNotifier,
+} from './errorGuard.js?v=20261130a';
+import { WorldEngine } from './world.js?v=20261130d';
 import {
   HERO_FORGE_QUICK_KEYS,
   ModalManager,
@@ -204,6 +209,29 @@ function showToast(message) {
   setTimeout(() => {
     el.remove();
   }, 3400);
+}
+
+/**
+ * The crash guard's notice. It cannot use showToast(): #toast-container lives
+ * inside the game screen, so a glitch on the title screen or behind a trial
+ * modal would post a toast nobody can see. This one is pinned to the page.
+ */
+function showGlitchNotice(message) {
+  let container = document.getElementById('glitch-notice-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'glitch-notice-container';
+    container.className = 'toast-container toast-floating';
+    container.setAttribute('aria-live', 'polite');
+    document.body.appendChild(container);
+  }
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = message;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.remove();
+  }, 5200);
 }
 
 function getNpc(npcId) {
@@ -3226,6 +3254,11 @@ async function handlePendingPlayToken(playToken) {
 }
 
 async function init() {
+  // Up first, so a throw anywhere after this point reaches the player as a
+  // toast they can read instead of a game that stops responding.
+  installGlobalErrorHandlers();
+  setErrorNotifier(() => showGlitchNotice(t('error.glitch')));
+
   const pendingPlayToken = capturePendingPlayToken();
   try {
     const [me, englishConfig, spriteManifest, tilesetManifest] = await Promise.all([
@@ -3332,7 +3365,7 @@ async function init() {
       await handlePendingPlayToken(pendingPlayToken);
     }
   } catch (err) {
-    console.error('Pyria boot failed:', err);
+    reportGameError('boot', err);
     const listEl = $('#saves-list');
     if (listEl) {
       listEl.innerHTML = `<div class="empty-state">${t('boot.failed', {

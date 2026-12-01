@@ -466,6 +466,7 @@ export const messages = {
   'egg.findMore.one': 'Find <strong>{count} more</strong> Easter Egg to earn your next Bonus Hint! (Current Bonus Hints: <strong>{hints}</strong>)',
   'egg.findMore.other': 'Find <strong>{count} more</strong> Easter Eggs to earn your next Bonus Hint! (Current Bonus Hints: <strong>{hints}</strong>)',
   'egg.unlockedBonusHint': '✨ You discovered 2 Easter Eggs and unlocked <strong>+1 Bonus Hint</strong>!',
+  'error.glitch': 'Oops, a glitch popped up! You can keep playing. If something looks wrong, reload the page.',
   'error.tryAgain': 'Try again',
   'forge.pipIntro': 'Change your name, skin, hair, or tunic using real Python calls! Click any Spellbook pill on the left, then press {run}. Include {confirm} to launch into Whispering Meadow!',
   'forge.saveFailed': 'Could not save hero: {detail}',

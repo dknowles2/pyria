@@ -159,6 +159,19 @@ function installWorldGlobals() {
 
 const meadowMap = JSON.parse(fs.readFileSync(MEADOW_MAP_PATH, 'utf8'));
 
+/**
+ * The guard module instance world.js actually talks to. Its import carries a
+ * ?v= cache-busting query, and a specifier with a different query is a
+ * different module instance with its own report log, so the version is read
+ * out of world.js rather than written twice.
+ */
+async function importGuardAsWorldSeesIt() {
+  const worldSrc = fs.readFileSync(path.resolve(__dirname, '..', 'web', 'js', 'world.js'), 'utf8');
+  const spec = worldSrc.match(/from '\.\/(errorGuard\.js[^']*)'/);
+  assert.ok(spec, 'world.js should import errorGuard.js');
+  return import(`../web/js/${spec[1]}`);
+}
+
 test('WorldEngine game loop moves the hero across frames for all boot tiers without throwing', async () => {
   const env = installWorldGlobals();
   try {
@@ -267,6 +280,131 @@ test('WorldEngine respects pause lock, collision boundaries, and virtual thumbst
 
     world.destroy();
   } finally {
+    env.restore();
+  }
+});
+
+// The freeze this guard exists for: main.js called tPlural() without importing
+// it, so the label drawn for a rune-locked boss threw a ReferenceError inside
+// onNearestEntityChange. startLoop() schedules the next frame at the end of its
+// tick, so that one throw ended the frame chain and the game stopped dead.
+test('a throwing host callback cannot stop the game loop', async () => {
+  const env = installWorldGlobals();
+  const consoleError = console.error;
+  console.error = () => {};
+  try {
+    const { WorldEngine } = await import('../web/js/world.js');
+    const { getErrorReports, resetErrorGuardForTests, setErrorNotifier } =
+      await importGuardAsWorldSeesIt();
+    resetErrorGuardForTests();
+    let notices = 0;
+    setErrorNotifier(() => {
+      notices += 1;
+    });
+
+    let calls = 0;
+    const world = new WorldEngine(makeCanvas(), makeSprites(), {
+      onNearestEntityChange: () => {
+        calls += 1;
+        throw new ReferenceError('tPlural is not defined');
+      },
+    });
+    const save = {
+      heroName: 'Rowan',
+      visualEra: '8bit',
+      realmId: meadowMap.id,
+      solvedTrials: [],
+      completedTrials: [],
+      openedChests: [],
+      rescuedDragons: [],
+      appearance: {},
+    };
+    world.loadMap(meadowMap, save);
+    const spawnX = world.hero.x;
+    const spawnY = world.hero.y;
+
+    // Stand the hero on a marker so the nearest-entity callback fires.
+    const marker = (meadowMap.entities || [])[0];
+    assert.ok(marker, 'meadow map should have at least one entity');
+    world.hero.x = marker.x + 0.5;
+    world.hero.y = marker.y + 0.5;
+
+    const clockAtThrow = world.time;
+    env.stepFrame(50);
+    assert.equal(calls, 1, 'the callback ran and threw');
+
+    // The point of the guard: the loop is still scheduling frames, update()
+    // still advances the world clock, and the engine's own bookkeeping carried
+    // on past the broken callback.
+    assert.ok(env.rafQueue.length > 0, 'loop must stay alive after a callback throws');
+    for (let i = 0; i < 5; i++) env.stepFrame(50);
+    assert.ok(world.time > clockAtThrow, 'update keeps running after a callback throws');
+    assert.ok(env.rafQueue.length > 0, 'loop is still alive several frames later');
+
+    // Walking away changes the nearest entity again, so the throwing callback
+    // is reached a second time and still cannot stop anything.
+    world.hero.x = spawnX;
+    world.hero.y = spawnY;
+    env.stepFrame(50);
+    assert.equal(calls, 2, 'the callback is reached again after the first throw');
+
+    world.keys.add('d');
+    for (let i = 0; i < 5; i++) env.stepFrame(50);
+    assert.ok(world.hero.x > spawnX, 'the keyboard still moves the hero');
+
+    const reports = getErrorReports();
+    assert.equal(reports.length, 1, 'the break is recorded once, not once per frame');
+    assert.equal(reports[0].label, 'world.onNearestEntityChange');
+    assert.equal(reports[0].message, 'ReferenceError: tPlural is not defined');
+    assert.equal(notices, 1, 'the player is told once');
+
+    world.destroy();
+    resetErrorGuardForTests();
+  } finally {
+    console.error = consoleError;
+    env.restore();
+  }
+});
+
+test('a throwing renderer leaves movement and the loop working', async () => {
+  const env = installWorldGlobals();
+  const consoleError = console.error;
+  console.error = () => {};
+  try {
+    const { WorldEngine } = await import('../web/js/world.js');
+    const { getErrorReports, resetErrorGuardForTests } = await importGuardAsWorldSeesIt();
+    resetErrorGuardForTests();
+
+    const world = new WorldEngine(makeCanvas(), makeSprites(), {});
+    world.loadMap(meadowMap, {
+      heroName: 'Rowan',
+      visualEra: '8bit',
+      realmId: meadowMap.id,
+      solvedTrials: [],
+      completedTrials: [],
+      openedChests: [],
+      rescuedDragons: [],
+      appearance: {},
+    });
+    world.render = () => {
+      throw new TypeError('ctx is null');
+    };
+
+    const startX = world.hero.x;
+    world.keys.add('d');
+    for (let i = 0; i < 10; i++) env.stepFrame(50);
+
+    assert.ok(env.rafQueue.length > 0, 'loop must stay alive while render throws');
+    assert.ok(world.hero.x > startX, 'update still runs when render throws');
+    const reports = getErrorReports();
+    assert.equal(reports.length, 1, 'ten thrown frames collapse into one report');
+    assert.equal(reports[0].label, 'world.render');
+    assert.equal(reports[0].count, 10);
+
+    world.destroy();
+    resetErrorGuardForTests();
+  } finally {
+    console.error = consoleError;
     env.restore();
   }
 });
