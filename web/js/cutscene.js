@@ -4,7 +4,7 @@
 
 import { audio } from './audio.js?v=20261127zb';
 import { t } from './i18n.js?v=20261130c';
-import { OpeningCutsceneRenderer } from './cutscene3d.js?v=20261130b';
+import { OpeningCutsceneRenderer } from './cutscene3d.js?v=20261201a';
 import {
   ATLAS_GRID,
   CELL_CORE,

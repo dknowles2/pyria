@@ -116,7 +116,7 @@ Run the relevant test suites before completing changes:
 
 ```bash
 npm run test:content   # Validate content JSON schemas, AST constructs & curriculum rules
-npm run test:parse     # Parse-check every browser JS module (test:web only loads some)
+npm run test:parse     # Parse-check every browser JS module (test:web only loads some), and catch locals that hide imports such as t()
 npm run test:text      # Check player-facing text against rule 0 (plain English for ~10yo)
 npm run test:i18n      # Translation catalogs & content overlays (stale, frozen fields, parity)
 npm run test:web       # Web client & build script unit tests

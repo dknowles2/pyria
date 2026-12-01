@@ -557,20 +557,20 @@ export class ModalManager {
       { key: 'tier4_secret', label: t('hint.tier4Secret'), customText: buildTier4SecretHint() },
     ];
 
-    const renderHintBoxHtml = (t) => {
-      if (t.key === 'tier4_secret' && trial.trialType !== 'multiple_choice' && trial.referenceSolution) {
+    const renderHintBoxHtml = (tier) => {
+      if (tier.key === 'tier4_secret' && trial.trialType !== 'multiple_choice' && trial.referenceSolution) {
         return `
           <div class="hint-box" style="margin-bottom:8px;">
-            <div class="hint-box-title">🐉 ${escapeHtml(t.label)}</div>
+            <div class="hint-box-title">🐉 ${escapeHtml(tier.label)}</div>
             <div style="margin-bottom:6px;">${t('modal.here-is-a-working')}</div>
             <pre class="mc-code-snippet"><code>${escapeHtml(trial.referenceSolution.trim())}</code></pre>
           </div>
         `;
       }
-      const text = t.customText ?? trial.hints?.[t.key] ?? '';
+      const text = tier.customText ?? trial.hints?.[tier.key] ?? '';
       return `
         <div class="hint-box" style="margin-bottom:8px;">
-          <div class="hint-box-title">🐉 ${escapeHtml(t.label)}</div>
+          <div class="hint-box-title">🐉 ${escapeHtml(tier.label)}</div>
           <div>${renderSafeMarkdown(text)}</div>
         </div>
       `;
