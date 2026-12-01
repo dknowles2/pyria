@@ -3,6 +3,7 @@
 import { t } from './i18n.js?v=20261130c';
 
 import { audio } from './audio.js?v=20261127i';
+import { arenaForTest, formatTestVars } from './bossTests.js?v=20261130a';
 
 const TILE_PX = 40;
 
@@ -312,11 +313,14 @@ export class BossArenaRenderer {
     this.phase = phase;
     this.phaseIndex = phaseIndex;
     this.theme = theme || phase?.arena?.theme || 'meadow';
+    this.variant = null;
+    this.arena = arenaForTest(phase, null);
 
     this.speed = 1;
     this.rafId = null;
     this.destroyed = false;
     this.lastPlayback = null;
+    this.activeSequenceToken = 0;
 
     this.reset();
     this._startLoop();
@@ -326,6 +330,15 @@ export class BossArenaRenderer {
     this.phase = phase;
     this.phaseIndex = phaseIndex;
     this.theme = phase?.arena?.theme || this.theme;
+    this.variant = null;
+    this.arena = arenaForTest(phase, null);
+    this.reset();
+  }
+
+  /** Shows one of the phase's tests: null for Test 1, or a variant for the others. */
+  setVariant(variant = null) {
+    this.variant = variant || null;
+    this.arena = arenaForTest(this.phase, this.variant);
     this.reset();
   }
 
@@ -334,7 +347,7 @@ export class BossArenaRenderer {
   }
 
   reset() {
-    const arena = this.phase?.arena || { width: 5, height: 3, tiles: ['#####', '#...#', '#####'], heroStart: { x: 1, y: 1 }, bossPos: { x: 3, y: 1 } };
+    const arena = this.arena || { width: 5, height: 3, tiles: ['#####', '#...#', '#####'], heroStart: { x: 1, y: 1 }, bossPos: { x: 3, y: 1 } };
     this.gridW = arena.width || (arena.tiles?.[0]?.length || 5);
     this.gridH = arena.height || (arena.tiles?.length || 3);
 
@@ -358,7 +371,8 @@ export class BossArenaRenderer {
     this.projectile = null; // { fromX, fromY, toX, toY, startAt, dur, color, onImpact }
     this.popups = []; // { text, x, y, color, startAt, dur }
     this.particles = []; // { x, y, vx, vy, color, size, startAt, dur }
-    this.activeSequenceToken = 0;
+    // Stop any playback still running against the old layout.
+    this.activeSequenceToken += 1;
   }
 
   _startLoop() {
@@ -411,7 +425,7 @@ export class BossArenaRenderer {
   triggerBossTaunt() {
     this.bossState = 'taunt';
     this.bossStateAt = performance.now();
-    const bp = this.phase?.arena?.bossPos || { x: this.gridW - 1, y: 1 };
+    const bp = this.arena?.bossPos || { x: this.gridW - 1, y: 1 };
     this._addPopup('!', bp.x, bp.y, '#e879f9', 650);
   }
 
@@ -435,8 +449,8 @@ export class BossArenaRenderer {
 
     const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     const stepMs = () => (this.speed === 2 ? 110 : 220);
-    const bp = this.phase?.arena?.bossPos || { x: this.gridW - 1, y: 1 };
-    const dp = this.phase?.arena?.dragonPos || null;
+    const bp = this.arena?.bossPos || { x: this.gridW - 1, y: 1 };
+    const dp = this.arena?.dragonPos || null;
     const elem = ELEMENT_COLORS[this.boss?.element] || ELEMENT_COLORS.Lightning;
 
     let hadSpellAction = false;
@@ -641,7 +655,7 @@ export class BossArenaRenderer {
 
   render(now) {
     const ctx = this.ctx;
-    const arena = this.phase?.arena;
+    const arena = this.arena;
     if (!arena) return;
 
     const w = this.canvas.width;
@@ -874,32 +888,38 @@ export class BossArenaRenderer {
       ctx.fillText(pop.text, Math.round(pop.x), Math.round(py));
     }
 
-    // 10. Subtle Corner HUD Pill for live Shield / Rune / Arena Variables
-    const hudParts = [];
+    // 10. Corner HUD: Shield / Rune, then each starting value as a line of Python
+    const hudLines = [];
+    const statParts = [];
     if (arena.shield !== undefined && arena.shield !== null) {
-      hudParts.push(`Shield: ${arena.shield}`);
+      statParts.push(`Shield: ${arena.shield}`);
     }
     if (arena.rune !== undefined && arena.rune !== null) {
-      hudParts.push(`Rune: ${arena.rune}`);
+      statParts.push(`Rune: ${arena.rune}`);
     }
-    if (arena.envVars && typeof arena.envVars === 'object') {
-      for (const [k, v] of Object.entries(arena.envVars)) {
-        hudParts.push(`${k}: ${v}`);
-      }
+    if (statParts.length > 0) hudLines.push({ text: statParts.join(' · '), code: false });
+    for (const line of formatTestVars(arena.envVars)) {
+      hudLines.push({ text: line, code: true });
     }
-    if (hudParts.length > 0) {
-      const label = hudParts.join(' · ');
-      ctx.font = 'bold 10px ui-monospace, SFMono-Regular, Menlo, monospace';
-      const tw = ctx.measureText(label).width;
-      const pillW = Math.min(w - 8, tw + 12);
-      ctx.fillStyle = 'rgba(11, 16, 32, 0.84)';
-      ctx.fillRect(4, 4, pillW, 18);
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(4.5, 4.5, pillW - 1, 17);
-      ctx.fillStyle = '#e0f2fe';
+    let hudY = 4;
+    for (const line of hudLines) {
+      ctx.font = line.code
+        ? 'bold 13px ui-monospace, SFMono-Regular, Menlo, monospace'
+        : 'bold 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      const lineH = line.code ? 22 : 18;
+      const tw = ctx.measureText(line.text).width;
+      const pillW = Math.min(w - 8, tw + 14);
+      ctx.fillStyle = 'rgba(11, 16, 32, 0.9)';
+      ctx.fillRect(4, hudY, pillW, lineH);
+      ctx.strokeStyle = line.code ? 'rgba(250, 204, 21, 0.85)' : 'rgba(56, 189, 248, 0.65)';
+      ctx.lineWidth = line.code ? 2 : 1;
+      ctx.strokeRect(4.5, hudY + 0.5, pillW - 1, lineH - 1);
+      ctx.fillStyle = line.code ? '#fef3c7' : '#e0f2fe';
       ctx.textAlign = 'left';
-      ctx.fillText(label, 10, 16);
+      ctx.textBaseline = 'middle';
+      ctx.fillText(line.text, 11, hudY + lineH / 2 + 1);
+      ctx.textBaseline = 'alphabetic';
+      hudY += lineH + 3;
     }
   }
 }

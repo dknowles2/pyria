@@ -20,7 +20,7 @@ import {
   computeFreedomFrame,
   drawFreedomFrame,
 } from './dragonFreedom.js?v=20261130a';
-import { drawProceduralDragon } from './bossArena.js?v=20261130c';
+import { drawProceduralDragon } from './bossArena.js?v=20261130d';
 import { drawCutscene3DStage } from './renderer3d.js?v=20261130a';
 
 function escapeHtml(str) {

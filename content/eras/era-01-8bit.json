@@ -2590,8 +2590,8 @@
           "id": "trial-03-06",
           "trialType": "boss_battle",
           "title": "Boss Battle: Magma Mech",
-          "storyPrompt": "Magma Mech guards Emberwing's fiery prison! Use `if`, `else`, comparisons, and `True`/`False` switches to outsmart its shifting attacks.",
-          "objective": "Defeat Magma Mech across 3 phases using if/else, comparisons (> and ==), and booleans.",
+          "storyPrompt": "Magma Mech guards Emberwing's fiery prison! It never fights the same way twice. In every phase it runs your code two times with a different value, so use `if` and `else` to pick the right move each time.",
+          "objective": "Defeat Magma Mech across 3 phases. Each phase runs your code twice with different values, so use if/else, comparisons (> and ==), and True/False to handle both.",
           "concepts": [
             "variables",
             "comparisons",
@@ -2614,7 +2614,7 @@
               "spriteKey": "boss_magma_mech",
               "element": "Fire",
               "maxHp": 3,
-              "introLine": "My furnace changes heat every second! Only smart if and else spells can break my armor.",
+              "introLine": "I never fight the same way twice! Only code with both an if and an else can keep up with me.",
               "defeatLine": "My lock melted! Emberwing is breaking out!"
             },
             "skillRecap": {
@@ -2669,11 +2669,11 @@
                 "id": "p1",
                 "title": "Dodge the Shifting Lava",
                 "mode": "maze",
-                "taunt": "My lava shifts every second! Pick the open path with if and else!",
-                "pipTip": "Check the `path_up_clear` box! If it is `True`, step up; otherwise, step down. Then move right and call `interact()`.",
-                "objective": "If `path_up_clear == True`, call `move_up()`; otherwise, call `move_down()`. After that, call `move_right()` and `interact()`.",
+                "taunt": "My lava moves every round! Sometimes the top lane is open, and sometimes the bottom one. Pick wrong and you hit a wall!",
+                "pipTip": "`path_up_clear` tells you which lane is open. `True` means the top lane and `False` means the bottom lane. Your code runs once for each lane, so it needs an `if` and an `else`.",
+                "objective": "If `path_up_clear == True`, call `move_up()`. Otherwise, call `move_down()`. Then call `move_right()` and `interact()` with no indent, so they run for both lanes and flip the cooling switch.",
                 "hitReaction": "Hiss! You cooled my magma bridge!",
-                "failTaunt": "Too hot! Check path_up_clear with if and else so your code works on either lane!",
+                "failTaunt": "Too hot! Your code has to work for both lanes. Check path_up_clear with if and else!",
                 "arena": {
                   "width": 6,
                   "height": 5,
@@ -2756,9 +2756,9 @@
                 "id": "p2",
                 "title": "Counter the Heat Shield",
                 "mode": "arena",
-                "taunt": "Check my heat! Over 50 means hit me with ICE, otherwise hit me with FLAME!",
-                "pipTip": "Use `heat > 50` inside your `if` check so your spell counters both high heat and low heat.",
-                "objective": "If `heat > 50`, call `cast_spell(\"ICE\")`; otherwise, call `cast_spell(\"FLAME\")`.",
+                "taunt": "My heat goes up and down! Over 50, I am red-hot. At 50 or less, my armor cools down and turns hard as rock!",
+                "pipTip": "ICE cracks red-hot metal, and FLAME cracks cold, hard armor. Check `heat > 50` to pick the right spell.",
+                "objective": "If `heat > 50`, call `cast_spell(\"ICE\")`. Otherwise, call `cast_spell(\"FLAME\")`. Magma Mech tests your code at heat 75 and at heat 30.",
                 "hitReaction": "Steam everywhere! My armor cracked!",
                 "failTaunt": "Wrong element! Use heat > 50 with if and else!",
                 "arena": {
@@ -2805,7 +2805,7 @@
                 ],
                 "variants": [
                   {
-                    "label": "Cool Shield (30)",
+                    "label": "Cool Armor (30)",
                     "overrides": {
                       "heat": 30
                     },
@@ -2823,13 +2823,13 @@
               },
               {
                 "id": "p3",
-                "title": "Unlock Emberwing's Core",
+                "title": "Hit the Weak Spot",
                 "mode": "arena",
-                "taunt": "Only the exact weak spot \"CORE\" can shatter my lock!",
-                "pipTip": "Remember `==` compares two values, while `=` stores a value in `unlocked`.",
-                "objective": "If `spot == \"CORE\"`, store `True` in `unlocked` and call `cast_spell(\"FREE\")`; otherwise, store `False` in `unlocked`.",
+                "taunt": "I keep spinning around! Sometimes my soft CORE faces you, and sometimes my hard ARMOR does. Only a hit on my CORE opens Emberwing's lock!",
+                "pipTip": "`spot` tells you which side is facing you. Use two equals signs, `==`, to check it. One `=` stores a value, like `unlocked = True`.",
+                "objective": "If `spot == \"CORE\"`, store `True` in `unlocked` and call `cast_spell(\"FREE\")`. Otherwise, store `False` in `unlocked` and do not cast, because a spell just bounces off my armor. Your code runs once with \"CORE\" and once with \"ARMOR\".",
                 "hitReaction": "My lock melted! Emberwing is breaking out!",
-                "failTaunt": "Use == to check if spot equals \"CORE\", and check your 4-space indent!",
+                "failTaunt": "Missed! Use == to check spot, and only cast when my CORE is facing you!",
                 "arena": {
                   "width": 5,
                   "height": 3,
@@ -2875,7 +2875,7 @@
                 ],
                 "variants": [
                   {
-                    "label": "Armor Hit",
+                    "label": "Armor Facing You",
                     "overrides": {
                       "spot": "ARMOR"
                     },
@@ -3235,7 +3235,7 @@
             "spriteKey": "emberwing",
             "side": "right",
             "vfx": "vault_glow",
-            "text": "Stand strong, {heroName}! Your `ember_power` is stronger than Null's lock. Compare them with `>` and set me free!"
+            "text": "Stand strong, {heroName}! Magma Mech changes its tricks every round, so your code has to be ready for each one. Use `if` and `else` and set me free!"
           },
           {
             "speaker": "Pip",

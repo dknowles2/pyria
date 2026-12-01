@@ -3,8 +3,9 @@
 import { audio } from './audio.js?v=20261127i';
 import { t, tPlural } from './i18n.js?v=20261130c';
 import { music } from './music.js?v=20261127j';
-import { pyRunner } from './pyRunner.js?v=20261130b';
-import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261130c';
+import { pyRunner } from './pyRunner.js?v=20261130c';
+import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261130d';
+import { phaseTests, runsFromResult } from './bossTests.js?v=20261130a';
 import {
   attachAutocomplete,
   buildTrialSuggestions,
@@ -1646,6 +1647,33 @@ export class ModalManager {
         .join('');
 
       const apiDocs = Array.isArray(bossCfg.apiDocs) ? bossCfg.apiDocs : [];
+      // A phase with variants runs the player's code once per test, each with
+      // different starting values. Show every test up front so the player can
+      // see why the else branch matters.
+      const tests = phaseTests(phase);
+      const testsHtml =
+        tests.length > 0
+          ? `
+            <div class="boss-tests" role="group" aria-label="${t('boss.tests.ariaLabel')}">
+              <div class="boss-tests-intro">${t('boss.tests.intro', {
+                boss: escapeHtml(boss.name),
+                count: tests.length,
+              })}</div>
+              <div class="boss-test-tabs">
+                ${tests
+                  .map(
+                    (test) => `
+                  <button type="button" class="boss-test-tab${test.idx === 0 ? ' active' : ''}" data-test-idx="${test.idx}" aria-pressed="${test.idx === 0}"${test.label ? ` title="${escapeHtml(test.label)}"` : ''}>
+                    <span class="boss-test-name"><span class="boss-test-status" aria-hidden="true"></span>${t('boss.tests.name', { n: test.idx + 1 })}</span>
+                    ${test.lines.map((line) => `<code class="boss-test-var">${escapeHtml(line)}</code>`).join('')}
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `
+          : '';
       const phaseHintsUsed = bossSession.phaseHintsUsed.get(phase.id) || 0;
       const phaseFailed = bossSession.phaseFailedAttempts.get(phase.id) || 0;
 
@@ -1687,6 +1715,7 @@ export class ModalManager {
             <div class="boss-arena-stage">
               <canvas id="boss-arena-canvas" class="pixel-canvas boss-arena-canvas"></canvas>
             </div>
+            ${testsHtml}
             <div class="boss-playback-strip">
               <div class="boss-playback-btns">
                 <button id="btn-boss-replay" type="button" class="btn btn-xs btn-ghost" disabled>${t('modal.replay')}</button>
@@ -1764,7 +1793,6 @@ export class ModalManager {
             <div id="boss-hint-area" class="boss-hint-area hidden"></div>
 
             <div id="boss-output-strip" class="boss-output-strip">
-              <div id="boss-variant-pills" class="boss-variant-pills hidden"></div>
               <div id="boss-console-msg" class="boss-console-msg">${t('boss.writeThenCast', {
             cast: `<strong>${t('modal.cast-spell-run-code-2')}</strong>`,
           })}</div>
@@ -1792,7 +1820,7 @@ export class ModalManager {
       const resetBtn = this.content.querySelector('#btn-boss-reset');
       const nextBtn = this.content.querySelector('#btn-boss-next');
       const hintArea = this.content.querySelector('#boss-hint-area');
-      const variantPillsEl = this.content.querySelector('#boss-variant-pills');
+      const testTabEls = Array.from(this.content.querySelectorAll('.boss-test-tab'));
       const consoleMsgEl = this.content.querySelector('#boss-console-msg');
 
       const renderer = new BossArenaRenderer(arenaCanvas, {
@@ -1896,22 +1924,89 @@ export class ModalManager {
       };
 
       let isRunning = false;
+      // The test runs from the last Run, kept for Replay and for the test tabs.
+      let lastRuns = null;
+      let lastRunPassed = false;
+      let playToken = 0;
+
+      const showTest = (idx) => {
+        testTabEls.forEach((tab) => {
+          const on = Number(tab.dataset.testIdx) === idx;
+          tab.classList.toggle('active', on);
+          tab.setAttribute('aria-pressed', String(on));
+        });
+        renderer.setVariant(tests[idx]?.variant || null);
+      };
+
+      const markTests = (runs) => {
+        testTabEls.forEach((tab) => {
+          const run = runs?.find((r) => r.idx === Number(tab.dataset.testIdx));
+          tab.classList.toggle('ok', Boolean(run && run.passed));
+          tab.classList.toggle('fail', Boolean(run && !run.passed));
+          const status = tab.querySelector('.boss-test-status');
+          if (status) status.textContent = run ? (run.passed ? '✓ ' : '✕ ') : '';
+        });
+      };
+
+      const stepLabel = (testIdx, idx, total, act) => {
+        const step = `Step ${idx}/${total}: ${formatActionStep(act)}`;
+        return tests.length > 0 ? `${t('boss.tests.name', { n: testIdx + 1 })} · ${step}` : step;
+      };
+
+      // Plays each test run in turn, switching the arena to that test's layout.
+      const playRuns = async (runs, allPassed) => {
+        const token = ++playToken;
+        for (let i = 0; i < runs.length; i += 1) {
+          const run = runs[i];
+          if (tests.length > 0) showTest(run.idx);
+          const isLast = i === runs.length - 1;
+          await renderer.playSequence(
+            run.actions,
+            { passed: run.passed, isFinalPhase: isFinalPhase && allPassed && isLast },
+            {
+              onStep: (idx, total, act) => {
+                stepReadoutEl.textContent = stepLabel(run.idx, idx, total, act);
+              },
+            }
+          );
+          if (token !== playToken) return false;
+          if (!isLast) await new Promise((resolve) => setTimeout(resolve, 500));
+          if (token !== playToken) return false;
+        }
+        return true;
+      };
+
+      testTabEls.forEach((tab) => {
+        tab.addEventListener('click', async () => {
+          if (isRunning) return;
+          audio.playClick();
+          const idx = Number(tab.dataset.testIdx);
+          const run = lastRuns?.find((r) => r.idx === idx);
+          if (!run) {
+            playToken += 1;
+            showTest(idx);
+            stepReadoutEl.textContent = tests[idx]?.lines.join(', ') || t('modal.ready-to-run-your');
+            return;
+          }
+          isRunning = true;
+          runBtn.disabled = true;
+          replayBtn.disabled = true;
+          await playRuns([run], lastRunPassed && idx === lastRuns[lastRuns.length - 1].idx);
+          isRunning = false;
+          runBtn.disabled = false;
+          replayBtn.disabled = false;
+        });
+      });
 
       replayBtn.addEventListener('click', async () => {
-        if (isRunning) return;
+        if (isRunning || !lastRuns) return;
         isRunning = true;
         replayBtn.disabled = true;
         runBtn.disabled = true;
-        await renderer.replay({
-          onStep: (idx, total, act) => {
-            stepReadoutEl.textContent = `Step ${idx}/${total}: ${formatActionStep(act)}`;
-          },
-          onDone: () => {
-            isRunning = false;
-            replayBtn.disabled = false;
-            runBtn.disabled = false;
-          },
-        });
+        await playRuns(lastRuns, lastRunPassed);
+        isRunning = false;
+        replayBtn.disabled = false;
+        runBtn.disabled = false;
       });
 
       // Progressive 3-tier hints per phase
@@ -1970,7 +2065,11 @@ export class ModalManager {
         bossSession.phaseDrafts.set(phase.id, starter);
         codeEl.dispatchEvent(new Event('input', { bubbles: true }));
         gutter.setMarks(new Map());
-        renderer.reset();
+        lastRuns = null;
+        markTests(null);
+        playToken += 1;
+        if (tests.length > 0) showTest(0);
+        else renderer.reset();
         stepReadoutEl.textContent = t('boss.arena.reset');
       });
 
@@ -1981,8 +2080,7 @@ export class ModalManager {
         replayBtn.disabled = true;
         gutter.setMarks(new Map());
         stepReadoutEl.textContent = t('boss.arena.running');
-        variantPillsEl.classList.add('hidden');
-        variantPillsEl.innerHTML = '';
+        markTests(null);
 
         const studentCode = codeEl.value;
         const result = await pyRunner.runBossPhase(studentCode, phase, Boolean(diff.showRawTracebacks));
@@ -1998,31 +2096,12 @@ export class ModalManager {
           });
         }
 
-        const actions = Array.isArray(result.actions) ? result.actions : [];
-        if (actions.length > 0) {
-          replayBtn.disabled = false;
-        }
+        const runs = runsFromResult(result);
+        lastRuns = runs;
+        lastRunPassed = Boolean(result.passed);
+        if (tests.length > 0) markTests(runs);
 
-        await renderer.playSequence(
-          actions,
-          { passed: Boolean(result.passed), isFinalPhase },
-          {
-            onStep: (idx, total, act) => {
-              stepReadoutEl.textContent = `Step ${idx}/${total}: ${formatActionStep(act)}`;
-            },
-          }
-        );
-
-        // Render variant check pills when present
-        if (Array.isArray(result.variantResults) && result.variantResults.length > 0) {
-          variantPillsEl.innerHTML = result.variantResults
-            .map(
-              (v) =>
-                `<span class="boss-variant-pill ${v.passed ? 'ok' : 'fail'}">${v.passed ? '✓' : '✕'} ${escapeHtml(v.label)}</span>`
-            )
-            .join('');
-          variantPillsEl.classList.remove('hidden');
-        }
+        await playRuns(runs, lastRunPassed);
 
         if (result.passed) {
           bossSession.clearedPhases.add(phase.id);
@@ -2069,7 +2148,7 @@ export class ModalManager {
 
         isRunning = false;
         runBtn.disabled = false;
-        if (actions.length > 0) replayBtn.disabled = false;
+        if (runs.some((r) => r.actions.length > 0)) replayBtn.disabled = false;
       };
 
       runBtn.addEventListener('click', runBossSpell);

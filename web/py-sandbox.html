@@ -1299,7 +1299,7 @@ def _pyria_run_boss_battle(payload_json, emit_stdout=None):
                     with contextlib.redirect_stdout(v_buf), contextlib.redirect_stderr(v_err):
                         exec(variant_code, v_ns)
                 except Exception:
-                    variant_results.append({"index": idx + 1, "label": v_label, "passed": False})
+                    variant_results.append({"index": idx + 1, "label": v_label, "passed": False, "actions": _pyria_serialize_actions(v_finalize()["actions"])})
                     raise AssertionError(default_msg)
                 v_out = v_buf.getvalue()
                 v_snap = v_finalize()
@@ -1309,14 +1309,14 @@ def _pyria_run_boss_battle(payload_json, emit_stdout=None):
 
                 if "expectOutput" in variant and variant["expectOutput"] is not None:
                     if v_out.replace("\\r\\n", "\\n").strip() != str(variant["expectOutput"]).replace("\\r\\n", "\\n").strip():
-                        variant_results.append({"index": idx + 1, "label": v_label, "passed": False})
+                        variant_results.append({"index": idx + 1, "label": v_label, "passed": False, "actions": _pyria_serialize_actions(v_finalize()["actions"])})
                         raise AssertionError(default_msg)
 
                 expect_vars = variant.get("expectVars")
                 if isinstance(expect_vars, dict):
                     for k, expected_val in expect_vars.items():
                         if k not in v_ns or not _pyria_values_match(v_ns[k], expected_val):
-                            variant_results.append({"index": idx + 1, "label": v_label, "passed": False})
+                            variant_results.append({"index": idx + 1, "label": v_label, "passed": False, "actions": _pyria_serialize_actions(v_finalize()["actions"])})
                             raise AssertionError(default_msg)
 
                 v_test = variant.get("testCode") or test_code or ""
@@ -1325,12 +1325,12 @@ def _pyria_run_boss_battle(payload_json, emit_stdout=None):
                         with contextlib.redirect_stderr(v_err):
                             exec(compile(v_test, "<variant_check>", "exec"), v_ns)
                     except AssertionError as ae:
-                        variant_results.append({"index": idx + 1, "label": v_label, "passed": False})
+                        variant_results.append({"index": idx + 1, "label": v_label, "passed": False, "actions": _pyria_serialize_actions(v_finalize()["actions"])})
                         raise AssertionError(str(ae) or default_msg)
                     except Exception:
-                        variant_results.append({"index": idx + 1, "label": v_label, "passed": False})
+                        variant_results.append({"index": idx + 1, "label": v_label, "passed": False, "actions": _pyria_serialize_actions(v_finalize()["actions"])})
                         raise AssertionError(default_msg)
-                variant_results.append({"index": idx + 1, "label": v_label, "passed": True})
+                variant_results.append({"index": idx + 1, "label": v_label, "passed": True, "actions": _pyria_serialize_actions(v_finalize()["actions"])})
 
         return json.dumps({
             "passed": True,
