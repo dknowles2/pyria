@@ -14,12 +14,31 @@
 const MAX_CONSOLE_PER_SITE = 3;
 const NOTIFY_COOLDOWN_MS = 10000;
 const MAX_SITES = 40;
+const MAX_REPORTS_PER_SESSION = 10;
+const MAX_MESSAGE_CHARS = 200;
+const MAX_FRAMES = 2;
 
-/** fingerprint -> { label, message, stack, count, firstAt, lastAt } */
+/** fingerprint -> { label, name, message, stack, count, firstAt, lastAt, reported } */
 const sites = new Map();
 let notifier = null;
 let lastNotifyAt = 0;
 let disposeGlobal = null;
+let reporter = null;
+let reportContext = null;
+let reportsSent = 0;
+
+/**
+ * The build stamp from this module's own `?v=` query, so a report says which
+ * deploy it came from. Empty under node, where the import has no query.
+ */
+const BUILD_VERSION = (() => {
+  try {
+    const v = new URL(import.meta.url).searchParams.get('v') || '';
+    return /^[\w.-]{1,32}$/.test(v) ? v : '';
+  } catch {
+    return '';
+  }
+})();
 
 /**
  * The player-facing side of a failure, installed by main.js once the catalog
@@ -42,11 +61,15 @@ export function setErrorNotifier(fn) {
 function describe(err) {
   const isObject = err !== null && typeof err === 'object';
   const hasMessage = isObject && typeof err.message === 'string';
-  if (!hasMessage) return { message: String(err), stack: '' };
+  if (!hasMessage) {
+    const text = String(err);
+    const name = 'Throw';
+    return { name, text, message: text, stack: '' };
+  }
   const hasName = typeof err.name === 'string';
   const name = hasName && err.name.length > 0 ? err.name : 'Error';
   const stack = typeof err.stack === 'string' ? err.stack : '';
-  return { message: `${name}: ${err.message}`, stack };
+  return { name, text: err.message, message: `${name}: ${err.message}`, stack };
 }
 
 /**
@@ -55,14 +78,15 @@ function describe(err) {
  * repeats of the same break collapse into one entry.
  */
 export function reportGameError(label, err, { consoleLog = true } = {}) {
-  const { message, stack } = describe(err);
+  const { name, text, message, stack } = describe(err);
   const fingerprint = `${label}|${message}`;
   let site = sites.get(fingerprint);
   const at = Date.now();
   if (!site) {
     if (sites.size >= MAX_SITES) sites.delete(sites.keys().next().value);
-    site = { label, message, stack, count: 0, firstAt: at, lastAt: at };
+    site = { label, name, text, message, stack, count: 0, firstAt: at, lastAt: at, reported: false };
     sites.set(fingerprint, site);
+    sendReport(site);
   }
   site.count += 1;
   site.lastAt = at;
@@ -127,9 +151,171 @@ export function getErrorReports() {
   return [...sites.values()].map((site) => ({ ...site }));
 }
 
+// ---- reporting a break to the server -------------------------------------
+//
+// A newly seen break is sent once, so the owner hears about it without anyone
+// having to play into it. Everything that leaves the browser goes through
+// buildErrorReport(), which keeps only the kind of error, a cleaned message,
+// where in our own code it happened, the build, and which era and realm were
+// open. It never sends the stack itself, the hero's name, a Hero Code, a save
+// id, the page address, or any of the Python a child typed.
+
+/**
+ * Installs the function that sends a report (api.js postJsErrorReport) and an
+ * optional `getContext()` returning `{ era, realm, redact }`. `redact` lists
+ * strings that must never leave the browser even if an error message happens
+ * to contain them, such as the hero's name. Breaks seen before this was called
+ * are sent now, so an error during startup still reaches the server.
+ */
+export function setErrorReporter(send, getContext = null) {
+  reporter = typeof send === 'function' ? send : null;
+  reportContext = typeof getContext === 'function' ? getContext : null;
+  if (!reporter) return;
+  for (const site of sites.values()) sendReport(site);
+}
+
+function sendReport(site) {
+  if (!reporter || site.reported) return;
+  if (reportsSent >= MAX_REPORTS_PER_SESSION) return;
+  site.reported = true;
+  let context = {};
+  try {
+    context = (reportContext && reportContext()) || {};
+  } catch {
+    context = {};
+  }
+  const origin = typeof location !== 'undefined' && location?.origin ? location.origin : '';
+  const report = buildErrorReport(site, { ...context, origin, build: BUILD_VERSION });
+  if (!report) return;
+  reportsSent += 1;
+  try {
+    reporter(report);
+  } catch {
+    // Reporting is best effort and must never become a second crash.
+  }
+}
+
+const IDENT_RE = /^[A-Za-z_$][\w$]{0,63}$/;
+const LABEL_RE = /^[A-Za-z_$][\w$.]{0,63}$/;
+const CONTENT_ID_RE = /^[A-Za-z0-9_.:-]{1,64}$/;
+const MODULE_RE = /^[\w.-]{1,60}\.m?js$/;
+const URL_RE = /\b[a-z][a-z0-9+.-]*:\/\/[^\s'"`()<>]+/gi;
+const FRAME_URL_RE = /([a-z][a-z0-9+.-]*:\/\/[^\s()@]+?):(\d+)(?::\d+)?\)?\s*$/i;
+// One pass per quote mark, double and backtick first, so an apostrophe inside
+// `"Tom's save"` cannot end the quote early and let the rest through.
+const QUOTED_RES = [/"([^"\n]{0,400})"/g, /`([^`\n]{0,400})`/g, /'([^'\n]{0,400})'/g];
+const SAFE_QUOTED_RE = /^[\w$.[\]-]{1,40}$/;
+
+function cleanId(value, re) {
+  const s = typeof value === 'string' ? value.trim() : '';
+  return re.test(s) ? s : '';
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** The file name of a script address, or an empty string for anything else. */
+function moduleName(url) {
+  try {
+    const parsed = new URL(url);
+    const base = parsed.pathname.split('/').pop() || '';
+    return MODULE_RE.test(base) ? base : '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * The top frames of a stack that sit in our own scripts, as `world.js:123`.
+ * Chrome writes `at fn (https://host/js/world.js?v=1:123:4)` and Firefox and
+ * Safari write `fn@https://host/js/world.js?v=1:123:4`; both reduce to the file
+ * and line. A frame from another origin, such as a browser extension, is
+ * dropped. `foreign` says whether the stack had frames but none of them ours.
+ */
+export function scrubStack(stack, origin = '') {
+  const frames = [];
+  let seen = 0;
+  for (const line of String(stack || '').split('\n')) {
+    const m = line.match(FRAME_URL_RE);
+    if (!m) continue;
+    seen += 1;
+    if (origin) {
+      let frameOrigin = '';
+      try {
+        frameOrigin = new URL(m[1]).origin;
+      } catch {
+        continue;
+      }
+      if (frameOrigin !== origin) continue;
+    }
+    const mod = moduleName(m[1]);
+    if (!mod) continue;
+    frames.push(`${mod}:${m[2]}`);
+    if (frames.length >= MAX_FRAMES) break;
+  }
+  return { frames, foreign: seen > 0 && frames.length === 0 };
+}
+
+/**
+ * Cuts an error message down to something safe to send. A browser message can
+ * quote whatever value broke (`"Tom's save" is not valid JSON`), so quoted
+ * text survives only when it looks like a name in our code, addresses shrink
+ * to their file name, and anything shaped like an email, a Hero Code, an id or
+ * a long number is replaced. `redact` strings are removed wherever they occur.
+ */
+export function scrubMessage(text, redact = []) {
+  let s = String(text ?? '').slice(0, 1000);
+  for (const term of redact) {
+    if (typeof term !== 'string' || term.trim().length < 3) continue;
+    s = s.replace(new RegExp(escapeRegExp(term.trim()), 'gi'), '[redacted]');
+  }
+  s = s
+    .replace(URL_RE, (url) => moduleName(url) || '[url]')
+    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[email]');
+  for (const re of QUOTED_RES) {
+    s = s.replace(re, (whole, inner) => (SAFE_QUOTED_RE.test(inner) ? whole : `${whole[0]}...${whole[0]}`));
+  }
+  s = s
+    .replace(/\b[A-Za-z]{2,}-[A-Za-z]{2,}-\d{3,}\b/g, '[code]')
+    .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '[id]')
+    .replace(/\b[0-9a-f]{16,}\b/gi, '[id]')
+    .replace(/\d{5,}/g, '[n]')
+    .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return s.slice(0, MAX_MESSAGE_CHARS);
+}
+
+/**
+ * The exact payload sent for one break, or null when it should not be sent:
+ * the browser's opaque cross-origin message, or a stack that only runs
+ * through someone else's script (a browser extension, for instance).
+ */
+export function buildErrorReport(site, context = {}) {
+  if (!site) return null;
+  const rawText = String(site.text ?? site.message ?? '');
+  if (/^script error\.?$/i.test(rawText.trim())) return null;
+  const { frames, foreign } = scrubStack(site.stack, context.origin || '');
+  if (foreign) return null;
+  const redact = Array.isArray(context.redact) ? context.redact : [];
+  return {
+    name: cleanId(site.name, IDENT_RE) || 'Error',
+    message: scrubMessage(rawText, redact),
+    frames,
+    where: cleanId(site.label, LABEL_RE),
+    build: cleanId(context.build, /^[\w.-]{1,32}$/),
+    era: cleanId(context.era, CONTENT_ID_RE),
+    realm: cleanId(context.realm, CONTENT_ID_RE),
+  };
+}
+
 export function resetErrorGuardForTests() {
   sites.clear();
   notifier = null;
   lastNotifyAt = 0;
+  reporter = null;
+  reportContext = null;
+  reportsSent = 0;
   if (disposeGlobal) disposeGlobal();
 }

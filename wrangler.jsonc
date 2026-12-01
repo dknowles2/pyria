@@ -39,8 +39,10 @@
     }
   ],
   "triggers": {
-    // Weekly Parent Console progress digest: Sundays at 23:00 UTC
-    "crons": ["0 23 * * SUN"]
+    // Weekly Parent Console progress digest: Sundays at 23:00 UTC.
+    // Hourly at :17: file GitHub issues for new or spiking browser errors
+    // (must match JS_ERROR_CRON in worker/jsErrors.ts).
+    "crons": ["0 23 * * SUN", "17 * * * *"]
   },
   "vars": {
     // Public base URL used in weekly digest emails
@@ -51,5 +53,9 @@
     // - EMAIL_API_KEY (secret: API key for HTTP email provider such as Resend)
     // - EMAIL_API_URL (var: optional override, defaults to https://api.resend.com/emails)
     // - SEND_EMAIL (send_email binding for Cloudflare Email Sending)
+    // Optional auto-filed GitHub issues for uncaught browser errors (all via
+    // `wrangler secret put`, never committed; see README "Error reports"):
+    // - GITHUB_APP_ID, GITHUB_APP_INSTALLATION_ID, GITHUB_APP_PRIVATE_KEY
+    // - GITHUB_ISSUE_REPO ("owner/name"), GITHUB_ISSUE_LABELS (optional)
   }
 }

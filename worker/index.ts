@@ -21,6 +21,7 @@ import {
 } from './console';
 import { PyriaD1 } from './db';
 import { runWeeklyDigestJob } from './digest';
+import { JS_ERROR_CRON, recordJsError, runJsErrorFilingJob } from './jsErrors';
 import { checkRateLimit, getClientIp, rateLimitExceededResponse } from './rateLimit';
 import {
   applySecurityHeaders,
@@ -34,6 +35,7 @@ import {
 import type { AuthContext, Env, SavePreferences } from './types';
 import {
   MAX_ATTEMPT_BODY_BYTES,
+  MAX_JS_ERROR_BODY_BYTES,
   MAX_SAVE_BODY_BYTES,
   MAX_TELEMETRY_BODY_BYTES,
   QuotaError,
@@ -42,6 +44,7 @@ import {
   readJsonBody,
   validateAttemptPayload,
   validateGuestTrialAttemptPayload,
+  validateJsErrorPayload,
   validatePreferences,
   validateUsageEventPayload,
 } from './validation';
@@ -50,6 +53,10 @@ const DEFAULT_SAVES_RATE_LIMIT = 20;
 const DEFAULT_SAVES_RATE_WINDOW_SEC = 600;
 const DEFAULT_TELEMETRY_RATE_LIMIT = 240;
 const DEFAULT_TELEMETRY_RATE_WINDOW_SEC = 600;
+// A browser sends each distinct break once per page load (and at most ten per
+// session), so this only bites a loop or a hand-made flood.
+const DEFAULT_JS_ERROR_RATE_LIMIT = 30;
+const DEFAULT_JS_ERROR_RATE_WINDOW_SEC = 600;
 const MUTATING_METHODS = new Set(['POST', 'PUT', 'DELETE', 'PATCH']);
 
 let cachedSandboxCsp: string | null = null;
@@ -215,6 +222,37 @@ async function handleApi(
     }
 
     await db.recordUsageEvent(payload.eventType, payload.dimension);
+    return jsonResponse({ ok: true }, 202);
+  }
+
+  // Anonymous uncaught-JS-error reports (same-origin + rate-limited). Handled
+  // before auth is resolved on purpose: a report is never tied to a hero,
+  // a save or a parent, even when the request carries a session cookie.
+  if (method === 'POST' && pathname === '/api/telemetry/js-error') {
+    const ip = getClientIp(request);
+    const limit =
+      Number.parseInt(env.PYRIA_RATE_LIMIT_JS_ERROR || '', 10) || DEFAULT_JS_ERROR_RATE_LIMIT;
+    const rl = await checkRateLimit(
+      env.DB,
+      `js-error:${ip}`,
+      limit,
+      DEFAULT_JS_ERROR_RATE_WINDOW_SEC
+    );
+    if (!rl.allowed) {
+      return rateLimitExceededResponse(rl.retryAfterSeconds);
+    }
+
+    let payload: ReturnType<typeof validateJsErrorPayload>;
+    try {
+      payload = validateJsErrorPayload(await readJsonBody(request, MAX_JS_ERROR_BODY_BYTES));
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid error report' }, 400);
+    }
+
+    await recordJsError(env.DB, payload);
     return jsonResponse({ ok: true }, 202);
   }
 
@@ -660,6 +698,10 @@ export default {
     env: Env,
     ctx: ExecutionContext
   ): Promise<void> {
+    if (controller.cron === JS_ERROR_CRON) {
+      ctx.waitUntil(runJsErrorFilingJob(env, { now: controller.scheduledTime }));
+      return;
+    }
     ctx.waitUntil(
       runWeeklyDigestJob(env, {
         scheduledTime: controller.scheduledTime,

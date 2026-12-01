@@ -7,6 +7,8 @@ export const MAX_SAVE_STATE_BYTES = 128 * 1024;
 export const MAX_ATTEMPT_BODY_BYTES = 64 * 1024;
 export const MAX_ATTEMPT_CODE_BYTES = 32 * 1024;
 export const MAX_TELEMETRY_BODY_BYTES = 4 * 1024;
+export const MAX_JS_ERROR_BODY_BYTES = 2 * 1024;
+export const MAX_JS_ERROR_MESSAGE_LEN = 200;
 
 export const ALLOWED_USAGE_EVENTS = new Set<UsageEventType>([
   'guest_hero_created',
@@ -664,6 +666,103 @@ export function validateUsageEventPayload(body: Record<string, unknown>): {
   return {
     eventType: rawType as UsageEventType,
     dimension,
+  };
+}
+
+const ALLOWED_JS_ERROR_KEYS = new Set([
+  'name',
+  'message',
+  'frames',
+  'where',
+  'build',
+  'era',
+  'realm',
+]);
+const JS_ERROR_NAME_RE = /^[A-Za-z_$][\w$]{0,63}$/;
+const JS_ERROR_WHERE_RE = /^([A-Za-z_$][\w$.]{0,63})?$/;
+const JS_ERROR_FRAME_RE = /^[\w.-]{1,60}\.m?js:\d{1,7}$/;
+const JS_ERROR_BUILD_RE = /^[\w.-]{0,32}$/;
+const JS_ERROR_CONTENT_ID_RE = /^[A-Za-z0-9_.:-]{0,64}$/;
+
+export interface JsErrorPayload {
+  name: string;
+  message: string;
+  frames: string[];
+  where: string;
+  build: string;
+  era: string;
+  realm: string;
+}
+
+/**
+ * A second scrub of the message on the server, so a client that skipped its
+ * own (or a hand-made request) still cannot store an address, an email, a
+ * Hero Code or a long number. The browser's scrub is stricter; this is the
+ * floor.
+ */
+export function scrubJsErrorMessage(text: string): string {
+  return text
+    .replace(/\b[a-z][a-z0-9+.-]*:\/\/\S+/gi, '[url]')
+    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[email]')
+    .replace(/\b[A-Za-z]{2,}-[A-Za-z]{2,}-\d{3,}\b/g, '[code]')
+    .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '[id]')
+    .replace(/\b[0-9a-f]{16,}\b/gi, '[id]')
+    .replace(/\d{5,}/g, '[n]')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function optionalPattern(body: Record<string, unknown>, key: string, re: RegExp): string {
+  const raw = body[key];
+  if (raw === undefined || raw === null) return '';
+  if (typeof raw !== 'string' || !re.test(raw)) {
+    throw new ValidationError(`${key} has an unsupported format`);
+  }
+  return raw;
+}
+
+/**
+ * Strict allowlist for POST /api/telemetry/js-error. Any field not listed is a
+ * 400, so nothing unexpected (a save id, a hero name, a stack) is ever stored.
+ */
+export function validateJsErrorPayload(body: Record<string, unknown>): JsErrorPayload {
+  for (const key of Object.keys(body)) {
+    if (!ALLOWED_JS_ERROR_KEYS.has(key)) {
+      throw new ValidationError(`Disallowed telemetry field: ${key}`);
+    }
+  }
+  if (typeof body.name !== 'string' || !JS_ERROR_NAME_RE.test(body.name)) {
+    throw new ValidationError('name must be an identifier');
+  }
+  if (typeof body.message !== 'string') {
+    throw new ValidationError('message must be a string');
+  }
+  if (body.message.length > MAX_JS_ERROR_MESSAGE_LEN) {
+    throw new ValidationError(`message must be at most ${MAX_JS_ERROR_MESSAGE_LEN} characters`);
+  }
+  if (hasControlChars(body.message)) {
+    throw new ValidationError('message contains invalid characters');
+  }
+  let frames: string[] = [];
+  if (body.frames !== undefined && body.frames !== null) {
+    if (!Array.isArray(body.frames) || body.frames.length > 2) {
+      throw new ValidationError('frames must be a list of at most 2 entries');
+    }
+    frames = body.frames.map((frame) => {
+      if (typeof frame !== 'string' || !JS_ERROR_FRAME_RE.test(frame)) {
+        throw new ValidationError('frames entries must look like module.js:123');
+      }
+      return frame;
+    });
+  }
+  return {
+    name: body.name,
+    message: scrubJsErrorMessage(body.message),
+    frames,
+    where: optionalPattern(body, 'where', JS_ERROR_WHERE_RE),
+    build: optionalPattern(body, 'build', JS_ERROR_BUILD_RE),
+    era: optionalPattern(body, 'era', JS_ERROR_CONTENT_ID_RE),
+    realm: optionalPattern(body, 'realm', JS_ERROR_CONTENT_ID_RE),
   };
 }
 

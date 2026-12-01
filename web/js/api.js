@@ -544,6 +544,46 @@ export async function logUsageEvent(eventType, dimension = '') {
   });
 }
 
+/**
+ * Sends one already-scrubbed crash report (see buildErrorReport in
+ * errorGuard.js). Uses sendBeacon so a break during page unload still gets
+ * through, and falls back to a keepalive fetch. Never throws and never waits:
+ * the game is already in trouble when this runs.
+ */
+export function postJsErrorReport(report) {
+  if (!report || typeof report !== 'object') return false;
+  const url = '/api/telemetry/js-error';
+  let body;
+  try {
+    body = JSON.stringify(report);
+  } catch {
+    return false;
+  }
+  try {
+    const nav = typeof navigator !== 'undefined' ? navigator : null;
+    if (nav && typeof nav.sendBeacon === 'function' && typeof Blob === 'function') {
+      if (nav.sendBeacon(url, new Blob([body], { type: 'application/json' }))) return true;
+    }
+  } catch {
+    // fall through to fetch
+  }
+  try {
+    if (typeof fetch !== 'function') return false;
+    const pending = fetch(url, {
+      method: 'POST',
+      keepalive: true,
+      cache: 'no-store',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+    });
+    if (pending && typeof pending.catch === 'function') pending.catch(() => {});
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // ==================== HERO CODES & AUTH ====================
 export async function createHeroCode(heroName, saveState = null) {
   const body = { heroName: String(heroName || '').trim() };

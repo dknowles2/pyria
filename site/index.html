@@ -605,6 +605,7 @@ forge_arrows(5)</code></pre>
                 <li>Hero names are fictional in-game character names and are never displayed publicly to other players.</li>
                 <li>We do not run third-party advertising networks, cross-site tracking pixels, or behavioral profiling scripts.</li>
                 <li>In Guest Mode, Pyria records only anonymous, aggregate daily counters (such as trial pass rates, hint counts, and realm visits) with zero cookies, zero device identifiers, and zero player code sent to our servers, strictly to help tune lesson difficulty.</li>
+                <li>If the game itself breaks (a bug in Pyria, not in your child's Python), the browser sends one anonymous crash report so we can fix it. It holds only the kind of error, a cleaned-up error message, the file and line in our code, the game version, and which realm was open. It is never linked to the hero's name, Hero Code, save, account, or IP address, and never includes any code your child typed.</li>
                 <li>Optional Parent Console sign-in (via Google or passwordless Email Magic Link), the one-time parent welcome email, and optional weekly progress digest emails are intended strictly for parents or adult educators, never children.</li>
               </ul>
             </div>
@@ -657,6 +658,39 @@ forge_arrows(5)</code></pre>
                 their progress. Parents can review progress or delete any saved hero and its
                 associated attempt history directly from the Saved Heroes screen or Parent Console
                 at any time.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item card">
+            <summary>What happens when the game itself breaks? Are crash reports sent anywhere?</summary>
+            <div class="faq-answer">
+              <p>
+                When something in Pyria's own code goes wrong, the game keeps running and the
+                browser sends <strong>one anonymous crash report</strong> for that kind of problem,
+                so we find out without a player having to tell us. Mistakes in your child's Python
+                are part of learning and are never reported.
+              </p>
+              <p>A crash report contains only:</p>
+              <ul>
+                <li>the kind of error (for example <code>TypeError</code>) and its message, cleaned in the browser so names, links, email addresses, Hero Codes, ids, and long numbers are removed;</li>
+                <li>the file and line in Pyria's code where it happened (for example <code>world.js:812</code>);</li>
+                <li>the game version, and which era and realm were open.</li>
+              </ul>
+              <p>
+                It never includes the hero's name, Hero Code, save, parent account, cookies, or
+                anything your child typed. Our server checks every report against that short list
+                and rejects anything else. Like every request, it briefly counts the sender's IP
+                address to stop floods, but that counter is cleared within about a day and the IP
+                is never saved with the report. Reports of the same problem are counted
+                together in one record, which is deleted <strong>90 days</strong> after the problem
+                was last seen.
+              </p>
+              <p>
+                Each new problem also becomes one bug report in Pyria's public
+                <a href="https://github.com/dknowles2/pyria/issues">GitHub issue tracker</a>,
+                showing the same cleaned details and a report count. Those stay until a maintainer
+                closes or removes them, and contain nothing that identifies a player.
               </p>
             </div>
           </details>

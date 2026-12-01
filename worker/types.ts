@@ -35,6 +35,15 @@ export interface Env {
   GOOGLE_TOKEN_URL?: string;
   GOOGLE_USERINFO_URL?: string;
   RESEND_API_URL?: string;
+  PYRIA_RATE_LIMIT_JS_ERROR?: string;
+  // Auto-filed GitHub issues for uncaught browser errors (worker/jsErrors.ts).
+  // All four must be set or the hourly job only prunes old rows. The private
+  // key is a secret (`wrangler secret put GITHUB_APP_PRIVATE_KEY`).
+  GITHUB_APP_ID?: string;
+  GITHUB_APP_INSTALLATION_ID?: string;
+  GITHUB_APP_PRIVATE_KEY?: string;
+  GITHUB_ISSUE_REPO?: string; // "owner/name"
+  GITHUB_ISSUE_LABELS?: string; // optional, comma separated, labels must already exist
 }
 
 export type DifficultyMode = 'explorer' | 'standard' | 'challenge';
