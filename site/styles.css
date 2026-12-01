@@ -30,6 +30,10 @@
 
 *, *::before, *::after {
   box-sizing: border-box;
+  /* JetBrains Mono and Fira Code join pairs like >= and != into one symbol.
+     Learners need to see the two characters they actually type. Set on every
+     element because form controls do not inherit font settings. */
+  font-variant-ligatures: none;
 }
 
 html {
