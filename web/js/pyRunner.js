@@ -184,6 +184,39 @@ function sanitizeStringArray(val) {
   return val.filter((item) => typeof item === 'string');
 }
 
+// Keeps only the arena action fields the boss arena draws, with safe types.
+function sanitizeArenaActions(val) {
+  if (!Array.isArray(val)) return [];
+  return val
+    .filter((a) => a && typeof a === 'object' && typeof a.type === 'string')
+    .slice(0, 200)
+    .map((a) => {
+      const clean = { type: String(a.type).slice(0, 24) };
+      if (typeof a.dir === 'string') clean.dir = a.dir.slice(0, 12);
+      if (typeof a.x === 'number' && Number.isFinite(a.x)) clean.x = Math.trunc(a.x);
+      if (typeof a.y === 'number' && Number.isFinite(a.y)) clean.y = Math.trunc(a.y);
+      if (typeof a.tx === 'number' && Number.isFinite(a.tx)) clean.tx = Math.trunc(a.tx);
+      if (typeof a.ty === 'number' && Number.isFinite(a.ty)) clean.ty = Math.trunc(a.ty);
+      if (Array.isArray(a.from) && a.from.length === 2) {
+        clean.from = [Math.trunc(Number(a.from[0]) || 0), Math.trunc(Number(a.from[1]) || 0)];
+      }
+      if (Array.isArray(a.to) && a.to.length === 2) {
+        clean.to = [Math.trunc(Number(a.to[0]) || 0), Math.trunc(Number(a.to[1]) || 0)];
+      }
+      if (typeof a.hit === 'boolean') clean.hit = a.hit;
+      if (typeof a.onPad === 'boolean') clean.onPad = a.onPad;
+      if (typeof a.switchId === 'string') clean.switchId = a.switchId.slice(0, 32);
+      if (typeof a.kind === 'string') clean.kind = a.kind.slice(0, 24);
+      if (a.value !== undefined) {
+        clean.value =
+          typeof a.value === 'number' || typeof a.value === 'boolean' || a.value === null
+            ? a.value
+            : String(a.value).slice(0, 120);
+      }
+      return clean;
+    });
+}
+
 function sanitizeSandboxResult(mode, raw) {
   const src = raw && typeof raw === 'object' ? raw : {};
   const base = {
@@ -229,36 +262,7 @@ function sanitizeSandboxResult(mode, raw) {
       .map((item) => item.slice(0, 80))
       .slice(0, 20);
   } else if (mode === 'boss_battle') {
-    base.actions = Array.isArray(src.actions)
-      ? src.actions
-          .filter((a) => a && typeof a === 'object' && typeof a.type === 'string')
-          .slice(0, 200)
-          .map((a) => {
-            const clean = { type: String(a.type).slice(0, 24) };
-            if (typeof a.dir === 'string') clean.dir = a.dir.slice(0, 12);
-            if (typeof a.x === 'number' && Number.isFinite(a.x)) clean.x = Math.trunc(a.x);
-            if (typeof a.y === 'number' && Number.isFinite(a.y)) clean.y = Math.trunc(a.y);
-            if (typeof a.tx === 'number' && Number.isFinite(a.tx)) clean.tx = Math.trunc(a.tx);
-            if (typeof a.ty === 'number' && Number.isFinite(a.ty)) clean.ty = Math.trunc(a.ty);
-            if (Array.isArray(a.from) && a.from.length === 2) {
-              clean.from = [Math.trunc(Number(a.from[0]) || 0), Math.trunc(Number(a.from[1]) || 0)];
-            }
-            if (Array.isArray(a.to) && a.to.length === 2) {
-              clean.to = [Math.trunc(Number(a.to[0]) || 0), Math.trunc(Number(a.to[1]) || 0)];
-            }
-            if (typeof a.hit === 'boolean') clean.hit = a.hit;
-            if (typeof a.onPad === 'boolean') clean.onPad = a.onPad;
-            if (typeof a.switchId === 'string') clean.switchId = a.switchId.slice(0, 32);
-            if (typeof a.kind === 'string') clean.kind = a.kind.slice(0, 24);
-            if (a.value !== undefined) {
-              clean.value =
-                typeof a.value === 'number' || typeof a.value === 'boolean' || a.value === null
-                  ? a.value
-                  : String(a.value).slice(0, 120);
-            }
-            return clean;
-          })
-      : [];
+    base.actions = sanitizeArenaActions(src.actions);
     const ar = src.arena && typeof src.arena === 'object' ? src.arena : {};
     base.arena = {
       hero:
@@ -282,6 +286,8 @@ function sanitizeSandboxResult(mode, raw) {
             index: typeof v.index === 'number' ? Math.trunc(v.index) : idx,
             label: typeof v.label === 'string' ? v.label.slice(0, 32) : `Test ${idx + 1}`,
             passed: Boolean(v.passed),
+            // Each test's own moves, so tests after Test 1 animate too.
+            actions: sanitizeArenaActions(v.actions),
           }))
       : [];
   }

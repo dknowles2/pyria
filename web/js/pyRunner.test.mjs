@@ -665,7 +665,15 @@ test('boss battle: PyRunner.runBossPhase sanitizes actions, arena, and variantRe
         arena: { hero: { x: 2, y: 1 }, switches: ['sw1'], bumps: 0, hazardsHit: 0, steps: 2, onCastPad: true },
         variantResults: [
           { index: 0, label: 'Test 1', passed: true },
-          { index: 1, label: 'Test 2', passed: true },
+          {
+            index: 1,
+            label: 'Test 2',
+            passed: true,
+            actions: [
+              { type: 'move', dir: 'down', from: [1, 1], to: [1, 2], junk: 'x' },
+              { type: 'spell', x: 1, y: 2, value: 'FLAME', onPad: true },
+            ],
+          },
         ],
       },
     });
@@ -682,6 +690,12 @@ test('boss battle: PyRunner.runBossPhase sanitizes actions, arena, and variantRe
   assert.equal(res.actions.length, 2);
   assert.equal(res.arena.hero.x, 2);
   assert.equal(res.variantResults.length, 2);
+  // Each later test keeps its own moves, so its branch animates too.
+  assert.deepEqual(res.variantResults[0].actions, []);
+  assert.deepEqual(res.variantResults[1].actions, [
+    { type: 'move', dir: 'down', from: [1, 1], to: [1, 2] },
+    { type: 'spell', x: 1, y: 2, value: 'FLAME', onPad: true },
+  ]);
 
   runner._teardownSandbox();
 });
