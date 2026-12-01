@@ -140,6 +140,30 @@ const readJson = (rel) => JSON.parse(read(rel));
     }
   }
 
+  // A module that calls t() or tPlural() without importing it throws a
+  // ReferenceError the moment that line runs, which may be deep in a realm
+  // nobody opens during a test. Parsing cannot see it, so check it here.
+  for (const name of fs.readdirSync(jsDir).filter((f) => f.endsWith('.js') && f !== 'i18n.js')) {
+    const src = fs.readFileSync(path.join(jsDir, name), 'utf8');
+    const imported = new Set();
+    for (const m of src.matchAll(/import\s*\{([^}]*)\}\s*from\s*'[^']*\bi18n\.js[^']*'/g)) {
+      for (const part of m[1].split(',')) {
+        const local = part.trim().split(/\s+as\s+/).pop().trim();
+        if (local) imported.add(local);
+      }
+    }
+    for (const helper of ['t', 'tPlural']) {
+      const calls = new RegExp(`\\b${helper}\\(\\s*'[^']+'`).test(src);
+      if (!calls || imported.has(helper)) continue;
+      const declared = new RegExp(`\\b(?:function|const|let|var)\\s+${helper}\\b`).test(src);
+      if (declared) continue;
+      fail(
+        `web/js/${name}`,
+        `calls ${helper}() but never imports it from i18n.js, so that line throws at runtime`
+      );
+    }
+  }
+
   const orphans = Object.keys(englishUi).filter((key) => !usedKeys.has(key));
   if (orphans.length > 0) {
     fail(
