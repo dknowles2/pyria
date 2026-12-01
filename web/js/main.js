@@ -42,7 +42,7 @@ import {
   attachCodeGutter,
   resolveBonusKitEquip,
   wireQuickKeysBar,
-} from './modals.js?v=20261130f';
+} from './modals.js?v=20261130g';
 import {
   getStoryCutscenes,
   isCutsceneActive,
