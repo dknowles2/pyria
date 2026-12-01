@@ -667,6 +667,8 @@ export class ModalManager {
       this.content.querySelectorAll('[data-close]').forEach((btn) => {
         btn.addEventListener('click', () => this.close());
       });
+      // Focus Close, not Practice Again, so Enter leaves the trial.
+      this.content.querySelector('.modal-footer [data-close]')?.focus();
       this.content.querySelector('#btn-trial-practice')?.addEventListener('click', () => {
         audio.playClick();
         trialOpenedAt = Date.now();
@@ -1626,6 +1628,7 @@ export class ModalManager {
       this.content.querySelectorAll('[data-close]').forEach((btn) => {
         btn.addEventListener('click', () => this.close());
       });
+      this.content.querySelector('#btn-boss-start')?.focus();
     };
 
     const renderBossBattleView = (isPractice) => {
@@ -2125,6 +2128,7 @@ export class ModalManager {
           });
 
           nextBtn.classList.remove('hidden');
+          nextBtn.focus();
 
           if (isFinalPhase && !isPractice && onSolved) {
             await onSolved(trial);
@@ -3135,7 +3139,7 @@ export class ModalManager {
       <p class="muted-text">${escapeHtml(realm.storyOutro)}</p>
 
       <div class="modal-footer">
-        <button id="btn-dragon-continue" class="btn btn-primary btn-lg">
+        <button type="button" id="btn-dragon-continue" class="btn btn-primary btn-lg">
           ${escapeHtml(confirmLabel)}
         </button>
       </div>
@@ -3172,10 +3176,14 @@ export class ModalManager {
       this.close();
       if (onConfirm) onConfirm();
     };
-    this.content.querySelector('#btn-dragon-continue')?.addEventListener('click', done);
+    const continueBtn = this.content.querySelector('#btn-dragon-continue');
+    continueBtn?.addEventListener('click', done);
     this.content.querySelectorAll('[data-close]').forEach((btn) => {
       btn.addEventListener('click', done);
     });
+
+    // Focus the claim button so Enter opens the portal without a click.
+    continueBtn?.focus();
   }
 
   // ==================== 64-BIT VICTORY / HALL OF FAME MODAL ====================
@@ -3324,6 +3332,9 @@ export class ModalManager {
     this.content.querySelectorAll('[data-close]').forEach((btn) => {
       btn.addEventListener('click', () => this.close());
     });
+
+    // Focus the continue button so Enter moves on without a click.
+    this.content.querySelector('.modal-footer [data-close]')?.focus();
   }
 
   // ==================== HERO CODE DISPLAY MODAL ====================
@@ -3459,6 +3470,9 @@ export class ModalManager {
     this.content.querySelectorAll('[data-close]').forEach((btn) => {
       btn.addEventListener('click', () => this.close());
     });
+
+    // Focus the continue button so Enter moves on without a click.
+    this.content.querySelector('.modal-footer [data-close]')?.focus();
   }
 
   // ==================== LINK TO PARENT LATER MODAL ====================
@@ -3556,6 +3570,9 @@ export class ModalManager {
     this.content.querySelectorAll('[data-close]').forEach((btn) => {
       btn.addEventListener('click', () => this.close());
     });
+
+    // Focus the continue button so Enter moves on without a click.
+    this.content.querySelector('.modal-footer [data-close]')?.focus();
   }
 
   // ==================== ENTER HERO CODE MODAL ====================
@@ -3681,6 +3698,9 @@ export class ModalManager {
     this.content.querySelectorAll('[data-close]').forEach((btn) => {
       btn.addEventListener('click', () => this.close());
     });
+
+    // Focus the continue button so Enter moves on without a click.
+    this.content.querySelector('.modal-footer [data-close]')?.focus();
   }
 
   // ==================== PAUSE / GAME MENU MODAL ====================
@@ -3807,6 +3827,8 @@ export class ModalManager {
         this.close();
       });
     });
+
+    this.content.querySelector('#btn-menu-resume')?.focus();
   }
 
   // ==================== STYLED CONFIRMATION MODAL ====================
@@ -3969,6 +3991,9 @@ export class ModalManager {
     this.content.querySelectorAll('[data-close]').forEach((btn) => {
       btn.addEventListener('click', () => this.close());
     });
+
+    // Focus the continue button so Enter moves on without a click.
+    this.content.querySelector('.modal-footer [data-close]')?.focus();
   }
 
   // ==================== RENAME HERO MODAL ====================
