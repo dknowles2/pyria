@@ -1418,6 +1418,26 @@ textarea, input, pre, code {
   animation: toastIn 0.2s ease;
 }
 
+/* A glitch notice has to be readable wherever the glitch happened: on the
+   title screen, inside a trial modal, or out in the overworld. .toast-container
+   sits inside the game screen and is off screen for two of those, so the crash
+   guard's notice gets its own container pinned to the page, above everything
+   else (the highest z-index in here is 300). */
+.toast-floating {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  max-width: min(92vw, 440px);
+  z-index: 400;
+}
+
+.toast-floating .toast {
+  text-align: center;
+  border-color: var(--accent-gold);
+}
+
 @keyframes toastIn {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
