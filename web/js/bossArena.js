@@ -1211,14 +1211,23 @@ export class BossArenaRenderer {
       const text = line.length > 36 ? `${line.slice(0, 33)}...` : line;
       hudLines.push({ text, code: true });
     }
+    const maxPillW = dp && dp.y === 0 ? Math.max(80, w - TILE_PX - 10) : w - 8;
     let hudY = 4;
     for (const line of hudLines) {
       ctx.font = line.code
         ? 'bold 13px ui-monospace, SFMono-Regular, Menlo, monospace'
         : 'bold 10px ui-monospace, SFMono-Regular, Menlo, monospace';
       const lineH = line.code ? 22 : 18;
-      const tw = ctx.measureText(line.text).width;
-      const pillW = Math.min(w - 8, tw + 14);
+      let displayText = line.text;
+      const maxTextW = maxPillW - 14;
+      if (ctx.measureText(displayText).width > maxTextW) {
+        while (displayText.length > 4 && ctx.measureText(`${displayText}...`).width > maxTextW) {
+          displayText = displayText.slice(0, -1);
+        }
+        displayText = `${displayText}...`;
+      }
+      const tw = ctx.measureText(displayText).width;
+      const pillW = Math.min(maxPillW, tw + 14);
       ctx.fillStyle = 'rgba(11, 16, 32, 0.9)';
       ctx.fillRect(4, hudY, pillW, lineH);
       ctx.strokeStyle = line.code ? 'rgba(250, 204, 21, 0.85)' : 'rgba(56, 189, 248, 0.65)';
@@ -1227,7 +1236,12 @@ export class BossArenaRenderer {
       ctx.fillStyle = line.code ? '#fef3c7' : '#e0f2fe';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(line.text, 11, hudY + lineH / 2 + 1);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(6, hudY, pillW - 4, lineH);
+      ctx.clip();
+      ctx.fillText(displayText, 11, hudY + lineH / 2 + 1);
+      ctx.restore();
       ctx.textBaseline = 'alphabetic';
       hudY += lineH + 3;
     }

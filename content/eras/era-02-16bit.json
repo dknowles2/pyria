@@ -4992,7 +4992,7 @@
                 ],
                 "variants": [],
                 "hints": {
-                  "tier1_nudge": "Start both counters at 0, update them inside a while loop until 4 gears are wound, then check the total before printing and casting.",
+                  "tier1_nudge": "Start both counters at 0, update them inside a while loop until all gears are wound, then check the total before printing and casting.",
                   "tier2_pattern": "gears = 0\npower = 0\nwhile gears < <limit>:\n    gears += 1\n    power += <step>\nif power == 60:\n    print(\"<msg>\")\n    cast_spell(power)",
                   "tier3_walkthrough": "Type:\ngears = 0\npower = 0\nwhile gears < 4:\n    gears += 1\n    power += 15\nif power == 60:\n    print(\"SPROCKET FREE!\")\n    cast_spell(power)"
                 }
@@ -8093,7 +8093,7 @@
                 ],
                 "variants": [],
                 "hints": {
-                  "tier1_nudge": "Define sync_clock with a default minute value, convert hours to minutes plus m, call it with 2, then print and cast.",
+                  "tier1_nudge": "Define sync_clock with a default minute value, convert hours to minutes plus m, call it with only the hours input, then print and cast.",
                   "tier2_pattern": "def sync_clock(h, m=<default>):\n    return h * 60 + m\n\nmins = sync_clock(<hours>)\nif mins == 150:\n    print(\"<msg>\")\n    cast_spell(mins)",
                   "tier3_walkthrough": "Type:\ndef sync_clock(h, m=30):\n    return h * 60 + m\n\nmins = sync_clock(2)\nif mins == 150:\n    print(\"AETHER FREE!\")\n    cast_spell(mins)"
                 }
@@ -8993,7 +8993,7 @@
                   }
                 ],
                 "hints": {
-                  "tier1_nudge": "Write read_power to use .get() with a 0 backup, then call it with read_boss_shield() and the ingredient name inside cast_spell().",
+                  "tier1_nudge": "Write read_power to use .get() with a fallback value, then call it with read_boss_shield() and the ingredient name inside cast_spell().",
                   "tier2_pattern": "def read_power(bag, name):\n    return bag.get(name, <default>)\n\ncast_spell(read_power(read_boss_shield(), \"<key>\"))",
                   "tier3_walkthrough": "Type:\ndef read_power(bag, name):\n    return bag.get(name, 0)\n\ncast_spell(read_power(read_boss_shield(), \"ember\"))"
                 }
@@ -14871,7 +14871,7 @@
                   }
                 ],
                 "hints": {
-                  "tier1_nudge": "Write volts to look up a tower, write strong to call volts and compare against 25, then loop over towers printing and casting each strong one.",
+                  "tier1_nudge": "Write volts to look up a tower, write strong to call volts and check if it is high enough, then loop over towers printing and casting each strong one.",
                   "tier2_pattern": "def volts(towers, name):\n    return towers[name]\n\ndef strong(towers, name):\n    return volts(towers, name) >= <min_v>\n\nfor name in towers:\n    if strong(towers, name):\n        print(name)\n        cast_spell(name)",
                   "tier3_walkthrough": "Type:\ndef volts(towers, name):\n    return towers[name]\n\ndef strong(towers, name):\n    return volts(towers, name) >= 25\n\nfor name in towers:\n    if strong(towers, name):\n        print(name)\n        cast_spell(name)"
                 }
@@ -15803,7 +15803,7 @@
                 ],
                 "hints": {
                   "tier1_nudge": "Start active at 0, nest a cell loop inside a row loop over scan_rune(), count each matching cell with +=, then cast active.",
-                  "tier2_pattern": "active = 0\nfor row in scan_rune():\n    for cell in row:\n        if cell == 1:\n            active += 1\ncast_spell(active)",
+                  "tier2_pattern": "active = 0\nfor row in scan_rune():\n    for cell in row:\n        if cell == <target>:\n            active += <step>\ncast_spell(<count>)",
                   "tier3_walkthrough": "Type:\nactive = 0\nfor row in scan_rune():\n    for cell in row:\n        if cell == 1:\n            active += 1\ncast_spell(active)"
                 }
               },
