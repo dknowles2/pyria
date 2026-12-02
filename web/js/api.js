@@ -1,7 +1,7 @@
 // REST API, Guest localStorage & content loader for Pyria
 
-import { applyOverlay } from './contentI18n.js?v=20261201b';
-import { DEFAULT_LOCALE, getLocale } from './i18n.js?v=20261201b';
+import { applyOverlay } from './contentI18n.js?v=20261201c';
+import { DEFAULT_LOCALE, getLocale } from './i18n.js?v=20261201c';
 
 export const GUEST_SAVES_STORAGE_KEY = 'pyria_guest_saves';
 

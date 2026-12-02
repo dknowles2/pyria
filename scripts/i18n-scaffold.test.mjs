@@ -5,9 +5,12 @@ import os from 'node:os';
 import path from 'node:path';
 
 import {
+  collectHashMatches,
   compactCatalog,
   compactOverlay,
   englishFromCatalog,
+  englishFromContent,
+  fillMatchingEntries,
   hasTranslatedEntries,
   mergeEntries,
   mergeTrialStrings,
@@ -410,4 +413,146 @@ test('a table that breaks the trial is reported and generates nothing', () => {
   const { trialErrors } = runScaffold({ root, locale: 'es', englishUi: ui });
   assert.match(trialErrors.t1.join('\n'), /placeholders/);
   assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).trialCode, undefined);
+});
+
+test('englishFromContent skips commentless starterCode and frozen catalog function names', () => {
+  const eraMap = englishFromContent({
+    realms: [
+      {
+        id: 'r1',
+        trials: [
+          {
+            id: 't1',
+            title: 'Greet',
+            starterCode: {
+              explorer: '# Use say()\nsay("hi")\n',
+              standard: 'say("hi")\n',
+              challenge: 'say("#1")\n',
+            },
+          },
+        ],
+      },
+    ],
+  });
+  assert.equal(eraMap.has('realms/r1/trials/t1/starterCode/explorer'), true);
+  assert.equal(eraMap.get('realms/r1/trials/t1/starterCode/explorer').commentsOnly, true);
+  assert.equal(eraMap.has('realms/r1/trials/t1/starterCode/standard'), false);
+  assert.equal(eraMap.has('realms/r1/trials/t1/starterCode/challenge'), false);
+
+  const catalogMap = englishFromContent({
+    characterCreation: {
+      functions: [{ name: 'set_name', description: 'Sets hero name.' }],
+    },
+  });
+  assert.equal(catalogMap.has('characterCreation/functions/0/name'), false);
+  assert.equal(catalogMap.has('characterCreation/functions/0/description'), true);
+});
+
+test('--fill-matches reuses live non-stale translations with matching src across files', () => {
+  const { root, write } = makeRepo();
+  write('content/maps/realm-02.json', {
+    name: 'Meadow',
+    entities: [{ id: 'm2', label: 'Close' }],
+  });
+  write('content/eras/era-01.json', {
+    id: 'era-01',
+    name: 'The 8-Bit Era',
+    realms: [
+      {
+        id: 'realm-01',
+        name: 'Meadow',
+        dragon: { name: 'Spark', title: 'Hatchling' },
+        trials: [
+          {
+            id: 't1',
+            title: 'First Spell',
+            starterCode: { explorer: '# Comment\nprint("x")', standard: 'print("x")' },
+          },
+        ],
+      },
+    ],
+  });
+
+  runScaffold({ root, locale: 'es', englishUi: ui });
+
+  const eraFile = path.join(root, 'content/i18n/es/eras/era-01.json');
+  const eraOverlay = JSON.parse(fs.readFileSync(eraFile, 'utf8'));
+  assert.equal('realms/realm-01/trials/t1/starterCode/standard' in eraOverlay.entries, false);
+  eraOverlay.entries['realms/realm-01/name'].text = 'Pradera';
+  eraOverlay.entries['realms/realm-01/trials/t1/starterCode/explorer'].text = '# Comentario\nprint("x")';
+  fs.writeFileSync(eraFile, JSON.stringify(eraOverlay, null, 2));
+
+  const uiFile = path.join(root, 'web/i18n/es.json');
+  const uiOverlay = JSON.parse(fs.readFileSync(uiFile, 'utf8'));
+  uiOverlay['menu.close'].text = 'Cerrar';
+  fs.writeFileSync(uiFile, JSON.stringify(uiOverlay, null, 2));
+
+  // Without --fill-matches, empty duplicates remain empty.
+  const withoutFlag = runScaffold({ root, locale: 'es', englishUi: ui });
+  assert.equal(withoutFlag.totals.content.filled, 0);
+  const map1Before = JSON.parse(fs.readFileSync(path.join(root, 'content/i18n/es/maps/realm-01.json'), 'utf8'));
+  assert.equal(map1Before.entries.name.text, '');
+
+  // --check with --fill-matches reports pending updates without writing.
+  const dryRun = runScaffold({ root, locale: 'es', englishUi: ui, fillMatches: true, check: true });
+  assert.equal(dryRun.totals.content.filled, 3);
+  assert.ok(dryRun.changed.includes('content/i18n/es/maps/realm-01.json'));
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(root, 'content/i18n/es/maps/realm-01.json'), 'utf8')).entries.name.text,
+    ''
+  );
+
+  // With --fill-matches, both maps get filled and added to manifest.json.
+  const res = runScaffold({ root, locale: 'es', englishUi: ui, fillMatches: true });
+  assert.equal(res.totals.content.filled, 3);
+  assert.equal(res.totals.ui.filled, 0);
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(root, 'content/i18n/es/maps/realm-01.json'), 'utf8')).entries.name.text,
+    'Pradera'
+  );
+  const map2 = JSON.parse(fs.readFileSync(path.join(root, 'content/i18n/es/maps/realm-02.json'), 'utf8'));
+  assert.equal(map2.entries.name.text, 'Pradera');
+  assert.equal(map2.entries['entities/m2/label'].text, 'Cerrar');
+  assert.deepEqual(
+    JSON.parse(fs.readFileSync(path.join(root, 'content/i18n/es/manifest.json'), 'utf8')).files,
+    ['eras/era-01.json', 'maps/realm-01.json', 'maps/realm-02.json']
+  );
+});
+
+test('collectHashMatches and fillMatchingEntries ignore stale, commentsOnly, and conflicting entries', () => {
+  const hashA = sourceHash('Open');
+  const hashB = sourceHash('Stale');
+  const hashC = sourceHash('Same');
+  const hashCode = sourceHash('Code');
+
+  const file1 = {
+    live: { src: hashA, en: 'Open', text: 'Abrir' },
+    stale: { src: hashB, en: 'Stale', text: 'Viejo', stale: true },
+    unrestamped: { src: 'old-hash', en: 'Stale', text: 'SinRestamp' },
+    conflict: { src: hashC, en: 'Same', text: 'Uno' },
+    code: { src: hashCode, en: 'Code', text: '# Codigo', commentsOnly: true },
+  };
+  const file2 = {
+    conflict: { src: hashC, en: 'Same', text: 'Dos' },
+  };
+  const matches = collectHashMatches([file1, file2]);
+  assert.equal(matches.get(hashA), 'Abrir');
+  assert.equal(matches.has(hashB), false);
+  assert.equal(matches.has(hashC), false);
+  assert.equal(matches.has(hashCode), false);
+
+  const target = {
+    shouldFill: { src: hashA, en: 'Open', text: '' },
+    shouldNotOverwrite: { src: hashA, en: 'Open', text: 'YaTraducido' },
+    commentsOnly: { src: hashA, en: 'Open', text: '', commentsOnly: true },
+    staleTarget: { src: hashA, en: 'Open', text: '', stale: true },
+    conflictTarget: { src: hashC, en: 'Same', text: '' },
+  };
+  const filled = fillMatchingEntries(target, matches);
+  assert.equal(filled, 1);
+  assert.equal(target.shouldFill.text, 'Abrir');
+  assert.equal(target.shouldNotOverwrite.text, 'YaTraducido');
+  assert.equal(target.commentsOnly.text, '');
+  assert.equal(target.staleTarget.text, '');
+  assert.equal(target.conflictTarget.text, '');
 });

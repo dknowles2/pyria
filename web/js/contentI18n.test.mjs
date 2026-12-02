@@ -12,6 +12,7 @@ const {
   findTrials,
   trialCodeHash,
   frozenPathReason,
+  hasCodeComments,
   isFrozenPath,
   sourceHash,
   walkTranslatable,
@@ -90,9 +91,46 @@ test('strings a machine reads are frozen even when the field name looks like pro
   assert.ok(isFrozenPath('realms/r/trials/t/bossBattle/boss/name'));
   assert.ok(isFrozenPath('npcs/pip/name'));
   assert.ok(isFrozenPath('realms/r/cutscenes/preBoss/0/speaker'));
+  // Character creation function names are literal Python identifiers.
+  assert.ok(isFrozenPath('characterCreation/functions/0/name'));
+  assert.match(frozenPathReason('characterCreation/functions/0/name'), /python function name/i);
+  assert.equal(isFrozenPath('characterCreation/functions/0/description'), false);
+  assert.equal(isFrozenPath('characterCreation/defaults/name'), false);
+  assert.equal(isFrozenPath('unlockables/hat-explorer/name'), false);
   // A realm's own name is still translatable.
   assert.equal(isFrozenPath('realms/realm-01-meadow/name'), false);
   assert.equal(isFrozenPath('realms/r/trials/t/bossBattle/boss/title'), false);
+});
+
+test('catalog.json freezes characterCreation function names while keeping descriptions', () => {
+  const keys = collectTranslatable(readContent('content/catalog.json'));
+  assert.equal(keys.has('characterCreation/functions/0/name'), false);
+  assert.equal(keys.has('characterCreation/functions/4/name'), false);
+  assert.ok(keys.has('characterCreation/functions/0/description'));
+  assert.ok(keys.has('characterCreation/defaults/name'));
+  assert.ok(keys.has('unlockables/hat-explorer/name'));
+});
+
+test('starterCode without a # comment is skipped', () => {
+  assert.equal(hasCodeComments('say("hello")\n'), false);
+  assert.equal(hasCodeComments('say("#1 hero")\n'), false);
+  assert.equal(hasCodeComments('say("it\\\'s #1")\n'), false);
+  assert.equal(hasCodeComments('# Greet the hero\nsay("hello")\n'), true);
+  assert.equal(hasCodeComments('say("hello)\n# fix the quote\n'), true);
+
+  const trial = {
+    id: 'trial-01-03',
+    title: 'Plain Starter',
+    starterCode: {
+      explorer: '# Fix the print call\nprint("hi")\n',
+      standard: 'print("hi")\n',
+      challenge: 'print("#1")\n',
+    },
+  };
+  const found = collectTranslatable(trial);
+  assert.equal(found.get('starterCode/explorer')?.kind, 'code-comments');
+  assert.equal(found.has('starterCode/standard'), false);
+  assert.equal(found.has('starterCode/challenge'), false);
 });
 
 test('a dragon name stays English but its epithet and dialogue do not', () => {
