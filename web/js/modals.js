@@ -2,7 +2,7 @@
 
 import { audio } from './audio.js?v=20261127i';
 import { t, tPlural } from './i18n.js?v=20261130c';
-import { music } from './music.js?v=20261127j';
+import { music } from './music.js?v=20261201a';
 import { pyRunner } from './pyRunner.js?v=20261130d';
 import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261130d';
 import { phaseTests, runsFromResult } from './bossTests.js?v=20261130a';
@@ -280,6 +280,7 @@ export class ModalManager {
     this.sprites = sprites;
     this.onPauseChange = onPauseChange;
     this.cleanupFns = [];
+    this.closeCleanupFns = [];
     this.allowBackdropClose = true;
 
     this.backdrop.addEventListener('click', (e) => {
@@ -313,6 +314,7 @@ export class ModalManager {
 
   close() {
     this.runCleanups();
+    this.runCloseCleanups();
     this.allowBackdropClose = true;
     this.backdrop.classList.add('hidden');
     this.content.innerHTML = '';
@@ -328,6 +330,20 @@ export class ModalManager {
     while (this.cleanupFns.length) {
       try {
         this.cleanupFns.pop()();
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  addCloseCleanup(fn) {
+    this.closeCleanupFns.push(fn);
+  }
+
+  runCloseCleanups() {
+    while (this.closeCleanupFns.length) {
+      try {
+        this.closeCleanupFns.pop()();
       } catch {
         // ignore
       }
@@ -499,8 +515,16 @@ export class ModalManager {
     onDraftClear,
     onSolved,
     onAttempt,
+    isBossTrial = false,
+    onClose,
   }) {
     audio.playClick();
+    if (isBossTrial || trial?.trialType === 'boss_battle') {
+      music.setTheme('bossBattle', { debounce: false });
+    }
+    if (onClose) {
+      this.addCloseCleanup(onClose);
+    }
     music.setDucked(true);
     const diff = resolveDifficulty(gameConfig, realm, trial, save);
     let currentMode = VALID_DIFFICULTY_MODES.has(diff.mode) ? diff.mode : 'standard';
@@ -3103,8 +3127,15 @@ export class ModalManager {
     bitsText = null,
     isFinalRealm = false,
     onConfirm,
+    onClose,
   }) {
     audio.playDragonRescue();
+    if (!alreadyRescued) {
+      music.setTheme('dragonFreed', { debounce: false });
+    }
+    if (onClose) {
+      this.addCloseCleanup(onClose);
+    }
     const dragon = realm.dragon;
     const confirmLabel = alreadyRescued
       ? t('rescue.btn.continue')

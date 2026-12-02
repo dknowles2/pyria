@@ -67,8 +67,18 @@ function createMockAudioContext() {
   };
 }
 
-test('all 6 themes define valid 4-section (128-step) song forms with no invalid notes', () => {
-  const expectedThemes = ['title', 'meadow', 'camp', 'stream', 'ruins', 'vault'];
+test('all 9 themes define valid 4-section (128-step) song forms with no invalid notes', () => {
+  const expectedThemes = [
+    'title',
+    'meadow',
+    'camp',
+    'stream',
+    'ruins',
+    'vault',
+    'bossIntro',
+    'bossBattle',
+    'dragonFreed',
+  ];
   assert.deepEqual(Object.keys(THEMES).sort(), expectedThemes.sort());
 
   for (const [name, theme] of Object.entries(THEMES)) {
@@ -284,4 +294,46 @@ test('resolveRegionTheme and midiToFreq remain accurate', () => {
 
   assert.ok(Math.abs(midiToFreq(69) - 440) < 0.001);
   assert.deepEqual(Object.keys(ERA_LEVELS), ['8bit', '16bit', '32bit', '64bit']);
+});
+
+test('boss and dragon-liberation themes are distinct from each other and from all overworld realm themes', () => {
+  const specialThemes = ['bossIntro', 'bossBattle', 'dragonFreed'];
+  const sampleRegions = [
+    ['elder-ada-clearing', 'realm-01-meadow'],
+    ['spark-logic-vault', 'realm-01-meadow'],
+    ['pebble-logic-vault', 'realm-02-ruins'],
+    [null, 'realm-08-citadel'],
+    [null, 'realm-16-16-throne'],
+    [null, 'realm-32-06-bastion'],
+    [null, 'realm-64-04-sanctum'],
+  ];
+
+  for (const [regionId, realmId] of sampleRegions) {
+    const realmTheme = resolveRegionTheme(regionId, realmId);
+    assert.ok(
+      !specialThemes.includes(realmTheme),
+      `Overworld theme for ${regionId || realmId} (${realmTheme}) must not collide with boss/dragon themes`
+    );
+  }
+
+  // Distinct tempos and lead melodies across vault, bossIntro, bossBattle, and dragonFreed
+  const compared = ['vault', ...specialThemes];
+  const leadASigs = new Set(compared.map((k) => JSON.stringify(THEMES[k].sections.A.lead)));
+  assert.equal(leadASigs.size, compared.length, 'vault, bossIntro, bossBattle, and dragonFreed must have distinct melodies');
+});
+
+test('setTheme supports debounce: false for immediate crossfade without region debounce timer', () => {
+  const engine = new MusicEngine();
+  engine.ctx = createMockAudioContext();
+  engine.transitionGain = engine.ctx.createGain();
+  engine.enabled = true;
+  engine.timerId = 1; // simulate active scheduler
+  engine.themeName = 'vault';
+
+  engine.setTheme('bossIntro', { debounce: false });
+  assert.equal(engine.debounceTimerId, null, 'debounce: false should skip the region debounce timer');
+  assert.notEqual(engine.crossfadeTimerId, null, 'debounce: false should start crossfade immediately');
+  assert.equal(engine.pendingTheme, 'bossIntro');
+
+  engine.cancelPendingTransition();
 });
