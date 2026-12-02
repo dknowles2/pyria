@@ -31,7 +31,7 @@ import {
   logoutSession,
 } from './api.js?v=20261130a';
 import { audio } from './audio.js?v=20261127zb';
-import { music, resolveRegionTheme } from './music.js?v=20261127j';
+import { music, resolveRegionTheme } from './music.js?v=20261201a';
 import { pyRunner } from './pyRunner.js?v=20261130d';
 import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261130b';
 import { SpriteManager } from './sprites.js?v=20261130a';
@@ -185,6 +185,18 @@ function syncMusicButtons() {
     const btn = $(sel);
     if (btn) btn.textContent = label;
   }
+}
+
+function restoreOverworldMusic({ immediate = false } = {}) {
+  if (!state.activeRealm) {
+    music.setTheme('title', { immediate, debounce: false });
+    return;
+  }
+  const regionId = state.world?.currentRegionId || null;
+  music.setTheme(resolveRegionTheme(regionId, state.activeRealm.id), {
+    immediate,
+    debounce: false,
+  });
 }
 
 function showScreen(screenId) {
@@ -2215,13 +2227,17 @@ async function handleEntityInteractInner(entity) {
       return;
     }
     const alreadySolved = completed.has(trial.id);
+    const isBossTrial = Boolean(
+      (realm?.cutscenes?.bossTrialId && realm.cutscenes.bossTrialId === trial.id) ||
+        trial.trialType === 'boss_battle'
+    );
 
     // Pre-Boss Cut-Scene trigger (once per Realm when facing an unsolved Boss Trial)
     const preBossBeats = realm?.cutscenes?.preBoss;
     const preBossKey = `${realm.id}:preBoss`;
     if (
       !alreadySolved &&
-      realm?.cutscenes?.bossTrialId === trial.id &&
+      isBossTrial &&
       Array.isArray(preBossBeats) &&
       preBossBeats.length > 0 &&
       !(save.seenCutscenes || []).includes(preBossKey)
@@ -2229,7 +2245,7 @@ async function handleEntityInteractInner(entity) {
       if (!Array.isArray(save.seenCutscenes)) save.seenCutscenes = [];
       save.seenCutscenes.push(preBossKey);
       state.world.setPaused(true);
-      music.setTheme('vault');
+      music.setTheme('bossIntro', { debounce: false });
       audio.playBossIntro();
       await playCutscene({
         id: preBossKey,
@@ -2262,6 +2278,8 @@ async function handleEntityInteractInner(entity) {
       catalog: state.catalog,
       save,
       alreadySolved,
+      isBossTrial,
+      onClose: isBossTrial ? () => restoreOverworldMusic() : null,
       unlockNote,
       bonusHints: secretsStats.bonusHints,
       onEquipKitReward: async (kit) => {
@@ -2400,6 +2418,7 @@ async function handleEntityInteractInner(entity) {
     // are always surfaced!
     if (!alreadyRescued) {
       state.world.setPaused(true);
+      music.setTheme('dragonFreed', { debounce: false });
       await playDragonFreedom({
         dragonName,
         element: realm?.dragon?.element || 'Starlight',
@@ -2447,6 +2466,7 @@ async function handleEntityInteractInner(entity) {
       alreadyRescued,
       bitsText: bits,
       isFinalRealm,
+      onClose: !alreadyRescued ? () => restoreOverworldMusic() : null,
       onConfirm: async () => {
         if (!save.rescuedDragons.includes(entity.refId)) {
           save.rescuedDragons.push(entity.refId);
