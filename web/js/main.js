@@ -32,7 +32,7 @@ import {
 } from './api.js?v=20261130a';
 import { audio } from './audio.js?v=20261201c';
 import { music, resolveRegionTheme } from './music.js?v=20261201c';
-import { pyRunner } from './pyRunner.js?v=20261201b';
+import { pyRunner } from './pyRunner.js?v=20261202a';
 import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261130b';
 import { SpriteManager } from './sprites.js?v=20261130a';
 import {
@@ -49,7 +49,7 @@ import {
   attachCodeGutter,
   resolveBonusKitEquip,
   wireQuickKeysBar,
-} from './modals.js?v=20261201c';
+} from './modals.js?v=20261202a';
 import {
   getStoryCutscenes,
   isCutsceneActive,
