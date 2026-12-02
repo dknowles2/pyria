@@ -437,7 +437,7 @@ const CEL_WORLD_FS = `
       vec2 worldUV = vWorldPos.xz * 0.34;
       vec3 tA = sampleSlot(vTexInfo.x, worldUV).rgb;
       texCol = tA;
-      if (vTexInfo.z > 0.01) {
+      if (0.01 < vTexInfo.z) {
         vec3 tB = sampleSlot(vTexInfo.y, worldUV).rgb;
         float blendT = smoothstep(0.18, 0.82, vTexInfo.z);
         texCol = mix(tA, tB, blendT);
@@ -445,7 +445,7 @@ const CEL_WORLD_FS = `
 
       // Bold organic sea-cliff blending on coastal & terraced slopes!
       float cliffMask = smoothstep(0.93, 0.72, n.y);
-      if (cliffMask > 0.01) {
+      if (0.01 < cliffMask) {
         vec2 cliffUV = vec2((vWorldPos.x + vWorldPos.z) * 0.30, -vWorldPos.y * 0.55);
         vec3 cliffCol = sampleSlot(uCliffTex, cliffUV).rgb;
         texCol = mix(texCol, cliffCol, cliffMask);
@@ -627,7 +627,7 @@ function compileProgram(gl, vsSrc, fsSrc) {
   gl.shaderSource(fs, fsSrc);
   gl.compileShader(fs);
   if (!gl.getShaderParameter(vs, gl.COMPILE_STATUS) || !gl.getShaderParameter(fs, gl.COMPILE_STATUS)) {
-    console.warn('Cel128 shader compile error:', gl.getShaderInfoLog(vs), gl.getShaderInfoLog(fs));
+    console.warn('cel128_shader_compile', gl.getShaderInfoLog(vs), gl.getShaderInfoLog(fs));
     gl.deleteShader(vs);
     gl.deleteShader(fs);
     return null;
@@ -639,7 +639,7 @@ function compileProgram(gl, vsSrc, fsSrc) {
   gl.deleteShader(vs);
   gl.deleteShader(fs);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    console.warn('Cel128 shader link error:', gl.getProgramInfoLog(prog));
+    console.warn('cel128_shader_link', gl.getProgramInfoLog(prog));
     gl.deleteProgram(prog);
     return null;
   }
@@ -1931,7 +1931,7 @@ export function renderCel128WebGL(engine, ctx, dynamicOverrides, completed, open
     if (!singleton.available || singleton.contextLost) return false;
     return singleton.render(engine, ctx, dynamicOverrides, completed, openedChests);
   } catch (err) {
-    console.warn('128-Bit Cel-Shaded WebGL renderer fell back:', err);
+    console.warn('cel128_webgl_fallback', err);
     if (singleton) singleton.available = false;
     return false;
   }
