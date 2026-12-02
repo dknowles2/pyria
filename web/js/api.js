@@ -447,6 +447,17 @@ export async function getSave(id) {
   return { ...normalizeSave(data.save || data), isGuest: false };
 }
 
+/**
+ * Saves a language choice on a cloud hero, so it follows the hero to other
+ * devices and is not undone on the next load by an older saved preference.
+ */
+export async function saveHeroLocale(id, locale) {
+  return requestJson(`/api/saves/${encodeURIComponent(id)}/locale`, {
+    method: 'PUT',
+    body: JSON.stringify({ locale }),
+  });
+}
+
 export async function updateSave(id, saveData, { keepalive = false } = {}) {
   const payload = buildCleanSavePayload(saveData, { includeHeroName: true, includeOwnerEmail: false });
   const data = await requestJson(`/api/saves/${encodeURIComponent(id)}`, {

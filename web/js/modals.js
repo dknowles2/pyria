@@ -2,6 +2,7 @@
 
 import { audio } from './audio.js?v=20261201c';
 import { t, tPlural } from './i18n.js?v=20261201a';
+import { renderLanguageSelectHtml } from './languagePicker.js?v=20261201a';
 import { music } from './music.js?v=20261201c';
 import { pyRunner } from './pyRunner.js?v=20261202b';
 import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261202b';
@@ -3797,8 +3798,10 @@ export class ModalManager {
     onToggleMusic,
     onToggleMute,
     onGetHeroCode,
+    language = null,
+    onChangeLanguage = null,
   }) {
-    const heroName = save?.heroName || 'Code-Tamer';
+    const heroName = save?.heroName || t('hero.defaultName');
     const realmName = realm?.name || save?.realmId || t('realm.fallbackName');
     const shards = Number(save?.byteShards) || 0;
     const dragons = Array.isArray(save?.rescuedDragons) ? save.rescuedDragons.length : 0;
@@ -3819,9 +3822,9 @@ export class ModalManager {
       <div class="game-menu-summary">
         <div class="game-menu-hero-name">${escapeHtml(heroName)}</div>
         <div class="game-menu-stats">
-          <span>✦ ${shards} Shards</span>
+          <span>${t('menu.stats.shards', { shards })}</span>
           <span>·</span>
-          <span>🐉 ${dragons} Dragons</span>
+          <span>${t('menu.stats.dragons', { dragons })}</span>
         </div>
       </div>
 
@@ -3844,6 +3847,17 @@ export class ModalManager {
         <button id="btn-menu-mute" type="button" class="btn btn-sm btn-ghost">
           ${muted ? t('audio.sfxOff') : t('audio.sfxOn')}
         </button>
+        ${
+          language && onChangeLanguage
+            ? renderLanguageSelectHtml({
+                id: 'menu-language',
+                current: language.current,
+                supported: language.supported,
+                labels: language.labels,
+                label: t('language.label'),
+              })
+            : ''
+        }
       </div>
       `,
       'modal-compact'
@@ -3899,6 +3913,19 @@ export class ModalManager {
       const nextMuted = onToggleMute ? onToggleMute() : audio.isMuted();
       const btn = this.content.querySelector('#btn-menu-mute');
       if (btn) btn.textContent = nextMuted ? t('audio.sfxOff') : t('audio.sfxOn');
+    });
+
+    const languageSelect = this.content.querySelector('#menu-language');
+    languageSelect?.addEventListener('change', async () => {
+      audio.playClick();
+      languageSelect.disabled = true;
+      const ok = await onChangeLanguage(languageSelect.value);
+      // On success the page is already reloading. Otherwise put the old
+      // choice back so the menu does not claim a language that is not active.
+      if (!ok) {
+        languageSelect.value = language.current;
+        languageSelect.disabled = false;
+      }
     });
 
     this.content.querySelectorAll('[data-close]').forEach((btn) => {

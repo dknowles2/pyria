@@ -1949,3 +1949,109 @@ describe('Anonymous Guest Mode Trial & Usage Telemetry', () => {
     expect(cloudTrial.topErrors).toEqual([]);
   });
 });
+
+describe('PUT /api/saves/:id/locale', () => {
+  it('lets a hero set its own language and nothing else, merged into its preferences', async () => {
+    const created = await apiJson('/api/auth/hero-code/create', {
+      method: 'POST',
+      body: { heroName: 'Linguist', preferences: { difficulty: 'challenge', maxPipHints: 1 } },
+    });
+    expect(created.res.status).toBe(201);
+    const saveId = created.data.save.id;
+    const heroCookie = extractCookie(created.res, 'pyria_hero_session');
+
+    const res = await apiJson(`/api/saves/${saveId}/locale`, {
+      method: 'PUT',
+      cookie: heroCookie,
+      // A hero must not be able to slip a parent-controlled setting in here.
+      body: { locale: 'en', difficulty: 'explorer', maxPipHints: 3 },
+    });
+    expect(res.res.status).toBe(200);
+    expect(res.data.preferences).toEqual({ difficulty: 'challenge', maxPipHints: 1, locale: 'en' });
+
+    // The next boot sees it, which is what makes the choice stick.
+    const cfg = await apiJson('/api/config', { cookie: heroCookie });
+    expect(cfg.data.heroPreferences.locale).toBe('en');
+    expect(cfg.data.heroPreferences.difficulty).toBe('challenge');
+  });
+
+  it('rejects a missing or unsupported locale', async () => {
+    const created = await apiJson('/api/auth/hero-code/create', {
+      method: 'POST',
+      body: { heroName: 'Polyglot' },
+    });
+    const saveId = created.data.save.id;
+    const heroCookie = extractCookie(created.res, 'pyria_hero_session');
+
+    for (const body of [{}, { locale: null }, { locale: 'xx' }, { locale: 7 }]) {
+      const res = await apiJson(`/api/saves/${saveId}/locale`, { method: 'PUT', cookie: heroCookie, body });
+      expect(res.res.status).toBe(400);
+    }
+  });
+
+  it("refuses another hero's save and a parent who does not own it", async () => {
+    const mine = await apiJson('/api/auth/hero-code/create', { method: 'POST', body: { heroName: 'Mine' } });
+    const theirs = await apiJson('/api/auth/hero-code/create', { method: 'POST', body: { heroName: 'Theirs' } });
+    const myCookie = extractCookie(mine.res, 'pyria_hero_session');
+
+    const crossHero = await apiJson(`/api/saves/${theirs.data.save.id}/locale`, {
+      method: 'PUT',
+      cookie: myCookie,
+      body: { locale: 'en' },
+    });
+    expect(crossHero.res.status).toBe(403);
+
+    const ownerCookie = await makeParentCookie('locale-owner@example.com');
+    const strangerCookie = await makeParentCookie('locale-stranger@example.com');
+    const owned = await apiJson('/api/console/heroes', {
+      method: 'POST',
+      cookie: ownerCookie,
+      body: { heroName: 'Owned' },
+    });
+    const ownedId = owned.data.save.id;
+
+    expect(
+      (await apiJson(`/api/saves/${ownedId}/locale`, { method: 'PUT', cookie: strangerCookie, body: { locale: 'en' } }))
+        .res.status
+    ).toBe(403);
+    expect(
+      (await apiJson(`/api/saves/${ownedId}/locale`, { method: 'PUT', cookie: ownerCookie, body: { locale: 'en' } }))
+        .res.status
+    ).toBe(200);
+
+    const get = await apiJson(`/api/saves/${ownedId}/locale`, { cookie: ownerCookie });
+    expect(get.res.status).toBe(405);
+  });
+});
+
+describe('stored preferences keep the locale', () => {
+  it('a parent changing difficulty does not erase the hero language', async () => {
+    const ownerCookie = await makeParentCookie('keeps-locale@example.com');
+    const owned = await apiJson('/api/console/heroes', {
+      method: 'POST',
+      cookie: ownerCookie,
+      body: { heroName: 'Keeper' },
+    });
+    const saveId = owned.data.save.id;
+
+    await apiJson(`/api/saves/${saveId}/locale`, { method: 'PUT', cookie: ownerCookie, body: { locale: 'en' } });
+    // Every preference update reads the stored set back and merges into it,
+    // so a field the reader dropped would be written away right here.
+    const prefRes = await apiJson(`/api/console/saves/${saveId}/preferences`, {
+      method: 'PUT',
+      cookie: ownerCookie,
+      body: { difficulty: 'explorer' },
+    });
+    expect(prefRes.res.status).toBe(200);
+    expect(prefRes.data.preferences).toEqual({ difficulty: 'explorer', locale: 'en' });
+
+    // "Device default" in the Parent Console sends null, which clears it.
+    const cleared = await apiJson(`/api/console/saves/${saveId}/preferences`, {
+      method: 'PUT',
+      cookie: ownerCookie,
+      body: { difficulty: 'explorer', locale: null },
+    });
+    expect(cleared.res.status).toBe(200);
+    expect(cleared.data.preferences).toEqual({ difficulty: 'explorer' });
+  });
+});

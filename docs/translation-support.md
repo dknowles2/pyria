@@ -17,7 +17,8 @@ Tracking issue: https://github.com/dknowles2/pyria/issues/194
 | Which content strings may be translated, how they are keyed, overlay merge | [web/js/contentI18n.js](../web/js/contentI18n.js) |
 | English UI catalog (721 keys) | [web/i18n/en.js](../web/i18n/en.js) |
 | Content overlay loading and the per-locale overlay manifest | `fetchEra` / `fetchMap` / `localizeConfig` in [web/js/api.js](../web/js/api.js) |
-| Per-hero `locale` preference | [worker/types.ts](../worker/types.ts), [worker/validation.ts](../worker/validation.ts) |
+| Per-hero `locale` preference, and the one route a hero can set it through | [worker/types.ts](../worker/types.ts), [worker/validation.ts](../worker/validation.ts), `PUT /api/saves/:id/locale` in [worker/index.ts](../worker/index.ts) |
+| Language picker: title screen, game menu, Parent Console | [web/js/languagePicker.js](../web/js/languagePicker.js) |
 | Writes and maintains one locale's overlays, UI catalog and manifest | [scripts/i18n-scaffold.mjs](../scripts/i18n-scaffold.mjs) |
 | Marks `data-i18n` in the HTML and converts template-literal text in `web/js` | [scripts/i18n-extract.mjs](../scripts/i18n-extract.mjs) |
 | `npm run test:i18n` | [scripts/validate-i18n.mjs](../scripts/validate-i18n.mjs) |
@@ -47,7 +48,8 @@ To add, say, Spanish:
 5. To ship it, add `'es'` to `SUPPORTED_LOCALES` in **both** `web/js/i18n.js`
    and `worker/types.ts`, and a label to `LOCALE_LABELS`. `test:i18n` fails if
    the two lists disagree, because a hero could otherwise be set to a language
-   the client cannot render. Update `README.md` and `site/` in the same change.
+   the client cannot render. The language picker (section 4) appears on its
+   own once there are two. Update `README.md` and `site/` in the same change.
 
 **When English changes under a translation**, the scaffold keeps the
 translation and marks the entry instead of discarding it:
@@ -296,21 +298,46 @@ shim. They need the same treatment, passed in from the host page.
 
 ## 4. Locale selection and persistence
 
-Resolution order: `?lang=` → hero save preference → `localStorage` →
-`navigator.languages` → `en`.
+Resolution order when the game starts: `?lang=` → the hero's saved preference
+→ this device (`localStorage`) → `navigator.languages` → `en`.
 
-Add `locale` to `SavePreferences` ([worker/types.ts:42](worker/types.ts:42)) and
-validate it in [validatePreferences](worker/validation.ts:563) alongside
-`difficulty` — same shape, a `VALID_LOCALES` set next to
-[VALID_DIFFICULTIES](worker/validation.ts:81). That gets it synced across
-devices for free and gives the Parent Console a per-hero language control next
-to the difficulty and hint controls.
+**The picker** ([web/js/languagePicker.js](../web/js/languagePicker.js)) appears
+on the title screen and in the game menu, and as a per-hero **Language** field
+in the Parent Console next to difficulty and hints. All three hide themselves
+while `SUPPORTED_LOCALES` holds one language, so nothing shows until a second
+one ships. Each language is named in its own language (`LOCALE_LABELS`).
 
-Set `document.documentElement.lang` on switch.
+Choosing a language reloads the page rather than re-rendering in place: text
+comes from many places that each read the locale once (static markup, cached
+era and map overlays, the localized config, open modals), and a reload is the
+one switch that cannot leave half the screen in the old language. Because of
+the resolution order, where the choice is stored matters:
 
-Digest and welcome emails read the hero's locale and need a server-side catalog
-(a plain TS object keyed the same way) in `worker/digest.ts` and
-`worker/welcomeEmail.ts`.
+- It is always stored on the device. For a guest that is the whole story.
+- For a cloud hero it is also saved on the hero through
+  `PUT /api/saves/:id/locale`, before the reload. Otherwise the hero's older
+  preference would win on the next load and undo the choice. This is the one
+  preference a hero may set for itself, and the route reads only `locale`, so
+  difficulty and hints stay with a parent. If the save fails, nothing reloads.
+- `?lang=` is dropped from the URL before reloading, since it would win too.
+
+In the Parent Console, **Device default** sends `locale: null`, which clears a
+saved language so the hero or browser chooses again. Preferences merge, so
+leaving the field out would keep the old value.
+
+`locale` lives in `SavePreferences` ([worker/types.ts](../worker/types.ts)),
+is validated against `SUPPORTED_LOCALES` in
+[validatePreferences](../worker/validation.ts), and is read back by
+`parsePreferencesJson` in [worker/db.ts](../worker/db.ts). Until the picker
+landed, that reader did not know the field: a saved language was dropped on
+every read, so `/api/config` never returned it, and the next preference update
+wrote it away.
+
+Set `document.documentElement.lang` on switch (`setLocale()` does this).
+
+Digest and welcome emails will need to read the hero's locale and a
+server-side catalog (a plain TS object keyed the same way) in
+`worker/digest.ts` and `worker/welcomeEmail.ts`.
 
 ## 5. The `testCode` refactor (phase 3)
 
@@ -404,7 +431,7 @@ none of that — only room for longer strings, since German and French run
 | --- | --- | --- |
 | 0 | ~~i18n runtime, locale resolution, overlay loader, `locale` preference, `test:i18n`~~ | **done** |
 | 1 | ~~all player-facing text in `web/index.html` and `web/js` into the catalog, `translateErrorForPip` templated, `starterCode` comment rule~~ | **done** |
-| 2 | First language end to end: scaffold tool and language picker (in progress), a Spanish style guide and glossary, then translating ~110k words. The machine pass is cheap; native review of 629 trials holding the ~10-year-old register is the real cost | 45–90 h of review per language |
+| 2 | First language end to end: ~~scaffold tool~~ and ~~language picker~~ (done), then a Spanish style guide and glossary, then translating ~110k words. The machine pass is cheap; native review of 629 trials holding the ~10-year-old register is the real cost | 45–90 h of review per language |
 | 3 | `testMessages` refactor across ~460 trials | 3–5 days |
 
 Phases 0 and 1 are the ones worth doing first — they are the part that does not

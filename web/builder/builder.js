@@ -1,6 +1,7 @@
 // Pyria Parent & Builder Console — Live Progress Stream, Difficulty Tuning & Story Editor
 
 import { renderQrSvg } from '/js/qr.js?v=20261127n';
+import { LOCALE_LABELS, SUPPORTED_LOCALES } from '/js/i18n.js?v=20261201a';
 
 const POLL_INTERVAL_MS = 2500;
 const PASSCODE_STORAGE_KEY = 'pyria_builder_passcode';
@@ -484,6 +485,23 @@ function openHeroPreferencesModal(save) {
   const prefHints = Number.isFinite(Number(prefs.maxPipHints)) ? Number(prefs.maxPipHints) : 3;
   const prefTbVal =
     typeof prefs.showRawTracebacks === 'boolean' ? String(prefs.showRawTracebacks) : '';
+  // Only offered once a second language ships. "Device default" leaves the
+  // choice to whatever the hero picks in game or the browser prefers.
+  const prefLocale = typeof prefs.locale === 'string' ? prefs.locale : '';
+  const languageField =
+    SUPPORTED_LOCALES.length > 1
+      ? `
+    <div class="field">
+      <label for="pref-modal-locale">Language</label>
+      <select id="pref-modal-locale" class="input">
+        <option value="" ${prefLocale === '' ? 'selected' : ''}>Device default</option>
+        ${SUPPORTED_LOCALES.map(
+          (locale) =>
+            `<option value="${escapeHtml(locale)}" lang="${escapeHtml(locale)}" ${prefLocale === locale ? 'selected' : ''}>${escapeHtml(LOCALE_LABELS[locale] || locale)}</option>`
+        ).join('')}
+      </select>
+    </div>`
+      : '';
 
   openConsoleModal(`
     <div class="console-modal-header">
@@ -520,6 +538,7 @@ function openHeroPreferencesModal(save) {
         <option value="false" ${prefTbVal === 'false' ? 'selected' : ''}>Always Hide</option>
       </select>
     </div>
+    ${languageField}
     <div id="pref-modal-error" class="console-error-msg hidden"></div>
     <div class="console-modal-footer">
       <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
@@ -537,6 +556,10 @@ function openHeroPreferencesModal(save) {
     if (tbVal === 'true' || tbVal === 'false') {
       prefPayload.showRawTracebacks = tbVal === 'true';
     }
+    // "Device default" is sent as null, which clears a language set earlier.
+    // Leaving it out would keep the old one, since preferences merge.
+    const localeSelect = $('#pref-modal-locale');
+    if (localeSelect) prefPayload.locale = localeSelect.value || null;
     if (errEl) errEl.classList.add('hidden');
     submitBtn.disabled = true;
     submitBtn.textContent = 'Saving...';

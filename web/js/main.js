@@ -29,7 +29,8 @@ import {
   previewHeroPlayToken,
   redeemHeroPlayToken,
   logoutSession,
-} from './api.js?v=20261130a';
+  saveHeroLocale,
+} from './api.js?v=20261201a';
 import { audio } from './audio.js?v=20261201c';
 import { music, resolveRegionTheme } from './music.js?v=20261201c';
 import { pyRunner } from './pyRunner.js?v=20261202b';
@@ -49,7 +50,7 @@ import {
   attachCodeGutter,
   resolveBonusKitEquip,
   wireQuickKeysBar,
-} from './modals.js?v=20261202b';
+} from './modals.js?v=20261202c';
 import {
   getStoryCutscenes,
   isCutsceneActive,
@@ -73,6 +74,8 @@ import {
 } from './skillRunes.js?v=20261130a';
 import { isBackwardPortal, resolvePortalArrivalSpawn } from './portalSpawn.js?v=20261130c';
 import {
+  LOCALE_LABELS,
+  SUPPORTED_LOCALES,
   applyDomTranslations,
   getLocale,
   initI18n,
@@ -82,6 +85,7 @@ import {
   t,
   tPlural,
 } from './i18n.js?v=20261201a';
+import { chooseLocale, renderLanguageSelectHtml } from './languagePicker.js?v=20261201a';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -426,6 +430,61 @@ function clearTrialDraft(save, trialId, { skipPersist = false } = {}) {
 let persistQueue = Promise.resolve();
 let sessionExpiredHandling = false;
 let lastExpiredSaveId = null;
+
+/**
+ * Switches the game to another language. Returns true when the page is
+ * reloading into it, false when nothing changed or saving the choice failed.
+ */
+async function changeLanguage(locale) {
+  // The hero preference that outranks this device comes from a hero session,
+  // so that is the save to update. A parent playing one of their heroes has
+  // no hero session; saving on that hero still makes the choice follow it.
+  const cloudSaveId =
+    state.me?.mode === 'cloudflare'
+      ? state.me?.auth?.heroSaveId ||
+        (state.activeSave && !isActiveSaveGuest(state.activeSave) ? state.activeSave.id : null)
+      : null;
+
+  if (state.activeSave) await persistSave();
+
+  const { changed, error } = await chooseLocale({
+    locale,
+    current: getLocale(),
+    store: storeLocale,
+    saveToHero: cloudSaveId ? (next) => saveHeroLocale(cloudSaveId, next) : null,
+    href: window.location.href,
+    navigate: (url) => {
+      // assign() to the same URL with a #fragment only scrolls, so reload.
+      if (url === window.location.href) window.location.reload();
+      else window.location.assign(url);
+    },
+  });
+  if (error) showToast(t('language.saveFailed'));
+  return changed;
+}
+
+/** The picker on the title screen. Empty while there is one language. */
+function renderTitleLanguagePicker() {
+  const host = $('#title-language');
+  if (!host) return;
+  host.innerHTML = renderLanguageSelectHtml({
+    id: 'title-language-select',
+    current: getLocale(),
+    supported: SUPPORTED_LOCALES,
+    labels: LOCALE_LABELS,
+    label: t('language.label'),
+  });
+  host.classList.toggle('hidden', host.innerHTML.trim() === '');
+  const select = $('#title-language-select');
+  select?.addEventListener('change', async () => {
+    audio.playClick();
+    select.disabled = true;
+    if (!(await changeLanguage(select.value))) {
+      select.value = getLocale();
+      select.disabled = false;
+    }
+  });
+}
 
 function isActiveSaveGuest(save) {
   if (!save) return isGuestMode(state.me);
@@ -2780,6 +2839,8 @@ function openGameMenu() {
       await persistSave();
       await upgradeGuestSaveToHeroCode(state.activeSave);
     },
+    language: { current: getLocale(), supported: SUPPORTED_LOCALES, labels: LOCALE_LABELS },
+    onChangeLanguage: (locale) => changeLanguage(locale),
   });
 }
 
@@ -3330,6 +3391,7 @@ async function init() {
     // heroes have no saved preference to fall back on otherwise.
     if (localeSources.query) storeLocale(activeLocale);
     applyDomTranslations(document);
+    renderTitleLanguagePicker();
     const config = await localizeConfig(englishConfig, getLocale());
 
     const eraOrder = config.game?.eraOrder || ['era-01-8bit', 'era-02-16bit', 'era-03-32bit', 'era-04-64bit'];

@@ -2899,6 +2899,35 @@ textarea, input, pre, code {
   border-top: 1px solid var(--border-subtle);
 }
 
+/* Language picker: title screen footer and the game menu settings row. */
+.title-language {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.language-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.language-picker-select {
+  font: inherit;
+  color: var(--text-main);
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  min-height: 32px;
+}
+
+.language-picker-select:disabled {
+  opacity: 0.6;
+}
+
 /* ==================== ACT / STORY BANNER & HALL OF FAME ==================== */
 .act-banner {
   position: absolute;

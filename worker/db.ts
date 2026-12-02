@@ -10,6 +10,7 @@ import type {
   SavePreferences,
   SaveRecord,
 } from './types';
+import { SUPPORTED_LOCALES } from './types';
 import {
   MAX_DIFF_EVENTS_PER_UPDATE,
   MAX_SAVE_STATE_BYTES,
@@ -66,6 +67,15 @@ export function parsePreferencesJson(raw: string | null | undefined): SavePrefer
   }
   if (typeof obj.maxPipHints === 'number' && Number.isInteger(obj.maxPipHints)) {
     prefs.maxPipHints = obj.maxPipHints;
+  }
+  // Read back only a locale the client can still render. Without this field
+  // here, a saved language was dropped on every read, so /api/config never
+  // returned it and the next preference update wrote it away.
+  if (
+    typeof obj.locale === 'string' &&
+    (SUPPORTED_LOCALES as readonly string[]).includes(obj.locale)
+  ) {
+    prefs.locale = obj.locale as SavePreferences['locale'];
   }
   return prefs;
 }
@@ -1243,13 +1253,15 @@ export class PyriaD1 {
 
   async updatePreferences(
     saveId: string,
-    prefs: SavePreferences
+    prefs: SavePreferences,
+    { clear = [] }: { clear?: (keyof SavePreferences)[] } = {}
   ): Promise<{ saveId: string; preferences: SavePreferences } | null> {
     const row = await this.getSaveRow(saveId);
     if (!row) return null;
 
     const existingPrefs = parsePreferencesJson(row.preferences_json);
     const merged: SavePreferences = { ...existingPrefs, ...prefs };
+    for (const key of clear) delete merged[key];
     const now = utcNowIso();
 
     await this.db
