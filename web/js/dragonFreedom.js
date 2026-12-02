@@ -114,6 +114,7 @@ const ELEMENT_TINTS = {
   Steam: { main: '#e0f2fe', glow: '#94a3b8' },
   Stone: { main: '#a8a29e', glow: '#78716c' },
   Storm: { main: '#a5b4fc', glow: '#facc15' },
+  Sun: { main: '#fbbf24', glow: '#fde047' },
   Tide: { main: '#22d3ee', glow: '#0ea5e9' },
   Time: { main: '#fcd34d', glow: '#a78bfa' },
   Void: { main: '#e879f9', glow: '#a855f7' },

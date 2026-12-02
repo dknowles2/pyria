@@ -87,9 +87,9 @@ export function buildAssets({ rootDir = ROOT, distDir = DIST, quiet = false } = 
 
   let total = 0;
 
-  // 1. Copy web/ -> dist/assets/ (excluding test files)
+  // 1. Copy web/ -> dist/assets/ (excluding test and local preview files)
   total += copyRecursive(path.join(rootDir, 'web'), distDir, (relPath, entry) => {
-    if (entry.isFile() && /\.test\.(m?js|ts)$/i.test(entry.name)) {
+    if (entry.isFile() && (/\.test\.(m?js|ts)$/i.test(entry.name) || /^preview[-a-z0-9]*\.(html|m?js)$/i.test(entry.name))) {
       return false;
     }
     return true;

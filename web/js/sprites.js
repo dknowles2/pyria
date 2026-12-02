@@ -12,6 +12,12 @@ import {
   drawPip3DPortrait,
 } from './n64Portrait.js?v=20261127v';
 
+import {
+  drawHero128Portrait,
+  drawNpc128Portrait,
+  drawPip128Portrait,
+} from './cel128Portrait.js';
+
 const DIRECTION_ROWS = {
   down: 0,
   up: 1,
@@ -81,7 +87,7 @@ export class SpriteManager {
   }
 
   normalizeEra(eraKey = '8bit') {
-    return ['16bit', '32bit', '64bit'].includes(eraKey) ? '16bit' : '8bit';
+    return ['16bit', '32bit', '64bit', '128bit'].includes(eraKey) ? '16bit' : '8bit';
   }
 
   getTilesetImage(eraKey = '8bit') {
@@ -195,10 +201,13 @@ export class SpriteManager {
    * Draws the modular layered Hero sprite at (dx, dy) with size (dw, dh).
    */
   drawHero(ctx, appearance, eraKey, direction, frameIndex, dx, dy, dw, dh) {
+    if (eraKey === '128bit' && drawHero128Portrait(ctx, appearance, direction, frameIndex, dx, dy, dw, dh)) {
+      return;
+    }
     if (eraKey === '64bit' && drawHero3DPortrait(ctx, appearance, direction, frameIndex, dx, dy, dw, dh)) {
       return;
     }
-    if (eraKey === '32bit' || eraKey === '64bit') {
+    if (eraKey === '32bit' || eraKey === '64bit' || eraKey === '128bit') {
       drawHero32Portrait(ctx, appearance, direction, frameIndex, dx, dy, dw, dh);
       return;
     }
@@ -228,10 +237,13 @@ export class SpriteManager {
    * Draws animated Pip + optional companion_neck scarf.
    */
   drawPip(ctx, appearance, eraKey, direction, frameIndex, dx, dy, dw, dh) {
+    if (eraKey === '128bit' && drawPip128Portrait(ctx, appearance, direction, frameIndex, dx, dy, dw, dh)) {
+      return;
+    }
     if (eraKey === '64bit' && drawPip3DPortrait(ctx, appearance, direction, frameIndex, dx, dy, dw, dh)) {
       return;
     }
-    if (eraKey === '32bit' || eraKey === '64bit') {
+    if (eraKey === '32bit' || eraKey === '64bit' || eraKey === '128bit') {
       drawPip32Portrait(ctx, appearance, direction, frameIndex, dx, dy, dw, dh);
       return;
     }
@@ -319,10 +331,13 @@ export class SpriteManager {
     const direction = typeof directionOrOpts === 'string'
       ? directionOrOpts
       : (directionOrOpts?.direction || null);
+    if (eraKey === '128bit' && drawNpc128Portrait(ctx, npcKey, direction, dx, dy, dw, dh)) {
+      return true;
+    }
     if (eraKey === '64bit' && drawNpc3DPortrait(ctx, npcKey, direction, dx, dy, dw, dh)) {
       return true;
     }
-    if (eraKey === '32bit' || eraKey === '64bit') {
+    if (eraKey === '32bit' || eraKey === '64bit' || eraKey === '128bit') {
       const opts = typeof directionOrOpts === 'object' && directionOrOpts !== null
         ? directionOrOpts
         : (direction ? { direction } : {});
@@ -481,9 +496,28 @@ export class SpriteManager {
     const h = canvas.height;
     const isRich = this.normalizeEra(eraKey) !== '8bit';
     ctx.clearRect(0, 0, w, h);
-    ctx.imageSmoothingEnabled = eraKey === '64bit';
+    const isSmooth3D = eraKey === '64bit' || eraKey === '128bit';
+    ctx.imageSmoothingEnabled = isSmooth3D;
 
-    if (eraKey === '64bit') {
+    if (eraKey === '128bit') {
+      // Wind Waker cerulean sea-sky + sunlit emerald cliff studio backdrop
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#1d7cf2');
+      bg.addColorStop(0.56, '#4ec5ff');
+      bg.addColorStop(0.62, '#1db8d6');
+      bg.addColorStop(0.66, '#62cc44');
+      bg.addColorStop(1, '#2b8a3e');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.30)';
+      ctx.beginPath();
+      ctx.ellipse(w * 0.44, h * 0.80, w * 0.22, h * 0.09, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(w * 0.75, h * 0.81, w * 0.12, h * 0.06, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (eraKey === '64bit') {
       // N64 cobalt sky + emerald hill studio backdrop for 3D character showcase
       const bg = ctx.createLinearGradient(0, 0, 0, h);
       bg.addColorStop(0, '#1e3a8a');
@@ -584,9 +618,9 @@ export class SpriteManager {
       ctx.fillRect(snap(w * 0.67), snap(h * 0.79), snap(w * 0.14), 4);
     }
 
-    const heroSize = eraKey === '64bit' ? Math.min(w * 0.68, h * 0.86) : Math.min(w * 0.56, h * 0.72);
+    const heroSize = isSmooth3D ? Math.min(w * 0.68, h * 0.86) : Math.min(w * 0.56, h * 0.72);
     const pipSize = heroSize * 0.56;
-    const bob = frameIndex % 2 === 1 ? (eraKey === '64bit' ? -4 : -2) : 0;
+    const bob = frameIndex % 2 === 1 ? (isSmooth3D ? -4 : -2) : 0;
 
     this.drawHero(
       ctx,

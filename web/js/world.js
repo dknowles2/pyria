@@ -5,6 +5,7 @@ import { t } from './i18n.js?v=20261201a';
 
 import { audio } from './audio.js?v=20261127i';
 import { pickN64Entity, renderN64WebGL } from './n64Renderer.js?v=20261127v';
+import { pickCel128Entity, renderCel128WebGL } from './cel128Renderer.js';
 import {
   getTileElevation,
   renderIsometric32Bit,
@@ -384,7 +385,7 @@ export class WorldEngine {
   }
 
   normalizeEraKey(eraKey) {
-    return ['8bit', '16bit', '32bit', '64bit'].includes(eraKey) ? eraKey : '8bit';
+    return ['8bit', '16bit', '32bit', '64bit', '128bit'].includes(eraKey) ? eraKey : '8bit';
   }
 
   syncEraBodyClass() {
@@ -798,6 +799,12 @@ export class WorldEngine {
 
   pickEntityAtCanvasPoint(cx, cy) {
     if (!this.map) return null;
+    if (this.eraKey === '128bit') {
+      if (this._cel128UsingWebGL) {
+        return pickCel128Entity(cx, cy);
+      }
+      return pickEntityAtScreenPoint(this, cx, cy);
+    }
     if (this.eraKey === '64bit') {
       if (this._n64UsingWebGL) {
         return pickN64Entity(cx, cy);
@@ -1114,6 +1121,17 @@ export class WorldEngine {
     // 32-Bit Isometric 2.5D & 64-Bit Nintendo 64 3D Era renderers
     if (this.eraKey === '32bit') {
       renderIsometric32Bit(this, ctx, dynamicOverrides, completed, openedChests, rescued);
+      this.renderWayfinder(ctx, completed, rescued);
+      this.renderMinimap(ctx, dynamicOverrides, completed, openedChests, camX, camY);
+      return;
+    }
+    if (this.eraKey === '128bit') {
+      if (renderCel128WebGL(this, ctx, dynamicOverrides, completed, openedChests)) {
+        this._cel128UsingWebGL = true;
+      } else {
+        this._cel128UsingWebGL = false;
+        renderN643D(this, ctx, dynamicOverrides, completed, openedChests, rescued);
+      }
       this.renderWayfinder(ctx, completed, rescued);
       this.renderMinimap(ctx, dynamicOverrides, completed, openedChests, camX, camY);
       return;
@@ -3163,14 +3181,15 @@ export class WorldEngine {
   }
 
   ensureMinimapTerrainCache(dynamicOverrides, completed) {
+    const is128 = this.eraKey === '128bit';
     const is64 = this.eraKey === '64bit';
     const isRich = this.eraKey !== '8bit';
-    const styleKey = is64 ? '64bit' : isRich ? '16bit' : '8bit';
+    const styleKey = is128 ? '128bit' : is64 ? '64bit' : isRich ? '16bit' : '8bit';
     const cacheKey = `${this.map.id}:${styleKey}:${[...completed].sort().join(',')}`;
     if (this.minimapCanvas && this.minimapCacheKey === cacheKey) {
       return this.minimapCanvas;
     }
-    const cell = is64 ? 3 : isRich ? 2 : 1;
+    const cell = is128 || is64 ? 3 : isRich ? 2 : 1;
     const off = document.createElement('canvas');
     off.width = this.map.width * cell;
     off.height = this.map.height * cell;
@@ -3207,6 +3226,80 @@ export class WorldEngine {
           const key = decorTile && MINIMAP_COLORS[decorTile] ? decorTile : groundTile;
           octx.fillStyle = MINIMAP_COLORS[key] || '#1e293b';
           octx.fillRect(x, y, 1, 1);
+          continue;
+        }
+
+        if (is128) {
+          // 128-Bit Wind Waker Cel-Shaded Sea-Chart minimap (3x3 px per tile)
+          const px = x * 3;
+          const py = y * 3;
+          const mapIdLower = (this.map.id || '').toLowerCase();
+          const seaColor128 = mapIdLower.includes('cloud')
+            ? '#7cc4fa'
+            : mapIdLower.includes('citadel')
+              ? '#1e1b4b'
+              : '#1598cc';
+          const CEL_MAP_COLORS = {
+            water: seaColor128,
+            lava: '#ea580c',
+            grass: '#66cc44',
+            grass_flower: '#7ed957',
+            flower_bed: '#a3e635',
+            dirt_path: '#e8c17a',
+            sand: '#f6d688',
+            bridge_wood: '#c98842',
+            bridge_broken: '#9a6332',
+            stone_floor: '#cbd5e1',
+            brass_floor: '#eab308',
+            ice_floor: '#7dd3fc',
+            cloud_floor: '#f0f9ff',
+            obsidian_floor: '#4c3582',
+            star_tile: '#4338ca',
+          };
+          const isWater = groundTile === 'water';
+          octx.fillStyle = CEL_MAP_COLORS[groundTile] || MINIMAP_COLORS[groundTile] || '#1598cc';
+          octx.fillRect(px, py, 3, 3);
+
+          const gN = this.getEffectiveGroundTile(x, y - 1, dynamicOverrides);
+          const gS = this.getEffectiveGroundTile(x, y + 1, dynamicOverrides);
+          const gW = this.getEffectiveGroundTile(x - 1, y, dynamicOverrides);
+          const gE = this.getEffectiveGroundTile(x + 1, y, dynamicOverrides);
+
+          if (isWater) {
+            // Subtle sea-chart nautical gridlines every 8 tiles
+            if (x % 8 === 0 || y % 8 === 0) {
+              octx.fillStyle = 'rgba(186, 230, 253, 0.16)';
+              octx.fillRect(px, py, 3, 3);
+            }
+            // Crisp white Wind Waker shoreline foam ring hugging every island!
+            if (gN !== 'water' || gS !== 'water' || gW !== 'water' || gE !== 'water') {
+              octx.fillStyle = 'rgba(236, 254, 255, 0.85)';
+              if (gN !== 'water') octx.fillRect(px, py, 3, 1);
+              if (gS !== 'water') octx.fillRect(px, py + 2, 3, 1);
+              if (gW !== 'water') octx.fillRect(px, py, 1, 3);
+              if (gE !== 'water') octx.fillRect(px + 2, py, 1, 3);
+            }
+          } else {
+            // Crisp cel-ink coastline contour on island rims
+            if (gN === 'water' || gS === 'water' || gW === 'water' || gE === 'water') {
+              octx.fillStyle = 'rgba(22, 42, 66, 0.45)';
+              if (gS === 'water') octx.fillRect(px, py + 2, 3, 1);
+              if (gE === 'water') octx.fillRect(px + 2, py, 1, 3);
+            }
+            // Stylized cel-shaded trees, statues & shrines
+            if (decorTile === 'tree' || decorTile === 'pine_tree') {
+              octx.fillStyle = decorTile === 'pine_tree' ? '#15803d' : '#22a046';
+              octx.fillRect(px, py, 3, 3);
+              octx.fillStyle = '#86efac';
+              octx.fillRect(px, py, 1, 1);
+            } else if (decorTile === 'vault_shrine' || decorTile === 'statue' || decorTile === 'crystal_pillar') {
+              octx.fillStyle = decorTile === 'crystal_pillar' ? '#38bdf8' : '#fef08a';
+              octx.fillRect(px, py, 3, 3);
+            } else if (decorTile === 'stone_wall' || decorTile === 'obsidian_wall' || decorTile === 'ice_wall') {
+              octx.fillStyle = decorTile === 'ice_wall' ? '#bae6fd' : decorTile === 'obsidian_wall' ? '#312e81' : '#64748b';
+              octx.fillRect(px, py, 3, 3);
+            }
+          }
           continue;
         }
 
@@ -3388,12 +3481,13 @@ export class WorldEngine {
       return;
     }
 
+    const is128 = this.eraKey === '128bit';
     const is64 = this.eraKey === '64bit';
     const isRich = this.eraKey !== '8bit';
     const scale = this.map.width >= 48 ? 3 : 4;
     const mapW = this.map.width * scale;
     const mapH = this.map.height * scale;
-    const pad = is64 ? 8 : isRich ? 7 : 7;
+    const pad = is128 || is64 ? 8 : isRich ? 7 : 7;
     const headerH = isRich ? 0 : MINIMAP_HEADER_H_8BIT;
     const boxW = mapW + pad * 2;
     const boxH = mapH + pad * 2 + headerH;
@@ -3404,7 +3498,69 @@ export class WorldEngine {
     this.minimapMarkers = [];
 
     ctx.save();
-    if (is64) {
+    if (is128) {
+      // 128-Bit Wind Waker Cel-Shaded Sea-Chart Frame + Golden Compass Rose
+      const rr = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      };
+
+      // Crisp cel-ink drop shadow
+      rr(boxX + 3, boxY + 4, boxW, boxH, 12);
+      ctx.fillStyle = 'rgba(12, 24, 48, 0.52)';
+      ctx.fill();
+
+      // Deep ocean-cyan translucent chart housing
+      rr(boxX, boxY, boxW, boxH, 12);
+      const chartBg = ctx.createLinearGradient(boxX, boxY, boxX, boxY + boxH);
+      chartBg.addColorStop(0, 'rgba(14, 74, 118, 0.90)');
+      chartBg.addColorStop(1, 'rgba(10, 42, 74, 0.94)');
+      ctx.fillStyle = chartBg;
+      ctx.fill();
+
+      // Warm parchment-gold & cel-ink double border
+      ctx.strokeStyle = '#1e1b4b';
+      ctx.lineWidth = 4.0;
+      ctx.stroke();
+      const goldTrim = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
+      goldTrim.addColorStop(0, '#fef08a');
+      goldTrim.addColorStop(0.5, '#38bdf8');
+      goldTrim.addColorStop(1, '#facc15');
+      ctx.strokeStyle = goldTrim;
+      ctx.lineWidth = 2.0;
+      ctx.stroke();
+
+      // Inner sea-chart bezel
+      rr(boxX + pad - 1.5, boxY + pad - 1.5, mapW + 3, mapH + 3, 6);
+      ctx.strokeStyle = 'rgba(224, 242, 254, 0.65)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Golden Wind Waker Compass Rose at top-center
+      const ncx = boxX + boxW * 0.5;
+      const ncy = boxY + 1;
+      ctx.fillStyle = '#0c4a6e';
+      ctx.beginPath();
+      ctx.arc(ncx, ncy, 8.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fef08a';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 8px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('N', ncx, ncy + 0.5);
+    } else if (is64) {
       // Iconic N64 translucent cobalt-and-gold HUD radar frame (Ocarina of Time / SM64 style)
       const rr = (x, y, w, h, r) => {
         ctx.beginPath();
@@ -3509,10 +3665,10 @@ export class WorldEngine {
     const mx = boxX + pad;
     const my = boxY + pad + headerH;
 
-    // Terrain bitmap (smooth N64 bilinear filtering in 64-bit, crisp pixel art in 8/16/32-bit)
+    // Terrain bitmap (smooth bilinear filtering in 64/128-bit, crisp pixel art in 8/16/32-bit)
     const terrain = this.ensureMinimapTerrainCache(dynamicOverrides, completed);
-    ctx.imageSmoothingEnabled = is64;
-    if (is64) {
+    ctx.imageSmoothingEnabled = is64 || is128;
+    if (is64 || is128) {
       ctx.save();
       ctx.beginPath();
       ctx.roundRect ? ctx.roundRect(mx, my, mapW, mapH, 4) : ctx.rect(mx, my, mapW, mapH);
@@ -3539,8 +3695,8 @@ export class WorldEngine {
       }
     }
 
-    // 3D Perspective Camera View Cone (64-Bit) OR 2D Viewport Rectangle (8/16/32-Bit)
-    if (is64) {
+    // 3D Perspective Camera View Cone (64/128-Bit) OR 2D Viewport Rectangle (8/16/32-Bit)
+    if (is64 || is128) {
       const hmx = mx + this.hero.x * scale;
       const hmy = my + this.hero.y * scale;
       const coneDepth = 15 * scale;
@@ -3690,7 +3846,7 @@ export class WorldEngine {
     ctx.arc(hx, hy, 5 + pulse * 1.2, 0, Math.PI * 2);
     ctx.fill();
     if (isRich) {
-      const dirAngle = is64 && typeof this.hero.facingAngle === 'number'
+      const dirAngle = (is64 || is128) && typeof this.hero.facingAngle === 'number'
         ? Math.PI / 2 - this.hero.facingAngle
         : ({ right: 0, down: Math.PI / 2, left: Math.PI, up: -Math.PI / 2 }[this.hero.dir] ?? Math.PI / 2);
       ctx.save();

@@ -2263,8 +2263,9 @@ export class MusicEngine {
   }
 
   setEra(eraKey) {
-    if (Object.prototype.hasOwnProperty.call(ERA_LEVELS, eraKey)) {
-      this.era = eraKey;
+    const resolved = eraKey === '128bit' ? '64bit' : eraKey;
+    if (Object.prototype.hasOwnProperty.call(ERA_LEVELS, resolved)) {
+      this.era = resolved;
     } else {
       this.era = '8bit';
     }

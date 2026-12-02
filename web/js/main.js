@@ -263,12 +263,13 @@ function getNpc(npcId) {
   );
 }
 
-const VISUAL_ERAS = ['8bit', '16bit', '32bit', '64bit'];
+const VISUAL_ERAS = ['8bit', '16bit', '32bit', '64bit', '128bit'];
 const VISUAL_ERA_LABEL_KEYS = {
   '8bit': 'era.label.8bit',
   '16bit': 'era.label.16bit',
   '32bit': 'era.label.32bit',
   '64bit': 'era.label.64bit',
+  '128bit': 'era.label.128bit',
 };
 
 /**
@@ -284,6 +285,7 @@ const ERA_TO_VISUAL = {
   'era-02-16bit': '16bit',
   'era-03-32bit': '32bit',
   'era-04-64bit': '64bit',
+  'era-05-128bit': '128bit',
 };
 
 function normalizeVisualEra(v) {
