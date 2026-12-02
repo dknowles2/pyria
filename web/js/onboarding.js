@@ -1,6 +1,6 @@
 // Player onboarding Python familiarity presets & lesson calibration
 
-import { t } from './i18n.js?v=20261201a';
+import { t } from './i18n.js?v=20261201b';
 
 export const DEFAULT_FAMILIARITY_ID = 'new';
 

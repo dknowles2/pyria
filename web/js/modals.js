@@ -1,11 +1,11 @@
 // Interactive Modals: NPC Dialogue, Chest Pickup, Python Trial, Bram's Workshop, Dragon Rescue
 
 import { audio } from './audio.js?v=20261201c';
-import { t, tPlural } from './i18n.js?v=20261201a';
+import { t, tPlural } from './i18n.js?v=20261201b';
 import { renderLanguageSelectHtml } from './languagePicker.js?v=20261201a';
 import { music } from './music.js?v=20261201c';
-import { pyRunner } from './pyRunner.js?v=20261202b';
-import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261202b';
+import { pyRunner } from './pyRunner.js?v=20261203a';
+import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261203a';
 import { phaseTests, runsFromResult } from './bossTests.js?v=20261130a';
 import {
   attachAutocomplete,
@@ -13,14 +13,14 @@ import {
   buildTrialSuggestions,
   buildWorkshopSuggestions,
   mergeLiveCodeSuggestions,
-} from './autocomplete.js?v=20261202c';
+} from './autocomplete.js?v=20261203a';
 import { renderQrSvg } from './qr.js?v=20261127n';
 import {
   buildChallengeObjectiveHtml,
   renderSafeMarkdown,
   resolveBonusKitEquip,
   resolveDifficulty,
-} from './onboarding.js?v=20261130c';
+} from './onboarding.js?v=20261203a';
 
 export {
   buildChallengeObjectiveHtml,

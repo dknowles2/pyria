@@ -3,8 +3,8 @@
 // and 64-Bit Nintendo 64 Textured 3D) with real-time era-evolution laser wipes.
 
 import { audio } from './audio.js?v=20261201c';
-import { t } from './i18n.js?v=20261201a';
-import { OpeningCutsceneRenderer } from './cutscene3d.js?v=20261201a';
+import { t } from './i18n.js?v=20261201b';
+import { OpeningCutsceneRenderer } from './cutscene3d.js?v=20261203a';
 import {
   ATLAS_GRID,
   CELL_CORE,
@@ -20,8 +20,8 @@ import {
   computeFreedomFrame,
   drawFreedomFrame,
 } from './dragonFreedom.js?v=20261130a';
-import { drawProceduralDragon } from './bossArena.js?v=20261130d';
-import { drawCutscene3DStage } from './renderer3d.js?v=20261130a';
+import { drawProceduralDragon } from './bossArena.js?v=20261203a';
+import { drawCutscene3DStage } from './renderer3d.js?v=20261203a';
 
 function escapeHtml(str) {
   return String(str ?? '')

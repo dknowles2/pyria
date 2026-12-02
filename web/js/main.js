@@ -30,19 +30,19 @@ import {
   redeemHeroPlayToken,
   logoutSession,
   saveHeroLocale,
-} from './api.js?v=20261201a';
+} from './api.js?v=20261201c';
 import { audio } from './audio.js?v=20261201c';
 import { music, resolveRegionTheme } from './music.js?v=20261201c';
-import { pyRunner } from './pyRunner.js?v=20261202b';
-import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261202c';
-import { SpriteManager } from './sprites.js?v=20261130a';
+import { pyRunner } from './pyRunner.js?v=20261203a';
+import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261203a';
+import { SpriteManager } from './sprites.js?v=20261203a';
 import {
   installGlobalErrorHandlers,
   reportGameError,
   setErrorNotifier,
   setErrorReporter,
 } from './errorGuard.js?v=20261130b';
-import { WorldEngine } from './world.js?v=20261130e';
+import { WorldEngine } from './world.js?v=20261203a';
 import {
   HERO_FORGE_QUICK_KEYS,
   ModalManager,
@@ -50,28 +50,28 @@ import {
   attachCodeGutter,
   resolveBonusKitEquip,
   wireQuickKeysBar,
-} from './modals.js?v=20261202c';
+} from './modals.js?v=20261203a';
 import {
   getStoryCutscenes,
   isCutsceneActive,
   isDragonFreedomActive,
   playCutscene,
   playDragonFreedom,
-} from './cutscene.js?v=20261201c';
+} from './cutscene.js?v=20261203a';
 import { AppRouter } from './router.js?v=20261127l';
 import {
   DEFAULT_FAMILIARITY_ID,
   getFamiliarityLevels,
   buildPreferencesForFamiliarity,
   getFamiliarityOption,
-} from './onboarding.js?v=20261130c';
+} from './onboarding.js?v=20261203a';
 import {
   describeSkillRuneNeed,
   getCoreTrials,
   getSkillRuneStatus,
   isBossLockedBySkillRunes,
   isSkillRuneUnlocked,
-} from './skillRunes.js?v=20261130a';
+} from './skillRunes.js?v=20261203a';
 import { isBackwardPortal, resolvePortalArrivalSpawn } from './portalSpawn.js?v=20261130c';
 import {
   LOCALE_LABELS,
@@ -84,7 +84,7 @@ import {
   storeLocale,
   t,
   tPlural,
-} from './i18n.js?v=20261201a';
+} from './i18n.js?v=20261201b';
 import { chooseLocale, renderLanguageSelectHtml } from './languagePicker.js?v=20261201a';
 
 function escapeHtml(str) {

@@ -1,7 +1,7 @@
 // Pyria Parent & Builder Console — Live Progress Stream, Difficulty Tuning & Story Editor
 
 import { renderQrSvg } from '/js/qr.js?v=20261127n';
-import { LOCALE_LABELS, SUPPORTED_LOCALES } from '/js/i18n.js?v=20261201a';
+import { LOCALE_LABELS, SUPPORTED_LOCALES } from '/js/i18n.js?v=20261201b';
 
 const POLL_INTERVAL_MS = 2500;
 const PASSCODE_STORAGE_KEY = 'pyria_builder_passcode';
@@ -1533,7 +1533,7 @@ async function testCurrentTrialSolution() {
   btn.disabled = true;
   btn.textContent = 'Testing in Pyodide...';
   try {
-    const { pyRunner } = await import('/js/pyRunner.js?v=20261130a');
+    const { pyRunner } = await import('/js/pyRunner.js?v=20261203a');
     const res = await pyRunner.runTrial(code, testCode, true, {
       requiredConstructs: existing?.requiredConstructs,
       variants: existing?.variants,

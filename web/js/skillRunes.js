@@ -1,4 +1,4 @@
-import { tPlural } from './i18n.js?v=20261201a';
+import { tPlural } from './i18n.js?v=20261201b';
 
 /**
  * Skill Runes: optional repetition challenges placed on each realm map.

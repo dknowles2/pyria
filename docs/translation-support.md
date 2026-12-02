@@ -20,6 +20,7 @@ Tracking issue: https://github.com/dknowles2/pyria/issues/194
 | Per-hero `locale` preference, and the one route a hero can set it through | [worker/types.ts](../worker/types.ts), [worker/validation.ts](../worker/validation.ts), `PUT /api/saves/:id/locale` in [worker/index.ts](../worker/index.ts) |
 | Language picker: title screen, game menu, Parent Console | [web/js/languagePicker.js](../web/js/languagePicker.js) |
 | Writes and maintains one locale's overlays, UI catalog and manifest | [scripts/i18n-scaffold.mjs](../scripts/i18n-scaffold.mjs) |
+| Translates the strings inside a trial's Python and proves it still grades (§5) | [scripts/i18n_trial_strings.py](../scripts/i18n_trial_strings.py), grading with [scripts/trial_runner.py](../scripts/trial_runner.py) |
 | Marks `data-i18n` in the HTML and converts template-literal text in `web/js` | [scripts/i18n-extract.mjs](../scripts/i18n-extract.mjs) |
 | `npm run test:i18n` | [scripts/validate-i18n.mjs](../scripts/validate-i18n.mjs) |
 
@@ -36,7 +37,9 @@ To add, say, Spanish:
 
 2. Fill in `text`. Partial is fine: an empty `text` falls back to English, per
    key. Entries marked `"commentsOnly": true` are starter code, where only the
-   `#` comment lines may change.
+   `#` comment lines may change. The strings inside each trial's Python (what
+   it asks the child to print, its grader's messages) have their own table in
+   `trialStrings`; see §5.
 3. Run the scaffold again whenever English changes or after translating. It
    adds new strings, removes ones English dropped, keeps every translation,
    and rewrites the manifest to list only the files that hold one. Running it
@@ -209,8 +212,8 @@ if _norm(_got) != _norm('Wake up, Spark!'):
 ```
 
 The message is prose a child reads often (every wrong answer); the literal is
-grading data. They cannot be translated together, and today they cannot be
-separated. See §5.
+grading data. And the lesson asks the child to print English. §5 translates
+both, along with the rest of the trial's strings, through one table per trial.
 
 ## 2. Recommended shape: overlay catalogs, not forked content trees
 
@@ -339,32 +342,79 @@ Digest and welcome emails will need to read the hero's locale and a
 server-side catalog (a plain TS object keyed the same way) in
 `worker/digest.ts` and `worker/welcomeEmail.ts`.
 
-## 5. The `testCode` refactor (phase 3)
+## 5. Trial strings: translating what a trial asks the child to print
 
-Split the message from the comparison:
+A Spanish trial should ask the child to print Spanish. That text lives in the
+trial's Python: the reference solution prints it, `testCode` compares against
+it, variants feed it in and expect it back, the grader's messages quote it. So
+the strings are translated, and the code is rewritten to match and graded again.
+
+**The table.** The scaffold lists each trial's strings in its era overlay,
+keyed by the English string itself:
 
 ```json
-"testCode": "…\nif _norm(_got) != _norm(EXPECTED):\n    assert False, MSG['mismatch'].format(got=_got)\n",
-"testMessages": {
-  "mismatch": "Expected 'Wake up, Spark!', got {got} (check your spelling!)",
-  "squished": "Almost! Some words got squished together. Check the spaces between words!"
+"trialStrings": {
+  "trial-16-09-r6": { "strings": {
+    "SOLD OUT": { "kind": "printed", "text": "AGOTADO" },
+    "rope":     { "kind": "value",   "text": "cuerda" },
+    "price should be SOLD OUT for boots, but it is {0}.":
+      { "kind": "message", "template": true,
+        "text": "el precio debería ser AGOTADO para botas, pero es {0}." }
+  } }
 }
 ```
 
-The sandbox injects `EXPECTED` and `MSG`. This is mechanically extractable:
-assert-message literals are syntactically distinct from comparison literals (they
-sit as the second operand of `assert`, or inside `assert False, f'…'`), so a
-script can lift them out of ~490 trials and leave the comparisons alone. Then
-`testMessages` joins the translatable set and `testCode` stays frozen forever.
+- `printed` strings appear in code the child sees or in what it prints.
+  `message` strings are the grader talking after a wrong answer. `value`
+  strings are data only the grader sees; translate one when it must match a
+  translated string, or leave it.
+- An empty `text` keeps the English string. Strings with no letters, and
+  `True` / `False` / `None` (what Python prints for those), are never listed.
+- An f-string is one entry, a `template`: its `{expressions}` show as `{0}`,
+  `{1}`, and the translation must keep exactly those, in any order. Literal
+  braces are written `{{` `}}`.
+- A translation outlives code edits for as long as its English string is still
+  in the trial. When the string goes, the translation moves to the trial's
+  `unused` list and comes back if the string does.
 
-Until that lands, a wrong answer shows an English assertion message in a
-translated locale. That is the one visible gap in phase 1, and it is worth
-shipping with rather than blocking on.
+**Generating the code.** From the table,
+[scripts/i18n_trial_strings.py](../scripts/i18n_trial_strings.py) renames every
+string in every code field of the trial (reference solution, `testCode`,
+starter code, snippets, quiz choices, mock inputs, variant inputs), using
+Python's tokenizer and parser so identifiers and structure never change. It
+then reruns the translated reference solution to recompute each variant's
+expected result, because slicing, `len()` and sorting depend on the letters,
+and grades the result with [scripts/trial_runner.py](../scripts/trial_runner.py),
+the same runner `npm run test:content` uses on English. The output is stored
+in the overlay as `trialCode`, which is what ships; the tables are stripped by
+the asset build. The scaffold regenerates it on every run and lists any trial
+whose table does not work, which then has no `trialCode`.
 
-`starterCode` comments are a different story — AST construct checks ignore
-comments, so the 221 trials whose starter code carries `#` notes can be
-translated now, guarded by a check that stripping comments from the translation
-yields code byte-identical to English.
+Checked against the whole curriculum by translating every listed string with
+ROT13 (which keeps lengths, joins and case): all 512 trials it covers still
+grade. A real translation can break a trial where ROT13 cannot, such as code
+that adds `"Hello, "` and a name; the generator reports those and the
+translator adjusts the strings.
+
+**At run time** a translated trial is all or nothing. Its `trialCode` applies
+only while the English code it came from is unchanged (`src` hashes it) and
+every prose string in the trial has a current translation. Otherwise the whole
+trial, prose included, plays in English, because Spanish instructions over
+English grading, or the reverse, would ask for words the grader does not take.
+
+**Prose must agree with the code.** In a trial with translated strings, a
+backtick span quoting one must quote the translation:
+`` `print("SOLD OUT")` `` becomes `` `print("AGOTADO")` ``. And a grader
+message left in English that names a translated value fails, since it would
+tell the child to print the old word.
+
+**Not covered yet:** boss battles, whose phases run in their own arena with
+their own grader, keep English strings.
+
+`starterCode` comments are translated in the ordinary entries, guarded by a
+check that stripping comments from the translation yields code byte-identical
+to English. When a trial also has translated strings, the generator works from
+the translated comments, so the starter code that ships carries both.
 
 ## 6. CI: a new `npm run test:i18n`
 
@@ -380,8 +430,15 @@ For every locale with files on disk, whether or not it has shipped, fail on:
   `expectOutput`, `referenceSolution`, `requiredConstructs`, `concepts`, `fn`,
   `insert`, `codeSnippet`, `example`.
 - **Markup parity** — the multiset of `` `backtick` `` spans, `**bold**` markers,
-  `{placeholder}` names, and `\n` counts must match the English string exactly.
+  `{placeholder}` names, and `\n` counts must match the English string exactly,
+  except that a span quoting a translated trial string uses the translation.
 - **Orphan keys** — keys pointing at content that no longer exists.
+- **Trial strings** (§5) — each trial's `trialCode` must be exactly what its
+  table generates, and must still grade; a broken template or a table that
+  breaks grading fails for any locale. Code generated from older English is
+  stale (fails only once shipped), as is a translated trial missing some of its
+  prose. Backtick spans must quote translated strings, and an English grader
+  message may not name a translated value.
 - **Manifest drift** — the manifest must list exactly the overlays holding a
   live translation.
 - **Two copies of the runtime** — every module must import `i18n.js` and
@@ -416,7 +473,7 @@ Ship one language end to end before adding more. Recommend **Spanish**:
 
 - In scope: curriculum prose (§2), game UI chrome (§3), locale plumbing (§4), CI (§6).
 - Out of scope for v1: `site/` marketing page, Parent Console, emails, `web/builder/`,
-  and the `testCode` refactor.
+  and boss battle strings.
 
 Avoid CJK and RTL in v1. Text is drawn into canvas in places
 ([bossArena.js:861](web/js/bossArena.js:861) uses `bold 11px ui-monospace`), the
@@ -432,7 +489,7 @@ none of that — only room for longer strings, since German and French run
 | 0 | ~~i18n runtime, locale resolution, overlay loader, `locale` preference, `test:i18n`~~ | **done** |
 | 1 | ~~all player-facing text in `web/index.html` and `web/js` into the catalog, `translateErrorForPip` templated, `starterCode` comment rule~~ | **done** |
 | 2 | First language end to end: ~~scaffold tool~~ and ~~language picker~~ (done), then a Spanish style guide and glossary, then translating ~110k words. The machine pass is cheap; native review of 629 trials holding the ~10-year-old register is the real cost | 45–90 h of review per language |
-| 3 | `testMessages` refactor across ~460 trials | 3–5 days |
+| 3 | ~~translate the strings inside trial code (§5)~~ tooling **done**; filling the tables adds roughly 30–40% to the translation of a trial. Boss battles remain | — |
 
 Phases 0 and 1 are the ones worth doing first — they are the part that does not
 have to be redone per language.

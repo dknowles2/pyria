@@ -1,6 +1,6 @@
 // Animated 8-Bit Boss Arena Renderer, Procedural Boss Sprites & Step-by-Step Action Playback
 
-import { t } from './i18n.js?v=20261201a';
+import { t } from './i18n.js?v=20261201b';
 
 import { audio } from './audio.js?v=20261127i';
 import { arenaForTest, formatTestVars, pyRepr } from './bossTests.js?v=20261130a';
