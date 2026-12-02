@@ -213,7 +213,7 @@ export class WorldEngine {
       const clicked = this.pickEntityAtCanvasPoint(cx, cy);
       if (clicked) {
         const dHero = Math.hypot(clicked.x + 0.5 - this.hero.x, clicked.y + 0.5 - this.hero.y);
-        const maxDist = this.eraKey === '64bit' ? 3.6 : 3.2;
+        const maxDist = this.eraKey === '64bit' || this.eraKey === '128bit' ? 3.6 : 3.2;
         if (dHero <= maxDist) {
           this.emit('onInteract', clicked);
           return;
@@ -390,10 +390,14 @@ export class WorldEngine {
 
   syncEraBodyClass() {
     if (typeof document !== 'undefined') {
-      document.getElementById('app')?.classList.toggle('era-8bit', this.eraKey === '8bit');
+      const appEl = document.getElementById('app');
+      appEl?.classList.toggle('era-8bit', this.eraKey === '8bit');
+      appEl?.classList.toggle('era-64bit', this.eraKey === '64bit');
+      appEl?.classList.toggle('era-128bit', this.eraKey === '128bit');
       document.body?.classList.toggle('era-16bit', this.eraKey === '16bit');
       document.body?.classList.toggle('era-32bit', this.eraKey === '32bit');
       document.body?.classList.toggle('era-64bit', this.eraKey === '64bit');
+      document.body?.classList.toggle('era-128bit', this.eraKey === '128bit');
     }
   }
 

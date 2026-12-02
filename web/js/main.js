@@ -119,6 +119,7 @@ const state = {
   gameConfig: null,
   catalog: null,
   era: null,
+  previewEras: new Map(),
   sprites: null,
   world: null,
   modals: null,
@@ -289,17 +290,29 @@ const ERA_TO_VISUAL = {
   'era-05-128bit': '128bit',
 };
 
+const ADMIN_PREVIEW_ERA_IDS = ['era-05-128bit'];
+
 function normalizeVisualEra(v) {
   return VISUAL_ERAS.includes(v) ? v : '8bit';
 }
 
 function getAllLoadedEras() {
   if (state.eras && state.eras.size > 0) return [...state.eras.values()];
-  return state.era ? [state.era] : [];
+  return state.era && state.era.status !== 'preview' ? [state.era] : [];
+}
+
+function getPreviewEras() {
+  return state.previewEras && state.previewEras.size > 0
+    ? [...state.previewEras.values()]
+    : [];
+}
+
+function getAdminSelectableEras() {
+  return [...getAllLoadedEras(), ...getPreviewEras()];
 }
 
 function getEraAndRealm(realmId) {
-  for (const era of getAllLoadedEras()) {
+  for (const era of getAdminSelectableEras()) {
     const found = (era.realms || []).find((r) => r.id === realmId);
     if (found) return { era, realm: found };
   }
@@ -308,7 +321,7 @@ function getEraAndRealm(realmId) {
 }
 
 function getRealm(realmId) {
-  for (const era of getAllLoadedEras()) {
+  for (const era of getAdminSelectableEras()) {
     const found = (era.realms || []).find((r) => r.id === realmId);
     if (found) return found;
   }
@@ -845,7 +858,7 @@ function renderAdminRealmJump() {
     selectEl.innerHTML = '';
     return;
   }
-  const eras = getAllLoadedEras();
+  const eras = getAdminSelectableEras();
   selectEl.innerHTML = eras
     .map((era) => {
       const opts = (era.realms || [])
@@ -854,7 +867,10 @@ function renderAdminRealmJump() {
             `<option value="${escapeHtml(r.id)}">R${Number(r.number) || 0}: ${escapeHtml(r.name)}</option>`
         )
         .join('');
-      return `<optgroup label="${escapeHtml(era.name)}">${opts}</optgroup>`;
+      const groupLabel = era.status === 'preview'
+        ? t('admin.previewEraGroup', { name: era.name })
+        : era.name;
+      return `<optgroup label="${escapeHtml(groupLabel)}">${opts}</optgroup>`;
     })
     .join('');
   if (state.activeRealm?.id) {
@@ -927,16 +943,16 @@ function renderHudPortrait() {
   const portraitCanvas = $('#hud-portrait');
   if (!save || !portraitCanvas || !state.sprites) return;
   const eraKey = normalizeVisualEra(save.visualEra);
-  const is64 = eraKey === '64bit';
-  const targetSz = is64 ? 64 : 32;
+  const isSmooth3D = eraKey === '64bit' || eraKey === '128bit';
+  const targetSz = isSmooth3D ? 64 : 32;
   if (portraitCanvas.width !== targetSz || portraitCanvas.height !== targetSz) {
     portraitCanvas.width = targetSz;
     portraitCanvas.height = targetSz;
   }
-  portraitCanvas.classList.toggle('pixel-canvas', !is64);
+  portraitCanvas.classList.toggle('pixel-canvas', !isSmooth3D);
   const ctx = portraitCanvas.getContext('2d');
   ctx.clearRect(0, 0, targetSz, targetSz);
-  ctx.imageSmoothingEnabled = is64;
+  ctx.imageSmoothingEnabled = isSmooth3D;
   state.sprites.drawPortraitBackdrop(ctx, targetSz, targetSz, eraKey, 'hud');
   state.sprites.drawHero(ctx, save.appearance, eraKey, 'down', 0, 0, 0, targetSz, targetSz);
 }
@@ -968,21 +984,28 @@ function updateHud() {
   const runeStatus = getSkillRuneStatus(state.activeRealm, completed);
   const solvedInRealm = realmTrials.filter((t) => completed.has(t.id)).length;
   const totalInRealm = realmTrials.length;
+  const isPreviewEra = state.era?.status === 'preview';
   const trialsEl = $('#hud-trials-progress');
   if (trialsEl) {
-    const allDone = totalInRealm > 0 && solvedInRealm >= totalInRealm;
-    const runeText = runeStatus.required > 0
-      ? ` · ✦ Runes: ${Math.min(runeStatus.solvedCount, runeStatus.required)}/${runeStatus.required}`
-      : '';
-    trialsEl.textContent = `${allDone ? '✓' : '★'} Trials: ${solvedInRealm}/${totalInRealm}${runeText}`;
-    trialsEl.title = runeStatus.required > 0
-      ? t('hud.runesSolved', {
-          solved: runeStatus.solvedCount,
-          total: runeStatus.total,
-          required: runeStatus.required,
-        })
-      : '';
-    trialsEl.classList.toggle('all-complete', allDone);
+    if (isPreviewEra && totalInRealm === 0) {
+      trialsEl.textContent = t('hud.previewMode');
+      trialsEl.title = '';
+      trialsEl.classList.remove('all-complete');
+    } else {
+      const allDone = totalInRealm > 0 && solvedInRealm >= totalInRealm;
+      const runeText = runeStatus.required > 0
+        ? ` · ✦ Runes: ${Math.min(runeStatus.solvedCount, runeStatus.required)}/${runeStatus.required}`
+        : '';
+      trialsEl.textContent = `${allDone ? '✓' : '★'} Trials: ${solvedInRealm}/${totalInRealm}${runeText}`;
+      trialsEl.title = runeStatus.required > 0
+        ? t('hud.runesSolved', {
+            solved: runeStatus.solvedCount,
+            total: runeStatus.total,
+            required: runeStatus.required,
+          })
+        : '';
+      trialsEl.classList.toggle('all-complete', allDone);
+    }
   }
 
   // Secrets counter (Bonus Trials + Easter Eggs)
@@ -1028,6 +1051,8 @@ function updateHud() {
       total: totalInRealm,
       title: `${nextTrial.title}${titleEnd}`,
     });
+  } else if (isPreviewEra && totalInRealm === 0) {
+    tip = t('hud.exploreTip');
   } else if (realmDragon && !rescued.has(realmDragon.id)) {
     tip = t('hud.allTrialsSolved', { total: totalInRealm, dragon: realmDragon.name });
   } else if (realmDragon && rescued.has(realmDragon.id)) {
@@ -1948,8 +1973,13 @@ async function refreshLiveContent() {
     }
     if (config?.catalog) state.catalog = config.catalog;
     if (era) {
-      if (!state.eras) state.eras = new Map();
-      state.eras.set(era.id, era);
+      if (era.status === 'preview' || state.previewEras?.has(era.id)) {
+        if (!state.previewEras) state.previewEras = new Map();
+        state.previewEras.set(era.id, era);
+      } else {
+        if (!state.eras) state.eras = new Map();
+        state.eras.set(era.id, era);
+      }
       state.era = era;
       if (state.activeRealm) {
         const refreshedRealm = (era.realms || []).find((r) => r.id === state.activeRealm.id);
@@ -3406,6 +3436,19 @@ async function init() {
     state.eras = new Map();
     for (const e of loadedEras) {
       if (e && e.id) state.eras.set(e.id, e);
+    }
+
+    state.previewEras = new Map();
+    if (me?.isAdmin) {
+      const previewOrder = config.game?.previewEraOrder || ADMIN_PREVIEW_ERA_IDS;
+      const loadedPreviews = await Promise.all(
+        previewOrder
+          .filter((eid) => !state.eras.has(eid))
+          .map((eid) => fetchEra(eid).catch(() => null))
+      );
+      for (const pe of loadedPreviews) {
+        if (pe && pe.id) state.previewEras.set(pe.id, pe);
+      }
     }
 
     state.me = me;
