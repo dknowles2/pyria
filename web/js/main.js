@@ -30,19 +30,19 @@ import {
   redeemHeroPlayToken,
   logoutSession,
   saveHeroLocale,
-} from './api.js?v=20261201c';
+} from './api.js?v=20261201d';
 import { audio } from './audio.js?v=20261201c';
 import { music, resolveRegionTheme } from './music.js?v=20261201c';
-import { pyRunner } from './pyRunner.js?v=20261203a';
-import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261203a';
-import { SpriteManager } from './sprites.js?v=20261203a';
+import { pyRunner } from './pyRunner.js?v=20261203b';
+import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261203b';
+import { SpriteManager } from './sprites.js?v=20261203b';
 import {
   installGlobalErrorHandlers,
   reportGameError,
   setErrorNotifier,
   setErrorReporter,
 } from './errorGuard.js?v=20261130b';
-import { WorldEngine } from './world.js?v=20261203a';
+import { WorldEngine } from './world.js?v=20261203b';
 import {
   HERO_FORGE_QUICK_KEYS,
   ModalManager,
@@ -50,28 +50,28 @@ import {
   attachCodeGutter,
   resolveBonusKitEquip,
   wireQuickKeysBar,
-} from './modals.js?v=20261203a';
+} from './modals.js?v=20261203b';
 import {
   getStoryCutscenes,
   isCutsceneActive,
   isDragonFreedomActive,
   playCutscene,
   playDragonFreedom,
-} from './cutscene.js?v=20261203a';
+} from './cutscene.js?v=20261203b';
 import { AppRouter } from './router.js?v=20261127l';
 import {
   DEFAULT_FAMILIARITY_ID,
   getFamiliarityLevels,
   buildPreferencesForFamiliarity,
   getFamiliarityOption,
-} from './onboarding.js?v=20261203a';
+} from './onboarding.js?v=20261203b';
 import {
   describeSkillRuneNeed,
   getCoreTrials,
   getSkillRuneStatus,
   isBossLockedBySkillRunes,
   isSkillRuneUnlocked,
-} from './skillRunes.js?v=20261203a';
+} from './skillRunes.js?v=20261203b';
 import { isBackwardPortal, resolvePortalArrivalSpawn } from './portalSpawn.js?v=20261130c';
 import {
   LOCALE_LABELS,
@@ -79,12 +79,13 @@ import {
   applyDomTranslations,
   getLocale,
   initI18n,
+  normalizeLocale,
   readBrowserLocaleSources,
   resolveLocale,
   storeLocale,
   t,
   tPlural,
-} from './i18n.js?v=20261201b';
+} from './i18n.js?v=20261201c';
 import { chooseLocale, renderLanguageSelectHtml } from './languagePicker.js?v=20261201a';
 
 function escapeHtml(str) {
@@ -3388,10 +3389,12 @@ async function init() {
     const localeSources = readBrowserLocaleSources(
       englishConfig.heroPreferences?.locale ?? null
     );
-    const activeLocale = await initI18n(resolveLocale(localeSources));
-    // ?lang= is an explicit choice, so remember it for this browser. Guest Mode
-    // heroes have no saved preference to fall back on otherwise.
-    if (localeSources.query) storeLocale(activeLocale);
+    const activeLocale = await initI18n(resolveLocale(localeSources), undefined, {
+      allowUnshipped: Boolean(localeSources.allowUnshipped && localeSources.query),
+    });
+    // ?lang= is an explicit choice, so remember shipped locales for this
+    // browser. Previewing an unshipped locale stays scoped to ?lang=.
+    if (localeSources.query && normalizeLocale(localeSources.query)) storeLocale(activeLocale);
     applyDomTranslations(document);
     renderTitleLanguagePicker();
     const config = await localizeConfig(englishConfig, getLocale());

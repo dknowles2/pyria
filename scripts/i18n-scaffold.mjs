@@ -2,9 +2,10 @@
 /**
  * Writes and maintains the translation files for one locale.
  *
- *   node scripts/i18n-scaffold.mjs es              # create or update every file
- *   node scripts/i18n-scaffold.mjs es --restamp    # accept retranslated stale entries
- *   node scripts/i18n-scaffold.mjs es --check      # change nothing; exit 1 if out of date
+ *   node scripts/i18n-scaffold.mjs es                # create or update every file
+ *   node scripts/i18n-scaffold.mjs es --restamp      # accept retranslated stale entries
+ *   node scripts/i18n-scaffold.mjs es --fill-matches # reuse exact-src translations across files
+ *   node scripts/i18n-scaffold.mjs es --check        # change nothing; exit 1 if out of date
  *
  * It writes one overlay per content file under content/i18n/<locale>/, the UI
  * catalog web/i18n/<locale>.json, and content/i18n/<locale>/manifest.json.
@@ -83,6 +84,7 @@ export function mergeEntries(english, existing, { restamp = false } = {}) {
     stillStale: 0,
     restamped: 0,
     readyToRestamp: 0,
+    filled: 0,
     dropped: 0,
   };
 
@@ -299,6 +301,50 @@ function isLive(entry) {
   return Boolean(entry && typeof entry.text === 'string' && entry.text !== '' && !entry.stale);
 }
 
+/**
+ * Indexes live, non-stale, non-`commentsOnly` translations by their `src` hash.
+ * If two entries disagree on how to translate the same English string, that hash
+ * is skipped so auto-fill never guesses between context-specific translations.
+ */
+export function collectHashMatches(entryMaps) {
+  const matches = new Map();
+  const ambiguous = new Set();
+  for (const entries of entryMaps) {
+    for (const entry of Object.values(entries || {})) {
+      if (!isLive(entry) || typeof entry === 'string') continue;
+      if (entry.commentsOnly || !entry.src) continue;
+      if (typeof entry.en === 'string' && entry.src !== sourceHash(entry.en)) continue;
+      if (ambiguous.has(entry.src)) continue;
+      const existing = matches.get(entry.src);
+      if (existing === undefined) {
+        matches.set(entry.src, entry.text);
+      } else if (existing !== entry.text) {
+        matches.delete(entry.src);
+        ambiguous.add(entry.src);
+      }
+    }
+  }
+  return matches;
+}
+
+/**
+ * Fills empty non-`commentsOnly` entries from `matches` (keyed by `src` hash).
+ * Returns the number of entries filled.
+ */
+export function fillMatchingEntries(entries, matches) {
+  if (!matches || matches.size === 0) return 0;
+  let filled = 0;
+  for (const entry of Object.values(entries || {})) {
+    if (!entry || typeof entry !== 'object') continue;
+    if (entry.commentsOnly || entry.stale || entry.text !== '' || !entry.src) continue;
+    const translation = matches.get(entry.src);
+    if (typeof translation !== 'string' || translation === '') continue;
+    entry.text = translation;
+    filled += 1;
+  }
+  return filled;
+}
+
 /** True when an overlay holds at least one live translation. */
 export function hasTranslatedEntries(overlay) {
   return (
@@ -395,7 +441,14 @@ const serialize = (value) => `${JSON.stringify(value, null, 2)}\n`;
  * Brings every translation file for `locale` up to date with the English.
  * Returns what changed; with `check`, writes nothing.
  */
-export function runScaffold({ root = REPO_ROOT, locale, englishUi, restamp = false, check = false }) {
+export function runScaffold({
+  root = REPO_ROOT,
+  locale,
+  englishUi,
+  restamp = false,
+  fillMatches = false,
+  check = false,
+}) {
   if (!LOCALE_TAG.test(locale || '')) {
     throw new Error(`"${locale}" is not a locale tag like es, pt-BR or es-419`);
   }
@@ -426,12 +479,11 @@ export function runScaffold({ root = REPO_ROOT, locale, englishUi, restamp = fal
   const candidates = allTrials.length ? runTrialStrings('candidates', { trials: allTrials }) : {};
   const trialErrors = {};
 
-  for (const { rel, content, trials } of files) {
+  const contentMerges = files.map(({ rel, content, trials }) => {
     const english = englishFromContent(content);
     const file = path.join(root, 'content/i18n', locale, rel);
     const existing = readJsonIfExists(file);
-    const { entries, stats } = mergeEntries(english, existing && existing.entries, { restamp });
-    tally('content', stats);
+    const merged = mergeEntries(english, existing && existing.entries, { restamp });
 
     const trialStrings = {};
     for (const id of trials.keys()) {
@@ -442,23 +494,43 @@ export function runScaffold({ root = REPO_ROOT, locale, englishUi, restamp = fal
       tally('strings', stringStats);
       if (block) trialStrings[id] = block;
     }
-    const { trialCode, errors } = generateTrialCode(trials, trialStrings, entries);
+
+    return { file, trials, merged, trialStrings };
+  });
+
+  const uiFile = path.join(root, 'web/i18n', `${locale}.json`);
+  const uiMerged = mergeEntries(englishFromCatalog(englishUi), readJsonIfExists(uiFile), {
+    restamp,
+  });
+
+  if (fillMatches) {
+    const matches = collectHashMatches([
+      ...contentMerges.map((item) => item.merged.entries),
+      uiMerged.entries,
+    ]);
+    for (const item of contentMerges) {
+      const filled = fillMatchingEntries(item.merged.entries, matches);
+      item.merged.stats.filled += filled;
+      item.merged.stats.translated += filled;
+    }
+    const uiFilled = fillMatchingEntries(uiMerged.entries, matches);
+    uiMerged.stats.filled += uiFilled;
+    uiMerged.stats.translated += uiFilled;
+  }
+
+  for (const { file, trials, merged, trialStrings } of contentMerges) {
+    tally('content', merged.stats);
+    const { trialCode, errors } = generateTrialCode(trials, trialStrings, merged.entries);
     Object.assign(trialErrors, errors);
 
-    const overlay = { locale, entries };
+    const overlay = { locale, entries: merged.entries };
     if (Object.keys(trialStrings).length) overlay.trialStrings = trialStrings;
     if (Object.keys(trialCode).length) overlay.trialCode = trialCode;
     write(file, serialize(overlay));
   }
 
-  {
-    const file = path.join(root, 'web/i18n', `${locale}.json`);
-    const { entries, stats } = mergeEntries(englishFromCatalog(englishUi), readJsonIfExists(file), {
-      restamp,
-    });
-    tally('ui', stats);
-    write(file, serialize(entries));
-  }
+  tally('ui', uiMerged.stats);
+  write(uiFile, serialize(uiMerged.entries));
 
   // The manifest depends on the files above, so in --check mode compute it
   // from what they would contain rather than from disk.
@@ -470,7 +542,7 @@ export function runScaffold({ root = REPO_ROOT, locale, englishUi, restamp = fal
   return { totals, changed, trialErrors };
 }
 
-function report(locale, { totals, changed, trialErrors }, { check }) {
+function report(locale, { totals, changed, trialErrors }, { check, fillMatches }) {
   const line = (surface) => {
     const s = totals[surface] || {};
     const total = (s.added || 0) + (s.kept || 0) + (s.markedStale || 0) + (s.stillStale || 0) +
@@ -479,7 +551,8 @@ function report(locale, { totals, changed, trialErrors }, { check }) {
       `  ${surface.padEnd(7)} ${String(s.translated || 0).padStart(5)}/${total} translated` +
       `  +${s.added || 0} new  -${s.dropped || 0} removed` +
       `  ${(s.markedStale || 0) + (s.stillStale || 0)} stale` +
-      `  ${s.readyToRestamp || 0} ready to restamp  ${s.restamped || 0} restamped`
+      `  ${s.readyToRestamp || 0} ready to restamp  ${s.restamped || 0} restamped` +
+      (fillMatches || s.filled ? `  ${s.filled || 0} filled` : '')
     );
   };
   console.log(`Locale ${locale}:`);
@@ -498,9 +571,10 @@ function report(locale, { totals, changed, trialErrors }, { check }) {
     }
   }
   if (check) {
+    const rerunFlags = fillMatches ? ' --fill-matches' : '';
     console.log(
       changed.length
-        ? `\n${changed.length} file(s) are out of date. Run: node scripts/i18n-scaffold.mjs ${locale}`
+        ? `\n${changed.length} file(s) are out of date. Run: node scripts/i18n-scaffold.mjs ${locale}${rerunFlags}`
         : '\nAll files up to date.'
     );
   } else {
@@ -522,15 +596,18 @@ if (invokedDirectly) {
   const args = process.argv.slice(2);
   const locale = args.find((a) => !a.startsWith('--'));
   const restamp = args.includes('--restamp');
+  const fillMatches = args.includes('--fill-matches');
   const check = args.includes('--check');
   if (!locale) {
-    console.error('Usage: node scripts/i18n-scaffold.mjs <locale> [--restamp] [--check]');
+    console.error(
+      'Usage: node scripts/i18n-scaffold.mjs <locale> [--restamp] [--fill-matches] [--check]'
+    );
     process.exit(2);
   }
   const { messages: englishUi } = await import('../web/i18n/en.js');
   try {
-    const result = runScaffold({ locale, englishUi, restamp, check });
-    report(locale, result, { check });
+    const result = runScaffold({ locale, englishUi, restamp, fillMatches, check });
+    report(locale, result, { check, fillMatches });
     if (check && result.changed.length > 0) process.exit(1);
     if (Object.keys(result.trialErrors).length > 0) process.exit(1);
   } catch (err) {

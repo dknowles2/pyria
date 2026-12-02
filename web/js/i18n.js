@@ -13,7 +13,7 @@
 // See docs/translation-support.md section 4.
 
 import { messages as englishMessages } from '../i18n/en.js?v=20261130c';
-import { sourceHash } from './contentI18n.js?v=20261201b';
+import { sourceHash } from './contentI18n.js?v=20261201c';
 
 export const DEFAULT_LOCALE = 'en';
 
@@ -31,11 +31,65 @@ export const LOCALE_LABELS = {
   en: 'English',
 };
 
+const LOCALE_TAG_RE = /^[a-z]{2,3}(?:-[A-Z]{2}|-[0-9]{3})?$/;
+const LOCAL_DEV_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
+
+/**
+ * Canonicalizes a valid locale tag (e.g. `de`, `PT_br` -> `pt-BR`, `es-419`)
+ * without requiring it in SUPPORTED_LOCALES. Returns null for invalid tags so
+ * arbitrary query input cannot become a catalog fetch path.
+ */
+function formatLocaleTag(tag) {
+  if (typeof tag !== 'string') return null;
+  const parts = tag.trim().replace(/_/g, '-').split('-').filter(Boolean);
+  if (parts.length === 0 || parts.length > 2) return null;
+  const normalized =
+    parts.length === 1
+      ? parts[0].toLowerCase()
+      : `${parts[0].toLowerCase()}-${parts[1].toUpperCase()}`;
+  return LOCALE_TAG_RE.test(normalized) ? normalized : null;
+}
+
+/**
+ * True on local dev hosts (`localhost`, `127.0.0.1`, `::1`), where `?lang=`
+ * may preview an unshipped locale that already has a catalog on disk.
+ */
+export function isLocalPreview(loc = typeof window !== 'undefined' ? window.location : null) {
+  if (!loc) return false;
+  let hostname = typeof loc.hostname === 'string' ? loc.hostname : '';
+  if (!hostname && typeof loc.href === 'string') {
+    try {
+      hostname = new URL(loc.href).hostname;
+    } catch {
+      return false;
+    }
+  }
+  hostname = hostname.toLowerCase();
+  return LOCAL_DEV_HOSTS.has(hostname) || hostname.endsWith('.localhost');
+}
+
+function isPreviewQueryLocale(locale) {
+  if (typeof window === 'undefined' || !isLocalPreview(window.location)) return false;
+  try {
+    const query = new URL(window.location.href).searchParams.get('lang');
+    const normalizedQuery = formatLocaleTag(query);
+    const normalizedLocale = formatLocaleTag(locale);
+    return Boolean(normalizedQuery && normalizedQuery === normalizedLocale);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Narrows a BCP-47 tag to a locale that has a catalog: exact match first, then
- * the language subtag, so es-MX falls back to es rather than to English.
+ * the language subtag, so es-MX falls back to es rather than to English. When
+ * `allowUnshipped` is true, any valid locale tag is also accepted for preview.
  */
-export function normalizeLocale(tag, supported = SUPPORTED_LOCALES) {
+export function normalizeLocale(
+  tag,
+  supported = SUPPORTED_LOCALES,
+  { allowUnshipped = false } = {}
+) {
   if (typeof tag !== 'string' || tag === '') return null;
   const wanted = tag.trim().toLowerCase().replace(/_/g, '-');
   if (wanted === '') return null;
@@ -43,16 +97,29 @@ export function normalizeLocale(tag, supported = SUPPORTED_LOCALES) {
   if (exact) return exact;
   const language = wanted.split('-')[0];
   const byLanguage = supported.find((locale) => locale.toLowerCase().split('-')[0] === language);
-  return byLanguage || null;
+  if (byLanguage) return byLanguage;
+  return allowUnshipped ? formatLocaleTag(tag) : null;
 }
 
 /**
  * Pure locale resolution, so the precedence rules can be tested without a DOM.
  * Every source is optional; the first one that names a supported locale wins.
+ * Only `sources.query` (`?lang=`) may select an unshipped locale when preview
+ * mode is enabled.
  */
-export function resolveLocale(sources = {}, supported = SUPPORTED_LOCALES) {
+export function resolveLocale(
+  sources = {},
+  supported = SUPPORTED_LOCALES,
+  { allowUnshipped } = {}
+) {
+  const allowUnshippedQuery = Boolean(allowUnshipped ?? sources.allowUnshipped);
+  if (sources.query !== undefined && sources.query !== null) {
+    const fromQuery = normalizeLocale(sources.query, supported, {
+      allowUnshipped: allowUnshippedQuery,
+    });
+    if (fromQuery) return fromQuery;
+  }
   const candidates = [
-    sources.query,
     sources.savedPreference,
     sources.stored,
     ...(Array.isArray(sources.navigatorLanguages) ? sources.navigatorLanguages : []),
@@ -167,8 +234,12 @@ export function tPlural(key, count, vars = null) {
  * English needs no fetch. A missing or broken catalog is not an error: English
  * is already registered, so the game boots and renders in English.
  */
-export async function initI18n(locale, loadCatalog = fetchCatalog) {
-  const wanted = normalizeLocale(locale) || DEFAULT_LOCALE;
+export async function initI18n(locale, loadCatalog = fetchCatalog, { allowUnshipped } = {}) {
+  const previewAllowed =
+    allowUnshipped !== undefined ? Boolean(allowUnshipped) : isPreviewQueryLocale(locale);
+  const wanted =
+    normalizeLocale(locale, SUPPORTED_LOCALES, { allowUnshipped: previewAllowed }) ||
+    DEFAULT_LOCALE;
   if (wanted !== DEFAULT_LOCALE) {
     try {
       setCatalog(wanted, await loadCatalog(wanted));
@@ -224,6 +295,7 @@ export function readBrowserLocaleSources(savedPreference = null) {
     } catch {
       sources.query = null;
     }
+    sources.allowUnshipped = isLocalPreview(window.location);
     try {
       sources.stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
     } catch {

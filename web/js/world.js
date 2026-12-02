@@ -1,7 +1,7 @@
 // Crisp HTML5 Canvas Overworld Engine for Pyria (8-Bit, 16-Bit, 32-Bit Isometric 2.5D, 64-Bit N64 3D)
 
 import { reportGameError, safeCall } from './errorGuard.js?v=20261130b';
-import { t } from './i18n.js?v=20261201b';
+import { t } from './i18n.js?v=20261201c';
 
 import { audio } from './audio.js?v=20261127i';
 import { pickN64Entity, renderN64WebGL } from './n64Renderer.js?v=20261127v';
@@ -11,8 +11,8 @@ import {
   renderIsometric32Bit,
   renderN643D,
   pickEntityAtScreenPoint,
-} from './renderer3d.js?v=20261203a';
-import { getSkillRuneStatus, isSkillRuneUnlocked } from './skillRunes.js?v=20261203a';
+} from './renderer3d.js?v=20261203b';
+import { getSkillRuneStatus, isSkillRuneUnlocked } from './skillRunes.js?v=20261203b';
 import {
   MINIMAP_HEADER_H_8BIT,
   draw8BitGroundTile,
@@ -24,7 +24,7 @@ import {
   draw8BitPortalGlow,
   render8BitWayfinder,
   render8BitMinimapFrame,
-} from './render8bit.js?v=20261203a';
+} from './render8bit.js?v=20261203b';
 
 const BASE_TILE_PX = 16;
 const RENDER_SCALE = 3; // 48x48 screen px per 16x16 map tile

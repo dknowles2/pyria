@@ -103,6 +103,11 @@ export const FROZEN_PATHS = [
   { re: /(^|\/)speaker$/, why: 'proper name, appears inside frozen testCode literals' },
   // Authoring metadata, never rendered.
   { re: /(^|\/)visualStyle$/, why: 'authoring metadata, not rendered' },
+  // Character creation function names are literal Python identifiers players type.
+  {
+    re: /^characterCreation\/functions\/[^/]+\/name$/,
+    why: 'literal python function name in catalog',
+  },
 ];
 
 export function isFrozenPath(key) {
@@ -112,6 +117,30 @@ export function isFrozenPath(key) {
 export function frozenPathReason(key) {
   const hit = FROZEN_PATHS.find((rule) => rule.re.test(key));
   return hit ? hit.why : null;
+}
+
+/**
+ * True when Python starter code contains at least one `#` comment outside
+ * string literals. Starter code without a comment has nothing translatable,
+ * because only `#` comments may change.
+ */
+export function hasCodeComments(code) {
+  if (typeof code !== 'string' || !code.includes('#')) return false;
+  for (const line of code.split('\n')) {
+    let inSingle = false;
+    let inDouble = false;
+    for (let i = 0; i < line.length; i += 1) {
+      const ch = line[i];
+      if (ch === '\\') {
+        i += 1;
+        continue;
+      }
+      if (ch === "'" && !inDouble) inSingle = !inSingle;
+      else if (ch === '"' && !inSingle) inDouble = !inDouble;
+      else if (ch === '#' && !inSingle && !inDouble) return true;
+    }
+  }
+  return false;
 }
 
 /**
@@ -145,7 +174,9 @@ export function walkTranslatable(node, visit, path = []) {
       const key = childPath.join('/');
       if (isFrozenPath(key)) continue;
       if (TRANSLATABLE_FIELDS.has(field)) visit(key, value, 'prose');
-      else if (CODE_WITH_COMMENTS_FIELDS.has(field)) visit(key, value, 'code-comments');
+      else if (CODE_WITH_COMMENTS_FIELDS.has(field) && hasCodeComments(value)) {
+        visit(key, value, 'code-comments');
+      }
     } else if (value && typeof value === 'object') {
       walkTranslatable(value, visit, childPath);
     }
