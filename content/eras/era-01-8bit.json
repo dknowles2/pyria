@@ -5809,8 +5809,8 @@
           "id": "trial-06-01",
           "trialType": "multiple_choice",
           "title": "Predict the Diving Bell Air Gauge!",
-          "storyPrompt": "Welcome to Sunken Crypt! Here we combine variables, math, and `if / elif / else` together. Your diving bell starts with 60 air units and uses `12 * 3` units. Trace the code below: which alert will Python `say()`?",
-          "objective": "Calculate `remaining_air = 60 - (12 * 3)` and predict which branch Python says.",
+          "storyPrompt": "Welcome to Sunken Crypt! Here we combine variables, math, and `if / elif / else` together. Your diving bell starts with 50 air units and uses `10 * 3` units. Trace the code below: which alert will Python `say()`?",
+          "objective": "Trace `used_air` and `remaining_air` and predict which branch Python says.",
           "concepts": [
             "variables",
             "basic_math",
@@ -5819,34 +5819,34 @@
           ],
           "shardReward": 50,
           "unlockId": "cloak-tide",
-          "codeSnippet": "remaining_air = 60 - (12 * 3)\nif remaining_air < 15:\n    say(\"DANGER\")\nelif remaining_air < 30:\n    say(\"CAUTION\")\nelse:\n    say(\"SAFE\")",
+          "codeSnippet": "used_air = 10 * 3\nremaining_air = 50 - used_air\nif remaining_air < 10:\n    say(\"DANGER\")\nelif remaining_air < 30:\n    say(\"CAUTION\")\nelse:\n    say(\"SAFE\")",
           "choices": [
             {
               "id": "a",
               "label": "CAUTION",
-              "explanation": "Spot on! `60 - 36 = 24`. `24 < 15` is `False`, so Python checks `elif 24 < 30`. That's `True`, so it says `CAUTION`."
+              "explanation": "Spot on! `10 * 3 = 30`, and `50 - 30 = 20`. `20 < 10` is `False`, so Python checks `elif 20 < 30`. That's `True`, so it says `CAUTION`."
             },
             {
               "id": "b",
               "label": "DANGER",
-              "explanation": "Check the math: `12 * 3 = 36`, and `60 - 36 = 24`. Is `24 < 15`? Nope!"
+              "explanation": "Check the math: `10 * 3 = 30`, and `50 - 30 = 20`. Is `20 < 10`? Nope!"
             },
             {
               "id": "c",
               "label": "SAFE",
-              "explanation": "Almost! `remaining_air` is `24`, which is `< 30`, so `elif` matches before `else:`."
+              "explanation": "Almost! `remaining_air` is `20`, which is `< 30`, so `elif` matches before `else:`."
             },
             {
               "id": "d",
-              "label": "24",
-              "explanation": "Each `say(...)` outputs an alert word (`DANGER`, `CAUTION`, or `SAFE`), not the number `24`."
+              "label": "20",
+              "explanation": "Each `say(...)` outputs an alert word (`DANGER`, `CAUTION`, or `SAFE`), not the number `20`."
             }
           ],
           "correctChoiceId": "a",
           "hints": {
-            "tier1_nudge": "Pip counts bubbles: \"Figure out the multiplication inside the parentheses first, then subtract that from the starting air.\"",
+            "tier1_nudge": "Pip counts bubbles: \"Figure out `used_air` on line 1 first, then subtract it from `50` on line 2.\"",
             "tier2_pattern": "Figure out the math first, then read the branches top to bottom and stop at the first `True` one.",
-            "tier3_walkthrough": "Tap Option A (`CAUTION`). The air works out to 24, which fails `< 15` but passes `< 30`."
+            "tier3_walkthrough": "Tap Option A (`CAUTION`). `used_air` is 30, so `remaining_air` is `50 - 30 = 20`, which fails `< 10` but passes `< 30`."
           },
           "difficultyOverride": null
         },
