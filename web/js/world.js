@@ -1,7 +1,7 @@
 // Crisp HTML5 Canvas Overworld Engine for Pyria (8-Bit, 16-Bit, 32-Bit Isometric 2.5D, 64-Bit N64 3D)
 
 import { reportGameError, safeCall } from './errorGuard.js?v=20261130b';
-import { t } from './i18n.js?v=20261130c';
+import { t } from './i18n.js?v=20261201a';
 
 import { audio } from './audio.js?v=20261127i';
 import { pickN64Entity, renderN64WebGL } from './n64Renderer.js?v=20261127v';
