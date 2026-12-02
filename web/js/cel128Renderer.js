@@ -409,11 +409,11 @@ const CEL_WORLD_FS = `
     // ---- 1. Continuous Sea Sheet (Crisp Wind Waker Ocean, Cloud Sea, or Astral Nebula Sea) ----
     if (vAnim > 0.5 && vAnim < 1.5) {
       vec3 waterCol;
-      if (uSeaMode > 1.5) {
+      if (1.5 < uSeaMode) {
         // Astral Nebula Sea (borderless starlight drift, zero grid lines)
         vec2 auv = vWorldPos.xz * 0.16 + vec2(uTime * 0.018, uTime * 0.012);
         waterCol = sampleSlot(vTexInfo.x, auv).rgb;
-      } else if (uSeaMode > 0.5) {
+      } else if (0.5 < uSeaMode) {
         // Billowing Sunlit Cloud Sea (soft slow cloud drift, no water sparkles!)
         vec2 cuv = vWorldPos.xz * 0.14 + vec2(uTime * 0.025, uTime * 0.014);
         waterCol = sampleSlot(vTexInfo.x, cuv).rgb;
