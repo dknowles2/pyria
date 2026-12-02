@@ -6045,8 +6045,8 @@
           "id": "trial-06-04",
           "trialType": "code",
           "title": "Flood Pump Emergency (or + Math)",
-          "storyPrompt": "Water is rising in the lower tunnel! Add the two depth readings (`18 + 7`). If `depth > 20` or `leak` is `True`, switch on the emergency pumps!",
-          "objective": "Create `depth` by adding 18 and 7, `leak` storing `False`, and `pump_on` storing `False`. If `depth` is greater than 20 or `leak` is `True`, update `pump_on` to `True` and say 'Pumps active!'.",
+          "storyPrompt": "Water is rising in the lower tunnel! The depth sensor already adds two readings (`18 + 7`) into `depth`. If `depth > 20` or `leak` is `True`, switch on the emergency pumps!",
+          "objective": "Given `depth` (`18 + 7`), `leak` (`False`), and `pump_on` (`False`), if `depth` is greater than 20 or `leak` is `True`, update `pump_on` to `True` and say 'Pumps active!'.",
           "concepts": [
             "variables",
             "basic_math",
@@ -6203,7 +6203,7 @@
           "id": "trial-06-05",
           "trialType": "code",
           "title": "Crypt Ferry Weight Check",
-          "storyPrompt": "A wooden boat carries 3 stone chests weighing 15 units each across the marsh. Multiply to find `total_weight`, then use `if / else` to make sure it is `<= 50`!",
+          "storyPrompt": "A wooden boat carries 3 stone chests weighing 15 units each across the marsh. The code already finds `total_weight` and checks if it is `<= 50`. Add the `else` branch for when the load is too heavy, then say `boat`!",
           "objective": "Under the existing check, add a backup branch for when the check is `False` that stores 'TOO HEAVY' in `boat`, then say `boat` after both branches.",
           "concepts": [
             "variables",
