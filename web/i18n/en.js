@@ -107,6 +107,8 @@ export const messages = {
   'boss.encounterTitle': '⚔️ BOSS ENCOUNTER',
   'boss.fallbackLabel': 'the Realm Boss',
   'boss.hp.ariaLabel': 'Boss Shield Pips',
+  'boss.hud.shield': 'Shield: {value}',
+  'boss.hud.rune': 'Rune: {value}',
   'boss.skillRecap.title': 'Skills for This Battle',
   'chest.alreadyEmpty': 'This chest is already empty!',
   'cloud.btn.save': '☁️ Save to Cloud',

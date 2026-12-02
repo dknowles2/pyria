@@ -3,9 +3,14 @@
 import { t } from './i18n.js?v=20261130c';
 
 import { audio } from './audio.js?v=20261127i';
-import { arenaForTest, formatTestVars } from './bossTests.js?v=20261130a';
+import { arenaForTest, formatTestVars, pyRepr } from './bossTests.js?v=20261130a';
 
 const TILE_PX = 40;
+
+function formatHudValue(v, maxLen = 28) {
+  const raw = typeof v === 'object' && v !== null ? pyRepr(v) : String(v);
+  return raw.length > maxLen ? `${raw.slice(0, maxLen - 3)}...` : raw;
+}
 
 const ELEMENT_COLORS = {
   Lightning: { main: '#facc15', glow: '#38bdf8', dark: '#854d0e' },
@@ -17,6 +22,18 @@ const ELEMENT_COLORS = {
   Wind: { main: '#e2e8f0', glow: '#7dd3fc', dark: '#334155' },
   Starlight: { main: '#e879f9', glow: '#a855f7', dark: '#4c1d95' },
   Void: { main: '#e879f9', glow: '#a855f7', dark: '#4c1d95' },
+  Tide: { main: '#22d3ee', glow: '#0ea5e9', dark: '#155e75' },
+  Light: { main: '#fef08a', glow: '#fde047', dark: '#854d0e' },
+  Storm: { main: '#60a5fa', glow: '#c084fc', dark: '#1e3a8a' },
+  Metal: { main: '#cbd5e1', glow: '#f59e0b', dark: '#475569' },
+  Time: { main: '#fbbf24', glow: '#a78bfa', dark: '#78350f' },
+  Steam: { main: '#f97316', glow: '#e2e8f0', dark: '#7c2d12' },
+  Aether: { main: '#a78bfa', glow: '#38bdf8', dark: '#3b0764' },
+  Crystal: { main: '#67e8f9', glow: '#f472b6', dark: '#164e63' },
+  Alchemy: { main: '#34d399', glow: '#a3e635', dark: '#064e3b' },
+  Magma: { main: '#ef4444', glow: '#facc15', dark: '#7f1d1d' },
+  Cloud: { main: '#f1f5f9', glow: '#7dd3fc', dark: '#334155' },
+  Rainbow: { main: '#facc15', glow: '#e879f9', dark: '#312e81' },
 };
 
 const THEME_TILES = {
@@ -28,6 +45,23 @@ const THEME_TILES = {
   crypt: { floor: 'stone_floor', wall: 'stone_wall', floorBg: '#132f3f', wallBg: '#0b1e2b' },
   keep: { floor: 'obsidian_floor', wall: 'stone_wall', floorBg: '#1e1b33', wallBg: '#0f0d1f' },
   citadel: { floor: 'obsidian_floor', wall: 'stone_wall', floorBg: '#1a1033', wallBg: '#0b0618' },
+  // Era 2 (16-Bit SNES)
+  shallows: { floor: 'sand', wall: 'coral', floorBg: '#78623d', wallBg: '#9f1239' },
+  market: { floor: 'bridge_wood', wall: 'water', floorBg: '#6b4423', wallBg: '#0c4a6e' },
+  grotto: { floor: 'stone_floor', wall: 'coral', floorBg: '#1e3a4c', wallBg: '#881337' },
+  lighthouse: { floor: 'stone_floor', wall: 'stone_wall', floorBg: '#1e293b', wallBg: '#0f172a' },
+  courtyard: { floor: 'brass_floor', wall: 'gear_prop', floorBg: '#574224', wallBg: '#33291a' },
+  pendulum: { floor: 'brass_floor', wall: 'stone_wall', floorBg: '#4c3b20', wallBg: '#1f2937' },
+  foundry: { floor: 'brass_floor', wall: 'obsidian_wall', floorBg: '#4a2c1c', wallBg: '#1c1917' },
+  chronometer: { floor: 'brass_floor', wall: 'crystal_pillar', floorBg: '#3b2e4a', wallBg: '#1e1b4b' },
+  terrace: { floor: 'stone_floor', wall: 'obsidian_wall', floorBg: '#3f2e1e', wallBg: '#1c1917' },
+  alembic: { floor: 'stone_floor', wall: 'crystal_pillar', floorBg: '#1e3a5f', wallBg: '#172554' },
+  vault: { floor: 'obsidian_floor', wall: 'stone_wall', floorBg: '#132e27', wallBg: '#0f172a' },
+  core: { floor: 'obsidian_floor', wall: 'obsidian_wall', floorBg: '#3b1515', wallBg: '#1a0a0a' },
+  clouddock: { floor: 'cloud_floor', wall: 'column', floorBg: '#334155', wallBg: '#1e293b' },
+  starbridge: { floor: 'star_tile', wall: 'crystal_pillar', floorBg: '#1e1b4b', wallBg: '#0f172a' },
+  bastion: { floor: 'obsidian_floor', wall: 'obsidian_wall', floorBg: '#1e293b', wallBg: '#0f172a' },
+  throne: { floor: 'star_tile', wall: 'obsidian_wall', floorBg: '#1f1035', wallBg: '#090414' },
 };
 
 function px(ctx, ox, oy, s, x, y, w, h, color) {
@@ -229,6 +263,230 @@ export function drawProceduralBoss(ctx, spriteKey, sprites, dx, dy, size, timeMs
       px(ctx, ox, oy, s, 5, 13, 6, 1, frame === 0 ? '#bae6fd' : '#7dd3fc');
       break;
     }
+    // ==================== ERA 2 (16-BIT SNES) PROCEDURAL BOSSES ====================
+    case 'lord_null_16bit': {
+      // 16-Bit Lord Null Overlord: sprites.drawNpc('lord_null', '16bit') + glitch crown + double-ring Phase 3 barrier
+      ctx.fillStyle = frame === 0 ? 'rgba(244, 63, 94, 0.25)' : 'rgba(168, 85, 247, 0.34)';
+      ctx.fillRect(ox + 1 * s, oy + 1 * s, 14 * s, 14 * s);
+      const drew = sprites && sprites.drawNpc(ctx, 'lord_null', '16bit', ox + 1 * s, oy + 2 * s, 14 * s, 13 * s);
+      if (!drew) {
+        px(ctx, ox, oy, s, 4, 3, 8, 12, outline);
+        px(ctx, ox, oy, s, 5, 4, 6, 4, '#581c87');
+        px(ctx, ox, oy, s, 6, 5, 1, 2, '#f43f5e');
+        px(ctx, ox, oy, s, 9, 5, 1, 2, '#f43f5e');
+        px(ctx, ox, oy, s, 4, 8, 8, 6, '#3b0764');
+        px(ctx, ox, oy, s, 6, 9, 4, 4, '#c084fc');
+      }
+      // Crimson/violet glitch crown
+      px(ctx, ox, oy, s, 5, 1, 6, 2, '#be123c');
+      px(ctx, ox, oy, s, 5, 0, 1, 2, '#f43f5e');
+      px(ctx, ox, oy, s, 7, 0, 2, 2, '#facc15');
+      px(ctx, ox, oy, s, 10, 0, 1, 2, '#e879f9');
+      if (opts.phaseIndex === 2) {
+        const cx = ox + size / 2;
+        const cy = oy + size / 2;
+        const baseA = (timeMs / 800) % (Math.PI * 2);
+        for (let i = 0; i < 8; i += 1) {
+          const a1 = baseA + (i * Math.PI) / 4;
+          const a2 = -baseA + (i * Math.PI) / 4;
+          ctx.fillStyle = i % 2 === 0 ? '#f43f5e' : '#facc15';
+          ctx.fillRect(Math.round(cx + Math.cos(a1) * size * 0.48 - s), Math.round(cy + Math.sin(a1) * size * 0.48 - s), Math.max(2, Math.round(s * 1.4)), Math.max(2, Math.round(s * 1.4)));
+          ctx.fillStyle = i % 2 === 0 ? '#38bdf8' : '#e879f9';
+          ctx.fillRect(Math.round(cx + Math.cos(a2) * size * 0.34 - s * 0.7), Math.round(cy + Math.sin(a2) * size * 0.34 - s * 0.7), Math.max(2, Math.round(s)), Math.max(2, Math.round(s)));
+        }
+      }
+      break;
+    }
+    case 'boss_reef_crusher': {
+      // Coral crab mech (3-tone coral + steel claws)
+      px(ctx, ox, oy, s, 1, 5 - frame, 3, 4, outline);
+      px(ctx, ox, oy, s, 1, 6 - frame, 2, 2, '#fb7185');
+      px(ctx, ox, oy, s, 12, 5 + frame, 3, 4, outline);
+      px(ctx, ox, oy, s, 13, 6 + frame, 2, 2, '#fb7185');
+      px(ctx, ox, oy, s, 3, 4, 10, 8, outline);
+      px(ctx, ox, oy, s, 4, 5, 8, 6, '#e11d48');
+      px(ctx, ox, oy, s, 5, 5, 6, 2, '#fda4af');
+      px(ctx, ox, oy, s, 4, 9, 8, 2, '#9f1239');
+      px(ctx, ox, oy, s, 5, 7, 2, 2, '#22d3ee');
+      px(ctx, ox, oy, s, 9, 7, 2, 2, '#22d3ee');
+      px(ctx, ox, oy, s, 4, 12, 2, 2, '#64748b');
+      px(ctx, ox, oy, s, 10, 12, 2, 2, '#64748b');
+      break;
+    }
+    case 'boss_harbor_kraken': {
+      // Teal/brass mechanical kraken
+      px(ctx, ox, oy, s, 3, 2, 10, 8, outline);
+      px(ctx, ox, oy, s, 4, 3, 8, 6, '#0d9488');
+      px(ctx, ox, oy, s, 5, 3, 6, 2, '#5eead4');
+      px(ctx, ox, oy, s, 4, 7, 8, 2, '#115e59');
+      px(ctx, ox, oy, s, 4, 5, 8, 1, '#ca8a04');
+      px(ctx, ox, oy, s, 5, 6, 2, 2, '#facc15');
+      px(ctx, ox, oy, s, 9, 6, 2, 2, '#facc15');
+      // Animated tentacles
+      const tShift = frame === 0 ? 0 : 1;
+      px(ctx, ox, oy, s, 2, 10 + tShift, 2, 4, '#0f766e');
+      px(ctx, ox, oy, s, 6, 10 - tShift, 2, 4, '#14b8a6');
+      px(ctx, ox, oy, s, 9, 10 + tShift, 2, 4, '#14b8a6');
+      px(ctx, ox, oy, s, 12, 10 - tShift, 2, 4, '#0f766e');
+      break;
+    }
+    case 'boss_clam_juggernaut': {
+      // Armored pearl clam with glowing core
+      px(ctx, ox, oy, s, 2, 3, 12, 10, outline);
+      px(ctx, ox, oy, s, 3, 4, 10, 3, '#a855f7');
+      px(ctx, ox, oy, s, 4, 4, 8, 1, '#e9d5ff');
+      px(ctx, ox, oy, s, 3, 10, 10, 2, '#6b21a8');
+      px(ctx, ox, oy, s, 4, 7, 8, 3, '#0f172a');
+      px(ctx, ox, oy, s, 6, 7, 4, 3, frame === 0 ? '#fef08a' : '#facc15');
+      px(ctx, ox, oy, s, 7, 8, 2, 1, '#ffffff');
+      break;
+    }
+    case 'boss_maelstrom_leviathan': {
+      // Coiled storm sea serpent
+      px(ctx, ox, oy, s, 4, 2, 8, 6, outline);
+      px(ctx, ox, oy, s, 5, 3, 6, 4, '#1d4ed8');
+      px(ctx, ox, oy, s, 6, 3, 4, 1, '#93c5fd');
+      px(ctx, ox, oy, s, 5, 5, 2, 1, '#facc15');
+      px(ctx, ox, oy, s, 9, 5, 2, 1, '#facc15');
+      px(ctx, ox, oy, s, 2, 8, 12, 5, outline);
+      px(ctx, ox, oy, s, 3, 9, 10, 3, '#2563eb');
+      px(ctx, ox, oy, s, 4, 9 + frame, 8, 1, '#38bdf8');
+      px(ctx, ox, oy, s, 1, 5 + frame, 2, 2, '#7dd3fc');
+      px(ctx, ox, oy, s, 13, 6 - frame, 2, 2, '#c084fc');
+      break;
+    }
+    case 'boss_gearwarden': {
+      // Brass knight with spinning back gear
+      px(ctx, ox, oy, s, 1 + (fastFrame % 2), 4, 14 - (fastFrame % 2) * 2, 6, '#92400e');
+      px(ctx, ox, oy, s, 3, 2, 10, 12, outline);
+      px(ctx, ox, oy, s, 4, 3, 8, 10, '#d97706');
+      px(ctx, ox, oy, s, 5, 3, 6, 2, '#fde68a');
+      px(ctx, ox, oy, s, 4, 10, 8, 3, '#78350f');
+      px(ctx, ox, oy, s, 5, 6, 6, 2, '#0f172a');
+      px(ctx, ox, oy, s, 6, 6, 4, 1, frame === 0 ? '#38bdf8' : '#7dd3fc');
+      break;
+    }
+    case 'boss_chrono_pendulum': {
+      // Floating gold clock-eye + swinging pendulum
+      px(ctx, ox, oy, s, 3, 2, 10, 8, outline);
+      px(ctx, ox, oy, s, 4, 3, 8, 6, '#eab308');
+      px(ctx, ox, oy, s, 5, 4, 6, 4, '#fef9c3');
+      px(ctx, ox, oy, s, 7, 4, 1, 3, '#0f172a');
+      px(ctx, ox, oy, s, 7, 6, 3, 1, '#7c3aed');
+      const swing = frame === 0 ? -2 : 2;
+      px(ctx, ox, oy, s, 7 + swing * 0.5, 10, 2, 3, '#cbd5e1');
+      px(ctx, ox, oy, s, 6 + swing, 12, 4, 3, '#f59e0b');
+      px(ctx, ox, oy, s, 7 + swing, 13, 2, 1, '#fef08a');
+      break;
+    }
+    case 'boss_boiler_titan': {
+      // Copper furnace colossus + twin steam vents
+      px(ctx, ox, oy, s, 3, 1, 2, 3, '#9a3412');
+      px(ctx, ox, oy, s, 11, 1, 2, 3, '#9a3412');
+      px(ctx, ox, oy, s, 3, frame === 0 ? 0 : 1, 2, 1, '#f8fafc');
+      px(ctx, ox, oy, s, 11, frame === 0 ? 1 : 0, 2, 1, '#e2e8f0');
+      px(ctx, ox, oy, s, 2, 3, 12, 11, outline);
+      px(ctx, ox, oy, s, 3, 4, 10, 9, '#c2410c');
+      px(ctx, ox, oy, s, 4, 4, 8, 2, '#fdba74');
+      px(ctx, ox, oy, s, 5, 7, 6, 4, '#431407');
+      px(ctx, ox, oy, s, 6, 8, 4, 2, frame === 0 ? '#facc15' : '#fb923c');
+      break;
+    }
+    case 'boss_clockwork_sovereign': {
+      // Crowned gold/violet chronometer monarch
+      px(ctx, ox, oy, s, 4, 1, 8, 2, '#facc15');
+      px(ctx, ox, oy, s, 5, 0, 1, 2, '#fef08a');
+      px(ctx, ox, oy, s, 10, 0, 1, 2, '#fef08a');
+      px(ctx, ox, oy, s, 3, 3, 10, 11, outline);
+      px(ctx, ox, oy, s, 4, 4, 8, 9, '#6d28d9');
+      px(ctx, ox, oy, s, 5, 4, 6, 2, '#c4b5fd');
+      px(ctx, ox, oy, s, 5, 7, 6, 4, '#1e1b4b');
+      px(ctx, ox, oy, s, 7, 7, 1, 3, '#facc15');
+      px(ctx, ox, oy, s, 7 + (fastFrame % 2), 9, 2, 1, '#38bdf8');
+      break;
+    }
+    case 'boss_brimstone_bot': {
+      // Sulfur/charcoal alchemist golem + flame flask
+      px(ctx, ox, oy, s, 3, 3, 10, 11, outline);
+      px(ctx, ox, oy, s, 4, 4, 8, 9, '#44403c');
+      px(ctx, ox, oy, s, 5, 4, 6, 2, '#facc15');
+      px(ctx, ox, oy, s, 5, 7, 2, 2, '#fb923c');
+      px(ctx, ox, oy, s, 9, 7, 2, 2, '#fb923c');
+      px(ctx, ox, oy, s, 12, 8, 3, 4, '#ea580c');
+      px(ctx, ox, oy, s, 13, 6 + frame, 1, 2, '#fde047');
+      break;
+    }
+    case 'boss_prism_refractor': {
+      // Faceted crystal diamond + RGB rays
+      px(ctx, ox, oy, s, 6, 1, 4, 14, outline);
+      px(ctx, ox, oy, s, 3, 4, 10, 8, outline);
+      px(ctx, ox, oy, s, 4, 5, 8, 6, '#06b6d4');
+      px(ctx, ox, oy, s, 6, 3, 4, 10, '#67e8f9');
+      px(ctx, ox, oy, s, 7, 6, 2, 4, '#ffffff');
+      px(ctx, ox, oy, s, 1, 6 + frame, 2, 1, '#f43f5e');
+      px(ctx, ox, oy, s, 13, 7 - frame, 2, 1, '#4ade80');
+      px(ctx, ox, oy, s, 7, 14, 2, 1, '#60a5fa');
+      break;
+    }
+    case 'boss_cauldron_sentinel': {
+      // Bubbling emerald-brew iron cauldron mech
+      px(ctx, ox, oy, s, 4, 2 + frame, 2, 2, '#4ade80');
+      px(ctx, ox, oy, s, 9, 3 - frame, 2, 2, '#bef264');
+      px(ctx, ox, oy, s, 2, 4, 12, 10, outline);
+      px(ctx, ox, oy, s, 3, 5, 10, 8, '#334155');
+      px(ctx, ox, oy, s, 4, 5, 8, 2, '#22c55e');
+      px(ctx, ox, oy, s, 5, 8, 2, 2, '#a3e635');
+      px(ctx, ox, oy, s, 9, 8, 2, 2, '#a3e635');
+      px(ctx, ox, oy, s, 4, 13, 3, 2, '#1e293b');
+      px(ctx, ox, oy, s, 9, 13, 3, 2, '#1e293b');
+      break;
+    }
+    case 'boss_crucible_colossus': {
+      // Obsidian/magma foundry giant
+      px(ctx, ox, oy, s, 2, 2, 12, 12, outline);
+      px(ctx, ox, oy, s, 3, 3, 10, 10, '#27272a');
+      px(ctx, ox, oy, s, 4, 4, 8, 2, '#dc2626');
+      px(ctx, ox, oy, s, 5, 6, 2, 2, '#facc15');
+      px(ctx, ox, oy, s, 9, 6, 2, 2, '#facc15');
+      px(ctx, ox, oy, s, 4, 9, 8, 3, frame === 0 ? '#f97316' : '#ef4444');
+      px(ctx, ox, oy, s, 6, 10, 4, 1, '#fef08a');
+      break;
+    }
+    case 'boss_sky_dreadnought': {
+      // Winged silver/sky airship fortress
+      px(ctx, ox, oy, s, 1, 5, 14, 4, '#64748b');
+      px(ctx, ox, oy, s, 2, 6, 12, 2, '#e2e8f0');
+      px(ctx, ox, oy, s, 4, 3, 8, 9, outline);
+      px(ctx, ox, oy, s, 5, 4, 6, 7, '#94a3b8');
+      px(ctx, ox, oy, s, 6, 4, 4, 2, '#f8fafc');
+      px(ctx, ox, oy, s, 6, 7, 4, 2, frame === 0 ? '#38bdf8' : '#7dd3fc');
+      px(ctx, ox, oy, s, 6, 12, 4, 2, '#0284c7');
+      break;
+    }
+    case 'boss_starlight_gatekeeper': {
+      // Indigo/gold celestial sentinel + starlight halo
+      px(ctx, ox, oy, s, 4, 1, 8, 1, frame === 0 ? '#fef08a' : '#facc15');
+      px(ctx, ox, oy, s, 3, 3, 10, 11, outline);
+      px(ctx, ox, oy, s, 4, 4, 8, 9, '#312e81');
+      px(ctx, ox, oy, s, 5, 4, 6, 2, '#818cf8');
+      px(ctx, ox, oy, s, 5, 7, 6, 2, '#facc15');
+      px(ctx, ox, oy, s, 7, 6, 2, 4, '#fef08a');
+      px(ctx, ox, oy, s, 1, 4 + frame, 1, 1, '#e879f9');
+      px(ctx, ox, oy, s, 14, 8 - frame, 1, 1, '#38bdf8');
+      break;
+    }
+    case 'boss_thunder_bastion': {
+      // Obsidian storm-tower core + twin Tesla coils
+      px(ctx, ox, oy, s, 2, 2, 2, 8, '#475569');
+      px(ctx, ox, oy, s, 12, 2, 2, 8, '#475569');
+      px(ctx, ox, oy, s, 2, 1, 2, 2, frame === 0 ? '#facc15' : '#38bdf8');
+      px(ctx, ox, oy, s, 12, 1, 2, 2, frame === 0 ? '#38bdf8' : '#facc15');
+      px(ctx, ox, oy, s, 4, 3, 8, 11, outline);
+      px(ctx, ox, oy, s, 5, 4, 6, 9, '#1e293b');
+      px(ctx, ox, oy, s, 6, 6, 4, 4, '#0f172a');
+      px(ctx, ox, oy, s, 7, 7, 2, 2, '#fde047');
+      break;
+    }
     default: {
       px(ctx, ox, oy, s, 3, 3, 10, 10, outline);
       px(ctx, ox, oy, s, 4, 4, 8, 8, '#7c3aed');
@@ -238,8 +496,29 @@ export function drawProceduralBoss(ctx, spriteKey, sprites, dx, dy, size, timeMs
   }
 }
 
+const DRAGON_PALETTES = {
+  gale: { body: '#38bdf8', wing: '#e0f2fe', wingDark: '#7dd3fc', belly: '#bae6fd', eye: '#ffffff', spark: '#e0f2fe' },
+  nova: { body: '#6366f1', wing: '#facc15', wingDark: '#eab308', belly: '#fef08a', eye: '#fde047', spark: '#e879f9' },
+  ripple: { body: '#0ea5e9', wing: '#67e8f9', wingDark: '#0284c7', belly: '#cffafe', eye: '#ffffff', spark: '#22d3ee' },
+  gullwing: { body: '#e2e8f0', wing: '#7dd3fc', wingDark: '#38bdf8', belly: '#f8fafc', eye: '#0284c7', spark: '#bae6fd' },
+  nacre: { body: '#c084fc', wing: '#fef08a', wingDark: '#e9d5ff', belly: '#fdf4ff', eye: '#ffffff', spark: '#fde047' },
+  tempest: { body: '#2563eb', wing: '#60a5fa', wingDark: '#1d4ed8', belly: '#bfdbfe', eye: '#facc15', spark: '#c084fc' },
+  sprocket: { body: '#d97706', wing: '#fde68a', wingDark: '#b45309', belly: '#fef3c7', eye: '#38bdf8', spark: '#f59e0b' },
+  tock: { body: '#eab308', wing: '#c4b5fd', wingDark: '#a16207', belly: '#fef9c3', eye: '#7c3aed', spark: '#fde047' },
+  piston: { body: '#ea580c', wing: '#e2e8f0', wingDark: '#9a3412', belly: '#fed7aa', eye: '#fef08a', spark: '#f8fafc' },
+  aether: { body: '#7c3aed', wing: '#38bdf8', wingDark: '#5b21b6', belly: '#ddd6fe', eye: '#fde047', spark: '#67e8f9' },
+  cinderel: { body: '#ef4444', wing: '#fb923c', wingDark: '#b91c1c', belly: '#fed7aa', eye: '#fef08a', spark: '#facc15' },
+  prism: { body: '#06b6d4', wing: '#f472b6', wingDark: '#0891b2', belly: '#cffafe', eye: '#ffffff', spark: '#fde047' },
+  elixir: { body: '#10b981', wing: '#a3e635', wingDark: '#047857', belly: '#d1fae5', eye: '#fef08a', spark: '#bef264' },
+  crucible: { body: '#b91c1c', wing: '#f59e0b', wingDark: '#7f1d1d', belly: '#fca5a5', eye: '#fef08a', spark: '#fb923c' },
+  nimbus: { body: '#94a3b8', wing: '#f8fafc', wingDark: '#cbd5e1', belly: '#f1f5f9', eye: '#38bdf8', spark: '#e0f2fe' },
+  comet: { body: '#4f46e5', wing: '#fde047', wingDark: '#4338ca', belly: '#e0e7ff', eye: '#ffffff', spark: '#f472b6' },
+  fulmin: { body: '#0284c7', wing: '#facc15', wingDark: '#0369a1', belly: '#bae6fd', eye: '#fef08a', spark: '#fde047' },
+  zenith: { body: '#a855f7', wing: '#facc15', wingDark: '#22d3ee', belly: '#fef08a', eye: '#ffffff', spark: '#f472b6' },
+};
+
 /**
- * Draws a crisp procedural 8-bit dragon sprite for Gale or Nova (when not in npcs_and_dragons sheet).
+ * Draws a crisp procedural 8-bit/16-bit dragon sprite when not in npcs_and_dragons sheet.
  */
 export function drawProceduralDragon(ctx, dragonKey, dx, dy, size, timeMs = 0) {
   const frame = Math.floor(timeMs / 450) % 2;
@@ -247,37 +526,33 @@ export function drawProceduralDragon(ctx, dragonKey, dx, dy, size, timeMs = 0) {
   const ox = Math.round(dx);
   const oy = Math.round(dy + (frame === 0 ? 0 : -1));
   const outline = '#0b1020';
-  const isNova = String(dragonKey || '').includes('nova');
+  const cleanKey = String(dragonKey || 'gale').replace(/^dragon-/, '').toLowerCase();
+  const pal = DRAGON_PALETTES[cleanKey] || DRAGON_PALETTES.gale;
 
-  const body = isNova ? '#6366f1' : '#38bdf8';
-  const wing = isNova ? '#facc15' : '#e0f2fe';
-  const belly = isNova ? '#fef08a' : '#bae6fd';
-  const eye = isNova ? '#fde047' : '#ffffff';
-
-  // Wings
-  px(ctx, ox, oy, s, 1, 5 - frame, 4, 4, wing);
-  px(ctx, ox, oy, s, 11, 5 - frame, 4, 4, wing);
+  // 2-tone shaded wings
+  px(ctx, ox, oy, s, 1, 5 - frame, 4, 4, pal.wingDark);
+  px(ctx, ox, oy, s, 1, 5 - frame, 3, 2, pal.wing);
+  px(ctx, ox, oy, s, 11, 5 - frame, 4, 4, pal.wingDark);
+  px(ctx, ox, oy, s, 12, 5 - frame, 3, 2, pal.wing);
   // Body & head
   px(ctx, ox, oy, s, 4, 3, 8, 10, outline);
-  px(ctx, ox, oy, s, 5, 4, 6, 8, body);
-  px(ctx, ox, oy, s, 6, 8, 4, 3, belly);
+  px(ctx, ox, oy, s, 5, 4, 6, 8, pal.body);
+  px(ctx, ox, oy, s, 6, 8, 4, 3, pal.belly);
   // Horns / crest
-  px(ctx, ox, oy, s, 5, 2, 1, 2, wing);
-  px(ctx, ox, oy, s, 10, 2, 1, 2, wing);
+  px(ctx, ox, oy, s, 5, 2, 1, 2, pal.wing);
+  px(ctx, ox, oy, s, 10, 2, 1, 2, pal.wing);
   // Eyes
-  px(ctx, ox, oy, s, 6, 5, 1, 2, eye);
-  px(ctx, ox, oy, s, 9, 5, 1, 2, eye);
-  // Sparkle for Nova
-  if (isNova) {
-    px(ctx, ox, oy, s, 2, 2 + frame, 1, 1, '#fef08a');
-    px(ctx, ox, oy, s, 13, 3 - frame, 1, 1, '#e879f9');
-  }
+  px(ctx, ox, oy, s, 6, 5, 1, 2, pal.eye);
+  px(ctx, ox, oy, s, 9, 5, 1, 2, pal.eye);
+  // Element sparkle
+  px(ctx, ox, oy, s, 2, 2 + frame, 1, 1, pal.spark);
+  px(ctx, ox, oy, s, 13, 3 - frame, 1, 1, pal.wing);
 }
 
 /**
- * Renders a standalone animated 8-bit boss portrait (for Pre-Battle Recap & Dialogue Box).
+ * Renders a standalone animated 8-bit/16-bit boss portrait (for Pre-Battle Recap & Dialogue Box).
  */
-export function drawBossPortrait(canvas, boss, sprites, timeMs = 0, animState = 'idle') {
+export function drawBossPortrait(canvas, boss, sprites, timeMs = 0, animState = 'idle', eraKey = '8bit') {
   if (!canvas || !boss) return;
   const ctx = canvas.getContext('2d');
   const w = canvas.width;
@@ -286,13 +561,19 @@ export function drawBossPortrait(canvas, boss, sprites, timeMs = 0, animState = 
   ctx.imageSmoothingEnabled = false;
 
   const elem = ELEMENT_COLORS[boss.element] || ELEMENT_COLORS.Lightning;
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(0, 0, w, h);
-  // Subtle pixel corner accent
-  ctx.fillStyle = elem.dark;
-  ctx.fillRect(2, 2, w - 4, h - 4);
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(4, 4, w - 8, h - 8);
+  if (eraKey === '16bit' && sprites?.drawPortraitBackdrop) {
+    sprites.drawPortraitBackdrop(ctx, w, h, '16bit', 'dragon');
+    ctx.strokeStyle = elem.main;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, w - 2, h - 2);
+  } else {
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = elem.dark;
+    ctx.fillRect(2, 2, w - 4, h - 4);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(4, 4, w - 8, h - 8);
+  }
 
   const bob = animState === 'taunt'
     ? 0
@@ -303,7 +584,7 @@ export function drawBossPortrait(canvas, boss, sprites, timeMs = 0, animState = 
 }
 
 export class BossArenaRenderer {
-  constructor(canvas, { sprites, appearance, boss, dragonKey, phase, phaseIndex = 0, theme = 'meadow' }) {
+  constructor(canvas, { sprites, appearance, boss, dragonKey, phase, phaseIndex = 0, theme = 'meadow', eraKey = '8bit' }) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.sprites = sprites;
@@ -313,6 +594,7 @@ export class BossArenaRenderer {
     this.phase = phase;
     this.phaseIndex = phaseIndex;
     this.theme = theme || phase?.arena?.theme || 'meadow';
+    this.eraKey = eraKey === '16bit' ? '16bit' : '8bit';
     this.variant = null;
     this.arena = arenaForTest(phase, null);
 
@@ -680,15 +962,21 @@ export class BossArenaRenderer {
         const pxX = x * TILE_PX;
         const pxY = y * TILE_PX;
 
-        // Base floor
-        const drewFloor = this.sprites && this.sprites.drawTile(ctx, themeSpec.floor, '8bit', pxX, pxY, TILE_PX, TILE_PX);
+        // Base floor (era-aware 8-bit or 16-bit SNES with 2x2 tile variants)
+        const floorId = this.eraKey === '16bit' && this.sprites?.getTileVariantId
+          ? this.sprites.getTileVariantId(themeSpec.floor, this.eraKey, x, y)
+          : themeSpec.floor;
+        const drewFloor = this.sprites && this.sprites.drawTile(ctx, floorId, this.eraKey, pxX, pxY, TILE_PX, TILE_PX);
         if (!drewFloor) {
           ctx.fillStyle = themeSpec.floorBg;
           ctx.fillRect(pxX, pxY, TILE_PX, TILE_PX);
         }
 
         if (ch === '#') {
-          const drewWall = this.sprites && this.sprites.drawTile(ctx, themeSpec.wall, '8bit', pxX, pxY, TILE_PX, TILE_PX);
+          const wallId = this.eraKey === '16bit' && this.sprites?.getTileVariantId
+            ? this.sprites.getTileVariantId(themeSpec.wall, this.eraKey, x, y)
+            : themeSpec.wall;
+          const drewWall = this.sprites && this.sprites.drawTile(ctx, wallId, this.eraKey, pxX, pxY, TILE_PX, TILE_PX);
           if (!drewWall) {
             ctx.fillStyle = themeSpec.wallBg;
             ctx.fillRect(pxX, pxY, TILE_PX, TILE_PX);
@@ -718,6 +1006,11 @@ export class BossArenaRenderer {
           ch === 'G' ||
           (arena.castPad && arena.castPad.x === x && arena.castPad.y === y);
         if (isCastPad) {
+          if (this.eraKey === '16bit') {
+            ctx.strokeStyle = frame2 === 0 ? 'rgba(34,211,238,0.45)' : 'rgba(250,204,21,0.45)';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(pxX + 3, pxY + 3, TILE_PX - 6, TILE_PX - 6);
+          }
           ctx.strokeStyle = frame2 === 0 ? '#22d3ee' : '#facc15';
           ctx.lineWidth = 2;
           ctx.strokeRect(pxX + 5, pxY + 5, TILE_PX - 10, TILE_PX - 10);
@@ -763,14 +1056,23 @@ export class BossArenaRenderer {
       }
     }
 
+    const drawShadow = (cx, cy, rx = 12, ry = 5) => {
+      if (this.eraKey !== '16bit') return;
+      ctx.fillStyle = 'rgba(11, 16, 32, 0.36)';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+    };
+
     // 4. Caged Dragon
     const dp = arena.dragonPos;
     if (dp && Number.isInteger(dp.x) && Number.isInteger(dp.y)) {
       const dx = dp.x * TILE_PX + 2;
       const dy = dp.y * TILE_PX + 2;
       const dSize = TILE_PX - 4;
-      const drewNpc = this.sprites && this.sprites.hasNpcKey(this.dragonKey, '8bit') &&
-        this.sprites.drawNpc(ctx, this.dragonKey, '8bit', dx, dy, dSize, dSize);
+      drawShadow((dp.x + 0.5) * TILE_PX, (dp.y + 0.86) * TILE_PX);
+      const drewNpc = this.sprites && this.sprites.hasNpcKey(this.dragonKey, this.eraKey) &&
+        this.sprites.drawNpc(ctx, this.dragonKey, this.eraKey, dx, dy, dSize, dSize);
       if (!drewNpc) {
         drawProceduralDragon(ctx, this.dragonKey, dx, dy, dSize, now);
       }
@@ -807,6 +1109,7 @@ export class BossArenaRenderer {
         bx += Math.round((Math.random() - 0.5) * 6);
       }
 
+      drawShadow((bp.x + 0.5) * TILE_PX, (bp.y + 0.88) * TILE_PX, 14, 5);
       drawProceduralBoss(ctx, this.boss?.spriteKey, this.sprites, bx, by, bSize, now, {
         phaseIndex: this.phaseIndex,
       });
@@ -838,8 +1141,9 @@ export class BossArenaRenderer {
     // 6. Hero
     const hx = this.heroRenderX * TILE_PX + 2;
     const hy = this.heroRenderY * TILE_PX + 2;
+    drawShadow((this.heroRenderX + 0.5) * TILE_PX, (this.heroRenderY + 0.88) * TILE_PX);
     if (this.sprites) {
-      this.sprites.drawHero(ctx, this.appearance, '8bit', this.heroFacing, this.heroWalkFrame, hx, hy, TILE_PX - 4, TILE_PX - 4);
+      this.sprites.drawHero(ctx, this.appearance, this.eraKey, this.heroFacing, this.heroWalkFrame, hx, hy, TILE_PX - 4, TILE_PX - 4);
     } else {
       ctx.fillStyle = '#38bdf8';
       ctx.fillRect(hx + 6, hy + 6, TILE_PX - 16, TILE_PX - 16);
@@ -851,6 +1155,11 @@ export class BossArenaRenderer {
       const t = Math.min(1, (now - p.startAt) / p.dur);
       const px2 = p.fromX + (p.toX - p.fromX) * t;
       const py2 = p.fromY + (p.toY - p.fromY) * t;
+      if (this.eraKey === '16bit') {
+        ctx.strokeStyle = p.glow;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(Math.round(px2 - 7), Math.round(py2 - 7), 14, 14);
+      }
       // Spark trail
       for (let k = 1; k <= 3; k += 1) {
         const tt = Math.max(0, t - k * 0.08);
@@ -892,23 +1201,33 @@ export class BossArenaRenderer {
     const hudLines = [];
     const statParts = [];
     if (arena.shield !== undefined && arena.shield !== null) {
-      statParts.push(`Shield: ${arena.shield}`);
+      statParts.push(t('boss.hud.shield', { value: formatHudValue(arena.shield, 24) }));
     }
     if (arena.rune !== undefined && arena.rune !== null) {
-      statParts.push(`Rune: ${arena.rune}`);
+      statParts.push(t('boss.hud.rune', { value: formatHudValue(arena.rune, 24) }));
     }
     if (statParts.length > 0) hudLines.push({ text: statParts.join(' · '), code: false });
     for (const line of formatTestVars(arena.envVars)) {
-      hudLines.push({ text: line, code: true });
+      const text = line.length > 36 ? `${line.slice(0, 33)}...` : line;
+      hudLines.push({ text, code: true });
     }
+    const maxPillW = dp && dp.y === 0 ? Math.max(80, w - TILE_PX - 10) : w - 8;
     let hudY = 4;
     for (const line of hudLines) {
       ctx.font = line.code
         ? 'bold 13px ui-monospace, SFMono-Regular, Menlo, monospace'
         : 'bold 10px ui-monospace, SFMono-Regular, Menlo, monospace';
       const lineH = line.code ? 22 : 18;
-      const tw = ctx.measureText(line.text).width;
-      const pillW = Math.min(w - 8, tw + 14);
+      let displayText = line.text;
+      const maxTextW = maxPillW - 14;
+      if (ctx.measureText(displayText).width > maxTextW) {
+        while (displayText.length > 4 && ctx.measureText(`${displayText}...`).width > maxTextW) {
+          displayText = displayText.slice(0, -1);
+        }
+        displayText = `${displayText}...`;
+      }
+      const tw = ctx.measureText(displayText).width;
+      const pillW = Math.min(maxPillW, tw + 14);
       ctx.fillStyle = 'rgba(11, 16, 32, 0.9)';
       ctx.fillRect(4, hudY, pillW, lineH);
       ctx.strokeStyle = line.code ? 'rgba(250, 204, 21, 0.85)' : 'rgba(56, 189, 248, 0.65)';
@@ -917,7 +1236,12 @@ export class BossArenaRenderer {
       ctx.fillStyle = line.code ? '#fef3c7' : '#e0f2fe';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(line.text, 11, hudY + lineH / 2 + 1);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(6, hudY, pillW - 4, lineH);
+      ctx.clip();
+      ctx.fillText(displayText, 11, hudY + lineH / 2 + 1);
+      ctx.restore();
       ctx.textBaseline = 'alphabetic';
       hudY += lineH + 3;
     }

@@ -3,8 +3,8 @@
 import { audio } from './audio.js?v=20261127i';
 import { t, tPlural } from './i18n.js?v=20261130c';
 import { music } from './music.js?v=20261201a';
-import { pyRunner } from './pyRunner.js?v=20261130d';
-import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261130d';
+import { pyRunner } from './pyRunner.js?v=20261201b';
+import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261201b';
 import { phaseTests, runsFromResult } from './bossTests.js?v=20261130a';
 import {
   attachAutocomplete,
@@ -1556,6 +1556,8 @@ export class ModalManager {
       return raw.replace(/^dragon-/, '');
     };
 
+    const bossEraKey = era?.id === 'era-02-16bit' ? '16bit' : '8bit';
+
     const getArenaThemeForRealm = () => {
       const id = String(realm?.id || '');
       if (id.includes('meadow')) return 'meadow';
@@ -1566,6 +1568,23 @@ export class ModalManager {
       if (id.includes('crypt')) return 'crypt';
       if (id.includes('keep')) return 'keep';
       if (id.includes('citadel')) return 'citadel';
+      // Era 2 (16-Bit SNES)
+      if (id.includes('shallows')) return 'shallows';
+      if (id.includes('market')) return 'market';
+      if (id.includes('grotto')) return 'grotto';
+      if (id.includes('lighthouse')) return 'lighthouse';
+      if (id.includes('courtyard')) return 'courtyard';
+      if (id.includes('pendulum')) return 'pendulum';
+      if (id.includes('foundry')) return 'foundry';
+      if (id.includes('chronometer')) return 'chronometer';
+      if (id.includes('terrace')) return 'terrace';
+      if (id.includes('alembic')) return 'alembic';
+      if (id.includes('vault')) return 'vault';
+      if (id.includes('core')) return 'core';
+      if (id.includes('clouddock')) return 'clouddock';
+      if (id.includes('starbridge')) return 'starbridge';
+      if (id.includes('bastion')) return 'bastion';
+      if (id.includes('throne')) return 'throne';
       return 'meadow';
     };
 
@@ -1633,7 +1652,7 @@ export class ModalManager {
       const portraitCanvas = this.content.querySelector('#boss-recap-portrait');
       let recapRaf = null;
       const animPortrait = (now) => {
-        drawBossPortrait(portraitCanvas, boss, this.sprites, now, 'idle');
+        drawBossPortrait(portraitCanvas, boss, this.sprites, now, 'idle', bossEraKey);
         recapRaf = requestAnimationFrame(animPortrait);
       };
       recapRaf = requestAnimationFrame(animPortrait);
@@ -1714,7 +1733,7 @@ export class ModalManager {
         ? bossSession.phaseDrafts.get(phase.id)
         : getStarterForPhase(currentMode);
 
-      const useTrainingSpells = (realm?.number || 1) <= 3;
+      const useTrainingSpells = era?.id === 'era-01-8bit';
       const quickKeys = getQuickKeysForContext({ useTrainingSpells });
 
       this.open(
@@ -1858,13 +1877,14 @@ export class ModalManager {
         phase,
         phaseIndex: phaseIdx,
         theme: getArenaThemeForRealm(),
+        eraKey: bossEraKey,
       });
       renderer.setSpeed(bossSession.speed);
 
       let speakerState = 'taunt';
       let speakerRaf = null;
       const animSpeaker = (now) => {
-        drawBossPortrait(speakerCanvas, boss, this.sprites, now, speakerState === 'taunt' ? 'taunt' : 'idle');
+        drawBossPortrait(speakerCanvas, boss, this.sprites, now, speakerState === 'taunt' ? 'taunt' : 'idle', bossEraKey);
         speakerRaf = requestAnimationFrame(animSpeaker);
       };
       speakerRaf = requestAnimationFrame(animSpeaker);

@@ -339,10 +339,10 @@
                         }
                       },
                       "shield": {
-                        "type": ["number", "string", "null"]
+                        "type": ["number", "string", "boolean", "array", "object", "null"]
                       },
                       "rune": {
-                        "type": ["number", "string", "null"]
+                        "type": ["number", "string", "boolean", "array", "object", "null"]
                       },
                       "envVars": {
                         "type": "object"
