@@ -32,6 +32,7 @@ Pyria is primarily for **kids around 10 years old**. All player-facing text—in
 - Shard rewards rise across a realm, the boss tops its realm, boss rewards never fall as realms advance, and lettered drill trials (`-04b`) stay near the era's floor.
 - Every realm has 6 **Skill Runes** (trials with `skillRuneFor`), and its boss stays locked until `skillRunesRequired` of them are solved. A rune repeats one earlier lesson in the same realm, teaches nothing new, and its map marker sits near that lesson. `npm run test:content` enforces the structure and realm fit; see section 11 of `.agents/rules/lesson-authoring.md`.
 - A realm's `bitsRestored` lists the Bits it restores, and the game shows them from that. **Never derive a Bit number from `realm.number`**, which is only the realm's position in its era. Bits 1-64 must each be claimed exactly once.
+- Every new `dragon.element` added to `content/eras/*.json` (even in `"status": "preview"` eras) needs a matching entry in `ELEMENT_TINTS` in `web/js/dragonFreedom.js`, enforced by `web/js/dragonFreedom.test.mjs`.
 - **Adding, splitting, or reordering realms is how a realm that cannot be finished gets shipped**: a map's trial markers are a gate chain whose last slot opens the dragon's vault, so slots go to trials by position with the boss last, and **a slot you drop must hand its `dynamicTiles` to the marker in front of it** or the bridge it owned is gone for good. `npm run test:content` now walks each realm from spawn and checks everything gated is reachable, but it cannot tell you which slot you dropped. Moved trials keep their ids and their now-wrong dragon names, and a mirrored map needs its own chest ids. Follow section 12 of `.agents/rules/lesson-authoring.md`.
 
 ## Translations (i18n)
@@ -119,6 +120,14 @@ English is the **single source of truth**. Translations are overlays in
 - Rule 0 in `.agents/rules/lesson-authoring.md` is about English. Each locale
   needs its own style guide and jargon list; `npm run test:text` stays
   English-only.
+- **Keep dev-only scripts and GLSL shaders clear of the `web/js/` i18n prose ratchet**:
+  `scripts/validate-i18n.mjs` scans `web/js/` for hardcoded English prose,
+  including `> ... <` inside template literals, multi-word `console.warn`
+  messages, and dotted canvas font sizes like `'bold 8.5px sans-serif'`. In
+  `web/js/` shaders, avoid `>` followed later by `<` across multi-word GLSL
+  lines (e.g. write `0.01 < x`), keep `console.warn` tags single-token, and
+  place local dev preview scripts outside `web/js/` (e.g. `web/preview-*.js`,
+  excluded from production builds in `scripts/build-assets.mjs`).
 
 ## Visual Rendering & Map Authoring
 
