@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pyria — 128-Bit Cel-Shaded 3D Engine Explorer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1326;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(90deg, #0f172a, #1e3a8a, #0e7490);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #38bdf8;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 {
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: 0.4px;
+    }
+    header .badge {
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid #38bdf8;
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 8px;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    select, button {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover, select:hover { border-color: #38bdf8; }
+    button.primary {
+      background: #0284c7;
+      border-color: #38bdf8;
+      font-weight: 600;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 14px;
+      padding: 14px;
+      flex: 1;
+    }
+    @media (max-width: 1024px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #world-canvas {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1d7cf2;
+      border-radius: 10px;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+    .hint-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111c36;
+      border: 1px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #bae6fd;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel {
+      background: #111c36;
+      border: 1px solid #1e3a5f;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .panel h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+    .custom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .custom-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .card {
+      background: linear-gradient(180deg, #1d7cf2 0%, #4ec5ff 62%, #4ade80 65%, #15803d 100%);
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      padding: 4px;
+      text-align: center;
+    }
+    .card canvas {
+      width: 100%;
+      aspect-ratio: 1;
+      display: block;
+    }
+    .card span {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;">
+      <h1>Pyria: 128-Bit Cel-Shaded 3D Engine</h1>
+      <span class="badge">GameCube / PS2 Preview</span>
+    </div>
+    <div class="controls">
+      <select id="realm-select" aria-label="Select 128-bit realm"></select>
+      <button id="btn-spawn">Spawn</button>
+      <button id="btn-shrine" class="primary">Teleport to Dragon Shrine</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage-wrap">
+      <canvas id="world-canvas" width="960" height="540"></canvas>
+      <div class="hint-bar">
+        <span id="realm-desc">Move with WASD / Arrow Keys or click the terrain.</span>
+        <span id="pos-readout">x: 0, y: 0</span>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <h2>Hero &amp; Pip Customization</h2>
+        <div class="custom-grid">
+          <label>Skin
+            <select id="opt-skin">
+              <option value="warm_tan" selected>Warm Tan</option>
+              <option value="ivory">Ivory</option>
+              <option value="peach">Peach</option>
+              <option value="olive">Olive</option>
+              <option value="bronze">Bronze</option>
+              <option value="deep_brown">Deep Brown</option>
+            </select>
+          </label>
+          <label>Hair
+            <select id="opt-hair">
+              <option value="spiky" selected>Spiky</option>
+              <option value="windswept">Windswept</option>
+              <option value="curly">Curly</option>
+              <option value="braided">Braided</option>
+              <option value="ponytail">Ponytail</option>
+              <option value="cropped">Cropped</option>
+            </select>
+          </label>
+          <label>Tunic
+            <select id="opt-tunic">
+              <option value="emerald" selected>Emerald</option>
+              <option value="crimson">Crimson</option>
+              <option value="navy">Navy</option>
+              <option value="amber">Amber</option>
+              <option value="violet">Violet</option>
+              <option value="slate">Slate</option>
+            </select>
+          </label>
+          <label>Hat
+            <select id="opt-hat">
+              <option value="">None</option>
+              <option value="explorer">Explorer Hat</option>
+              <option value="wizard_hat">Wizard Hat</option>
+              <option value="dragon_helm">Dragon Helm</option>
+              <option value="crown">Crown</option>
+            </select>
+          </label>
+          <label>Cape
+            <select id="opt-cape">
+              <option value="">None</option>
+              <option value="tide_cloak">Tide Cloak</option>
+              <option value="star_cape">Star Cape</option>
+              <option value="ember_cape">Ember Cape</option>
+            </select>
+          </label>
+          <label>Pip Scarf
+            <select id="opt-scarf">
+              <option value="">None</option>
+              <option value="red">Red Scarf</option>
+              <option value="gold">Gold Scarf</option>
+              <option value="starlight">Starlight Scarf</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>128-Bit Cast &amp; Dragon Guardians</h2>
+        <div id="portrait-gallery" class="gallery"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="/js/preview128.js"></script>
+</body>
+</html>

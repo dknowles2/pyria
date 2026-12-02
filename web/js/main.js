@@ -183,18 +183,20 @@ function getNpc(npcId) {
   );
 }
 
-const VISUAL_ERAS = ['8bit', '16bit', '32bit', '64bit'];
+const VISUAL_ERAS = ['8bit', '16bit', '32bit', '64bit', '128bit'];
 const VISUAL_ERA_LABELS = {
   '8bit': '8-Bit NES',
   '16bit': '16-Bit SNES',
   '32bit': '32-Bit Isometric',
   '64bit': '64-Bit N64 3D',
+  '128bit': '128-Bit Cel-Shaded 3D',
 };
 const ERA_TO_VISUAL = {
   'era-01-8bit': '8bit',
   'era-02-16bit': '16bit',
   'era-03-32bit': '32bit',
   'era-04-64bit': '64bit',
+  'era-05-128bit': '128bit',
 };
 
 function normalizeVisualEra(v) {

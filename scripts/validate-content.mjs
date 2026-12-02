@@ -269,11 +269,34 @@ function main() {
     }
   }
 
-  // Check for orphan era files not listed in game.eraOrder
+  // Check for orphan era files not listed in game.eraOrder (allow status: "preview" eras whose
+  // rendering engine and maps exist ahead of lesson plans, and still validate their realms & maps).
   const erasDir = path.join(CONTENT_DIR, 'eras');
   for (const file of fs.readdirSync(erasDir).filter((f) => f.endsWith('.json')).sort()) {
     const eraId = file.replace(/\.json$/, '');
-    check(seenEraOrder.has(eraId), `Orphan era file not in game.json eraOrder: content/eras/${file}`);
+    if (seenEraOrder.has(eraId)) continue;
+    const previewEra = readJsonObject(path.join(erasDir, file));
+    if (previewEra && previewEra.status === 'preview') {
+      check(previewEra.id === eraId, `${eraId}.json: era.id ("${previewEra.id}") does not match filename`);
+      const previewRealms = Array.isArray(previewEra.realms) ? previewEra.realms : [];
+      check(previewRealms.length > 0, `${eraId}.json: preview era must define at least one realm`);
+      for (const realm of previewRealms) {
+        if (!isPlainObject(realm) || typeof realm.id !== 'string' || !realm.id) {
+          errors.push(`${eraId}.json: preview realm missing valid id`);
+          continue;
+        }
+        check(!seenRealmIds.has(realm.id), `Duplicate realm id "${realm.id}"`);
+        seenRealmIds.add(realm.id);
+        if (isPlainObject(realm.dragon) && realm.dragon.id) {
+          check(!seenDragonIds.has(realm.dragon.id), `Duplicate dragon id "${realm.dragon.id}" in realm "${realm.id}"`);
+          seenDragonIds.add(realm.dragon.id);
+        }
+        const mapPath = path.join(CONTENT_DIR, 'maps', `${realm.id}.json`);
+        check(fs.existsSync(mapPath), `Missing map file for preview realm "${realm.id}": ${path.relative(ROOT, mapPath)}`);
+      }
+      continue;
+    }
+    check(false, `Orphan era file not in game.json eraOrder: content/eras/${file}`);
   }
 
   // 4. Verify catalog unlockables reference valid realms and eras

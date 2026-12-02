@@ -1,0 +1,101 @@
+{
+  "id": "era-05-128bit",
+  "name": "The 128-Bit Era",
+  "subtitle": "The Cel-Shaded Seas & Sky",
+  "status": "preview",
+  "visualEra": "128bit",
+  "visualStyle": "128-bit GameCube / PS2 cel-shaded stylized 3D",
+  "description": "A bright, wind-swept cel-shaded 3D archipelago of emerald cliffs, spiral turquoise seas, and sky islands. World maps, renderer, and characters are ready; lesson plans coming soon.",
+  "realms": [
+    {
+      "id": "realm-128-01-windcrest",
+      "order": 1,
+      "name": "Windcrest Archipelago",
+      "theme": "meadow",
+      "description": "Sunlit emerald sea-cliffs linked by arched timber bridges over swirling turquoise currents, crowned by a carved stone dragon monument.",
+      "dragon": {
+        "id": "dragon-zephyr",
+        "name": "Zephyr",
+        "spriteKey": "zephyr",
+        "title": "Gale Sea-Dragon",
+        "element": "Wind"
+      },
+      "trials": []
+    },
+    {
+      "id": "realm-128-02-atoll",
+      "order": 2,
+      "name": "Tideglass Atoll",
+      "theme": "meadow",
+      "description": "A crescent of golden coral sandbars ringing a sparkling turquoise lagoon filled with colorful coral gardens.",
+      "dragon": {
+        "id": "dragon-coralyn",
+        "name": "Coralyn",
+        "spriteKey": "coralyn",
+        "title": "Tideglass Reef-Dragon",
+        "element": "Tide"
+      },
+      "trials": []
+    },
+    {
+      "id": "realm-128-03-canyon",
+      "order": 3,
+      "name": "Sunstone Terraces",
+      "theme": "ruins",
+      "description": "Golden-hour highland plateaus carved with ancient marble colonnades, sun-warmed stone courtyards, and canyon river bridges.",
+      "dragon": {
+        "id": "dragon-solaris",
+        "name": "Solaris",
+        "spriteKey": "solaris",
+        "title": "Sunstone Canyon-Dragon",
+        "element": "Sun"
+      },
+      "trials": []
+    },
+    {
+      "id": "realm-128-04-falls",
+      "order": 4,
+      "name": "Prism Cascade",
+      "theme": "cavern",
+      "description": "Shimmering crystal-ice terraces and emerald river ledges surrounded by glowing prism spires and rushing waterfalls.",
+      "dragon": {
+        "id": "dragon-glimmer",
+        "name": "Glimmer",
+        "spriteKey": "glimmer",
+        "title": "Prism Falls-Dragon",
+        "element": "Crystal"
+      },
+      "trials": []
+    },
+    {
+      "id": "realm-128-05-cloudspire",
+      "order": 5,
+      "name": "Cloudspire Aerie",
+      "theme": "meadow",
+      "description": "Sunlit emerald and golden-marble sky islands floating above a billowing sea of clouds, linked by arched skybridges and wind-crystal spires.",
+      "dragon": {
+        "id": "dragon-stratos",
+        "name": "Stratos",
+        "spriteKey": "stratos",
+        "title": "Cloudspire Sky-Dragon",
+        "element": "Storm"
+      },
+      "trials": []
+    },
+    {
+      "id": "realm-128-06-citadel",
+      "order": 6,
+      "name": "Celestial Bastion",
+      "theme": "vault",
+      "description": "Crescent starlight marble terraces floating above a shimmering astral sea, crowned with crystal obelisks, golden walkways, and Celestia’s Grand Sanctum.",
+      "dragon": {
+        "id": "dragon-celestia",
+        "name": "Celestia",
+        "spriteKey": "celestia",
+        "title": "Starlight Citadel-Dragon",
+        "element": "Starlight"
+      },
+      "trials": []
+    }
+  ]
+}
