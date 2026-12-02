@@ -333,10 +333,10 @@
         },
         {
           "id": "trial-32-01-06",
-          "trialType": "code",
-          "title": "Raise Terracrest's Bridge (Boss)",
-          "storyPrompt": "This is the final lock before Terracrest! Three stone pillars hold up the highland drawbridge. Add up every pillar's height to lift the bridge and free Terracrest.",
-          "objective": "Start `total_h` at `0` and loop through `pillars` by splitting each tuple into `x`, `y`, and `z`, adding each `z` into `total_h`. After the loop, if `total_h` equals `10`, print `\"TERRACREST FREE!\"`.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Monolith Walker",
+          "storyPrompt": "Monolith Walker guards Terracrest's stone terrace! Split 3D `(x, y, z)` positions and loop through pillar heights to raise the bridge.",
+          "objective": "Defeat Monolith Walker across 3 phases using 3D tuples, splitting into x, y, z, and for loops.",
           "concepts": [
             "tuples",
             "coords_3d",
@@ -344,62 +344,360 @@
           ],
           "shardReward": 168,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "pillars = [(0, 0, 2), (1, 0, 5), (2, 0, 3)]\ntotal_h = 0\nfor ???, ???, ??? in pillars:\n    total_h += ???\nif total_h == 10:\n    print(\"TERRACREST FREE!\")\n",
-            "standard": "pillars = [(0, 0, 2), (1, 0, 5), (2, 0, 3)]\n",
-            "challenge": "pillars = [(0, 0, 2), (1, 0, 5), (2, 0, 3)]\n"
-          },
-          "referenceSolution": "pillars = [(0, 0, 2), (1, 0, 5), (2, 0, 3)]\ntotal_h = 0\nfor x, y, z in pillars:\n    total_h += z\nif total_h == 10:\n    print(\"TERRACREST FREE!\")\n",
-          "testCode": "assert total_h == 10, f\"Expected total_h == 10, got {total_h!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'TERRACREST FREE!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip raises the bridge: 'Unpack each pillar in the `for` line, add only the height inside the loop, then check the total after the loop at 0 spaces.'",
-            "tier2_pattern": "total_h = 0\nfor <x>, <y>, <z> in <pillars>:\n    total_h += <z>\nif total_h == <target>:\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\npillars = [(0, 0, 2), (1, 0, 5), (2, 0, 3)]\ntotal_h = 0\nfor x, y, z in pillars:\n    total_h += z\nif total_h == 10:\n    print(\"TERRACREST FREE!\")"
+            "tier1_nudge": "Split a 3D spot into three boxes with x, y, z = spot, and unpack each pillar right inside your for loop.",
+            "tier2_pattern": "for x, y, z in pillars:\n    total_h += z",
+            "tier3_walkthrough": "Follow each phase goal and watch the z height in every 3D tuple."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "for",
-            "if",
-            "aug_assign|math_op",
-            "tuple"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "pillars": [
-                  [
-                    0,
-                    0,
-                    4
-                  ],
-                  [
-                    1,
-                    0,
-                    6
-                  ]
-                ]
-              },
-              "expectOutput": "TERRACREST FREE!",
-              "expectVars": {
-                "total_h": 10
-              }
+          "bossBattle": {
+            "boss": {
+              "id": "boss-monolith-walker",
+              "name": "Monolith Walker",
+              "title": "Highland Stone Colossus",
+              "spriteKey": "boss_monolith_walker",
+              "element": "Earth",
+              "maxHp": 3,
+              "introLine": "My sandstone blocks tower in 3D! Split every x, y, z position cleanly if you want Terracrest back.",
+              "defeatLine": "My monolith crumbled! Terracrest's stone bridge is rising!"
             },
-            {
-              "overrides": {
-                "pillars": [
-                  [
-                    0,
-                    0,
-                    1
-                  ]
-                ]
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "3D Tuples (x, y, z)",
+                  "example": "spot = (2, 4, 3)",
+                  "tip": "A tuple holds a locked group of values inside parentheses ()."
+                },
+                {
+                  "skill": "Splitting into x, y, z",
+                  "example": "x, y, z = scan_rune()",
+                  "tip": "Put three variable names on the left of = to split a 3D spot into separate boxes."
+                },
+                {
+                  "skill": "Looping Over 3D Points",
+                  "example": "for x, y, z in pillars:\n    total_h += z",
+                  "tip": "Unpack each 3D point right in the for line to read its z height."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step 1 tile up"
               },
-              "expectOutput": "",
-              "expectVars": {
-                "total_h": 1
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Touch the terrace stone"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the 3D (x, y, z) position"
+              },
+              {
+                "fn": "read_boss_shield()",
+                "insert": "read_boss_shield()",
+                "desc": "Read the list of 3D pillar spots"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Monolith Walker"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print()",
+                "desc": "Print a message"
               }
-            }
-          ]
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Climb the Terrace Step",
+                "mode": "maze_spell",
+                "taunt": "Reach my terrace pad, split the 3D spot, and boost its height by 1!",
+                "pipTip": "Step up, right, right, call `interact()`, split `x, y, z = scan_rune()`, and cast `(x, y, z + 1)`!",
+                "objective": "Move up once and right twice, then call `interact()`. Split `scan_rune()` into `x, y, z` and call `cast_spell((x, y, z + 1))`.",
+                "hitReaction": "Rumble! You climbed right over my front ledge!",
+                "failTaunt": "Reach the pad, split x, y, z = scan_rune(), and cast (x, y, z + 1)!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "highlands",
+                  "tiles": [
+                    "####D",
+                    "#..SB",
+                    "#.#.#"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1,
+                      "id": "sw_terrace"
+                    }
+                  ],
+                  "rune": [
+                    2,
+                    4,
+                    3
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "move_up()\nmove_right()\nmove_right()\ninteract()\nx, y, z = scan_rune()\n# Cast the climbed tuple (x, y, z + 1)\n",
+                  "standard": "# Walk to the switch, interact(), split x, y, z = scan_rune(), and cast (x, y, z + 1)\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "move_up()\nmove_right()\nmove_right()\ninteract()\nx, y, z = scan_rune()\ncast_spell((x, y, z + 1))",
+                "testCode": "assert 'sw_terrace' in ARENA['switches'] and ARENA['spells'] == [(2, 4, 4)], 'Reach the terrace switch and cast (x, y, z + 1)!'",
+                "requiredConstructs": [
+                  "tuple",
+                  "math_op",
+                  "call:scan_rune",
+                  "call:interact",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Higher Ledge",
+                    "arena": {
+                      "rune": [
+                        5,
+                        1,
+                        7
+                      ]
+                    },
+                    "testCode": "assert ARENA['spells'] == [(5, 1, 8)], 'Split scan_rune() into x, y, z so any ledge works!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Walk around the block to the switch, call interact(), split the 3D rune into three variables, and cast a new tuple with z raised by one.",
+                  "tier2_pattern": "move_up()\nmove_right()\nmove_right()\ninteract()\nx, y, z = scan_rune()\ncast_spell((x, y, z + <step>))",
+                  "tier3_walkthrough": "Type:\nmove_up()\nmove_right()\nmove_right()\ninteract()\nx, y, z = scan_rune()\ncast_spell((x, y, z + 1))"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Spot the Tallest Pillar",
+                "mode": "arena",
+                "taunt": "Loop through my 3D shield pillars and find the highest z!",
+                "pipTip": "Start `tallest = 0`, loop `for x, y, z in read_boss_shield():`, update `tallest` whenever `z > tallest`, and cast `tallest`!",
+                "objective": "Start `tallest` at `0`. Loop `for x, y, z in read_boss_shield():`; if `z > tallest`, update `tallest = z`. After the loop, call `cast_spell(tallest)`.",
+                "hitReaction": "Crack! You knocked down my tallest stone pillar!",
+                "failTaunt": "Unpack x, y, z in your for loop over read_boss_shield() and track the biggest z!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "highlands",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "shield": [
+                    [
+                      1,
+                      2,
+                      4
+                    ],
+                    [
+                      3,
+                      1,
+                      9
+                    ],
+                    [
+                      2,
+                      5,
+                      6
+                    ]
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "tallest = 0\nfor x, y, z in read_boss_shield():\n    if z > tallest:\n        tallest = z\n# Call cast_spell(tallest)\n",
+                  "standard": "tallest = 0\n# Loop x, y, z in read_boss_shield() to find the highest z, then cast tallest\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "tallest = 0\nfor x, y, z in read_boss_shield():\n    if z > tallest:\n        tallest = z\ncast_spell(tallest)",
+                "testCode": "assert tallest == 9 and ARENA['spellsOnPad'] == [9], 'Find the tallest pillar height (9) and cast tallest!'",
+                "requiredConstructs": [
+                  "for",
+                  "if",
+                  "compare",
+                  "call:read_boss_shield",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Peak Spire",
+                    "arena": {
+                      "shield": [
+                        [
+                          0,
+                          0,
+                          12
+                        ],
+                        [
+                          1,
+                          1,
+                          5
+                        ]
+                      ]
+                    },
+                    "testCode": "assert tallest == 12 and ARENA['spellsOnPad'] == [12], 'Track the highest z dynamically!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Start tallest at zero, unpack each 3D point inside a for loop over read_boss_shield(), update tallest when z is bigger, then cast it.",
+                  "tier2_pattern": "tallest = 0\nfor x, y, z in read_boss_shield():\n    if <height> > tallest:\n        tallest = <height>\ncast_spell(tallest)",
+                  "tier3_walkthrough": "Type:\ntallest = 0\nfor x, y, z in read_boss_shield():\n    if z > tallest:\n        tallest = z\ncast_spell(tallest)"
+                }
+              },
+              {
+                "id": "p3",
+                "title": "Raise Terracrest's Bridge",
+                "mode": "arena",
+                "taunt": "Sum every pillar height into total_h! Hit 10 to raise Terracrest's bridge!",
+                "pipTip": "Start `total_h = 0`, loop `for x, y, z in pillars:` adding `z` with `+=`, then check `total_h == 10`!",
+                "objective": "Start `total_h` at `0`. Loop `for x, y, z in pillars:` adding `z` to `total_h` with `+=`. After the loop, if `total_h == 10`, `print(\"TERRACREST FREE!\")` and call `cast_spell(total_h)`.",
+                "hitReaction": "My monolith crumbled! Terracrest's stone bridge is rising!",
+                "failTaunt": "Add each pillar's z into total_h with +=, then check total_h == 10!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "highlands",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "pillars": [
+                      [
+                        1,
+                        1,
+                        3
+                      ],
+                      [
+                        2,
+                        1,
+                        4
+                      ],
+                      [
+                        3,
+                        1,
+                        3
+                      ]
+                    ]
+                  }
+                },
+                "starterCode": {
+                  "explorer": "pillars = [(1, 1, 3), (2, 1, 4), (3, 1, 3)]\ntotal_h = 0\nfor x, y, z in pillars:\n    total_h += z\nif total_h == 10:\n    print(\"TERRACREST FREE!\")\n    # Call cast_spell(total_h)\n    \n",
+                  "standard": "pillars = [(1, 1, 3), (2, 1, 4), (3, 1, 3)]\ntotal_h = 0\n# Add z from each pillar in pillars into total_h, then check total_h == 10\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "total_h = 0\nfor x, y, z in pillars:\n    total_h += z\nif total_h == 10:\n    print(\"TERRACREST FREE!\")\n    cast_spell(total_h)",
+                "testCode": "assert total_h == 10 and OUTPUT.strip() == 'TERRACREST FREE!' and ARENA['spellsOnPad'] == [10], 'Sum pillar heights (10), print TERRACREST FREE!, and cast total_h!'",
+                "requiredConstructs": [
+                  "for",
+                  "aug_assign",
+                  "if",
+                  "compare",
+                  "call:print",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Short Bridge",
+                    "overrides": {
+                      "pillars": [
+                        [
+                          1,
+                          1,
+                          2
+                        ],
+                        [
+                          2,
+                          1,
+                          3
+                        ]
+                      ]
+                    },
+                    "envVars": {
+                      "pillars": [
+                        [
+                          1,
+                          1,
+                          2
+                        ],
+                        [
+                          2,
+                          1,
+                          3
+                        ]
+                      ]
+                    },
+                    "testCode": "assert total_h == 5 and OUTPUT.strip() == '' and ARENA['spellsOnPad'] == [], 'Only print and cast when total_h == 10!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Start total_h at zero, unpack each pillar in a for loop adding z with +=, then check if the total matches before printing and casting.",
+                  "tier2_pattern": "total_h = 0\nfor x, y, z in pillars:\n    total_h += <height>\nif total_h == 10:\n    print(\"<msg>\")\n    cast_spell(total_h)",
+                  "tier3_walkthrough": "Type:\ntotal_h = 0\nfor x, y, z in pillars:\n    total_h += z\nif total_h == 10:\n    print(\"TERRACREST FREE!\")\n    cast_spell(total_h)"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-32-01-bonus",
@@ -1171,10 +1469,10 @@
         },
         {
           "id": "trial-32-07-05",
-          "trialType": "code",
-          "title": "Climb Tally's Stepstone Ridge (Boss)",
-          "storyPrompt": "Lord Null jammed the top of the ridge. Add up every step height, and track the position number of the tallest step, to free Tally.",
-          "objective": "Start `total` and `best_at` at `0`, then loop over `heights` with `enumerate`. Add every height into `total`, and whenever a height beats the height at `best_at`, update `best_at` to its position. Print `total`, then print `best_at`.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Stepstone Sentinel",
+          "storyPrompt": "Stepstone Sentinel guards Tally's sandstone ridge! Use `enumerate()` to track exact positions, number each step, and find the highest ledge.",
+          "objective": "Defeat Stepstone Sentinel across 3 phases using enumerate() and tracking the best position.",
           "concepts": [
             "tuples",
             "for_loops",
@@ -1182,43 +1480,324 @@
           ],
           "shardReward": 172,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "heights = [2, 5, 3, 9, 4]\ntotal = 0\nbest_at = 0\nfor pos, h in enumerate(heights):\n    total += ???\n    if h > heights[best_at]:\n        best_at = ???\nprint(total)\nprint(best_at)\n",
-            "standard": "heights = [2, 5, 3, 9, 4]\n",
-            "challenge": "heights = [2, 5, 3, 9, 4]\n"
-          },
-          "referenceSolution": "heights = [2, 5, 3, 9, 4]\ntotal = 0\nbest_at = 0\nfor pos, h in enumerate(heights):\n    total += h\n    if h > heights[best_at]:\n        best_at = pos\nprint(total)\nprint(best_at)\n",
-          "testCode": "assert total == 23, f'Expected total 23, got {total!r}'\nassert best_at == 3, f'Expected best_at 3, got {best_at!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['23', '3'], f'Got {lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip counts and compares at the same time: 'One running total, and one remembered position number. Compare each height against the tallest one you have seen so far.'",
-            "tier2_pattern": "total = 0\nbest_at = 0\nfor <position>, <height> in enumerate(<list>):\n    total += <height>\n    if <height> > <list>[best_at]:\n        best_at = <position>",
-            "tier3_walkthrough": "Write:\ntotal = 0\nbest_at = 0\nfor pos, h in enumerate(heights):\n    total += h\n    if h > heights[best_at]:\n        best_at = pos\nprint(total)\nprint(best_at)"
+            "tier1_nudge": "Use enumerate(items) to get both the position and the value in a for loop.",
+            "tier2_pattern": "for pos, item in enumerate(items):\n    ...",
+            "tier3_walkthrough": "Use start=1 in enumerate() when you want human 1-based numbering."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "for",
-            "call:enumerate",
-            "if",
-            "aug_assign|math_op",
-            "subscript",
-            "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "heights": [
-                  1,
-                  8,
-                  2
-                ]
+          "bossBattle": {
+            "boss": {
+              "id": "boss-stepstone-sentinel",
+              "name": "Stepstone Sentinel",
+              "title": "Sandstone Obelisk Guard",
+              "spriteKey": "boss_stepstone_sentinel",
+              "element": "Sand",
+              "maxHp": 3,
+              "introLine": "Every stone on my ridge has a secret position! Use enumerate() to find my weak spot.",
+              "defeatLine": "My sandstone rings tumbled! Tally is bounding free!"
+            },
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "enumerate(items)",
+                  "example": "for pos, stone in enumerate(stones):\n    if stone == \"loose\":",
+                  "tip": "enumerate() gives you both the position number (starting at 0) and the item at once."
+                },
+                {
+                  "skill": "Starting at 1 with start=1",
+                  "example": "for num, label in enumerate(labels, start=1):\n    print(f\"{num}: {label}\")",
+                  "tip": "Add start=1 when you want numbering to start at 1 instead of 0."
+                },
+                {
+                  "skill": "Tracking the Best Position",
+                  "example": "if h > heights[best_at]:\n    best_at = pos",
+                  "tip": "Compare each height against heights[best_at] to remember where the tallest stone sits."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "at_goal()",
+                "insert": "at_goal()",
+                "desc": "True when standing on the ridge switch"
               },
-              "expectOutput": "11\n1",
-              "expectVars": {
-                "total": 11,
-                "best_at": 1
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Scan the ridge stones"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the list of ridge stones"
+              },
+              {
+                "fn": "read_boss_shield()",
+                "insert": "read_boss_shield()",
+                "desc": "Read the list of obelisk labels"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Stepstone Sentinel"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print()",
+                "desc": "Print a line"
               }
-            }
-          ]
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Find the Loose Stone",
+                "mode": "maze_spell",
+                "taunt": "Cross my ridge until the switch, then find which position holds the loose stone!",
+                "pipTip": "Use `while not at_goal(): move_right()`, call `interact()`, loop `for pos, stone in enumerate(scan_rune()):`, and cast `pos` when `stone == \"loose\"`!",
+                "objective": "Walk right with `while not at_goal():` and call `interact()`. Loop `for pos, stone in enumerate(scan_rune()):`; when `stone == \"loose\"`, call `cast_spell(pos)`.",
+                "hitReaction": "Crack! You kicked the exact loose stone!",
+                "failTaunt": "Reach the switch with while not at_goal(), then use enumerate(scan_rune()) to cast the loose position!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "stepstone",
+                  "tiles": [
+                    "#####D",
+                    "#...SB",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 5,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 4,
+                      "y": 1,
+                      "id": "sw_ridge"
+                    }
+                  ],
+                  "rune": [
+                    "solid",
+                    "solid",
+                    "loose",
+                    "solid"
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "while not at_goal():\n    move_right()\ninteract()\nfor pos, stone in enumerate(scan_rune()):\n    if stone == \"loose\":\n        # Call cast_spell(pos)\n        \n",
+                  "standard": "# Walk right until at_goal(), interact(), then use enumerate(scan_rune()) to cast the \"loose\" position\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "while not at_goal():\n    move_right()\ninteract()\nfor pos, stone in enumerate(scan_rune()):\n    if stone == \"loose\":\n        cast_spell(pos)",
+                "testCode": "assert 'sw_ridge' in ARENA['switches'] and ARENA['spells'] == [2], 'Find the loose stone at position 2 and cast pos!'",
+                "requiredConstructs": [
+                  "while",
+                  "call:at_goal",
+                  "for",
+                  "call:enumerate",
+                  "if",
+                  "compare",
+                  "call:scan_rune",
+                  "call:interact",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "First Loose",
+                    "arena": {
+                      "rune": [
+                        "loose",
+                        "solid",
+                        "solid"
+                      ]
+                    },
+                    "testCode": "assert ARENA['spells'] == [0], 'Use enumerate(scan_rune()) so any loose position works!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Keep stepping right until at_goal() is True, call interact(), then loop with enumerate() over scan_rune() and cast the matching position.",
+                  "tier2_pattern": "while not at_goal():\n    move_right()\ninteract()\nfor pos, stone in enumerate(scan_rune()):\n    if stone == \"<target>\":\n        cast_spell(<index>)",
+                  "tier3_walkthrough": "Type:\nwhile not at_goal():\n    move_right()\ninteract()\nfor pos, stone in enumerate(scan_rune()):\n    if stone == \"loose\":\n        cast_spell(pos)"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Number the Obelisk Runes",
+                "mode": "arena",
+                "taunt": "Number every label on my shield starting at 1, then cast how many there are!",
+                "pipTip": "Loop `for num, label in enumerate(read_boss_shield(), start=1):` printing `f\"{num}: {label}\"`, then cast `len(read_boss_shield())`!",
+                "objective": "Loop `for num, label in enumerate(read_boss_shield(), start=1):` and `print(f\"{num}: {label}\")`. After the loop, call `cast_spell(len(read_boss_shield()))`.",
+                "hitReaction": "Whoa! Numbering my runes scrambled my obelisk!",
+                "failTaunt": "Use enumerate(read_boss_shield(), start=1) to print each line, then cast len(read_boss_shield())!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "stepstone",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "shield": [
+                    "SUN",
+                    "SAND",
+                    "ARCH"
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "for num, label in enumerate(read_boss_shield(), start=1):\n    print(f\"{num}: {label}\")\n# Call cast_spell(len(read_boss_shield()))\n",
+                  "standard": "# Number each item in read_boss_shield() starting at 1, then cast the total count\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "for num, label in enumerate(read_boss_shield(), start=1):\n    print(f\"{num}: {label}\")\ncast_spell(len(read_boss_shield()))",
+                "testCode": "assert OUTPUT.strip().splitlines() == ['1: SUN', '2: SAND', '3: ARCH'] and ARENA['spellsOnPad'] == [3], 'Print 1: SUN, 2: SAND, 3: ARCH and cast 3!'",
+                "requiredConstructs": [
+                  "for",
+                  "call:enumerate",
+                  "fstring",
+                  "call:print",
+                  "call:len",
+                  "call:read_boss_shield",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Two Labels",
+                    "arena": {
+                      "shield": [
+                        "DUNE",
+                        "PEAK"
+                      ]
+                    },
+                    "testCode": "assert OUTPUT.strip().splitlines() == ['1: DUNE', '2: PEAK'] and ARENA['spellsOnPad'] == [2], 'Use enumerate(..., start=1) dynamically!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Loop over read_boss_shield() with enumerate() starting from one, print each numbered line using an f-string, then cast the list length.",
+                  "tier2_pattern": "for num, label in enumerate(read_boss_shield(), start=<n>):\n    print(f\"{num}: {label}\")\ncast_spell(len(read_boss_shield()))",
+                  "tier3_walkthrough": "Type:\nfor num, label in enumerate(read_boss_shield(), start=1):\n    print(f\"{num}: {label}\")\ncast_spell(len(read_boss_shield()))"
+                }
+              },
+              {
+                "id": "p3",
+                "title": "Climb Tally's Stepstone Ridge",
+                "mode": "arena",
+                "taunt": "Sum every height AND find the exact position of the tallest stone to free Tally!",
+                "pipTip": "Start `total = 0` and `best_at = 0`. Loop `for pos, h in enumerate(heights):`, add `h` to `total`, update `best_at = pos` when `h > heights[best_at]`, then print both and cast `best_at`!",
+                "objective": "Start `total` at `0` and `best_at` at `0`. Loop `for pos, h in enumerate(heights):` adding `h` to `total` and setting `best_at = pos` when `h > heights[best_at]`. After the loop, `print(total)`, `print(best_at)`, and call `cast_spell(best_at)`.",
+                "hitReaction": "My sandstone rings tumbled! Tally is bounding free!",
+                "failTaunt": "Track both total and best_at with enumerate(heights), print both, and cast best_at!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "stepstone",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "heights": [
+                      4,
+                      9,
+                      6,
+                      3
+                    ]
+                  }
+                },
+                "starterCode": {
+                  "explorer": "heights = [4, 9, 6, 3]\ntotal = 0\nbest_at = 0\nfor pos, h in enumerate(heights):\n    total += h\n    if h > heights[best_at]:\n        best_at = pos\nprint(total)\nprint(best_at)\n# Call cast_spell(best_at)\n",
+                  "standard": "heights = [4, 9, 6, 3]\ntotal = 0\nbest_at = 0\n# Loop with enumerate(heights) to sum total and find best_at, then print both and cast best_at\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "total = 0\nbest_at = 0\nfor pos, h in enumerate(heights):\n    total += h\n    if h > heights[best_at]:\n        best_at = pos\nprint(total)\nprint(best_at)\ncast_spell(best_at)",
+                "testCode": "assert total == 22 and best_at == 1 and OUTPUT.strip().splitlines() == ['22', '1'] and ARENA['spellsOnPad'] == [1], 'Print total (22), best_at (1), and cast best_at!'",
+                "requiredConstructs": [
+                  "for",
+                  "call:enumerate",
+                  "aug_assign",
+                  "if",
+                  "compare",
+                  "subscript",
+                  "call:print",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Peak at End",
+                    "overrides": {
+                      "heights": [
+                        2,
+                        5,
+                        11
+                      ]
+                    },
+                    "envVars": {
+                      "heights": [
+                        2,
+                        5,
+                        11
+                      ]
+                    },
+                    "testCode": "assert total == 18 and best_at == 2 and OUTPUT.strip().splitlines() == ['18', '2'] and ARENA['spellsOnPad'] == [2], 'Find total and best_at dynamically!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Start total and best_at at zero, loop with enumerate() adding each height and updating best_at when a taller stone appears, then print both and cast best_at.",
+                  "tier2_pattern": "total = 0\nbest_at = 0\nfor pos, h in enumerate(heights):\n    total += <val>\n    if <val> > heights[best_at]:\n        best_at = <index>\nprint(total)\nprint(best_at)\ncast_spell(best_at)",
+                  "tier3_walkthrough": "Type:\ntotal = 0\nbest_at = 0\nfor pos, h in enumerate(heights):\n    total += h\n    if h > heights[best_at]:\n        best_at = pos\nprint(total)\nprint(best_at)\ncast_spell(best_at)"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-32-07-bonus",
@@ -2033,62 +2612,326 @@
         },
         {
           "id": "trial-32-02-06",
-          "trialType": "code",
-          "title": "Ignite Anvilwing's Sky-Forge (Boss)",
-          "storyPrompt": "This is the final lock before Anvilwing! Cold scrap bars are mixed in with hot metal bars on the forge floor. Keep only the hot bars and double their heat to fire up the sky-forge!",
-          "objective": "Using `bars`, build `forged` with a one-line list builder that doubles every bar that is at least `20`. If the `sum` of `forged` equals `130`, print `\"ANVILWING FREE!\"`.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Sky-Forge Mech",
+          "storyPrompt": "Sky-Forge Mech locked Anvilwing above the furnace! Use one-line list builders and direct `sum(... for ...)` spells to melt its anvil armor.",
+          "objective": "Defeat Sky-Forge Mech across 3 phases using one-line list builders, filtering, and summing directly.",
           "concepts": [
             "list_comprehensions"
           ],
           "shardReward": 176,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "bars = [10, 25, 40, 15]\nforged = [b * ??? for b in bars if b >= ???]\nif sum(forged) == 130:\n    print(\"ANVILWING FREE!\")\n",
-            "standard": "bars = [10, 25, 40, 15]\n",
-            "challenge": "bars = [10, 25, 40, 15]\n"
-          },
-          "referenceSolution": "bars = [10, 25, 40, 15]\nforged = [b * 2 for b in bars if b >= 20]\nif sum(forged) == 130:\n    print(\"ANVILWING FREE!\")\n",
-          "testCode": "assert forged == [50, 80], f\"Expected forged == [50, 80], got {forged!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'ANVILWING FREE!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip fires up the forge: 'One list builder can change and filter items at the same time. Put the doubling rule in front and the `if` filter at the end.'",
-            "tier2_pattern": "forged = [<item> * <factor> for <item> in <list> if <item> >= <limit>]\nif sum(forged) == <target>:\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nbars = [10, 25, 40, 15]\nforged = [b * 2 for b in bars if b >= 20]\nif sum(forged) == 130:\n    print(\"ANVILWING FREE!\")"
+            "tier1_nudge": "Build a new list in one line with [new_val for item in items], and add if at the end to filter.",
+            "tier2_pattern": "forged = [b * 2 for b in bars if b >= 20]",
+            "tier3_walkthrough": "In Phase 2, pass the for-clause straight inside sum(...) with no square brackets."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "list_comp",
-            "call:sum"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "bars": [
-                  30,
-                  35,
-                  5
-                ]
-              },
-              "expectOutput": "ANVILWING FREE!",
-              "expectVars": {
-                "forged": [
-                  60,
-                  70
-                ]
-              }
+          "bossBattle": {
+            "boss": {
+              "id": "boss-skyforge-mech",
+              "name": "Sky-Forge Mech",
+              "title": "Anvil Furnace Titan",
+              "spriteKey": "boss_skyforge_mech",
+              "element": "Fire",
+              "maxHp": 3,
+              "introLine": "My forge moves fast! Build your lists in one sharp line or get left in the smoke.",
+              "defeatLine": "My anvil armor melted! Anvilwing is soaring free!"
             },
-            {
-              "overrides": {
-                "bars": [
-                  5,
-                  10
-                ]
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "One-Line List Builder",
+                  "example": "loud = [t.upper() for t in words]",
+                  "tip": "Put the change first and the for loop inside [ ] to build a new list in one line."
+                },
+                {
+                  "skill": "Summing Directly in sum()",
+                  "example": "heat = sum(g * 2 for g in gears)",
+                  "tip": "Drop the square brackets inside sum(...) to add values directly."
+                },
+                {
+                  "skill": "Filter + Transform in One Line",
+                  "example": "forged = [b * 2 for b in bars if b >= 20]",
+                  "tip": "Add an if check at the end of [ ] to keep only the items that pass."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step 1 tile up"
               },
-              "expectOutput": "",
-              "expectVars": {
-                "forged": []
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Strike the forge switch"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the list of forge words"
+              },
+              {
+                "fn": "read_boss_shield()",
+                "insert": "read_boss_shield()",
+                "desc": "Read the list of gear numbers"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Sky-Forge Mech"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print()",
+                "desc": "Print a message"
               }
-            }
-          ]
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Shout the Forge Blueprint",
+                "mode": "maze_spell",
+                "taunt": "Reach my switch and turn every forge word uppercase in one line!",
+                "pipTip": "Step right twice, up once, call `interact()`, build `loud = [t.upper() for t in scan_rune()]`, and cast `loud[0]`!",
+                "objective": "Move right twice, move up once, and call `interact()`. Build `loud = [t.upper() for t in scan_rune()]` in one line, then call `cast_spell(loud[0])`.",
+                "hitReaction": "Clang! That shouted blueprint rattled my hammers!",
+                "failTaunt": "Use a one-line list builder [t.upper() for t in scan_rune()] and cast loud[0]!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "skyforge",
+                  "tiles": [
+                    "####D",
+                    "#.#SB",
+                    "#...#"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1,
+                      "id": "sw_forge"
+                    }
+                  ],
+                  "rune": [
+                    "spark",
+                    "steel",
+                    "flame"
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "move_right()\nmove_right()\nmove_up()\ninteract()\nloud = [t.upper() for t in scan_rune()]\n# Call cast_spell(loud[0])\n",
+                  "standard": "# Walk to the switch, interact(), build loud in one line, and cast loud[0]\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "move_right()\nmove_right()\nmove_up()\ninteract()\nloud = [t.upper() for t in scan_rune()]\ncast_spell(loud[0])",
+                "testCode": "assert 'sw_forge' in ARENA['switches'] and loud == ['SPARK', 'STEEL', 'FLAME'] and ARENA['spells'] == ['SPARK'], 'Build loud in one line and cast loud[0]!'",
+                "requiredConstructs": [
+                  "list_comp",
+                  "method_call:upper",
+                  "subscript",
+                  "call:scan_rune",
+                  "call:interact",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Iron Words",
+                    "arena": {
+                      "rune": [
+                        "anvil",
+                        "heat"
+                      ]
+                    },
+                    "testCode": "assert loud == ['ANVIL', 'HEAT'] and ARENA['spells'] == ['ANVIL'], 'Uppercase scan_rune() dynamically!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Move right twice and up once, call interact(), use a one-line list builder with .upper() on scan_rune(), then cast the first word.",
+                  "tier2_pattern": "move_right()\nmove_right()\nmove_up()\ninteract()\nloud = [t.<case>() for t in scan_rune()]\ncast_spell(loud[<pos>])",
+                  "tier3_walkthrough": "Type:\nmove_right()\nmove_right()\nmove_up()\ninteract()\nloud = [t.upper() for t in scan_rune()]\ncast_spell(loud[0])"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Double-Sum the Forge Heat",
+                "mode": "arena",
+                "taunt": "Sum double every number in my shield directly inside sum() with no square brackets!",
+                "pipTip": "Write `heat = sum(g * 2 for g in read_boss_shield())`, then `print(heat)` and `cast_spell(heat)`!",
+                "objective": "Store `sum(g * 2 for g in read_boss_shield())` in `heat` (no square brackets inside `sum()`), `print(heat)`, and call `cast_spell(heat)`.",
+                "hitReaction": "Sizzle! Direct-summed heat blistered my plates!",
+                "failTaunt": "Use sum(g * 2 for g in read_boss_shield()) with no square brackets, print heat, and cast it!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "skyforge",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "shield": [
+                    10,
+                    15,
+                    20
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "heat = sum(g * 2 for g in read_boss_shield())\nprint(heat)\n# Call cast_spell(heat)\n",
+                  "standard": "# Compute heat = sum(g * 2 for g in read_boss_shield()), print heat, and cast heat\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "heat = sum(g * 2 for g in read_boss_shield())\nprint(heat)\ncast_spell(heat)",
+                "testCode": "assert heat == 90 and OUTPUT.strip() == '90' and ARENA['spellsOnPad'] == [90], 'Sum doubled shield values (90), print, and cast heat!'",
+                "requiredConstructs": [
+                  "gen_exp",
+                  "call:sum",
+                  "math_op",
+                  "call:read_boss_shield",
+                  "call:print",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Small Furnace",
+                    "arena": {
+                      "shield": [
+                        5,
+                        7
+                      ]
+                    },
+                    "testCode": "assert heat == 24 and OUTPUT.strip() == '24' and ARENA['spellsOnPad'] == [24], 'Sum read_boss_shield() dynamically!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Pass a doubled for-clause directly into sum() without square brackets, then print and cast the result.",
+                  "tier2_pattern": "heat = sum(g * <factor> for g in read_boss_shield())\nprint(heat)\ncast_spell(heat)",
+                  "tier3_walkthrough": "Type:\nheat = sum(g * 2 for g in read_boss_shield())\nprint(heat)\ncast_spell(heat)"
+                }
+              },
+              {
+                "id": "p3",
+                "title": "Ignite Anvilwing's Sky-Forge",
+                "mode": "arena",
+                "taunt": "Double only bars worth at least 20 in one line! Hit 130 total to free Anvilwing!",
+                "pipTip": "Build `forged = [b * 2 for b in bars if b >= 20]`, then check `if sum(forged) == 130:`!",
+                "objective": "Build `forged = [b * 2 for b in bars if b >= 20]` in one line. If `sum(forged) == 130`, `print(\"ANVILWING FREE!\")` and call `cast_spell(sum(forged))`.",
+                "hitReaction": "My anvil armor melted! Anvilwing is soaring free!",
+                "failTaunt": "Use [b * 2 for b in bars if b >= 20], then check sum(forged) == 130!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "skyforge",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "bars": [
+                      10,
+                      25,
+                      15,
+                      40
+                    ]
+                  }
+                },
+                "starterCode": {
+                  "explorer": "bars = [10, 25, 15, 40]\nforged = [b * 2 for b in bars if b >= 20]\nif sum(forged) == 130:\n    print(\"ANVILWING FREE!\")\n    # Call cast_spell(sum(forged))\n    \n",
+                  "standard": "bars = [10, 25, 15, 40]\n# Build forged in one line keeping bars >= 20 doubled, then check sum(forged) == 130\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "forged = [b * 2 for b in bars if b >= 20]\nif sum(forged) == 130:\n    print(\"ANVILWING FREE!\")\n    cast_spell(sum(forged))",
+                "testCode": "assert forged == [50, 80] and OUTPUT.strip() == 'ANVILWING FREE!' and ARENA['spellsOnPad'] == [130], 'Build forged ([50, 80]), print ANVILWING FREE!, and cast sum(forged)!'",
+                "requiredConstructs": [
+                  "list_comp",
+                  "math_op",
+                  "compare",
+                  "call:sum",
+                  "if",
+                  "call:print",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Cool Bars",
+                    "overrides": {
+                      "bars": [
+                        5,
+                        20,
+                        10
+                      ]
+                    },
+                    "envVars": {
+                      "bars": [
+                        5,
+                        20,
+                        10
+                      ]
+                    },
+                    "testCode": "assert forged == [40] and OUTPUT.strip() == '' and ARENA['spellsOnPad'] == [], 'Only print and cast when sum(forged) == 130!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Use a one-line list builder that doubles only bars meeting the minimum, then check whether sum(forged) hits the target before printing and casting.",
+                  "tier2_pattern": "forged = [b * <factor> for b in bars if b >= <min_val>]\nif sum(forged) == 130:\n    print(\"<msg>\")\n    cast_spell(sum(forged))",
+                  "tier3_walkthrough": "Type:\nforged = [b * 2 for b in bars if b >= 20]\nif sum(forged) == 130:\n    print(\"ANVILWING FREE!\")\n    cast_spell(sum(forged))"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-32-02-bonus",
@@ -2932,47 +3775,339 @@
         },
         {
           "id": "trial-32-03-07",
-          "trialType": "code",
-          "title": "Light Lumina's Crystal Lenses (Boss)",
-          "storyPrompt": "Two crystal lenses must line up to free Lumina! Count the colors both lenses share, then count every unique color across the pair.",
-          "objective": "Using `left` and `right`, store their shared colors as a set in `both` and all unique colors across both lists as a set in `all_colors`. Print the count of `both`, then print the count of `all_colors`.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Prism Hydra",
+          "storyPrompt": "Prism Hydra split Lumina's light across the Prism Caverns! Use `set()` to drop repeats and `&`, `|`, `-` to combine crystal colors.",
+          "objective": "Defeat Prism Hydra across 3 phases using set(), &, |, and -.",
           "concepts": [
             "sets"
           ],
           "shardReward": 180,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "left = [\"cyan\", \"gold\", \"violet\", \"cyan\"]\nright = [\"gold\", \"rose\", \"violet\"]\nboth = set(left) ??? set(right)\nall_colors = set(left) ??? set(right)\nprint(len(both))\nprint(len(all_colors))\n",
-            "standard": "left = [\"cyan\", \"gold\", \"violet\", \"cyan\"]\nright = [\"gold\", \"rose\", \"violet\"]\n",
-            "challenge": "left = [\"cyan\", \"gold\", \"violet\", \"cyan\"]\nright = [\"gold\", \"rose\", \"violet\"]\n"
-          },
-          "referenceSolution": "left = [\"cyan\", \"gold\", \"violet\", \"cyan\"]\nright = [\"gold\", \"rose\", \"violet\"]\nboth = set(left) & set(right)\nall_colors = set(left) | set(right)\nprint(len(both))\nprint(len(all_colors))\n",
-          "testCode": "assert both == {'gold', 'violet'}, f'Got both={both!r}'\nassert all_colors == {'cyan', 'gold', 'violet', 'rose'}, f'Got all_colors={all_colors!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['2', '4'], f'Got {lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip raises both lenses to the light: 'One count is what the two lenses share. The other is everything they have together.'",
-            "tier2_pattern": "both = set(<left>) & set(<right>)\nall_colors = set(<left>) | set(<right>)\nprint(len(both))\nprint(len(all_colors))",
-            "tier3_walkthrough": "Write:\nboth = set(left) & set(right)\nall_colors = set(left) | set(right)\nprint(len(both))\nprint(len(all_colors))"
+            "tier1_nudge": "Wrap a list in set() to drop repeats, then use & for shared colors, | for all unique colors, and - for colors only in the first set.",
+            "tier2_pattern": "both = set(left) & set(right)\nall_colors = set(left) | set(right)",
+            "tier3_walkthrough": "Use len() to count how many unique colors are in each set."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "call:set",
-            "call:len",
-            "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "left": [
-                  "a",
-                  "b"
-                ],
-                "right": [
-                  "b"
-                ]
+          "bossBattle": {
+            "boss": {
+              "id": "boss-prism-hydra",
+              "name": "Prism Hydra",
+              "title": "Three-Headed Crystal Beast",
+              "spriteKey": "boss_prism_hydra",
+              "element": "Light",
+              "maxHp": 3,
+              "introLine": "My three prism heads bounce duplicate colors everywhere! Drop the repeats if you want Lumina back.",
+              "defeatLine": "All three prism heads shattered! Lumina is shining free!"
+            },
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "Dropping Repeats with set()",
+                  "example": "unique = set(gems)",
+                  "tip": "set() keeps each color only once and drops every duplicate."
+                },
+                {
+                  "skill": "Set Operators &, |, -",
+                  "example": "both = a & b\nall_c = a | b\nonly_a = a - b",
+                  "tip": "& finds items in both, | joins all unique items, and - keeps items only in the first set."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step 1 tile up"
               },
-              "expectOutput": "1\n2"
-            }
-          ]
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Tap the crystal lens"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read your list of gem colors"
+              },
+              {
+                "fn": "read_boss_shield()",
+                "insert": "read_boss_shield()",
+                "desc": "Read Prism Hydra's gem colors"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Prism Hydra"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print()",
+                "desc": "Print a count"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Drop the Duplicate Shards",
+                "mode": "maze_spell",
+                "taunt": "Reach my lens, drop all repeated colors with set(), and cast how many unique ones remain!",
+                "pipTip": "Step up, right, right, call `interact()`, store `unique = set(scan_rune())`, and cast `len(unique)`!",
+                "objective": "Move up once and right twice, then call `interact()`. Store `set(scan_rune())` in `unique`, then call `cast_spell(len(unique))`.",
+                "hitReaction": "Flash! Dropping my duplicates cracked my left head!",
+                "failTaunt": "Reach the lens, wrap scan_rune() in set(), and cast len(unique)!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "caverns",
+                  "tiles": [
+                    "####D",
+                    "#..SB",
+                    "#.#.#"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1,
+                      "id": "sw_lens"
+                    }
+                  ],
+                  "rune": [
+                    "red",
+                    "cyan",
+                    "red",
+                    "gold",
+                    "cyan"
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "move_up()\nmove_right()\nmove_right()\ninteract()\nunique = set(scan_rune())\n# Call cast_spell(len(unique))\n",
+                  "standard": "# Walk to the lens, interact(), store set(scan_rune()) in unique, and cast len(unique)\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "move_up()\nmove_right()\nmove_right()\ninteract()\nunique = set(scan_rune())\ncast_spell(len(unique))",
+                "testCode": "assert 'sw_lens' in ARENA['switches'] and unique == {'red', 'cyan', 'gold'} and ARENA['spells'] == [3], 'Drop repeats with set() and cast len(unique) (3)!'",
+                "requiredConstructs": [
+                  "set",
+                  "call:len",
+                  "call:scan_rune",
+                  "call:interact",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Two Colors",
+                    "arena": {
+                      "rune": [
+                        "blue",
+                        "blue",
+                        "gold"
+                      ]
+                    },
+                    "testCode": "assert len(unique) == 2 and ARENA['spells'] == [2], 'Use set(scan_rune()) dynamically!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Walk around the crystal to the lens, call interact(), drop repeats from scan_rune() using set(), and cast its length.",
+                  "tier2_pattern": "move_up()\nmove_right()\nmove_right()\ninteract()\nunique = set(scan_rune())\ncast_spell(len(<set_var>))",
+                  "tier3_walkthrough": "Type:\nmove_up()\nmove_right()\nmove_right()\ninteract()\nunique = set(scan_rune())\ncast_spell(len(unique))"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Find Your Exclusive Colors",
+                "mode": "arena",
+                "taunt": "Find which colors are ONLY in your set and not on my shield!",
+                "pipTip": "Store `mine = set(scan_rune())` and `boss_gems = set(read_boss_shield())`, compute `only_mine = mine - boss_gems`, and cast `len(only_mine)`!",
+                "objective": "Store `set(scan_rune())` in `mine` and `set(read_boss_shield())` in `boss_gems`. Store `mine - boss_gems` in `only_mine`, then call `cast_spell(len(only_mine))`.",
+                "hitReaction": "Whoa! Your exclusive colors blinded my middle head!",
+                "failTaunt": "Use mine - boss_gems to keep only colors in mine, then cast len(only_mine)!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "caverns",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "rune": [
+                    "red",
+                    "gold",
+                    "cyan",
+                    "lime"
+                  ],
+                  "shield": [
+                    "red",
+                    "cyan"
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "mine = set(scan_rune())\nboss_gems = set(read_boss_shield())\nonly_mine = mine - boss_gems\n# Call cast_spell(len(only_mine))\n",
+                  "standard": "# Convert scan_rune() and read_boss_shield() to sets, subtract with -, and cast len(only_mine)\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "mine = set(scan_rune())\nboss_gems = set(read_boss_shield())\nonly_mine = mine - boss_gems\ncast_spell(len(only_mine))",
+                "testCode": "assert only_mine == {'gold', 'lime'} and ARENA['spellsOnPad'] == [2], 'Find the 2 exclusive colors with - and cast len(only_mine)!'",
+                "requiredConstructs": [
+                  "set",
+                  "math_op",
+                  "call:len",
+                  "call:scan_rune",
+                  "call:read_boss_shield",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "One Exclusive",
+                    "arena": {
+                      "rune": [
+                        "cyan",
+                        "violet"
+                      ],
+                      "shield": [
+                        "cyan",
+                        "gold"
+                      ]
+                    },
+                    "testCode": "assert only_mine == {'violet'} and ARENA['spellsOnPad'] == [1], 'Use set difference - dynamically!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Turn both scan_rune() and read_boss_shield() into sets, subtract the second from the first using -, and cast the length of the difference.",
+                  "tier2_pattern": "mine = set(scan_rune())\nboss_gems = set(read_boss_shield())\nonly_mine = mine - <other>\ncast_spell(len(only_mine))",
+                  "tier3_walkthrough": "Type:\nmine = set(scan_rune())\nboss_gems = set(read_boss_shield())\nonly_mine = mine - boss_gems\ncast_spell(len(only_mine))"
+                }
+              },
+              {
+                "id": "p3",
+                "title": "Light Lumina's Crystal Lenses",
+                "mode": "arena",
+                "taunt": "Find the shared colors with & AND all combined colors with | to free Lumina!",
+                "pipTip": "Store `both = set(left) & set(right)` and `all_colors = set(left) | set(right)`, print both counts, and cast `len(all_colors)`!",
+                "objective": "Store `set(left) & set(right)` in `both` and `set(left) | set(right)` in `all_colors`. Call `print(len(both))`, `print(len(all_colors))`, and `cast_spell(len(all_colors))`.",
+                "hitReaction": "All three prism heads shattered! Lumina is shining free!",
+                "failTaunt": "Use & for both and | for all_colors, print both lengths, and cast len(all_colors)!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "caverns",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "left": [
+                      "red",
+                      "gold",
+                      "cyan"
+                    ],
+                    "right": [
+                      "gold",
+                      "cyan",
+                      "violet"
+                    ]
+                  }
+                },
+                "starterCode": {
+                  "explorer": "left = [\"red\", \"gold\", \"cyan\"]\nright = [\"gold\", \"cyan\", \"violet\"]\nboth = set(left) & set(right)\nall_colors = set(left) | set(right)\nprint(len(both))\nprint(len(all_colors))\n# Call cast_spell(len(all_colors))\n",
+                  "standard": "left = [\"red\", \"gold\", \"cyan\"]\nright = [\"gold\", \"cyan\", \"violet\"]\n# Compute both (&) and all_colors (|), print both lengths, and cast len(all_colors)\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "both = set(left) & set(right)\nall_colors = set(left) | set(right)\nprint(len(both))\nprint(len(all_colors))\ncast_spell(len(all_colors))",
+                "testCode": "assert len(both) == 2 and len(all_colors) == 4 and OUTPUT.strip().splitlines() == ['2', '4'] and ARENA['spellsOnPad'] == [4], 'Print len(both) (2), len(all_colors) (4), and cast 4!'",
+                "requiredConstructs": [
+                  "set",
+                  "call:len",
+                  "call:print",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Three Total",
+                    "overrides": {
+                      "left": [
+                        "red",
+                        "blue"
+                      ],
+                      "right": [
+                        "blue",
+                        "gold"
+                      ]
+                    },
+                    "envVars": {
+                      "left": [
+                        "red",
+                        "blue"
+                      ],
+                      "right": [
+                        "blue",
+                        "gold"
+                      ]
+                    },
+                    "testCode": "assert len(both) == 1 and len(all_colors) == 3 and OUTPUT.strip().splitlines() == ['1', '3'] and ARENA['spellsOnPad'] == [3], 'Compute & and | dynamically!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Turn left and right into sets, use & for shared colors and | for all unique colors, then print both lengths and cast the combined count.",
+                  "tier2_pattern": "both = set(left) & set(right)\nall_colors = set(left) | set(right)\nprint(len(<s1>))\nprint(len(<s2>))\ncast_spell(len(<s2>))",
+                  "tier3_walkthrough": "Type:\nboth = set(left) & set(right)\nall_colors = set(left) | set(right)\nprint(len(both))\nprint(len(all_colors))\ncast_spell(len(all_colors))"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-32-03-bonus",
@@ -3691,10 +4826,10 @@
         },
         {
           "id": "trial-32-03-06",
-          "trialType": "code",
-          "title": "Map Every Chamber in the Archives (Chronis Boss)",
-          "storyPrompt": "This is the final lock before Chronis! Each chamber in the Crystal Archives holds a stash of gems. Add up the gems across every chamber in the map to open the archive vault!",
-          "objective": "Build a one-line list builder that grabs each chamber's `\"gems\"` count from `chambers`, add it up with `sum`, and store the result in `total`. If `total` equals `100`, print `\"CHRONIS FREE!\"`.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Archive Automaton",
+          "storyPrompt": "Archive Automaton locked Chronis inside The Crystal Archives! Read nested dictionaries and sum every chamber's gems in one line.",
+          "objective": "Defeat Archive Automaton across 2 phases using nested dictionaries, .values(), and one-line list builders.",
           "concepts": [
             "dictionaries_nested",
             "list_comprehensions",
@@ -3702,56 +4837,254 @@
           ],
           "shardReward": 184,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "chambers = {\"north\": {\"gems\": 25}, \"east\": {\"gems\": 35}, \"vault\": {\"gems\": 40}}\ntotal = sum([c[\"???\"] for c in chambers.???()])\nif total == 100:\n    print(\"???\")\n",
-            "standard": "chambers = {\"north\": {\"gems\": 25}, \"east\": {\"gems\": 35}, \"vault\": {\"gems\": 40}}\n",
-            "challenge": "chambers = {\"north\": {\"gems\": 25}, \"east\": {\"gems\": 35}, \"vault\": {\"gems\": 40}}\n"
-          },
-          "referenceSolution": "chambers = {\"north\": {\"gems\": 25}, \"east\": {\"gems\": 35}, \"vault\": {\"gems\": 40}}\ntotal = sum([c[\"gems\"] for c in chambers.values()])\nif total == 100:\n    print(\"CHRONIS FREE!\")\n",
-          "testCode": "assert total == 100, f\"Expected total == 100, got {total!r}\"\nassert OUTPUT.strip() == 'CHRONIS FREE!', f\"Expected 'CHRONIS FREE!', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip lines up the crystal shelves: 'Each item in `.values()` is an inner chamber dictionary. Pull out each gem count inside a `[...]` list builder, add them with `sum()`, then check the total.'",
-            "tier2_pattern": "total = sum([<room>[\"<key>\"] for <room> in <dict>.values()])\nif total == <target>:\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\ntotal = sum([c[\"gems\"] for c in chambers.values()])\nif total == 100:\n    print(\"CHRONIS FREE!\")"
+            "tier1_nudge": "Use two sets of square brackets like rooms[\"north\"][\"gems\"] to read a nested dictionary, and .values() to visit every inner dictionary.",
+            "tier2_pattern": "total = sum([c[\"gems\"] for c in chambers.values()])",
+            "tier3_walkthrough": "Follow each phase goal and watch both dictionary key names."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "list_comp",
-            "dict",
-            "call:sum",
-            "method_call:values"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "chambers": {
-                  "north": {
-                    "gems": 60
-                  },
-                  "south": {
-                    "gems": 40
-                  }
-                }
-              },
-              "expectOutput": "CHRONIS FREE!",
-              "expectVars": {
-                "total": 100
-              }
+          "bossBattle": {
+            "boss": {
+              "id": "boss-archive-automaton",
+              "name": "Archive Automaton",
+              "title": "Crystal Cube Librarian",
+              "spriteKey": "boss_archive_automaton",
+              "element": "Crystal",
+              "maxHp": 2,
+              "introLine": "My archive shelves hold dictionaries inside dictionaries! Read every nested chamber to free Chronis.",
+              "defeatLine": "My data rings powered down! Chronis is soaring free!"
             },
-            {
-              "overrides": {
-                "chambers": {
-                  "north": {
-                    "gems": 15
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "Nested Dictionaries",
+                  "example": "rooms[\"north\"][\"gems\"]",
+                  "tip": "Use the outer key first and the inner key second to reach a value inside a nested dictionary."
+                },
+                {
+                  "skill": "One-Line Sum Over .values()",
+                  "example": "total = sum([c[\"gems\"] for c in chambers.values()])",
+                  "tip": "chambers.values() gives each inner room dictionary so you can grab its \"gems\" count."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step 1 tile up"
+              },
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Open the archive index"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the nested room dictionary"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Archive Automaton"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print()",
+                "desc": "Print a message"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Pick the Richer Archive Wing",
+                "mode": "maze_spell",
+                "taunt": "Compare my north and south wings in the nested dictionary and cast the bigger wing's name!",
+                "pipTip": "Step right, up, call `interact()`, store `rooms = scan_rune()`, compare `rooms[\"north\"][\"gems\"]` and `rooms[\"south\"][\"gems\"]`, and cast `\"north\"` or `\"south\"`!",
+                "objective": "Move right, move up, and call `interact()`. Store `scan_rune()` in `rooms`. If `rooms[\"north\"][\"gems\"] > rooms[\"south\"][\"gems\"]`, call `cast_spell(\"north\")`; otherwise, call `cast_spell(\"south\")`.",
+                "hitReaction": "Beep! You unlocked the richer wing on the first try!",
+                "failTaunt": "Compare rooms[\"north\"][\"gems\"] > rooms[\"south\"][\"gems\"] with if and else!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "archives",
+                  "tiles": [
+                    "####D",
+                    "#.S.B",
+                    "#...#"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 2,
+                      "y": 1,
+                      "id": "sw_index"
+                    }
+                  ],
+                  "rune": {
+                    "north": {
+                      "gems": 45
+                    },
+                    "south": {
+                      "gems": 20
+                    }
                   }
+                },
+                "starterCode": {
+                  "explorer": "move_right()\nmove_up()\ninteract()\nrooms = scan_rune()\nif rooms[\"north\"][\"gems\"] > rooms[\"south\"][\"gems\"]:\n    cast_spell(\"north\")\nelse:\n    # Cast \"south\" otherwise\n    \n",
+                  "standard": "# Move right, up, interact(), read rooms = scan_rune(), and cast the richer wing name\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "move_right()\nmove_up()\ninteract()\nrooms = scan_rune()\nif rooms[\"north\"][\"gems\"] > rooms[\"south\"][\"gems\"]:\n    cast_spell(\"north\")\nelse:\n    cast_spell(\"south\")",
+                "testCode": "assert 'sw_index' in ARENA['switches'] and ARENA['spells'] == ['north'], 'Compare north and south gems and cast \"north\"!'",
+                "requiredConstructs": [
+                  "subscript",
+                  "if",
+                  "else",
+                  "compare",
+                  "call:scan_rune",
+                  "call:interact",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "South Richer",
+                    "arena": {
+                      "rune": {
+                        "north": {
+                          "gems": 15
+                        },
+                        "south": {
+                          "gems": 60
+                        }
+                      }
+                    },
+                    "testCode": "assert ARENA['spells'] == ['south'], 'When south has more gems, cast \"south\"!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Move right and up to the index, call interact(), read the nested dictionary, and use if/else to compare both wings' gem counts.",
+                  "tier2_pattern": "move_right()\nmove_up()\ninteract()\nrooms = scan_rune()\nif rooms[\"north\"][\"gems\"] > rooms[\"south\"][\"gems\"]:\n    cast_spell(\"<w1>\")\nelse:\n    cast_spell(\"<w2>\")",
+                  "tier3_walkthrough": "Type:\nmove_right()\nmove_up()\ninteract()\nrooms = scan_rune()\nif rooms[\"north\"][\"gems\"] > rooms[\"south\"][\"gems\"]:\n    cast_spell(\"north\")\nelse:\n    cast_spell(\"south\")"
                 }
               },
-              "expectOutput": "",
-              "expectVars": {
-                "total": 15
+              {
+                "id": "p2",
+                "title": "Map Every Archive Chamber",
+                "mode": "arena",
+                "taunt": "Sum every chamber's gems in one line using .values()! Reach 100 to free Chronis!",
+                "pipTip": "Compute `total = sum([c[\"gems\"] for c in chambers.values()])`, then check `if total == 100:`!",
+                "objective": "Store `sum([c[\"gems\"] for c in chambers.values()])` in `total`. If `total == 100`, `print(\"CHRONIS FREE!\")` and call `cast_spell(total)`.",
+                "hitReaction": "My data rings powered down! Chronis is soaring free!",
+                "failTaunt": "Use sum([c[\"gems\"] for c in chambers.values()]), then check total == 100!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "archives",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "chambers": {
+                      "a": {
+                        "gems": 30
+                      },
+                      "b": {
+                        "gems": 45
+                      },
+                      "c": {
+                        "gems": 25
+                      }
+                    }
+                  }
+                },
+                "starterCode": {
+                  "explorer": "chambers = {\"a\": {\"gems\": 30}, \"b\": {\"gems\": 45}, \"c\": {\"gems\": 25}}\ntotal = sum([c[\"gems\"] for c in chambers.values()])\nif total == 100:\n    print(\"CHRONIS FREE!\")\n    # Call cast_spell(total)\n    \n",
+                  "standard": "chambers = {\"a\": {\"gems\": 30}, \"b\": {\"gems\": 45}, \"c\": {\"gems\": 25}}\n# Sum c[\"gems\"] over chambers.values() in one line, then check total == 100\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "total = sum([c[\"gems\"] for c in chambers.values()])\nif total == 100:\n    print(\"CHRONIS FREE!\")\n    cast_spell(total)",
+                "testCode": "assert total == 100 and OUTPUT.strip() == 'CHRONIS FREE!' and ARENA['spellsOnPad'] == [100], 'Sum chambers.values() (100), print CHRONIS FREE!, and cast total!'",
+                "requiredConstructs": [
+                  "list_comp",
+                  "method_call:values",
+                  "call:sum",
+                  "subscript",
+                  "if",
+                  "compare",
+                  "call:print",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Half Full",
+                    "overrides": {
+                      "chambers": {
+                        "a": {
+                          "gems": 20
+                        },
+                        "b": {
+                          "gems": 30
+                        }
+                      }
+                    },
+                    "envVars": {
+                      "chambers": {
+                        "a": {
+                          "gems": 20
+                        },
+                        "b": {
+                          "gems": 30
+                        }
+                      }
+                    },
+                    "testCode": "assert total == 50 and OUTPUT.strip() == '' and ARENA['spellsOnPad'] == [], 'Only print and cast when total == 100!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Use a one-line list builder inside sum() over chambers.values() to grab each room's gems, then check the total before printing and casting.",
+                  "tier2_pattern": "total = sum([c[\"<key>\"] for c in chambers.values()])\nif total == 100:\n    print(\"<msg>\")\n    cast_spell(total)",
+                  "tier3_walkthrough": "Type:\ntotal = sum([c[\"gems\"] for c in chambers.values()])\nif total == 100:\n    print(\"CHRONIS FREE!\")\n    cast_spell(total)"
+                }
               }
-            }
-          ]
+            ]
+          }
         },
         {
           "id": "trial-32-05-bonus",
@@ -4520,10 +5853,10 @@
         },
         {
           "id": "trial-32-05-07",
-          "trialType": "code",
-          "title": "Seal Scribe's Deepvault (Boss)",
-          "storyPrompt": "Lord Null smudged Scribe's north-wing record so the deepvault seal comes up five scrolls short! Fix the north wing's scroll count first, then read out every wing and total all the scrolls to break Null's seal.",
-          "objective": "Add `5` to the `\"scrolls\"` count inside `\"north\"` in `records`. Start `total` at `0`, loop over each `wing` and inner dictionary in `records` using its key-and-value pairs, print `wing` and its `\"scrolls\"` count, and add the count into `total`. After the loop, if `total` equals `40`, print `\"SCRIBE FREE!\"`.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Ink Wraith-Bot",
+          "storyPrompt": "Ink Wraith-Bot smudged Scribe's Deepvault Archive! Update inner dictionary keys and loop over key-and-value pairs with `.items()` to restore the scrolls.",
+          "objective": "Defeat Ink Wraith-Bot across 2 phases using nested dict updates and .items().",
           "concepts": [
             "dictionaries_nested",
             "dict_iteration",
@@ -4532,60 +5865,247 @@
           ],
           "shardReward": 188,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "records = {\"north\": {\"scrolls\": 15}, \"south\": {\"scrolls\": 20}}\nrecords[\"north\"][\"scrolls\"] += ???\ntotal = 0\nfor wing, info in records.???():\n    print(wing, info[\"scrolls\"])\n    total += info[\"???\"]\nif total == 40:\n    print(\"SCRIBE FREE!\")\n",
-            "standard": "records = {\"north\": {\"scrolls\": 15}, \"south\": {\"scrolls\": 20}}\n",
-            "challenge": "records = {\"north\": {\"scrolls\": 15}, \"south\": {\"scrolls\": 20}}\n"
-          },
-          "referenceSolution": "records = {\"north\": {\"scrolls\": 15}, \"south\": {\"scrolls\": 20}}\nrecords[\"north\"][\"scrolls\"] += 5\ntotal = 0\nfor wing, info in records.items():\n    print(wing, info[\"scrolls\"])\n    total += info[\"scrolls\"]\nif total == 40:\n    print(\"SCRIBE FREE!\")\n",
-          "testCode": "assert records['north']['scrolls'] == 20, f\"Expected north scrolls to become 20, got {records['north']['scrolls']!r}\"\nassert total == 40, f'Expected total == 40, got {total!r}'\n_lines = [l.strip() for l in OUTPUT.strip().splitlines() if l.strip()]\nassert _lines == ['north 20', 'south 20', 'SCRIBE FREE!'], f'Got {_lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip dips a quill in ink: 'Update the north wing's scroll count before the loop starts. Then walk `.items()` to print each wing with its count and add the counts into `total`.'",
-            "tier2_pattern": "records[\"north\"][\"scrolls\"] += <boost>\ntotal = 0\nfor <wing>, <info> in records.items():\n    print(<wing>, <info>[\"<key>\"])\n    total += <info>[\"<key>\"]\nif total == <target>:\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nrecords[\"north\"][\"scrolls\"] += 5\ntotal = 0\nfor wing, info in records.items():\n    print(wing, info[\"scrolls\"])\n    total += info[\"scrolls\"]\nif total == 40:\n    print(\"SCRIBE FREE!\")"
+            "tier1_nudge": "Update an inner dictionary with records[\"north\"][\"scrolls\"] += 5, and loop key-value pairs with .items().",
+            "tier2_pattern": "for wing, info in records.items():\n    ...",
+            "tier3_walkthrough": "Follow each phase goal and check both outer and inner key names."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "for",
-            "if",
-            "method_call:items",
-            "subscript",
-            "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "records": {
-                  "west": {
-                    "scrolls": 10
-                  },
-                  "north": {
-                    "scrolls": 25
-                  }
-                }
-              },
-              "expectOutput": "west 10\nnorth 30\nSCRIBE FREE!",
-              "expectVars": {
-                "total": 40
-              }
+          "bossBattle": {
+            "boss": {
+              "id": "boss-ink-wraith",
+              "name": "Ink Wraith-Bot",
+              "title": "Deepvault Quill Phantom",
+              "spriteKey": "boss_ink_wraith",
+              "element": "Ink",
+              "maxHp": 2,
+              "introLine": "I blotted out Scribe's ledger! Fix my nested entries and walk every pair with .items().",
+              "defeatLine": "My ink dried up! Scribe is flying free!"
             },
-            {
-              "overrides": {
-                "records": {
-                  "north": {
-                    "scrolls": 2
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "Updating Inner Dict Keys",
+                  "example": "vault[\"east\"][\"open\"] = True\nrecords[\"north\"][\"scrolls\"] += 5",
+                  "tip": "You can add a new inner key with = or update an existing inner number with +=."
+                },
+                {
+                  "skill": "Looping Pairs with .items()",
+                  "example": "for wing, info in records.items():\n    print(wing, info[\"scrolls\"])",
+                  "tip": ".items() gives you both the key (wing) and its inner dictionary (info) on each turn."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "move_down()",
+                "insert": "move_down()",
+                "desc": "Step 1 tile down"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Open the ink ledger"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the nested vault dictionary"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Ink Wraith-Bot"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print()",
+                "desc": "Print a line"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Mark the East Wing Open",
+                "mode": "maze_spell",
+                "taunt": "Walk to my ledger, add an \"open\" key set to True inside the east wing, and cast it!",
+                "pipTip": "Step right, down, call `interact()`, store `vault = scan_rune()`, set `vault[\"east\"][\"open\"] = True`, and cast `vault[\"east\"][\"open\"]`!",
+                "objective": "Move right, move down, and call `interact()`. Store `scan_rune()` in `vault`, set `vault[\"east\"][\"open\"] = True`, and call `cast_spell(vault[\"east\"][\"open\"])`.",
+                "hitReaction": "Splash! You rewrote my ledger right under my nose!",
+                "failTaunt": "Set vault[\"east\"][\"open\"] = True after reading scan_rune(), then cast it!",
+                "arena": {
+                  "width": 5,
+                  "height": 4,
+                  "theme": "deepvault",
+                  "tiles": [
+                    "####D",
+                    "#..#B",
+                    "#.S.#",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
                   },
-                  "south": {
-                    "scrolls": 5
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 2,
+                      "y": 2,
+                      "id": "sw_ledger"
+                    }
+                  ],
+                  "rune": {
+                    "east": {
+                      "scrolls": 10
+                    },
+                    "west": {
+                      "scrolls": 8
+                    }
                   }
+                },
+                "starterCode": {
+                  "explorer": "move_right()\nmove_down()\ninteract()\nvault = scan_rune()\nvault[\"east\"][\"open\"] = True\n# Call cast_spell(vault[\"east\"][\"open\"])\n",
+                  "standard": "# Move right, down, interact(), read vault = scan_rune(), set vault[\"east\"][\"open\"] = True, and cast it\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "move_right()\nmove_down()\ninteract()\nvault = scan_rune()\nvault[\"east\"][\"open\"] = True\ncast_spell(vault[\"east\"][\"open\"])",
+                "testCode": "assert 'sw_ledger' in ARENA['switches'] and vault['east'].get('open') is True and ARENA['spells'] == [True], 'Set vault[\"east\"][\"open\"] = True and cast it!'",
+                "requiredConstructs": [
+                  "subscript",
+                  "bool",
+                  "call:scan_rune",
+                  "call:interact",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Fresh Ledger",
+                    "arena": {
+                      "rune": {
+                        "east": {
+                          "scrolls": 2
+                        }
+                      }
+                    },
+                    "testCode": "assert vault['east'].get('open') is True and ARENA['spells'] == [True], 'Add the inner key to vault[\"east\"] dynamically!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Move right and down to the ledger, call interact(), store scan_rune() in vault, add the new inner key set to True, and cast that value.",
+                  "tier2_pattern": "move_right()\nmove_down()\ninteract()\nvault = scan_rune()\nvault[\"<wing>\"][\"<key>\"] = True\ncast_spell(vault[\"<wing>\"][\"<key>\"])",
+                  "tier3_walkthrough": "Type:\nmove_right()\nmove_down()\ninteract()\nvault = scan_rune()\nvault[\"east\"][\"open\"] = True\ncast_spell(vault[\"east\"][\"open\"])"
                 }
               },
-              "expectOutput": "north 7\nsouth 5",
-              "expectVars": {
-                "total": 12
+              {
+                "id": "p2",
+                "title": "Seal Scribe's Deepvault",
+                "mode": "arena",
+                "taunt": "Add 5 scrolls to north, print every wing with .items(), and hit 40 total to free Scribe!",
+                "pipTip": "Add `5` to `records[\"north\"][\"scrolls\"]`, start `total = 0`, loop `for wing, info in records.items():` printing `wing, info[\"scrolls\"]` and adding into `total`, then check `total == 40`!",
+                "objective": "Add `5` to `records[\"north\"][\"scrolls\"]` with `+=`. Start `total` at `0` and loop `for wing, info in records.items():`, calling `print(wing, info[\"scrolls\"])` and adding `info[\"scrolls\"]` to `total`. After the loop, if `total == 40`, `print(\"SCRIBE FREE!\")` and call `cast_spell(total)`.",
+                "hitReaction": "My ink dried up! Scribe is flying free!",
+                "failTaunt": "Update north scrolls by += 5, loop over records.items(), print each wing, and check total == 40!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "deepvault",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "records": {
+                      "north": {
+                        "scrolls": 15
+                      },
+                      "south": {
+                        "scrolls": 20
+                      }
+                    }
+                  }
+                },
+                "starterCode": {
+                  "explorer": "records = {\"north\": {\"scrolls\": 15}, \"south\": {\"scrolls\": 20}}\nrecords[\"north\"][\"scrolls\"] += 5\ntotal = 0\nfor wing, info in records.items():\n    print(wing, info[\"scrolls\"])\n    total += info[\"scrolls\"]\nif total == 40:\n    print(\"SCRIBE FREE!\")\n    # Call cast_spell(total)\n    \n",
+                  "standard": "records = {\"north\": {\"scrolls\": 15}, \"south\": {\"scrolls\": 20}}\n# Add 5 to north scrolls, loop records.items() printing and summing into total, then check total == 40\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "records[\"north\"][\"scrolls\"] += 5\ntotal = 0\nfor wing, info in records.items():\n    print(wing, info[\"scrolls\"])\n    total += info[\"scrolls\"]\nif total == 40:\n    print(\"SCRIBE FREE!\")\n    cast_spell(total)",
+                "testCode": "assert total == 40 and OUTPUT.strip().splitlines() == ['north 20', 'south 20', 'SCRIBE FREE!'] and ARENA['spellsOnPad'] == [40], 'Update north (+5), print each wing, print SCRIBE FREE!, and cast 40!'",
+                "requiredConstructs": [
+                  "aug_assign",
+                  "for",
+                  "method_call:items",
+                  "subscript",
+                  "if",
+                  "compare",
+                  "call:print",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Short Archive",
+                    "overrides": {
+                      "records": {
+                        "north": {
+                          "scrolls": 5
+                        },
+                        "south": {
+                          "scrolls": 10
+                        }
+                      }
+                    },
+                    "envVars": {
+                      "records": {
+                        "north": {
+                          "scrolls": 5
+                        },
+                        "south": {
+                          "scrolls": 10
+                        }
+                      }
+                    },
+                    "testCode": "assert total == 20 and OUTPUT.strip().splitlines() == ['north 10', 'south 10'] and ARENA['spellsOnPad'] == [], 'Only print SCRIBE FREE! and cast when total == 40!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Add five to the north scroll count, loop over records.items() printing each wing and adding into total, then check if total matches before printing and casting.",
+                  "tier2_pattern": "records[\"north\"][\"scrolls\"] += <add>\ntotal = 0\nfor wing, info in records.items():\n    print(wing, info[\"<key>\"])\n    total += info[\"<key>\"]\nif total == 40:\n    print(\"<msg>\")\n    cast_spell(total)",
+                  "tier3_walkthrough": "Type:\nrecords[\"north\"][\"scrolls\"] += 5\ntotal = 0\nfor wing, info in records.items():\n    print(wing, info[\"scrolls\"])\n    total += info[\"scrolls\"]\nif total == 40:\n    print(\"SCRIBE FREE!\")\n    cast_spell(total)"
+                }
               }
-            }
-          ]
+            ]
+          }
         },
         {
           "id": "trial-32-08-bonus",
@@ -5409,10 +6929,10 @@
         },
         {
           "id": "trial-32-06-07",
-          "trialType": "code",
-          "title": "Raise Aegis's Error-Proof Shield (Boss)",
-          "storyPrompt": "Lord Null slipped a bad word into Shieldwall Bastion's power list to crash the gate! Build a safe number-reading helper and add up every working charge to free Aegis.",
-          "objective": "Write a function `safe_parse` taking `text` that returns its whole-number value in a try/except block, or returns `0` on `ValueError`. Start `power` at `0`, add `safe_parse` for every item in `raw` into `power`, and if `power` equals `40`, print `\"AEGIS FREE!\"`.",
+          "trialType": "boss_battle",
+          "title": "Boss Battle: Glitch Siege-Ram",
+          "storyPrompt": "Glitch Siege-Ram is smashing Aegis's Shieldwall Bastion with broken data! Build `try` / `except` safety nets to catch missing keys, divide-by-zero, and bad text.",
+          "objective": "Defeat Glitch Siege-Ram across 3 phases using try/except for KeyError, ZeroDivisionError, and ValueError.",
           "concepts": [
             "error_handling",
             "functions_def",
@@ -5421,53 +6941,313 @@
           ],
           "shardReward": 192,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "raw = [\"10\", \"null\", \"30\"]\ndef safe_parse(text):\n    try:\n        return int(???)\n    except ???:\n        return 0\npower = 0\nfor s in raw:\n    power += safe_parse(s)\nif power == 40:\n    print(\"AEGIS FREE!\")\n",
-            "standard": "raw = [\"10\", \"null\", \"30\"]\n",
-            "challenge": "raw = [\"10\", \"null\", \"30\"]\n"
-          },
-          "referenceSolution": "raw = [\"10\", \"null\", \"30\"]\ndef safe_parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\npower = 0\nfor s in raw:\n    power += safe_parse(s)\nif power == 40:\n    print(\"AEGIS FREE!\")\n",
-          "testCode": "assert safe_parse('7') == 7 and safe_parse('bad') == 0\nassert power == 40\nassert OUTPUT.strip() == 'AEGIS FREE!', f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip raises the shield: 'Inside the function, return the whole number when it works and the backup value when it fails. Then loop over `raw` to add up the results and check the total.'",
-            "tier2_pattern": "def safe_parse(<text>):\n    try:\n        return int(<text>)\n    except ValueError:\n        return <fallback>\n\npower = 0\nfor <s> in <list>:\n    power += safe_parse(<s>)\nif power == <target>:\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write `safe_parse(text)`, sum `safe_parse(s)` over `raw` into `power`, and if `power == 40: print(\"AEGIS FREE!\")`."
+            "tier1_nudge": "Wrap risky code in try: and catch crashes cleanly in except KeyError:, except ZeroDivisionError:, or except ValueError:.",
+            "tier2_pattern": "try:\n    ...\nexcept ValueError:\n    return 0",
+            "tier3_walkthrough": "Match the exact error name in each phase so your safety net catches it cleanly."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "def",
-            "try",
-            "except",
-            "return",
-            "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "raw": [
-                  "25",
-                  "oops",
-                  "15"
-                ]
-              },
-              "expectOutput": "AEGIS FREE!",
-              "expectVars": {
-                "power": 40
-              }
+          "bossBattle": {
+            "boss": {
+              "id": "boss-glitch-ram",
+              "name": "Glitch Siege-Ram",
+              "title": "Prism Battering Juggernaut",
+              "spriteKey": "boss_glitch_ram",
+              "element": "Prism",
+              "maxHp": 3,
+              "introLine": "My glitch waves throw missing keys, zero divisors, and junk text! Build a try/except safety net or crash!",
+              "defeatLine": "My ram bounced off your error-proof shield! Aegis is free!"
             },
-            {
-              "overrides": {
-                "raw": [
-                  "10",
-                  "null"
-                ]
+            "skillRecap": {
+              "title": "Skills for This Boss Battle",
+              "items": [
+                {
+                  "skill": "Catching Missing Keys (KeyError)",
+                  "example": "try:\n    cast_spell(shield[\"core\"])\nexcept KeyError:\n    cast_spell(\"MISSING\")",
+                  "tip": "try/except acts like a safety net that catches crashes instead of stopping your program."
+                },
+                {
+                  "skill": "Catching ZeroDivisionError",
+                  "example": "try:\n    cast_spell(pair[0] // pair[1])\nexcept ZeroDivisionError:\n    cast_spell(0)",
+                  "tip": "Catch ZeroDivisionError so dividing by 0 safely falls back to 0."
+                },
+                {
+                  "skill": "Safe Helpers with ValueError",
+                  "example": "def safe_parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0",
+                  "tip": "Put try/except inside def to turn messy strings into safe numbers."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
               },
-              "expectOutput": "",
-              "expectVars": {
-                "power": 10
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Tap the shield terminal"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the shield dictionary"
+              },
+              {
+                "fn": "read_boss_shield()",
+                "insert": "read_boss_shield()",
+                "desc": "Read the [total, parts] pair"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Glitch Siege-Ram"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print()",
+                "desc": "Print a message"
               }
-            }
-          ]
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Catch the Missing Core Key",
+                "mode": "maze_spell",
+                "taunt": "Sometimes my shield dictionary has no \"core\" key! Catch KeyError without crashing!",
+                "pipTip": "Step right twice, call `interact()`, read `shield = scan_rune()`, and wrap `cast_spell(shield[\"core\"])` in `try:` / `except KeyError:` casting `\"MISSING\"`!",
+                "objective": "Move right twice and call `interact()`. Store `scan_rune()` in `shield`. Inside `try:`, call `cast_spell(shield[\"core\"])`; in `except KeyError:`, call `cast_spell(\"MISSING\")`.",
+                "hitReaction": "Clang! Your safety net caught my missing-key trap!",
+                "failTaunt": "Use try: cast_spell(shield[\"core\"]) and except KeyError: cast_spell(\"MISSING\")!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "shieldwall",
+                  "tiles": [
+                    "####D",
+                    "#..SB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1,
+                      "id": "sw_term"
+                    }
+                  ],
+                  "rune": {
+                    "core": "PRISM"
+                  }
+                },
+                "starterCode": {
+                  "explorer": "move_right()\nmove_right()\ninteract()\nshield = scan_rune()\ntry:\n    cast_spell(shield[\"core\"])\nexcept KeyError:\n    # Cast \"MISSING\" when the key is gone\n    \n",
+                  "standard": "# Move right twice, interact(), read shield = scan_rune(), and use try/except KeyError\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "move_right()\nmove_right()\ninteract()\nshield = scan_rune()\ntry:\n    cast_spell(shield[\"core\"])\nexcept KeyError:\n    cast_spell(\"MISSING\")",
+                "testCode": "assert 'sw_term' in ARENA['switches'] and ARENA['spells'] == ['PRISM'], 'When \"core\" exists, cast shield[\"core\"]!'",
+                "requiredConstructs": [
+                  "try",
+                  "except",
+                  "subscript",
+                  "call:scan_rune",
+                  "call:interact",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Missing Core",
+                    "arena": {
+                      "rune": {
+                        "rim": "CRACKED"
+                      }
+                    },
+                    "testCode": "assert ARENA['spells'] == ['MISSING'], 'Catch KeyError and cast \"MISSING\" when \"core\" is absent!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Move right twice, call interact(), store scan_rune() in shield, then wrap the key lookup in try and catch KeyError to cast the backup word.",
+                  "tier2_pattern": "move_right()\nmove_right()\ninteract()\nshield = scan_rune()\ntry:\n    cast_spell(shield[\"<key>\"])\nexcept KeyError:\n    cast_spell(\"<fallback>\")",
+                  "tier3_walkthrough": "Type:\nmove_right()\nmove_right()\ninteract()\nshield = scan_rune()\ntry:\n    cast_spell(shield[\"core\"])\nexcept KeyError:\n    cast_spell(\"MISSING\")"
+                }
+              },
+              {
+                "id": "p2",
+                "title": "Block the Divide-by-Zero Glitch",
+                "mode": "arena",
+                "taunt": "Divide pair[0] // pair[1] cleanly, and catch ZeroDivisionError when pair[1] is 0!",
+                "pipTip": "Read `pair = read_boss_shield()`, wrap `cast_spell(pair[0] // pair[1])` in `try:`, and in `except ZeroDivisionError:` call `cast_spell(0)`!",
+                "objective": "Store `read_boss_shield()` in `pair`. Inside `try:`, call `cast_spell(pair[0] // pair[1])`; in `except ZeroDivisionError:`, call `cast_spell(0)`.",
+                "hitReaction": "Boom! Even dividing by zero could not break your wall!",
+                "failTaunt": "Wrap pair[0] // pair[1] in try: and catch ZeroDivisionError to cast 0!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "shieldwall",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "shield": [
+                    60,
+                    4
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "pair = read_boss_shield()\ntry:\n    cast_spell(pair[0] // pair[1])\nexcept ZeroDivisionError:\n    # Cast 0 safely on divide-by-zero\n    \n",
+                  "standard": "pair = read_boss_shield()\n# Use try/except ZeroDivisionError to cast pair[0] // pair[1] or 0\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "pair = read_boss_shield()\ntry:\n    cast_spell(pair[0] // pair[1])\nexcept ZeroDivisionError:\n    cast_spell(0)",
+                "testCode": "assert ARENA['spellsOnPad'] == [15], 'For [60, 4], cast 15!'",
+                "requiredConstructs": [
+                  "try",
+                  "except",
+                  "math_op",
+                  "subscript",
+                  "call:read_boss_shield",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Zero Divisor",
+                    "arena": {
+                      "shield": [
+                        60,
+                        0
+                      ]
+                    },
+                    "testCode": "assert ARENA['spellsOnPad'] == [0], 'Catch ZeroDivisionError and cast 0 when pair[1] is 0!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Read pair from read_boss_shield(), wrap the whole-number division in try, and catch ZeroDivisionError to cast zero.",
+                  "tier2_pattern": "pair = read_boss_shield()\ntry:\n    cast_spell(pair[0] // pair[1])\nexcept ZeroDivisionError:\n    cast_spell(<fallback>)",
+                  "tier3_walkthrough": "Type:\npair = read_boss_shield()\ntry:\n    cast_spell(pair[0] // pair[1])\nexcept ZeroDivisionError:\n    cast_spell(0)"
+                }
+              },
+              {
+                "id": "p3",
+                "title": "Raise Aegis's Error-Proof Shield",
+                "mode": "arena",
+                "taunt": "Turn messy text into safe whole numbers with safe_parse(text) and hit 40 power to free Aegis!",
+                "pipTip": "Define `safe_parse(text)` with `try: return int(text)` / `except ValueError: return 0`, sum `safe_parse(s)` across `raw` into `power`, then check `power == 40`!",
+                "objective": "Define `safe_parse(text)` returning `int(text)` inside `try:` and `0` on `except ValueError:`. Start `power` at `0`, loop through `raw` adding `safe_parse(s)` to `power`. After the loop, if `power == 40`, `print(\"AEGIS FREE!\")` and call `cast_spell(power)`.",
+                "hitReaction": "My ram bounced off your error-proof shield! Aegis is free!",
+                "failTaunt": "Use try/except ValueError inside safe_parse(text), sum across raw into power, and check power == 40!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "shieldwall",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "raw": [
+                      "15",
+                      "glitch",
+                      "25",
+                      "??"
+                    ]
+                  }
+                },
+                "starterCode": {
+                  "explorer": "raw = [\"15\", \"glitch\", \"25\", \"??\"]\n\ndef safe_parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n\npower = 0\nfor s in raw:\n    power += safe_parse(s)\nif power == 40:\n    print(\"AEGIS FREE!\")\n    # Call cast_spell(power)\n    \n",
+                  "standard": "raw = [\"15\", \"glitch\", \"25\", \"??\"]\n# Define safe_parse(text) with try/except ValueError, sum into power, and check power == 40\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "def safe_parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n\npower = 0\nfor s in raw:\n    power += safe_parse(s)\nif power == 40:\n    print(\"AEGIS FREE!\")\n    cast_spell(power)",
+                "testCode": "assert safe_parse('bad') == 0 and safe_parse('12') == 12, 'safe_parse() must return int(text) or 0 on ValueError!'\nassert power == 40 and OUTPUT.strip() == 'AEGIS FREE!' and ARENA['spellsOnPad'] == [40], 'Sum valid numbers (40), print AEGIS FREE!, and cast power!'",
+                "requiredConstructs": [
+                  "def",
+                  "return",
+                  "try",
+                  "except",
+                  "int_call",
+                  "for",
+                  "aug_assign",
+                  "if",
+                  "compare",
+                  "call:safe_parse",
+                  "call:print",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Low Power",
+                    "overrides": {
+                      "raw": [
+                        "10",
+                        "oops",
+                        "5"
+                      ]
+                    },
+                    "envVars": {
+                      "raw": [
+                        "10",
+                        "oops",
+                        "5"
+                      ]
+                    },
+                    "testCode": "assert power == 15 and OUTPUT.strip() == '' and ARENA['spellsOnPad'] == [], 'Only print and cast when power == 40!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Write safe_parse using try/except ValueError around int(), loop over raw adding each safe number into power, then check the total before printing and casting.",
+                  "tier2_pattern": "def safe_parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return <fallback>\n\npower = 0\nfor s in raw:\n    power += safe_parse(s)\nif power == 40:\n    print(\"<msg>\")\n    cast_spell(power)",
+                  "tier3_walkthrough": "Type:\ndef safe_parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n\npower = 0\nfor s in raw:\n    power += safe_parse(s)\nif power == 40:\n    print(\"AEGIS FREE!\")\n    cast_spell(power)"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-32-06-bonus",
@@ -6252,10 +8032,10 @@
         },
         {
           "id": "trial-32-04-06",
-          "trialType": "code",
-          "title": "Collapse Null's Polygon Core (Era 3 Boss)",
-          "storyPrompt": "This is the final lock of the 32-Bit Era! Lord Null hid the last power across floating 3D towers and mixed a glitch trap into one of them. Each working tower's full charge is its bits plus its height off the ground. Add up the full charge of every working tower to reach 32 and collapse the core!",
-          "objective": "Start `bits` at `0` and loop over the inner tower dictionaries of `towers`. Split each tower's `\"pos\"` tuple into `x`, `y`, and `z`, and use a try/except block catching `ValueError` to add the whole-number value of `\"bits\"` plus `z` into `bits`, skipping bad text. After the loop, if `bits` equals `32`, print `\"64-BIT UNLOCKED!\"`.",
+          "trialType": "boss_battle",
+          "title": "Era 3 Boss: Lord Null (32-Bit Polygon Form)",
+          "storyPrompt": "Lord Null guards Vortex inside his Polygon Citadel! Bring together `while` sensors, 3D distance math, nested dictionaries, 3D tuples, and `try`/`except` to unlock the 64-Bit Era!",
+          "objective": "Defeat Lord Null (32-Bit Polygon Form) across 3 phases using while sensors, 3D math, nested dicts, tuples, and try/except.",
           "concepts": [
             "error_handling",
             "dictionaries_nested",
@@ -6268,83 +8048,399 @@
           ],
           "shardReward": 196,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "towers = {\n    \"north\": {\"pos\": (0, 2, 4), \"bits\": \"8\"},\n    \"west\": {\"pos\": (3, 1, 9), \"bits\": \"glitch\"},\n    \"peak\": {\"pos\": (4, 4, 5), \"bits\": \"15\"}\n}\nbits = 0\nfor tower in towers.values():\n    x, y, z = tower[\"???\"]\n    try:\n        bits += int(tower[\"bits\"]) + ???\n    except ValueError:\n        pass\nif bits == 32:\n    print(\"64-BIT UNLOCKED!\")\n",
-            "standard": "towers = {\n    \"north\": {\"pos\": (0, 2, 4), \"bits\": \"8\"},\n    \"west\": {\"pos\": (3, 1, 9), \"bits\": \"glitch\"},\n    \"peak\": {\"pos\": (4, 4, 5), \"bits\": \"15\"}\n}\n",
-            "challenge": "towers = {\n    \"north\": {\"pos\": (0, 2, 4), \"bits\": \"8\"},\n    \"west\": {\"pos\": (3, 1, 9), \"bits\": \"glitch\"},\n    \"peak\": {\"pos\": (4, 4, 5), \"bits\": \"15\"}\n}\n"
-          },
-          "referenceSolution": "towers = {\n    \"north\": {\"pos\": (0, 2, 4), \"bits\": \"8\"},\n    \"west\": {\"pos\": (3, 1, 9), \"bits\": \"glitch\"},\n    \"peak\": {\"pos\": (4, 4, 5), \"bits\": \"15\"}\n}\nbits = 0\nfor tower in towers.values():\n    x, y, z = tower[\"pos\"]\n    try:\n        bits += int(tower[\"bits\"]) + z\n    except ValueError:\n        pass\nif bits == 32:\n    print(\"64-BIT UNLOCKED!\")\n",
-          "testCode": "assert bits == 32, f\"Expected bits == 32, got {bits!r}\"\nassert OUTPUT.strip() == '64-BIT UNLOCKED!', f\"Expected '64-BIT UNLOCKED!', got {OUTPUT.strip()!r}\"\n",
           "hints": {
-            "tier1_nudge": "Pip circles the floating core: 'Split each tower's 3D spot to get its height, and use a safety net inside the loop so a bad bit text skips that tower instead of crashing!'",
-            "tier2_pattern": "bits = 0\nfor <tower> in towers.values():\n    x, y, z = <tower>[\"pos\"]\n    try:\n        bits += int(<tower>[\"bits\"]) + z\n    except ValueError:\n        pass\nif bits == <target>:\n    print(\"<message>\")",
-            "tier3_walkthrough": "Write:\nbits = 0\nfor tower in towers.values():\n    x, y, z = tower[\"pos\"]\n    try:\n        bits += int(tower[\"bits\"]) + z\n    except ValueError:\n        pass\nif bits == 32:\n    print(\"64-BIT UNLOCKED!\")"
+            "tier1_nudge": "Navigate with while not at_goal() in Phase 1, square x, y, z with ** in Phase 2, and unpack tuples inside try/except in Phase 3.",
+            "tier2_pattern": "dist_sq = x ** 2 + y ** 2 + z ** 2",
+            "tier3_walkthrough": "Take each phase step by step and remember pass skips a bad tower inside except ValueError:."
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "for",
-            "try",
-            "except",
-            "if",
-            "tuple",
-            "subscript",
-            "int_call",
-            "call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "towers": {
-                  "alpha": {
-                    "pos": [
-                      1,
-                      1,
-                      2
-                    ],
-                    "bits": "10"
-                  },
-                  "beta": {
-                    "pos": [
-                      2,
-                      0,
-                      5
-                    ],
-                    "bits": "15"
-                  },
-                  "null": {
-                    "pos": [
-                      0,
-                      0,
-                      99
-                    ],
-                    "bits": "bad"
-                  }
-                }
-              },
-              "expectOutput": "64-BIT UNLOCKED!",
-              "expectVars": {
-                "bits": 32
-              }
+          "bossBattle": {
+            "boss": {
+              "id": "boss-lord-null-32bit",
+              "name": "Lord Null (32-Bit Polygon Form)",
+              "title": "Architect of the Polygon Void",
+              "spriteKey": "lord_null_32bit",
+              "element": "Gravity",
+              "maxHp": 3,
+              "introLine": "Welcome to my Polygon Citadel! My shifting corridor, 3D distance shield, and glitched towers will stop you cold.",
+              "defeatLine": "No! My 32-Bit Polygon Core collapsed! Fine, I am retreating to the 64-Bit Era!"
             },
-            {
-              "overrides": {
-                "towers": {
-                  "alpha": {
-                    "pos": [
-                      1,
-                      1,
-                      3
-                    ],
-                    "bits": "10"
+            "skillRecap": {
+              "title": "Era 3 Finale Skills",
+              "items": [
+                {
+                  "skill": "while + Arena Sensors",
+                  "example": "while not at_goal():\n    if can_move(\"right\") and not is_hazard(\"right\"):\n        move_right()\n    else:\n        move_down()",
+                  "tip": "Dodge walls and lasers automatically until at_goal() is True."
+                },
+                {
+                  "skill": "3D Distance Squared (**)",
+                  "example": "x, y, z = scan_rune()\ndist_sq = x ** 2 + y ** 2 + z ** 2",
+                  "tip": "** raises a number to a power (like 3 ** 2 = 9)."
+                },
+                {
+                  "skill": "Nested Dicts + try / except pass",
+                  "example": "for tower in towers.values():\n    x, y, z = tower[\"pos\"]\n    try:\n        bits += int(tower[\"bits\"]) + z\n    except ValueError:\n        pass",
+                  "tip": "pass safely skips any glitched tower string while good towers add up."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "at_goal()",
+                "insert": "at_goal()",
+                "desc": "True when standing on the polygon switch"
+              },
+              {
+                "fn": "can_move(\"right\")",
+                "insert": "can_move(\"right\")",
+                "desc": "True if the right tile is open"
+              },
+              {
+                "fn": "is_hazard(\"right\")",
+                "insert": "is_hazard(\"right\")",
+                "desc": "True if a laser is to the right"
+              },
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step 1 tile right"
+              },
+              {
+                "fn": "move_down()",
+                "insert": "move_down()",
+                "desc": "Step 1 tile down"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Activate the polygon switch"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the 3D (x, y, z) target"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell()",
+                "desc": "Launch a spell at Lord Null"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print()",
+                "desc": "Print a message"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Cross the Polygon Corridor",
+                "mode": "maze",
+                "taunt": "My polygon walls and lasers shift every round! Thread the maze with while not at_goal()!",
+                "pipTip": "Loop `while not at_goal():`: if `can_move(\"right\") and not is_hazard(\"right\")` call `move_right()`, else `move_down()`. Then call `interact()`!",
+                "objective": "Loop `while not at_goal():`. Inside, if `can_move(\"right\") and not is_hazard(\"right\")`, call `move_right()`; otherwise, call `move_down()`. After the loop, call `interact()`.",
+                "hitReaction": "No way! You threaded my shifting polygon corridor!",
+                "failTaunt": "Use while not at_goal(): with can_move(\"right\") and not is_hazard(\"right\"), then interact()!",
+                "arena": {
+                  "width": 7,
+                  "height": 5,
+                  "theme": "polycitadel",
+                  "tiles": [
+                    "######D",
+                    "#..H##B",
+                    "##...##",
+                    "####.S#",
+                    "#######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 6,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 6,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 5,
+                      "y": 3,
+                      "id": "sw_poly"
+                    }
+                  ],
+                  "hazards": [
+                    {
+                      "x": 3,
+                      "y": 1,
+                      "kind": "laser"
+                    }
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "while not at_goal():\n    if can_move(\"right\") and not is_hazard(\"right\"):\n        move_right()\n    else:\n        # Move down when right is blocked or a laser\n        \ninteract()\n",
+                  "standard": "# Loop while not at_goal(): move_right() if clear and safe, else move_down(). Then interact().\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "while not at_goal():\n    if can_move(\"right\") and not is_hazard(\"right\"):\n        move_right()\n    else:\n        move_down()\ninteract()",
+                "testCode": "assert 'sw_poly' in ARENA['switches'] and ARENA['bumps'] == 0 and ARENA['hazardsHit'] == 0, 'Reach the polygon switch without bumps or lasers!'",
+                "requiredConstructs": [
+                  "while",
+                  "if",
+                  "else",
+                  "bool_op",
+                  "call:at_goal",
+                  "call:can_move",
+                  "call:is_hazard",
+                  "call:move_right",
+                  "call:move_down",
+                  "call:interact"
+                ],
+                "variants": [
+                  {
+                    "label": "Shifted Lasers",
+                    "arena": {
+                      "tiles": [
+                        "######D",
+                        "#.H###B",
+                        "#...H##",
+                        "###..S#",
+                        "#######"
+                      ],
+                      "hazards": [
+                        {
+                          "x": 2,
+                          "y": 1,
+                          "kind": "laser"
+                        },
+                        {
+                          "x": 4,
+                          "y": 2,
+                          "kind": "laser"
+                        }
+                      ]
+                    },
+                    "testCode": "assert 'sw_poly' in ARENA['switches'] and ARENA['bumps'] == 0 and ARENA['hazardsHit'] == 0, 'Use sensors inside while not at_goal() so shifted lasers work!'"
                   }
+                ],
+                "hints": {
+                  "tier1_nudge": "Keep looping until at_goal() is True, checking both can_move and not is_hazard to decide between moving right or down, then call interact() after.",
+                  "tier2_pattern": "while not at_goal():\n    if can_move(\"right\") and not is_hazard(\"right\"):\n        <move1>\n    else:\n        <move2>\ninteract()",
+                  "tier3_walkthrough": "Type:\nwhile not at_goal():\n    if can_move(\"right\") and not is_hazard(\"right\"):\n        move_right()\n    else:\n        move_down()\ninteract()"
                 }
               },
-              "expectOutput": "",
-              "expectVars": {
-                "bits": 13
+              {
+                "id": "p2",
+                "title": "3D Distance Strike",
+                "mode": "arena",
+                "taunt": "Unpack my 3D target and blast me with x**2 + y**2 + z**2!",
+                "pipTip": "Split `x, y, z = scan_rune()`, compute `dist_sq = x ** 2 + y ** 2 + z ** 2`, print it, and cast it!",
+                "objective": "Split `scan_rune()` into `x, y, z`. Store `x ** 2 + y ** 2 + z ** 2` in `dist_sq`, `print(dist_sq)`, and call `cast_spell(dist_sq)`.",
+                "hitReaction": "Argh! Direct 3D hit! Only my Polygon Core is left!",
+                "failTaunt": "Unpack x, y, z = scan_rune(), compute x ** 2 + y ** 2 + z ** 2 into dist_sq, print, and cast!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "polycitadel",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "rune": [
+                    2,
+                    3,
+                    6
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "x, y, z = scan_rune()\ndist_sq = x ** 2 + y ** 2 + z ** 2\nprint(dist_sq)\n# Call cast_spell(dist_sq)\n",
+                  "standard": "# Split x, y, z = scan_rune(), compute dist_sq = x ** 2 + y ** 2 + z ** 2, print, and cast\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "x, y, z = scan_rune()\ndist_sq = x ** 2 + y ** 2 + z ** 2\nprint(dist_sq)\ncast_spell(dist_sq)",
+                "testCode": "assert dist_sq == 49 and OUTPUT.strip() == '49' and ARENA['spellsOnPad'] == [49], 'Compute 2**2 + 3**2 + 6**2 (49), print, and cast dist_sq!'",
+                "requiredConstructs": [
+                  "math_op",
+                  "call:scan_rune",
+                  "call:print",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Closer Vector",
+                    "arena": {
+                      "rune": [
+                        1,
+                        2,
+                        2
+                      ]
+                    },
+                    "testCode": "assert dist_sq == 9 and OUTPUT.strip() == '9' and ARENA['spellsOnPad'] == [9], 'Compute dist_sq dynamically from scan_rune()!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Split scan_rune() into x, y, and z, square each one with ** and add them into dist_sq, then print and cast it.",
+                  "tier2_pattern": "x, y, z = scan_rune()\ndist_sq = x ** <p> + y ** <p> + z ** <p>\nprint(dist_sq)\ncast_spell(dist_sq)",
+                  "tier3_walkthrough": "Type:\nx, y, z = scan_rune()\ndist_sq = x ** 2 + y ** 2 + z ** 2\nprint(dist_sq)\ncast_spell(dist_sq)"
+                }
+              },
+              {
+                "id": "p3",
+                "title": "Collapse Null's Polygon Core",
+                "mode": "arena",
+                "taunt": "My towers hide glitched strings! Safely sum int(bits) + z across towers.values() to reach 32!",
+                "pipTip": "Start `bits = 0`, loop `for tower in towers.values():`, split `x, y, z = tower[\"pos\"]`, wrap `bits += int(tower[\"bits\"]) + z` in `try:` / `except ValueError: pass`, then check `bits == 32`!",
+                "objective": "Start `bits` at `0`. Loop `for tower in towers.values():`, split `tower[\"pos\"]` into `x, y, z`, and inside `try:` add `int(tower[\"bits\"]) + z` to `bits` (using `except ValueError: pass`). After the loop, if `bits == 32`, `print(\"64-BIT UNLOCKED!\")` and call `cast_spell(bits)`.",
+                "hitReaction": "No! My 32-Bit Polygon Core collapsed! Fine, I am retreating to the 64-Bit Era!",
+                "failTaunt": "Unpack tower[\"pos\"] into x, y, z, wrap bits += int(tower[\"bits\"]) + z in try/except ValueError: pass, then check bits == 32!",
+                "arena": {
+                  "width": 5,
+                  "height": 3,
+                  "theme": "polycitadel",
+                  "tiles": [
+                    "####D",
+                    "#..GB",
+                    "#####"
+                  ],
+                  "heroStart": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "towers": {
+                      "north": {
+                        "pos": [
+                          1,
+                          2,
+                          4
+                        ],
+                        "bits": "12"
+                      },
+                      "void": {
+                        "pos": [
+                          0,
+                          0,
+                          9
+                        ],
+                        "bits": "glitch"
+                      },
+                      "south": {
+                        "pos": [
+                          3,
+                          1,
+                          6
+                        ],
+                        "bits": "10"
+                      }
+                    }
+                  }
+                },
+                "starterCode": {
+                  "explorer": "towers = {\n    \"north\": {\"pos\": (1, 2, 4), \"bits\": \"12\"},\n    \"void\": {\"pos\": (0, 0, 9), \"bits\": \"glitch\"},\n    \"south\": {\"pos\": (3, 1, 6), \"bits\": \"10\"},\n}\nbits = 0\nfor tower in towers.values():\n    x, y, z = tower[\"pos\"]\n    try:\n        bits += int(tower[\"bits\"]) + z\n    except ValueError:\n        pass\nif bits == 32:\n    print(\"64-BIT UNLOCKED!\")\n    # Call cast_spell(bits)\n    \n",
+                  "standard": "towers = {\n    \"north\": {\"pos\": (1, 2, 4), \"bits\": \"12\"},\n    \"void\": {\"pos\": (0, 0, 9), \"bits\": \"glitch\"},\n    \"south\": {\"pos\": (3, 1, 6), \"bits\": \"10\"},\n}\nbits = 0\n# Loop towers.values(), unpack x, y, z, safely add int(tower[\"bits\"]) + z, then check bits == 32\n",
+                  "challenge": ""
+                },
+                "referenceSolution": "bits = 0\nfor tower in towers.values():\n    x, y, z = tower[\"pos\"]\n    try:\n        bits += int(tower[\"bits\"]) + z\n    except ValueError:\n        pass\nif bits == 32:\n    print(\"64-BIT UNLOCKED!\")\n    cast_spell(bits)",
+                "testCode": "assert bits == 32 and OUTPUT.strip() == '64-BIT UNLOCKED!' and ARENA['spellsOnPad'] == [32], 'Safely sum valid towers (32), print 64-BIT UNLOCKED!, and cast bits!'",
+                "requiredConstructs": [
+                  "for",
+                  "method_call:values",
+                  "subscript",
+                  "try",
+                  "except",
+                  "int_call",
+                  "aug_assign",
+                  "if",
+                  "compare",
+                  "call:print",
+                  "call:cast_spell"
+                ],
+                "variants": [
+                  {
+                    "label": "Short Core",
+                    "overrides": {
+                      "towers": {
+                        "a": {
+                          "pos": [
+                            1,
+                            1,
+                            2
+                          ],
+                          "bits": "8"
+                        },
+                        "b": {
+                          "pos": [
+                            2,
+                            2,
+                            3
+                          ],
+                          "bits": "bad"
+                        }
+                      }
+                    },
+                    "envVars": {
+                      "towers": {
+                        "a": {
+                          "pos": [
+                            1,
+                            1,
+                            2
+                          ],
+                          "bits": "8"
+                        },
+                        "b": {
+                          "pos": [
+                            2,
+                            2,
+                            3
+                          ],
+                          "bits": "bad"
+                        }
+                      }
+                    },
+                    "testCode": "assert bits == 10 and OUTPUT.strip() == '' and ARENA['spellsOnPad'] == [], 'Only print and cast when bits == 32!'"
+                  }
+                ],
+                "hints": {
+                  "tier1_nudge": "Start bits at zero, loop over towers.values() unpacking pos into x, y, z, wrap the int() addition in try/except ValueError with pass, then check the total before printing and casting.",
+                  "tier2_pattern": "bits = 0\nfor tower in towers.values():\n    x, y, z = tower[\"<pos_key>\"]\n    try:\n        bits += int(tower[\"<bits_key>\"]) + z\n    except ValueError:\n        pass\nif bits == 32:\n    print(\"<msg>\")\n    cast_spell(bits)",
+                  "tier3_walkthrough": "Type:\nbits = 0\nfor tower in towers.values():\n    x, y, z = tower[\"pos\"]\n    try:\n        bits += int(tower[\"bits\"]) + z\n    except ValueError:\n        pass\nif bits == 32:\n    print(\"64-BIT UNLOCKED!\")\n    cast_spell(bits)"
+                }
               }
-            }
-          ]
+            ]
+          }
         },
         {
           "id": "trial-32-04-bonus",

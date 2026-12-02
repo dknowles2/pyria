@@ -34,6 +34,10 @@ const ELEMENT_COLORS = {
   Magma: { main: '#ef4444', glow: '#facc15', dark: '#7f1d1d' },
   Cloud: { main: '#f1f5f9', glow: '#7dd3fc', dark: '#334155' },
   Rainbow: { main: '#facc15', glow: '#e879f9', dark: '#312e81' },
+  Sand: { main: '#fbbf24', glow: '#fde68a', dark: '#78350f' },
+  Ink: { main: '#818cf8', glow: '#c7d2fe', dark: '#1e1b4b' },
+  Prism: { main: '#22d3ee', glow: '#f472b6', dark: '#164e63' },
+  Gravity: { main: '#c084fc', glow: '#f43f5e', dark: '#3b0764' },
 };
 
 const THEME_TILES = {
@@ -62,6 +66,15 @@ const THEME_TILES = {
   starbridge: { floor: 'star_tile', wall: 'crystal_pillar', floorBg: '#1e1b4b', wallBg: '#0f172a' },
   bastion: { floor: 'obsidian_floor', wall: 'obsidian_wall', floorBg: '#1e293b', wallBg: '#0f172a' },
   throne: { floor: 'star_tile', wall: 'obsidian_wall', floorBg: '#1f1035', wallBg: '#090414' },
+  // Era 3 (32-Bit PS1 Low-Poly)
+  highlands: { floor: 'stone_floor', wall: 'stone_wall', floorBg: '#44403c', wallBg: '#292524' },
+  stepstone: { floor: 'sand', wall: 'stone_wall', floorBg: '#785a32', wallBg: '#44403c' },
+  skyforge: { floor: 'brass_floor', wall: 'obsidian_wall', floorBg: '#57361e', wallBg: '#1c1917' },
+  caverns: { floor: 'obsidian_floor', wall: 'crystal_pillar', floorBg: '#1e1b4b', wallBg: '#164e63' },
+  archives: { floor: 'stone_floor', wall: 'crystal_pillar', floorBg: '#1e293b', wallBg: '#0c4a6e' },
+  deepvault: { floor: 'obsidian_floor', wall: 'stone_wall', floorBg: '#171738', wallBg: '#0f172a' },
+  shieldwall: { floor: 'brass_floor', wall: 'crystal_pillar', floorBg: '#312e81', wallBg: '#164e63' },
+  polycitadel: { floor: 'star_tile', wall: 'obsidian_wall', floorBg: '#1e1038', wallBg: '#090414' },
 };
 
 function px(ctx, ox, oy, s, x, y, w, h, color) {
@@ -487,6 +500,156 @@ export function drawProceduralBoss(ctx, spriteKey, sprites, dx, dy, size, timeMs
       px(ctx, ox, oy, s, 7, 7, 2, 2, '#fde047');
       break;
     }
+    // ==================== ERA 3 (32-BIT PS1 LOW-POLY) PROCEDURAL BOSSES ====================
+    case 'lord_null_32bit': {
+      // Real 32-bit low-poly Lord Null + orbiting gravity-violet diamond polyhedra + Phase 3 octagonal wireframe barrier
+      ctx.fillStyle = frame === 0 ? 'rgba(192, 132, 252, 0.24)' : 'rgba(244, 63, 94, 0.30)';
+      ctx.fillRect(ox + 1 * s, oy + 1 * s, 14 * s, 14 * s);
+      const drew = sprites && sprites.drawNpc(ctx, 'lord_null', '32bit', ox + 1 * s, oy + 1 * s, 14 * s, 14 * s);
+      if (!drew) {
+        px(ctx, ox, oy, s, 4, 2, 8, 12, outline);
+        px(ctx, ox, oy, s, 5, 3, 6, 4, '#4c1d95');
+        px(ctx, ox, oy, s, 6, 4, 1, 2, '#f43f5e');
+        px(ctx, ox, oy, s, 9, 4, 1, 2, '#f43f5e');
+        px(ctx, ox, oy, s, 4, 7, 8, 6, '#2e1065');
+        px(ctx, ox, oy, s, 6, 8, 4, 4, '#c084fc');
+      }
+      // Orbiting gravity-violet diamond polyhedra
+      const cx = ox + size / 2;
+      const cy = oy + size / 2;
+      const orbA = (timeMs / 750) % (Math.PI * 2);
+      for (let i = 0; i < 4; i += 1) {
+        const a = orbA + (i * Math.PI) / 2;
+        const dx2 = Math.round(cx + Math.cos(a) * size * 0.44);
+        const dy2 = Math.round(cy + Math.sin(a) * size * 0.44);
+        ctx.fillStyle = i % 2 === 0 ? '#c084fc' : '#f43f5e';
+        ctx.beginPath();
+        ctx.moveTo(dx2, dy2 - 3);
+        ctx.lineTo(dx2 + 3, dy2);
+        ctx.lineTo(dx2, dy2 + 3);
+        ctx.lineTo(dx2 - 3, dy2);
+        ctx.closePath();
+        ctx.fill();
+      }
+      if (opts.phaseIndex === 2) {
+        ctx.save();
+        ctx.strokeStyle = frame === 0 ? '#e879f9' : '#38bdf8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        const rad = size * 0.49;
+        for (let i = 0; i < 8; i += 1) {
+          const a = -orbA + (i * Math.PI) / 4;
+          const vx = cx + Math.cos(a) * rad;
+          const vy = cy + Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(vx, vy);
+          else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+      }
+      break;
+    }
+    case 'boss_monolith_walker': {
+      // Stepped sandstone monolith golem with emerald rune joints and amber visor
+      px(ctx, ox, oy, s, 3, 2, 10, 12, outline);
+      px(ctx, ox, oy, s, 4, 3, 8, 10, '#a8a29e');
+      px(ctx, ox, oy, s, 4, 3, 4, 4, '#d6d3d1'); // lit facet
+      px(ctx, ox, oy, s, 8, 7, 4, 6, '#57534e'); // shadow facet
+      px(ctx, ox, oy, s, 5, 5, 6, 2, '#1c1917');
+      px(ctx, ox, oy, s, 6, 5, 4, 1, frame === 0 ? '#f59e0b' : '#fde047');
+      // Emerald rune joints
+      px(ctx, ox, oy, s, 2, 6, 2, 4, '#10b981');
+      px(ctx, ox, oy, s, 12, 6, 2, 4, '#10b981');
+      px(ctx, ox, oy, s, 6, 9, 4, 1, '#34d399');
+      px(ctx, ox, oy, s, 4, 14, 3, 2, outline);
+      px(ctx, ox, oy, s, 9, 14, 3, 2, outline);
+      break;
+    }
+    case 'boss_stepstone_sentinel': {
+      // Pyramid-crested desert obelisk guardian with floating stepped rings and golden eye
+      px(ctx, ox, oy, s, 6, 1, 4, 2, '#fde68a');
+      px(ctx, ox, oy, s, 4, 3, 8, 10, outline);
+      px(ctx, ox, oy, s, 5, 4, 3, 8, '#fbbf24'); // lit sandstone facet
+      px(ctx, ox, oy, s, 8, 4, 3, 8, '#b45309'); // shaded facet
+      px(ctx, ox, oy, s, 6, 5, 4, 3, '#1e1b4b');
+      px(ctx, ox, oy, s, 7, 6, 2, 1, frame === 0 ? '#fef08a' : '#ffffff');
+      // Floating stepped rings
+      const rOff = frame === 0 ? 0 : 1;
+      px(ctx, ox, oy, s, 1, 7 + rOff, 3, 1, '#fde68a');
+      px(ctx, ox, oy, s, 12, 7 - rOff, 3, 1, '#fde68a');
+      px(ctx, ox, oy, s, 3, 13, 10, 2, '#92400e');
+      break;
+    }
+    case 'boss_skyforge_mech': {
+      // Winged iron-and-brass anvil mech with molten furnace core and twin hammer pauldrons
+      px(ctx, ox, oy, s, 1, 4, 3, 5, '#b45309'); // left hammer pauldron
+      px(ctx, ox, oy, s, 12, 4, 3, 5, '#b45309'); // right hammer pauldron
+      px(ctx, ox, oy, s, 1, 4, 2, 2, '#fde68a');
+      px(ctx, ox, oy, s, 13, 4, 2, 2, '#fde68a');
+      px(ctx, ox, oy, s, 3, 2, 10, 12, outline);
+      px(ctx, ox, oy, s, 4, 3, 4, 10, '#64748b');
+      px(ctx, ox, oy, s, 8, 3, 4, 10, '#334155');
+      px(ctx, ox, oy, s, 5, 4, 6, 2, '#f97316');
+      px(ctx, ox, oy, s, 5, 7, 6, 4, '#7c2d12');
+      px(ctx, ox, oy, s, 6, 8, 4, 2, frame === 0 ? '#facc15' : '#fb923c');
+      break;
+    }
+    case 'boss_prism_hydra': {
+      // Three-headed crystalline prism construct casting cyan/magenta/gold facets
+      px(ctx, ox, oy, s, 2, 2 + frame, 3, 4, '#22d3ee'); // left prism head
+      px(ctx, ox, oy, s, 6, 1 - frame, 4, 4, '#facc15'); // center prism head
+      px(ctx, ox, oy, s, 11, 2 + frame, 3, 4, '#e879f9'); // right prism head
+      px(ctx, ox, oy, s, 3, 6, 10, 8, outline);
+      px(ctx, ox, oy, s, 4, 7, 4, 6, '#38bdf8');
+      px(ctx, ox, oy, s, 8, 7, 4, 6, '#a855f7');
+      px(ctx, ox, oy, s, 6, 8, 4, 4, '#ffffff');
+      px(ctx, ox, oy, s, 7, 9, 2, 2, frame === 0 ? '#fef08a' : '#67e8f9');
+      break;
+    }
+    case 'boss_archive_automaton': {
+      // Floating geometric crystal-cube librarian with orbiting cyan data rings and sapphire lens
+      px(ctx, ox, oy, s, 3, 3, 10, 10, outline);
+      px(ctx, ox, oy, s, 4, 4, 4, 4, '#7dd3fc'); // top-left lit face
+      px(ctx, ox, oy, s, 8, 4, 4, 4, '#0284c7'); // top-right mid face
+      px(ctx, ox, oy, s, 4, 8, 8, 4, '#0369a1'); // bottom shadow face
+      px(ctx, ox, oy, s, 6, 6, 4, 4, '#0f172a');
+      px(ctx, ox, oy, s, 7, 7, 2, 2, frame === 0 ? '#38bdf8' : '#e0f2fe');
+      const ringS = fastFrame % 2;
+      px(ctx, ox, oy, s, 1, 5 + ringS, 2, 5, '#67e8f9');
+      px(ctx, ox, oy, s, 13, 6 - ringS, 2, 5, '#67e8f9');
+      break;
+    }
+    case 'boss_ink_wraith': {
+      // Hooded indigo-and-silver ink-quill construct with ink tendrils and glowing parchment runes
+      px(ctx, ox, oy, s, 4, 1, 8, 11, outline);
+      px(ctx, ox, oy, s, 5, 2, 3, 9, '#4f46e5');
+      px(ctx, ox, oy, s, 8, 2, 3, 9, '#312e81');
+      px(ctx, ox, oy, s, 5, 4, 6, 3, '#0f172a');
+      px(ctx, ox, oy, s, 6, 5, 1, 1, '#fef08a');
+      px(ctx, ox, oy, s, 9, 5, 1, 1, '#fef08a');
+      // Silver quill crest + tendrils
+      px(ctx, ox, oy, s, 12, 2, 2, 6, '#e2e8f0');
+      px(ctx, ox, oy, s, 3, 12 + frame, 2, 3, '#1e1b4b');
+      px(ctx, ox, oy, s, 7, 12 - frame, 2, 3, '#4338ca');
+      px(ctx, ox, oy, s, 11, 12 + frame, 2, 3, '#1e1b4b');
+      break;
+    }
+    case 'boss_glitch_ram': {
+      // Armored prism-battering-ram juggernaut with faceted cyan/magenta shield plates
+      px(ctx, ox, oy, s, 2, 3, 12, 10, outline);
+      px(ctx, ox, oy, s, 3, 4, 5, 8, '#0891b2'); // cyan shield facet
+      px(ctx, ox, oy, s, 8, 4, 5, 8, '#be185d'); // magenta shield facet
+      px(ctx, ox, oy, s, 3, 4, 10, 2, '#67e8f9'); // top bevel
+      px(ctx, ox, oy, s, 5, 6, 6, 3, '#0f172a');
+      px(ctx, ox, oy, s, 6, 7, 4, 1, frame === 0 ? '#f43f5e' : '#22d3ee');
+      // Battering ram horns
+      px(ctx, ox, oy, s, 0, 5, 2, 4, '#f472b6');
+      px(ctx, ox, oy, s, 14, 5, 2, 4, '#22d3ee');
+      px(ctx, ox, oy, s, 4, 13, 3, 2, '#334155');
+      px(ctx, ox, oy, s, 9, 13, 3, 2, '#334155');
+      break;
+    }
     default: {
       px(ctx, ox, oy, s, 3, 3, 10, 10, outline);
       px(ctx, ox, oy, s, 4, 4, 8, 8, '#7c3aed');
@@ -515,6 +678,15 @@ const DRAGON_PALETTES = {
   comet: { body: '#4f46e5', wing: '#fde047', wingDark: '#4338ca', belly: '#e0e7ff', eye: '#ffffff', spark: '#f472b6' },
   fulmin: { body: '#0284c7', wing: '#facc15', wingDark: '#0369a1', belly: '#bae6fd', eye: '#fef08a', spark: '#fde047' },
   zenith: { body: '#a855f7', wing: '#facc15', wingDark: '#22d3ee', belly: '#fef08a', eye: '#ffffff', spark: '#f472b6' },
+  // Era 3 (32-Bit) Dragons
+  terracrest: { body: '#92400e', wing: '#34d399', wingDark: '#065f46', belly: '#fde68a', eye: '#facc15', spark: '#6ee7b7' },
+  tally: { body: '#d97706', wing: '#fde68a', wingDark: '#b45309', belly: '#fef3c7', eye: '#ffffff', spark: '#fbbf24' },
+  anvilwing: { body: '#ea580c', wing: '#facc15', wingDark: '#9a3412', belly: '#fed7aa', eye: '#fef08a', spark: '#fb923c' },
+  lumina: { body: '#eab308', wing: '#67e8f9', wingDark: '#0284c7', belly: '#fef9c3', eye: '#ffffff', spark: '#e879f9' },
+  chronis: { body: '#0284c7', wing: '#a5f3fc', wingDark: '#0369a1', belly: '#e0f2fe', eye: '#fde047', spark: '#67e8f9' },
+  scribe: { body: '#4338ca', wing: '#c7d2fe', wingDark: '#312e81', belly: '#e0e7ff', eye: '#fef08a', spark: '#818cf8' },
+  aegis: { body: '#0891b2', wing: '#f472b6', wingDark: '#be185d', belly: '#cffafe', eye: '#ffffff', spark: '#22d3ee' },
+  vortex: { body: '#7c3aed', wing: '#f43f5e', wingDark: '#4c1d95', belly: '#e9d5ff', eye: '#fde047', spark: '#c084fc' },
 };
 
 /**
@@ -561,8 +733,8 @@ export function drawBossPortrait(canvas, boss, sprites, timeMs = 0, animState = 
   ctx.imageSmoothingEnabled = false;
 
   const elem = ELEMENT_COLORS[boss.element] || ELEMENT_COLORS.Lightning;
-  if (eraKey === '16bit' && sprites?.drawPortraitBackdrop) {
-    sprites.drawPortraitBackdrop(ctx, w, h, '16bit', 'dragon');
+  if ((eraKey === '16bit' || eraKey === '32bit') && sprites?.drawPortraitBackdrop) {
+    sprites.drawPortraitBackdrop(ctx, w, h, eraKey, 'dragon');
     ctx.strokeStyle = elem.main;
     ctx.lineWidth = 2;
     ctx.strokeRect(1, 1, w - 2, h - 2);
@@ -594,7 +766,7 @@ export class BossArenaRenderer {
     this.phase = phase;
     this.phaseIndex = phaseIndex;
     this.theme = theme || phase?.arena?.theme || 'meadow';
-    this.eraKey = eraKey === '16bit' ? '16bit' : '8bit';
+    this.eraKey = eraKey === '32bit' ? '32bit' : eraKey === '16bit' ? '16bit' : '8bit';
     this.variant = null;
     this.arena = arenaForTest(phase, null);
 
@@ -962,9 +1134,10 @@ export class BossArenaRenderer {
         const pxX = x * TILE_PX;
         const pxY = y * TILE_PX;
 
-        // Base floor (era-aware 8-bit or 16-bit SNES with 2x2 tile variants)
-        const floorId = this.eraKey === '16bit' && this.sprites?.getTileVariantId
-          ? this.sprites.getTileVariantId(themeSpec.floor, this.eraKey, x, y)
+        // Base floor (era-aware 8-bit, 16-bit SNES, or 32-bit PS1 with 2x2 tile variants)
+        const isRich = this.eraKey === '16bit' || this.eraKey === '32bit';
+        const floorId = isRich && this.sprites?.getTileVariantId
+          ? this.sprites.getTileVariantId(themeSpec.floor, '16bit', x, y)
           : themeSpec.floor;
         const drewFloor = this.sprites && this.sprites.drawTile(ctx, floorId, this.eraKey, pxX, pxY, TILE_PX, TILE_PX);
         if (!drewFloor) {
@@ -973,8 +1146,8 @@ export class BossArenaRenderer {
         }
 
         if (ch === '#') {
-          const wallId = this.eraKey === '16bit' && this.sprites?.getTileVariantId
-            ? this.sprites.getTileVariantId(themeSpec.wall, this.eraKey, x, y)
+          const wallId = isRich && this.sprites?.getTileVariantId
+            ? this.sprites.getTileVariantId(themeSpec.wall, '16bit', x, y)
             : themeSpec.wall;
           const drewWall = this.sprites && this.sprites.drawTile(ctx, wallId, this.eraKey, pxX, pxY, TILE_PX, TILE_PX);
           if (!drewWall) {
@@ -984,6 +1157,15 @@ export class BossArenaRenderer {
             ctx.fillRect(pxX + 2, pxY + 2, TILE_PX - 4, 4);
             ctx.fillStyle = 'rgba(0,0,0,0.35)';
             ctx.fillRect(pxX + 2, pxY + TILE_PX - 6, TILE_PX - 4, 4);
+          }
+          if (this.eraKey === '32bit') {
+            // 32-bit PS1 beveled 3D block highlight & extrusion shadow
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+            ctx.fillRect(pxX, pxY, TILE_PX, 3);
+            ctx.fillRect(pxX, pxY, 3, TILE_PX);
+            ctx.fillStyle = 'rgba(7, 11, 22, 0.48)';
+            ctx.fillRect(pxX, pxY + TILE_PX - 4, TILE_PX, 4);
+            ctx.fillRect(pxX + TILE_PX - 4, pxY, 4, TILE_PX);
           }
         } else if (ch === 'H' || hazardMap.has(`${x},${y}`)) {
           this._drawHazardTile(ctx, hazardMap.get(`${x},${y}`) || 'static', pxX, pxY, TILE_PX, frame2);
@@ -1023,8 +1205,8 @@ export class BossArenaRenderer {
           ctx.fillRect(pxX + TILE_PX - off - 3, pxY + TILE_PX - 6, 3, 3);
         }
 
-        // Crisp 1px dark gridlines so kids can count steps easily
-        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        // Crisp 1px gridlines so kids can count steps easily
+        ctx.strokeStyle = this.eraKey === '32bit' ? 'rgba(148, 163, 184, 0.14)' : 'rgba(255,255,255,0.08)';
         ctx.lineWidth = 1;
         ctx.strokeRect(pxX + 0.5, pxY + 0.5, TILE_PX - 1, TILE_PX - 1);
       }
@@ -1057,8 +1239,8 @@ export class BossArenaRenderer {
     }
 
     const drawShadow = (cx, cy, rx = 12, ry = 5) => {
-      if (this.eraKey !== '16bit') return;
-      ctx.fillStyle = 'rgba(11, 16, 32, 0.36)';
+      if (this.eraKey !== '16bit' && this.eraKey !== '32bit') return;
+      ctx.fillStyle = this.eraKey === '32bit' ? 'rgba(7, 11, 22, 0.48)' : 'rgba(11, 16, 32, 0.36)';
       ctx.beginPath();
       ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -1155,7 +1337,17 @@ export class BossArenaRenderer {
       const t = Math.min(1, (now - p.startAt) / p.dur);
       const px2 = p.fromX + (p.toX - p.fromX) * t;
       const py2 = p.fromY + (p.toY - p.fromY) * t;
-      if (this.eraKey === '16bit') {
+      if (this.eraKey === '32bit') {
+        ctx.strokeStyle = p.glow;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(px2, py2 - 8);
+        ctx.lineTo(px2 + 8, py2);
+        ctx.lineTo(px2, py2 + 8);
+        ctx.lineTo(px2 - 8, py2);
+        ctx.closePath();
+        ctx.stroke();
+      } else if (this.eraKey === '16bit') {
         ctx.strokeStyle = p.glow;
         ctx.lineWidth = 2;
         ctx.strokeRect(Math.round(px2 - 7), Math.round(py2 - 7), 14, 14);

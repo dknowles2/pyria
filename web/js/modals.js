@@ -3,8 +3,8 @@
 import { audio } from './audio.js?v=20261127i';
 import { t, tPlural } from './i18n.js?v=20261130c';
 import { music } from './music.js?v=20261201a';
-import { pyRunner } from './pyRunner.js?v=20261201b';
-import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261201b';
+import { pyRunner } from './pyRunner.js?v=20261202a';
+import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261202a';
 import { phaseTests, runsFromResult } from './bossTests.js?v=20261130a';
 import {
   attachAutocomplete,
@@ -1556,10 +1556,20 @@ export class ModalManager {
       return raw.replace(/^dragon-/, '');
     };
 
-    const bossEraKey = era?.id === 'era-02-16bit' ? '16bit' : '8bit';
+    const bossEraKey = era?.id === 'era-03-32bit' ? '32bit' : era?.id === 'era-02-16bit' ? '16bit' : '8bit';
 
     const getArenaThemeForRealm = () => {
       const id = String(realm?.id || '');
+      // Era 3 (32-Bit PS1) — match specific Era 3 realm IDs first so foundry/vault/bastion/citadel never collide
+      if (id === 'realm-32-01-highlands') return 'highlands';
+      if (id === 'realm-32-07-stepstone') return 'stepstone';
+      if (id === 'realm-32-02-foundry') return 'skyforge';
+      if (id === 'realm-32-03-caverns') return 'caverns';
+      if (id === 'realm-32-05-archives') return 'archives';
+      if (id === 'realm-32-08-deepvault') return 'deepvault';
+      if (id === 'realm-32-06-bastion') return 'shieldwall';
+      if (id === 'realm-32-04-citadel') return 'polycitadel';
+      // Era 1 (8-Bit)
       if (id.includes('meadow')) return 'meadow';
       if (id.includes('ruins')) return 'ruins';
       if (id.includes('cavern')) return 'cavern';
