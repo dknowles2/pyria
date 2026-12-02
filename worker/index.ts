@@ -21,6 +21,7 @@ import {
 } from './console';
 import { PyriaD1 } from './db';
 import { runWeeklyDigestJob } from './digest';
+import { JS_ERROR_CRON, recordJsError, runJsErrorFilingJob } from './jsErrors';
 import { checkRateLimit, getClientIp, rateLimitExceededResponse } from './rateLimit';
 import {
   applySecurityHeaders,
@@ -34,17 +35,28 @@ import {
 import type { AuthContext, Env, SavePreferences } from './types';
 import {
   MAX_ATTEMPT_BODY_BYTES,
+  MAX_JS_ERROR_BODY_BYTES,
   MAX_SAVE_BODY_BYTES,
+  MAX_TELEMETRY_BODY_BYTES,
   QuotaError,
   ValidationError,
   normalizeEmail,
   readJsonBody,
   validateAttemptPayload,
+  validateGuestTrialAttemptPayload,
+  validateJsErrorPayload,
   validatePreferences,
+  validateUsageEventPayload,
 } from './validation';
 
 const DEFAULT_SAVES_RATE_LIMIT = 20;
 const DEFAULT_SAVES_RATE_WINDOW_SEC = 600;
+const DEFAULT_TELEMETRY_RATE_LIMIT = 240;
+const DEFAULT_TELEMETRY_RATE_WINDOW_SEC = 600;
+// A browser sends each distinct break once per page load (and at most ten per
+// session), so this only bites a loop or a hand-made flood.
+const DEFAULT_JS_ERROR_RATE_LIMIT = 30;
+const DEFAULT_JS_ERROR_RATE_WINDOW_SEC = 600;
 const MUTATING_METHODS = new Set(['POST', 'PUT', 'DELETE', 'PATCH']);
 
 let cachedSandboxCsp: string | null = null;
@@ -109,7 +121,12 @@ async function handleApiConfig(
   });
 }
 
-async function handleApi(request: Request, env: Env, url: URL): Promise<Response> {
+async function handleApi(
+  request: Request,
+  env: Env,
+  url: URL,
+  ctx?: ExecutionContext
+): Promise<Response> {
   const method = request.method.toUpperCase();
   const pathname = url.pathname;
   const db = new PyriaD1(env);
@@ -133,6 +150,110 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
       },
       403
     );
+  }
+
+  // Anonymous, aggregate-only Guest Mode telemetry (same-origin + rate-limited, no PII/code)
+  if (method === 'POST' && pathname === '/api/telemetry/trial-attempt') {
+    const ip = getClientIp(request);
+    const rl = await checkRateLimit(
+      env.DB,
+      `telemetry:${ip}`,
+      DEFAULT_TELEMETRY_RATE_LIMIT,
+      DEFAULT_TELEMETRY_RATE_WINDOW_SEC
+    );
+    if (!rl.allowed) {
+      return rateLimitExceededResponse(rl.retryAfterSeconds);
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      body = await readJsonBody(request, MAX_TELEMETRY_BODY_BYTES);
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid request body' }, 400);
+    }
+
+    let payload: ReturnType<typeof validateGuestTrialAttemptPayload>;
+    try {
+      payload = validateGuestTrialAttemptPayload(body);
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid telemetry payload' }, 400);
+    }
+
+    await db.recordGuestTrialAttempt(payload);
+    return jsonResponse({ ok: true }, 202);
+  }
+
+  if (method === 'POST' && pathname === '/api/telemetry/event') {
+    const ip = getClientIp(request);
+    const rl = await checkRateLimit(
+      env.DB,
+      `telemetry:${ip}`,
+      DEFAULT_TELEMETRY_RATE_LIMIT,
+      DEFAULT_TELEMETRY_RATE_WINDOW_SEC
+    );
+    if (!rl.allowed) {
+      return rateLimitExceededResponse(rl.retryAfterSeconds);
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      body = await readJsonBody(request, MAX_TELEMETRY_BODY_BYTES);
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid request body' }, 400);
+    }
+
+    let payload: ReturnType<typeof validateUsageEventPayload>;
+    try {
+      payload = validateUsageEventPayload(body);
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid telemetry event payload' }, 400);
+    }
+
+    await db.recordUsageEvent(payload.eventType, payload.dimension);
+    return jsonResponse({ ok: true }, 202);
+  }
+
+  // Anonymous uncaught-JS-error reports (same-origin + rate-limited). Handled
+  // before auth is resolved on purpose: a report is never tied to a hero,
+  // a save or a parent, even when the request carries a session cookie.
+  if (method === 'POST' && pathname === '/api/telemetry/js-error') {
+    const ip = getClientIp(request);
+    const limit =
+      Number.parseInt(env.PYRIA_RATE_LIMIT_JS_ERROR || '', 10) || DEFAULT_JS_ERROR_RATE_LIMIT;
+    const rl = await checkRateLimit(
+      env.DB,
+      `js-error:${ip}`,
+      limit,
+      DEFAULT_JS_ERROR_RATE_WINDOW_SEC
+    );
+    if (!rl.allowed) {
+      return rateLimitExceededResponse(rl.retryAfterSeconds);
+    }
+
+    let payload: ReturnType<typeof validateJsErrorPayload>;
+    try {
+      payload = validateJsErrorPayload(await readJsonBody(request, MAX_JS_ERROR_BODY_BYTES));
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid error report' }, 400);
+    }
+
+    await recordJsError(env.DB, payload);
+    return jsonResponse({ ok: true }, 202);
   }
 
   // Auth endpoints that don't require pre-resolved session
@@ -193,7 +314,7 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
 
   // Parent & Admin Console API (/api/console/*)
   if (pathname.startsWith('/api/console/')) {
-    return handleConsoleRequest(request, env, db, auth, url);
+    return handleConsoleRequest(request, env, db, auth, url, ctx);
   }
 
   // Admin Digest Preview API (POST /api/admin/digest/preview)
@@ -354,6 +475,55 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
       if (!deleted) return jsonResponse({ error: 'Save not found' }, 404);
       return jsonResponse({ ok: true, deletedId: saveId });
     }
+  }
+
+  // PUT /api/saves/:id/locale: the one preference a hero may set for itself.
+  // Difficulty and hints stay with a parent in the Parent Console, but the
+  // language is the child's to pick. It has to be stored on the hero rather
+  // than only on the device, because the hero's preference outranks the
+  // device's when the game starts, so a choice saved only locally would be
+  // undone on the next load.
+  if (
+    parts.length === 4 &&
+    parts[0] === 'api' &&
+    parts[1] === 'saves' &&
+    parts[3] === 'locale'
+  ) {
+    const saveId = safeDecodeSegment(parts[2]);
+    if (saveId === null) return jsonResponse({ error: 'Invalid URL encoding' }, 400);
+    const access = await canAccessSave(db, auth, saveId);
+    if (access.status === 404) return jsonResponse({ error: 'Save not found' }, 404);
+    if (access.status === 403) return jsonResponse({ error: 'Forbidden' }, 403);
+    if (method !== 'PUT') return jsonResponse({ error: 'Method not allowed' }, 405);
+
+    let body: Record<string, unknown>;
+    try {
+      body = await readJsonBody(request, 1024);
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid request body' }, 400);
+    }
+    if (body.locale === undefined || body.locale === null) {
+      return jsonResponse({ error: 'locale is required' }, 400);
+    }
+
+    // Only `locale` is read, so nothing else in the body can reach the
+    // parent-controlled preferences.
+    let prefs: SavePreferences;
+    try {
+      prefs = validatePreferences({ locale: body.locale });
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid locale' }, 400);
+    }
+
+    const updated = await db.updatePreferences(saveId, prefs);
+    if (!updated) return jsonResponse({ error: 'Save not found' }, 404);
+    return jsonResponse(updated);
   }
 
   if (
@@ -555,7 +725,7 @@ async function serveStaticWithHeaders(
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const normalizedPath = normalizePathname(url.pathname);
     if (normalizedPath === null) {
@@ -563,7 +733,7 @@ export default {
     }
     try {
       if (normalizedPath.startsWith('/api/')) {
-        return await handleApi(request, env, url);
+        return await handleApi(request, env, url, ctx);
       }
       return await serveStaticWithHeaders(request, env, normalizedPath);
     } catch (err) {
@@ -577,6 +747,10 @@ export default {
     env: Env,
     ctx: ExecutionContext
   ): Promise<void> {
+    if (controller.cron === JS_ERROR_CRON) {
+      ctx.waitUntil(runJsErrorFilingJob(env, { now: controller.scheduledTime }));
+      return;
+    }
     ctx.waitUntil(
       runWeeklyDigestJob(env, {
         scheduledTime: controller.scheduledTime,

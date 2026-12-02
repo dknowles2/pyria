@@ -12,9 +12,33 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
-const CONTENT_DIR = path.join(ROOT, 'content');
+// PYRIA_CONTENT_DIR lets scripts/validate-content.test.mjs check a modified copy of content/.
+const CONTENT_DIR = process.env.PYRIA_CONTENT_DIR ? path.resolve(process.env.PYRIA_CONTENT_DIR) : path.join(ROOT, 'content');
 
-const VALID_TRIAL_TYPES = new Set(['code', 'multiple_choice', 'fix_bug']);
+const VALID_TRIAL_TYPES = new Set(['code', 'multiple_choice', 'fix_bug', 'boss_battle']);
+const VALID_BOSS_MODES = new Set(['maze', 'arena', 'maze_spell']);
+// Skill Runes: optional repetition challenges on the realm map. Each one repeats an
+// earlier lesson (`skillRuneFor`), and a realm's boss stays locked until the player
+// has solved `skillRunesRequired` of them.
+const SKILL_RUNES_PER_REALM = 6;
+const SKILL_RUNE_ID = /-r\d+$/;
+const SKILL_RUNE_TITLE_PREFIX = 'Skill Rune: ';
+const SKILL_RUNE_MIN_CODE = 4; // per realm: at least 4 "write the code" runes...
+const SKILL_RUNE_MAX_FIX = 2; // ...and at most 2 "fix the bug" runes
+// Runes are drills: they pay each era's drill floor (lesson-authoring rule 8).
+const SKILL_RUNE_SHARD_REWARD = {
+  'era-01-8bit': 35,
+  'era-02-16bit': 45,
+  'era-03-32bit': 60,
+  'era-04-64bit': 70,
+};
+// Where a rune's map marker may sit
+const SKILL_RUNE_MAX_TILES_FROM_SOURCE = 6;
+const SKILL_RUNE_MIN_TILES_FROM_SPAWN = 4;
+const SKILL_RUNE_MIN_TILES_FROM_OTHERS = 2.5;
+const SOLID_ENTITY_TYPES = new Set(['npc', 'workshop', 'chest', 'vault']);
+// Entities the hero has to walk to for the realm to be finishable, each behind the trial it waits on.
+const GATED_ENTITY_TYPES = new Set(['trial', 'skill_rune', 'bonus_trial', 'vault', 'portal', 'chest']);
 const VALID_SIMPLE_CONSTRUCTS = new Set([
   'if', 'elif', 'else', 'for', 'while', 'while_true', 'break', 'continue',
   'def', 'return', 'class', 'try', 'except', 'with', 'list_comp', 'gen_exp', 'lambda',
@@ -41,6 +65,49 @@ function check(condition, message) {
   if (!condition) {
     errors.push(message);
   }
+}
+
+/**
+ * Tiles the hero can walk to from spawn when exactly the trials in `solved` are done:
+ * collision layer, solid entities, and each trial gate's dynamic tiles in their locked or unlocked state.
+ */
+function reachableTiles(map, solved) {
+  const W = map.width;
+  const H = map.height;
+  const col = map.layers.collision;
+  const dyn = new Map();
+  for (const e of map.entities || []) {
+    for (const t of (e && e.dynamicTiles) || []) dyn.set(`${t.x},${t.y}`, { ref: e.refId, t });
+  }
+  const solid = new Set(
+    (map.entities || []).filter((e) => e && SOLID_ENTITY_TYPES.has(e.type)).map((e) => `${e.x},${e.y}`)
+  );
+  const blocked = (x, y) => {
+    if (x < 0 || y < 0 || x >= W || y >= H) return true;
+    const key = `${x},${y}`;
+    if (dyn.has(key)) {
+      const { ref, t } = dyn.get(key);
+      return (solved.has(ref) ? t.collisionWhenUnlocked : t.collisionWhenLocked) === 1;
+    }
+    if (col[y]?.[x] === 1) return true;
+    return solid.has(key);
+  };
+  const start = `${map.spawn.x},${map.spawn.y}`;
+  const seen = new Set([start]);
+  const queue = [[map.spawn.x, map.spawn.y]];
+  while (queue.length) {
+    const [x, y] = queue.shift();
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx;
+      const ny = y + dy;
+      const key = `${nx},${ny}`;
+      if (!seen.has(key) && !blocked(nx, ny)) {
+        seen.add(key);
+        queue.push([nx, ny]);
+      }
+    }
+  }
+  return seen;
 }
 
 function isPlainObject(value) {
@@ -117,6 +184,11 @@ function main() {
   const seenDragonIds = new Set();
   const seenTrialIds = new Set();
   const allTrials = [];
+  const skillRunesByRealm = new Map();
+  const coreLessonsByRealm = new Map();
+  // Concepts the player has met by the time each regular lesson is solved (bonus trials are optional).
+  const conceptsTaught = new Set();
+  const conceptsTaughtAfter = new Map();
   let totalRealms = 0;
   let totalTrials = 0;
 
@@ -153,6 +225,21 @@ function main() {
 
       const trials = Array.isArray(realm.trials) ? realm.trials : null;
       check(trials !== null && trials.length > 0, `Realm "${realm.id}" must have at least one trial`);
+
+      // The realm names its own boss trial. Do not infer it from the id suffix:
+      // most realms run -01..-06, but the four realms added later run -01..-07,
+      // so a suffix guess silently picks the second-to-last trial in those.
+      const realmBossTrialId = isPlainObject(realm.cutscenes) ? realm.cutscenes.bossTrialId : undefined;
+      check(
+        typeof realmBossTrialId === 'string' && realmBossTrialId.length > 0,
+        `Realm "${realm.id}" missing cutscenes.bossTrialId`
+      );
+      if (typeof realmBossTrialId === 'string' && Array.isArray(trials)) {
+        check(
+          trials.some((t) => isPlainObject(t) && t.id === realmBossTrialId),
+          `Realm "${realm.id}" cutscenes.bossTrialId "${realmBossTrialId}" is not one of its trials`
+        );
+      }
       for (const trial of trials || []) {
         if (!isPlainObject(trial)) {
           errors.push(`Realm "${realm.id}": trial entry must be an object`);
@@ -205,6 +292,82 @@ function main() {
             typeof trial.correctChoiceId === 'string' && choiceIds.has(trial.correctChoiceId),
             `Multiple-choice trial "${trial.id}" correctChoiceId "${trial.correctChoiceId}" not in choices`
           );
+        } else if (trialType === 'boss_battle') {
+          const bb = isPlainObject(trial.bossBattle) ? trial.bossBattle : null;
+          check(bb !== null, `Boss battle trial "${trial.id}" missing bossBattle object`);
+          if (bb) {
+            check(isPlainObject(bb.boss) && typeof bb.boss.name === 'string' && bb.boss.name.length > 0, `Boss battle "${trial.id}" missing bossBattle.boss.name`);
+            check(isPlainObject(bb.boss) && typeof bb.boss.spriteKey === 'string' && bb.boss.spriteKey.length > 0, `Boss battle "${trial.id}" missing bossBattle.boss.spriteKey`);
+            check(isPlainObject(bb.boss) && typeof bb.boss.introLine === 'string' && bb.boss.introLine.trim().length > 0, `Boss battle "${trial.id}" missing bossBattle.boss.introLine`);
+            check(isPlainObject(bb.boss) && typeof bb.boss.defeatLine === 'string' && bb.boss.defeatLine.trim().length > 0, `Boss battle "${trial.id}" missing bossBattle.boss.defeatLine`);
+            check(isPlainObject(bb.skillRecap) && Array.isArray(bb.skillRecap.items) && bb.skillRecap.items.length > 0, `Boss battle "${trial.id}" missing skillRecap.items`);
+            if (isPlainObject(bb.skillRecap) && Array.isArray(bb.skillRecap.items)) {
+              for (const [rIdx, item] of bb.skillRecap.items.entries()) {
+                check(
+                  isPlainObject(item) && typeof item.skill === 'string' && item.skill.trim().length > 0,
+                  `Boss battle "${trial.id}" skillRecap.items[${rIdx}] missing non-empty skill`
+                );
+              }
+            }
+            check(Array.isArray(bb.apiDocs) && bb.apiDocs.length > 0, `Boss battle "${trial.id}" missing apiDocs`);
+            const phases = Array.isArray(bb.phases) ? bb.phases : null;
+            check(phases !== null && phases.length > 0, `Boss battle "${trial.id}" must have at least one phase`);
+            const seenPhaseIds = new Set();
+            for (const [pIdx, phase] of (phases || []).entries()) {
+              const pLabel = `${trial.id}.phases[${pIdx}]`;
+              if (!isPlainObject(phase)) {
+                errors.push(`Boss battle ${pLabel} must be an object`);
+                continue;
+              }
+              check(typeof phase.id === 'string' && phase.id.length > 0, `Boss battle ${pLabel} missing id`);
+              check(!seenPhaseIds.has(phase.id), `Boss battle ${trial.id} duplicate phase id "${phase.id}"`);
+              seenPhaseIds.add(phase.id);
+              check(VALID_BOSS_MODES.has(phase.mode), `Boss battle ${pLabel} invalid mode "${phase.mode}"`);
+              check(typeof phase.title === 'string' && phase.title.length > 0, `Boss battle ${pLabel} missing title`);
+              check(typeof phase.objective === 'string' && phase.objective.length > 0, `Boss battle ${pLabel} missing objective`);
+              check(isPlainObject(phase.starterCode), `Boss battle ${pLabel} missing starterCode`);
+              if (isPlainObject(phase.starterCode)) {
+                for (const tier of ['explorer', 'standard', 'challenge']) {
+                  check(typeof phase.starterCode[tier] === 'string', `Boss battle ${pLabel} starterCode.${tier} must be a string`);
+                }
+              }
+              check(typeof phase.referenceSolution === 'string' && phase.referenceSolution.trim().length > 0, `Boss battle ${pLabel} missing referenceSolution`);
+              check(typeof phase.testCode === 'string' && phase.testCode.trim().length > 0, `Boss battle ${pLabel} missing testCode`);
+              check(
+                isPlainObject(phase.hints) &&
+                  typeof phase.hints.tier1_nudge === 'string' &&
+                  typeof phase.hints.tier2_pattern === 'string' &&
+                  typeof phase.hints.tier3_walkthrough === 'string',
+                `Boss battle ${pLabel} missing 3-tier hints`
+              );
+              const arena = isPlainObject(phase.arena) ? phase.arena : null;
+              check(arena !== null, `Boss battle ${pLabel} missing arena`);
+              if (arena) {
+                check(Number.isInteger(arena.width) && arena.width >= 3, `Boss battle ${pLabel} invalid arena.width`);
+                check(Number.isInteger(arena.height) && arena.height >= 3, `Boss battle ${pLabel} invalid arena.height`);
+                check(Array.isArray(arena.tiles) && arena.tiles.length === arena.height, `Boss battle ${pLabel} arena.tiles row count mismatch`);
+                if (Array.isArray(arena.tiles)) {
+                  for (let r = 0; r < arena.tiles.length; r += 1) {
+                    check(typeof arena.tiles[r] === 'string' && arena.tiles[r].length === arena.width, `Boss battle ${pLabel} arena.tiles[${r}] width mismatch`);
+                  }
+                }
+                check(isPlainObject(arena.heroStart) && Number.isInteger(arena.heroStart.x) && Number.isInteger(arena.heroStart.y), `Boss battle ${pLabel} missing arena.heroStart`);
+                check(isPlainObject(arena.bossPos) && Number.isInteger(arena.bossPos.x) && Number.isInteger(arena.bossPos.y), `Boss battle ${pLabel} missing arena.bossPos`);
+              }
+              if (phase.requiredConstructs !== undefined) {
+                check(Array.isArray(phase.requiredConstructs), `Boss battle ${pLabel} requiredConstructs must be an array`);
+                for (const tok of phase.requiredConstructs || []) {
+                  check(isValidConstructToken(tok), `Boss battle ${pLabel} has invalid requiredConstructs token "${tok}"`);
+                }
+              }
+              if (phase.variants !== undefined) {
+                check(Array.isArray(phase.variants), `Boss battle ${pLabel} variants must be an array`);
+                (phase.variants || []).forEach((v, vIdx) => {
+                  check(isPlainObject(v), `Boss battle ${pLabel} variants[${vIdx}] must be an object`);
+                });
+              }
+            }
+          }
         } else if (VALID_TRIAL_TYPES.has(trialType)) {
           check(isPlainObject(trial.starterCode), `Trial "${trial.id}" missing starterCode object`);
           if (isPlainObject(trial.starterCode)) {
@@ -240,6 +403,13 @@ function main() {
           }
         }
 
+        if (trial.mockInputs !== undefined) {
+          check(
+            Array.isArray(trial.mockInputs) && trial.mockInputs.every((item) => typeof item === 'string'),
+            `Trial "${trial.id}" mockInputs must be an array of strings`
+          );
+        }
+
         if (trial.variants !== undefined) {
           check(Array.isArray(trial.variants), `Trial "${trial.id}" variants must be an array`);
           if (Array.isArray(trial.variants)) {
@@ -248,23 +418,154 @@ function main() {
                 isPlainObject(v) && isPlainObject(v.overrides),
                 `Trial "${trial.id}" variants[${idx}] must have an overrides object`
               );
+              if (isPlainObject(v) && v.mockInputs !== undefined) {
+                check(
+                  Array.isArray(v.mockInputs) && v.mockInputs.every((item) => typeof item === 'string'),
+                  `Trial "${trial.id}" variants[${idx}].mockInputs must be an array of strings`
+                );
+              }
             });
           }
         }
+
+        const isRuneTrial = typeof trial.skillRuneFor === 'string';
+        // The game reads isBonus and nothing else (skillRunes.js getCoreTrials,
+        // main.js getBonusTrialLockState), so a secret rune without it counts as an unsolved
+        // core trial and locks itself for good. Go by the same field here.
+        check(
+          !trial.id.endsWith('-bonus') || trial.isBonus === true,
+          `Trial "${trial.id}": a secret bonus trial needs "isBonus": true, or the game counts it as a core lesson and locks it behind itself for good`
+        );
+        const isBonusTrial = Boolean(trial.isBonus);
+        if (!isRuneTrial && !isBonusTrial) {
+          for (const c of trialConcepts || []) conceptsTaught.add(c);
+          conceptsTaughtAfter.set(trial.id, new Set(conceptsTaught));
+        }
+        const introCode = isPlainObject(trial.introChoice) ? trial.introChoice : {};
+        const teachCode = [
+          trial.referenceSolution,
+          trial.codeSnippet,
+          introCode.codeSnippet,
+          ...[...(Array.isArray(trial.choices) ? trial.choices : []), ...(Array.isArray(introCode.choices) ? introCode.choices : [])]
+            .map((c) => (isPlainObject(c) ? c.code : null)),
+        ].filter((c) => typeof c === 'string' && c.trim());
 
         allTrials.push({
           eraId,
           id: trial.id,
           trialType,
-          isBoss: trial.id.endsWith('-06'),
-          isBonus: Boolean(trial.isBonus || trial.id.endsWith('-bonus')),
+          isBoss: trial.id === realmBossTrialId,
+          isBonus: Boolean(trial.isBonus),
+          skillRuneFor: typeof trial.skillRuneFor === 'string' ? trial.skillRuneFor : null,
+          teachCode,
+          starterExplorer: isPlainObject(trial.starterCode) && typeof trial.starterCode.explorer === 'string' ? trial.starterCode.explorer : '',
+          starterStandard: isPlainObject(trial.starterCode) && typeof trial.starterCode.standard === 'string' ? trial.starterCode.standard : '',
+          starterChallenge: isPlainObject(trial.starterCode) && typeof trial.starterCode.challenge === 'string' ? trial.starterCode.challenge : '',
           concepts: trialConcepts || [],
           codeSnippet: typeof trial.codeSnippet === 'string' ? trial.codeSnippet : '',
           referenceSolution: typeof trial.referenceSolution === 'string' ? trial.referenceSolution : '',
           testCode: typeof trial.testCode === 'string' ? trial.testCode : '',
           requiredConstructs: Array.isArray(trial.requiredConstructs) ? trial.requiredConstructs : [],
           variants: Array.isArray(trial.variants) ? trial.variants : [],
+          bossBattle: trialType === 'boss_battle' && isPlainObject(trial.bossBattle) ? trial.bossBattle : null,
+          mockInputs: Array.isArray(trial.mockInputs) ? trial.mockInputs : [],
         });
+      }
+
+      // Skill Runes for this realm
+      const realmTrials = (trials || []).filter(isPlainObject);
+      const byId = new Map(realmTrials.map((t) => [t.id, t]));
+      const runes = realmTrials.filter((t) => t.skillRuneFor !== undefined);
+      skillRunesByRealm.set(realm.id, runes.map((t) => ({ id: t.id, source: t.skillRuneFor, title: t.title })));
+      coreLessonsByRealm.set(
+        realm.id,
+        realmTrials.filter((t) => !t.isBonus && t.skillRuneFor === undefined).map((t) => t.id)
+      );
+      // Structure: runes come last, with mostly "write the code" runes. Rune ids are not renumbered:
+      // saved progress is keyed on them, so a rune that moves to another realm keeps its id.
+      const firstRuneIdx = realmTrials.findIndex((t) => t.skillRuneFor !== undefined);
+      if (firstRuneIdx >= 0) {
+        check(
+          realmTrials.slice(firstRuneIdx).every((t) => t.skillRuneFor !== undefined),
+          `Realm "${realm.id}": Skill Runes must sit together at the end of the trials list, after the bonus`
+        );
+      }
+      const codeRunes = runes.filter((t) => t.trialType === 'code').length;
+      const fixRunes = runes.filter((t) => t.trialType === 'fix_bug').length;
+      check(
+        codeRunes >= SKILL_RUNE_MIN_CODE && fixRunes <= SKILL_RUNE_MAX_FIX && codeRunes + fixRunes === runes.length,
+        `Realm "${realm.id}" Skill Runes need at least ${SKILL_RUNE_MIN_CODE} code and at most ${SKILL_RUNE_MAX_FIX} fix_bug runes, and no other types (has ${codeRunes} code, ${fixRunes} fix_bug)`
+      );
+      const runeTitles = new Set();
+      const otherTitles = new Set(realmTrials.filter((t) => t.skillRuneFor === undefined).map((t) => t.title));
+      const bossReward = byId.get(realmBossTrialId)?.shardReward;
+      check(
+        runes.length === SKILL_RUNES_PER_REALM,
+        `Realm "${realm.id}" has ${runes.length} Skill Runes, expected ${SKILL_RUNES_PER_REALM}`
+      );
+      check(
+        Number.isInteger(realm.skillRunesRequired) && realm.skillRunesRequired >= 1 && realm.skillRunesRequired <= runes.length,
+        `Realm "${realm.id}" skillRunesRequired must be a whole number from 1 to its Skill Rune count (${runes.length})`
+      );
+      for (const rune of runes) {
+        const source = byId.get(rune.skillRuneFor);
+        check(SKILL_RUNE_ID.test(rune.id), `Skill Rune "${rune.id}" id must end in -r<number>`);
+        check(!rune.isBonus, `Skill Rune "${rune.id}" must not also be a bonus trial`);
+        check(rune.id !== realmBossTrialId, `Skill Rune "${rune.id}" must not be the realm boss`);
+        check(Boolean(source), `Skill Rune "${rune.id}" skillRuneFor "${rune.skillRuneFor}" is not a trial in realm "${realm.id}"`);
+        // Structure
+        check(
+          typeof rune.title === 'string' && rune.title.startsWith(SKILL_RUNE_TITLE_PREFIX),
+          `Skill Rune "${rune.id}" title must start with "${SKILL_RUNE_TITLE_PREFIX}"`
+        );
+        check(
+          !runeTitles.has(rune.title) && !otherTitles.has(rune.title),
+          `Skill Rune "${rune.id}" title "${rune.title}" repeats another title in realm "${realm.id}"`
+        );
+        runeTitles.add(rune.title);
+        check(rune.introChoice === undefined, `Skill Rune "${rune.id}" must not have an introChoice: runes teach nothing new`);
+        check(rune.unlockId === null, `Skill Rune "${rune.id}" unlockId must be null`);
+        if (rune.trialType === 'code') {
+          check(
+            Array.isArray(rune.variants) && rune.variants.length > 0,
+            `Skill Rune "${rune.id}" is a code rune and needs at least one variant so a hard-coded answer fails`
+          );
+        }
+        if (rune.trialType === 'fix_bug') {
+          check(typeof rune.bugSummary === 'string' && rune.bugSummary.trim(), `Skill Rune "${rune.id}" is a fix_bug rune and needs a bugSummary`);
+        }
+        const floor = SKILL_RUNE_SHARD_REWARD[eraId];
+        check(
+          floor === undefined || rune.shardReward === floor,
+          `Skill Rune "${rune.id}" shardReward must be ${floor}, the ${eraId} drill floor`
+        );
+        check(
+          !Number.isInteger(bossReward) || rune.shardReward < bossReward,
+          `Skill Rune "${rune.id}" must pay less than the realm boss (${bossReward})`
+        );
+        if (source) {
+          check(
+            source.id !== realmBossTrialId && !source.isBonus && source.skillRuneFor === undefined,
+            `Skill Rune "${rune.id}" must repeat a regular lesson, not "${source.id}"`
+          );
+          // Realm fit: practise the source lesson's skill, using only concepts taught so far
+          const runeConcepts = Array.isArray(rune.concepts) ? rune.concepts : [];
+          const sourceConcepts = new Set(Array.isArray(source.concepts) ? source.concepts : []);
+          check(
+            runeConcepts.some((c) => sourceConcepts.has(c)),
+            `Skill Rune "${rune.id}" must share at least one concept with the lesson it repeats ("${source.id}": ${[...sourceConcepts].join(', ')})`
+          );
+          const taught = conceptsTaughtAfter.get(source.id) || new Set();
+          const untaught = runeConcepts.filter((c) => !taught.has(c));
+          check(
+            untaught.length === 0,
+            `Skill Rune "${rune.id}" tags concepts not taught by the time "${source.id}" is solved: ${untaught.join(', ')}`
+          );
+          check(
+            realmTrials.indexOf(source) < realmTrials.indexOf(rune),
+            `Skill Rune "${rune.id}" must come after the lesson it repeats ("${source.id}") in the trials list`
+          );
+        }
       }
     }
   }
@@ -320,6 +621,10 @@ function main() {
     .filter((f) => f.endsWith('.json') && f !== 'schema.json')
     .sort();
 
+  // A save records an opened chest and a found easter egg by id alone, with no realm beside it,
+  // so two realms sharing an id share the loot: open one and the other counts as opened too.
+  // Copying or mirroring a map is exactly how that happens.
+  const lootOwner = new Map();
   for (const file of mapFiles) {
     const expectedRealmId = file.replace(/\.json$/, '');
     check(seenRealmIds.has(expectedRealmId), `Orphan map file with no matching realm: content/maps/${file}`);
@@ -376,11 +681,139 @@ function main() {
       }
     }
 
+    // Skill Rune markers: one per rune, gated on the lesson it repeats, on a free walkable tile
+    const runeEntities = (Array.isArray(map.entities) ? map.entities : []).filter(
+      (e) => isPlainObject(e) && e.type === 'skill_rune'
+    );
+    const expectedRunes = skillRunesByRealm.get(expectedRealmId) || [];
+    for (const rune of expectedRunes) {
+      const markers = runeEntities.filter((e) => e.refId === rune.id);
+      check(markers.length === 1, `Map ${file}: Skill Rune "${rune.id}" needs exactly one skill_rune marker (found ${markers.length})`);
+      const m = markers[0];
+      if (!m) continue;
+      check(
+        m.requiredTrialId === rune.source,
+        `Map ${file}: Skill Rune marker "${m.id}" must have requiredTrialId "${rune.source}"`
+      );
+      check(m.label === rune.title, `Map ${file}: Skill Rune marker "${m.id}" label must copy the trial title`);
+      const row = Array.isArray(layers?.collision) ? layers.collision[m.y] : null;
+      check(Array.isArray(row) && row[m.x] === 0, `Map ${file}: Skill Rune marker "${m.id}" sits on a blocked tile`);
+      const sharing = (map.entities || []).filter((e) => isPlainObject(e) && e !== m && e.x === m.x && e.y === m.y);
+      check(sharing.length === 0, `Map ${file}: Skill Rune marker "${m.id}" shares its tile with "${sharing[0]?.id}"`);
+
+      // Realm fit on the map: near its lesson, clear of the arrival spot and other markers, and reachable
+      const sourceMarker = (map.entities || []).find((e) => isPlainObject(e) && e.type === 'trial' && e.refId === rune.source);
+      check(Boolean(sourceMarker), `Map ${file}: no trial marker for "${rune.source}", the lesson Skill Rune "${rune.id}" repeats`);
+      if (sourceMarker) {
+        const d = Math.hypot(m.x - sourceMarker.x, m.y - sourceMarker.y);
+        check(
+          d <= SKILL_RUNE_MAX_TILES_FROM_SOURCE,
+          `Map ${file}: Skill Rune marker "${m.id}" is ${d.toFixed(1)} tiles from its lesson's marker (max ${SKILL_RUNE_MAX_TILES_FROM_SOURCE})`
+        );
+      }
+      if (isPlainObject(map.spawn)) {
+        const ds = Math.hypot(m.x - map.spawn.x, m.y - map.spawn.y);
+        check(
+          ds >= SKILL_RUNE_MIN_TILES_FROM_SPAWN,
+          `Map ${file}: Skill Rune marker "${m.id}" is ${ds.toFixed(1)} tiles from spawn (min ${SKILL_RUNE_MIN_TILES_FROM_SPAWN}), so a new player would meet it before their first lesson`
+        );
+      }
+      const crowd = (map.entities || []).find(
+        (e) => isPlainObject(e) && e !== m && Math.hypot(e.x - m.x, e.y - m.y) < SKILL_RUNE_MIN_TILES_FROM_OTHERS
+      );
+      check(
+        !crowd,
+        `Map ${file}: Skill Rune marker "${m.id}" is within ${SKILL_RUNE_MIN_TILES_FROM_OTHERS} tiles of "${crowd?.id}"`
+      );
+      const core = coreLessonsByRealm.get(expectedRealmId) || [];
+      const k = core.indexOf(rune.source);
+      if (k >= 0 && isPlainObject(map.spawn) && Array.isArray(layers?.collision)) {
+        const reach = reachableTiles(map, new Set(core.slice(0, k + 1)));
+        check(
+          reach.has(`${m.x},${m.y}`),
+          `Map ${file}: Skill Rune marker "${m.id}" cannot be reached once the lessons up to "${rune.source}" are solved`
+        );
+      }
+    }
+    for (const e of runeEntities) {
+      check(
+        expectedRunes.some((r) => r.id === e.refId),
+        `Map ${file}: skill_rune marker "${e.id}" points at "${e.refId}", which is not a Skill Rune in this realm`
+      );
+    }
+
     if (spawnInBounds && Array.isArray(layers?.collision) && Array.isArray(layers.collision[map.spawn.y])) {
       check(
         layers.collision[map.spawn.y][map.spawn.x] === 0,
         `Map ${file}: spawn (${map.spawn.x}, ${map.spawn.y}) is blocked by collision tile`
       );
+    }
+
+    // The gate chain. A trial marker's dynamicTiles open the ground the next one stands on, and the
+    // last one opens the route to the dragon's vault, so a marker that loses its dynamicTiles shuts
+    // the realm for good. Walk the chain: every marker, the vault, the bonus and both portals must be
+    // reachable from spawn once the trials they wait on are solved.
+    for (const e of map.entities || []) {
+      if (!isPlainObject(e) || (e.type !== 'chest' && e.type !== 'easter_egg')) continue;
+      const prev = lootOwner.get(e.id);
+      check(
+        prev === undefined,
+        `Map ${file}: ${e.type} "${e.id}" already belongs to ${prev}, and a save keys loot on the id alone, so opening one would count for both`
+      );
+      if (prev === undefined) lootOwner.set(e.id, file);
+    }
+
+    if (spawnInBounds && Array.isArray(layers?.collision)) {
+      const core = coreLessonsByRealm.get(expectedRealmId) || [];
+      const reachCache = new Map();
+      const reachAfter = (n) => {
+        if (!reachCache.has(n)) reachCache.set(n, reachableTiles(map, new Set(core.slice(0, n))));
+        return reachCache.get(n);
+      };
+      // Standing beside something is enough to use it: world.js takes the nearest within 1.85 tiles.
+      const withinReach = (reach, e) => {
+        for (let dx = -1; dx <= 1; dx += 1) {
+          for (let dy = -1; dy <= 1; dy += 1) {
+            if (reach.has(`${e.x + dx},${e.y + dy}`)) return true;
+          }
+        }
+        return false;
+      };
+      for (const e of map.entities || []) {
+        if (!isPlainObject(e) || !Number.isInteger(e.x) || !Number.isInteger(e.y)) continue;
+        if (!GATED_ENTITY_TYPES.has(e.type)) continue;
+        const own = e.type === 'trial' ? core.indexOf(e.refId) : -1;
+        let n;
+        if (own >= 0) {
+          n = own;
+        } else {
+          const req = core.indexOf(e.requiredTrialId);
+          n = e.requiredTrialId ? (req < 0 ? core.length : req + 1) : 0;
+        }
+        check(
+          withinReach(reachAfter(n), e),
+          `Map ${file}: ${e.type} "${e.id}" at (${e.x}, ${e.y}) cannot be walked to ${
+            n === 0 ? 'on arrival' : `once "${core[n - 1]}" is solved`
+          }, so the realm cannot be finished: a gate on the way to it is missing its dynamicTiles`
+        );
+      }
+
+      // Two things the hero can use must not share a tile. world.js picks the nearest with a strict
+      // "<", so whichever is listed first always wins and the other can never be used at all.
+      const byTile = new Map();
+      for (const e of map.entities || []) {
+        if (!isPlainObject(e) || !Number.isInteger(e.x) || !Number.isInteger(e.y)) continue;
+        const key = `${e.x},${e.y}`;
+        if (byTile.has(key)) {
+          errors.push(
+            `Map ${file}: "${e.id}" shares tile (${e.x}, ${e.y}) with "${byTile.get(key)}", which is ` +
+              'listed first and always wins the nearest-entity pick, so "' +
+              `${e.id}" can never be used`
+          );
+        } else {
+          byTile.set(key, e.id);
+        }
+      }
     }
   }
 
@@ -399,6 +832,131 @@ passed = 0
 coding = 0
 cheat_passed = []
 seen_features = set()
+seen_after = {}
+fine_seen = set()
+fine_after = {}
+MAX_STARTER_STEPS = 25000
+
+class _StepLimitExceeded(Exception):
+    pass
+
+def _exec_guarded(code_obj, ns, max_steps=None):
+    if not max_steps:
+        exec(code_obj, ns)
+        return
+    steps = [0]
+    prev_trace = sys.gettrace()
+    def _tracer(frame, event, arg):
+        if event == "line":
+            steps[0] += 1
+            if steps[0] > max_steps:
+                raise _StepLimitExceeded(f"Exceeded {max_steps} execution steps")
+        return _tracer
+    sys.settrace(_tracer)
+    try:
+        exec(code_obj, ns)
+    finally:
+        sys.settrace(prev_trace)
+
+def fine_features(code):
+    """Every Python building block a piece of code uses: statement and value kinds, operators,
+    built-in commands and actions. Names the code defines itself (its own functions, classes,
+    and class actions) are not new pieces to the player."""
+    try:
+        tree = ast.parse(code or "")
+    except SyntaxError:
+        return set()
+    own = {n.name for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
+    f = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and (
+            (isinstance(n.func, ast.Name) and n.func.id in own) or (isinstance(n.func, ast.Attribute) and n.func.attr in own)
+        ):
+            f.add("Call")
+            continue
+        name = type(n).__name__
+        if name in ("Module", "Expr", "Load", "Store", "Del", "Name"):
+            continue
+        f.add(name)
+        if isinstance(n, (ast.BinOp, ast.AugAssign, ast.BoolOp, ast.UnaryOp)):
+            f.add("op:" + type(n.op).__name__)
+        elif isinstance(n, ast.Compare):
+            for o in n.ops:
+                f.add("op:" + type(o).__name__)
+        elif isinstance(n, ast.Call):
+            if isinstance(n.func, ast.Name):
+                f.add("call:" + n.func.id)
+            elif isinstance(n.func, ast.Attribute):
+                f.add("method:" + n.func.attr)
+        elif isinstance(n, ast.Constant):
+            f.add("const:" + type(n.value).__name__)
+    return f
+
+def fine_teach(t):
+    out = set()
+    for c in t.get("teachCode") or []:
+        out |= fine_features(c)
+    return out
+
+def _calls(tree, names):
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call):
+            f = n.func
+            if isinstance(f, ast.Name) and f.id in names: return True
+            if isinstance(f, ast.Attribute) and f.attr in names: return True
+    return False
+
+def _has(tree, types):
+    return any(isinstance(n, types) for n in ast.walk(tree))
+
+def _nested_loop(tree):
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.For, ast.While)):
+            for d in ast.walk(n):
+                if d is not n and isinstance(d, (ast.For, ast.While)): return True
+    return False
+
+def _nested_dict(tree):
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Dict) and any(isinstance(v, ast.Dict) for v in n.values): return True
+        if isinstance(n, ast.Subscript) and isinstance(n.value, ast.Subscript): return True
+    return False
+
+CONCEPT_SIGNATURES = {
+    "while_loops":            lambda t: _has(t, ast.While),
+    "for_loops":              lambda t: _has(t, (ast.For, ast.comprehension)),
+    "list_iteration":         lambda t: _has(t, (ast.For, ast.comprehension)),
+    "nested_loops":           _nested_loop,
+    "functions_def":          lambda t: _has(t, ast.FunctionDef),
+    "functions_return":       lambda t: any(isinstance(n, ast.Return) and n.value is not None for n in ast.walk(t)),
+    "classes_intro":          lambda t: _has(t, ast.ClassDef),
+    "class_inheritance":      lambda t: any(isinstance(n, ast.ClassDef) and n.bases for n in ast.walk(t)),
+    "lists":                  lambda t: _has(t, (ast.List, ast.ListComp)) or _calls(t, {"list", "sorted", "split"}),
+    "list_comprehensions":    lambda t: _has(t, ast.ListComp),
+    "generator_expressions":  lambda t: _has(t, ast.GeneratorExp),
+    "dictionaries":           lambda t: _has(t, (ast.Dict, ast.DictComp)) or _calls(t, {"dict"}),
+    "dict_iteration":         lambda t: _calls(t, {"items", "keys", "values"}),
+    "dictionaries_nested":    _nested_dict,
+    "sets":                   lambda t: _has(t, (ast.Set, ast.SetComp)) or _calls(t, {"set", "frozenset"}),
+    "tuples":                 lambda t: _has(t, ast.Tuple) or _calls(t, {"tuple", "zip", "enumerate", "divmod"}),
+    "error_handling":         lambda t: _has(t, (ast.Try, ast.Raise, ast.Assert)),
+    "f_strings":              lambda t: _has(t, ast.JoinedStr),
+    "range_function":         lambda t: _calls(t, {"range"}),
+    "conditionals_if":        lambda t: _has(t, (ast.If, ast.IfExp)),
+    "conditionals_elif_else": lambda t: any(isinstance(n, ast.If) and n.orelse for n in ast.walk(t)),
+    "sorting_lambdas":        lambda t: _has(t, ast.Lambda) or _calls(t, {"sorted", "sort"}),
+    "type_conversion":        lambda t: _calls(t, {"int", "str", "float", "bool"}),
+}
+
+def concept_backed(concept, code):
+    sig = CONCEPT_SIGNATURES.get(concept)
+    if sig is None or not (code or "").strip():
+        return True
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return True
+    return bool(sig(tree))
 
 def extract_features(code):
     feats = set()
@@ -510,24 +1068,49 @@ def values_match(actual, expected):
         return math.isclose(float(actual), expected, rel_tol=1e-6, abs_tol=1e-6)
     return actual == expected
 
-def run_trial_code(code, test_code, required, variants):
+def make_mock_input(values):
+    queue = [str(v) for v in values]
+    def _mock_input(prompt=""):
+        if not queue:
+            raise EOFError(
+                "Your spell called input() again after every input line was already read! Check your loop stopping rule (like breaking on 'STOP' or 'END')."
+            )
+        return queue.pop(0)
+    return _mock_input
+
+def run_trial_code(code, test_code, required, variants, mock_inputs=None, max_steps=None):
     missing = check_constructs(code, required)
     if missing:
         return False, f"Missing required constructs: {missing}", {}
     ns = {"say": print, "shout": shout_fn}
+    if isinstance(mock_inputs, list) and len(mock_inputs) > 0:
+        ns["input"] = make_mock_input(mock_inputs)
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        exec(compile(code, "<student>", "exec"), ns)
+        _exec_guarded(compile(code, "<student>", "exec"), ns, max_steps)
     ns["OUTPUT"] = buf.getvalue()
     exec(compile(test_code, "<test>", "exec"), ns)
     for idx, v in enumerate(variants or []):
         overrides = v.get("overrides", {})
+        if not isinstance(overrides, dict):
+            overrides = {}
+        v_mock_inputs = None
+        overrides_for_vars = overrides
+        if isinstance(v.get("mockInputs"), list):
+            v_mock_inputs = v.get("mockInputs")
+        elif isinstance(overrides.get("mockInputs"), list):
+            v_mock_inputs = overrides.get("mockInputs")
+            overrides_for_vars = {k: val for k, val in overrides.items() if k != "mockInputs"}
+        elif isinstance(mock_inputs, list) and len(mock_inputs) > 0:
+            v_mock_inputs = mock_inputs
         v_ns = {"say": print, "shout": shout_fn}
-        v_ns.update(copy.deepcopy(overrides))
+        if isinstance(v_mock_inputs, list):
+            v_ns["input"] = make_mock_input(v_mock_inputs)
+        v_ns.update(copy.deepcopy(overrides_for_vars))
         v_buf = io.StringIO()
-        compiled = rewrite_overrides(code, overrides)
+        compiled = rewrite_overrides(code, overrides_for_vars)
         with contextlib.redirect_stdout(v_buf):
-            exec(compiled, v_ns)
+            _exec_guarded(compiled, v_ns, max_steps)
         v_out = v_buf.getvalue().strip()
         v_ns["OUTPUT"] = v_buf.getvalue()
         if "expectOutput" in v and v["expectOutput"] is not None:
@@ -541,18 +1124,302 @@ def run_trial_code(code, test_code, required, variants):
             exec(compile(v["testCode"], f"<variant_{idx}>", "exec"), v_ns)
     return True, None, ns
 
+def build_arena_env(arena_cfg, extra_env=None):
+    tiles = list(arena_cfg.get("tiles") or [])
+    height = len(tiles)
+    width = len(tiles[0]) if height > 0 else 0
+    hero_start = arena_cfg.get("heroStart") or {"x": 0, "y": 0}
+    boss_pos = arena_cfg.get("bossPos") or {"x": width - 1, "y": 0}
+    cast_pad = arena_cfg.get("castPad")
+    switches_list = list(arena_cfg.get("switches") or [])
+    hazards_list = list(arena_cfg.get("hazards") or [])
+    shield_val = arena_cfg.get("shield")
+    rune_val = arena_cfg.get("rune")
+
+    switch_by_pos = {(int(s["x"]), int(s["y"])): s.get("id", f"sw_{i}") for i, s in enumerate(switches_list)}
+    hazard_by_pos = {(int(h["x"]), int(h["y"])): h.get("kind", "hazard") for h in hazards_list}
+    dirs = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
+
+    state = {
+        "x": int(hero_start.get("x", 0)),
+        "y": int(hero_start.get("y", 0)),
+        "switches": [],
+        "spells": [],
+        "spellsOnPad": [],
+        "bumps": 0,
+        "hazardsHit": 0,
+        "steps": 0,
+        "actions": [],
+    }
+    MAX_STEPS = 120
+
+    def tile_at(x, y):
+        if y < 0 or y >= height or x < 0 or x >= width:
+            return "#"
+        return tiles[y][x]
+
+    def is_hazard_pos(x, y):
+        return tile_at(x, y) == "H" or (x, y) in hazard_by_pos
+
+    def is_blocked_pos(x, y):
+        t = tile_at(x, y)
+        if t in ("#", "B", "D"):
+            return True
+        if x == int(boss_pos.get("x", -1)) and y == int(boss_pos.get("y", -1)):
+            return True
+        return False
+
+    def bump_step():
+        state["steps"] += 1
+        if state["steps"] > MAX_STEPS:
+            raise RuntimeError("Too many arena actions! Check your loop so your hero does not move forever.")
+
+    def do_move(d):
+        bump_step()
+        dx, dy = dirs[d]
+        hx, hy = state["x"], state["y"]
+        nx, ny = hx + dx, hy + dy
+        if is_blocked_pos(nx, ny):
+            state["bumps"] += 1
+            state["actions"].append({"type": "bump", "dir": d, "x": hx, "y": hy, "tx": nx, "ty": ny})
+            return False
+        if is_hazard_pos(nx, ny):
+            state["hazardsHit"] += 1
+            state["actions"].append({"type": "hazard", "dir": d, "x": hx, "y": hy, "tx": nx, "ty": ny, "kind": hazard_by_pos.get((nx, ny), "hazard")})
+            return False
+        state["x"], state["y"] = nx, ny
+        state["actions"].append({"type": "move", "dir": d, "from": [hx, hy], "to": [nx, ny]})
+        return True
+
+    def parse_dir(direction):
+        if not isinstance(direction, str):
+            raise TypeError('Direction must be text like "up", "down", "left", or "right"')
+        key = direction.strip().lower()
+        if key not in dirs:
+            raise ValueError(f'Unknown direction "{direction}". Use "up", "down", "left", or "right".')
+        return key
+
+    def can_move(direction):
+        key = parse_dir(direction)
+        dx, dy = dirs[key]
+        return not is_blocked_pos(state["x"] + dx, state["y"] + dy)
+
+    def is_hazard(direction):
+        key = parse_dir(direction)
+        dx, dy = dirs[key]
+        return is_hazard_pos(state["x"] + dx, state["y"] + dy)
+
+    def interact():
+        bump_step()
+        pos = (state["x"], state["y"])
+        hit = False
+        sw_id = None
+        if pos in switch_by_pos:
+            sw_id = switch_by_pos[pos]
+            hit = True
+        elif tile_at(pos[0], pos[1]) == "S":
+            sw_id = f"sw_{pos[0]}_{pos[1]}"
+            hit = True
+        if hit and sw_id not in state["switches"]:
+            state["switches"].append(sw_id)
+        state["actions"].append({"type": "interact", "x": pos[0], "y": pos[1], "hit": hit, "switchId": sw_id})
+        return hit
+
+    def cast_spell(value):
+        bump_step()
+        on_pad = True
+        if isinstance(cast_pad, dict):
+            on_pad = (state["x"] == int(cast_pad.get("x", -1)) and state["y"] == int(cast_pad.get("y", -1)))
+        state["spells"].append(value)
+        if on_pad:
+            state["spellsOnPad"].append(value)
+        state["actions"].append({"type": "spell", "x": state["x"], "y": state["y"], "value": value, "onPad": on_pad})
+        return value
+
+    def at_goal():
+        pos = (state["x"], state["y"])
+        if pos in switch_by_pos or tile_at(pos[0], pos[1]) in ("S", "G"):
+            return True
+        if isinstance(cast_pad, dict) and pos[0] == int(cast_pad.get("x", -1)) and pos[1] == int(cast_pad.get("y", -1)):
+            return True
+        return False
+
+    def read_boss_shield():
+        return copy.deepcopy(shield_val)
+
+    def scan_rune():
+        return copy.deepcopy(rune_val)
+
+    ns = {
+        "say": print,
+        "shout": shout_fn,
+        "move_up": lambda: do_move("up"),
+        "move_down": lambda: do_move("down"),
+        "move_left": lambda: do_move("left"),
+        "move_right": lambda: do_move("right"),
+        "interact": interact,
+        "cast_spell": cast_spell,
+        "can_move": can_move,
+        "is_hazard": is_hazard,
+        "at_goal": at_goal,
+        "read_boss_shield": read_boss_shield,
+        "scan_rune": scan_rune,
+    }
+    if isinstance(arena_cfg.get("envVars"), dict):
+        ns.update(copy.deepcopy(arena_cfg["envVars"]))
+    if isinstance(extra_env, dict):
+        ns.update(copy.deepcopy(extra_env))
+
+    def finalize_arena():
+        on_pad = True
+        if isinstance(cast_pad, dict):
+            on_pad = (state["x"] == int(cast_pad.get("x", -1)) and state["y"] == int(cast_pad.get("y", -1)))
+        return {
+            "hero": {"x": state["x"], "y": state["y"]},
+            "switches": list(state["switches"]),
+            "allSwitches": len(switches_list),
+            "spells": list(state["spells"]),
+            "spellsOnPad": list(state["spellsOnPad"]),
+            "bumps": state["bumps"],
+            "hazardsHit": state["hazardsHit"],
+            "steps": state["steps"],
+            "onCastPad": on_pad,
+            "actions": list(state["actions"]),
+        }
+
+    return ns, finalize_arena
+
+def run_boss_phase(code, phase):
+    required = phase.get("requiredConstructs") or []
+    missing = check_constructs(code, required)
+    if missing:
+        return False, f"Missing required constructs: {missing}"
+    arena_cfg = copy.deepcopy(phase.get("arena") or {})
+    ns, finalize = build_arena_env(arena_cfg)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        exec(compile(code, "<student>", "exec"), ns)
+    ns["OUTPUT"] = buf.getvalue()
+    arena_out = finalize()
+    ns["ARENA"] = arena_out
+    ns["ACTIONS"] = arena_out["actions"]
+    exec(compile(phase.get("testCode") or "", "<test>", "exec"), ns)
+
+    for idx, v in enumerate(phase.get("variants") or []):
+        overrides = v.get("overrides") or {}
+        v_arena = copy.deepcopy(arena_cfg)
+        if isinstance(v.get("arena"), dict):
+            v_arena.update(copy.deepcopy(v["arena"]))
+        v_ns, v_finalize = build_arena_env(v_arena, v.get("envVars"))
+        v_ns.update(copy.deepcopy(overrides))
+        v_buf = io.StringIO()
+        compiled = rewrite_overrides(code, overrides) if overrides else compile(code, f"<variant_{idx}>", "exec")
+        with contextlib.redirect_stdout(v_buf):
+            exec(compiled, v_ns)
+        v_out = v_buf.getvalue().strip()
+        v_ns["OUTPUT"] = v_buf.getvalue()
+        v_arena_out = v_finalize()
+        v_ns["ARENA"] = v_arena_out
+        v_ns["ACTIONS"] = v_arena_out["actions"]
+        if "expectOutput" in v and v["expectOutput"] is not None:
+            if v_out != str(v["expectOutput"]).strip():
+                return False, f"Variant[{idx}] output mismatch: expected {v['expectOutput']!r}, got {v_out!r}"
+        if "expectVars" in v and v["expectVars"]:
+            for k, expected_val in v["expectVars"].items():
+                if k not in v_ns or not values_match(v_ns[k], expected_val):
+                    return False, f"Variant[{idx}] var {k!r} mismatch: expected {expected_val!r}, got {v_ns.get(k)!r}"
+        v_test = v.get("testCode") or phase.get("testCode") or ""
+        if v_test.strip():
+            exec(compile(v_test, f"<variant_{idx}_test>", "exec"), v_ns)
+    return True, None
+
 for t in trials:
     tid = f"{t['eraId']}/{t['id']}"
+    if t["trialType"] == "boss_battle" and t.get("bossBattle"):
+        phases = t["bossBattle"].get("phases") or []
+        all_phase_feats = set()
+        for p_idx, phase in enumerate(phases):
+            pid = f"{tid}[{phase.get('id', p_idx)}]"
+            p_code = phase.get("referenceSolution") or ""
+            all_phase_feats |= extract_features(p_code)
+            coding += 1
+            try:
+                ast.parse(p_code)
+            except SyntaxError as e:
+                errs.append(f"Boss phase {pid} referenceSolution SyntaxError: {e}")
+                continue
+            try:
+                ok, msg = run_boss_phase(p_code, phase)
+                if ok:
+                    passed += 1
+                else:
+                    errs.append(f"Boss phase {pid} referenceSolution failed: {msg}")
+            except Exception as e:
+                errs.append(f"Boss phase {pid} referenceSolution failed: {type(e).__name__}: {e}")
+            starter_std = (phase.get("starterCode") or {}).get("standard", "")
+            if starter_std.strip():
+                try:
+                    s_ok, _ = run_boss_phase(starter_std, phase)
+                    if s_ok:
+                        errs.append(f"Boss phase {pid}: starterCode.standard already passes without player edits!")
+                except Exception:
+                    pass
+        if t["isBoss"] or t["isBonus"]:
+            new_feats = sorted(all_phase_feats - seen_features)
+            if new_feats:
+                errs.append(f"Trial {tid}: debuts features in boss trial: {', '.join(new_feats)}")
+        continue
+
     code = t["referenceSolution"]
     code_for_feats = code or t["codeSnippet"]
     feats = extract_features(code_for_feats)
-    if t["isBoss"] or t["isBonus"]:
+    if t.get("skillRuneFor"):
+        # A Skill Rune unlocks right after the lesson it repeats, so it may only use
+        # the Python pieces the player had seen in a required lesson by then.
+        known = fine_after.get(t["skillRuneFor"], fine_seen)
+        new_feats = sorted(fine_teach(t) - known)
+        if new_feats:
+            errs.append(f"Trial {tid}: Skill Rune uses Python not yet taught by {t['skillRuneFor']}: {', '.join(new_feats)}")
+    elif t["isBoss"] or t["isBonus"]:
         new_feats = sorted(feats - seen_features)
         if new_feats:
             kind = "bonus" if t["isBonus"] else "boss"
             errs.append(f"Trial {tid}: debuts features in {kind} trial: {', '.join(new_feats)}")
     else:
         seen_features |= feats
+    if not t.get("skillRuneFor"):
+        seen_after[t["id"]] = frozenset(seen_features)
+        if not t["isBonus"]:
+            fine_seen |= fine_teach(t)
+        fine_after[t["id"]] = frozenset(fine_seen)
+
+    if t["trialType"] == "code" and t.get("skillRuneFor") and code.strip():
+        # A Skill Rune's variant is what stops a hard-coded answer passing, so it has to
+        # change one of the values the solution starts from. An empty "overrides" reruns the
+        # same code against the same answer and proves nothing. Trials that bind no name at
+        # the top level, like the first realm's one-line say(), have nothing to vary.
+        try:
+            top_names = {
+                st.targets[0].id
+                for st in ast.parse(code).body
+                if isinstance(st, ast.Assign) and len(st.targets) == 1
+                and isinstance(st.targets[0], ast.Name)
+            }
+        except SyntaxError:
+            top_names = set()
+        trial_mocks = t.get("mockInputs") or []
+        has_mock_variant = bool(trial_mocks) and any(
+            (isinstance((v or {}).get("mockInputs"), list) and (v or {}).get("mockInputs") != trial_mocks)
+            or (isinstance(((v or {}).get("overrides") or {}).get("mockInputs"), list) and ((v or {}).get("overrides") or {}).get("mockInputs") != trial_mocks)
+            for v in (t["variants"] or [])
+        )
+        if top_names and not has_mock_variant and not any(
+            set((v or {}).get("overrides") or {}) & top_names for v in (t["variants"] or [])
+        ):
+            errs.append(
+                f"Trial {tid}: Skill Rune needs a variant that overrides one of its own values "
+                f"({', '.join(sorted(top_names))}); an empty overrides lets a hard-coded answer pass"
+            )
 
     if t["trialType"] not in ("code", "fix_bug") or not code.strip() or not t["testCode"].strip():
         continue
@@ -573,8 +1440,21 @@ for t in trials:
         errs.append(f"Trial {tid}: uses 'while' in referenceSolution but concepts={sorted(concepts)}")
     if "try" in feats and "error_handling" not in concepts:
         errs.append(f"Trial {tid}: uses 'try' in referenceSolution but concepts={sorted(concepts)}")
+
+    # Reverse of the checks above: a declared concept the code never demonstrates.
+    # The checks above only catch a MISSING tag; without this one, a tag claiming
+    # something the trial does not contain is silent, and the concepts a player
+    # sees as pills (and a parent sees in the weekly digest) drift from the lesson.
+    # Only concepts with an unambiguous AST signature are checked.
+    unbacked = sorted(c for c in concepts if c in CONCEPT_SIGNATURES
+                      and not concept_backed(c, code_for_feats))
+    if unbacked:
+        errs.append(
+            f"Trial {tid}: concepts {unbacked} are not demonstrated by its code "
+            f"(concepts={sorted(concepts)})"
+        )
     try:
-        ok, msg, ns = run_trial_code(code, t["testCode"], t.get("requiredConstructs") or [], t.get("variants") or [])
+        ok, msg, ns = run_trial_code(code, t["testCode"], t.get("requiredConstructs") or [], t.get("variants") or [], t.get("mockInputs") or [])
         if ok:
             passed += 1
         else:
@@ -584,10 +1464,49 @@ for t in trials:
         errs.append(f"Trial {tid} referenceSolution failed: {type(e).__name__}: {e}")
         continue
 
+    # Explorer starter code on code / fix_bug trials must never pass testCode + requiredConstructs unmodified.
+    starter_exp = t.get("starterExplorer") or ""
+    if starter_exp.strip():
+        try:
+            exp_ok, _, _ = run_trial_code(
+                starter_exp,
+                t["testCode"],
+                t.get("requiredConstructs") or [],
+                [],
+                t.get("mockInputs") or [],
+                max_steps=MAX_STARTER_STEPS,
+            )
+        except BaseException:
+            exp_ok = False
+        if exp_ok:
+            errs.append(f"Trial {tid}: starterCode.explorer already passes testCode + requiredConstructs before the player edits it")
+
+    if t.get("skillRuneFor"):
+        # A rune's starter code must not already pass (lesson-authoring rule 4).
+        tiers = [("standard", t.get("starterStandard") or "")]
+        if t["trialType"] == "fix_bug":
+            tiers.append(("challenge", t.get("starterChallenge") or ""))
+        for tier, starter in tiers:
+            if not starter.strip():
+                continue
+            try:
+                s_ok, _, _ = run_trial_code(
+                    starter,
+                    t["testCode"],
+                    t.get("requiredConstructs") or [],
+                    t.get("variants") or [],
+                    t.get("mockInputs") or [],
+                    max_steps=MAX_STARTER_STEPS,
+                )
+            except BaseException:
+                s_ok = False
+            if s_ok:
+                errs.append(f"Trial {tid}: Skill Rune starterCode.{tier} already passes before the player edits it")
+
     if check_cheats:
         cheat_lines = []
         for k, v in ns.items():
-            if k in ("__builtins__", "say", "shout", "OUTPUT"):
+            if k in ("__builtins__", "say", "shout", "input", "OUTPUT"):
                 continue
             if isinstance(v, (int, float, str, bool, type(None), list, dict, tuple)):
                 cheat_lines.append(f"{k} = {v!r}")
@@ -597,7 +1516,7 @@ for t in trials:
                 cheat_lines.append(f"print({line!r})")
         cheat_code = "\\n".join(cheat_lines) + "\\n"
         try:
-            c_ok, _, _ = run_trial_code(cheat_code, t["testCode"], t.get("requiredConstructs") or [], t.get("variants") or [])
+            c_ok, _, _ = run_trial_code(cheat_code, t["testCode"], t.get("requiredConstructs") or [], t.get("variants") or [], t.get("mockInputs") or [])
             if c_ok:
                 cheat_passed.append(tid)
         except Exception:

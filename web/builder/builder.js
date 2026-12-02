@@ -1,6 +1,7 @@
 // Pyria Parent & Builder Console — Live Progress Stream, Difficulty Tuning & Story Editor
 
 import { renderQrSvg } from '/js/qr.js?v=20261127n';
+import { LOCALE_LABELS, SUPPORTED_LOCALES } from '/js/i18n.js?v=20261201a';
 
 const POLL_INTERVAL_MS = 2500;
 const PASSCODE_STORAGE_KEY = 'pyria_builder_passcode';
@@ -45,6 +46,7 @@ const state = {
     realmId: '',
     trialType: '',
     difficulty: 'all',
+    source: 'all',
     days: '30',
     since: '',
     flag: 'all',
@@ -338,10 +340,14 @@ function openAddChildHeroModal() {
         </select>
       </div>
     </div>
-    <label class="control-group checkbox-control">
-      <input id="add-hero-tracebacks" type="checkbox" />
-      <span>Show Raw Python Tracebacks</span>
-    </label>
+    <div class="field">
+      <label for="add-hero-tracebacks">Python Tracebacks</label>
+      <select id="add-hero-tracebacks" class="input">
+        <option value="" selected>Auto (On in Realm 7+)</option>
+        <option value="true">Always Show</option>
+        <option value="false">Always Hide</option>
+      </select>
+    </div>
     <div id="add-hero-error" class="console-error-msg hidden"></div>
     <div class="console-modal-footer">
       <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
@@ -367,15 +373,19 @@ function openAddChildHeroModal() {
     submitBtn.disabled = true;
     submitBtn.textContent = 'Creating...';
     try {
+      const tbChoice = $('#add-hero-tracebacks')?.value ?? '';
+      const heroPrefs = {
+        difficulty: $('#add-hero-diff')?.value || 'standard',
+        maxPipHints: Number($('#add-hero-hints')?.value ?? 3),
+      };
+      if (tbChoice === 'true' || tbChoice === 'false') {
+        heroPrefs.showRawTracebacks = tbChoice === 'true';
+      }
       const res = await apiFetch('/api/console/heroes', {
         method: 'POST',
         body: JSON.stringify({
           heroName,
-          preferences: {
-            difficulty: $('#add-hero-diff')?.value || 'standard',
-            maxPipHints: Number($('#add-hero-hints')?.value ?? 3),
-            showRawTracebacks: Boolean($('#add-hero-tracebacks')?.checked),
-          },
+          preferences: heroPrefs,
         }),
       });
       await loadProgressFull();
@@ -473,7 +483,25 @@ function openHeroPreferencesModal(save) {
   const prefs = save?.preferences && typeof save.preferences === 'object' ? save.preferences : {};
   const prefDiff = prefs.difficulty || 'standard';
   const prefHints = Number.isFinite(Number(prefs.maxPipHints)) ? Number(prefs.maxPipHints) : 3;
-  const prefTracebacks = Boolean(prefs.showRawTracebacks);
+  const prefTbVal =
+    typeof prefs.showRawTracebacks === 'boolean' ? String(prefs.showRawTracebacks) : '';
+  // Only offered once a second language ships. "Device default" leaves the
+  // choice to whatever the hero picks in game or the browser prefers.
+  const prefLocale = typeof prefs.locale === 'string' ? prefs.locale : '';
+  const languageField =
+    SUPPORTED_LOCALES.length > 1
+      ? `
+    <div class="field">
+      <label for="pref-modal-locale">Language</label>
+      <select id="pref-modal-locale" class="input">
+        <option value="" ${prefLocale === '' ? 'selected' : ''}>Device default</option>
+        ${SUPPORTED_LOCALES.map(
+          (locale) =>
+            `<option value="${escapeHtml(locale)}" lang="${escapeHtml(locale)}" ${prefLocale === locale ? 'selected' : ''}>${escapeHtml(LOCALE_LABELS[locale] || locale)}</option>`
+        ).join('')}
+      </select>
+    </div>`
+      : '';
 
   openConsoleModal(`
     <div class="console-modal-header">
@@ -502,10 +530,15 @@ function openHeroPreferencesModal(save) {
         </select>
       </div>
     </div>
-    <label class="control-group checkbox-control">
-      <input id="pref-modal-tracebacks" type="checkbox" ${prefTracebacks ? 'checked' : ''} />
-      <span>Show Raw Python Tracebacks</span>
-    </label>
+    <div class="field">
+      <label for="pref-modal-tracebacks">Python Tracebacks</label>
+      <select id="pref-modal-tracebacks" class="input">
+        <option value="" ${prefTbVal === '' ? 'selected' : ''}>Auto (On in Realm 7+)</option>
+        <option value="true" ${prefTbVal === 'true' ? 'selected' : ''}>Always Show</option>
+        <option value="false" ${prefTbVal === 'false' ? 'selected' : ''}>Always Hide</option>
+      </select>
+    </div>
+    ${languageField}
     <div id="pref-modal-error" class="console-error-msg hidden"></div>
     <div class="console-modal-footer">
       <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
@@ -518,14 +551,22 @@ function openHeroPreferencesModal(save) {
   submitBtn?.addEventListener('click', async () => {
     const difficulty = $('#pref-modal-diff')?.value || 'standard';
     const maxPipHints = Number($('#pref-modal-hints')?.value ?? 3);
-    const showRawTracebacks = Boolean($('#pref-modal-tracebacks')?.checked);
+    const tbVal = $('#pref-modal-tracebacks')?.value ?? '';
+    const prefPayload = { difficulty, maxPipHints };
+    if (tbVal === 'true' || tbVal === 'false') {
+      prefPayload.showRawTracebacks = tbVal === 'true';
+    }
+    // "Device default" is sent as null, which clears a language set earlier.
+    // Leaving it out would keep the old one, since preferences merge.
+    const localeSelect = $('#pref-modal-locale');
+    if (localeSelect) prefPayload.locale = localeSelect.value || null;
     if (errEl) errEl.classList.add('hidden');
     submitBtn.disabled = true;
     submitBtn.textContent = 'Saving...';
     try {
       await apiFetch(`/api/console/saves/${encodeURIComponent(save.id)}/preferences`, {
         method: 'PUT',
-        body: JSON.stringify({ difficulty, maxPipHints, showRawTracebacks }),
+        body: JSON.stringify(prefPayload),
       });
       closeConsoleModal();
       showToast(`Saved settings for "${save.heroName}"!`);
@@ -1387,6 +1428,7 @@ async function saveCurrentTrial() {
 
   const existing = (realm.trials || []).find((t) => t.id === trialId);
   const payload = {
+    ...(existing || {}),
     id: trialId,
     title: $('#te-title').value.trim(),
     storyPrompt: $('#te-story').value,
@@ -1486,11 +1528,17 @@ async function testCurrentTrialSolution() {
   const code = $('#te-reference').value;
   const testCode = $('#te-test').value;
 
+  const { realm } = getSelectedRealmObj();
+  const existing = (realm?.trials || []).find((t) => t.id === state.selectedTrialId);
   btn.disabled = true;
   btn.textContent = 'Testing in Pyodide...';
   try {
-    const { pyRunner } = await import('/js/pyRunner.js?v=20261127j');
-    const res = await pyRunner.runTrial(code, testCode, true);
+    const { pyRunner } = await import('/js/pyRunner.js?v=20261130a');
+    const res = await pyRunner.runTrial(code, testCode, true, {
+      requiredConstructs: existing?.requiredConstructs,
+      variants: existing?.variants,
+      mockInputs: existing?.mockInputs || null,
+    });
     const stderrText =
       res.rawTraceback ||
       (!res.passed && res.errorMessage
@@ -2225,6 +2273,7 @@ function getCalibrationEndpoint(format = 'json') {
   if (f.realmId) params.set('realmId', f.realmId);
   if (f.trialType) params.set('trialType', f.trialType);
   if (f.difficulty) params.set('difficulty', f.difficulty);
+  if (f.source && f.source !== 'all') params.set('source', f.source);
   if (f.days) params.set('days', f.days);
   if (f.since && /^\d{4}-\d{2}-\d{2}$/.test(f.since)) params.set('since', f.since);
   params.set('includePractice', f.includePractice ? '1' : '0');
@@ -2318,6 +2367,17 @@ function renderCalibrationKpis() {
   setText('#cal-kpi-possible-bug', String(Number(s.flaggedPossibleBug) || 0));
   setText('#cal-kpi-median', formatCalNum(s.overallMedianAttempts, 1));
   setText('#cal-kpi-overrides', String(Number(s.totalOverrides) || 0));
+
+  const u = state.calData?.usage || {};
+  setText('#cal-usage-guest-heroes', String(Number(u.guestHeroesCreated) || 0));
+  setText('#cal-usage-guest-attempts', String(Number(u.guestTrialAttempts) || 0));
+  setText('#cal-usage-cloud-attempts', String(Number(u.cloudTrialAttempts) || 0));
+  setText('#cal-usage-upgrades', String(Number(u.guestUpgradesToHeroCode) || 0));
+  const presetEntries = Object.entries(u.onboardingPresets || {}).sort((a, b) => Number(b[1]) - Number(a[1]));
+  setText(
+    '#cal-usage-top-preset',
+    presetEntries.length > 0 ? `${presetEntries[0][0]} (${presetEntries[0][1]})` : '—'
+  );
 }
 
 function getFilteredSortedCalibrationTrials() {
@@ -2784,6 +2844,10 @@ function wireCalibrationEvents() {
   });
   $('#cal-filter-difficulty')?.addEventListener('change', (e) => {
     state.calFilters.difficulty = e.target.value || 'all';
+    onServerFilterChange();
+  });
+  $('#cal-filter-source')?.addEventListener('change', (e) => {
+    state.calFilters.source = e.target.value || 'all';
     onServerFilterChange();
   });
   $('#cal-filter-days')?.addEventListener('change', (e) => {

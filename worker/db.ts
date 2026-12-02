@@ -10,6 +10,7 @@ import type {
   SavePreferences,
   SaveRecord,
 } from './types';
+import { SUPPORTED_LOCALES } from './types';
 import {
   MAX_DIFF_EVENTS_PER_UPDATE,
   MAX_SAVE_STATE_BYTES,
@@ -66,6 +67,15 @@ export function parsePreferencesJson(raw: string | null | undefined): SavePrefer
   }
   if (typeof obj.maxPipHints === 'number' && Number.isInteger(obj.maxPipHints)) {
     prefs.maxPipHints = obj.maxPipHints;
+  }
+  // Read back only a locale the client can still render. Without this field
+  // here, a saved language was dropped on every read, so /api/config never
+  // returned it and the next preference update wrote it away.
+  if (
+    typeof obj.locale === 'string' &&
+    (SUPPORTED_LOCALES as readonly string[]).includes(obj.locale)
+  ) {
+    prefs.locale = obj.locale as SavePreferences['locale'];
   }
   return prefs;
 }
@@ -756,6 +766,98 @@ export class PyriaD1 {
     return attemptId;
   }
 
+  async recordGuestTrialAttempt(params: {
+    trialId: string;
+    passed: boolean;
+    hintsUsed: number;
+    difficultyMode?: DifficultyMode;
+    isPractice?: boolean;
+    errorType?: string | null;
+    isFirstAttempt?: boolean;
+    isFirstSolve?: boolean;
+  }): Promise<void> {
+    if (params.isPractice) return;
+
+    const day = utcNowIso().slice(0, 10);
+    const difficultyMode: DifficultyMode = params.difficultyMode ?? 'standard';
+    const hintsUsed = Math.max(0, Math.min(Math.trunc(params.hintsUsed || 0), 1000));
+    const isFirstAttempt = Boolean(params.isFirstAttempt);
+    const isFirstSolve = Boolean(params.isFirstSolve);
+    const firstTryInc = params.passed && isFirstAttempt ? 1 : 0;
+    const uniqueAttempterInc = isFirstAttempt ? 1 : 0;
+    const uniqueSolverInc = params.passed && isFirstSolve ? 1 : 0;
+    const tier0Inc = hintsUsed <= 0 ? 1 : 0;
+    const tier1Inc = hintsUsed === 1 ? 1 : 0;
+    const tier2Inc = hintsUsed === 2 ? 1 : 0;
+    const tier3Inc = hintsUsed >= 3 ? 1 : 0;
+    const errorType = params.passed ? null : (params.errorType ?? null);
+
+    const stmts: D1PreparedStatement[] = [
+      this.db
+        .prepare(
+          `INSERT INTO guest_trial_stats_daily
+           (day, trial_id, difficulty_mode, attempts, passes, first_try_passes, unique_attempters, unique_solvers, hinted_attempts, total_hints, tier3_hints, tier0_hints, tier1_hints, tier2_hints)
+           VALUES (?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(day, trial_id, difficulty_mode) DO UPDATE SET
+             attempts = attempts + excluded.attempts,
+             passes = passes + excluded.passes,
+             first_try_passes = first_try_passes + excluded.first_try_passes,
+             unique_attempters = unique_attempters + excluded.unique_attempters,
+             unique_solvers = unique_solvers + excluded.unique_solvers,
+             hinted_attempts = hinted_attempts + excluded.hinted_attempts,
+             total_hints = total_hints + excluded.total_hints,
+             tier3_hints = tier3_hints + excluded.tier3_hints,
+             tier0_hints = tier0_hints + excluded.tier0_hints,
+             tier1_hints = tier1_hints + excluded.tier1_hints,
+             tier2_hints = tier2_hints + excluded.tier2_hints`
+        )
+        .bind(
+          day,
+          params.trialId,
+          difficultyMode,
+          params.passed ? 1 : 0,
+          firstTryInc,
+          uniqueAttempterInc,
+          uniqueSolverInc,
+          hintsUsed > 0 ? 1 : 0,
+          hintsUsed,
+          tier3Inc,
+          tier0Inc,
+          tier1Inc,
+          tier2Inc
+        ),
+    ];
+
+    if (errorType) {
+      stmts.push(
+        this.db
+          .prepare(
+            `INSERT INTO guest_trial_error_stats_daily
+             (day, trial_id, difficulty_mode, error_type, count)
+             VALUES (?, ?, ?, ?, 1)
+             ON CONFLICT(day, trial_id, difficulty_mode, error_type) DO UPDATE SET
+               count = count + excluded.count`
+          )
+          .bind(day, params.trialId, difficultyMode, errorType)
+      );
+    }
+
+    await this.db.batch(stmts);
+  }
+
+  async recordUsageEvent(eventType: string, dimension = ''): Promise<void> {
+    const day = utcNowIso().slice(0, 10);
+    await this.db
+      .prepare(
+        `INSERT INTO usage_stats_daily (day, event_type, dimension, count)
+         VALUES (?, ?, ?, 1)
+         ON CONFLICT(day, event_type, dimension) DO UPDATE SET
+           count = count + excluded.count`
+      )
+      .bind(day, eventType, dimension)
+      .run();
+  }
+
   async listAttempts(saveId: string): Promise<AttemptRecord[] | null> {
     const exists = await this.db
       .prepare('SELECT 1 AS ok FROM saves WHERE id = ?')
@@ -1151,13 +1253,15 @@ export class PyriaD1 {
 
   async updatePreferences(
     saveId: string,
-    prefs: SavePreferences
+    prefs: SavePreferences,
+    { clear = [] }: { clear?: (keyof SavePreferences)[] } = {}
   ): Promise<{ saveId: string; preferences: SavePreferences } | null> {
     const row = await this.getSaveRow(saveId);
     if (!row) return null;
 
     const existingPrefs = parsePreferencesJson(row.preferences_json);
     const merged: SavePreferences = { ...existingPrefs, ...prefs };
+    for (const key of clear) delete merged[key];
     const now = utcNowIso();
 
     await this.db
@@ -1385,6 +1489,60 @@ export class PyriaD1 {
       unsubscribedAt,
       updatedAt: now,
     };
+  }
+
+  /**
+   * Atomically claim the one-time welcome email delivery slot for a parent email.
+   * Returns true if this caller claimed the slot (and should send the welcome email),
+   * or false if a welcome email has already been sent/claimed for this parent.
+   */
+  async claimWelcomeEmailSlot(ownerEmail: string): Promise<boolean> {
+    const norm = normalizeEmail(ownerEmail);
+    if (!norm) return false;
+    const now = utcNowIso();
+    const res = await this.db
+      .prepare(
+        `INSERT INTO parent_preferences
+           (owner_email, weekly_digest_enabled, unsubscribed_at, welcome_email_sent_at, updated_at)
+         VALUES (?, 1, NULL, ?, ?)
+         ON CONFLICT(owner_email) DO UPDATE SET
+           welcome_email_sent_at = excluded.welcome_email_sent_at,
+           updated_at = excluded.updated_at
+         WHERE parent_preferences.welcome_email_sent_at IS NULL`
+      )
+      .bind(norm, now, now)
+      .run();
+    return Number(res.meta.changes ?? 0) === 1;
+  }
+
+  /**
+   * Release a previously claimed welcome email slot if email delivery failed transiently.
+   */
+  async releaseWelcomeEmailSlot(ownerEmail: string): Promise<void> {
+    const norm = normalizeEmail(ownerEmail);
+    if (!norm) return;
+    await this.db
+      .prepare(
+        `UPDATE parent_preferences
+         SET welcome_email_sent_at = NULL
+         WHERE LOWER(owner_email) = ?`
+      )
+      .bind(norm)
+      .run();
+  }
+
+  async getWelcomeEmailSentAt(ownerEmail: string): Promise<string | null> {
+    const norm = normalizeEmail(ownerEmail);
+    if (!norm) return null;
+    const row = await this.db
+      .prepare(
+        `SELECT welcome_email_sent_at
+         FROM parent_preferences
+         WHERE LOWER(owner_email) = ?`
+      )
+      .bind(norm)
+      .first<{ welcome_email_sent_at: string | null }>();
+    return row?.welcome_email_sent_at ?? null;
   }
 
   async getParentPreferencesMap(

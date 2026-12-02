@@ -61,7 +61,8 @@ export const CHAR_FS = `
 
     vec3 light = uAmbient * (0.64 + 0.42 * hemi)
                + uSunColor * (ndl * 0.62 + wrap * 0.22)
-               + vec3(0.20, 0.24, 0.32) * rim;
+               + vec3(0.20, 0.24, 0.32) * rim
+               + vec3(0.18, 0.16, 0.14) * max(0.0, n.z);
 
     vec3 lit = vColor * light;
     float fogT = clamp((vDepth - uFogStart) / max(0.001, uFogEnd - uFogStart), 0.0, 1.0);
@@ -106,6 +107,8 @@ const DRAGON_PALETTES = {
   glacier:   { body: [0.28, 0.72, 0.94], belly: [0.82, 0.95, 1.00], wing: [0.16, 0.46, 0.78], horn: [0.90, 0.98, 1.00] },
   bramble:   { body: [0.20, 0.62, 0.32], belly: [0.76, 0.88, 0.54], wing: [0.14, 0.42, 0.22], horn: [0.72, 0.52, 0.26] },
   mire:      { body: [0.38, 0.54, 0.24], belly: [0.74, 0.82, 0.48], wing: [0.24, 0.36, 0.18], horn: [0.84, 0.78, 0.48] },
+  nova:      { body: [0.28, 0.36, 0.84], belly: [0.99, 0.88, 0.48], wing: [0.94, 0.46, 0.16], horn: [0.98, 0.90, 0.44] },
+  gale:      { body: [0.05, 0.58, 0.53], belly: [0.99, 0.94, 0.54], wing: [0.89, 0.91, 0.94], horn: [0.99, 0.88, 0.28] },
 };
 
 export function dirToYaw(dir) {
@@ -368,33 +371,41 @@ export class CharMeshBuilder {
     emitQuad(p010, p011, p001, p000, -1,  0,  0, 0.92);
   }
 
-  // Ribbed multi-panel dragon wing (wing bone + 2 scalloped web membranes)
+  // Ribbed multi-panel dragon wing (wing bone + scalloped web membranes angled to read boldly in 3D)
   addDragonWing(side, rootX, rootY, rootZ, span, chord, webCol, boneCol, flapAngle) {
-    const xf = this.makeLocalXform(0, side * flapAngle, [rootX, rootY, rootZ]);
-    const pRootF = xf.pt(rootX, rootY + 0.02, rootZ + chord * 0.25);
-    const pRootB = xf.pt(rootX, rootY - 0.04, rootZ - chord * 0.45);
-    const pElbow = xf.pt(rootX + side * span * 0.48, rootY + 0.14, rootZ + chord * 0.22);
-    const pTip   = xf.pt(rootX + side * span, rootY + 0.06, rootZ - chord * 0.22);
-    const pMid1  = xf.pt(rootX + side * span * 0.64, rootY - 0.04, rootZ - chord * 0.56);
-    const pMid2  = xf.pt(rootX + side * span * 0.30, rootY - 0.05, rootZ - chord * 0.52);
+    const xf = this.makeLocalXform(-0.34, side * flapAngle, [rootX, rootY, rootZ]);
+    const emitMembrane = (offY, offZ, norm, col, reverseFront) => {
+      const pRootF = xf.pt(rootX, rootY + 0.04 + offY, rootZ + chord * 0.16 + offZ);
+      const pRootB = xf.pt(rootX, rootY - 0.18 + offY, rootZ - chord * 0.42 + offZ);
+      const pElbow = xf.pt(rootX + side * span * 0.46, rootY + 0.22 + offY, rootZ + chord * 0.14 + offZ);
+      const pTip   = xf.pt(rootX + side * span, rootY + 0.14 + offY, rootZ - chord * 0.20 + offZ);
+      const pMid1  = xf.pt(rootX + side * span * 0.64, rootY - 0.12 + offY, rootZ - chord * 0.52 + offZ);
+      const pMid2  = xf.pt(rootX + side * span * 0.30, rootY - 0.16 + offY, rootZ - chord * 0.48 + offZ);
 
-    const nUp = xf.nm(0, 1, 0.18);
-    const nDn = xf.nm(0, -1, -0.18);
-    const dark = tint(webCol, 0.80);
+      const tris = [
+        [pRootF, pElbow, pMid2],
+        [pRootF, pMid2, pRootB],
+        [pElbow, pTip, pMid1],
+        [pElbow, pMid1, pMid2],
+      ];
+      for (const [a, b, c] of tris) {
+        if (reverseFront) {
+          this.pushTri(a, c, b, norm, norm, norm, col);
+        } else {
+          this.pushTri(a, b, c, norm, norm, norm, col);
+        }
+      }
+    };
 
-    // 4 scalloped wing panels (single-sided geometry; CHAR_FS flips normal via gl_FrontFacing for crisp two-sided shading!)
-    const tris = [
-      [pRootF, pElbow, pMid2],
-      [pRootF, pMid2, pRootB],
-      [pElbow, pTip, pMid1],
-      [pElbow, pMid1, pMid2],
-    ];
-    for (const [a, b, c] of tris) {
-      this.pushTri(a, b, c, nUp, nUp, nUp, webCol);
-    }
+    // Dual-layer thin membrane with consistent outward CCW winding on both left (-1) and right (+1) wings
+    // so neither wing ever flips to dark backface lighting from front or back camera views.
+    const nFront = xf.nm(0, 0.85, 0.52);
+    const nBack = xf.nm(0, 0.85, -0.52);
+    emitMembrane(-0.002,  0.005, nFront, webCol, side > 0);
+    emitMembrane( 0.002, -0.005, nBack, tint(webCol, 0.94), side < 0);
 
-    // Leading-edge wing arm ridge
-    this.addBox(rootX + side * span * 0.24, rootY + 0.08, rootZ + chord * 0.23, span * 0.26, 0.022, 0.022, boneCol, 0, side * (flapAngle + 0.25), [rootX, rootY, rootZ]);
+    // Leading-edge wing arm ridge aligned cleanly with the wing membrane
+    this.addBox(rootX + side * span * 0.23, rootY + 0.12, rootZ + chord * 0.15, span * 0.24, 0.022, 0.022, boneCol, -0.34, side * (flapAngle + 0.38), [rootX, rootY, rootZ]);
   }
 
   toFloat32Array() {
@@ -416,8 +427,15 @@ export function buildHero3D(builder, wx, wy, wz, yaw, appearance, moving, time) 
   const hair = HAIR_RGB[hairKey] || HAIR_RGB.spiky;
   const hairLight = tint(hair, 1.20);
   const hairDark = tint(hair, 0.78);
-  const isSwift = app.boots === 'boots_swift';
-  const bootCol = isSwift ? [0.18, 0.56, 0.72] : [0.36, 0.20, 0.10];
+  const isSwift = Boolean(app.boots && app.boots !== 'boots_default');
+  const bootCol =
+    app.boots === 'boots_starlight'
+      ? [0.55, 0.32, 0.88]
+      : app.boots === 'boots_sky'
+        ? [0.22, 0.68, 0.92]
+        : isSwift
+          ? [0.18, 0.56, 0.72]
+          : [0.36, 0.20, 0.10];
   const bootSole = [0.18, 0.12, 0.08];
   const bootCuff = isSwift ? [0.96, 0.80, 0.24] : [0.50, 0.31, 0.16];
   const pantsCol = [0.28, 0.26, 0.30];
@@ -510,9 +528,22 @@ export function buildHero3D(builder, wx, wy, wz, yaw, appearance, moving, time) 
 
   // Sculpted Curved Shield (left arm)
   if (app.shield) {
-    const isCoral = app.shield === 'shield_coral';
-    const shMain = isCoral ? [0.95, 0.44, 0.54] : [0.58, 0.36, 0.18];
-    const shRim = isCoral ? [0.20, 0.80, 0.74] : [0.68, 0.72, 0.78];
+    const shMain =
+      app.shield === 'shield_aegis_64'
+        ? [0.16, 0.38, 0.86]
+        : app.shield === 'shield_prism'
+          ? [0.56, 0.34, 0.92]
+          : app.shield === 'shield_coral'
+            ? [0.95, 0.44, 0.54]
+            : [0.58, 0.36, 0.18];
+    const shRim =
+      app.shield === 'shield_aegis_64'
+        ? [0.98, 0.82, 0.22]
+        : app.shield === 'shield_prism'
+          ? [0.24, 0.76, 0.96]
+          : app.shield === 'shield_coral'
+            ? [0.20, 0.80, 0.74]
+            : [0.68, 0.72, 0.78];
     const piv = [-0.22, 0.72, 0];
     builder.addBall(-0.33, 0.53, 0.08, 0.036, 0.17, 0.145, shRim, 8, -armSwing * 0.5, 0, piv);
     builder.addBall(-0.35, 0.53, 0.08, 0.024, 0.13, 0.105, shMain, 8, -armSwing * 0.5, 0, piv);
@@ -521,10 +552,21 @@ export function buildHero3D(builder, wx, wy, wz, yaw, appearance, moving, time) 
 
   // Flowing Sculpted Cape
   if (app.cloak) {
-    const cloakCol = [0.16, 0.48, 0.80];
+    const cloakCol =
+      app.cloak === 'cloak_ember'
+        ? [0.88, 0.20, 0.30]
+        : app.cloak === 'cloak_starlight'
+          ? [0.52, 0.28, 0.88]
+          : [0.16, 0.48, 0.80];
+    const cloakShade =
+      app.cloak === 'cloak_ember'
+        ? [0.58, 0.10, 0.18]
+        : app.cloak === 'cloak_starlight'
+          ? [0.34, 0.16, 0.64]
+          : [0.11, 0.34, 0.64];
     const cloakSway = 0.22 + (moving ? 0.20 + Math.sin(time * 9) * 0.08 : Math.sin(time * 2.5) * 0.04);
     builder.addLathe(0, 0.26, -0.14, [
-      { y: 0.00, rx: 0.25, rz: 0.030, zOff: -0.05, col: [0.11, 0.34, 0.64] },
+      { y: 0.00, rx: 0.25, rz: 0.030, zOff: -0.05, col: cloakShade },
       { y: 0.24, rx: 0.21, rz: 0.028, zOff: -0.02, col: cloakCol },
       { y: 0.47, rx: 0.15, rz: 0.026, zOff:  0.00, col: cloakCol },
     ], 7, cloakCol, cloakSway, 0, [0, 0.73, -0.12]);
@@ -606,8 +648,8 @@ export function buildHero3D(builder, wx, wy, wz, yaw, appearance, moving, time) 
   }
 
   // Sculpted Headgear
-  if (hat === 'hat_explorer') {
-    const hatCol = [0.56, 0.38, 0.20];
+  if (hat === 'hat_explorer' || hat === 'hat_sky_captain') {
+    const hatCol = hat === 'hat_sky_captain' ? [0.14, 0.56, 0.88] : [0.56, 0.38, 0.20];
     builder.addLathe(0, 1.12, -0.01, [
       { y: 0.00, rx: 0.32, rz: 0.30, col: hatCol },
       { y: 0.03, rx: 0.31, rz: 0.29, col: hatCol },
@@ -616,6 +658,17 @@ export function buildHero3D(builder, wx, wy, wz, yaw, appearance, moving, time) 
       { y: 0.18, rx: 0.15, rz: 0.15, col: hatCol },
       { y: 0.21, rx: 0.00, rz: 0.00, col: hatCol },
     ], 10, hatCol);
+  } else if (hat === 'hat_crown_64' || hat === 'hat_prism_visor') {
+    const baseCol = hat === 'hat_prism_visor' ? [0.68, 0.34, 0.95] : goldCol;
+    const tipCol = hat === 'hat_prism_visor' ? [0.24, 0.82, 0.98] : [1.0, 0.94, 0.52];
+    builder.addLathe(0, 1.12, -0.01, [
+      { y: 0.00, rx: 0.19, rz: 0.19, col: baseCol },
+      { y: 0.08, rx: 0.20, rz: 0.20, col: baseCol },
+    ], 10, baseCol);
+    for (let p = 0; p < 5; p++) {
+      const ang = (p / 5) * Math.PI * 2;
+      builder.addCone(Math.sin(ang) * 0.17, 1.20, Math.cos(ang) * 0.17 - 0.01, 0.045, 0.11, 5, tipCol);
+    }
   } else if (hat === 'hat_wizard_cap') {
     const wizCol = [0.24, 0.20, 0.68];
     builder.addLathe(0, 1.12, -0.01, [
@@ -691,12 +744,18 @@ export function buildPip3D(builder, wx, wy, wz, yaw, appearance, time) {
   builder.addCone(0, 0.44, -0.06, 0.032, 0.075, 4, hornCol, 0, -0.04);
   builder.addCone(0, 0.34, -0.14, 0.030, 0.070, 4, hornCol, 0, -0.04);
 
-  // Optional Ember Scarf
-  if (appearance?.pipScarf === 'pip_scarf_ember') {
+  // Optional Scarf
+  if (appearance?.pipScarf) {
+    const scarfRgb =
+      appearance.pipScarf === 'pip_scarf_royal'
+        ? [0.98, 0.82, 0.22]
+        : appearance.pipScarf === 'pip_scarf_sky'
+          ? [0.22, 0.74, 0.98]
+          : [0.92, 0.24, 0.16];
     builder.addLathe(0, 0.39, 0.05, [
       { y: 0.00, rx: 0.13, rz: 0.13 },
       { y: 0.06, rx: 0.12, rz: 0.12 },
-    ], 8, [0.92, 0.24, 0.16]);
+    ], 8, scarfRgb);
   }
 
   // Ribbed Scalloped Flapping Dragon Wings
@@ -712,24 +771,56 @@ export function buildPip3D(builder, wx, wy, wz, yaw, appearance, time) {
 export function buildNpc3D(builder, spriteKey, wx, wy, wz, time, yaw = 0) {
   const bob = Math.sin(time * 2.5 + wx * 1.7 + wz) * 0.02;
 
-  // Vault Dragons (majestic sculpted N64 dragons with ribbed wings & curved tails!)
+  // Vault Dragons (majestic sculpted N64 dragons with legs, dorsal crests, expressive eyes & swept wings!)
   if (DRAGON_PALETTES[spriteKey]) {
     const pal = DRAGON_PALETTES[spriteKey];
-    const flap = Math.sin(time * 5.2 + wx) * 0.42;
-    const hover = 0.24 + Math.sin(time * 3.0 + wx) * 0.10;
+    const bodyDark = tint(pal.body, 0.78);
+    const bodyLight = tint(pal.body, 1.16);
+    const flap = 0.34 + Math.sin(time * 4.8 + wx) * 0.28;
+    const hover = 0.14 + Math.sin(time * 2.8 + wx) * 0.06;
     builder.setRoot(wx, wy + hover, wz, yaw, 1.32);
 
+    // Sculpted chest/haunch torso & plated belly
     builder.addBall(0, 0.36, 0, 0.24, 0.24, 0.32, pal.body, 8);
-    builder.addBall(0, 0.32, 0.10, 0.16, 0.18, 0.22, pal.belly, 7);
-    builder.addCurvedLock([0, 0.46, 0.12], [0, 0.64, 0.22], [0, 0.80, 0.20], 0.12, 0.085, 7, pal.body);
-    builder.addBall(0, 0.78, 0.22, 0.15, 0.13, 0.18, pal.body, 8);
-    builder.addBall(0, 0.74, 0.37, 0.10, 0.075, 0.11, pal.body, 7);
+    builder.addBall(0, 0.33, 0.11, 0.17, 0.19, 0.23, pal.belly, 7);
+
+    // Sculpted hind legs, knees & clawed feet + forepaws
     for (const s of [-1, 1]) {
-      builder.addBall(s * 0.085, 0.81, 0.34, 0.028, 0.032, 0.020, [1.0, 0.94, 0.36], 5);
-      builder.addCurvedLock([s * 0.08, 0.88, 0.16], [s * 0.14, 1.00, 0.08], [s * 0.18, 1.12, -0.02], 0.048, 0.026, 5, pal.horn);
+      builder.addBall(s * 0.18, 0.24, -0.06, 0.11, 0.13, 0.13, bodyDark, 6);
+      builder.addBall(s * 0.19, 0.09,  0.02, 0.075, 0.09, 0.095, pal.body, 6);
+      builder.addBall(s * 0.19, 0.03,  0.10, 0.082, 0.048, 0.115, bodyDark, 6);
+      builder.addCone(s * 0.15, 0.01,  0.20, 0.022, 0.055, 4, pal.horn, 0, 0.04);
+      builder.addCone(s * 0.22, 0.01,  0.19, 0.022, 0.055, 4, pal.horn, 0, 0.04);
+      // Forelimbs & paws
+      builder.addBall(s * 0.18, 0.38,  0.16, 0.072, 0.095, 0.075, bodyLight, 6);
+      builder.addBall(s * 0.17, 0.25,  0.24, 0.058, 0.065, 0.085, pal.body, 5);
     }
-    builder.addDragonWing(-1, -0.20, 0.48, -0.02, 0.68, 0.48, pal.wing, pal.horn, flap);
-    builder.addDragonWing( 1,  0.20, 0.48, -0.02, 0.68, 0.48, pal.wing, pal.horn, flap);
+
+    // S-curved muscular neck + sculpted head + snout + nostrils
+    builder.addCurvedLock([0, 0.46, 0.12], [0, 0.65, 0.23], [0, 0.80, 0.21], 0.125, 0.088, 7, pal.body);
+    builder.addBall(0, 0.79, 0.23, 0.16, 0.14, 0.185, bodyLight, 8);
+    builder.addBall(0, 0.74, 0.38, 0.105, 0.078, 0.115, pal.body, 7);
+
+    // Expressive eyes (white sclera -> iris -> dark pupil -> catchlight) & swept horns
+    const irisCol = spriteKey === 'glacier' ? [0.16, 0.72, 0.98] : [0.96, 0.62, 0.14];
+    for (const s of [-1, 1]) {
+      builder.addBall(s * 0.092, 0.82, 0.335, 0.036, 0.038, 0.020, [0.98, 0.99, 1.0], 6);
+      builder.addBall(s * 0.090, 0.82, 0.348, 0.024, 0.028, 0.014, irisCol, 6);
+      builder.addBall(s * 0.090, 0.82, 0.356, 0.014, 0.018, 0.008, [0.06, 0.07, 0.11], 5);
+      builder.addBall(s * 0.082, 0.832, 0.361, 0.008, 0.009, 0.006, [1, 1, 1], 4);
+      builder.addBox(s * 0.092, 0.862, 0.33, 0.038, 0.012, 0.020, bodyDark, 0, s * -0.14);
+      builder.addCurvedLock([s * 0.08, 0.89, 0.16], [s * 0.15, 1.02, 0.07], [s * 0.19, 1.15, -0.04], 0.050, 0.026, 5, pal.horn);
+    }
+
+    // Dorsal spine crests along neck & back
+    builder.addCone(0, 0.91, 0.14, 0.034, 0.09, 4, pal.horn, 0, -0.04);
+    builder.addCone(0, 0.75, 0.08, 0.038, 0.10, 4, pal.horn, 0, -0.05);
+    builder.addCone(0, 0.57, -0.04, 0.042, 0.11, 4, pal.horn, 0, -0.05);
+    builder.addCone(0, 0.48, -0.18, 0.036, 0.095, 4, pal.horn, 0, -0.05);
+
+    // Upward-swept scalloped dragon wings + wagging tail
+    builder.addDragonWing(-1, -0.20, 0.48, -0.02, 0.72, 0.50, pal.wing, pal.horn, flap);
+    builder.addDragonWing( 1,  0.20, 0.48, -0.02, 0.72, 0.50, pal.wing, pal.horn, flap);
     builder.addCurvedLock([0, 0.26, -0.24], [0, 0.22, -0.48], [0, 0.30, -0.72], 0.11, 0.055, 6, pal.body);
     builder.addCone(0, 0.28, -0.70, 0.075, 0.18, 5, pal.horn, 0, -0.10);
     return;

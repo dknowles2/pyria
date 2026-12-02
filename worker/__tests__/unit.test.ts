@@ -374,6 +374,20 @@ describe('worker/validation.ts unit tests', () => {
     expect(() => validatePreferences({ maxPipHints: -1 })).toThrow(ValidationError);
     expect(() => validatePreferences({ maxPipHints: 11 })).toThrow(ValidationError);
     expect(() => validatePreferences({ maxPipHints: 2.5 })).toThrow(ValidationError);
+
+    // Locale: a hero's language, synced across their devices.
+    expect(validatePreferences({ locale: 'en' })).toEqual({ locale: 'en' });
+    // A locale with no catalog must be refused rather than stored, or the
+    // client would be asked to render a language it has no messages for.
+    expect(() => validatePreferences({ locale: 'es' })).toThrow(ValidationError);
+    expect(() => validatePreferences({ locale: 'en-US' })).toThrow(ValidationError);
+    expect(() => validatePreferences({ locale: 'not a locale' })).toThrow(ValidationError);
+    expect(() => validatePreferences({ locale: 7 })).toThrow(ValidationError);
+    // Absent and explicitly null both mean "leave it alone".
+    expect(validatePreferences({ difficulty: 'explorer' })).toEqual({ difficulty: 'explorer' });
+    expect(validatePreferences({ locale: null, difficulty: 'explorer' })).toEqual({
+      difficulty: 'explorer',
+    });
   });
 
   it('enforces readJsonBody content-type, size limits, allowEmpty, and strict object parsing', async () => {

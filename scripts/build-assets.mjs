@@ -4,7 +4,7 @@
  *
  * Includes:
  *   - web/** (excluding *.test.mjs)
- *   - content/**
+ *   - content/**  (translation files compacted, see compactTranslations)
  *   - assets/sprites/** (excluding preview.html, *.py, and top-level showcase *.png)
  *   - assets/tilesets/** (excluding preview.html, *.py, and top-level showcase *.png)
  *   - assets/world/maps_bundle.js
@@ -22,6 +22,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { compactCatalog, compactOverlay } from './i18n-scaffold.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -48,6 +49,38 @@ function copyRecursive(srcDir, dstDir, filterFn = () => true, relPrefix = '') {
   return count;
 }
 
+/**
+ * Rewrites the copied translation files in place: content overlays under
+ * content/i18n/<locale>/ and UI catalogs at i18n/<locale>.json. Drops empty
+ * and stale entries and the reference fields (`en`, `enBefore`, `stale`,
+ * `commentsOnly`) that only translators read. A scaffolded but untranslated
+ * locale then costs a player almost nothing to download.
+ */
+export function compactTranslations(distDir) {
+  const overlayRoot = path.join(distDir, 'content', 'i18n');
+  const walk = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const file = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(file);
+      else if (entry.name.endsWith('.json') && entry.name !== 'manifest.json') {
+        const overlay = JSON.parse(fs.readFileSync(file, 'utf-8'));
+        fs.writeFileSync(file, JSON.stringify(compactOverlay(overlay)));
+      }
+    }
+  };
+  walk(overlayRoot);
+
+  const catalogDir = path.join(distDir, 'i18n');
+  if (fs.existsSync(catalogDir)) {
+    for (const name of fs.readdirSync(catalogDir)) {
+      if (!name.endsWith('.json')) continue;
+      const file = path.join(catalogDir, name);
+      fs.writeFileSync(file, JSON.stringify(compactCatalog(JSON.parse(fs.readFileSync(file, 'utf-8')))));
+    }
+  }
+}
+
 export function buildAssets({ rootDir = ROOT, distDir = DIST, quiet = false } = {}) {
   fs.rmSync(distDir, { recursive: true, force: true });
   fs.mkdirSync(distDir, { recursive: true });
@@ -67,6 +100,10 @@ export function buildAssets({ rootDir = ROOT, distDir = DIST, quiet = false } = 
     path.join(rootDir, 'content'),
     path.join(distDir, 'content')
   );
+
+  // 2b. Translation files carry the English and review flags beside every
+  //     entry for translators. Players only need the live translations.
+  compactTranslations(distDir);
 
   // 3. Copy gameplay sprites & tilesets (exclude preview.html, *.py, and direct-child *.png showcase files)
   const gameplayAssetFilter = (relPath, entry) => {
@@ -105,7 +142,7 @@ export function buildAssets({ rootDir = ROOT, distDir = DIST, quiet = false } = 
   );
 
   // 5. Write Cloudflare Workers Static Assets _headers file so every static route
-  //    (/, /js/*, /css/*, /content/*, /assets/*) carries strict security & cache headers
+  //    (/, /js/*, /css/*, /content/*, /i18n/*, /assets/*) carries strict security & cache headers
   //    without consuming Worker invocations on static files.
   const cspDefault =
     "default-src 'self'; " +
@@ -164,6 +201,12 @@ export function buildAssets({ rootDir = ROOT, distDir = DIST, quiet = false } = 
     '  Cache-Control: public, max-age=300',
     '',
     '/content/*',
+    '  ! Cache-Control',
+    '  Cache-Control: public, max-age=300',
+    '',
+    // UI message catalogs: code-like, so they follow /js/* rather than the
+    // 60-second default, and are revalidated on the same cadence.
+    '/i18n/*',
     '  ! Cache-Control',
     '  Cache-Control: public, max-age=300',
     '',

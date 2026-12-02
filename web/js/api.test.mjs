@@ -20,9 +20,12 @@ import {
   listGuestSaves,
   listSaves,
   logAttempt,
+  logGuestTrialAttempt,
+  logUsageEvent,
   logoutSession,
   normalizeMe,
   normalizeSave,
+  postJsErrorReport,
   redeemHeroCode,
   resetMeCache,
   updateGuestSave,
@@ -325,6 +328,34 @@ test('remote API helpers send expected requests, normalize responses, and surfac
     assert.equal(logged.attemptId, 7);
     assert.equal(calls.at(-1).url, '/api/saves/s2/attempts');
 
+    // 5b. Anonymous guest trial telemetry & usage funnel events
+    nextResponse = () => jsonRes({ ok: true }, 202);
+    const gLogged = await logGuestTrialAttempt({
+      trialId: 't1',
+      passed: false,
+      hintsUsed: 1,
+      difficultyMode: 'explorer',
+      isPractice: false,
+      errorType: 'Syntax Error!',
+      isFirstAttempt: true,
+      isFirstSolve: false,
+    });
+    assert.equal(gLogged.ok, true);
+    assert.equal(calls.at(-1).url, '/api/telemetry/trial-attempt');
+    const gBody = JSON.parse(calls.at(-1).opts.body);
+    assert.equal('code' in gBody, false);
+    assert.equal('saveId' in gBody, false);
+    assert.equal(gBody.errorType, 'Syntax_Error');
+    assert.equal(gBody.isFirstAttempt, true);
+
+    nextResponse = () => jsonRes({ ok: true }, 202);
+    await logUsageEvent('onboarding_preset', 'brand_new');
+    assert.equal(calls.at(-1).url, '/api/telemetry/event');
+    assert.deepEqual(JSON.parse(calls.at(-1).opts.body), {
+      eventType: 'onboarding_preset',
+      dimension: 'brand_new',
+    });
+
     // 6. Hero Codes (with and without state) & Logout
     nextResponse = () => jsonRes({ save: { id: 's3', heroName: 'Pip' }, heroCode: 'AMBER-FOX-123456' }, 201);
     const hcBare = await createHeroCode('Pip');
@@ -368,6 +399,59 @@ test('remote API helpers send expected requests, normalize responses, and surfac
       (err) => err instanceof Error && err.status === 502 && err.detail === '502 Bad Gateway'
     );
   } finally {
+    globalThis.fetch = prevFetch;
+  }
+});
+
+test('postJsErrorReport sends with sendBeacon when the browser has it', () => {
+  const prevNav = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const prevFetch = globalThis.fetch;
+  const beacons = [];
+  Object.defineProperty(globalThis, 'navigator', {
+    configurable: true,
+    value: { sendBeacon: (url, blob) => (beacons.push([url, blob]), true) },
+  });
+  globalThis.fetch = () => {
+    throw new Error('fetch should not run');
+  };
+  try {
+    assert.equal(postJsErrorReport({ name: 'Error', message: 'x' }), true);
+    assert.equal(beacons.length, 1);
+    assert.equal(beacons[0][0], '/api/telemetry/js-error');
+    assert.equal(beacons[0][1].type, 'application/json');
+  } finally {
+    if (prevNav) Object.defineProperty(globalThis, 'navigator', prevNav);
+    else delete globalThis.navigator;
+    globalThis.fetch = prevFetch;
+  }
+});
+
+test('postJsErrorReport falls back to a keepalive fetch and never throws', async () => {
+  const prevNav = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const prevFetch = globalThis.fetch;
+  const calls = [];
+  Object.defineProperty(globalThis, 'navigator', {
+    configurable: true,
+    value: { sendBeacon: () => false },
+  });
+  globalThis.fetch = (url, opts) => {
+    calls.push([url, opts]);
+    return Promise.reject(new Error('offline'));
+  };
+  try {
+    assert.equal(postJsErrorReport({ name: 'Error', message: 'x' }), true);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0][1].keepalive, true);
+    assert.equal(calls[0][1].credentials, 'omit');
+    assert.deepEqual(JSON.parse(calls[0][1].body), { name: 'Error', message: 'x' });
+    await new Promise((r) => setTimeout(r, 0));
+    assert.equal(postJsErrorReport(null), false);
+    const cyclic = {};
+    cyclic.self = cyclic;
+    assert.equal(postJsErrorReport(cyclic), false);
+  } finally {
+    if (prevNav) Object.defineProperty(globalThis, 'navigator', prevNav);
+    else delete globalThis.navigator;
     globalThis.fetch = prevFetch;
   }
 });

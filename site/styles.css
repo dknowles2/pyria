@@ -30,6 +30,10 @@
 
 *, *::before, *::after {
   box-sizing: border-box;
+  /* JetBrains Mono and Fira Code join pairs like >= and != into one symbol.
+     Learners need to see the two characters they actually type. Set on every
+     element because form controls do not inherit font settings. */
+  font-variant-ligatures: none;
 }
 
 html {
@@ -990,6 +994,43 @@ code {
   margin-bottom: 6px;
 }
 
+.github-callout {
+  margin-top: 28px;
+  padding: 24px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-color: rgba(56, 189, 248, 0.45);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), rgba(21, 28, 50, 0.95));
+}
+
+.github-callout-copy h3 {
+  margin: 10px 0 6px;
+  font-size: 20px;
+}
+
+.github-callout-copy p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14.5px;
+  max-width: 540px;
+}
+
+.github-callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.icon-github {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
 /* ==================== FINAL CTA & FOOTER ==================== */
 .cta-section {
   padding-top: 24px;
@@ -1163,7 +1204,8 @@ code {
     align-items: flex-start;
   }
 
-  .pip-callout {
+  .pip-callout,
+  .github-callout {
     flex-direction: column;
     align-items: flex-start;
   }

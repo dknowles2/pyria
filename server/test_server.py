@@ -1839,6 +1839,54 @@ class PyriaServerTestCase(unittest.TestCase):
         self.assertEqual(t04["hintUsageRate"], 20.0)
         self.assertEqual(t04["flag"], "too_hard")
 
+    def test_guest_telemetry_endpoints_and_usage_summary(self) -> None:
+        # Rejects code field on anonymous guest trial attempt
+        st, _, _ = self._request(
+            "POST",
+            "/api/telemetry/trial-attempt",
+            {"trialId": "trial-01-01", "passed": True, "code": "print(1)"},
+        )
+        self.assertEqual(st, 400)
+
+        # Accepts anonymous guest trial attempts and usage events
+        st, _, _ = self._request(
+            "POST",
+            "/api/telemetry/trial-attempt",
+            {
+                "trialId": "trial-01-01",
+                "passed": False,
+                "hintsUsed": 1,
+                "difficultyMode": "standard",
+                "errorType": "NameError",
+                "isFirstAttempt": True,
+                "isFirstSolve": False,
+            },
+        )
+        self.assertEqual(st, 202)
+        st, _, _ = self._request(
+            "POST",
+            "/api/telemetry/event",
+            {"eventType": "guest_hero_created"},
+        )
+        self.assertEqual(st, 202)
+        st, _, _ = self._request(
+            "POST",
+            "/api/telemetry/event",
+            {"eventType": "guest_upgraded_to_hero_code"},
+        )
+        self.assertEqual(st, 202)
+
+        st, _, raw = self._request("GET", "/api/builder/trial-metrics?source=guest&minHeroes=1")
+        self.assertEqual(st, 200)
+        data = json.loads(raw)
+        t01 = next(t for t in data["trials"] if t["trialId"] == "trial-01-01")
+        self.assertEqual(t01["attempts"], 1)
+        self.assertEqual(t01["uniqueHeroes"], 1)
+        self.assertEqual(t01["topErrors"], [{"errorType": "NameError", "count": 1}])
+        self.assertEqual(data["usage"]["guestHeroesCreated"], 1)
+        self.assertEqual(data["usage"]["guestUpgradesToHeroCode"], 1)
+        self.assertEqual(data["usage"]["guestTrialAttempts"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

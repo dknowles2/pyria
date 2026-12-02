@@ -8,7 +8,7 @@
 ## 1. Locked-In Architecture & Terminology
 
 * **Repository**: `~/src/pyria` (`https://github.com/dknowles2/pyria`)
-* **Hosting & State**: Hosted on **`elzar`** (Debian 13, Python 3 available, 23 GB free) using a lightweight **Python 3 + SQLite** server to serve the web app and persist save progress, Byte Shards, hint history, and parent difficulty overrides (fronted by a Cloudflare tunnel later).
+* **Hosting & State**: Public production runs on **Cloudflare Workers + Static Assets + D1** (`worker/`), with a lightweight local **Python 3 + SQLite** server (`server/`) for local development and content authoring to persist save progress, Byte Shards, hint history, and parent difficulty overrides.
 * **Game Runtime**: **Web App** — HTML5 Canvas / PixiJS (for 8-bit & 16-bit 2D) seamlessly transitioning to Three.js (for 3D eras), running real CPython safely in the browser via **Pyodide** (WebAssembly) with execution-step/timeout protection.
 * **Data Format**: **Engine-agnostic JSON** files in `content/` for all Eras, Realms, Trials, NPCs, items, and dialogue.
 * **Hierarchy**: **`Era` → `Realm` → `Trial`**
@@ -110,8 +110,8 @@ Pyria's world evolves across **7 historically-aligned video game eras**, with **
 | **1. 8-Bit** | NES | Retro 2D top-down pixel tiles | `say()` / `shout()`, strings, variables, `if`/`elif`/`else`, `for` loops, lists, `def` | [era-01-8bit-nes.jpg](../assets/concept-art/eras/era-01-8bit-nes.jpg) |
 | **2. 16-Bit** | SNES | Lush 2D pixel art & lighting | Loops, lists, functions, dictionaries, classes & objects | [era-02-16bit-snes.jpg](../assets/concept-art/eras/era-02-16bit-snes.jpg) |
 | **3. 32-Bit** | PS1 / GBA | Isometric 2.5D diorama introducing `(x, y, z)` elevation | 3D coords `(x, y, z)`, nested loops, dictionaries, pathfinding | [era-03-32bit-ps1-isometric.jpg](../assets/concept-art/eras/era-03-32bit-ps1-isometric.jpg) |
-| **4. 64-Bit** | **Nintendo 64** | Free-roam chunky Gouraud-shaded 3D | Classes & objects, debugging, 3D world scripting | [era-04-64bit-n64.jpg](../assets/concept-art/eras/era-04-64bit-n64.jpg) |
-| **5. 128-Bit** | GameCube / PS2 | Smooth cel-shaded stylized 3D (*Wind Waker* / *Kingdom Hearts*) | Multi-module scripts, AI behaviors, custom spells | [era-05-128bit-gamecube-ps2.jpg](../assets/concept-art/eras/era-05-128bit-gamecube-ps2.jpg) |
+| **4. 64-Bit** | **Nintendo 64** | Free-roam chunky Gouraud-shaded 3D | Classes & objects end to end: blueprints, actions, lists of objects, composition, shared action names, inheritance & 3D world scripting | [era-04-64bit-n64.jpg](../assets/concept-art/eras/era-04-64bit-n64.jpg) |
+| **5. 128-Bit** | GameCube / PS2 | Smooth cel-shaded stylized 3D (*Wind Waker* / *Kingdom Hearts*) | Multi-module scripts, AI behaviors, custom spells, plus the work parked out of the 64-Bit Era: `assert` self-tests and debugging (the Clockwork Testing Lab) and sorting with `lambda` (the Star-Mesh Observatory) | [era-05-128bit-gamecube-ps2.jpg](../assets/concept-art/eras/era-05-128bit-gamecube-ps2.jpg) |
 | **6. HD Era** | PS3 / Xbox 360 / Wii U | Dynamic lighting, shaders & physics | Event-driven mini-games & physics rules | [era-06-hd-era.jpg](../assets/concept-art/eras/era-06-hd-era.jpg) |
 | **7. Modern / 4K** | Switch / PS5 / PC | Volumetric open-world Creator Sandbox (*BotW* × *HTTYD*) | Full `/builder` world & game creation | [era-07-modern-4k-sandbox.jpg](../assets/concept-art/eras/era-07-modern-4k-sandbox.jpg) |
 

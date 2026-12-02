@@ -2,6 +2,8 @@
 // Supports identifiers, dot-methods, string-argument completions, $0 caret placement,
 // desktop keyboard navigation, and iPadOS Safari touch selection without keyboard blur.
 
+import { t } from './i18n.js?v=20261201a';
+
 const MAX_ITEMS = 8;
 
 function escapeHtml(str) {
@@ -13,11 +15,38 @@ function escapeHtml(str) {
 }
 
 /**
+ * Returns true if the caret on the current line is inside a `#` comment (outside quotes).
+ */
+function isInsideLineComment(beforeText) {
+  const lineStart = beforeText.lastIndexOf('\n') + 1;
+  const line = beforeText.slice(lineStart);
+  let quote = null;
+  for (let i = 0; i < line.length; i += 1) {
+    const ch = line[i];
+    if (quote) {
+      if (ch === '\\') {
+        i += 1;
+      } else if (ch === quote) {
+        quote = null;
+      }
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === '#') {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
  * Inspects the token immediately before the textarea caret.
  */
 function getTokenContext(textarea) {
   const pos = textarea.selectionStart ?? 0;
   const before = textarea.value.slice(0, pos);
+  if (isInsideLineComment(before)) {
+    return null;
+  }
 
   // 1. Inside a string argument: e.g. wear_hat("ex  or  preview_tunic('em
   const argMatch = before.match(/([a-zA-Z_]\w*)\s*\(\s*["']([a-zA-Z0-9_-]*)$/);
@@ -100,8 +129,14 @@ function getCaretViewportCoords(textarea, pos) {
  * Attaches an IDE-style floating autocomplete dropdown to a textarea.
  * Returns a teardown function to remove listeners and DOM nodes cleanly.
  */
-export function attachAutocomplete(textarea, getSuggestions) {
-  if (!textarea || typeof getSuggestions !== 'function') {
+export function attachAutocomplete(textarea, suggestionsOrFn) {
+  const getSuggestions =
+    typeof suggestionsOrFn === 'function'
+      ? suggestionsOrFn
+      : Array.isArray(suggestionsOrFn)
+        ? () => suggestionsOrFn
+        : null;
+  if (!textarea || !getSuggestions) {
     return () => {};
   }
 
@@ -291,10 +326,13 @@ export function attachAutocomplete(textarea, getSuggestions) {
     if (isOpen) positionDropdown();
   };
 
+  const scrollContainer = textarea.closest?.('.modal-card') || null;
+
   textarea.addEventListener('input', onInput);
   textarea.addEventListener('keydown', onKeyDown, true);
   textarea.addEventListener('blur', onBlur);
   textarea.addEventListener('scroll', onScrollOrResize);
+  scrollContainer?.addEventListener('scroll', onScrollOrResize);
   window.addEventListener('resize', onScrollOrResize);
   window.visualViewport?.addEventListener('resize', onScrollOrResize);
 
@@ -304,6 +342,7 @@ export function attachAutocomplete(textarea, getSuggestions) {
     textarea.removeEventListener('keydown', onKeyDown, true);
     textarea.removeEventListener('blur', onBlur);
     textarea.removeEventListener('scroll', onScrollOrResize);
+    scrollContainer?.removeEventListener('scroll', onScrollOrResize);
     window.removeEventListener('resize', onScrollOrResize);
     window.visualViewport?.removeEventListener('resize', onScrollOrResize);
     dropdown.remove();
@@ -315,11 +354,11 @@ export function attachAutocomplete(textarea, getSuggestions) {
 export function buildCharCreateSuggestions(catalog) {
   const cc = catalog?.characterCreation;
   const list = [
-    { label: 'set_name("Rowan")', matchText: 'set_name', snippet: 'set_name("$0")', category: 'fn', description: "Set your hero's display name (2–16 chars)" },
-    { label: 'preview_skin("warm_tan")', matchText: 'preview_skin', snippet: 'preview_skin("$0")', category: 'fn', description: 'Change hero skin tone' },
-    { label: 'preview_hair("spiky")', matchText: 'preview_hair', snippet: 'preview_hair("$0")', category: 'fn', description: 'Change hero hairstyle' },
-    { label: 'preview_tunic("emerald")', matchText: 'preview_tunic', snippet: 'preview_tunic("$0")', category: 'fn', description: 'Change starter tunic color' },
-    { label: 'confirm_hero()', matchText: 'confirm_hero', snippet: 'confirm_hero()', category: 'fn', description: 'Lock in your hero & start the adventure!' },
+    { label: 'set_name("Rowan")', matchText: 'set_name', snippet: 'set_name("$0")', category: 'fn', description: t('forge.suggest.setName') },
+    { label: 'preview_skin("warm_tan")', matchText: 'preview_skin', snippet: 'preview_skin("$0")', category: 'fn', description: t('forge.suggest.skin') },
+    { label: 'preview_hair("spiky")', matchText: 'preview_hair', snippet: 'preview_hair("$0")', category: 'fn', description: t('forge.suggest.hair') },
+    { label: 'preview_tunic("emerald")', matchText: 'preview_tunic', snippet: 'preview_tunic("$0")', category: 'fn', description: t('forge.suggest.tunic') },
+    { label: 'confirm_hero()', matchText: 'confirm_hero', snippet: 'confirm_hero()', category: 'fn', description: t('forge.suggest.confirm') },
   ];
 
   const allowed = cc?.allowedValues || {};
@@ -335,28 +374,208 @@ export function buildCharCreateSuggestions(catalog) {
   return list;
 }
 
+const PYTHON_KEYWORDS = new Set([
+  'False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await',
+  'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except',
+  'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is',
+  'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try',
+  'while', 'with', 'yield',
+]);
+
+function stripPythonComments(source) {
+  return String(source || '')
+    .split('\n')
+    .map((line) => {
+      let quote = null;
+      for (let i = 0; i < line.length; i += 1) {
+        const ch = line[i];
+        if (quote) {
+          if (ch === '\\') i += 1;
+          else if (ch === quote) quote = null;
+        } else if (ch === '"' || ch === "'") {
+          quote = ch;
+        } else if (ch === '#') {
+          return line.slice(0, i);
+        }
+      }
+      return line;
+    })
+    .join('\n');
+}
+
+function extractCodeSymbols(source, { seen } = {}) {
+  const cleaned = stripPythonComments(source);
+  if (!cleaned.trim()) return [];
+  const out = [];
+  const used = seen || new Set();
+  const varDesc = t('editor.suggest.variable');
+  const fnDesc = t('editor.suggest.function');
+
+  const addVar = (name) => {
+    if (!name || used.has(name) || /^_+$/.test(name) || PYTHON_KEYWORDS.has(name)) return;
+    used.add(name);
+    out.push({
+      label: name,
+      matchText: name,
+      snippet: name,
+      category: 'keyword',
+      description: varDesc,
+    });
+  };
+
+  for (const m of cleaned.matchAll(/^\s*([a-zA-Z_][a-zA-Z0-9_]*(?:\s*,\s*[a-zA-Z_][a-zA-Z0-9_]*)*)\s*=(?!=)/gm)) {
+    for (const part of m[1].split(',')) {
+      addVar(part.trim());
+    }
+  }
+
+  for (const m of cleaned.matchAll(/^\s*for\s+([a-zA-Z_][a-zA-Z0-9_]*(?:\s*,\s*[a-zA-Z_][a-zA-Z0-9_]*)*)\s+in\b/gm)) {
+    for (const part of m[1].split(',')) {
+      addVar(part.trim());
+    }
+  }
+
+  for (const m of cleaned.matchAll(/^\s*def\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(([^)]*)\)/gm)) {
+    const fnName = m[1];
+    if (fnName && !used.has(fnName) && !/^_+$/.test(fnName) && !PYTHON_KEYWORDS.has(fnName)) {
+      used.add(fnName);
+      out.push({
+        label: `${fnName}()`,
+        matchText: fnName,
+        snippet: `${fnName}($0)`,
+        category: 'fn',
+        description: fnDesc,
+      });
+    }
+    for (const rawParam of (m[2] || '').split(',')) {
+      const paramName = rawParam.split('=')[0].split(':')[0].replace(/^\*+/, '').trim();
+      if (paramName && paramName !== 'self' && paramName !== 'cls' && /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(paramName)) {
+        addVar(paramName);
+      }
+    }
+  }
+
+  for (const m of cleaned.matchAll(/^\s*class\s+([a-zA-Z_][a-zA-Z0-9_]*)\b/gm)) {
+    const clsName = m[1];
+    if (clsName && !used.has(clsName) && !/^_+$/.test(clsName) && !PYTHON_KEYWORDS.has(clsName)) {
+      used.add(clsName);
+      out.push({
+        label: `${clsName}()`,
+        matchText: clsName,
+        snippet: `${clsName}($0)`,
+        category: 'fn',
+        description: fnDesc,
+      });
+    }
+  }
+
+  for (const m of cleaned.matchAll(/\bself\.([a-zA-Z_][a-zA-Z0-9_]*)\s*=/g)) {
+    const attr = `.${m[1]}`;
+    if (!used.has(attr) && !/^_+$/.test(m[1])) {
+      used.add(attr);
+      out.push({
+        label: attr,
+        matchText: attr,
+        snippet: attr,
+        category: 'method',
+        description: varDesc,
+      });
+    }
+  }
+
+  return out;
+}
+
+/**
+ * Merges static suggestions with variables, functions, and classes the player typed in the editor.
+ */
+export function mergeLiveCodeSuggestions(baseSuggestions, currentCode) {
+  const base = Array.isArray(baseSuggestions) ? baseSuggestions : [];
+  if (!currentCode || !String(currentCode).trim()) return base;
+  const seen = new Set(base.map((i) => i.matchText));
+  const live = extractCodeSymbols(currentCode, { seen });
+  return live.length ? [...base, ...live] : base;
+}
+
+function buildArenaApiSnippet(doc) {
+  const rawInsert = String(doc.insert || doc.fn || '');
+  if (!rawInsert) return '';
+  if (rawInsert.includes('""')) {
+    return rawInsert.replace('""', '"$0"');
+  }
+  if (rawInsert.endsWith('(')) {
+    return `${rawInsert}$0)`;
+  }
+  const fnHasArgs = /\([^)\s][^)]*\)/.test(String(doc.fn || ''));
+  if (fnHasArgs && rawInsert.endsWith('()')) {
+    return `${rawInsert.slice(0, -2)}($0)`;
+  }
+  return rawInsert;
+}
+
+/**
+ * Builds deduplicated autocomplete suggestions for interactive boss battles:
+ * boss arena API commands first, followed by progression & phase/trial symbols.
+ */
+export function buildBossBattleSuggestions({ realm, era, trial, phase, apiDocs = [] }) {
+  const list = [];
+  const seen = new Set();
+
+  for (const doc of Array.isArray(apiDocs) ? apiDocs : []) {
+    const label = String(doc?.fn || doc?.insert || '').trim();
+    if (!label) continue;
+    const identMatch = label.match(/^([a-zA-Z_][a-zA-Z0-9_]*)/);
+    const matchText = identMatch ? identMatch[1] : label;
+    if (seen.has(matchText)) continue;
+    seen.add(matchText);
+    list.push({
+      label,
+      matchText,
+      snippet: buildArenaApiSnippet(doc),
+      category: 'fn',
+      description: doc.desc || '',
+    });
+  }
+
+  const mergedTrial = phase
+    ? {
+        ...trial,
+        objective: [phase.objective || '', trial?.objective || ''].filter(Boolean).join('\n'),
+        starterCode: {
+          explorer: [phase.starterCode?.explorer || '', trial?.starterCode?.explorer || ''].filter(Boolean).join('\n'),
+          standard: [phase.starterCode?.standard || '', trial?.starterCode?.standard || ''].filter(Boolean).join('\n'),
+          challenge: [phase.starterCode?.challenge || '', trial?.starterCode?.challenge || ''].filter(Boolean).join('\n'),
+        },
+      }
+    : trial;
+
+  const base = buildTrialSuggestions({ realm, era, trial: mergedTrial });
+  for (const item of base) {
+    if (seen.has(item.matchText)) continue;
+    seen.add(item.matchText);
+    list.push(item);
+  }
+
+  return list;
+}
+
 export function buildTrialSuggestions({ realm, era, trial }) {
   const realmNum = Number(realm?.number) || 1;
-  const isEra2 = era?.id === 'era-02-16bit';
-  const effectiveRealm = isEra2 ? 99 : realmNum;
-  const usesTrainingSpells = !isEra2 && realmNum <= 3;
+  // Any era after the 8-bit era: the player has finished the whole 8-bit curriculum.
+  const isLaterEra = Boolean(era?.id) && era.id !== 'era-01-8bit';
+  const effectiveRealm = isLaterEra ? 99 : realmNum;
+  // The whole 8-bit era uses the say() / shout() training spells; real print() arrives in the 16-bit era.
+  const usesTrainingSpells = !isLaterEra;
 
   const list = usesTrainingSpells
     ? [
-        // Realms 1–3: Pyria training spells first, with real print() also available
+        // 8-bit era: Pyria training spells only
         { label: 'say("...")', matchText: 'say', snippet: 'say("$0")', category: 'fn', description: 'Speak a message or value (Pyria training spell for print)' },
         { label: 'shout("...")', matchText: 'shout', snippet: 'shout("$0")', category: 'fn', description: 'Shout a password or command (Pyria training spell for print)' },
-        { label: 'print("...")', matchText: 'print', snippet: 'print("$0")', category: 'fn', description: 'Real Python built-in (same as say/shout)' },
-        { label: 'len(text)', matchText: 'len', snippet: 'len($0)', category: 'fn', description: 'Count how many letters or items are inside' },
-        { label: 'str(value)', matchText: 'str', snippet: 'str($0)', category: 'fn', description: 'Turn a number into text' },
-        { label: 'int(value)', matchText: 'int', snippet: 'int($0)', category: 'fn', description: 'Turn text into a whole number' },
       ]
     : [
-        // Realm 4+ and Era 2: real print() right at the top!
+        // 16-bit era and later: real print() right at the top!
         { label: 'print("...")', matchText: 'print', snippet: 'print("$0")', category: 'fn', description: 'Display text or numbers in the output' },
-        { label: 'len(text)', matchText: 'len', snippet: 'len($0)', category: 'fn', description: 'Count how many letters or items are inside' },
-        { label: 'str(value)', matchText: 'str', snippet: 'str($0)', category: 'fn', description: 'Turn a number into text' },
-        { label: 'int(value)', matchText: 'int', snippet: 'int($0)', category: 'fn', description: 'Turn text into a whole number' },
       ];
 
   if (effectiveRealm >= 2) {
@@ -380,25 +599,30 @@ export function buildTrialSuggestions({ realm, era, trial }) {
 
   if (effectiveRealm >= 5) {
     list.push(
-      { label: '.lower()', matchText: '.lower', snippet: '.lower()', category: 'method', description: 'Turn text into lowercase letters' },
-      { label: '.upper()', matchText: '.upper', snippet: '.upper()', category: 'method', description: 'Turn text into ALL CAPS' },
-      { label: '.strip()', matchText: '.strip', snippet: '.strip()', category: 'method', description: 'Trim extra spaces from both ends' },
-      { label: '.replace(old, new)', matchText: '.replace', snippet: '.replace("$0", "")', category: 'method', description: 'Swap part of a string for new text' },
       { label: 'and', matchText: 'and', snippet: 'and ', category: 'keyword', description: 'True only if BOTH sides are True' },
       { label: 'or', matchText: 'or', snippet: 'or ', category: 'keyword', description: 'True if EITHER side is True' },
       { label: 'not', matchText: 'not', snippet: 'not ', category: 'keyword', description: 'Flips True to False and False to True' }
     );
   }
 
-  if (effectiveRealm >= 7) {
+  if (effectiveRealm >= 7 && !isLaterEra) {
+    // 8-bit loops walk through the letters of a word; range() arrives in the 16-bit era.
     list.push(
-      { label: 'for i in range(n):', matchText: 'for', snippet: 'for i in range($0):\n    ', category: 'keyword', description: 'Repeat indented code a set number of times' },
-      { label: 'range(stop)', matchText: 'range', snippet: 'range($0)', category: 'fn', description: 'Generate a sequence of numbers' }
+      { label: 'for letter in word:', matchText: 'for', snippet: 'for letter in $0:\n    ', category: 'keyword', description: 'Repeat indented code once for every letter' }
     );
   }
 
-  if (isEra2) {
+  if (isLaterEra) {
     list.push(
+      { label: 'len(items)', matchText: 'len', snippet: 'len($0)', category: 'fn', description: 'Count how many letters or items are inside' },
+      { label: 'str(value)', matchText: 'str', snippet: 'str($0)', category: 'fn', description: 'Turn a number into text' },
+      { label: 'int(value)', matchText: 'int', snippet: 'int($0)', category: 'fn', description: 'Turn text into a whole number' },
+      { label: 'for i in range(n):', matchText: 'for', snippet: 'for i in range($0):\n    ', category: 'keyword', description: 'Repeat indented code a set number of times' },
+      { label: 'range(stop)', matchText: 'range', snippet: 'range($0)', category: 'fn', description: 'Count from 0 up to just before stop' },
+      { label: '.upper()', matchText: '.upper', snippet: '.upper()', category: 'method', description: 'Turn text into ALL CAPS' },
+      { label: '.lower()', matchText: '.lower', snippet: '.lower()', category: 'method', description: 'Turn text into lowercase letters' },
+      { label: '.strip()', matchText: '.strip', snippet: '.strip()', category: 'method', description: 'Trim extra spaces from both ends' },
+      { label: '.replace(old, new)', matchText: '.replace', snippet: '.replace("$0", "")', category: 'method', description: 'Swap part of a string for new text' },
       { label: 'def name():', matchText: 'def', snippet: 'def $0():\n    ', category: 'keyword', description: 'Define a reusable Python function' },
       { label: 'return value', matchText: 'return', snippet: 'return $0', category: 'keyword', description: 'Send a result back from a function' },
       { label: 'while condition:', matchText: 'while', snippet: 'while $0:\n    ', category: 'keyword', description: 'Repeat while a condition stays True' },
@@ -416,19 +640,7 @@ export function buildTrialSuggestions({ realm, era, trial }) {
   ].join('\n');
   const allSources = [starterSources, trial?.objective || ''].join('\n');
 
-  const varMatches = starterSources.matchAll(/^\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*=(?!=)/gm);
-  for (const m of varMatches) {
-    const name = m[1];
-    if (seen.has(name) || /^_+$/.test(name)) continue;
-    seen.add(name);
-    list.push({
-      label: name,
-      matchText: name,
-      snippet: name,
-      category: 'keyword',
-      description: 'Variable in this Trial',
-    });
-  }
+  list.push(...extractCodeSymbols(starterSources, { seen }));
 
   // Require `(` immediately after the identifier (no whitespace) and not preceded by `.`
   // so prose parentheticals like `left_gems (8)` and dot-methods like `.strip()` are not
@@ -447,7 +659,7 @@ export function buildTrialSuggestions({ realm, era, trial }) {
       matchText: name,
       snippet: `${name}($0)`,
       category: 'fn',
-      description: 'Function mentioned in this Trial',
+      description: t('editor.suggest.function'),
     });
   }
 
@@ -460,7 +672,7 @@ export function buildWorkshopSuggestions(catalog, save) {
 
   for (const item of catalog?.unlockables || []) {
     const isOwned = owned.has(item.id);
-    const costLabel = isOwned ? '✓ Owned (free to equip)' : `✦ ${item.shardCost} Shards`;
+    const costLabel = isOwned ? t('editor.suggest.owned') : `✦ ${item.shardCost} Shards`;
     const call = item.functionCall || '';
     const fnMatch = call.match(/^([a-zA-Z_]\w*)\((.*)\)$/);
     const fnName = fnMatch ? fnMatch[1] : call;
@@ -470,7 +682,7 @@ export function buildWorkshopSuggestions(catalog, save) {
       matchText: call,
       snippet: call,
       category: 'workshop',
-      description: `${item.name} — ${costLabel}`,
+      description: `${item.name} · ${costLabel}`,
     });
 
     // Also provide argument completions inside quotes, e.g. wear_hat("ex
@@ -498,7 +710,21 @@ export function buildWorkshopSuggestions(catalog, save) {
       snippet: c,
       category: 'arg',
       fnName: 'set_tunic_color',
-      description: 'Starter tunic color (free)',
+      description: t('editor.suggest.starterTunic'),
+    });
+  }
+
+  for (const rawSpell of save?.unlockedSpells || []) {
+    const clean = String(rawSpell || '').trim();
+    if (!clean) continue;
+    const callText = clean.endsWith('()') ? clean : `${clean}()`;
+    const baseName = callText.slice(0, -2);
+    list.push({
+      label: callText,
+      matchText: baseName,
+      snippet: callText,
+      category: 'workshop',
+      description: t('editor.suggest.secretSpell'),
     });
   }
 

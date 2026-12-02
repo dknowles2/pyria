@@ -271,6 +271,30 @@
         </div>
       </section>
 
+      <!-- Anonymous Guest & Hero Code Usage Strip -->
+      <section class="kpi-strip cal-kpi-strip" aria-label="Guest and Hero Code Usage">
+        <div class="kpi-card">
+          <span class="kpi-label">🧭 Guest Heroes Created</span>
+          <strong id="cal-usage-guest-heroes" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">🎮 Guest Trial Attempts</span>
+          <strong id="cal-usage-guest-attempts" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">☁️ Cloud Trial Attempts</span>
+          <strong id="cal-usage-cloud-attempts" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">🔑 Guest → Hero Code</span>
+          <strong id="cal-usage-upgrades" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">✨ Top Onboarding Preset</span>
+          <strong id="cal-usage-top-preset" class="kpi-value">—</strong>
+        </div>
+      </section>
+
       <!-- Calibration Filters & Export -->
       <section class="card cal-filters-bar">
         <div class="cal-filters-grid">
@@ -302,6 +326,14 @@
               <option value="explorer">Explorer</option>
               <option value="standard">Standard</option>
               <option value="challenge">Challenge</option>
+            </select>
+          </div>
+          <div class="cal-filter-field">
+            <label for="cal-filter-source" class="control-label">Player Source</label>
+            <select id="cal-filter-source" class="input input-sm">
+              <option value="all" selected>All Players</option>
+              <option value="cloud">Cloud Saves</option>
+              <option value="guest">Guest Mode</option>
             </select>
           </div>
           <div class="cal-filter-field">
@@ -588,6 +620,6 @@
     <div id="toast-container" class="toast-container"></div>
   </div>
 
-  <script type="module" src="/builder/builder.js?v=20261127p"></script>
+  <script type="module" src="/builder/builder.js?v=20261201a"></script>
 </body>
 </html>

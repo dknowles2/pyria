@@ -70,6 +70,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
+
+      # test:parse and test:i18n use the TypeScript parser to check imports
+      # and how the code calls t() and tPlural().
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Parse-check every browser JS module
+        run: npm run test:parse
+
+      - name: Check translation catalogs and t() calls
+        run: npm run test:i18n
 
       - name: Run Web JS unit tests with coverage
         run: npm run test:web:coverage
@@ -108,3 +120,6 @@ jobs:
 
       - name: Validate game content, trials, and maps
         run: npm run test:content
+
+      - name: Check player-facing text against rule 0
+        run: npm run test:text

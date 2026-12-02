@@ -10,6 +10,7 @@ import {
   verifyUnsubscribeToken,
 } from './digest';
 import { createEmailSender, getEmailFrom } from './email';
+import { maybeSendParentWelcomeEmail } from './welcomeEmail';
 import {
   checkGlobalHeroCodeThrottle,
   checkRateLimit,
@@ -100,12 +101,22 @@ async function requireParentOwnsSave(
   return null;
 }
 
+function scheduleWelcomeEmail(
+  ctx: ExecutionContext | undefined,
+  promise: Promise<unknown>
+): void {
+  if (ctx && typeof ctx.waitUntil === 'function') {
+    ctx.waitUntil(promise);
+  }
+}
+
 export async function handleConsoleRequest(
   request: Request,
   env: Env,
   db: PyriaD1,
   auth: AuthContext,
-  url: URL
+  url: URL,
+  ctx?: ExecutionContext
 ): Promise<Response> {
   const parentErr = requireParent(auth);
   if (parentErr) return parentErr;
@@ -237,12 +248,28 @@ export async function handleConsoleRequest(
 
     const secret = getSessionSecret(env);
     try {
+      const priorHeroCount = await db.countAccountSaves(auth.parentEmail!);
       const { heroCode, hash } = await generateUniqueHeroCodeHash(db, secret);
       const save = await db.createSave(savePayload, {
         ownerEmail: auth.parentEmail!,
         recoveryCodeHash: hash,
         preferences,
       });
+      if (priorHeroCount === 0) {
+        const welcomePromise = maybeSendParentWelcomeEmail({
+          env,
+          db,
+          ownerEmail: auth.parentEmail!,
+          heroName: save.heroName,
+          priorHeroCount,
+          requestOrigin: url.origin,
+        });
+        if (ctx && typeof ctx.waitUntil === 'function') {
+          scheduleWelcomeEmail(ctx, welcomePromise);
+        } else {
+          await welcomePromise;
+        }
+      }
       const playToken = await signHeroPlayToken(save.id, 1, secret);
       const parentPrefs = await db.getParentPreferences(auth.parentEmail!);
       return jsonResponse(
@@ -386,8 +413,24 @@ export async function handleConsoleRequest(
       return jsonResponse({ error: unavailableMsg }, 404);
     }
 
+    const priorHeroCount = await db.countAccountSaves(auth.parentEmail!);
     const claimRes = await db.claimUnownedHero(row.id, auth.parentEmail!);
     if (claimRes.status === 'claimed' || claimRes.status === 'already_owned_by_self') {
+      if (claimRes.status === 'claimed' && priorHeroCount === 0) {
+        const welcomePromise = maybeSendParentWelcomeEmail({
+          env,
+          db,
+          ownerEmail: auth.parentEmail!,
+          heroName: claimRes.save.heroName,
+          priorHeroCount,
+          requestOrigin: url.origin,
+        });
+        if (ctx && typeof ctx.waitUntil === 'function') {
+          scheduleWelcomeEmail(ctx, welcomePromise);
+        } else {
+          await welcomePromise;
+        }
+      }
       const parentPrefs = await db.getParentPreferences(auth.parentEmail!);
       return jsonResponse(
         {
@@ -517,7 +560,12 @@ export async function handleConsoleRequest(
         return jsonResponse({ error: 'Invalid preferences' }, 400);
       }
 
-      const updated = await db.updatePreferences(saveId, prefs);
+      // Preferences merge, so a field left out is kept. An explicit null
+      // locale is how a parent goes back to "device default" and lets the
+      // hero or the browser choose again.
+      const clear: (keyof SavePreferences)[] =
+        'locale' in body && body.locale === null ? ['locale'] : [];
+      const updated = await db.updatePreferences(saveId, prefs, { clear });
       if (!updated) {
         return jsonResponse({ error: 'Save not found' }, 404);
       }

@@ -35,14 +35,33 @@ export interface Env {
   GOOGLE_TOKEN_URL?: string;
   GOOGLE_USERINFO_URL?: string;
   RESEND_API_URL?: string;
+  PYRIA_RATE_LIMIT_JS_ERROR?: string;
+  // Auto-filed GitHub issues for uncaught browser errors (worker/jsErrors.ts).
+  // All four must be set or the hourly job only prunes old rows. The private
+  // key is a secret (`wrangler secret put GITHUB_APP_PRIVATE_KEY`).
+  GITHUB_APP_ID?: string;
+  GITHUB_APP_INSTALLATION_ID?: string;
+  GITHUB_APP_PRIVATE_KEY?: string;
+  GITHUB_ISSUE_REPO?: string; // "owner/name"
+  GITHUB_ISSUE_LABELS?: string; // optional, comma separated, labels must already exist
 }
 
 export type DifficultyMode = 'explorer' | 'standard' | 'challenge';
+
+/**
+ * Locales a hero may be set to. Must stay in step with SUPPORTED_LOCALES in
+ * web/js/i18n.js; `npm run test:i18n` fails if the two lists diverge.
+ */
+export const SUPPORTED_LOCALES = ['en'] as const;
+
+export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 export interface SavePreferences {
   difficulty?: DifficultyMode;
   showRawTracebacks?: boolean;
   maxPipHints?: number;
+  /** UI and curriculum language for this hero, synced across their devices. */
+  locale?: Locale;
 }
 
 export type TokenType =
@@ -237,11 +256,38 @@ export interface TrialMetadata {
   concepts: string[];
 }
 
+export type TelemetrySource = 'all' | 'cloud' | 'guest';
+
+export type UsageEventType =
+  | 'guest_hero_created'
+  | 'hero_code_created'
+  | 'guest_upgraded_to_hero_code'
+  | 'onboarding_preset'
+  | 'realm_entered';
+
+export interface UsageSummary {
+  guestHeroesCreated: number;
+  heroCodesCreated: number;
+  guestUpgradesToHeroCode: number;
+  guestTrialAttempts: number;
+  cloudTrialAttempts: number;
+  onboardingPresets: Record<string, number>;
+  realmEntries: Array<{ realmId: string; count: number }>;
+  dailyFunnel: Array<{
+    day: string;
+    guestHeroesCreated: number;
+    heroCodesCreated: number;
+    guestUpgradesToHeroCode: number;
+    guestTrialAttempts: number;
+  }>;
+}
+
 export interface TrialMetricsFilters {
   eraId: string | null;
   realmId: string | null;
   trialType: string | null;
   difficulty: 'all' | DifficultyMode;
+  source: TelemetrySource;
   days: '7' | '30' | '90' | 'all';
   since: string | null;
   minHeroes: number;
@@ -297,6 +343,7 @@ export interface TrialMetricsSummary {
 export interface TrialMetricsResponse {
   filters: TrialMetricsFilters;
   summary: TrialMetricsSummary;
+  usage: UsageSummary;
   trials: TrialMetricRow[];
 }
 

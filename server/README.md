@@ -33,22 +33,4 @@ python3 -m unittest server/test_server.py
 - `POST /api/saves/<id>/attempts` — log a trial attempt (`201`)
 - `GET /api/saves/<id>/attempts` — list trial attempts for parent progress insights
 
-## Deploy to `elzar` (Debian 13) + Cloudflare Tunnel
-
-1. One-time host setup on `elzar`:
-   ```bash
-   sudo useradd --system --no-create-home --shell /usr/sbin/nologin pyria || true
-   sudo mkdir -p /opt/pyria /var/lib/pyria
-   sudo chown -R pyria:pyria /opt/pyria /var/lib/pyria
-   ```
-2. Sync files from your workstation:
-   ```bash
-   ./server/deploy_elzar.sh
-   ```
-3. Install & enable systemd unit on `elzar`:
-   ```bash
-   sudo cp /opt/pyria/server/pyria.service /etc/systemd/system/pyria.service
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now pyria.service
-   ```
-4. Expose privately/publicly via **Cloudflare Tunnel** (`cloudflared`) pointing your hostname ingress rule to `http://127.0.0.1:8080` — the server binds to `127.0.0.1` by default so it is never directly exposed on LAN/WAN without the tunnel.
+> For public production deployment (Cloudflare Workers + Static Assets + D1), see the root [README.md](../README.md).

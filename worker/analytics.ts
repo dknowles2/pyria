@@ -3,15 +3,18 @@ import type {
   AuthContext,
   DifficultyMode,
   Env,
+  TelemetrySource,
   TrialCalibrationFlag,
   TrialMetadata,
   TrialMetricRow,
   TrialMetricsFilters,
   TrialMetricsResponse,
+  UsageSummary,
 } from './types';
 import { ValidationError, hasControlChars } from './validation';
 
 const VALID_DIFFICULTY_FILTERS = new Set(['all', 'explorer', 'standard', 'challenge']);
+const VALID_SOURCE_FILTERS = new Set(['all', 'cloud', 'guest']);
 const VALID_DAYS_FILTERS = new Set(['7', '30', '90', 'all']);
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const FORMULA_PREFIX_RE = /^(?:[=+\-@\t\r]|\s+[=+\-@])/;
@@ -29,6 +32,35 @@ interface DailyRollupRow {
   total_hints: number;
   tier3_hints: number;
   parent_overrides: number;
+}
+
+interface GuestDailyRollupRow {
+  day: string;
+  trial_id: string;
+  attempts: number;
+  passes: number;
+  first_try_passes: number;
+  unique_attempters: number;
+  unique_solvers: number;
+  hinted_attempts: number;
+  total_hints: number;
+  tier3_hints: number;
+  tier0_hints: number;
+  tier1_hints: number;
+  tier2_hints: number;
+}
+
+interface GuestErrorRollupRow {
+  trial_id: string;
+  error_type: string;
+  count: number;
+}
+
+interface UsageStatRow {
+  day: string;
+  event_type: string;
+  dimension: string;
+  count: number;
 }
 
 interface PriorBeforeWindowRow {
@@ -97,6 +129,12 @@ export function parseTrialMetricsFilters(searchParams: URLSearchParams): TrialMe
   }
   const difficulty = rawDiff as 'all' | DifficultyMode;
 
+  const rawSource = (searchParams.get('source') ?? 'all').trim().toLowerCase() || 'all';
+  if (!VALID_SOURCE_FILTERS.has(rawSource)) {
+    throw new ValidationError("source must be 'all', 'cloud', or 'guest'");
+  }
+  const source = rawSource as TelemetrySource;
+
   const rawDays = (searchParams.get('days') ?? '30').trim().toLowerCase() || '30';
   if (!VALID_DAYS_FILTERS.has(rawDays)) {
     throw new ValidationError("days must be '7', '30', '90', or 'all'");
@@ -146,6 +184,7 @@ export function parseTrialMetricsFilters(searchParams: URLSearchParams): TrialMe
     realmId,
     trialType,
     difficulty,
+    source,
     days,
     since,
     minHeroes,
@@ -381,8 +420,10 @@ export async function computeTrialMetrics(
   now: Date = new Date()
 ): Promise<TrialMetricsResponse> {
   const minDay = computeMinDay(filters, now);
+  const includeCloud = filters.source !== 'guest';
+  const includeGuest = filters.source !== 'cloud';
 
-  // Build filtered queries for trial_stats_daily and trial_attempts
+  // Build filtered queries for trial_stats_daily, guest_trial_stats_daily, trial_attempts, and usage_stats_daily
   const rollupWhere: string[] = [];
   const rollupBinds: unknown[] = [];
   if (minDay) {
@@ -393,6 +434,7 @@ export async function computeTrialMetrics(
     rollupWhere.push('difficulty_mode = ?');
     rollupBinds.push(filters.difficulty);
   }
+  const rollupWhereClause = rollupWhere.length > 0 ? `WHERE ${rollupWhere.join(' AND ')}` : '';
   const rollupSql = `
     SELECT day, trial_id,
            SUM(attempts) AS attempts,
@@ -405,8 +447,44 @@ export async function computeTrialMetrics(
            SUM(tier3_hints) AS tier3_hints,
            SUM(parent_overrides) AS parent_overrides
     FROM trial_stats_daily
-    ${rollupWhere.length > 0 ? `WHERE ${rollupWhere.join(' AND ')}` : ''}
+    ${rollupWhereClause}
     GROUP BY day, trial_id
+    ORDER BY day ASC
+  `;
+
+  const guestRollupSql = `
+    SELECT day, trial_id,
+           SUM(attempts) AS attempts,
+           SUM(passes) AS passes,
+           SUM(first_try_passes) AS first_try_passes,
+           SUM(unique_attempters) AS unique_attempters,
+           SUM(unique_solvers) AS unique_solvers,
+           SUM(hinted_attempts) AS hinted_attempts,
+           SUM(total_hints) AS total_hints,
+           SUM(tier3_hints) AS tier3_hints,
+           SUM(tier0_hints) AS tier0_hints,
+           SUM(tier1_hints) AS tier1_hints,
+           SUM(tier2_hints) AS tier2_hints
+    FROM guest_trial_stats_daily
+    ${rollupWhereClause}
+    GROUP BY day, trial_id
+    ORDER BY day ASC
+  `;
+
+  const guestErrorSql = `
+    SELECT trial_id, error_type, SUM(count) AS count
+    FROM guest_trial_error_stats_daily
+    ${rollupWhereClause}
+    GROUP BY trial_id, error_type
+  `;
+
+  const usageWhereClause = minDay ? 'WHERE day >= ?' : '';
+  const usageBinds = minDay ? [minDay] : [];
+  const usageSql = `
+    SELECT day, event_type, dimension, SUM(count) AS count
+    FROM usage_stats_daily
+    ${usageWhereClause}
+    GROUP BY day, event_type, dimension
     ORDER BY day ASC
   `;
 
@@ -435,24 +513,42 @@ export async function computeTrialMetrics(
   `;
   rawBinds.push(MAX_RAW_ATTEMPT_ROWS + 1);
 
-  const priorPromise = minDay
-    ? db
-        .prepare(
-          `SELECT save_id, trial_id,
-                  MAX(CASE WHEN passed = 1 THEN 1 ELSE 0 END) AS had_pass
-           FROM trial_attempts
-           WHERE created_at < ? AND COALESCE(is_practice, 0) = 0
-           GROUP BY save_id, trial_id`
-        )
-        .bind(minDay)
-        .all<PriorBeforeWindowRow>()
-    : Promise.resolve({ results: [] as PriorBeforeWindowRow[] });
+  const priorPromise =
+    includeCloud && minDay
+      ? db
+          .prepare(
+            `SELECT save_id, trial_id,
+                    MAX(CASE WHEN passed = 1 THEN 1 ELSE 0 END) AS had_pass
+             FROM trial_attempts
+             WHERE created_at < ? AND COALESCE(is_practice, 0) = 0
+             GROUP BY save_id, trial_id`
+          )
+          .bind(minDay)
+          .all<PriorBeforeWindowRow>()
+      : Promise.resolve({ results: [] as PriorBeforeWindowRow[] });
 
-  const [rollupRes, rawRes, priorRes] = await Promise.all([
-    db.prepare(rollupSql).bind(...rollupBinds).all<DailyRollupRow>(),
-    db.prepare(rawSql).bind(...rawBinds).all<RawAttemptRow>(),
-    priorPromise,
-  ]);
+  const safeQueryAll = async <T>(sql: string, binds: unknown[]): Promise<T[]> => {
+    try {
+      const res = await db.prepare(sql).bind(...binds).all<T>();
+      return res.results;
+    } catch {
+      return [];
+    }
+  };
+
+  const [rollupRes, rawRes, priorRes, guestRollupRows, guestErrorRows, usageRows] =
+    await Promise.all([
+      db.prepare(rollupSql).bind(...rollupBinds).all<DailyRollupRow>(),
+      includeCloud
+        ? db.prepare(rawSql).bind(...rawBinds).all<RawAttemptRow>()
+        : Promise.resolve({ results: [] as RawAttemptRow[] }),
+      priorPromise,
+      safeQueryAll<GuestDailyRollupRow>(guestRollupSql, rollupBinds),
+      includeGuest
+        ? safeQueryAll<GuestErrorRollupRow>(guestErrorSql, rollupBinds)
+        : Promise.resolve([] as GuestErrorRollupRow[]),
+      safeQueryAll<UsageStatRow>(usageSql, usageBinds),
+    ]);
 
   const truncated = rawRes.results.length > MAX_RAW_ATTEMPT_ROWS;
   const boundedRawRows = truncated
@@ -465,9 +561,12 @@ export async function computeTrialMetrics(
     priorBeforeWindow.set(`${p.trial_id}\u0000${p.save_id}`, Boolean(p.had_pass));
   }
 
-  // Index rollup rows by trial_id -> day
+  // Index cloud rollup rows by trial_id -> day
   const rollupByTrial = new Map<string, Map<string, DailyRollupRow>>();
+  let totalCloudAttemptsAll = 0;
   for (const r of rollupRes.results) {
+    totalCloudAttemptsAll += Number(r.attempts ?? 0);
+    if (!includeCloud) continue;
     let dayMap = rollupByTrial.get(r.trial_id);
     if (!dayMap) {
       dayMap = new Map();
@@ -488,6 +587,109 @@ export async function computeTrialMetrics(
     });
   }
 
+  // Index guest rollup rows by trial_id -> day (and daily totals for usage summary)
+  const guestRollupByTrial = new Map<string, Map<string, GuestDailyRollupRow>>();
+  const guestAttemptsByDay = new Map<string, number>();
+  let totalGuestAttemptsAll = 0;
+  for (const r of guestRollupRows) {
+    const att = Number(r.attempts ?? 0);
+    totalGuestAttemptsAll += att;
+    guestAttemptsByDay.set(r.day, (guestAttemptsByDay.get(r.day) ?? 0) + att);
+    if (!includeGuest) continue;
+    let dayMap = guestRollupByTrial.get(r.trial_id);
+    if (!dayMap) {
+      dayMap = new Map();
+      guestRollupByTrial.set(r.trial_id, dayMap);
+    }
+    dayMap.set(r.day, {
+      day: r.day,
+      trial_id: r.trial_id,
+      attempts: att,
+      passes: Number(r.passes ?? 0),
+      first_try_passes: Number(r.first_try_passes ?? 0),
+      unique_attempters: Number(r.unique_attempters ?? 0),
+      unique_solvers: Number(r.unique_solvers ?? 0),
+      hinted_attempts: Number(r.hinted_attempts ?? 0),
+      total_hints: Number(r.total_hints ?? 0),
+      tier3_hints: Number(r.tier3_hints ?? 0),
+      tier0_hints: Number(r.tier0_hints ?? 0),
+      tier1_hints: Number(r.tier1_hints ?? 0),
+      tier2_hints: Number(r.tier2_hints ?? 0),
+    });
+  }
+
+  // Index guest error counts by trial_id
+  const guestErrorsByTrial = new Map<string, Map<string, number>>();
+  for (const r of guestErrorRows) {
+    let errMap = guestErrorsByTrial.get(r.trial_id);
+    if (!errMap) {
+      errMap = new Map();
+      guestErrorsByTrial.set(r.trial_id, errMap);
+    }
+    errMap.set(r.error_type, (errMap.get(r.error_type) ?? 0) + Number(r.count ?? 0));
+  }
+
+  // Build UsageSummary from usage_stats_daily + guest/cloud attempt totals
+  let guestHeroesCreated = 0;
+  let heroCodesCreated = 0;
+  let guestUpgradesToHeroCode = 0;
+  const onboardingPresets: Record<string, number> = {};
+  const realmEntryCounts = new Map<string, number>();
+  const funnelByDay = new Map<
+    string,
+    { guestHeroesCreated: number; heroCodesCreated: number; guestUpgradesToHeroCode: number; guestTrialAttempts: number }
+  >();
+  const ensureFunnelDay = (day: string) => {
+    let entry = funnelByDay.get(day);
+    if (!entry) {
+      entry = {
+        guestHeroesCreated: 0,
+        heroCodesCreated: 0,
+        guestUpgradesToHeroCode: 0,
+        guestTrialAttempts: 0,
+      };
+      funnelByDay.set(day, entry);
+    }
+    return entry;
+  };
+  for (const r of usageRows) {
+    const cnt = Number(r.count ?? 0);
+    if (cnt <= 0) continue;
+    if (r.event_type === 'guest_hero_created') {
+      guestHeroesCreated += cnt;
+      ensureFunnelDay(r.day).guestHeroesCreated += cnt;
+    } else if (r.event_type === 'hero_code_created') {
+      heroCodesCreated += cnt;
+      ensureFunnelDay(r.day).heroCodesCreated += cnt;
+    } else if (r.event_type === 'guest_upgraded_to_hero_code') {
+      guestUpgradesToHeroCode += cnt;
+      ensureFunnelDay(r.day).guestUpgradesToHeroCode += cnt;
+    } else if (r.event_type === 'onboarding_preset' && r.dimension) {
+      onboardingPresets[r.dimension] = (onboardingPresets[r.dimension] ?? 0) + cnt;
+    } else if (r.event_type === 'realm_entered' && r.dimension) {
+      realmEntryCounts.set(r.dimension, (realmEntryCounts.get(r.dimension) ?? 0) + cnt);
+    }
+  }
+  for (const [day, att] of guestAttemptsByDay.entries()) {
+    if (att > 0) ensureFunnelDay(day).guestTrialAttempts += att;
+  }
+
+  const usage: UsageSummary = {
+    guestHeroesCreated,
+    heroCodesCreated,
+    guestUpgradesToHeroCode,
+    guestTrialAttempts: totalGuestAttemptsAll,
+    cloudTrialAttempts: Math.max(totalCloudAttemptsAll, boundedRawRows.length),
+    onboardingPresets,
+    realmEntries: [...realmEntryCounts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 20)
+      .map(([realmId, count]) => ({ realmId, count })),
+    dailyFunnel: [...funnelByDay.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([day, v]) => ({ day, ...v })),
+  };
+
   // Group raw attempts by trial_id
   const rawByTrial = new Map<string, RawAttemptRow[]>();
   for (const r of boundedRawRows) {
@@ -506,7 +708,11 @@ export async function computeTrialMetrics(
     metaById.set(meta.trialId, meta);
     orderedMeta.push(meta);
   }
-  const extraIds = new Set<string>([...rollupByTrial.keys(), ...rawByTrial.keys()]);
+  const extraIds = new Set<string>([
+    ...rollupByTrial.keys(),
+    ...guestRollupByTrial.keys(),
+    ...rawByTrial.keys(),
+  ]);
   for (const tid of [...extraIds].sort()) {
     if (!metaById.has(tid)) {
       const fallback: TrialMetadata = {
@@ -544,6 +750,8 @@ export async function computeTrialMetrics(
   for (const meta of filteredMeta) {
     const rawRows = rawByTrial.get(meta.trialId) ?? [];
     const rollupDayMap = rollupByTrial.get(meta.trialId) ?? new Map<string, DailyRollupRow>();
+    const guestDayMap = guestRollupByTrial.get(meta.trialId) ?? new Map<string, GuestDailyRollupRow>();
+    const guestErrors = guestErrorsByTrial.get(meta.trialId);
 
     // Per-day raw non-practice and raw practice buckets (to avoid double-counting with rollup!)
     const rawNpByDay = new Map<
@@ -563,6 +771,11 @@ export async function computeTrialMetrics(
 
     const hintTierBreakdown = { tier0: 0, tier1: 0, tier2: 0, tier3: 0 };
     const errorCounts = new Map<string, number>();
+    if (guestErrors) {
+      for (const [errType, cnt] of guestErrors.entries()) {
+        errorCounts.set(errType, (errorCounts.get(errType) ?? 0) + cnt);
+      }
+    }
     let rawNpCount = 0;
 
     for (const r of rawRows) {
@@ -620,8 +833,10 @@ export async function computeTrialMetrics(
     }
 
     // Reconcile non-practice raw rows vs durable daily rollups per day (no double-counting!)
+    // Guest daily rollups are separate from cloud raw rows and always add cleanly on top.
     const allDays = new Set<string>([
       ...rollupDayMap.keys(),
+      ...guestDayMap.keys(),
       ...rawNpByDay.keys(),
       ...rawPracticeByDay.keys(),
     ]);
@@ -635,6 +850,14 @@ export async function computeTrialMetrics(
     let rollupUniqueSolversTotal = 0;
     let parentOverrides = 0;
 
+    let guestAttempts = 0;
+    let guestPasses = 0;
+    let guestHintedAttempts = 0;
+    let guestTier3 = 0;
+    let guestFirstTryTotal = 0;
+    let guestUniqueAttemptersTotal = 0;
+    let guestUniqueSolversTotal = 0;
+
     let practiceAttempts = 0;
     let practicePasses = 0;
     let practiceHintedAttempts = 0;
@@ -645,6 +868,7 @@ export async function computeTrialMetrics(
 
     for (const day of [...allDays].sort()) {
       const rDay = rollupDayMap.get(day);
+      const gDay = guestDayMap.get(day);
       const npDay = rawNpByDay.get(day);
       const prDay = rawPracticeByDay.get(day);
 
@@ -669,6 +893,22 @@ export async function computeTrialMetrics(
         parentOverrides += rDay.parent_overrides;
       }
 
+      const dayGuestAttempts = gDay?.attempts ?? 0;
+      const dayGuestPasses = gDay?.passes ?? 0;
+      if (gDay) {
+        guestAttempts += gDay.attempts;
+        guestPasses += gDay.passes;
+        guestHintedAttempts += gDay.hinted_attempts;
+        guestTier3 += gDay.tier3_hints;
+        guestFirstTryTotal += gDay.first_try_passes;
+        guestUniqueAttemptersTotal += gDay.unique_attempters;
+        guestUniqueSolversTotal += gDay.unique_solvers;
+        hintTierBreakdown.tier0 += gDay.tier0_hints;
+        hintTierBreakdown.tier1 += gDay.tier1_hints;
+        hintTierBreakdown.tier2 += gDay.tier2_hints;
+        hintTierBreakdown.tier3 += gDay.tier3_hints;
+      }
+
       const dayPrAttempts = prDay?.attempts ?? 0;
       const dayPrPasses = prDay?.passes ?? 0;
       practiceAttempts += dayPrAttempts;
@@ -676,8 +916,8 @@ export async function computeTrialMetrics(
       practiceHintedAttempts += prDay?.hintedAttempts ?? 0;
       practiceTier3 += prDay?.tier3Hints ?? 0;
 
-      const dayTotalAttempts = dayNpAttempts + dayPrAttempts;
-      const dayTotalPasses = dayNpPasses + dayPrPasses;
+      const dayTotalAttempts = dayNpAttempts + dayPrAttempts + dayGuestAttempts;
+      const dayTotalPasses = dayNpPasses + dayPrPasses + dayGuestPasses;
       if (dayTotalAttempts > 0 || dayTotalPasses > 0) {
         dailyTrend.push({
           day,
@@ -687,23 +927,40 @@ export async function computeTrialMetrics(
       }
     }
 
-    const attempts = mergedNpAttempts + practiceAttempts;
-    const passes = mergedNpPasses + practicePasses;
-    const hintedAttempts = Math.min(attempts, mergedNpHintedAttempts + practiceHintedAttempts);
-    const tier3Hints = mergedNpTier3 + practiceTier3;
+    const attempts = mergedNpAttempts + practiceAttempts + guestAttempts;
+    const passes = mergedNpPasses + practicePasses + guestPasses;
+    const hintedAttempts = Math.min(
+      attempts,
+      mergedNpHintedAttempts + practiceHintedAttempts + guestHintedAttempts
+    );
+    const tier3Hints = mergedNpTier3 + practiceTier3 + guestTier3;
 
     // Use lifetime-accurate rollup counts only when rollups cover every raw non-practice day
     const rollupAuthoritative = allRawDaysCoveredByRollup;
-    const uniqueSolvers = rollupAuthoritative
+    const cloudUniqueSolvers = rollupAuthoritative
       ? rollupUniqueSolversTotal
       : Math.max(heroSolved.size, rollupUniqueSolversTotal);
-    const firstTryPasses = Math.min(
-      uniqueSolvers,
+    const cloudFirstTryPasses = Math.min(
+      cloudUniqueSolvers,
       rollupAuthoritative
         ? rollupFirstTryTotal
         : Math.max(heroFirstPassed.size, rollupFirstTryTotal)
     );
-    let uniqueHeroes = Math.max(heroSaves.size, rollupUniqueAttemptersTotal, uniqueSolvers);
+    let cloudUniqueHeroes = Math.max(heroSaves.size, rollupUniqueAttemptersTotal, cloudUniqueSolvers);
+    if (cloudUniqueHeroes === 0 && mergedNpAttempts + practiceAttempts > 0) {
+      cloudUniqueHeroes = 1;
+    }
+
+    const guestUniqueSolvers = guestUniqueSolversTotal;
+    const guestFirstTryPasses = Math.min(guestUniqueSolvers, guestFirstTryTotal);
+    let guestUniqueHeroes = Math.max(guestUniqueAttemptersTotal, guestUniqueSolvers);
+    if (guestUniqueHeroes === 0 && guestAttempts > 0) {
+      guestUniqueHeroes = 1;
+    }
+
+    const uniqueSolvers = cloudUniqueSolvers + guestUniqueSolvers;
+    const firstTryPasses = cloudFirstTryPasses + guestFirstTryPasses;
+    let uniqueHeroes = cloudUniqueHeroes + guestUniqueHeroes;
     if (uniqueHeroes === 0 && attempts > 0) {
       uniqueHeroes = 1;
     }
@@ -805,6 +1062,7 @@ export async function computeTrialMetrics(
       totalOverrides,
       truncated,
     },
+    usage,
     trials: trialRows,
   };
 }

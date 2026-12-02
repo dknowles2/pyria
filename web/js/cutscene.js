@@ -2,8 +2,9 @@
 // Renders live, era-authentic in-game backdrops (8-Bit NES, 16-Bit SNES, 32-Bit Isometric 2.5D,
 // and 64-Bit Nintendo 64 Textured 3D) with real-time era-evolution laser wipes.
 
-import { audio } from './audio.js?v=20261127zb';
-import { OpeningCutsceneRenderer } from './cutscene3d.js?v=20261127zb';
+import { audio } from './audio.js?v=20261201c';
+import { t } from './i18n.js?v=20261201a';
+import { OpeningCutsceneRenderer } from './cutscene3d.js?v=20261201a';
 import {
   ATLAS_GRID,
   CELL_CORE,
@@ -12,7 +13,15 @@ import {
   TEX,
   getN64TextureAtlas,
 } from './n64Textures.js?v=20261127u';
-import { drawCutscene3DStage } from './renderer3d.js?v=20261128b';
+import { resolveTiledBiome, resolveN64Biome } from './cutsceneBiomes.js?v=20261130a';
+import {
+  FREEDOM_TOTAL_MS,
+  REDUCED_MOTION_HOLD_MS,
+  computeFreedomFrame,
+  drawFreedomFrame,
+} from './dragonFreedom.js?v=20261130a';
+import { drawProceduralDragon } from './bossArena.js?v=20261130d';
+import { drawCutscene3DStage } from './renderer3d.js?v=20261130a';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -21,19 +30,6 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 }
-
-const BIOME_BACKDROPS = {
-  'realm-01-meadow': ['#14281d', '#0b1510'],
-  'realm-02-ruins': ['#1c2434', '#0c101a'],
-  'realm-03-cavern': ['#311612', '#140908'],
-  'realm-04-hollow': ['#12263a', '#09121e'],
-  'realm-05-woods': ['#15281c', '#0a140e'],
-  'realm-06-crypt': ['#10262b', '#071216'],
-  'realm-64-01-valley': ['#1d4ed8', '#143628'],
-  'realm-64-02-courtyard': ['#1e40af', '#334155'],
-  'realm-64-03-observatory': ['#0b1026', '#312e81'],
-  'realm-64-04-sanctum': ['#2e1065', '#7f1d1d'],
-};
 
 // Extract a single 56x56 tileable texture from the procedural N64 atlas as a CanvasPattern
 const N64_PATTERNS = new Map();
@@ -66,27 +62,20 @@ function getN64Pattern(ctx, slot) {
   }
 }
 
-// Live 8-Bit NES / 16-Bit SNES tileset stage using real game tiles
+// Live 8-Bit NES / 16-Bit SNES tileset stage using real game tiles matching the realm's biome
 function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
   const is16 = eraKey === '16bit';
-  const [cTop, cBot] = BIOME_BACKDROPS[realmId] || (is16 ? ['#1d4ed8', '#0f172a'] : ['#0f172a', '#080c17']);
+  const biome = resolveTiledBiome(realmId);
+  const [cTop, cMid, cBot] = is16 ? biome.sky16 : biome.sky8;
   const sky = ctx.createLinearGradient(0, 0, 0, 88);
-  sky.addColorStop(0, is16 ? '#1e3a8a' : cTop);
-  sky.addColorStop(0.65, is16 ? '#38bdf8' : '#1e293b');
-  sky.addColorStop(1, is16 ? '#bae6fd' : cBot);
+  sky.addColorStop(0, cTop);
+  sky.addColorStop(0.65, cMid);
+  sky.addColorStop(1, cBot);
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, 320, 148);
 
-  // Pixel stars (8-bit) or drifting SNES clouds (16-bit)
-  if (!is16) {
-    for (let i = 0; i < 24; i++) {
-      const sx = (i * 47 + 13) % 316;
-      const sy = (i * 29 + 7) % 58;
-      const tw = Math.sin(now * 0.004 + i) > 0.2 ? 0.85 : 0.35;
-      ctx.fillStyle = `rgba(254, 240, 138, ${tw})`;
-      ctx.fillRect(sx, sy, 2, 2);
-    }
-  } else {
+  const skyDecor = is16 ? biome.skyDecor16 : biome.skyDecor8;
+  if (skyDecor === 'clouds') {
     const drift = (now * 0.008) % 360;
     for (let i = 0; i < 5; i++) {
       const cx = ((i * 78 + drift) % 360) - 24;
@@ -95,10 +84,32 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
       ctx.fillRect(Math.round(cx), cy, 26, 6);
       ctx.fillRect(Math.round(cx + 5), cy - 4, 16, 4);
     }
+  } else if (skyDecor === 'embers') {
+    for (let i = 0; i < 20; i++) {
+      const ex = (i * 43 + Math.round(Math.sin(now * 0.003 + i) * 8) + 320) % 320;
+      const ey = (64 - ((now * 0.015 + i * 19) % 64));
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(251, 146, 60, 0.85)' : 'rgba(254, 240, 138, 0.8)';
+      ctx.fillRect(Math.round(ex), Math.round(ey), 2, 2);
+    }
+  } else if (skyDecor === 'snow') {
+    for (let i = 0; i < 24; i++) {
+      const sx = (i * 37 + Math.round(Math.sin(now * 0.002 + i) * 6) + 320) % 320;
+      const sy = (now * 0.012 + i * 17) % 66;
+      ctx.fillStyle = 'rgba(224, 242, 254, 0.85)';
+      ctx.fillRect(Math.round(sx), Math.round(sy), 2, 2);
+    }
+  } else {
+    for (let i = 0; i < 24; i++) {
+      const sx = (i * 47 + 13) % 316;
+      const sy = (i * 29 + 7) % 58;
+      const tw = Math.sin(now * 0.004 + i) > 0.2 ? 0.85 : 0.35;
+      ctx.fillStyle = `rgba(254, 240, 138, ${tw})`;
+      ctx.fillRect(sx, sy, 2, 2);
+    }
   }
 
-  // Distant pixel hills + warm SNES sunbeam in 16-bit
-  ctx.fillStyle = is16 ? '#1e6b4a' : '#14281d';
+  // Distant pixel hills + warm SNES sunbeam in sunlit 16-bit biomes
+  ctx.fillStyle = is16 ? biome.hill16 : biome.hill8;
   ctx.beginPath();
   ctx.moveTo(0, 74);
   for (let x = 0; x <= 320; x += 32) {
@@ -109,7 +120,7 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
   ctx.closePath();
   ctx.fill();
 
-  if (is16) {
+  if (is16 && biome.sun16) {
     const sun = ctx.createRadialGradient(48, 18, 4, 48, 18, 150);
     sun.addColorStop(0, 'rgba(254, 243, 199, 0.28)');
     sun.addColorStop(1, 'rgba(254, 243, 199, 0)');
@@ -121,17 +132,21 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
   const T = 16;
   const startY = 68;
   const cols = 20;
+  const isCoastal = biome.key === 'shallows' || biome.key === 'grotto' || biome.key === 'lighthouse';
+  const outerProp = is16 ? biome.propOuter16 : biome.propOuter8;
+  const innerProp = biome.propInner;
+
   for (let row = 0; row < 5; row++) {
     const y = startY + row * T;
     for (let col = 0; col < cols; col++) {
       const x = col * T;
-      let gTile = 'grass';
-      if (row === 0 && (col === 8 || col === 9 || col === 10 || col === 11)) {
-        gTile = 'water';
+      let gTile = biome.ground;
+      if (biome.liquid && row === 0 && (isCoastal || (col >= 7 && col <= 12))) {
+        gTile = biome.liquid;
       } else if (row === 2 || row === 3) {
-        gTile = 'dirt_path';
-      } else if ((col + row) % 5 === 0) {
-        gTile = 'grass_flower';
+        gTile = biome.path;
+      } else if (biome.accent && (col + row) % 5 === 0) {
+        gTile = biome.accent;
       }
       if (sprites) {
         const tileId = is16 && typeof sprites.getTileVariantId === 'function'
@@ -139,19 +154,31 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
           : gTile;
         sprites.drawTile(ctx, tileId, eraKey, x, y, T, T);
       } else {
-        ctx.fillStyle = gTile === 'dirt_path' ? '#a67c52' : gTile === 'water' ? '#0284c7' : '#2d6a4f';
+        ctx.fillStyle =
+          gTile === 'dirt_path' || gTile === 'sand' ? '#a67c52'
+          : gTile === 'water' ? '#0284c7'
+          : gTile === 'lava' ? '#ea580c'
+          : gTile === 'ice_floor' ? '#7dd3fc'
+          : gTile === 'obsidian_floor' || gTile === 'star_tile' ? '#1e1b4b'
+          : gTile === 'brass_floor' ? '#b45309'
+          : gTile === 'cloud_floor' ? '#cbd5e1'
+          : gTile === 'stone_floor' ? '#64748b'
+          : '#2d6a4f';
         ctx.fillRect(x, y, T, T);
       }
       if (gTile === 'water' && Math.sin(now * 0.004 + col) > 0.3) {
         ctx.fillStyle = 'rgba(224, 242, 254, 0.45)';
         ctx.fillRect(x + 3, y + 6, 8, 2);
+      } else if (gTile === 'lava' && Math.sin(now * 0.005 + col * 1.3) > 0.2) {
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.55)';
+        ctx.fillRect(x + 4, y + 7, 7, 2);
       }
-      // Framing trees & torches on the far back row
+      // Framing biome-authentic decor props on the far back row
       if (row === 0 && sprites) {
         if (col === 1 || col === 2 || col === 17 || col === 18) {
-          sprites.drawTile(ctx, is16 ? 'pine_tree' : 'tree', eraKey, x, y - 6, T, T);
+          sprites.drawTile(ctx, outerProp, eraKey, x, y - 6, T, T);
         } else if (col === 5 || col === 14) {
-          sprites.drawTile(ctx, 'torch', eraKey, x, y - 4, T, T);
+          sprites.drawTile(ctx, innerProp, eraKey, x, y - 4, T, T);
         }
       }
     }
@@ -161,10 +188,10 @@ function drawTiledEraStage(ctx, eraKey, realmId, sprites, now) {
 // Live 64-Bit Nintendo 64 Textured 3D stage matching n64Renderer.js (cobalt sky, clouds, mountains,
 // procedural N64 textures, pine trees, battlements/crystals, and N64 atmospheric horizon fog!)
 function drawN64Stage(ctx, realmId, now) {
-  const id = String(realmId || '').toLowerCase();
-  const isObs = id.includes('observatory') || id.includes('star');
-  const isSanctum = id.includes('sanctum') || id.includes('crypt');
-  const isCourt = id.includes('courtyard') || id.includes('ruins');
+  const n64Biome = resolveN64Biome(realmId);
+  const isObs = n64Biome === 'observatory';
+  const isSanctum = n64Biome === 'sanctum';
+  const isCourt = n64Biome === 'courtyard';
 
   const horizonY = 66;
   const sky = ctx.createLinearGradient(0, 0, 0, horizonY + 8);
@@ -337,217 +364,301 @@ function drawEraStage(ctx, targetEra, realmId, sprites, now) {
   }
 }
 
-export const STORY_CUTSCENES = {
-  opening: {
-    id: 'opening',
-    label: '📖 Opening Story: The Shattering of Pyria',
-    title: '✨ PROLOGUE: THE SHATTERING OF PYRIA',
-    subtitle: 'How Pyria Was Kicked Back in Time — and How Python Brings the Bits Back',
-    eraKey: '8bit',
-    realmId: 'realm-01-meadow',
-    finalButtonLabel: 'Begin Adventure! ▸',
-    beats: [
-      {
-        speaker: 'Elder Ada',
-        spriteKey: 'elder_ada',
-        side: 'right',
-        vfx: 'none',
-        sceneMode: 'switch3d',
-        sfx: 'switch_chime',
-        text: 'Long ago, the kingdom of Pyria shone in breathtaking modern 3D! Great Dragons soared above sunlit sky-islands and crystal waterfalls, powered by ancient Python spells.',
-      },
-      {
-        speaker: 'Lord Null',
-        spriteKey: 'lord_null',
-        side: 'right',
-        vfx: 'glitch',
-        sceneMode: 'downgrade',
-        sfx: 'glitch_downgrade',
-        text: 'Mwahahaha! Far too many polygons! With my Glitch Storm, I am kicking Pyria all the way back in time to flat, blocky 8-bit pixels — and locking every Dragon in a Logic Vault! Soon all of Pyria will return None!',
-      },
-      {
-        speaker: 'Elder Ada',
-        spriteKey: 'elder_ada',
-        side: 'right',
-        vfx: 'none',
-        sceneMode: 'meadow8bit',
-        text: 'Our only hope is a brave young Code-Tamer with a Python Spellbook — YOU, {heroName}! Every Dragon you rescue restores more Bits of reality and levels up our world, era by era!',
-      },
-      {
-        speaker: 'Bram the Tinkerer',
-        spriteKey: 'bram',
-        side: 'right',
-        vfx: 'none',
-        sceneMode: 'meadow8bit',
-        text: "Earn Byte Shards from Trials and hidden chests, kid! Bring 'em to my Workshop and write real Python calls to forge hats, armor, boots, and power-ups!",
-      },
-      {
-        speaker: 'Pip',
-        spriteKey: 'pip',
-        side: 'left',
-        vfx: 'celebrate',
-        sceneMode: 'meadow8bit',
-        text: "Chirp! I'm Pip — your dragon sidekick! We got knocked all the way back to 8-bit, {heroName}, so let's rescue Spark in Whispering Meadow and start the Return of the Bits!",
-      },
-    ],
-  },
-
-  'era-transition-16bit': {
-    id: 'era-transition-16bit',
-    label: '🌅 Era Upgrade: 8-Bit NES → 16-Bit SNES',
-    title: '✨ ERA EVOLUTION: 8-BIT ➔ 16-BIT SNES!',
-    subtitle: 'All 8 Bits Restored — The Sunken Isles Awaken!',
-    eraKey: '16bit',
-    realmId: 'realm-16-01-shallows',
-    finalButtonLabel: 'Sail into 16-Bit! ▸',
-    beats: [
-      {
-        speaker: 'Nova',
-        spriteKey: 'emberwing',
-        side: 'right',
-        vfx: 'bit_restore',
-        stageEra: '8bit',
-        stageRealm: 'realm-01-meadow',
-        text: 'ALL EIGHT BITS ARE WHOLE, {heroName}! Feel the starlight surge across the flatlands as our 8 dragons unite their power!',
-      },
-      {
-        speaker: 'Pyria World Engine',
-        spriteKey: 'elder_ada',
-        side: 'right',
-        vfx: 'bit_restore',
-        eraTransition: {
-          fromEra: '8bit',
-          toEra: '16bit',
-          fromLabel: '8-BIT NES',
-          toLabel: '16-BIT SNES',
+/**
+ * The hand-written story cutscenes.
+ *
+ * A function rather than a const: `t()` must run after init() settles the
+ * locale, and a module-level object would freeze English at import time.
+ * Rebuilding it is cheap (5 scenes, 22 beats) and every caller already reads
+ * it fresh.
+ *
+ * `speaker` stays in English for the same reason contentI18n.js freezes dragon
+ * names: those are the characters' names.
+ *
+ * Beat text keeps `{heroName}` literal, because playCutscene() substitutes it
+ * the same way it does for cutscenes that come from content/eras/*.json.
+ */
+export function getStoryCutscenes() {
+  return {
+    opening: {
+      id: 'opening',
+      label: t('cutscene.opening.label'),
+      title: t('cutscene.opening.title'),
+      subtitle: t('cutscene.opening.subtitle'),
+      eraKey: '8bit',
+      realmId: 'realm-01-meadow',
+      finalButtonLabel: t('cutscene.opening.finalButtonLabel'),
+      beats: [
+        {
+          speaker: 'Elder Ada',
+          spriteKey: 'elder_ada',
+          side: 'right',
+          vfx: 'none',
+          sceneMode: 'switch3d',
+          sfx: 'switch_chime',
+          text: t('cutscene.opening.beat1'),
         },
-        text: 'WHOA!! The flat 8-bit pixels burst into lush 16-Bit SNES color, rich layered sprites, and sweeping multi-voice synth music!',
-      },
-      {
-        speaker: 'Lord Null',
-        spriteKey: 'lord_null',
-        side: 'right',
-        vfx: 'glitch',
-        stageEra: '16bit',
-        stageRealm: 'realm-16-01-shallows',
-        text: 'GAAAH! Too many colors! My eyes! Retreat to the Sunken Isles — try surviving 16 Realms of Lists, Functions, and Dictionaries, {heroName}!',
-      },
-      {
-        speaker: 'Pip',
-        spriteKey: 'pip',
-        side: 'left',
-        vfx: 'celebrate',
-        stageEra: '16bit',
-        stageRealm: 'realm-16-01-shallows',
-        text: 'WOOHOO!! Look at those shimmering 16-bit waves, {heroName}! Next stop: Coral Shallows in the Tideglass Archipelago!',
-      },
-    ],
-  },
-
-  'era-transition-32bit': {
-    id: 'era-transition-32bit',
-    label: '🧊 Era Upgrade: 16-Bit SNES → 32-Bit Isometric 2.5D',
-    title: '✨ ERA EVOLUTION: 16-BIT ➔ 32-BIT ISOMETRIC!',
-    subtitle: 'All 16 Bits Restored — The World Rises into 2.5D!',
-    eraKey: '32bit',
-    realmId: 'realm-32-01-highlands',
-    finalButtonLabel: 'Climb into 32-Bit! ▸',
-    beats: [
-      {
-        speaker: 'Zenith',
-        spriteKey: 'emberwing',
-        side: 'right',
-        vfx: 'bit_restore',
-        stageEra: '16bit',
-        stageRealm: 'realm-16-01-shallows',
-        text: 'Incredible, {heroName}! You conquered all four Acts of the 16-Bit Era and shattered Lord Null’s Throne! Watch the horizon tilt upward!',
-      },
-      {
-        speaker: 'Pyria World Engine',
-        spriteKey: 'elder_ada',
-        side: 'right',
-        vfx: 'bit_restore',
-        eraTransition: {
-          fromEra: '16bit',
-          toEra: '32bit',
-          fromLabel: '16-BIT SNES',
-          toLabel: '32-BIT ISOMETRIC 2.5D',
+        {
+          speaker: 'Lord Null',
+          spriteKey: 'lord_null',
+          side: 'right',
+          vfx: 'glitch',
+          sceneMode: 'downgrade',
+          sfx: 'glitch_downgrade',
+          text: t('cutscene.opening.beat2'),
         },
-        text: 'RUMBLE-SHIFT!! Flat 2D tiles extrude upward into towering 32-Bit Isometric cliffs, waterfalls, and elevated (x, y, z) highlands!',
-      },
-      {
-        speaker: 'Lord Null',
-        spriteKey: 'lord_null',
-        side: 'right',
-        vfx: 'glitch',
-        stageEra: '32bit',
-        stageRealm: 'realm-32-04-citadel',
-        text: 'A THIRD DIMENSION?! Impossible! Wait until you try navigating 3D Tuples, Sets, and Error Traps inside my Polygon Citadel!',
-      },
-      {
-        speaker: 'Pip',
-        spriteKey: 'pip',
-        side: 'left',
-        vfx: 'celebrate',
-        stageEra: '32bit',
-        stageRealm: 'realm-32-01-highlands',
-        text: 'Chirp-WHOA!! We have HEIGHT now, {heroName}! Welcome to Blockstone Highlands in glorious 32-Bit Isometric 2.5D!',
-      },
-    ],
-  },
-
-  'era-transition-64bit': {
-    id: 'era-transition-64bit',
-    label: '🏔️ Era Upgrade: 32-Bit Isometric → 64-Bit Nintendo 64 3D',
-    title: '✨ ERA EVOLUTION: 32-BIT ➔ 64-BIT NINTENDO 64!',
-    subtitle: 'All 32 Bits Restored — Welcome to Free-Roam 3D!',
-    eraKey: '64bit',
-    realmId: 'realm-64-01-valley',
-    finalButtonLabel: 'Enter 64-Bit 3D! ▸',
-    beats: [
-      {
-        speaker: 'Vortex',
-        spriteKey: 'spark',
-        side: 'right',
-        vfx: 'bit_restore',
-        stageEra: '32bit',
-        stageRealm: 'realm-32-04-citadel',
-        text: 'ALL 32 BITS ARE RESTORED!! Hold onto your spellbook, {heroName} — the Isometric Frontier is breaking wide open into full 3D space!',
-      },
-      {
-        speaker: 'Pyria World Engine',
-        spriteKey: 'elder_ada',
-        side: 'right',
-        vfx: 'bit_restore',
-        eraTransition: {
-          fromEra: '32bit',
-          toEra: '64bit',
-          fromLabel: '32-BIT ISOMETRIC',
-          toLabel: '64-BIT NINTENDO 64 3D',
+        {
+          speaker: 'Elder Ada',
+          spriteKey: 'elder_ada',
+          side: 'right',
+          vfx: 'none',
+          sceneMode: 'meadow8bit',
+          text: t('cutscene.opening.beat3'),
         },
-        text: 'BOOM!! Textured 3D hills, cobalt skies, distant mountains, and sweeping N64 brass fill the horizon!',
-      },
-      {
-        speaker: 'Lord Null',
-        spriteKey: 'lord_null',
-        side: 'right',
-        vfx: 'glitch',
-        stageEra: '64bit',
-        stageRealm: 'realm-64-04-sanctum',
-        text: 'NO!! FULL 64-BIT POLYGONS?! Fine — face my 64-Bit Sanctum! Only a true master of Python Classes, Inheritance, and 3D Scripting can claim the 64-Bit Crown!',
-      },
-      {
-        speaker: 'Pip',
-        spriteKey: 'pip',
-        side: 'left',
-        vfx: 'celebrate',
-        stageEra: '64bit',
-        stageRealm: 'realm-64-01-valley',
-        text: 'WOOHOO!! Look at those 3D mountains, {heroName}! Let’s soar into Polygon Valley and win the 64-Bit Crown!',
-      },
-    ],
-  },
-};
+        {
+          speaker: 'Bram the Tinkerer',
+          spriteKey: 'bram',
+          side: 'right',
+          vfx: 'none',
+          sceneMode: 'meadow8bit',
+          text: t('cutscene.opening.beat4'),
+        },
+        {
+          speaker: 'Pip',
+          spriteKey: 'pip',
+          side: 'left',
+          vfx: 'celebrate',
+          sceneMode: 'meadow8bit',
+          text: t('cutscene.opening.beat5'),
+        },
+      ],
+    },
+
+    'era-transition-16bit': {
+      id: 'era-transition-16bit',
+      label: t('cutscene.era-transition-16bit.label'),
+      title: t('cutscene.era-transition-16bit.title'),
+      subtitle: t('cutscene.era-transition-16bit.subtitle'),
+      eraKey: '16bit',
+      realmId: 'realm-16-01-shallows',
+      finalButtonLabel: t('cutscene.era-transition-16bit.finalButtonLabel'),
+      beats: [
+        {
+          speaker: 'Nova',
+          spriteKey: 'emberwing',
+          side: 'right',
+          vfx: 'bit_restore',
+          sfx: 'bit_restore_charge',
+          stageEra: '8bit',
+          stageRealm: 'realm-01-meadow',
+          text: t('cutscene.era-transition-16bit.beat1'),
+        },
+        {
+          speaker: 'Pyria World Engine',
+          spriteKey: 'elder_ada',
+          side: 'right',
+          vfx: 'bit_restore',
+          eraTransition: {
+            fromEra: '8bit',
+            toEra: '16bit',
+            fromLabel: t('eraWipe.from8bit'),
+            toLabel: t('eraWipe.to16bit'),
+          },
+          text: t('cutscene.era-transition-16bit.beat2'),
+        },
+        {
+          speaker: 'Lord Null',
+          spriteKey: 'lord_null',
+          side: 'right',
+          vfx: 'glitch',
+          sfx: 'null_glitch',
+          stageEra: '16bit',
+          stageRealm: 'realm-16-01-shallows',
+          text: t('cutscene.era-transition-16bit.beat3'),
+        },
+        {
+          speaker: 'Pip',
+          spriteKey: 'pip',
+          side: 'left',
+          vfx: 'celebrate',
+          sfx: 'pip_celebrate',
+          stageEra: '16bit',
+          stageRealm: 'realm-16-01-shallows',
+          text: t('cutscene.era-transition-16bit.beat4'),
+        },
+      ],
+    },
+
+    'era-transition-32bit': {
+      id: 'era-transition-32bit',
+      label: t('cutscene.era-transition-32bit.label'),
+      title: t('cutscene.era-transition-32bit.title'),
+      subtitle: t('cutscene.era-transition-32bit.subtitle'),
+      eraKey: '32bit',
+      realmId: 'realm-32-01-highlands',
+      finalButtonLabel: t('cutscene.era-transition-32bit.finalButtonLabel'),
+      beats: [
+        {
+          speaker: 'Zenith',
+          spriteKey: 'emberwing',
+          side: 'right',
+          vfx: 'bit_restore',
+          sfx: 'bit_restore_charge',
+          stageEra: '16bit',
+          stageRealm: 'realm-16-16-throne',
+          text: t('cutscene.era-transition-32bit.beat1'),
+        },
+        {
+          speaker: 'Pyria World Engine',
+          spriteKey: 'elder_ada',
+          side: 'right',
+          vfx: 'bit_restore',
+          eraTransition: {
+            fromEra: '16bit',
+            toEra: '32bit',
+            fromLabel: t('eraWipe.from16bit'),
+            toLabel: t('eraWipe.to32bit'),
+          },
+          text: t('cutscene.era-transition-32bit.beat2'),
+        },
+        {
+          speaker: 'Lord Null',
+          spriteKey: 'lord_null',
+          side: 'right',
+          vfx: 'glitch',
+          sfx: 'null_glitch',
+          stageEra: '32bit',
+          stageRealm: 'realm-32-04-citadel',
+          text: t('cutscene.era-transition-32bit.beat3'),
+        },
+        {
+          speaker: 'Pip',
+          spriteKey: 'pip',
+          side: 'left',
+          vfx: 'celebrate',
+          sfx: 'pip_celebrate',
+          stageEra: '32bit',
+          stageRealm: 'realm-32-01-highlands',
+          text: t('cutscene.era-transition-32bit.beat4'),
+        },
+      ],
+    },
+
+    'era-transition-64bit': {
+      id: 'era-transition-64bit',
+      label: t('cutscene.era-transition-64bit.label'),
+      title: t('cutscene.era-transition-64bit.title'),
+      subtitle: t('cutscene.era-transition-64bit.subtitle'),
+      eraKey: '64bit',
+      realmId: 'realm-64-01-valley',
+      finalButtonLabel: t('cutscene.era-transition-64bit.finalButtonLabel'),
+      beats: [
+        {
+          speaker: 'Vortex',
+          spriteKey: 'spark',
+          side: 'right',
+          vfx: 'bit_restore',
+          sfx: 'bit_restore_charge',
+          stageEra: '32bit',
+          stageRealm: 'realm-32-04-citadel',
+          text: t('cutscene.era-transition-64bit.beat1'),
+        },
+        {
+          speaker: 'Pyria World Engine',
+          spriteKey: 'elder_ada',
+          side: 'right',
+          vfx: 'bit_restore',
+          eraTransition: {
+            fromEra: '32bit',
+            toEra: '64bit',
+            fromLabel: t('eraWipe.from32bit'),
+            toLabel: t('eraWipe.to64bit'),
+          },
+          text: t('cutscene.era-transition-64bit.beat2'),
+        },
+        {
+          speaker: 'Lord Null',
+          spriteKey: 'lord_null',
+          side: 'right',
+          vfx: 'glitch',
+          sfx: 'null_glitch',
+          stageEra: '64bit',
+          stageRealm: 'realm-64-04-sanctum',
+          text: t('cutscene.era-transition-64bit.beat3'),
+        },
+        {
+          speaker: 'Pip',
+          spriteKey: 'pip',
+          side: 'left',
+          vfx: 'celebrate',
+          sfx: 'pip_celebrate',
+          stageEra: '64bit',
+          stageRealm: 'realm-64-01-valley',
+          text: t('cutscene.era-transition-64bit.beat4'),
+        },
+      ],
+    },
+
+    'victory-64bit': {
+      id: 'victory-64bit',
+      label: t('cutscene.victory-64bit.label'),
+      title: t('cutscene.victory-64bit.title'),
+      subtitle: t('cutscene.victory-64bit.subtitle'),
+      eraKey: '64bit',
+      realmId: 'realm-64-04-sanctum',
+      finalButtonLabel: t('cutscene.victory-64bit.finalButtonLabel'),
+      beats: [
+        {
+          speaker: 'Aurelion',
+          spriteKey: 'emberwing',
+          side: 'right',
+          vfx: 'bit_restore',
+          stageEra: '64bit',
+          stageRealm: 'realm-64-04-sanctum',
+          sfx: 'switch_chime',
+          text: t('cutscene.victory-64bit.beat1'),
+        },
+        {
+          speaker: 'Lord Null',
+          spriteKey: 'lord_null',
+          side: 'right',
+          vfx: 'shatter',
+          stageEra: '64bit',
+          stageRealm: 'realm-64-04-sanctum',
+          text: t('cutscene.victory-64bit.beat2'),
+        },
+        {
+          speaker: 'Elder Ada',
+          spriteKey: 'elder_ada',
+          side: 'right',
+          vfx: 'celebrate',
+          stageEra: '64bit',
+          stageRealm: 'realm-64-01-valley',
+          text: t('cutscene.victory-64bit.beat3'),
+        },
+        {
+          speaker: 'Bram the Tinkerer',
+          spriteKey: 'bram',
+          side: 'right',
+          vfx: 'celebrate',
+          stageEra: '64bit',
+          stageRealm: 'realm-64-01-valley',
+          text: t('cutscene.victory-64bit.beat4'),
+        },
+        {
+          speaker: 'Pip',
+          spriteKey: 'pip',
+          side: 'left',
+          vfx: 'celebrate',
+          stageEra: '64bit',
+          stageRealm: 'realm-64-01-valley',
+          sfx: 'switch_chime',
+          text: t('cutscene.victory-64bit.beat5'),
+        },
+      ],
+    },
+  };
+}
 
 let activeCutscene = null;
 
@@ -564,14 +675,15 @@ export function isCutsceneActive() {
  */
 export function playCutscene({
   id = null,
-  title = '⚔️ BOSS ENCOUNTER',
+  title = t('boss.encounterTitle'),
   subtitle = '',
   beats = [],
   save = null,
   sprites = null,
   eraKey = '8bit',
   realmId = 'realm-01-meadow',
-  finalButtonLabel = 'Continue ▸',
+  finalButtonLabel = t('cutscene.btn.continue'),
+  onEraUpgrade = null,
 }) {
   if (!Array.isArray(beats) || beats.length === 0) {
     return Promise.resolve(false);
@@ -589,7 +701,7 @@ export function playCutscene({
   });
   activeCutscene = { id: cutsceneKey, promise };
 
-  const heroName = save?.heroName || 'Code-Tamer';
+  const heroName = save?.heroName || t('hero.defaultName');
   const appearance = save?.appearance || {
     skin: 'warm_tan',
     hair: 'spiky',
@@ -611,7 +723,7 @@ export function playCutscene({
           <div class="cutscene-title">${escapeHtml(title)}</div>
           ${subtitle ? `<div class="cutscene-subtitle">${escapeHtml(subtitle)}</div>` : ''}
         </div>
-        <button id="cutscene-skip-btn" type="button" class="btn btn-sm btn-ghost">Skip ▸▸</button>
+        <button id="cutscene-skip-btn" type="button" class="btn btn-sm btn-ghost">${t('cutscene.btn.skip')}</button>
       </div>
 
       <div class="cutscene-stage-wrap">
@@ -622,12 +734,15 @@ export function playCutscene({
         <div class="cutscene-dialogue-box" id="cutscene-dialogue-box">
           <div class="cutscene-meta-row">
             <span id="cutscene-speaker" class="pill pill-gold">Pip</span>
-            <span id="cutscene-progress" class="cutscene-progress">1 / ${beats.length}</span>
+            <span id="cutscene-progress" class="cutscene-progress">${t('cutscene.progress', {
+              n: 1,
+              total: beats.length,
+            })}</span>
           </div>
           <p id="cutscene-text" class="cutscene-text"></p>
           <div class="cutscene-actions">
-            <span class="cutscene-hint">Tap anywhere or press Space / Enter</span>
-            <button id="cutscene-next-btn" type="button" class="btn btn-primary btn-sm">Next ▸</button>
+            <span class="cutscene-hint">${t('cutscene.advanceHint')}</span>
+            <button id="cutscene-next-btn" type="button" class="btn btn-primary btn-sm">${t('cutscene.btn.next')}</button>
           </div>
         </div>
       </div>
@@ -655,6 +770,15 @@ export function playCutscene({
   let rightSlide = 0;
   let rafId = null;
   let finished = false;
+  let eraUpgraded = false;
+  let eraCueState = {
+    sweepStarted: false,
+    leftPopped: false,
+    musicUpgraded: false,
+    rightPopped: false,
+    completed: false,
+  };
+  const transitionTargetEra = beats.find((b) => b.eraTransition?.toEra)?.eraTransition?.toEra || null;
   const pointer = { x: 0, y: 0 };
 
   const onPointerMove = (e) => {
@@ -701,8 +825,28 @@ export function playCutscene({
   const loadBeat = (idx) => {
     beatIndex = idx;
     beatStartTime = performance.now();
+    eraCueState = {
+      sweepStarted: false,
+      leftPopped: false,
+      musicUpgraded: false,
+      rightPopped: false,
+      completed: false,
+    };
     const beat = beats[beatIndex];
     resolveRightSprite(beat);
+
+    // If the player clicked past the era-wipe beat early, still upgrade the music era
+    if (!eraUpgraded && transitionTargetEra && beat.stageEra === transitionTargetEra) {
+      eraUpgraded = true;
+      if (typeof onEraUpgrade === 'function') {
+        onEraUpgrade(transitionTargetEra);
+      }
+    }
+
+    if (!usesHdScene) {
+      const beatEra = beat.eraTransition?.toEra || beat.stageEra || eraKey;
+      canvas.classList.toggle('pixel-canvas', beatEra !== '64bit');
+    }
 
     fullText = String(beat.text || '').replace(/\{heroName\}/g, heroName);
     charCount = 0;
@@ -716,16 +860,25 @@ export function playCutscene({
           ? 'pill-gold'
           : 'pill-blue'
     }`;
-    progressEl.textContent = `${beatIndex + 1} / ${beats.length}`;
+    progressEl.textContent = t('cutscene.progress', {
+      n: beatIndex + 1,
+      total: beats.length,
+    });
     textEl.textContent = '';
 
     const isLast = beatIndex === beats.length - 1;
-    nextBtn.textContent = isLast ? finalButtonLabel : 'Next ▸';
+    nextBtn.textContent = isLast ? finalButtonLabel : t('cutscene.btn.next');
 
     if (beat.sfx === 'switch_chime') {
       audio.playSwitchChime();
     } else if (beat.sfx === 'glitch_downgrade') {
       audio.playGlitchDowngrade();
+    } else if (beat.sfx === 'bit_restore_charge') {
+      audio.playBitRestoreCharge();
+    } else if (beat.sfx === 'null_glitch') {
+      audio.playNullGlitch();
+    } else if (beat.sfx === 'pip_celebrate') {
+      audio.playPipCelebrate();
     }
   };
 
@@ -890,6 +1043,33 @@ export function playCutscene({
       charEraLeft = splitX >= 84 ? toEra : fromEra;
       charEraRight = splitX >= 232 ? toEra : fromEra;
 
+      // Synced animation SFX & live soundtrack era upgrade
+      if (sweep > 0.01 && !eraCueState.sweepStarted) {
+        eraCueState.sweepStarted = true;
+        audio.playEraLaserSweep(2.15);
+      }
+      if (splitX >= 84 && !eraCueState.leftPopped) {
+        eraCueState.leftPopped = true;
+        audio.playEraCharacterPop(1);
+      }
+      if (sweep >= 0.5 && !eraCueState.musicUpgraded) {
+        eraCueState.musicUpgraded = true;
+        if (!eraUpgraded) {
+          eraUpgraded = true;
+          if (typeof onEraUpgrade === 'function') {
+            onEraUpgrade(toEra);
+          }
+        }
+      }
+      if (splitX >= 232 && !eraCueState.rightPopped) {
+        eraCueState.rightPopped = true;
+        audio.playEraCharacterPop(2);
+      }
+      if (sweep >= 0.99 && !eraCueState.completed) {
+        eraCueState.completed = true;
+        audio.playEraUpgradeComplete(toEra);
+      }
+
       // Glowing golden evolution laser sweep bar
       if (sweep > 0.01 && sweep < 0.99) {
         const glow = ctx.createLinearGradient(splitX - 10, 0, splitX + 10, 0);
@@ -909,7 +1089,7 @@ export function playCutscene({
       ctx.fillStyle = '#fef08a';
       ctx.font = 'bold 8px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(`${tr.fromLabel}  ➔  ${tr.toLabel}`, 160, 18);
+      ctx.fillText(t('eraWipe.transition', { from: tr.fromLabel, to: tr.toLabel }), 160, 18);
     } else {
       drawEraStage(ctx, activeStageEra, activeStageRealm, sprites, now);
     }
@@ -1018,6 +1198,188 @@ export function playCutscene({
   };
 
   loadBeat(0);
+  rafId = requestAnimationFrame(renderFrame);
+  return promise;
+}
+
+// ==================== DRAGON FREEDOM ANIMATION OVERLAY ====================
+
+let activeFreedom = null;
+
+/** True while the dragon freedom animation is on screen. */
+export function isDragonFreedomActive() {
+  return Boolean(activeFreedom);
+}
+
+/** Honours the player's system setting for less motion, when the browser has one. */
+function prefersLessMotion() {
+  try {
+    return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+  } catch {
+    return false;
+  }
+}
+
+const FREEDOM_SFX = {
+  crack: () => audio.playForge(),
+  burst: () => audio.playVaultShatter(),
+  rise: () => audio.playDragonRescue(),
+  soar: () => audio.playPortal(),
+};
+
+/**
+ * Plays the short full-screen animation of a Dragon Guardian breaking out of its
+ * vault, and resolves when it ends or the player skips it.
+ *
+ * Idempotent in the same way playCutscene is: a second call while one is on
+ * screen resolves immediately instead of stacking two overlays.
+ */
+export function playDragonFreedom({
+  dragonName = t('dragon.fallbackName'),
+  element = 'Starlight',
+  spriteKey = null,
+  eraKey = '8bit',
+  sprites = null,
+  realmName = '',
+} = {}) {
+  if (activeFreedom || activeCutscene) {
+    return Promise.resolve(false);
+  }
+
+  const reducedMotion = prefersLessMotion();
+  let resolvePromise;
+  const promise = new Promise((resolve) => {
+    resolvePromise = resolve;
+  });
+  activeFreedom = { promise };
+
+  const is64 = eraKey === '64bit';
+  const overlay = document.createElement('div');
+  overlay.className = 'cutscene-overlay freedom-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('tabindex', '-1');
+  overlay.innerHTML = `
+      <div class="cutscene-bar cutscene-top">
+        <div class="cutscene-title-wrap">
+          <div class="cutscene-title">${escapeHtml(t('freedom.title', { dragon: dragonName }))}</div>
+          ${realmName ? `<div class="cutscene-subtitle">${escapeHtml(realmName)}</div>` : ''}
+        </div>
+        <button id="freedom-skip-btn" type="button" class="btn btn-sm btn-ghost">${t('cutscene.btn.skip')}</button>
+      </div>
+
+      <div class="cutscene-stage-wrap">
+        <canvas id="freedom-canvas" width="640" height="296" class="${
+          is64 ? 'cutscene-canvas' : 'pixel-canvas cutscene-canvas'
+        }" role="img" aria-label="${escapeHtml(t('freedom.stageAriaLabel'))}"></canvas>
+      </div>
+
+      <div class="cutscene-bar cutscene-bottom">
+        <p id="freedom-caption" class="freedom-caption"></p>
+      </div>
+    `;
+  document.body.appendChild(overlay);
+  if (typeof overlay.focus === 'function') {
+    overlay.focus({ preventScroll: true });
+  }
+
+  const canvas = overlay.querySelector('#freedom-canvas');
+  const ctx = canvas.getContext('2d');
+  const captionEl = overlay.querySelector('#freedom-caption');
+  const skipBtn = overlay.querySelector('#freedom-skip-btn');
+
+  if (sprites) {
+    sprites.preloadCore(eraKey);
+  }
+
+  const startedAt = performance.now();
+  let rafId = null;
+  let finished = false;
+  let lastPhase = null;
+  let lastCaptionKey = null;
+
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    if (rafId) cancelAnimationFrame(rafId);
+    window.removeEventListener('keydown', onKeyDown, true);
+    document.removeEventListener('keydown', onKeyDown, true);
+    overlay.remove();
+    if (activeFreedom && activeFreedom.promise === promise) {
+      activeFreedom = null;
+    }
+    resolvePromise(true);
+  };
+
+  function onKeyDown(e) {
+    const isSkip =
+      e.key === ' ' ||
+      e.key === 'Spacebar' ||
+      e.code === 'Space' ||
+      e.key === 'Enter' ||
+      e.code === 'Enter' ||
+      e.key === 'Escape' ||
+      e.code === 'Escape';
+    if (!isSkip) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    if (e.repeat) return;
+    finish();
+  }
+
+  window.addEventListener('keydown', onKeyDown, true);
+  document.addEventListener('keydown', onKeyDown, true);
+  skipBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    audio.playClick();
+    finish();
+  });
+  overlay.addEventListener('click', (e) => {
+    if (e.target === skipBtn) return;
+    finish();
+  });
+
+  const renderFrame = (now) => {
+    if (finished) return;
+    const elapsed = now - startedAt;
+    const frame = computeFreedomFrame(elapsed, { reducedMotion });
+
+    if (frame.phase !== lastPhase) {
+      lastPhase = frame.phase;
+      const cue = frame.sfx ? FREEDOM_SFX[frame.sfx] : null;
+      if (cue) cue();
+    }
+    if (frame.captionKey !== lastCaptionKey) {
+      lastCaptionKey = frame.captionKey;
+      captionEl.textContent = t(frame.captionKey, { dragon: dragonName });
+      captionEl.classList.toggle('is-final', frame.phase === 'soar');
+    }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawFreedomFrame(ctx, canvas.width, canvas.height, frame, {
+      sprites,
+      spriteKey,
+      eraKey,
+      element,
+      timeMs: elapsed,
+      drawDragonFallback: (c, key, dx, dy, size, timeMs) =>
+        drawProceduralDragon(c, key, dx, dy, size, timeMs),
+    });
+
+    if (frame.done) {
+      // Let the last frame and the "is free" line sit for a beat before leaving.
+      window.setTimeout(finish, reducedMotion ? 120 : 480);
+      return;
+    }
+    rafId = requestAnimationFrame(renderFrame);
+  };
+
+  // Safety net: if requestAnimationFrame is throttled (a backgrounded tab), the
+  // overlay still clears itself rather than trapping the player behind it.
+  const guardMs = (reducedMotion ? REDUCED_MOTION_HOLD_MS : FREEDOM_TOTAL_MS) + 4000;
+  window.setTimeout(() => finish(), guardMs);
+
   rafId = requestAnimationFrame(renderFrame);
   return promise;
 }

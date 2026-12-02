@@ -178,11 +178,11 @@ def build_tiles(era: str) -> Dict[str, Canvas]:
 
     # 1. grass
     if not is16:
-        g_bg, g_tuft, g_hi = hx("#28A428"), hx("#146C14"), hx("#58D854")
+        g_bg, g_tuft, g_hi = hx("#2A9D38"), hx("#1D7D28"), hx("#4EC94E")
         c = Canvas(16, 16, g_bg)
-        for tx, ty in ((2, 3), (10, 2), (6, 9), (13, 12), (2, 13)):
+        for tx, ty in ((2, 4), (10, 3), (6, 11)):
             c.set(tx, ty, g_tuft); c.set(tx + 1, ty + 1, g_tuft); c.set(tx + 2, ty, g_tuft)
-        c.set(5, 4, g_hi); c.set(12, 7, g_hi)
+        c.set(3, 3, g_hi); c.set(11, 10, g_hi)
         tiles["grass"] = c
     else:
         g_base, g_mid, g_dk, g_hi, g_sun = hx("#3DA847"), hx("#2F8E3B"), hx("#1F6B2E"), hx("#68C959"), hx("#96E36E")
@@ -268,16 +268,39 @@ def build_tiles(era: str) -> Dict[str, Canvas]:
     c.rect(1, 0, 1, 16, pl_l); c.rect(14, 0, 1, 16, pl_d)
     tiles["bridge_wood"] = c
 
-    # 6. bridge_broken (over water with splintered gap in middle)
-    c = tiles["water"].copy()
-    for y in (0, 1, 2, 3, 12, 13, 14, 15):
-        c.rect(0, y, 16, 1, hx("#8B5A2B") if not is16 else hx("#7C4D25"))
-    c.rect(0, 0, 16, 1, pl_d); c.rect(0, 1, 16, 1, pl_l); c.rect(0, 3, 16, 1, pl_d)
-    c.rect(0, 12, 16, 1, pl_d); c.rect(0, 13, 16, 1, pl_l); c.rect(0, 15, 16, 1, pl_d)
-    # Splintered planks jutting into water
-    c.rect(1, 4, 4, 2, pl_l); c.rect(11, 4, 4, 1, pl_d)
-    c.rect(2, 10, 3, 2, pl_d); c.rect(10, 10, 5, 2, pl_l)
-    tiles["bridge_broken"] = c
+    # 6. bridge_broken (over water/lava/star with transparent gap in 8-bit)
+    if not is16:
+        c = Canvas(16, 16)
+        pl_m = hx("#8B5A2B")
+        # Top & bottom bridge stubs with crisp dark outline
+        c.rect(0, 0, 16, 4, O)
+        c.rect(0, 1, 16, 2, pl_m)
+        c.rect(1, 1, 14, 1, pl_l)
+        c.rect(0, 0, 2, 4, rail); c.rect(14, 0, 2, 4, rail)
+        c.rect(0, 3, 16, 1, pl_d)
+
+        c.rect(0, 12, 16, 4, O)
+        c.rect(0, 13, 16, 2, pl_m)
+        c.rect(1, 13, 14, 1, pl_l)
+        c.rect(0, 12, 2, 4, rail); c.rect(14, 12, 2, 4, rail)
+        c.rect(0, 15, 16, 1, pl_d)
+
+        # Splintered planks jutting into the transparent middle gap (outlined)
+        c.rect(1, 4, 5, 3, O); c.rect(2, 4, 3, 2, pl_l); c.set(4, 5, pl_d)
+        c.rect(10, 4, 5, 2, O); c.rect(11, 4, 3, 1, pl_m)
+        c.rect(1, 9, 4, 3, O); c.rect(2, 10, 2, 2, pl_m)
+        c.rect(9, 9, 6, 3, O); c.rect(10, 10, 4, 2, pl_l); c.set(10, 11, pl_d)
+        tiles["bridge_broken"] = c
+    else:
+        c = tiles["water"].copy()
+        for y in (0, 1, 2, 3, 12, 13, 14, 15):
+            c.rect(0, y, 16, 1, hx("#7C4D25"))
+        c.rect(0, 0, 16, 1, pl_d); c.rect(0, 1, 16, 1, pl_l); c.rect(0, 3, 16, 1, pl_d)
+        c.rect(0, 12, 16, 1, pl_d); c.rect(0, 13, 16, 1, pl_l); c.rect(0, 15, 16, 1, pl_d)
+        # Splintered planks jutting into water
+        c.rect(1, 4, 4, 2, pl_l); c.rect(11, 4, 4, 1, pl_d)
+        c.rect(2, 10, 3, 2, pl_d); c.rect(10, 10, 5, 2, pl_l)
+        tiles["bridge_broken"] = c
 
     # 7. stone_floor
     if not is16:
@@ -468,25 +491,46 @@ def build_tiles(era: str) -> Dict[str, Canvas]:
         "b": hx("#451A03"),
         "G": hx("#22C55E") if is16 else hx("#28A428"),
         "Y": hx("#FACC15"),
+        "i": hx("#1B1926"),
     }
-    tiles["mossy_gate_closed"] = from_grid([
-        "OOGGSSSOOOSSGGOO",
-        "OGSSDDBBBBDDSSGO",
-        "OSDBB.B..B.BBDSO",
-        "OSDBB.B..B.BBDSO",
-        "OSDBBBBBBBBBBDSO",
-        "OSDBb.BYYB.bBDSO",
-        "OSDBb.BYYB.bBDSO",
-        "OSDBBBBBBBBBBDSO",
-        "OSDBb.B..B.bBDSO",
-        "OSDBb.B..B.bBDSO",
-        "OSDBBBBBBBBBBDSO",
-        "OSDBb.B..B.bBDSO",
-        "OSDBb.B..B.bBDSO",
-        "OSDDDDDDDDDDDDSO",
-        "OODDDDDDDDDDDDOO",
-        "OOOOOOOOOOOOOOOO",
-    ], mg_pal)
+    if not is16:
+        tiles["mossy_gate_closed"] = from_grid([
+            "OOGGSSSOOOSSGGOO",
+            "OGSSDDBBBBDDSSGO",
+            "OSDBBiBiBBiBBDSO",
+            "OSDBBiBiBBiBBDSO",
+            "OSDBBBBBBBBBBDSO",
+            "OSDBbiBYYBiBbDSO",
+            "OSDBbiBYYBiBbDSO",
+            "OSDBBBBBBBBBBDSO",
+            "OSDBbiBiBBiBbDSO",
+            "OSDBbiBiBBiBbDSO",
+            "OSDBBBBBBBBBBDSO",
+            "OSDBbiBiBBiBbDSO",
+            "OSDBbiBiBBiBbDSO",
+            "OSDDDDDDDDDDDDSO",
+            "OODDDDDDDDDDDDOO",
+            "OOOOOOOOOOOOOOOO",
+        ], mg_pal)
+    else:
+        tiles["mossy_gate_closed"] = from_grid([
+            "OOGGSSSOOOSSGGOO",
+            "OGSSDDBBBBDDSSGO",
+            "OSDBB.B..B.BBDSO",
+            "OSDBB.B..B.BBDSO",
+            "OSDBBBBBBBBBBDSO",
+            "OSDBb.BYYB.bBDSO",
+            "OSDBb.BYYB.bBDSO",
+            "OSDBBBBBBBBBBDSO",
+            "OSDBb.B..B.bBDSO",
+            "OSDBb.B..B.bBDSO",
+            "OSDBBBBBBBBBBDSO",
+            "OSDBb.B..B.bBDSO",
+            "OSDBb.B..B.bBDSO",
+            "OSDDDDDDDDDDDDSO",
+            "OODDDDDDDDDDDDOO",
+            "OOOOOOOOOOOOOOOO",
+        ], mg_pal)
 
     # 15. mossy_gate_open
     tiles["mossy_gate_open"] = from_grid([
@@ -641,27 +685,57 @@ def build_tiles(era: str) -> Dict[str, Canvas]:
     ], pt_pal)
 
     # 21. lava (glowing molten magma)
-    lv = Canvas(16, 16, hx("#DC2626") if is16 else hx("#E53935"))
-    for y in range(16):
-        for x in range(16):
-            v = (x * 5 + y * 7) % 13
-            if v in (0, 1):
-                lv.set(x, y, hx("#FACC15"))
-            elif v in (2, 3, 4):
-                lv.set(x, y, hx("#F97316"))
-            elif v == 12:
-                lv.set(x, y, hx("#7F1D1D"))
-    tiles["lava"] = lv
+    if not is16:
+        tiles["lava"] = from_grid([
+            "RRRRRRRRRRRRRRRR",
+            "RRROOORRRRRDDDRR",
+            "RROYYOORRRRDRRRR",
+            "RRROOORRRRRRRRRR",
+            "RRRRRRDDDDRRRRRR",
+            "RRRRRDRRRRDORRRR",
+            "RRRRRRRRRROOORRR",
+            "ROORRRRRRROYORRR",
+            "ROOORRRRRROOORRR",
+            "RRRRRRDDDDRRRRRR",
+            "RRRRRRDRRRRRRRRR",
+            "RRRRRRRRRROOOORR",
+            "RDRRRRRRRROYYORR",
+            "RDDRRRRRRROOOORR",
+            "RRRRROOORRRRRRRR",
+            "RRRRRRRRRRRRRRRR",
+        ], {"R": hx("#B91C1C"), "D": hx("#7F1D1D"), "O": hx("#F97316"), "Y": hx("#FACC15")})
+    else:
+        lv = Canvas(16, 16, hx("#DC2626"))
+        for y in range(16):
+            for x in range(16):
+                v = (x * 5 + y * 7) % 13
+                if v in (0, 1):
+                    lv.set(x, y, hx("#FACC15"))
+                elif v in (2, 3, 4):
+                    lv.set(x, y, hx("#F97316"))
+                elif v == 12:
+                    lv.set(x, y, hx("#7F1D1D"))
+        tiles["lava"] = lv
 
     # 22. ice_floor (crystalline frozen ground)
-    ic = Canvas(16, 16, hx("#BAE6FD") if is16 else hx("#93C5FD"))
-    for y in range(16):
-        for x in range(16):
-            if (x + y) % 7 == 0:
-                ic.set(x, y, hx("#F0F9FF"))
-            elif (x * 3 + y * 5) % 11 == 0:
-                ic.set(x, y, hx("#7DD3FC"))
-    tiles["ice_floor"] = ic
+    if not is16:
+        ic = Canvas(16, 16, hx("#88C4E8"))
+        # Calm NES glacier snow-drift shadow strokes (no diagonal stripes)
+        for rx, ry, rw in ((1, 3, 4), (9, 5, 5), (3, 10, 4), (10, 13, 4)):
+            ic.rect(rx, ry, rw, 1, hx("#70B0DC"))
+        # Sparse 2px pale crystal sparkles
+        for sx, sy in ((4, 2), (12, 8), (6, 13)):
+            ic.rect(sx, sy, 2, 1, hx("#D8F1FF"))
+        tiles["ice_floor"] = ic
+    else:
+        ic = Canvas(16, 16, hx("#BAE6FD"))
+        for y in range(16):
+            for x in range(16):
+                if (x + y) % 7 == 0:
+                    ic.set(x, y, hx("#F0F9FF"))
+                elif (x * 3 + y * 5) % 11 == 0:
+                    ic.set(x, y, hx("#7DD3FC"))
+        tiles["ice_floor"] = ic
 
     # 23. ice_wall (jagged glacial crystal wall)
     tiles["ice_wall"] = from_grid([
@@ -715,34 +789,67 @@ def build_tiles(era: str) -> Dict[str, Canvas]:
     ], {"O": O, "P": hx("#FB7185"), "H": hx("#FECDD3"), "T": hx("#2DD4BF")})
 
     # 26. obsidian_floor (dark volcanic citadel tile)
-    ob = Canvas(16, 16, hx("#1E1B2E"))
-    for y in range(16):
-        for x in range(16):
-            if x == 0 or y == 0:
-                ob.set(x, y, hx("#312E4A"))
-            elif (x * 7 + y * 3) % 19 == 0:
-                ob.set(x, y, hx("#6D28D9"))
-    tiles["obsidian_floor"] = ob
+    if not is16:
+        ob = Canvas(16, 16, hx("#1A172B"))
+        # Subtle broken-stone slate bevels (avoids harsh full-tile spreadsheet grid)
+        for bx, by, bw in ((1, 0, 5), (9, 0, 4), (2, 8, 5), (10, 8, 4)):
+            ob.rect(bx, by, bw, 1, hx("#25213B"))
+        for bx, by, bh in ((0, 2, 4), (0, 10, 4), (8, 9, 4)):
+            ob.rect(bx, by, 1, bh, hx("#25213B"))
+        # Sparse violet crystal flecks
+        ob.set(4, 5, hx("#5B21B6"))
+        ob.set(12, 3, hx("#7C3AED"))
+        ob.set(6, 13, hx("#5B21B6"))
+        tiles["obsidian_floor"] = ob
 
-    # 27. obsidian_wall (dark jagged fortress wall with purple runes)
-    tiles["obsidian_wall"] = from_grid([
-        "OOOOOOOOOOOOOOOO",
-        "ODDDDDDDDDDDDDDO",
-        "ODVVDDDDDDDDVVDO",
-        "ODDDDDDDDDDDDDDO",
-        "ODDDDDVVVVDDDDDO",
-        "ODDDDDVPPVDDDDDO",
-        "ODDDDDVVVVDDDDDO",
-        "ODDDDDDDDDDDDDDO",
-        "OODDDDDDDDDDDDOO",
-        "ODDDDDDDDDDDDDDO",
-        "ODVVDDDDDDDDVVDO",
-        "ODDDDDDDDDDDDDDO",
-        "ODBBBBBBBBBBBBDO",
-        "ODBBBBBBBBBBBBDO",
-        "OOOOOOOOOOOOOOOO",
-        "................",
-    ], {"O": O, "D": hx("#2E1065"), "B": hx("#1E1B4B"), "V": hx("#7C3AED"), "P": hx("#C084FC")})
+        # 27. obsidian_wall (dark jagged fortress wall with subtle runes & solid base)
+        tiles["obsidian_wall"] = from_grid([
+            "OOOOOOOOOOOOOOOO",
+            "ODDDDDDDDDDDDDDO",
+            "ODVVDDDDDDDDVVDO",
+            "ODDDDDDDDDDDDDDO",
+            "ODDDDDVVVVDDDDDO",
+            "ODDDDDVPPVDDDDDO",
+            "ODDDDDVVVVDDDDDO",
+            "ODDDDDDDDDDDDDDO",
+            "OODDDDDDDDDDDDOO",
+            "ODDDDDDDDDDDDDDO",
+            "ODVVDDDDDDDDVVDO",
+            "ODDDDDDDDDDDDDDO",
+            "ODBBBBBBBBBBBBDO",
+            "ODBBBBBBBBBBBBDO",
+            "ODBBBBBBBBBBBBDO",
+            "OOOOOOOOOOOOOOOO",
+        ], {"O": O, "D": hx("#261252"), "B": hx("#1A153E"), "V": hx("#5B21B6"), "P": hx("#7C3AED")})
+    else:
+        ob = Canvas(16, 16, hx("#1E1B2E"))
+        for y in range(16):
+            for x in range(16):
+                if x == 0 or y == 0:
+                    ob.set(x, y, hx("#312E4A"))
+                elif (x * 7 + y * 3) % 19 == 0:
+                    ob.set(x, y, hx("#6D28D9"))
+        tiles["obsidian_floor"] = ob
+
+        # 27. obsidian_wall (dark jagged fortress wall with purple runes)
+        tiles["obsidian_wall"] = from_grid([
+            "OOOOOOOOOOOOOOOO",
+            "ODDDDDDDDDDDDDDO",
+            "ODVVDDDDDDDDVVDO",
+            "ODDDDDDDDDDDDDDO",
+            "ODDDDDVVVVDDDDDO",
+            "ODDDDDVPPVDDDDDO",
+            "ODDDDDVVVVDDDDDO",
+            "ODDDDDDDDDDDDDDO",
+            "OODDDDDDDDDDDDOO",
+            "ODDDDDDDDDDDDDDO",
+            "ODVVDDDDDDDDVVDO",
+            "ODDDDDDDDDDDDDDO",
+            "ODBBBBBBBBBBBBDO",
+            "ODBBBBBBBBBBBBDO",
+            "OOOOOOOOOOOOOOOO",
+            "................",
+        ], {"O": O, "D": hx("#2E1065"), "B": hx("#1E1B4B"), "V": hx("#7C3AED"), "P": hx("#C084FC")})
 
     # 28. brass_floor (riveted bronze clockwork decking)
     br = Canvas(16, 16, hx("#92400E") if is16 else hx("#B45309"))
@@ -854,9 +961,21 @@ def build_tiles(era: str) -> Dict[str, Canvas]:
 
     # 35. flower_bed (lush wildflower & mushroom patch)
     fb = tiles["grass"].copy()
-    for fx, fy, col in [(3, 4, "#F43F5E"), (4, 4, "#FDE047"), (11, 3, "#C084FC"), (12, 3, "#F8FAFC"),
-                        (6, 10, "#38BDF8"), (7, 10, "#FDE047"), (12, 11, "#FB7185"), (2, 12, "#FACC15")]:
-        fb.set(fx, fy, hx(col))
+    if not is16:
+        # 3 readable 3x3 pixel blossoms (white/gold daisy, coral-pink bloom, sky-blue flower) with stems
+        for fx, fy, pet, ctr, stem in (
+            (3, 4, hx("#F8FAFC"), hx("#FACC15"), hx("#14532D")),
+            (11, 5, hx("#FB7185"), hx("#FEF08A"), hx("#14532D")),
+            (6, 11, hx("#60A5FA"), hx("#FEF08A"), hx("#14532D")),
+        ):
+            fb.set(fx, fy - 1, pet); fb.set(fx, fy + 1, pet)
+            fb.set(fx - 1, fy, pet); fb.set(fx + 1, fy, pet)
+            fb.set(fx, fy, ctr)
+            fb.set(fx, fy + 2, stem); fb.set(fx + 1, fy + 2, hx("#1D7D28"))
+    else:
+        for fx, fy, col in [(3, 4, "#F43F5E"), (4, 4, "#FDE047"), (11, 3, "#C084FC"), (12, 3, "#F8FAFC"),
+                            (6, 10, "#38BDF8"), (7, 10, "#FDE047"), (12, 11, "#FB7185"), (2, 12, "#FACC15")]:
+            fb.set(fx, fy, hx(col))
     tiles["flower_bed"] = fb
 
     return tiles
@@ -2384,14 +2503,20 @@ def build_snes_npcs_32() -> Dict[str, Canvas]:
 
 
 def main() -> None:
+    import argparse
     from snes_tiles import build_all_snes_tiles
 
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--era", choices=["8bit", "16bit", "all"], default="all")
+    args = parser.parse_args()
+
+    eras_to_build = ("8bit",) if args.era == "8bit" else ("16bit",) if args.era == "16bit" else ("8bit", "16bit")
     tiles_by_era: Dict[str, Dict[str, Canvas]] = {}
     npcs_by_era: Dict[str, Dict[str, Canvas]] = {}
     snes_tile_ids: List[str] = list(TILE_IDS)
     snes_variants: Dict[str, List[str]] = {}
 
-    for era in ("8bit", "16bit"):
+    for era in eras_to_build:
         tiles = build_tiles(era)
         npcs = build_npcs(era)
         ts = 32 if era == "16bit" else TILE_SIZE
@@ -2420,51 +2545,52 @@ def main() -> None:
             npc_sheet.blit(npcs[key], idx * ts, 0)
         npc_sheet.save(TILESETS_DIR / era / "npcs_and_dragons.png")
 
-    # Build manifest.json with exact per-era coordinates (16x16 for 8bit, 32x32 + variants/autotiles for 16bit!)
-    rows8 = (len(TILE_IDS) + SHEET_COLS - 1) // SHEET_COLS
-    cols16 = 8
-    rows16 = (len(snes_tile_ids) + cols16 - 1) // cols16
+    if args.era == "all":
+        # Build manifest.json with exact per-era coordinates (16x16 for 8bit, 32x32 + variants/autotiles for 16bit!)
+        rows8 = (len(TILE_IDS) + SHEET_COLS - 1) // SHEET_COLS
+        cols16 = 8
+        rows16 = (len(snes_tile_ids) + cols16 - 1) // cols16
 
-    def build_coords(tile_ids: List[str], cols: int, ts: int):
-        tc = {}
-        for idx, tid in enumerate(tile_ids):
-            col, row = idx % cols, idx // cols
-            tc[tid] = {"col": col, "row": row, "x": col * ts, "y": row * ts, "width": ts, "height": ts}
-        nc = {}
-        for idx, key in enumerate(NPC_KEYS):
-            nc[key] = {"col": idx, "row": 0, "x": idx * ts, "y": 0, "width": ts, "height": ts}
-        return tc, nc
+        def build_coords(tile_ids: List[str], cols: int, ts: int):
+            tc = {}
+            for idx, tid in enumerate(tile_ids):
+                col, row = idx % cols, idx // cols
+                tc[tid] = {"col": col, "row": row, "x": col * ts, "y": row * ts, "width": ts, "height": ts}
+            nc = {}
+            for idx, key in enumerate(NPC_KEYS):
+                nc[key] = {"col": idx, "row": 0, "x": idx * ts, "y": 0, "width": ts, "height": ts}
+            return tc, nc
 
-    tc8, nc8 = build_coords(TILE_IDS, SHEET_COLS, 16)
-    tc16, nc16 = build_coords(snes_tile_ids, cols16, 32)
+        tc8, nc8 = build_coords(TILE_IDS, SHEET_COLS, 16)
+        tc16, nc16 = build_coords(snes_tile_ids, cols16, 32)
 
-    manifest = {
-        "version": "1.3.0",
-        "tilesetId": "meadow_ruins",
-        "tileSize": TILE_SIZE,
-        "tileIds": TILE_IDS,
-        "npcKeys": NPC_KEYS,
-        "eras": {
-            "8bit": {
-                "tilesetImage": "8bit/meadow_ruins.png",
-                "tilesetSize": {"width": SHEET_COLS * 16, "height": rows8 * 16},
-                "npcsImage": "8bit/npcs_and_dragons.png",
-                "npcsSize": {"width": len(NPC_KEYS) * 16, "height": 16},
-                "tiles": tc8,
-                "npcs": nc8,
+        manifest = {
+            "version": "1.3.0",
+            "tilesetId": "meadow_ruins",
+            "tileSize": TILE_SIZE,
+            "tileIds": TILE_IDS,
+            "npcKeys": NPC_KEYS,
+            "eras": {
+                "8bit": {
+                    "tilesetImage": "8bit/meadow_ruins.png",
+                    "tilesetSize": {"width": SHEET_COLS * 16, "height": rows8 * 16},
+                    "npcsImage": "8bit/npcs_and_dragons.png",
+                    "npcsSize": {"width": len(NPC_KEYS) * 16, "height": 16},
+                    "tiles": tc8,
+                    "npcs": nc8,
+                },
+                "16bit": {
+                    "tilesetImage": "16bit/meadow_ruins.png",
+                    "tilesetSize": {"width": cols16 * 32, "height": rows16 * 32},
+                    "npcsImage": "16bit/npcs_and_dragons.png",
+                    "npcsSize": {"width": len(NPC_KEYS) * 32, "height": 32},
+                    "variants": snes_variants,
+                    "tiles": tc16,
+                    "npcs": nc16,
+                },
             },
-            "16bit": {
-                "tilesetImage": "16bit/meadow_ruins.png",
-                "tilesetSize": {"width": cols16 * 32, "height": rows16 * 32},
-                "npcsImage": "16bit/npcs_and_dragons.png",
-                "npcsSize": {"width": len(NPC_KEYS) * 32, "height": 32},
-                "variants": snes_variants,
-                "tiles": tc16,
-                "npcs": nc16,
-            },
-        },
-    }
-    (TILESETS_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        }
+        (TILESETS_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
     # If content/maps JSONs exist, also write file:// fallback bundle & render Realm 1 comparison PNG
     WORLD_DIR.mkdir(parents=True, exist_ok=True)
@@ -2481,7 +2607,7 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    if "realm-01-meadow" in bundle:
+    if args.era == "all" and "realm-01-meadow" in bundle:
         m1 = bundle["realm-01-meadow"]
         r8_raw = render_map_canvas(m1, tiles_by_era["8bit"], npcs_by_era["8bit"])
         # Scale 8-bit 2x so 8-bit (16px tiles) and 16-bit (32px tiles) align 1:1 side-by-side

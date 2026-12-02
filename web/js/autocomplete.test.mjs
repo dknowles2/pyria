@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   attachAutocomplete,
+  buildBossBattleSuggestions,
   buildCharCreateSuggestions,
   buildTrialSuggestions,
   buildWorkshopSuggestions,
+  mergeLiveCodeSuggestions,
 } from './autocomplete.js';
 
 test('buildCharCreateSuggestions includes base commands and allowed appearance arg values', () => {
@@ -47,32 +49,65 @@ test('buildTrialSuggestions adapts by realm/era progression and extracts trial h
   assert.equal(r1Names.includes('for'), false);
   assert.equal(r1Names.includes('def'), false);
 
-  // Realm 7 (8-bit): print at top (no say/shout), has conditionals, string methods, loops
+  // Realm 5 (8-bit): and / or / not arrive, but no text tools yet
+  const r5 = buildTrialSuggestions({
+    era: { id: 'era-01-8bit' },
+    realm: { number: 5 },
+    trial: {},
+  });
+  const r5Names = r5.map((i) => i.matchText);
+  assert.ok(r5Names.includes('and'));
+  assert.ok(r5Names.includes('not'));
+  assert.equal(r5Names.includes('.lower'), false);
+  assert.equal(r5Names.includes('len'), false);
+  assert.equal(r5Names.includes('for'), false);
+
+  // Realm 7 (8-bit): still say/shout (print() waits for the 16-bit era), conditionals, and loops over letters
   const r7 = buildTrialSuggestions({
     era: { id: 'era-01-8bit' },
     realm: { number: 7 },
     trial: {},
   });
   const r7Names = r7.map((i) => i.matchText);
-  assert.equal(r7Names[0], 'print');
-  assert.equal(r7Names.includes('say'), false);
+  assert.equal(r7Names[0], 'say');
+  assert.equal(r7Names.includes('print'), false);
   assert.ok(r7Names.includes('abs'));
   assert.ok(r7Names.includes('elif'));
-  assert.ok(r7Names.includes('.lower'));
-  assert.ok(r7Names.includes('range'));
+  assert.ok(r7Names.includes('for'));
+  assert.ok(r7.find((i) => i.matchText === 'for').label.startsWith('for letter in'));
+  assert.equal(r7Names.includes('range'), false);
+  assert.equal(r7Names.includes('.lower'), false);
+  assert.equal(r7Names.includes('str'), false);
   assert.equal(r7Names.includes('def'), false);
 
-  // Era 2 (16-bit): includes def, return, while, .append
+  // Era 2 (16-bit): real print() first, plus def, return, while, .append
   const e2 = buildTrialSuggestions({
     era: { id: 'era-02-16bit' },
     realm: { number: 1 },
     trial: {},
   });
   const e2Names = e2.map((i) => i.matchText);
+  assert.equal(e2Names[0], 'print');
+  assert.equal(e2Names.includes('say'), false);
   assert.ok(e2Names.includes('def'));
   assert.ok(e2Names.includes('return'));
   assert.ok(e2Names.includes('while'));
   assert.ok(e2Names.includes('.append'));
+  assert.ok(e2Names.includes('range'));
+  assert.ok(e2Names.includes('len'));
+  assert.ok(e2Names.includes('.upper'));
+
+  // Later eras (32-bit) keep the full toolkit instead of falling back to 8-bit training spells
+  const e3 = buildTrialSuggestions({
+    era: { id: 'era-03-32bit' },
+    realm: { number: 1 },
+    trial: {},
+  });
+  const e3Names = e3.map((i) => i.matchText);
+  assert.equal(e3Names[0], 'print');
+  assert.equal(e3Names.includes('say'), false);
+  assert.ok(e3Names.includes('def'));
+  assert.ok(e3Names.includes('range'));
 });
 
 test('buildWorkshopSuggestions marks owned vs unowned items and generates quoted arg completions', () => {
@@ -348,4 +383,75 @@ test('buildTrialSuggestions ignores prose parentheticals, dot-methods, and place
   assert.equal(fnNames.includes('twice'), false, 'prose word before parenthetical should not be a fn');
   assert.equal(fnNames.includes('descending'), false, 'prose word before parenthetical should not be a fn');
   assert.equal(fnNames.includes('___'), false, 'underscore placeholder should not be a fn');
+});
+
+test('buildBossBattleSuggestions formats arena apiDocs with caret snippets, merges phase starters, and deduplicates', () => {
+  const suggestions = buildBossBattleSuggestions({
+    era: { id: 'era-01-8bit' },
+    realm: { number: 1 },
+    trial: { objective: 'Defeat Static Sentinel', starterCode: {} },
+    phase: {
+      objective: 'Move right and call cast_spell("spark")',
+      starterCode: {
+        explorer: 'shield_val = 10\nfor step in range(3):\n    move_right()\n',
+        standard: '',
+        challenge: '',
+      },
+    },
+    apiDocs: [
+      { fn: 'move_right()', insert: 'move_right()', desc: 'Step 1 tile right' },
+      { fn: 'cast_spell("...")', insert: 'cast_spell("")', desc: 'Launch a spell bolt at the boss' },
+      { fn: 'read_boss_shield(val)', insert: 'read_boss_shield()', desc: 'Read shield value' },
+      { fn: 'print(text)', insert: 'print(', desc: 'Shout the rescue message' },
+    ],
+  });
+
+  const byMatch = new Map(suggestions.map((s) => [s.matchText, s]));
+  assert.equal(byMatch.get('move_right')?.snippet, 'move_right()');
+  assert.equal(byMatch.get('move_right')?.description, 'Step 1 tile right');
+  assert.equal(byMatch.get('cast_spell')?.snippet, 'cast_spell("$0")');
+  assert.equal(byMatch.get('read_boss_shield')?.snippet, 'read_boss_shield($0)');
+  assert.equal(byMatch.get('print')?.snippet, 'print($0)');
+  assert.equal(byMatch.get('shield_val')?.category, 'keyword');
+  assert.equal(byMatch.get('step')?.category, 'keyword');
+  // Deduplicated: move_right appears only once (with arena doc description)
+  assert.equal(suggestions.filter((s) => s.matchText === 'move_right').length, 1);
+  // Era 1 training spells still available alongside arena commands
+  assert.ok(byMatch.has('say'));
+  assert.ok(byMatch.has('shout'));
+});
+
+test('mergeLiveCodeSuggestions extracts live variables, tuple unpacking, loops, functions, classes, and self fields', () => {
+  const base = buildTrialSuggestions({
+    era: { id: 'era-01-8bit' },
+    realm: { number: 7 },
+    trial: { starterCode: { explorer: '', standard: '', challenge: '' } },
+  });
+
+  const playerCode = [
+    '# ghost_var = 999',
+    'shield_energy = 10',
+    'left_x, right_x = 1, 2',
+    'for shard in word:',
+    '    pass',
+    'def boost(amount, bonus=2):',
+    '    return amount + bonus',
+    'class Flyer:',
+    '    def __init__(self):',
+    '        self.alt = 0',
+  ].join('\n');
+
+  const merged = mergeLiveCodeSuggestions(base, playerCode);
+  const byMatch = new Map(merged.map((s) => [s.matchText, s]));
+
+  assert.equal(byMatch.has('ghost_var'), false, 'commented-out assignment should be ignored');
+  assert.equal(byMatch.get('shield_energy')?.category, 'keyword');
+  assert.equal(byMatch.get('left_x')?.category, 'keyword');
+  assert.equal(byMatch.get('right_x')?.category, 'keyword');
+  assert.equal(byMatch.get('shard')?.category, 'keyword');
+  assert.equal(byMatch.get('boost')?.category, 'fn');
+  assert.equal(byMatch.get('amount')?.category, 'keyword');
+  assert.equal(byMatch.get('bonus')?.category, 'keyword');
+  assert.equal(byMatch.get('Flyer')?.category, 'fn');
+  assert.equal(byMatch.get('.alt')?.category, 'method');
 });

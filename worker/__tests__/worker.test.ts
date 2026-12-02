@@ -82,6 +82,9 @@ beforeEach(async () => {
   await env.DB.batch([
     env.DB.prepare('DELETE FROM trial_attempts'),
     env.DB.prepare('DELETE FROM trial_stats_daily'),
+    env.DB.prepare('DELETE FROM guest_trial_stats_daily'),
+    env.DB.prepare('DELETE FROM guest_trial_error_stats_daily'),
+    env.DB.prepare('DELETE FROM usage_stats_daily'),
     env.DB.prepare('DELETE FROM activity_events'),
     env.DB.prepare('DELETE FROM saves'),
     env.DB.prepare('DELETE FROM rate_limits'),
@@ -1804,5 +1807,251 @@ describe('Hero Renaming', () => {
       body: { heroName: 'X' },
     });
     expect(badRes.res.status).toBe(400);
+  });
+});
+
+describe('Anonymous Guest Mode Trial & Usage Telemetry', () => {
+  it('records anonymous guest trial attempts & usage events and merges them in admin metrics', async () => {
+    const adminCookie = await makeParentCookie('admin@pyria.test');
+
+    // 1. Rejects disallowed PII/code fields on guest trial telemetry
+    const badField = await apiJson('/api/telemetry/trial-attempt', {
+      method: 'POST',
+      body: {
+        trialId: 'trial-01-01',
+        passed: false,
+        hintsUsed: 1,
+        code: 'print("should be rejected")',
+      },
+    });
+    expect(badField.res.status).toBe(400);
+
+    // 2. Accepts valid anonymous guest trial attempts (failed with errorType, then passed)
+    const g1 = await apiJson('/api/telemetry/trial-attempt', {
+      method: 'POST',
+      body: {
+        trialId: 'trial-01-01',
+        passed: false,
+        hintsUsed: 1,
+        difficultyMode: 'explorer',
+        isPractice: false,
+        errorType: 'SyntaxError',
+        isFirstAttempt: true,
+        isFirstSolve: false,
+      },
+    });
+    expect(g1.res.status).toBe(202);
+
+    const g2 = await apiJson('/api/telemetry/trial-attempt', {
+      method: 'POST',
+      body: {
+        trialId: 'trial-01-01',
+        passed: true,
+        hintsUsed: 2,
+        difficultyMode: 'explorer',
+        isPractice: false,
+        isFirstAttempt: false,
+        isFirstSolve: true,
+      },
+    });
+    expect(g2.res.status).toBe(202);
+
+    // Practice guest attempts are accepted (202) but excluded from calibration rollup
+    const gPractice = await apiJson('/api/telemetry/trial-attempt', {
+      method: 'POST',
+      body: {
+        trialId: 'trial-01-01',
+        passed: true,
+        hintsUsed: 0,
+        difficultyMode: 'explorer',
+        isPractice: true,
+        isFirstAttempt: false,
+        isFirstSolve: false,
+      },
+    });
+    expect(gPractice.res.status).toBe(202);
+
+    // 3. Usage funnel events: accepts allow-listed events, rejects unsupported ones
+    const badEv = await apiJson('/api/telemetry/event', {
+      method: 'POST',
+      body: { eventType: 'arbitrary_event', dimension: 'foo' },
+    });
+    expect(badEv.res.status).toBe(400);
+
+    for (const ev of [
+      { eventType: 'guest_hero_created' },
+      { eventType: 'guest_hero_created' },
+      { eventType: 'onboarding_preset', dimension: 'brand_new' },
+      { eventType: 'realm_entered', dimension: 'realm-01-meadow' },
+      { eventType: 'hero_code_created' },
+      { eventType: 'guest_upgraded_to_hero_code' },
+    ]) {
+      const evRes = await apiJson('/api/telemetry/event', { method: 'POST', body: ev });
+      expect(evRes.res.status).toBe(202);
+    }
+
+    // 4. Add one cloud save attempt on the same trial to verify source=all/cloud/guest split
+    const createRes = await apiJson('/api/saves', {
+      method: 'POST',
+      cookie: adminCookie,
+      body: { heroName: 'CloudHero' },
+    });
+    expect(createRes.res.status).toBe(201);
+    const cloudSaveId = createRes.data.save.id;
+    const cloudAttempt = await apiJson(`/api/saves/${cloudSaveId}/attempts`, {
+      method: 'POST',
+      cookie: adminCookie,
+      body: {
+        trialId: 'trial-01-01',
+        passed: true,
+        hintsUsed: 0,
+        code: 'print("hi")',
+        difficultyMode: 'explorer',
+      },
+    });
+    expect(cloudAttempt.res.status).toBe(201);
+
+    // Combined (source=all)
+    const allRes = await apiJson('/api/admin/trial-metrics?days=30', { cookie: adminCookie });
+    expect(allRes.res.status).toBe(200);
+    const allTrial = allRes.data.trials.find((t: any) => t.trialId === 'trial-01-01');
+    expect(allTrial.attempts).toBe(3); // 1 cloud + 2 guest
+    expect(allTrial.passes).toBe(2); // 1 cloud + 1 guest
+    expect(allTrial.uniqueHeroes).toBe(2); // 1 cloud + 1 guest
+    expect(allTrial.uniqueSolvers).toBe(2);
+    expect(allTrial.topErrors).toEqual([{ errorType: 'SyntaxError', count: 1 }]);
+    expect(allRes.data.usage.guestHeroesCreated).toBe(2);
+    expect(allRes.data.usage.heroCodesCreated).toBe(1);
+    expect(allRes.data.usage.guestUpgradesToHeroCode).toBe(1);
+    expect(allRes.data.usage.guestTrialAttempts).toBe(2);
+    expect(allRes.data.usage.cloudTrialAttempts).toBe(1);
+    expect(allRes.data.usage.onboardingPresets).toEqual({ brand_new: 1 });
+    expect(allRes.data.usage.realmEntries).toEqual([{ realmId: 'realm-01-meadow', count: 1 }]);
+
+    // Guest-only (source=guest)
+    const guestRes = await apiJson('/api/admin/trial-metrics?days=30&source=guest', {
+      cookie: adminCookie,
+    });
+    expect(guestRes.res.status).toBe(200);
+    const guestTrial = guestRes.data.trials.find((t: any) => t.trialId === 'trial-01-01');
+    expect(guestTrial.attempts).toBe(2);
+    expect(guestTrial.passes).toBe(1);
+    expect(guestTrial.uniqueHeroes).toBe(1);
+
+    // Cloud-only (source=cloud)
+    const cloudRes = await apiJson('/api/admin/trial-metrics?days=30&source=cloud', {
+      cookie: adminCookie,
+    });
+    expect(cloudRes.res.status).toBe(200);
+    const cloudTrial = cloudRes.data.trials.find((t: any) => t.trialId === 'trial-01-01');
+    expect(cloudTrial.attempts).toBe(1);
+    expect(cloudTrial.passes).toBe(1);
+    expect(cloudTrial.topErrors).toEqual([]);
+  });
+});
+
+describe('PUT /api/saves/:id/locale', () => {
+  it('lets a hero set its own language and nothing else, merged into its preferences', async () => {
+    const created = await apiJson('/api/auth/hero-code/create', {
+      method: 'POST',
+      body: { heroName: 'Linguist', preferences: { difficulty: 'challenge', maxPipHints: 1 } },
+    });
+    expect(created.res.status).toBe(201);
+    const saveId = created.data.save.id;
+    const heroCookie = extractCookie(created.res, 'pyria_hero_session');
+
+    const res = await apiJson(`/api/saves/${saveId}/locale`, {
+      method: 'PUT',
+      cookie: heroCookie,
+      // A hero must not be able to slip a parent-controlled setting in here.
+      body: { locale: 'en', difficulty: 'explorer', maxPipHints: 3 },
+    });
+    expect(res.res.status).toBe(200);
+    expect(res.data.preferences).toEqual({ difficulty: 'challenge', maxPipHints: 1, locale: 'en' });
+
+    // The next boot sees it, which is what makes the choice stick.
+    const cfg = await apiJson('/api/config', { cookie: heroCookie });
+    expect(cfg.data.heroPreferences.locale).toBe('en');
+    expect(cfg.data.heroPreferences.difficulty).toBe('challenge');
+  });
+
+  it('rejects a missing or unsupported locale', async () => {
+    const created = await apiJson('/api/auth/hero-code/create', {
+      method: 'POST',
+      body: { heroName: 'Polyglot' },
+    });
+    const saveId = created.data.save.id;
+    const heroCookie = extractCookie(created.res, 'pyria_hero_session');
+
+    for (const body of [{}, { locale: null }, { locale: 'xx' }, { locale: 7 }]) {
+      const res = await apiJson(`/api/saves/${saveId}/locale`, { method: 'PUT', cookie: heroCookie, body });
+      expect(res.res.status).toBe(400);
+    }
+  });
+
+  it("refuses another hero's save and a parent who does not own it", async () => {
+    const mine = await apiJson('/api/auth/hero-code/create', { method: 'POST', body: { heroName: 'Mine' } });
+    const theirs = await apiJson('/api/auth/hero-code/create', { method: 'POST', body: { heroName: 'Theirs' } });
+    const myCookie = extractCookie(mine.res, 'pyria_hero_session');
+
+    const crossHero = await apiJson(`/api/saves/${theirs.data.save.id}/locale`, {
+      method: 'PUT',
+      cookie: myCookie,
+      body: { locale: 'en' },
+    });
+    expect(crossHero.res.status).toBe(403);
+
+    const ownerCookie = await makeParentCookie('locale-owner@example.com');
+    const strangerCookie = await makeParentCookie('locale-stranger@example.com');
+    const owned = await apiJson('/api/console/heroes', {
+      method: 'POST',
+      cookie: ownerCookie,
+      body: { heroName: 'Owned' },
+    });
+    const ownedId = owned.data.save.id;
+
+    expect(
+      (await apiJson(`/api/saves/${ownedId}/locale`, { method: 'PUT', cookie: strangerCookie, body: { locale: 'en' } }))
+        .res.status
+    ).toBe(403);
+    expect(
+      (await apiJson(`/api/saves/${ownedId}/locale`, { method: 'PUT', cookie: ownerCookie, body: { locale: 'en' } }))
+        .res.status
+    ).toBe(200);
+
+    const get = await apiJson(`/api/saves/${ownedId}/locale`, { cookie: ownerCookie });
+    expect(get.res.status).toBe(405);
+  });
+});
+
+describe('stored preferences keep the locale', () => {
+  it('a parent changing difficulty does not erase the hero language', async () => {
+    const ownerCookie = await makeParentCookie('keeps-locale@example.com');
+    const owned = await apiJson('/api/console/heroes', {
+      method: 'POST',
+      cookie: ownerCookie,
+      body: { heroName: 'Keeper' },
+    });
+    const saveId = owned.data.save.id;
+
+    await apiJson(`/api/saves/${saveId}/locale`, { method: 'PUT', cookie: ownerCookie, body: { locale: 'en' } });
+    // Every preference update reads the stored set back and merges into it,
+    // so a field the reader dropped would be written away right here.
+    const prefRes = await apiJson(`/api/console/saves/${saveId}/preferences`, {
+      method: 'PUT',
+      cookie: ownerCookie,
+      body: { difficulty: 'explorer' },
+    });
+    expect(prefRes.res.status).toBe(200);
+    expect(prefRes.data.preferences).toEqual({ difficulty: 'explorer', locale: 'en' });
+
+    // "Device default" in the Parent Console sends null, which clears it.
+    const cleared = await apiJson(`/api/console/saves/${saveId}/preferences`, {
+      method: 'PUT',
+      cookie: ownerCookie,
+      body: { difficulty: 'explorer', locale: null },
+    });
+    expect(cleared.res.status).toBe(200);
+    expect(cleared.data.preferences).toEqual({ difficulty: 'explorer' });
   });
 });
