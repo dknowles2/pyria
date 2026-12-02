@@ -8242,57 +8242,6 @@
           ]
         },
         {
-          "id": "trial-08-04",
-          "trialType": "code",
-          "title": "Dual-Key Security Lock (and)",
-          "storyPrompt": "The Inner Sanctum door needs `bits_ready` to equal 7 and `has_key` to be `True`. Use `and` to check both rules and unlock the door!",
-          "objective": "If `bits_ready` equals 7 and `has_key` is `True`, update the variable `door` to `'OPEN'` and say `'ACCESS GRANTED'`.",
-          "concepts": [
-            "boolean_logic",
-            "conditionals_if",
-            "booleans"
-          ],
-          "shardReward": 70,
-          "unlockId": null,
-          "starterCode": {
-            "explorer": "bits_ready = 7\nhas_key = True\ndoor = \"LOCKED\"\nif bits_ready == ??? and ???:\n    door = \"OPEN\"\n    say(\"ACCESS GRANTED\")\n",
-            "standard": "bits_ready = 7\nhas_key = True\ndoor = \"LOCKED\"\n",
-            "challenge": "bits_ready = 7\nhas_key = True\ndoor = \"LOCKED\"\n"
-          },
-          "referenceSolution": "bits_ready = 7\nhas_key = True\ndoor = \"LOCKED\"\nif bits_ready == 7 and has_key:\n    door = \"OPEN\"\n    say(\"ACCESS GRANTED\")\n",
-          "testCode": "assert isinstance(door, str) and door.strip().upper() == 'OPEN', f\"Expected door to be 'OPEN', got {door!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_got = OUTPUT.strip()\nassert _got, \"Nothing was printed yet! Make sure you call say(...).\"\nif _norm(_got) != _norm('ACCESS GRANTED'):\n    if \"\".join(_norm(_got)) == \"\".join(_norm('ACCESS GRANTED')):\n        assert False, f'Almost! Some words got squished together (got {_got!r}). Check the spaces between words!'\n    assert False, f\"Expected 'ACCESS GRANTED', got {_got!r} (check your spelling!)\"\n",
-          "hints": {
-            "tier1_nudge": "Pip holds up two keys: \"`and` checks that both sides are `True`.\"",
-            "tier2_pattern": "if <check1> and <check2>:\n    door = \"OPEN\"\n    say(\"<message>\")",
-            "tier3_walkthrough": "Write:\nif bits_ready == 7 and has_key:\n    door = \"OPEN\"\n    say(\"ACCESS GRANTED\")"
-          },
-          "difficultyOverride": null,
-          "requiredConstructs": [
-            "if",
-            "bool_op",
-            "compare",
-            "call:say|call:print"
-          ],
-          "variants": [
-            {
-              "overrides": {
-                "bits_ready": 5,
-                "has_key": true
-              },
-              "expectOutput": "",
-              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert isinstance(door, str) and door.strip().upper() == 'LOCKED'\n"
-            },
-            {
-              "overrides": {
-                "bits_ready": 7,
-                "has_key": false
-              },
-              "expectOutput": "",
-              "testCode": "import re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\nassert isinstance(door, str) and door.strip().upper() == 'LOCKED'\n"
-            }
-          ]
-        },
-        {
           "id": "trial-08-04b",
           "trialType": "code",
           "title": "Count the Star Letters (or)",
@@ -8891,54 +8840,51 @@
         {
           "id": "trial-08-r4",
           "trialType": "code",
-          "title": "Skill Rune: The Star Bridge Lock",
-          "storyPrompt": "A bridge of light leads to Nova's tower. It only rises when you hold 8 star shards and Nova is awake. Use `and` so both checks must be `True`.",
-          "objective": "If `shards` equals 8 and `nova_awake` is `True`, update the variable `bridge` to `'UP'` and say `'BRIDGE READY'`.",
+          "title": "Skill Rune: Sort the Gem Codes",
+          "storyPrompt": "Nova's vault holds gem codes: `S` for sun, `M` for moon, and `C` for comet. Use `if / elif / else` inside a `for` loop to name each gem.",
+          "objective": "Loop over `gems`. If a letter equals `'S'`, say `'SUN'`; else if it equals `'M'`, say `'MOON'`; otherwise, say `'COMET'`.",
           "concepts": [
-            "boolean_logic",
-            "conditionals_if",
-            "booleans"
+            "for_loops",
+            "conditionals_elif_else",
+            "comparisons",
+            "print_output"
           ],
           "shardReward": 35,
           "unlockId": null,
-          "skillRuneFor": "trial-08-04",
+          "skillRuneFor": "trial-08-03",
           "starterCode": {
-            "explorer": "shards = 8\nnova_awake = True\nbridge = \"DOWN\"\nif shards == 8 and ???:\n    bridge = \"UP\"\n    say(\"BRIDGE READY\")\n",
-            "standard": "shards = 8\nnova_awake = True\nbridge = \"DOWN\"\n",
-            "challenge": "shards = 8\nnova_awake = True\nbridge = \"DOWN\"\n"
+            "explorer": "gems = \"SMC\"\nfor g in gems:\n    if g == \"S\":\n        say(\"SUN\")\n    elif g == ???:\n        say(\"MOON\")\n    else:\n        say(\"COMET\")\n",
+            "standard": "gems = \"SMC\"\nfor g in gems:\n",
+            "challenge": "gems = \"SMC\"\n"
           },
-          "referenceSolution": "shards = 8\nnova_awake = True\nbridge = \"DOWN\"\nif shards == 8 and nova_awake:\n    bridge = \"UP\"\n    say(\"BRIDGE READY\")\n",
-          "testCode": "_want = 'UP'\nassert bridge == _want, f'Expected bridge to be {_want!r}, got {bridge!r}'\n_got = OUTPUT.strip()\nassert _got, 'Nothing was shown yet! Make sure you call say(...).'\n_want = 'BRIDGE READY'\nassert _got == _want, f'Expected {_want!r}, got {_got!r} (check your spelling and spaces!)'\n",
+          "referenceSolution": "gems = \"SMC\"\nfor g in gems:\n    if g == \"S\":\n        say(\"SUN\")\n    elif g == \"M\":\n        say(\"MOON\")\n    else:\n        say(\"COMET\")\n",
+          "testCode": "_want = ['SUN', 'MOON', 'COMET']\n_lines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert _lines == _want, f'Expected {_want!r}, got {_lines!r}'\n",
           "hints": {
-            "tier1_nudge": "Pip holds up a shard: \"Use `==` to check the shards, then `and` to check that Nova is awake too.\"",
-            "tier2_pattern": "if <shard_check> and <awake_box>:\n    bridge = \"UP\"\n    say(\"<message>\")",
-            "tier3_walkthrough": "Write:\nif shards == 8 and nova_awake:\n    bridge = \"UP\"\n    say(\"BRIDGE READY\")"
+            "tier1_nudge": "Pip sorts the gems: \"Put `if`, `elif`, and `else` 4 spaces inside the loop, and indent each `say` line 8 spaces.\"",
+            "tier2_pattern": "for g in gems:\n    if g == \"<sun_code>\":\n        say(\"SUN\")\n    elif g == \"<moon_code>\":\n        say(\"MOON\")\n    else:\n        say(\"<last_gem>\")",
+            "tier3_walkthrough": "Write:\nfor g in gems:\n    if g == \"S\":\n        say(\"SUN\")\n    elif g == \"M\":\n        say(\"MOON\")\n    else:\n        say(\"COMET\")"
           },
           "difficultyOverride": null,
           "requiredConstructs": [
+            "for",
             "if",
-            "bool_op",
+            "elif",
+            "else",
             "compare",
             "call:say|call:print"
           ],
           "variants": [
             {
               "overrides": {
-                "shards": 6
+                "gems": "CMS"
               },
-              "expectOutput": "",
-              "expectVars": {
-                "bridge": "DOWN"
-              }
+              "expectOutput": "COMET\nMOON\nSUN"
             },
             {
               "overrides": {
-                "nova_awake": false
+                "gems": "MMM"
               },
-              "expectOutput": "",
-              "expectVars": {
-                "bridge": "DOWN"
-              }
+              "expectOutput": "MOON\nMOON\nMOON"
             }
           ]
         },

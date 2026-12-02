@@ -67,7 +67,7 @@ function createMockAudioContext() {
   };
 }
 
-test('all 9 themes define valid 4-section (128-step) song forms with no invalid notes', () => {
+test('all 10 themes define valid 4-section (128-step) song forms with no invalid notes', () => {
   const expectedThemes = [
     'title',
     'meadow',
@@ -78,6 +78,7 @@ test('all 9 themes define valid 4-section (128-step) song forms with no invalid 
     'bossIntro',
     'bossBattle',
     'dragonFreed',
+    'eraTransition',
   ];
   assert.deepEqual(Object.keys(THEMES).sort(), expectedThemes.sort());
 
@@ -296,8 +297,8 @@ test('resolveRegionTheme and midiToFreq remain accurate', () => {
   assert.deepEqual(Object.keys(ERA_LEVELS), ['8bit', '16bit', '32bit', '64bit']);
 });
 
-test('boss and dragon-liberation themes are distinct from each other and from all overworld realm themes', () => {
-  const specialThemes = ['bossIntro', 'bossBattle', 'dragonFreed'];
+test('boss, dragon-liberation, and era-transition themes are distinct from each other and from all overworld realm themes', () => {
+  const specialThemes = ['bossIntro', 'bossBattle', 'dragonFreed', 'eraTransition'];
   const sampleRegions = [
     ['elder-ada-clearing', 'realm-01-meadow'],
     ['spark-logic-vault', 'realm-01-meadow'],

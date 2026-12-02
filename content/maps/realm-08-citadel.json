@@ -523,12 +523,12 @@
       "requiredTrialId": "trial-08-02b"
     },
     {
-      "id": "trigger-trial-08-04",
+      "id": "trigger-trial-08-04b",
       "type": "trial",
       "x": 25,
       "y": 7,
-      "label": "Dual-Key Security Lock (and)",
-      "refId": "trial-08-04",
+      "label": "Count the Star Letters (or)",
+      "refId": "trial-08-04b",
       "spriteKey": "bridge_broken",
       "dynamicTiles": [
         {
@@ -641,16 +641,6 @@
         }
       ],
       "requiredTrialId": "trial-08-03"
-    },
-    {
-      "id": "trigger-trial-08-04b",
-      "type": "trial",
-      "x": 20,
-      "y": 15,
-      "label": "Count the Star Letters (or)",
-      "refId": "trial-08-04b",
-      "spriteKey": "statue",
-      "requiredTrialId": "trial-08-04"
     },
     {
       "id": "trigger-trial-08-05",
@@ -883,7 +873,7 @@
       "refId": null,
       "spriteKey": "chest_closed",
       "shardReward": 45,
-      "requiredTrialId": "trial-08-04"
+      "requiredTrialId": "trial-08-04b"
     },
     {
       "id": "chest-realm-08-citadel-6",
@@ -962,18 +952,18 @@
     {
       "id": "rune-08-r4",
       "type": "skill_rune",
-      "x": 27,
-      "y": 5,
-      "label": "Skill Rune: The Star Bridge Lock",
+      "x": 55,
+      "y": 10,
+      "label": "Skill Rune: Sort the Gem Codes",
       "refId": "trial-08-r4",
       "spriteKey": "statue",
-      "requiredTrialId": "trial-08-04"
+      "requiredTrialId": "trial-08-03"
     },
     {
       "id": "rune-08-r5",
       "type": "skill_rune",
-      "x": 18,
-      "y": 17,
+      "x": 27,
+      "y": 5,
       "label": "Skill Rune: Count the Moon Letters",
       "refId": "trial-08-r5",
       "spriteKey": "statue",
