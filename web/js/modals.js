@@ -9,9 +9,11 @@ import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261202b'
 import { phaseTests, runsFromResult } from './bossTests.js?v=20261130a';
 import {
   attachAutocomplete,
+  buildBossBattleSuggestions,
   buildTrialSuggestions,
   buildWorkshopSuggestions,
-} from './autocomplete.js?v=20261127i';
+  mergeLiveCodeSuggestions,
+} from './autocomplete.js?v=20261202c';
 import { renderQrSvg } from './qr.js?v=20261127n';
 import {
   buildChallengeObjectiveHtml,
@@ -1338,7 +1340,9 @@ export class ModalManager {
       wireQuickKeysBar(quickKeysBar, codeEl, trialQuickKeys);
 
       const trialSuggestions = buildTrialSuggestions({ realm, era, trial });
-      const destroyTrialAc = attachAutocomplete(codeEl, () => trialSuggestions);
+      const destroyTrialAc = attachAutocomplete(codeEl, () =>
+        mergeLiveCodeSuggestions(trialSuggestions, codeEl.value)
+      );
       this.addCleanup(destroyTrialAc);
 
       if (!isPractice) {
@@ -1927,15 +1931,11 @@ export class ModalManager {
       const gutter = attachCodeGutter(codeEl, gutterEl, hlEl);
       wireQuickKeysBar(this.content.querySelector('#boss-quick-keys'), codeEl, quickKeys);
 
-      // Autocomplete with arena commands
-      const baseSuggestions = buildTrialSuggestions({ trial, realm, era });
-      const arenaSuggestions = apiDocs.map((doc) => ({
-        label: doc.fn,
-        insert: doc.insert || doc.fn,
-        kind: 'fn',
-        detail: doc.desc,
-      }));
-      const detachAc = attachAutocomplete(codeEl, [...arenaSuggestions, ...baseSuggestions]);
+      // Autocomplete with arena commands, phase starter symbols, and live editor symbols
+      const bossSuggestions = buildBossBattleSuggestions({ realm, era, trial, phase, apiDocs });
+      const detachAc = attachAutocomplete(codeEl, () =>
+        mergeLiveCodeSuggestions(bossSuggestions, codeEl.value)
+      );
       this.addCleanup(detachAc);
 
       codeEl.addEventListener('input', () => {
@@ -2715,7 +2715,9 @@ export class ModalManager {
 
     wireQuickKeysBar(this.content.querySelector('#ws-quick-keys'), codeEl, wsQuickKeys);
 
-    const destroyWsAc = attachAutocomplete(codeEl, () => buildWorkshopSuggestions(catalog, workingSave));
+    const destroyWsAc = attachAutocomplete(codeEl, () =>
+      mergeLiveCodeSuggestions(buildWorkshopSuggestions(catalog, workingSave), codeEl.value)
+    );
     this.addCleanup(destroyWsAc);
 
     const animInterval = setInterval(() => {

@@ -15,11 +15,38 @@ function escapeHtml(str) {
 }
 
 /**
+ * Returns true if the caret on the current line is inside a `#` comment (outside quotes).
+ */
+function isInsideLineComment(beforeText) {
+  const lineStart = beforeText.lastIndexOf('\n') + 1;
+  const line = beforeText.slice(lineStart);
+  let quote = null;
+  for (let i = 0; i < line.length; i += 1) {
+    const ch = line[i];
+    if (quote) {
+      if (ch === '\\') {
+        i += 1;
+      } else if (ch === quote) {
+        quote = null;
+      }
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === '#') {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
  * Inspects the token immediately before the textarea caret.
  */
 function getTokenContext(textarea) {
   const pos = textarea.selectionStart ?? 0;
   const before = textarea.value.slice(0, pos);
+  if (isInsideLineComment(before)) {
+    return null;
+  }
 
   // 1. Inside a string argument: e.g. wear_hat("ex  or  preview_tunic('em
   const argMatch = before.match(/([a-zA-Z_]\w*)\s*\(\s*["']([a-zA-Z0-9_-]*)$/);
@@ -102,8 +129,14 @@ function getCaretViewportCoords(textarea, pos) {
  * Attaches an IDE-style floating autocomplete dropdown to a textarea.
  * Returns a teardown function to remove listeners and DOM nodes cleanly.
  */
-export function attachAutocomplete(textarea, getSuggestions) {
-  if (!textarea || typeof getSuggestions !== 'function') {
+export function attachAutocomplete(textarea, suggestionsOrFn) {
+  const getSuggestions =
+    typeof suggestionsOrFn === 'function'
+      ? suggestionsOrFn
+      : Array.isArray(suggestionsOrFn)
+        ? () => suggestionsOrFn
+        : null;
+  if (!textarea || !getSuggestions) {
     return () => {};
   }
 
@@ -293,10 +326,13 @@ export function attachAutocomplete(textarea, getSuggestions) {
     if (isOpen) positionDropdown();
   };
 
+  const scrollContainer = textarea.closest?.('.modal-card') || null;
+
   textarea.addEventListener('input', onInput);
   textarea.addEventListener('keydown', onKeyDown, true);
   textarea.addEventListener('blur', onBlur);
   textarea.addEventListener('scroll', onScrollOrResize);
+  scrollContainer?.addEventListener('scroll', onScrollOrResize);
   window.addEventListener('resize', onScrollOrResize);
   window.visualViewport?.addEventListener('resize', onScrollOrResize);
 
@@ -306,6 +342,7 @@ export function attachAutocomplete(textarea, getSuggestions) {
     textarea.removeEventListener('keydown', onKeyDown, true);
     textarea.removeEventListener('blur', onBlur);
     textarea.removeEventListener('scroll', onScrollOrResize);
+    scrollContainer?.removeEventListener('scroll', onScrollOrResize);
     window.removeEventListener('resize', onScrollOrResize);
     window.visualViewport?.removeEventListener('resize', onScrollOrResize);
     dropdown.remove();
@@ -334,6 +371,191 @@ export function buildCharCreateSuggestions(catalog) {
   for (const color of allowed.tunic || []) {
     list.push({ label: `"${color}"`, matchText: color, snippet: color, category: 'arg', fnName: 'preview_tunic', description: 'Tunic color option' });
   }
+  return list;
+}
+
+const PYTHON_KEYWORDS = new Set([
+  'False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await',
+  'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except',
+  'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is',
+  'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try',
+  'while', 'with', 'yield',
+]);
+
+function stripPythonComments(source) {
+  return String(source || '')
+    .split('\n')
+    .map((line) => {
+      let quote = null;
+      for (let i = 0; i < line.length; i += 1) {
+        const ch = line[i];
+        if (quote) {
+          if (ch === '\\') i += 1;
+          else if (ch === quote) quote = null;
+        } else if (ch === '"' || ch === "'") {
+          quote = ch;
+        } else if (ch === '#') {
+          return line.slice(0, i);
+        }
+      }
+      return line;
+    })
+    .join('\n');
+}
+
+function extractCodeSymbols(source, { seen } = {}) {
+  const cleaned = stripPythonComments(source);
+  if (!cleaned.trim()) return [];
+  const out = [];
+  const used = seen || new Set();
+  const varDesc = t('editor.suggest.variable');
+  const fnDesc = t('editor.suggest.function');
+
+  const addVar = (name) => {
+    if (!name || used.has(name) || /^_+$/.test(name) || PYTHON_KEYWORDS.has(name)) return;
+    used.add(name);
+    out.push({
+      label: name,
+      matchText: name,
+      snippet: name,
+      category: 'keyword',
+      description: varDesc,
+    });
+  };
+
+  for (const m of cleaned.matchAll(/^\s*([a-zA-Z_][a-zA-Z0-9_]*(?:\s*,\s*[a-zA-Z_][a-zA-Z0-9_]*)*)\s*=(?!=)/gm)) {
+    for (const part of m[1].split(',')) {
+      addVar(part.trim());
+    }
+  }
+
+  for (const m of cleaned.matchAll(/^\s*for\s+([a-zA-Z_][a-zA-Z0-9_]*(?:\s*,\s*[a-zA-Z_][a-zA-Z0-9_]*)*)\s+in\b/gm)) {
+    for (const part of m[1].split(',')) {
+      addVar(part.trim());
+    }
+  }
+
+  for (const m of cleaned.matchAll(/^\s*def\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(([^)]*)\)/gm)) {
+    const fnName = m[1];
+    if (fnName && !used.has(fnName) && !/^_+$/.test(fnName) && !PYTHON_KEYWORDS.has(fnName)) {
+      used.add(fnName);
+      out.push({
+        label: `${fnName}()`,
+        matchText: fnName,
+        snippet: `${fnName}($0)`,
+        category: 'fn',
+        description: fnDesc,
+      });
+    }
+    for (const rawParam of (m[2] || '').split(',')) {
+      const paramName = rawParam.split('=')[0].split(':')[0].replace(/^\*+/, '').trim();
+      if (paramName && paramName !== 'self' && paramName !== 'cls' && /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(paramName)) {
+        addVar(paramName);
+      }
+    }
+  }
+
+  for (const m of cleaned.matchAll(/^\s*class\s+([a-zA-Z_][a-zA-Z0-9_]*)\b/gm)) {
+    const clsName = m[1];
+    if (clsName && !used.has(clsName) && !/^_+$/.test(clsName) && !PYTHON_KEYWORDS.has(clsName)) {
+      used.add(clsName);
+      out.push({
+        label: `${clsName}()`,
+        matchText: clsName,
+        snippet: `${clsName}($0)`,
+        category: 'fn',
+        description: fnDesc,
+      });
+    }
+  }
+
+  for (const m of cleaned.matchAll(/\bself\.([a-zA-Z_][a-zA-Z0-9_]*)\s*=/g)) {
+    const attr = `.${m[1]}`;
+    if (!used.has(attr) && !/^_+$/.test(m[1])) {
+      used.add(attr);
+      out.push({
+        label: attr,
+        matchText: attr,
+        snippet: attr,
+        category: 'method',
+        description: varDesc,
+      });
+    }
+  }
+
+  return out;
+}
+
+/**
+ * Merges static suggestions with variables, functions, and classes the player typed in the editor.
+ */
+export function mergeLiveCodeSuggestions(baseSuggestions, currentCode) {
+  const base = Array.isArray(baseSuggestions) ? baseSuggestions : [];
+  if (!currentCode || !String(currentCode).trim()) return base;
+  const seen = new Set(base.map((i) => i.matchText));
+  const live = extractCodeSymbols(currentCode, { seen });
+  return live.length ? [...base, ...live] : base;
+}
+
+function buildArenaApiSnippet(doc) {
+  const rawInsert = String(doc.insert || doc.fn || '');
+  if (!rawInsert) return '';
+  if (rawInsert.includes('""')) {
+    return rawInsert.replace('""', '"$0"');
+  }
+  if (rawInsert.endsWith('(')) {
+    return `${rawInsert}$0)`;
+  }
+  const fnHasArgs = /\([^)\s][^)]*\)/.test(String(doc.fn || ''));
+  if (fnHasArgs && rawInsert.endsWith('()')) {
+    return `${rawInsert.slice(0, -2)}($0)`;
+  }
+  return rawInsert;
+}
+
+/**
+ * Builds deduplicated autocomplete suggestions for interactive boss battles:
+ * boss arena API commands first, followed by progression & phase/trial symbols.
+ */
+export function buildBossBattleSuggestions({ realm, era, trial, phase, apiDocs = [] }) {
+  const list = [];
+  const seen = new Set();
+
+  for (const doc of Array.isArray(apiDocs) ? apiDocs : []) {
+    const label = String(doc?.fn || doc?.insert || '').trim();
+    if (!label) continue;
+    const identMatch = label.match(/^([a-zA-Z_][a-zA-Z0-9_]*)/);
+    const matchText = identMatch ? identMatch[1] : label;
+    if (seen.has(matchText)) continue;
+    seen.add(matchText);
+    list.push({
+      label,
+      matchText,
+      snippet: buildArenaApiSnippet(doc),
+      category: 'fn',
+      description: doc.desc || '',
+    });
+  }
+
+  const mergedTrial = phase
+    ? {
+        ...trial,
+        objective: [phase.objective || '', trial?.objective || ''].filter(Boolean).join('\n'),
+        starterCode: {
+          explorer: [phase.starterCode?.explorer || '', trial?.starterCode?.explorer || ''].filter(Boolean).join('\n'),
+          standard: [phase.starterCode?.standard || '', trial?.starterCode?.standard || ''].filter(Boolean).join('\n'),
+          challenge: [phase.starterCode?.challenge || '', trial?.starterCode?.challenge || ''].filter(Boolean).join('\n'),
+        },
+      }
+    : trial;
+
+  const base = buildTrialSuggestions({ realm, era, trial: mergedTrial });
+  for (const item of base) {
+    if (seen.has(item.matchText)) continue;
+    seen.add(item.matchText);
+    list.push(item);
+  }
+
   return list;
 }
 
@@ -418,19 +640,7 @@ export function buildTrialSuggestions({ realm, era, trial }) {
   ].join('\n');
   const allSources = [starterSources, trial?.objective || ''].join('\n');
 
-  const varMatches = starterSources.matchAll(/^\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*=(?!=)/gm);
-  for (const m of varMatches) {
-    const name = m[1];
-    if (seen.has(name) || /^_+$/.test(name)) continue;
-    seen.add(name);
-    list.push({
-      label: name,
-      matchText: name,
-      snippet: name,
-      category: 'keyword',
-      description: t('editor.suggest.variable'),
-    });
-  }
+  list.push(...extractCodeSymbols(starterSources, { seen }));
 
   // Require `(` immediately after the identifier (no whitespace) and not preceded by `.`
   // so prose parentheticals like `left_gems (8)` and dot-methods like `.strip()` are not
