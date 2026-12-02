@@ -13,7 +13,7 @@
 // See docs/translation-support.md section 4.
 
 import { messages as englishMessages } from '../i18n/en.js?v=20261130c';
-import { sourceHash } from './contentI18n.js?v=20261130a';
+import { sourceHash } from './contentI18n.js?v=20261201b';
 
 export const DEFAULT_LOCALE = 'en';
 

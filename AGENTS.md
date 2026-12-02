@@ -81,12 +81,26 @@ English is the **single source of truth**. Translations are overlays in
   and has to be added deliberately.
 - **Never translate code or anything a machine reads**: `testCode`,
   `referenceSolution`, `expectOutput`, `requiredConstructs`, `concepts`,
-  `codeSnippet`, `fn`, `insert`, `example`. `dragon.name`, `boss.name`, NPC
+  `codeSnippet`, `fn`, `insert`, `example`, as overlay entries. (The strings
+  inside a trial's code are the one exception, and only through its table; see
+  below.) `dragon.name`, `boss.name`, NPC
   names and cutscene `speaker` are frozen too, because those names appear inside
   the frozen `expectOutput` literals a trial grades against. `element` keys
   `ELEMENT_COLORS` and `category` becomes a CSS class, so both are frozen.
-- `starterCode` may be translated in its `#` comment lines only; `test:i18n`
-  fails if the code itself changed.
+- `starterCode` entries may be translated in their `#` comment lines only;
+  `test:i18n` fails if the code itself changed.
+- Strings inside a trial's Python (what it prints, what it compares, its
+  grader's messages) are translated through the trial's `trialStrings` table,
+  never by editing code. The scaffold runs `scripts/i18n_trial_strings.py`,
+  which rewrites the code from the table, recomputes variant results, grades
+  it with `scripts/trial_runner.py` (the runner `test:content` uses) and
+  writes `trialCode`. Never edit `trialCode` by hand: `test:i18n` regenerates
+  it and fails on any difference. A translated trial is all or nothing at run
+  time, so translate all its prose too. Boss battles are not covered. The
+  generator needs Python 3.12+.
+- The grading runner lives in `scripts/trial_runner.py`. Change grading there,
+  not in `validate-content.mjs`, so English and translated trials are graded
+  by the same code.
 - Backtick code spans, `**bold**` markers, `{placeholder}` names and line counts
   must match the English string exactly. `test:i18n` enforces this.
 - **Never call `t()` at module scope.** The locale is settled by `init()`, which

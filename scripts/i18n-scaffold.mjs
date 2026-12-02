@@ -31,14 +31,36 @@
  *
  * `en`, `enBefore`, `stale` and `commentsOnly` are for people. The asset build
  * strips them, along with empty and stale entries, before files ship.
+ *
+ * Strings inside a trial's Python (what it asks the child to print, the values
+ * it compares, its grader's messages) are translated through a per-trial table
+ * in each era overlay, keyed by the English string itself:
+ *
+ *   "trialStrings": { "trial-16-09-r6": { "strings": {
+ *     "SOLD OUT": { "kind": "printed", "text": "AGOTADO" },
+ *     "rope":     { "kind": "value",   "text": "cuerda" } } } }
+ *
+ * From that table scripts/i18n_trial_strings.py rewrites the trial's code,
+ * recomputes its expected results and grades it, and the result is written to
+ * `trialCode`, which is what ships. A translation whose English string is gone
+ * moves to the trial's `unused` list so it can be reused. A trial with any
+ * translated string is all or nothing at run time: every prose string in it
+ * needs a current translation too, or the whole trial stays English.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { collectTranslatable, sourceHash } from '../web/js/contentI18n.js';
+import { spawnSync } from 'node:child_process';
+import {
+  collectTranslatable,
+  findTrials,
+  sourceHash,
+  trialCodeHash,
+} from '../web/js/contentI18n.js';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const TRIAL_STRINGS_PY = path.join(REPO_ROOT, 'scripts', 'i18n_trial_strings.py');
 
 /** Fields that exist for translators and never need to reach a player. */
 const REFERENCE_FIELDS = ['en', 'enBefore', 'stale', 'commentsOnly'];
@@ -156,6 +178,121 @@ export function englishFromCatalog(messages) {
   return out;
 }
 
+/**
+ * Runs scripts/i18n_trial_strings.py. `candidates` takes `{ trials }` and
+ * returns each trial's translatable strings; `generate` takes
+ * `{ trials: [{ trial, table }] }` and returns `{ fields, errors }` per trial.
+ */
+export function runTrialStrings(command, payload) {
+  const result = spawnSync('python3', [TRIAL_STRINGS_PY, command], {
+    input: JSON.stringify(payload),
+    encoding: 'utf8',
+    maxBuffer: 1 << 28,
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) {
+    throw new Error(`i18n_trial_strings.py ${command} failed:\n${result.stderr}`);
+  }
+  return JSON.parse(result.stdout);
+}
+
+/**
+ * Merges one trial's current English strings into its table on disk.
+ *
+ * `candidates` is the list i18n_trial_strings.py found. A translation is kept
+ * for as long as its English string is still in the trial; when the string
+ * goes, its translation moves to `unused`, where it comes back if the string
+ * does. Returns null for a trial with nothing to translate or keep.
+ */
+export function mergeTrialStrings(candidates, existing) {
+  const prior = existing && typeof existing === 'object' ? existing : {};
+  const old = { ...(prior.unused || {}), ...(prior.strings || {}) };
+  const strings = {};
+  const stats = { added: 0, kept: 0, translated: 0, dropped: 0 };
+  for (const candidate of candidates || []) {
+    const before = old[candidate.text];
+    const text = before && typeof before.text === 'string' ? before.text : '';
+    strings[candidate.text] = {
+      kind: candidate.kind,
+      ...(candidate.template ? { template: true } : {}),
+      text,
+    };
+    if (before === undefined) stats.added += 1;
+    else stats.kept += 1;
+    if (text) stats.translated += 1;
+  }
+  const unused = {};
+  for (const [english, entry] of Object.entries(old)) {
+    if (english in strings || !entry || !entry.text) continue;
+    unused[english] = { text: entry.text };
+    if (prior.strings && english in prior.strings) stats.dropped += 1;
+  }
+  if (!Object.keys(strings).length && !Object.keys(unused).length) return { block: null, stats };
+  return {
+    block: { strings, ...(Object.keys(unused).length ? { unused } : {}) },
+    stats,
+  };
+}
+
+/** The translated strings of a trial's table, as `{ english: translation }`. */
+export function trialTable(block) {
+  const table = {};
+  for (const [english, entry] of Object.entries((block && block.strings) || {})) {
+    if (entry && typeof entry.text === 'string' && entry.text !== '') table[english] = entry.text;
+  }
+  return table;
+}
+
+/**
+ * A trial ready for the generator: the English trial with any current
+ * starter-code comment translations applied, so the generated starter code
+ * keeps them.
+ */
+export function trialForGenerator(trial, prefix, entries) {
+  const copy = structuredClone(trial);
+  if (!copy.starterCode || typeof copy.starterCode !== 'object') return copy;
+  for (const [tier, code] of Object.entries(copy.starterCode)) {
+    const entry = entries[`${prefix}/starterCode/${tier}`];
+    if (entry && entry.text && !entry.stale && entry.src === sourceHash(code)) {
+      copy.starterCode[tier] = entry.text;
+    }
+  }
+  return copy;
+}
+
+/**
+ * Generates `trialCode` for every trial in `trials` (from findTrials) with a
+ * translated string. Returns `{ trialCode, errors }`, where errors maps a
+ * trial id to what went wrong; a trial with errors gets no trialCode.
+ */
+export function generateTrialCode(trials, trialStrings, entries) {
+  const jobs = [];
+  for (const [id, { trial, prefix }] of trials) {
+    const table = trialTable(trialStrings[id]);
+    if (Object.keys(table).length) {
+      jobs.push({ id, trial, table, prefix });
+    }
+  }
+  const trialCode = {};
+  const errors = {};
+  if (!jobs.length) return { trialCode, errors };
+  const out = runTrialStrings('generate', {
+    trials: jobs.map((job) => ({
+      trial: trialForGenerator(job.trial, job.prefix, entries),
+      table: job.table,
+    })),
+  });
+  for (const job of jobs) {
+    const result = out[job.id] || { fields: {}, errors: ['the generator returned nothing'] };
+    if (result.errors.length) {
+      errors[job.id] = result.errors;
+      continue;
+    }
+    trialCode[job.id] = { src: trialCodeHash(job.trial), fields: result.fields };
+  }
+  return { trialCode, errors };
+}
+
 /** True when an entry would actually change what a player sees. */
 function isLive(entry) {
   if (typeof entry === 'string') return entry !== '';
@@ -164,17 +301,24 @@ function isLive(entry) {
 
 /** True when an overlay holds at least one live translation. */
 export function hasTranslatedEntries(overlay) {
-  return Object.values((overlay && overlay.entries) || {}).some(isLive);
+  return (
+    Object.values((overlay && overlay.entries) || {}).some(isLive) ||
+    Object.keys((overlay && overlay.trialCode) || {}).length > 0
+  );
 }
 
-/** An overlay as it ships: live entries only, reference fields removed. */
+/**
+ * An overlay as it ships: live entries only, reference fields removed. The
+ * trial string tables are for translators; the runtime reads `trialCode`.
+ */
 export function compactOverlay(overlay) {
   const entries = {};
   for (const [key, entry] of Object.entries((overlay && overlay.entries) || {})) {
     if (!isLive(entry)) continue;
     entries[key] = typeof entry === 'string' ? entry : stripReference(entry);
   }
-  return { ...overlay, entries };
+  const { trialStrings: _tables, ...rest } = overlay || {};
+  return { ...rest, entries };
 }
 
 /** A UI catalog as it ships: live entries only, reference fields removed. */
@@ -274,13 +418,37 @@ export function runScaffold({ root = REPO_ROOT, locale, englishUi, restamp = fal
     fs.writeFileSync(file, next);
   };
 
-  for (const rel of listContentFiles(root)) {
-    const english = englishFromContent(JSON.parse(fs.readFileSync(path.join(root, 'content', rel), 'utf8')));
+  const files = listContentFiles(root).map((rel) => {
+    const content = JSON.parse(fs.readFileSync(path.join(root, 'content', rel), 'utf8'));
+    return { rel, content, trials: findTrials(content) };
+  });
+  const allTrials = files.flatMap((f) => [...f.trials.values()].map((found) => found.trial));
+  const candidates = allTrials.length ? runTrialStrings('candidates', { trials: allTrials }) : {};
+  const trialErrors = {};
+
+  for (const { rel, content, trials } of files) {
+    const english = englishFromContent(content);
     const file = path.join(root, 'content/i18n', locale, rel);
     const existing = readJsonIfExists(file);
     const { entries, stats } = mergeEntries(english, existing && existing.entries, { restamp });
     tally('content', stats);
-    write(file, serialize({ locale, entries }));
+
+    const trialStrings = {};
+    for (const id of trials.keys()) {
+      const { block, stats: stringStats } = mergeTrialStrings(
+        candidates[id],
+        existing && existing.trialStrings && existing.trialStrings[id]
+      );
+      tally('strings', stringStats);
+      if (block) trialStrings[id] = block;
+    }
+    const { trialCode, errors } = generateTrialCode(trials, trialStrings, entries);
+    Object.assign(trialErrors, errors);
+
+    const overlay = { locale, entries };
+    if (Object.keys(trialStrings).length) overlay.trialStrings = trialStrings;
+    if (Object.keys(trialCode).length) overlay.trialCode = trialCode;
+    write(file, serialize(overlay));
   }
 
   {
@@ -299,10 +467,10 @@ export function runScaffold({ root = REPO_ROOT, locale, englishUi, restamp = fal
     write(path.join(root, 'content/i18n', locale, 'manifest.json'), serialize(manifest));
   }
 
-  return { totals, changed };
+  return { totals, changed, trialErrors };
 }
 
-function report(locale, { totals, changed }, { check }) {
+function report(locale, { totals, changed, trialErrors }, { check }) {
   const line = (surface) => {
     const s = totals[surface] || {};
     const total = (s.added || 0) + (s.kept || 0) + (s.markedStale || 0) + (s.stillStale || 0) +
@@ -317,6 +485,18 @@ function report(locale, { totals, changed }, { check }) {
   console.log(`Locale ${locale}:`);
   console.log(line('content'));
   console.log(line('ui'));
+  const strings = totals.strings || {};
+  console.log(
+    `  strings ${String(strings.translated || 0).padStart(5)}/${(strings.added || 0) + (strings.kept || 0)} translated` +
+      `  +${strings.added || 0} new  ${strings.dropped || 0} moved to unused`
+  );
+  const failed = Object.entries(trialErrors || {});
+  if (failed.length) {
+    console.log(`\n${failed.length} trial(s) could not use their translated strings, so they stay English:`);
+    for (const [id, errors] of failed) {
+      for (const error of errors) console.log(`  ${id}: ${error}`);
+    }
+  }
   if (check) {
     console.log(
       changed.length
@@ -352,6 +532,7 @@ if (invokedDirectly) {
     const result = runScaffold({ locale, englishUi, restamp, check });
     report(locale, result, { check });
     if (check && result.changed.length > 0) process.exit(1);
+    if (Object.keys(result.trialErrors).length > 0) process.exit(1);
   } catch (err) {
     console.error(err.message);
     process.exit(2);

@@ -10,10 +10,12 @@ import {
   englishFromCatalog,
   hasTranslatedEntries,
   mergeEntries,
+  mergeTrialStrings,
   runScaffold,
+  trialForGenerator,
 } from './i18n-scaffold.mjs';
 import { compactTranslations } from './build-assets.mjs';
-import { sourceHash } from '../web/js/contentI18n.js';
+import { applyOverlay, sourceHash } from '../web/js/contentI18n.js';
 
 const english = (pairs) =>
   new Map(Object.entries(pairs).map(([key, text]) => [key, { text, commentsOnly: false }]));
@@ -263,4 +265,149 @@ test('the asset build ships only live translations', () => {
 test('englishFromCatalog ignores anything that is not a message', () => {
   const map = englishFromCatalog({ a: 'Hi', b: 3, c: null });
   assert.deepEqual([...map.keys()], ['a']);
+});
+
+test('a trial string keeps its translation while the English string is in the trial', () => {
+  const prior = {
+    strings: {
+      'SOLD OUT': { kind: 'printed', text: 'AGOTADO' },
+      rope: { kind: 'value', text: 'cuerda' },
+    },
+  };
+  // "rope" became "cord" in the English.
+  const { block, stats } = mergeTrialStrings(
+    [
+      { text: 'SOLD OUT', kind: 'printed', template: false },
+      { text: 'cord', kind: 'value', template: false },
+    ],
+    prior
+  );
+  assert.deepEqual(block.strings, {
+    'SOLD OUT': { kind: 'printed', text: 'AGOTADO' },
+    cord: { kind: 'value', text: '' },
+  });
+  assert.deepEqual(block.unused, { rope: { text: 'cuerda' } }, 'kept for reuse, not lost');
+  assert.deepEqual(stats, { added: 1, kept: 1, translated: 1, dropped: 1 });
+
+  // When the string comes back, so does its translation.
+  const back = mergeTrialStrings([{ text: 'rope', kind: 'value', template: false }], block);
+  assert.deepEqual(back.block.strings.rope, { kind: 'value', text: 'cuerda' });
+  assert.deepEqual(back.block.unused, { 'SOLD OUT': { text: 'AGOTADO' } });
+});
+
+test('a template string is marked so translators keep its placeholders', () => {
+  const { block } = mergeTrialStrings(
+    [{ text: 'Expected {0}, got {1}', kind: 'message', template: true }],
+    null
+  );
+  assert.deepEqual(block.strings['Expected {0}, got {1}'], { kind: 'message', template: true, text: '' });
+  assert.equal(mergeTrialStrings([], null).block, null);
+});
+
+test('the generator sees translated starter comments, but only current ones', () => {
+  const trial = { id: 't1', starterCode: { explorer: '# Print it\nprint("???")\n', standard: '# Go\n' } };
+  const prefix = 'realms/r1/trials/t1';
+  const copy = trialForGenerator(trial, prefix, {
+    [`${prefix}/starterCode/explorer`]: {
+      src: sourceHash(trial.starterCode.explorer),
+      text: '# Imprímelo\nprint("???")\n',
+    },
+    [`${prefix}/starterCode/standard`]: { src: sourceHash('# Older\n'), text: '# Vamos\n' },
+  });
+  assert.equal(copy.starterCode.explorer, '# Imprímelo\nprint("???")\n');
+  assert.equal(copy.starterCode.standard, '# Go\n', 'a stale comment translation is not used');
+  assert.equal(trial.starterCode.explorer, '# Print it\nprint("???")\n', 'the input is untouched');
+});
+
+test('trial string tables stay with translators; generated code ships', () => {
+  const overlay = {
+    locale: 'es',
+    entries: {},
+    trialStrings: { t1: { strings: { 'SOLD OUT': { kind: 'printed', text: 'AGOTADO' } } } },
+    trialCode: { t1: { src: 'h', fields: { testCode: 'assert True' } } },
+  };
+  assert.equal(hasTranslatedEntries(overlay), true);
+  assert.deepEqual(compactOverlay(overlay), {
+    locale: 'es',
+    entries: {},
+    trialCode: overlay.trialCode,
+  });
+});
+
+/** A repo whose one trial prints a string and grades it. */
+function makeShopRepo() {
+  const repo = makeRepo();
+  repo.write('content/eras/era-01.json', {
+    id: 'era-01',
+    realms: [
+      {
+        id: 'realm-01',
+        trials: [
+          {
+            id: 't1',
+            title: 'Sold Out',
+            trialType: 'guided',
+            referenceSolution: 'item = "rope"\nprint("SOLD OUT")\n',
+            testCode:
+              'assert OUTPUT.strip() == "SOLD OUT", f"Expected SOLD OUT, got {OUTPUT.strip()!r}"',
+            variants: [{ overrides: { item: 'lamp' }, expectOutput: 'SOLD OUT' }],
+          },
+        ],
+      },
+    ],
+  });
+  return repo;
+}
+
+function setTable(root, strings, prose) {
+  const file = path.join(root, 'content/i18n/es/eras/era-01.json');
+  const era = JSON.parse(fs.readFileSync(file, 'utf8'));
+  for (const [english, text] of Object.entries(strings)) era.trialStrings.t1.strings[english].text = text;
+  for (const [key, text] of Object.entries(prose)) era.entries[key].text = text;
+  fs.writeFileSync(file, JSON.stringify(era, null, 2));
+  return file;
+}
+
+test('a translated table becomes graded trial code the runtime applies', () => {
+  const { root } = makeShopRepo();
+  runScaffold({ root, locale: 'es', englishUi: ui });
+  const first = JSON.parse(fs.readFileSync(path.join(root, 'content/i18n/es/eras/era-01.json'), 'utf8'));
+  assert.deepEqual(Object.keys(first.trialStrings.t1.strings), [
+    'rope',
+    'SOLD OUT',
+    'Expected SOLD OUT, got {0}',
+    'lamp',
+  ]);
+  assert.equal(first.trialCode, undefined, 'nothing translated, nothing generated');
+
+  const file = setTable(
+    root,
+    { 'SOLD OUT': 'AGOTADO', 'Expected SOLD OUT, got {0}': 'Se esperaba AGOTADO, salió {0}' },
+    { 'realms/realm-01/trials/t1/title': 'Agotado' }
+  );
+  const { trialErrors } = runScaffold({ root, locale: 'es', englishUi: ui });
+  assert.deepEqual(trialErrors, {});
+  const overlay = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.deepEqual(overlay.trialCode.t1.fields, {
+    referenceSolution: 'item = "rope"\nprint("AGOTADO")\n',
+    testCode:
+      'assert OUTPUT.strip() == "AGOTADO", f"Se esperaba AGOTADO, salió {OUTPUT.strip()!r}"',
+    variants: [{ overrides: { item: 'lamp' }, expectOutput: 'AGOTADO' }],
+  });
+
+  const english = JSON.parse(fs.readFileSync(path.join(root, 'content/eras/era-01.json'), 'utf8'));
+  const { content, staleTrials } = applyOverlay(english, compactOverlay(overlay));
+  assert.deepEqual(staleTrials, []);
+  assert.equal(content.realms[0].trials[0].title, 'Agotado');
+  assert.equal(content.realms[0].trials[0].referenceSolution, 'item = "rope"\nprint("AGOTADO")\n');
+});
+
+test('a table that breaks the trial is reported and generates nothing', () => {
+  const { root } = makeShopRepo();
+  runScaffold({ root, locale: 'es', englishUi: ui });
+  // Dropping the placeholder would hide what the child printed.
+  const file = setTable(root, { 'Expected SOLD OUT, got {0}': 'Se esperaba AGOTADO' }, {});
+  const { trialErrors } = runScaffold({ root, locale: 'es', englishUi: ui });
+  assert.match(trialErrors.t1.join('\n'), /placeholders/);
+  assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).trialCode, undefined);
 });

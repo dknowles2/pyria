@@ -201,6 +201,92 @@ function setAtKey(root, key, value) {
 }
 
 /**
+ * A trial's Python, and the data its Python reads. Its strings are translated
+ * through a per-trial table by scripts/i18n_trial_strings.py, which rewrites
+ * these fields together and proves the result still grades. The overlay stores
+ * the result in `trialCode`, never as per-key entries.
+ */
+export const TRIAL_CODE_FIELDS = [
+  'referenceSolution',
+  'testCode',
+  'codeSnippet',
+  'starterCode',
+  'mockInputs',
+  'variants',
+];
+
+/**
+ * Every trial in a content file, by id, with the key prefix its translatable
+ * strings share (the same path walkTranslatable builds).
+ */
+export function findTrials(content) {
+  const found = new Map();
+  const walk = (node, path) => {
+    if (Array.isArray(node)) {
+      node.forEach((item, index) => {
+        const isObject = item && typeof item === 'object' && !Array.isArray(item);
+        const hasId = isObject && typeof item.id === 'string';
+        const segment = hasId ? item.id : String(index);
+        if (hasId && path[path.length - 1] === 'trials') {
+          found.set(item.id, { trial: item, prefix: path.concat(segment).join('/') });
+        }
+        walk(item, path.concat(segment));
+      });
+    } else if (node && typeof node === 'object') {
+      for (const [field, value] of Object.entries(node)) {
+        if (value && typeof value === 'object') walk(value, path.concat(field));
+      }
+    }
+  };
+  walk(content, []);
+  return found;
+}
+
+/** The English code a trial's `trialCode` translation was generated from. */
+export function trialCodeSource(trial) {
+  const pick = {};
+  for (const field of TRIAL_CODE_FIELDS) {
+    if (trial[field] !== undefined) pick[field] = trial[field];
+  }
+  const choiceCode = (choices) =>
+    (Array.isArray(choices) ? choices : [])
+      .filter((choice) => choice && typeof choice.code === 'string')
+      .map((choice) => [choice.id, choice.code]);
+  pick.choices = choiceCode(trial.choices);
+  if (trial.introChoice && typeof trial.introChoice === 'object') {
+    pick.introChoice = {
+      codeSnippet: trial.introChoice.codeSnippet ?? null,
+      choices: choiceCode(trial.introChoice.choices),
+    };
+  }
+  return JSON.stringify(pick);
+}
+
+export function trialCodeHash(trial) {
+  return sourceHash(trialCodeSource(trial));
+}
+
+function setChoiceCode(choices, codeById) {
+  if (!Array.isArray(choices) || !codeById || typeof codeById !== 'object') return;
+  for (const choice of choices) {
+    if (choice && typeof codeById[choice.id] === 'string') choice.code = codeById[choice.id];
+  }
+}
+
+/** Writes a generated `trialCode` block's fields onto a (cloned) trial. */
+function applyTrialCode(trial, fields) {
+  for (const field of TRIAL_CODE_FIELDS) {
+    if (fields[field] !== undefined) trial[field] = structuredClone(fields[field]);
+  }
+  setChoiceCode(trial.choices, fields.choicesCode);
+  const intro = fields.introChoice;
+  if (intro && trial.introChoice && typeof trial.introChoice === 'object') {
+    if (typeof intro.codeSnippet === 'string') trial.introChoice.codeSnippet = intro.codeSnippet;
+    setChoiceCode(trial.introChoice.choices, intro.choicesCode);
+  }
+}
+
+/**
  * Applies a locale overlay to a parsed content file, returning a new object.
  *
  * An entry is skipped when its `src` hash no longer matches the English string,
@@ -208,7 +294,14 @@ function setAtKey(root, key, value) {
  * showing a translation of text that no longer exists. Entries pointing at
  * content that has been removed are skipped too.
  *
- * Returns `{ content, applied, stale, orphan }`.
+ * A trial whose strings were translated (`overlay.trialCode`) is all or
+ * nothing. Its code applies only while the English code it was generated from
+ * is unchanged and every prose string in the trial has a current translation;
+ * otherwise the whole trial, prose included, stays English. Translated
+ * instructions over English grading, or English instructions over translated
+ * grading, would ask the child to print words the grader does not accept.
+ *
+ * Returns `{ content, applied, stale, orphan, staleTrials }`.
  */
 export function applyOverlay(content, overlay) {
   const next = structuredClone(content);
@@ -217,6 +310,39 @@ export function applyOverlay(content, overlay) {
   let applied = 0;
   const stale = [];
   const orphan = [];
+  const staleTrials = [];
+
+  const isCurrent = (key) => {
+    const entry = entries[key];
+    const text = typeof entry === 'string' ? entry : entry && entry.text;
+    if (typeof text !== 'string' || text === '') return false;
+    return typeof entry === 'string' || !entry.src || entry.src === sourceHash(english.get(key).text);
+  };
+
+  // Prose under these prefixes is skipped: the trial stays English.
+  const englishOnly = [];
+  // Starter code the generated code already carries, translated comments and all.
+  const starterDone = [];
+  const trialCode = (overlay && overlay.trialCode) || {};
+  if (Object.keys(trialCode).length) {
+    const trials = findTrials(next);
+    for (const [id, block] of Object.entries(trialCode)) {
+      const found = trials.get(id);
+      if (!found || !block || typeof block !== 'object' || !block.fields) {
+        orphan.push(`trialCode/${id}`);
+        continue;
+      }
+      const prefix = `${found.prefix}/`;
+      const prose = [...english].filter(([key, value]) => key.startsWith(prefix) && value.kind === 'prose');
+      if (block.src !== trialCodeHash(found.trial) || !prose.every(([key]) => isCurrent(key))) {
+        staleTrials.push(id);
+        englishOnly.push(prefix);
+        continue;
+      }
+      applyTrialCode(found.trial, block.fields);
+      if (block.fields.starterCode !== undefined) starterDone.push(`${prefix}starterCode/`);
+    }
+  }
 
   for (const [key, entry] of Object.entries(entries)) {
     const text = typeof entry === 'string' ? entry : entry && entry.text;
@@ -226,6 +352,11 @@ export function applyOverlay(content, overlay) {
       orphan.push(key);
       continue;
     }
+    if (englishOnly.some((prefix) => key.startsWith(prefix))) {
+      stale.push(key);
+      continue;
+    }
+    if (starterDone.some((prefix) => key.startsWith(prefix))) continue;
     const expected = typeof entry === 'string' ? null : entry.src;
     if (expected && expected !== sourceHash(source.text)) {
       stale.push(key);
@@ -235,5 +366,5 @@ export function applyOverlay(content, overlay) {
     else orphan.push(key);
   }
 
-  return { content: next, applied, stale, orphan };
+  return { content: next, applied, stale, orphan, staleTrials };
 }

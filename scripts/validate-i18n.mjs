@@ -21,6 +21,10 @@
  *   6. starterCode translations differ from English in comments only.
  *   7. Coverage report per locale, and a ratchet on how many prose literals
  *      are still hardcoded in web/js.
+ *   8. Trial strings: each trial's generated code matches its table and still
+ *      grades; a backtick span that quotes a translated string uses the
+ *      translation; no untranslated grader message names a value the trial
+ *      now spells differently; a translated trial has all its prose.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,13 +32,15 @@ import process from 'node:process';
 import {
   CODE_WITH_COMMENTS_FIELDS,
   collectTranslatable,
+  findTrials,
   isFrozenPath,
   sourceHash,
+  trialCodeHash,
 } from '../web/js/contentI18n.js';
 import { SUPPORTED_LOCALES } from '../web/js/i18n.js';
 import { messages as englishUi } from '../web/i18n/en.js';
 import { checkI18nCalls } from './i18n-code-checks.mjs';
-import { expectedManifest } from './i18n-scaffold.mjs';
+import { expectedManifest, generateTrialCode, trialTable } from './i18n-scaffold.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const problems = [];
@@ -272,6 +278,7 @@ for (const locale of localesToCheck) {
     if (!fs.existsSync(path.join(ROOT, overlayRel))) continue;
     const overlay = readJson(overlayRel);
     const english = englishContent.get(rel);
+    const tableOf = checkTrialStrings(locale, rel, overlayRel, overlay, english);
     for (const [key, entry] of Object.entries(overlay.entries || {})) {
       const text = typeof entry === 'string' ? entry : entry?.text;
       if (typeof text !== 'string' || text === '') continue;
@@ -299,7 +306,7 @@ for (const locale of localesToCheck) {
       if (CODE_WITH_COMMENTS_FIELDS.has(field)) {
         checkCodeCommentsOnly(overlayRel, key, source.text, text);
       } else {
-        checkMarkupParity(overlayRel, key, source.text, text);
+        checkMarkupParity(overlayRel, key, source.text, text, tableOf(key));
         translated += 1;
       }
     }
@@ -401,6 +408,138 @@ for (const locale of localesToCheck) {
   }
 }
 
+// ---- 8. trial strings -----------------------------------------------------
+/**
+ * Checks one overlay's trial string tables and the code generated from them.
+ * Returns `tableOf(key)`: the table of the trial a prose key belongs to, so
+ * markup parity can expect translated strings inside backtick spans.
+ */
+function checkTrialStrings(locale, rel, overlayRel, overlay, english) {
+  const tables = overlay.trialStrings || {};
+  const stored = overlay.trialCode || {};
+  if (!Object.keys(tables).length && !Object.keys(stored).length) return () => null;
+
+  const trials = findTrials(readJson(`content/${rel}`));
+  const prefixes = [];
+  const translatedTrials = new Map();
+  for (const [id, block] of Object.entries(tables)) {
+    const table = trialTable(block);
+    if (!Object.keys(table).length) continue;
+    if (!trials.has(id)) {
+      fail(overlayRel, `trialStrings has "${id}", which is not a trial in content/${rel}`);
+      continue;
+    }
+    translatedTrials.set(id, trials.get(id));
+    prefixes.push([`${trials.get(id).prefix}/`, table]);
+  }
+  for (const id of Object.keys(stored)) {
+    if (!translatedTrials.has(id)) {
+      fail(overlayRel, `trialCode has "${id}" but no translated strings for it. Run \`node scripts/i18n-scaffold.mjs ${locale}\`.`);
+    }
+  }
+
+  // Regenerate every translated trial whose stored code is current: the table
+  // must still produce exactly what ships, and it must still grade.
+  const current = new Map();
+  for (const [id, found] of translatedTrials) {
+    const block = stored[id];
+    if (block && block.src !== trialCodeHash(found.trial)) {
+      staleProblem(
+        locale,
+        overlayRel,
+        `${id}'s translated strings were generated from older English code, so it plays in English. ` +
+          `Run \`node scripts/i18n-scaffold.mjs ${locale}\` and fix anything it reports.`
+      );
+      continue;
+    }
+    current.set(id, found);
+  }
+  const { trialCode, errors } = generateTrialCode(current, tables, overlay.entries || {});
+  for (const [id, problems] of Object.entries(errors)) {
+    for (const problem of problems) fail(overlayRel, `${id}: ${problem}`);
+  }
+  for (const id of current.keys()) {
+    if (errors[id]) continue;
+    if (!stored[id] || JSON.stringify(stored[id]) !== JSON.stringify(trialCode[id])) {
+      fail(
+        overlayRel,
+        `${id}'s trialCode does not match its translated strings. ` +
+          `Run \`node scripts/i18n-scaffold.mjs ${locale}\`.`
+      );
+    }
+  }
+
+  for (const [id, found] of current) {
+    const block = tables[id];
+    // A message left in English that names a value the code now spells
+    // differently would tell the child to print the wrong word.
+    const renamed = Object.entries(block.strings).filter(
+      ([en, entry]) => entry.kind !== 'message' && entry.text && entry.text !== en
+    );
+    for (const [message, entry] of Object.entries(block.strings)) {
+      if (entry.kind !== 'message' || entry.text) continue;
+      const named = renamed.filter(([en]) => mentions(message, en)).map(([en]) => en);
+      if (named.length) {
+        fail(
+          overlayRel,
+          `${id}: the grader message ${JSON.stringify(message)} is still English but names ` +
+            `${named.map((en) => JSON.stringify(en)).join(', ')}, which the trial now spells ` +
+            `${named.map((en) => JSON.stringify(block.strings[en].text)).join(', ')}. Translate the message too.`
+        );
+      }
+    }
+    // The runtime shows a translated trial only when all of its prose is
+    // current too; anything less and the whole trial stays English.
+    const prefix = `${found.prefix}/`;
+    const missing = [...english].filter(([key, value]) => {
+      if (!key.startsWith(prefix) || value.kind !== 'prose') return false;
+      const entry = overlay.entries?.[key];
+      return !entry || !entry.text || entry.stale || entry.src !== sourceHash(value.text);
+    });
+    if (missing.length) {
+      staleProblem(
+        locale,
+        overlayRel,
+        `${id} has translated strings but ${missing.length} prose string(s) without a current ` +
+          `translation (${missing.slice(0, 3).map(([key]) => key.slice(prefix.length)).join(', ')}` +
+          `${missing.length > 3 ? ', …' : ''}), so the whole trial plays in English.`
+      );
+    }
+  }
+
+  return (key) => {
+    const hit = prefixes.find(([prefix]) => key.startsWith(prefix));
+    return hit ? hit[1] : null;
+  };
+}
+
+/** True when `text` contains `word` with no letter or digit touching it. */
+function mentions(text, word) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}($|[^\\p{L}\\p{N}])`, 'u').test(text);
+}
+
+/**
+ * What a backtick span from English may become in a trial with translated
+ * strings: the span with each quoted string (or the whole span, when it is
+ * one) translated, or with every occurrence translated, for output spans that
+ * join several strings. Without a table it may only stay as it is.
+ */
+function spanForms(span, table) {
+  const inner = span.slice(1, -1);
+  const keys = Object.keys(table || {})
+    .filter((en) => table[en] !== en)
+    .sort((a, b) => b.length - a.length);
+  if (!keys.length) return [span];
+  const alt = keys.map((en) => en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const precise =
+    table[inner] !== undefined
+      ? table[inner]
+      : inner.replace(new RegExp(`(["'])(${alt})\\1`, 'g'), (_, q, en) => `${q}${table[en]}${q}`);
+  const loose = inner.replace(new RegExp(alt, 'g'), (en) => table[en]);
+  return [...new Set([`\`${precise}\``, `\`${loose}\``])];
+}
+
 // ---- helpers --------------------------------------------------------------
 function pct(part, whole) {
   return whole === 0 ? '100%' : `${Math.round((part / whole) * 100)}%`;
@@ -422,16 +561,26 @@ function decode(text) {
  * middle of a sentence, so the backtick spans, bold markers, placeholders and
  * line breaks a translation contains must be exactly the English ones.
  */
-function checkMarkupParity(where, key, english, translated) {
+function checkMarkupParity(where, key, english, translated, table = null) {
   const spans = (text) => (text.match(/`[^`]*`/g) || []).slice().sort();
   const placeholders = (text) => (text.match(/\{\w+\}/g) || []).slice().sort();
 
+  // In a trial with translated strings, a span quoting one must quote its
+  // translation, because that is what the trial's code now says.
   const englishSpans = spans(english);
   const translatedSpans = spans(translated);
-  if (englishSpans.join('\u0000') !== translatedSpans.join('\u0000')) {
+  const unmatched = englishSpans.map((span) => spanForms(span, table));
+  const extra = [];
+  for (const span of translatedSpans) {
+    const at = unmatched.findIndex((forms) => forms.includes(span));
+    if (at === -1) extra.push(span);
+    else unmatched.splice(at, 1);
+  }
+  if (extra.length || unmatched.length) {
+    const expected = englishSpans.map((span) => spanForms(span, table)[0]);
     fail(
       where,
-      `"${key}" changed the Python in backticks: English has ${JSON.stringify(englishSpans)}, ` +
+      `"${key}" changed the Python in backticks: expected ${JSON.stringify(expected)}, ` +
         `translation has ${JSON.stringify(translatedSpans)}`
     );
   }

@@ -9,6 +9,8 @@ const {
   TRANSLATABLE_FIELDS,
   applyOverlay,
   collectTranslatable,
+  findTrials,
+  trialCodeHash,
   frozenPathReason,
   isFrozenPath,
   sourceHash,
@@ -199,6 +201,133 @@ test('every key in the real curriculum round-trips through applyOverlay', () => 
   // Spot-check that a value really moved to the field its key names.
   const spotKey = 'realms/realm-01-meadow/trials/trial-01-01/storyPrompt';
   assert.equal(result.content.realms[0].trials[0].storyPrompt, `«${spotKey}»`);
+});
+
+function shopTrial() {
+  return {
+    id: 't1',
+    title: 'Sold Out',
+    referenceSolution: 'print("SOLD OUT")\n',
+    testCode: 'assert OUTPUT.strip() == "SOLD OUT"',
+    starterCode: { explorer: '# Print the sign\nprint("???")\n' },
+    variants: [{ overrides: { item: 'rope' }, expectOutput: 'SOLD OUT' }],
+    choices: [{ id: 'a', code: 'print("SOLD OUT")', label: 'This one' }],
+  };
+}
+
+function shopEra() {
+  return { realms: [{ id: 'r1', name: 'Market', trials: [shopTrial()] }] };
+}
+
+const SPANISH_CODE = {
+  referenceSolution: 'print("AGOTADO")\n',
+  testCode: 'assert OUTPUT.strip() == "AGOTADO"',
+  starterCode: { explorer: '# Imprime el letrero\nprint("???")\n' },
+  variants: [{ overrides: { item: 'cuerda' }, expectOutput: 'AGOTADO' }],
+  choicesCode: { a: 'print("AGOTADO")' },
+};
+
+test('findTrials keys each trial by id with the prefix its prose keys share', () => {
+  const found = findTrials(shopEra());
+  assert.equal(found.get('t1').prefix, 'realms/r1/trials/t1');
+  assert.ok(collectTranslatable(shopEra()).has('realms/r1/trials/t1/title'));
+});
+
+test('trialCode replaces the code and the data it reads, together', () => {
+  const era = shopEra();
+  const result = applyOverlay(era, {
+    entries: {
+      'realms/r1/trials/t1/title': { src: sourceHash('Sold Out'), text: 'Agotado' },
+      'realms/r1/trials/t1/choices/a/label': { src: sourceHash('This one'), text: 'Esta' },
+      // The generated starter code already carries translated comments, so this
+      // entry must not overwrite it with English string values.
+      'realms/r1/trials/t1/starterCode/explorer': {
+        src: sourceHash(shopTrial().starterCode.explorer),
+        text: '# Imprime el letrero\nprint("???")\n',
+      },
+    },
+    trialCode: { t1: { src: trialCodeHash(shopTrial()), fields: SPANISH_CODE } },
+  });
+  const trial = result.content.realms[0].trials[0];
+  assert.equal(trial.referenceSolution, SPANISH_CODE.referenceSolution);
+  assert.equal(trial.testCode, SPANISH_CODE.testCode);
+  assert.deepEqual(trial.variants, SPANISH_CODE.variants);
+  assert.equal(trial.choices[0].code, 'print("AGOTADO")');
+  assert.equal(trial.choices[0].label, 'Esta');
+  assert.equal(trial.starterCode.explorer, SPANISH_CODE.starterCode.explorer);
+  assert.equal(trial.title, 'Agotado');
+  assert.deepEqual(result.staleTrials, []);
+  // The input is untouched.
+  assert.equal(era.realms[0].trials[0].testCode, shopTrial().testCode);
+});
+
+test('a trial whose English code changed stays English, prose included', () => {
+  const edited = shopEra();
+  edited.realms[0].trials[0].testCode = 'assert OUTPUT.strip() == "SOLD OUT!"';
+  const result = applyOverlay(edited, {
+    entries: {
+      'realms/r1/name': { src: sourceHash('Market'), text: 'Mercado' },
+      'realms/r1/trials/t1/title': { src: sourceHash('Sold Out'), text: 'Agotado' },
+    },
+    trialCode: { t1: { src: trialCodeHash(shopTrial()), fields: SPANISH_CODE } },
+  });
+  const trial = result.content.realms[0].trials[0];
+  assert.deepEqual(result.staleTrials, ['t1']);
+  assert.equal(trial.testCode, 'assert OUTPUT.strip() == "SOLD OUT!"');
+  assert.equal(trial.title, 'Sold Out', 'prose must not ask for words the grader no longer takes');
+  assert.ok(result.stale.includes('realms/r1/trials/t1/title'));
+  // Text outside that trial still translates.
+  assert.equal(result.content.realms[0].name, 'Mercado');
+});
+
+test('a trial with translated code but any English prose stays English', () => {
+  for (const title of [
+    null, // never translated
+    { src: sourceHash('Sold Out'), text: '' }, // left blank
+    { src: sourceHash('Older Title'), text: 'Agotado' }, // English moved on
+  ]) {
+    const entries = { 'realms/r1/trials/t1/choices/a/label': { src: sourceHash('This one'), text: 'Esta' } };
+    if (title) entries['realms/r1/trials/t1/title'] = title;
+    const result = applyOverlay(shopEra(), {
+      entries,
+      trialCode: { t1: { src: trialCodeHash(shopTrial()), fields: SPANISH_CODE } },
+    });
+    const trial = result.content.realms[0].trials[0];
+    assert.deepEqual(result.staleTrials, ['t1'], JSON.stringify(title));
+    assert.equal(trial.testCode, shopTrial().testCode);
+    assert.equal(trial.choices[0].label, 'This one', 'the rest of the trial stays English too');
+  }
+});
+
+test('trialCode for a trial that no longer exists is an orphan', () => {
+  const result = applyOverlay(shopEra(), {
+    trialCode: { gone: { src: 'x', fields: SPANISH_CODE } },
+  });
+  assert.deepEqual(result.orphan, ['trialCode/gone']);
+});
+
+test('the code hash covers every field the generator rewrites', () => {
+  const base = trialCodeHash(shopTrial());
+  const edits = [
+    (t) => { t.referenceSolution += '\n'; },
+    (t) => { t.testCode += ' '; },
+    (t) => { t.starterCode.explorer += '\n'; },
+    (t) => { t.variants[0].overrides.item = 'lamp'; },
+    (t) => { t.mockInputs = ['yes']; },
+    (t) => { t.codeSnippet = 'x = 1'; },
+    (t) => { t.choices[0].code = 'print("x")'; },
+    (t) => { t.introChoice = { codeSnippet: 'y = 2', choices: [] }; },
+  ];
+  for (const edit of edits) {
+    const trial = shopTrial();
+    edit(trial);
+    assert.notEqual(trialCodeHash(trial), base, edit.toString());
+  }
+  // Prose is not part of it: prose has its own per-key hashes.
+  const trial = shopTrial();
+  trial.title = 'Changed';
+  trial.choices[0].label = 'Changed';
+  assert.equal(trialCodeHash(trial), base);
 });
 
 test('the map files only expose prose, never tile data', () => {
