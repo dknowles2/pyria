@@ -384,8 +384,8 @@ export class ModalManager {
 
     const npcCanvas = this.content.querySelector('#modal-npc-canvas');
     if (npcCanvas) {
-      const is64 = eraKey === '64bit';
-      if (is64) {
+      const isSmooth3D = eraKey === '64bit' || eraKey === '128bit';
+      if (isSmooth3D) {
         npcCanvas.width = 96;
         npcCanvas.height = 96;
         npcCanvas.classList.remove('pixel-canvas');
@@ -394,10 +394,10 @@ export class ModalManager {
       const drawPortrait = () => {
         const ctx = npcCanvas.getContext('2d');
         ctx.clearRect(0, 0, npcCanvas.width, npcCanvas.height);
-        ctx.imageSmoothingEnabled = is64;
+        ctx.imageSmoothingEnabled = isSmooth3D;
         this.sprites.drawPortraitBackdrop(ctx, npcCanvas.width, npcCanvas.height, eraKey, 'meadow');
-        const bob = this.sprites.normalizeEra(eraKey) !== '8bit' ? Math.round(Math.sin(tick * 0.4) * (is64 ? 2 : 1.5)) : 0;
-        const pad = is64 ? 6 : 8;
+        const bob = this.sprites.normalizeEra(eraKey) !== '8bit' ? Math.round(Math.sin(tick * 0.4) * (isSmooth3D ? 2 : 1.5)) : 0;
+        const pad = isSmooth3D ? 6 : 8;
         this.sprites.drawNpc(ctx, spriteKey, eraKey, pad, pad + bob, npcCanvas.width - pad * 2, npcCanvas.height - pad * 2);
         tick += 1;
       };
@@ -2689,7 +2689,7 @@ export class ModalManager {
     );
 
     const previewCanvas = this.content.querySelector('#ws-preview-canvas');
-    if (previewCanvas && eraKey === '64bit') {
+    if (previewCanvas && (eraKey === '64bit' || eraKey === '128bit')) {
       previewCanvas.width = 320;
       previewCanvas.height = 208;
       previewCanvas.classList.remove('pixel-canvas');
@@ -3232,8 +3232,8 @@ export class ModalManager {
 
     const canvas = this.content.querySelector('#dragon-rescue-canvas');
     if (canvas) {
-      const is64 = eraKey === '64bit';
-      if (is64) {
+      const isSmooth3D = eraKey === '64bit' || eraKey === '128bit';
+      if (isSmooth3D) {
         canvas.width = 128;
         canvas.height = 128;
         canvas.classList.remove('pixel-canvas');
@@ -3242,10 +3242,10 @@ export class ModalManager {
       const drawDragon = () => {
         const ctx = canvas.getContext('2d');
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.imageSmoothingEnabled = is64;
+        ctx.imageSmoothingEnabled = isSmooth3D;
         this.sprites.drawPortraitBackdrop(ctx, canvas.width, canvas.height, eraKey, 'dragon');
-        const scale = is64 ? 2 : 1;
-        const pad = is64 ? 10 * scale : 10;
+        const scale = isSmooth3D ? 2 : 1;
+        const pad = isSmooth3D ? 10 * scale : 10;
         const bob = Math.round(Math.sin(tick * 0.45) * 3 * scale);
         this.sprites.drawNpc(ctx, spriteKey, eraKey, pad, pad + bob, canvas.width - pad * 2, canvas.height - pad * 2);
         tick += 1;
