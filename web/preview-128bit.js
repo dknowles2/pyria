@@ -1,7 +1,7 @@
 // Interactive 128-Bit Cel-Shaded 3D Engine Explorer & Character Showcase Controller
-import { SpriteManager } from './sprites.js';
-import { WorldEngine } from './world.js';
-import { drawHero128Portrait, drawPip128Portrait, drawNpc128Portrait } from './cel128Portrait.js';
+import { SpriteManager } from './js/sprites.js';
+import { WorldEngine } from './js/world.js';
+import { drawHero128Portrait, drawPip128Portrait, drawNpc128Portrait } from './js/cel128Portrait.js';
 
 const canvas = document.getElementById('world-canvas');
 const realmSelect = document.getElementById('realm-select');

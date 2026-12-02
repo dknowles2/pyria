@@ -352,6 +352,7 @@ export const messages = {
   'forge.suggest.tunic': 'Change starter tunic color',
   'hint.redactedCode': 'your Python code',
   'map.label.32bitIso': '◆ 32-BIT ISO MAP',
+  'map.label.128bitCel': '128-BIT CEL-SHADED 3D',
   'map.label.64bitN64': '64-BIT N64 GOURAUD 3D',
   'map.label.8bit': '8-BIT MAP',
   'nav.hud.walkTo': '{arrow} {name} ({steps}m) · Click to walk',

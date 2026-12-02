@@ -8,6 +8,7 @@
 //  - Wind-swaying puff-canopy trees, 3D meadow grass tufts, carved stone dragon monuments, waterfalls
 //  - Vivid 128-bit skybox with cel-shaded cumulus clouds, distant islands & curling wind ribbons
 
+import { t } from './i18n.js?v=20261201a';
 import {
   CEL_ATLAS_GRID,
   CEL_CELL_CORE,
@@ -1908,7 +1909,7 @@ class WebGLCel128Renderer {
     ctx.fillStyle = '#7dd3fc';
     ctx.font = 'bold 11px monospace';
     ctx.textAlign = 'left';
-    ctx.fillText('128-BIT CEL-SHADED 3D', 22, H - 20);
+    ctx.fillText(t('map.label.128bitCel'), 22, H - 20);
     ctx.restore();
 
     return true;

@@ -57,7 +57,7 @@
       "order": 4,
       "name": "Prism Cascade",
       "theme": "cavern",
-      "description": "Shimmering crystal-ice terraces and emerald river ledges surrounded by glowing prism spires and rushing waterfalls.",
+      "description": "Sparkling crystal-ice terraces and emerald river ledges surrounded by glowing prism spires and rushing waterfalls.",
       "dragon": {
         "id": "dragon-glimmer",
         "name": "Glimmer",
@@ -87,7 +87,7 @@
       "order": 6,
       "name": "Celestial Bastion",
       "theme": "vault",
-      "description": "Crescent starlight marble terraces floating above a shimmering astral sea, crowned with crystal obelisks, golden walkways, and Celestia’s Grand Sanctum.",
+      "description": "Crescent starlight marble terraces floating above a sparkling astral sea, crowned with crystal obelisks, golden walkways, and Celestia’s Grand Sanctum.",
       "dragon": {
         "id": "dragon-celestia",
         "name": "Celestia",
