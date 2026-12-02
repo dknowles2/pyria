@@ -298,7 +298,17 @@ function main() {
           if (bb) {
             check(isPlainObject(bb.boss) && typeof bb.boss.name === 'string' && bb.boss.name.length > 0, `Boss battle "${trial.id}" missing bossBattle.boss.name`);
             check(isPlainObject(bb.boss) && typeof bb.boss.spriteKey === 'string' && bb.boss.spriteKey.length > 0, `Boss battle "${trial.id}" missing bossBattle.boss.spriteKey`);
+            check(isPlainObject(bb.boss) && typeof bb.boss.introLine === 'string' && bb.boss.introLine.trim().length > 0, `Boss battle "${trial.id}" missing bossBattle.boss.introLine`);
+            check(isPlainObject(bb.boss) && typeof bb.boss.defeatLine === 'string' && bb.boss.defeatLine.trim().length > 0, `Boss battle "${trial.id}" missing bossBattle.boss.defeatLine`);
             check(isPlainObject(bb.skillRecap) && Array.isArray(bb.skillRecap.items) && bb.skillRecap.items.length > 0, `Boss battle "${trial.id}" missing skillRecap.items`);
+            if (isPlainObject(bb.skillRecap) && Array.isArray(bb.skillRecap.items)) {
+              for (const [rIdx, item] of bb.skillRecap.items.entries()) {
+                check(
+                  isPlainObject(item) && typeof item.skill === 'string' && item.skill.trim().length > 0,
+                  `Boss battle "${trial.id}" skillRecap.items[${rIdx}] missing non-empty skill`
+                );
+              }
+            }
             check(Array.isArray(bb.apiDocs) && bb.apiDocs.length > 0, `Boss battle "${trial.id}" missing apiDocs`);
             const phases = Array.isArray(bb.phases) ? bb.phases : null;
             check(phases !== null && phases.length > 0, `Boss battle "${trial.id}" must have at least one phase`);
