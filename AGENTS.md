@@ -68,6 +68,11 @@ English is the **single source of truth**. Translations are overlays in
   translating too: the runtime only loads overlays the manifest lists, so an
   unlisted translation silently never reaches a player. After retranslating a
   stale entry, delete its `"stale": true` line and run it with `--restamp`.
+- **A hero's language is the only preference a hero may change.** It is set
+  through `PUT /api/saves/:id/locale`, which reads `locale` and nothing else;
+  difficulty and hints stay parent-controlled. When you add a preference field,
+  add it to `parsePreferencesJson` in `worker/db.ts` too: a field the reader
+  does not know is dropped on every read and written away by the next update.
 - Every module imports `i18n.js` under the same `?v=` URL. When you bump it,
   bump it everywhere: a second URL loads a second copy of the runtime with its
   own active locale. `npm run test:i18n` fails if they differ.

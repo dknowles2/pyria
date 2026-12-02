@@ -383,6 +383,14 @@ export const messages = {
   'eraWipe.from16bit': '16-BIT SNES',
   'eraWipe.from8bit': '8-BIT NES',
   'eraWipe.to16bit': '16-BIT SNES',
+  // ---- language picker (web/js/languagePicker.js) --------------------------
+  // The language names themselves are LOCALE_LABELS in i18n.js, each written
+  // in its own language, so they are never translated.
+  'language.label': 'Language',
+  'language.saveFailed': 'Could not save that language. Please try again!',
+  'menu.stats.shards': '✦ {shards} Shards',
+  'menu.stats.dragons': '🐉 {dragons} Dragons',
+
   // ---- story cutscenes (web/js/cutscene.js) ------------------------------
   // The five hand-written cutscenes: the admin picker label, the title card
   // and each beat's line. `speaker` stays English (character names), and

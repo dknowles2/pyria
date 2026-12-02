@@ -560,7 +560,12 @@ export async function handleConsoleRequest(
         return jsonResponse({ error: 'Invalid preferences' }, 400);
       }
 
-      const updated = await db.updatePreferences(saveId, prefs);
+      // Preferences merge, so a field left out is kept. An explicit null
+      // locale is how a parent goes back to "device default" and lets the
+      // hero or the browser choose again.
+      const clear: (keyof SavePreferences)[] =
+        'locale' in body && body.locale === null ? ['locale'] : [];
+      const updated = await db.updatePreferences(saveId, prefs, { clear });
       if (!updated) {
         return jsonResponse({ error: 'Save not found' }, 404);
       }

@@ -477,6 +477,55 @@ async function handleApi(
     }
   }
 
+  // PUT /api/saves/:id/locale: the one preference a hero may set for itself.
+  // Difficulty and hints stay with a parent in the Parent Console, but the
+  // language is the child's to pick. It has to be stored on the hero rather
+  // than only on the device, because the hero's preference outranks the
+  // device's when the game starts, so a choice saved only locally would be
+  // undone on the next load.
+  if (
+    parts.length === 4 &&
+    parts[0] === 'api' &&
+    parts[1] === 'saves' &&
+    parts[3] === 'locale'
+  ) {
+    const saveId = safeDecodeSegment(parts[2]);
+    if (saveId === null) return jsonResponse({ error: 'Invalid URL encoding' }, 400);
+    const access = await canAccessSave(db, auth, saveId);
+    if (access.status === 404) return jsonResponse({ error: 'Save not found' }, 404);
+    if (access.status === 403) return jsonResponse({ error: 'Forbidden' }, 403);
+    if (method !== 'PUT') return jsonResponse({ error: 'Method not allowed' }, 405);
+
+    let body: Record<string, unknown>;
+    try {
+      body = await readJsonBody(request, 1024);
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid request body' }, 400);
+    }
+    if (body.locale === undefined || body.locale === null) {
+      return jsonResponse({ error: 'locale is required' }, 400);
+    }
+
+    // Only `locale` is read, so nothing else in the body can reach the
+    // parent-controlled preferences.
+    let prefs: SavePreferences;
+    try {
+      prefs = validatePreferences({ locale: body.locale });
+    } catch (err) {
+      if (err instanceof ValidationError) {
+        return jsonResponse({ error: err.message }, err.status);
+      }
+      return jsonResponse({ error: 'Invalid locale' }, 400);
+    }
+
+    const updated = await db.updatePreferences(saveId, prefs);
+    if (!updated) return jsonResponse({ error: 'Save not found' }, 404);
+    return jsonResponse(updated);
+  }
+
   if (
     parts.length === 4 &&
     parts[0] === 'api' &&
