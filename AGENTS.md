@@ -106,6 +106,10 @@ English is the **single source of truth**. Translations are overlays in
   needs its own style guide and jargon list; `npm run test:text` stays
   English-only.
 
+## Visual Rendering & Map Authoring
+
+Follow all detailed visual rendering, era-scoping, and map-verification rules in `.agents/rules/visual-rendering.md` whenever editing era renderers (`web/js/`), era-scoped styles (`web/css/style.css`), tilesets (`assets/tilesets/`), or realm maps (`content/maps/*.json`).
+
 ## Keep `README.md`, the Main Website (`site/`), and Screenshots Accurate
 
 **Before finishing any user-facing or visual change, check whether `README.md`, `site/`, and the screenshots in `assets/screenshots/` and `site/assets/` need to be updated so the repo README and `https://pyria.dev` stay accurate.** Follow all detailed rules in `.agents/rules/docs-and-screenshots.md`.
