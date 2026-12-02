@@ -433,7 +433,7 @@ const CEL_WORLD_FS = `
     vec3 texCol;
     float glowBoost = 0.0;
 
-    if (vAnim > 5.5) {
+    if (5.5 < vAnim) {
       vec2 worldUV = vWorldPos.xz * 0.34;
       vec3 tA = sampleSlot(vTexInfo.x, worldUV).rgb;
       texCol = tA;

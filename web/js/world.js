@@ -3556,7 +3556,7 @@ export class WorldEngine {
       ctx.lineWidth = 1.8;
       ctx.stroke();
       ctx.fillStyle = '#fef08a';
-      ctx.font = 'bold 8.5px sans-serif';
+      ctx.font = 'bold 8px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('N', ncx, ncy + 0.5);
