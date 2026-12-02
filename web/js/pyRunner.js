@@ -6,7 +6,7 @@ import { t } from './i18n.js?v=20261130c';
 
 const EXECUTION_TIMEOUT_MS = 3000;
 const BOOT_TIMEOUT_MS = 20000;
-const SANDBOX_IFRAME_URL = '/py-sandbox.html?v=20261130c';
+const SANDBOX_IFRAME_URL = '/py-sandbox.html?v=20261201b';
 const MAX_PARTIAL_STDOUT_BYTES = 16384;
 const MAX_PARTIAL_STDOUT_LINES = 200;
 const STDOUT_TRUNCATED_NOTICE = '\n... (output truncated)';

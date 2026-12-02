@@ -1203,11 +1203,19 @@ def build_arena_env(arena_cfg, extra_env=None):
         state["actions"].append({"type": "spell", "x": state["x"], "y": state["y"], "value": value, "onPad": on_pad})
         return value
 
+    def at_goal():
+        pos = (state["x"], state["y"])
+        if pos in switch_by_pos or tile_at(pos[0], pos[1]) in ("S", "G"):
+            return True
+        if isinstance(cast_pad, dict) and pos[0] == int(cast_pad.get("x", -1)) and pos[1] == int(cast_pad.get("y", -1)):
+            return True
+        return False
+
     def read_boss_shield():
-        return shield_val
+        return copy.deepcopy(shield_val)
 
     def scan_rune():
-        return rune_val
+        return copy.deepcopy(rune_val)
 
     ns = {
         "say": print,
@@ -1220,6 +1228,7 @@ def build_arena_env(arena_cfg, extra_env=None):
         "cast_spell": cast_spell,
         "can_move": can_move,
         "is_hazard": is_hazard,
+        "at_goal": at_goal,
         "read_boss_shield": read_boss_shield,
         "scan_rune": scan_rune,
     }

@@ -770,6 +770,40 @@ r_cap = json.loads(_pyria_run_boss_battle(json.dumps({
     "testCode": "assert True",
 })))
 assert not r_cap["passed"] and r_cap["errorType"] == "RuntimeError", r_cap
+
+# Era 2: at_goal() works with while loops, and scan_rune()/read_boss_shield() return deep copies
+arena_e2 = {
+    "width": 6,
+    "height": 3,
+    "tiles": ["######", "#...SB", "######"],
+    "heroStart": {"x": 1, "y": 1},
+    "bossPos": {"x": 5, "y": 1},
+    "switches": [{"x": 4, "y": 1, "id": "sw_goal"}],
+    "rune": ["coral", "pearl"],
+    "shield": {"ember": 20},
+}
+r_e2 = json.loads(_pyria_run_boss_battle(json.dumps({
+    "studentCode": '''
+while not at_goal():
+    move_right()
+interact()
+items = scan_rune()
+items.append("amber")
+bag = read_boss_shield()
+bag["extra"] = 1
+cast_spell(len(items))
+''',
+    "arena": arena_e2,
+    "testCode": 'assert "sw_goal" in ARENA["switches"] and ARENA["spells"] == [3] and scan_rune() == ["coral", "pearl"] and read_boss_shield() == {"ember": 20}',
+    "variants": [
+        {
+            "label": "Short Hall",
+            "arena": {"width": 5, "tiles": ["#####", "#..SB", "#####"], "bossPos": {"x": 4, "y": 1}, "switches": [{"x": 3, "y": 1, "id": "sw_goal"}]},
+            "testCode": 'assert "sw_goal" in ARENA["switches"] and ARENA["spells"] == [3]',
+        }
+    ],
+})))
+assert r_e2["passed"], r_e2
 print("BOSS_ARENA_HARNESS_OK")
 `;
   const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });
