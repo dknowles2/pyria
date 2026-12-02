@@ -131,7 +131,7 @@
           "id": "trial-16-01-01",
           "trialType": "multiple_choice",
           "title": "Peek Inside a List",
-          "storyPrompt": "Your first big 16-bit tool is the list! A Python **list** holds a group of items in order inside square brackets `[...]` (like `[\"aqua\", \"pearl\", \"coral\"]`). Python starts counting positions (indexes) at **0**. What will `print(crystals[0])` show?",
+          "storyPrompt": "Your first big 16-bit tool is the list! A Python **list** holds a group of items in order inside square brackets `[...]` (like `[\"aqua\", \"pearl\", \"coral\"]`). To grab one item from a list, write the list name with its position number in square brackets (like `items[1]`). Python starts counting positions (indexes) at **0**. What will `print(crystals[0])` show?",
           "objective": "Predict what `print(crystals[0])` displays when `crystals` is `[\"aqua\", \"pearl\", \"coral\"]`.",
           "concepts": [
             "lists",
