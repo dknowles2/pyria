@@ -1,8 +1,8 @@
 // Interactive Modals: NPC Dialogue, Chest Pickup, Python Trial, Bram's Workshop, Dragon Rescue
 
-import { audio } from './audio.js?v=20261127i';
+import { audio } from './audio.js?v=20261201c';
 import { t, tPlural } from './i18n.js?v=20261130c';
-import { music } from './music.js?v=20261201a';
+import { music } from './music.js?v=20261201c';
 import { pyRunner } from './pyRunner.js?v=20261201b';
 import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261201b';
 import { phaseTests, runsFromResult } from './bossTests.js?v=20261130a';

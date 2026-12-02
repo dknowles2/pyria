@@ -2,7 +2,7 @@
 // Renders live, era-authentic in-game backdrops (8-Bit NES, 16-Bit SNES, 32-Bit Isometric 2.5D,
 // and 64-Bit Nintendo 64 Textured 3D) with real-time era-evolution laser wipes.
 
-import { audio } from './audio.js?v=20261127zb';
+import { audio } from './audio.js?v=20261201c';
 import { t } from './i18n.js?v=20261130c';
 import { OpeningCutsceneRenderer } from './cutscene3d.js?v=20261201a';
 import {
@@ -448,6 +448,7 @@ export function getStoryCutscenes() {
           spriteKey: 'emberwing',
           side: 'right',
           vfx: 'bit_restore',
+          sfx: 'bit_restore_charge',
           stageEra: '8bit',
           stageRealm: 'realm-01-meadow',
           text: t('cutscene.era-transition-16bit.beat1'),
@@ -470,6 +471,7 @@ export function getStoryCutscenes() {
           spriteKey: 'lord_null',
           side: 'right',
           vfx: 'glitch',
+          sfx: 'null_glitch',
           stageEra: '16bit',
           stageRealm: 'realm-16-01-shallows',
           text: t('cutscene.era-transition-16bit.beat3'),
@@ -479,6 +481,7 @@ export function getStoryCutscenes() {
           spriteKey: 'pip',
           side: 'left',
           vfx: 'celebrate',
+          sfx: 'pip_celebrate',
           stageEra: '16bit',
           stageRealm: 'realm-16-01-shallows',
           text: t('cutscene.era-transition-16bit.beat4'),
@@ -500,6 +503,7 @@ export function getStoryCutscenes() {
           spriteKey: 'emberwing',
           side: 'right',
           vfx: 'bit_restore',
+          sfx: 'bit_restore_charge',
           stageEra: '16bit',
           stageRealm: 'realm-16-16-throne',
           text: t('cutscene.era-transition-32bit.beat1'),
@@ -522,6 +526,7 @@ export function getStoryCutscenes() {
           spriteKey: 'lord_null',
           side: 'right',
           vfx: 'glitch',
+          sfx: 'null_glitch',
           stageEra: '32bit',
           stageRealm: 'realm-32-04-citadel',
           text: t('cutscene.era-transition-32bit.beat3'),
@@ -531,6 +536,7 @@ export function getStoryCutscenes() {
           spriteKey: 'pip',
           side: 'left',
           vfx: 'celebrate',
+          sfx: 'pip_celebrate',
           stageEra: '32bit',
           stageRealm: 'realm-32-01-highlands',
           text: t('cutscene.era-transition-32bit.beat4'),
@@ -552,6 +558,7 @@ export function getStoryCutscenes() {
           spriteKey: 'spark',
           side: 'right',
           vfx: 'bit_restore',
+          sfx: 'bit_restore_charge',
           stageEra: '32bit',
           stageRealm: 'realm-32-04-citadel',
           text: t('cutscene.era-transition-64bit.beat1'),
@@ -574,6 +581,7 @@ export function getStoryCutscenes() {
           spriteKey: 'lord_null',
           side: 'right',
           vfx: 'glitch',
+          sfx: 'null_glitch',
           stageEra: '64bit',
           stageRealm: 'realm-64-04-sanctum',
           text: t('cutscene.era-transition-64bit.beat3'),
@@ -583,6 +591,7 @@ export function getStoryCutscenes() {
           spriteKey: 'pip',
           side: 'left',
           vfx: 'celebrate',
+          sfx: 'pip_celebrate',
           stageEra: '64bit',
           stageRealm: 'realm-64-01-valley',
           text: t('cutscene.era-transition-64bit.beat4'),
@@ -674,6 +683,7 @@ export function playCutscene({
   eraKey = '8bit',
   realmId = 'realm-01-meadow',
   finalButtonLabel = t('cutscene.btn.continue'),
+  onEraUpgrade = null,
 }) {
   if (!Array.isArray(beats) || beats.length === 0) {
     return Promise.resolve(false);
@@ -760,6 +770,15 @@ export function playCutscene({
   let rightSlide = 0;
   let rafId = null;
   let finished = false;
+  let eraUpgraded = false;
+  let eraCueState = {
+    sweepStarted: false,
+    leftPopped: false,
+    musicUpgraded: false,
+    rightPopped: false,
+    completed: false,
+  };
+  const transitionTargetEra = beats.find((b) => b.eraTransition?.toEra)?.eraTransition?.toEra || null;
   const pointer = { x: 0, y: 0 };
 
   const onPointerMove = (e) => {
@@ -806,8 +825,23 @@ export function playCutscene({
   const loadBeat = (idx) => {
     beatIndex = idx;
     beatStartTime = performance.now();
+    eraCueState = {
+      sweepStarted: false,
+      leftPopped: false,
+      musicUpgraded: false,
+      rightPopped: false,
+      completed: false,
+    };
     const beat = beats[beatIndex];
     resolveRightSprite(beat);
+
+    // If the player clicked past the era-wipe beat early, still upgrade the music era
+    if (!eraUpgraded && transitionTargetEra && beat.stageEra === transitionTargetEra) {
+      eraUpgraded = true;
+      if (typeof onEraUpgrade === 'function') {
+        onEraUpgrade(transitionTargetEra);
+      }
+    }
 
     if (!usesHdScene) {
       const beatEra = beat.eraTransition?.toEra || beat.stageEra || eraKey;
@@ -839,6 +873,12 @@ export function playCutscene({
       audio.playSwitchChime();
     } else if (beat.sfx === 'glitch_downgrade') {
       audio.playGlitchDowngrade();
+    } else if (beat.sfx === 'bit_restore_charge') {
+      audio.playBitRestoreCharge();
+    } else if (beat.sfx === 'null_glitch') {
+      audio.playNullGlitch();
+    } else if (beat.sfx === 'pip_celebrate') {
+      audio.playPipCelebrate();
     }
   };
 
@@ -1002,6 +1042,33 @@ export function playCutscene({
       // Characters evolve live as the golden laser sweeps across their X position!
       charEraLeft = splitX >= 84 ? toEra : fromEra;
       charEraRight = splitX >= 232 ? toEra : fromEra;
+
+      // Synced animation SFX & live soundtrack era upgrade
+      if (sweep > 0.01 && !eraCueState.sweepStarted) {
+        eraCueState.sweepStarted = true;
+        audio.playEraLaserSweep(2.15);
+      }
+      if (splitX >= 84 && !eraCueState.leftPopped) {
+        eraCueState.leftPopped = true;
+        audio.playEraCharacterPop(1);
+      }
+      if (sweep >= 0.5 && !eraCueState.musicUpgraded) {
+        eraCueState.musicUpgraded = true;
+        if (!eraUpgraded) {
+          eraUpgraded = true;
+          if (typeof onEraUpgrade === 'function') {
+            onEraUpgrade(toEra);
+          }
+        }
+      }
+      if (splitX >= 232 && !eraCueState.rightPopped) {
+        eraCueState.rightPopped = true;
+        audio.playEraCharacterPop(2);
+      }
+      if (sweep >= 0.99 && !eraCueState.completed) {
+        eraCueState.completed = true;
+        audio.playEraUpgradeComplete(toEra);
+      }
 
       // Glowing golden evolution laser sweep bar
       if (sweep > 0.01 && sweep < 0.99) {
