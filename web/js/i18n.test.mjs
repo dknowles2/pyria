@@ -5,6 +5,7 @@ const {
   DEFAULT_LOCALE,
   SUPPORTED_LOCALES,
   applyDomTranslations,
+  flattenCatalog,
   getLocale,
   getMissingKeys,
   initI18n,
@@ -17,6 +18,7 @@ const {
   tPlural,
 } = await import('./i18n.js');
 const { messages: englishMessages } = await import('../i18n/en.js');
+const { sourceHash } = await import('./contentI18n.js');
 
 const SUPPORTED = ['en', 'es', 'pt-BR'];
 
@@ -166,4 +168,40 @@ test('applyDomTranslations rewrites text and attributes it is pointed at', () =>
 test('applyDomTranslations tolerates a missing root', () => {
   assert.equal(applyDomTranslations(null), 0);
   assert.equal(applyDomTranslations({}), 0);
+});
+
+test('flattenCatalog keeps live translations and drops the rest', () => {
+  const english = { a: 'Save', b: 'Close', c: 'Next', d: 'Back', e: 'Run' };
+  const flat = flattenCatalog(
+    {
+      a: { src: sourceHash('Save'), en: 'Save', text: 'Guardar' },
+      // Untranslated: falls back to English.
+      b: { src: sourceHash('Close'), en: 'Close', text: '' },
+      // Marked stale by the scaffold tool.
+      c: { src: sourceHash('Nxt'), en: 'Next', enBefore: 'Nxt', text: 'Sig', stale: true },
+      // Not marked, but translated from English that has since changed.
+      d: { src: sourceHash('Go back'), text: 'Volver' },
+      // A bare string has no source to check, so it is taken as is.
+      e: 'Ejecutar',
+    },
+    english
+  );
+  assert.deepEqual(flat, { a: 'Guardar', e: 'Ejecutar' });
+});
+
+test('an empty translation renders English, never a blank', () => {
+  setCatalog('es', { 'pip.success': '' });
+  setLocale('es');
+  assert.equal(t('pip.success'), englishMessages['pip.success']);
+  setLocale(DEFAULT_LOCALE);
+});
+
+test('an empty plural form falls back to English for that form', () => {
+  setCatalog('es', { 'runes.one': '', 'runes.other': '{count} runas' });
+  setCatalog('en', { ...englishMessages, 'runes.one': '{count} rune', 'runes.other': '{count} runes' });
+  setLocale('es');
+  assert.equal(tPlural('runes', 1), '1 rune');
+  assert.equal(tPlural('runes', 3), '3 runas');
+  setLocale(DEFAULT_LOCALE);
+  setCatalog('en', englishMessages);
 });

@@ -81,7 +81,7 @@ import {
   storeLocale,
   t,
   tPlural,
-} from './i18n.js?v=20261130c';
+} from './i18n.js?v=20261201a';
 
 function escapeHtml(str) {
   return String(str ?? '')

@@ -1,9 +1,11 @@
 # Translation Support (i18n) — Investigation & Design
 
-Status: **phases 0 and 1 landed.** No language ships yet: `SUPPORTED_LOCALES` is
-`['en']`, so every player still sees English and nothing in the game has changed
-for them. What exists is the machinery a language needs, plus the checks that
-keep a translation honest. Measurements taken at `78ce70b`.
+Status: **phases 0 and 1 landed; phase 2 tooling in progress.** No language
+ships yet: `SUPPORTED_LOCALES` is `['en']`, so every player still sees English.
+What exists is the machinery a language needs, the checks that keep a
+translation honest, and a tool that writes and maintains a locale's files.
+Section 1's measurements were taken at `78ce70b`; at `cd0221b` the content had
+grown to 9,324 translatable strings, about 110k words.
 
 Tracking issue: https://github.com/dknowles2/pyria/issues/194
 
@@ -16,25 +18,53 @@ Tracking issue: https://github.com/dknowles2/pyria/issues/194
 | English UI catalog (721 keys) | [web/i18n/en.js](../web/i18n/en.js) |
 | Content overlay loading and the per-locale overlay manifest | `fetchEra` / `fetchMap` / `localizeConfig` in [web/js/api.js](../web/js/api.js) |
 | Per-hero `locale` preference | [worker/types.ts](../worker/types.ts), [worker/validation.ts](../worker/validation.ts) |
-| Marks `data-i18n` in the HTML, converts template-literal text in `web/js`, and writes overlay manifests | [scripts/i18n-extract.mjs](../scripts/i18n-extract.mjs) |
+| Writes and maintains one locale's overlays, UI catalog and manifest | [scripts/i18n-scaffold.mjs](../scripts/i18n-scaffold.mjs) |
+| Marks `data-i18n` in the HTML and converts template-literal text in `web/js` | [scripts/i18n-extract.mjs](../scripts/i18n-extract.mjs) |
 | `npm run test:i18n` | [scripts/validate-i18n.mjs](../scripts/validate-i18n.mjs) |
 
 To add, say, Spanish:
 
-1. Add `'es'` to `SUPPORTED_LOCALES` in **both** `web/js/i18n.js` and
-   `worker/types.ts`, and a label to `LOCALE_LABELS`. `test:i18n` fails if the
-   two lists disagree, because a hero could otherwise be set to a language the
-   client cannot render.
-2. Write `web/i18n/es.json` — a flat `{ key: text }` object using the keys in
-   `web/i18n/en.js`. Partial is fine: `t()` falls back per key.
-3. Write `content/i18n/es/eras/era-01-8bit.json` and friends, in the overlay
-   format in section 2. Partial is fine here too.
-4. Run `node scripts/i18n-extract.mjs --manifests`. The runtime only fetches
-   overlays listed in `content/i18n/es/manifest.json`, so that it never takes a
-   404 for each of the 48 content files nobody has translated yet.
-5. Run `npm run test:i18n`. It reports coverage per surface and fails on stale
-   entries, orphan keys, frozen fields, altered code spans or placeholders, and
-   a manifest that has drifted from the files on disk.
+1. Run `node scripts/i18n-scaffold.mjs es`. It writes one overlay per content
+   file under `content/i18n/es/`, the UI catalog `web/i18n/es.json`, and
+   `content/i18n/es/manifest.json`. Every translatable string becomes an
+   entry with its English beside an empty translation:
+
+   ```json
+   "realms/realm-01-meadow/name": { "src": "…", "en": "Whispering Meadow", "text": "" }
+   ```
+
+2. Fill in `text`. Partial is fine: an empty `text` falls back to English, per
+   key. Entries marked `"commentsOnly": true` are starter code, where only the
+   `#` comment lines may change.
+3. Run the scaffold again whenever English changes or after translating. It
+   adds new strings, removes ones English dropped, keeps every translation,
+   and rewrites the manifest to list only the files that hold one. Running it
+   is always safe.
+4. Run `npm run test:i18n`. A locale with files on disk is checked whether or
+   not it has shipped, so a wrong code span or a translated frozen field fails
+   while the language is still being written. Stale entries are the
+   exception: they only fail once the language ships (see below).
+5. To ship it, add `'es'` to `SUPPORTED_LOCALES` in **both** `web/js/i18n.js`
+   and `worker/types.ts`, and a label to `LOCALE_LABELS`. `test:i18n` fails if
+   the two lists disagree, because a hero could otherwise be set to a language
+   the client cannot render. Update `README.md` and `site/` in the same change.
+
+**When English changes under a translation**, the scaffold keeps the
+translation and marks the entry instead of discarding it:
+
+```json
+{ "src": "<old hash>", "en": "Whispering Meadows", "enBefore": "Whispering Meadow",
+  "text": "Pradera Susurrante", "stale": true }
+```
+
+The runtime shows English for it until it is fixed. To fix one, update `text`,
+delete the `"stale": true` line, and run `node scripts/i18n-scaffold.mjs es
+--restamp`, which points `src` at the current English for every entry whose flag
+was removed. `--check` changes nothing and exits 1 if any file is out of date.
+
+`en`, `enBefore`, `stale` and `commentsOnly` are for people. `npm run
+build:assets` strips them, along with empty and stale entries, so a scaffolded
+locale that is 2.5 MB on disk ships as only its live translations.
 
 Nothing needs a code change to add a language, and no locale can regress
 English: every lookup falls back, and a missing or broken catalog boots in
@@ -282,7 +312,7 @@ Digest and welcome emails read the hero's locale and need a server-side catalog
 (a plain TS object keyed the same way) in `worker/digest.ts` and
 `worker/welcomeEmail.ts`.
 
-## 5. The `testCode` refactor (phase 2, not phase 1)
+## 5. The `testCode` refactor (phase 3)
 
 Split the message from the comparison:
 
@@ -311,15 +341,26 @@ yields code byte-identical to English.
 
 ## 6. CI: a new `npm run test:i18n`
 
-Per locale, fail on:
+For every locale with files on disk, whether or not it has shipped, fail on:
 
-- **Stale entries** — `src` hash no longer matches the English string.
+- **Stale entries**, for a shipped locale only — `src` hash no longer matches
+  the English string, or the scaffold marked it `stale`. For a locale still
+  being translated these are reported, not failed, so editing English does not
+  turn CI red on unrelated work; the runtime shows English for them either way.
+  This covers the UI catalog too, whose entries carry `src` hashes like the
+  content overlays.
 - **Frozen-field violations** — any overlay key pointing at `testCode`,
   `expectOutput`, `referenceSolution`, `requiredConstructs`, `concepts`, `fn`,
   `insert`, `codeSnippet`, `example`.
 - **Markup parity** — the multiset of `` `backtick` `` spans, `**bold**` markers,
   `{placeholder}` names, and `\n` counts must match the English string exactly.
 - **Orphan keys** — keys pointing at content that no longer exists.
+- **Manifest drift** — the manifest must list exactly the overlays holding a
+  live translation.
+- **Two copies of the runtime** — every module must import `i18n.js` and
+  `contentI18n.js` under the same `?v=` URL. A second URL loads a second copy
+  with its own active locale, so switching language would reach only some
+  modules.
 - **Coverage** — report percent per surface; gate the language picker on a
   threshold (suggest ≥95% of era prose) rather than requiring 100%.
 
@@ -362,9 +403,9 @@ none of that — only room for longer strings, since German and French run
 | Phase | Work | Estimate |
 | --- | --- | --- |
 | 0 | ~~i18n runtime, locale resolution, overlay loader, `locale` preference, `test:i18n`~~ | **done** |
-| 1 | ~~`web/index.html` into the catalog, `translateErrorForPip` templated, `starterCode` comment rule~~ (modals.js / main.js deferred) | **mostly done** |
-| 2 | Translate 101k words: machine pass is cheap; native review of 630 trials holding the ~10-year-old register is the real cost | 40–80 h per language |
-| 3 | `testMessages` refactor across ~490 trials | 3–5 days |
+| 1 | ~~all player-facing text in `web/index.html` and `web/js` into the catalog, `translateErrorForPip` templated, `starterCode` comment rule~~ | **done** |
+| 2 | First language end to end: scaffold tool and language picker (in progress), a Spanish style guide and glossary, then translating ~110k words. The machine pass is cheap; native review of 629 trials holding the ~10-year-old register is the real cost | 45–90 h of review per language |
+| 3 | `testMessages` refactor across ~460 trials | 3–5 days |
 
 Phases 0 and 1 are the ones worth doing first — they are the part that does not
 have to be redone per language.

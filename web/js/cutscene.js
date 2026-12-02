@@ -3,7 +3,7 @@
 // and 64-Bit Nintendo 64 Textured 3D) with real-time era-evolution laser wipes.
 
 import { audio } from './audio.js?v=20261201c';
-import { t } from './i18n.js?v=20261130c';
+import { t } from './i18n.js?v=20261201a';
 import { OpeningCutsceneRenderer } from './cutscene3d.js?v=20261201a';
 import {
   ATLAS_GRID,

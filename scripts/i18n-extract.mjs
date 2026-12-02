@@ -12,8 +12,9 @@
  * matches its catalog entry, which is what keeps the two in step.
  *
  * Also regenerates content/i18n/<locale>/manifest.json, which lists the overlay
- * files a locale actually has. The runtime reads it so it never speculatively
- * requests an overlay for a file nobody has translated.
+ * files holding at least one live translation. The runtime reads it so it never
+ * requests an overlay that would change nothing. To create or update a
+ * locale's files, use scripts/i18n-scaffold.mjs instead.
  *
  * Usage:
  *   node scripts/i18n-extract.mjs              # report what it would mark
@@ -39,38 +40,10 @@ const TARGET = 'web/index.html';
 const WRITE = process.argv.includes('--write');
 const MANIFESTS = process.argv.includes('--manifests');
 
-/**
- * Rewrites content/i18n/<locale>/manifest.json from the overlay files actually
- * present, so the runtime knows what to fetch without guessing.
- */
-function writeManifests() {
-  const i18nRoot = path.join(ROOT, 'content/i18n');
-  if (!fs.existsSync(i18nRoot)) {
-    console.log('No content/i18n directory yet; nothing to do.');
-    return;
-  }
-  for (const locale of fs.readdirSync(i18nRoot)) {
-    const localeDir = path.join(i18nRoot, locale);
-    if (!fs.statSync(localeDir).isDirectory()) continue;
-    const files = [];
-    const walk = (dir, prefix) => {
-      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-        const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
-        if (entry.isDirectory()) walk(path.join(dir, entry.name), rel);
-        else if (entry.name.endsWith('.json') && rel !== 'manifest.json') files.push(rel);
-      }
-    };
-    walk(localeDir, '');
-    files.sort();
-    fs.writeFileSync(
-      path.join(localeDir, 'manifest.json'),
-      `${JSON.stringify({ locale, files }, null, 2)}\n`
-    );
-    console.log(`content/i18n/${locale}/manifest.json: ${files.length} overlay file(s)`);
-  }
-}
-
 if (MANIFESTS) {
+  // One definition of what a manifest lists, shared with i18n-scaffold.mjs:
+  // only overlays holding at least one live translation.
+  const { writeManifests } = await import('./i18n-scaffold.mjs');
   writeManifests();
   process.exit(0);
 }

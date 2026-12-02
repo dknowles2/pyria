@@ -13,6 +13,7 @@
 // See docs/translation-support.md section 4.
 
 import { messages as englishMessages } from '../i18n/en.js?v=20261130c';
+import { sourceHash } from './contentI18n.js?v=20261130a';
 
 export const DEFAULT_LOCALE = 'en';
 
@@ -121,7 +122,8 @@ export function resetI18nForTests() {
 export function t(key, vars = null) {
   const active = catalogs.get(activeLocale);
   let template = active ? active[key] : undefined;
-  if (typeof template !== 'string') {
+  // An empty string is an untranslated entry, not a deliberate blank.
+  if (typeof template !== 'string' || template === '') {
     const english = catalogs.get(DEFAULT_LOCALE);
     template = english ? english[key] : undefined;
   }
@@ -148,7 +150,10 @@ export function tPlural(key, count, vars = null) {
   const active = catalogs.get(activeLocale) || {};
   const english = catalogs.get(DEFAULT_LOCALE) || {};
   for (const candidate of [`${key}.${category}`, `${key}.other`, key]) {
-    if (typeof active[candidate] === 'string' || typeof english[candidate] === 'string') {
+    if (
+      (typeof active[candidate] === 'string' && active[candidate] !== '') ||
+      typeof english[candidate] === 'string'
+    ) {
       return t(candidate, merged);
     }
   }
@@ -177,7 +182,33 @@ export async function initI18n(locale, loadCatalog = fetchCatalog) {
 async function fetchCatalog(locale) {
   const res = await fetch(`/i18n/${encodeURIComponent(locale)}.json`);
   if (!res.ok) throw new Error(`Missing UI catalog for ${locale}`);
-  return res.json();
+  return flattenCatalog(await res.json());
+}
+
+/**
+ * Turns a locale catalog file into the flat `{ key: text }` that t() reads.
+ *
+ * Entries are `{ src, text }` (plus reference fields for translators, which
+ * the asset build strips). One is dropped, so its key falls back to English,
+ * when it is empty, still marked stale, or its `src` hash no longer matches
+ * the English message: that last case is an outdated translation of text
+ * that has since changed. A bare string is accepted as-is, with no drift
+ * check.
+ */
+export function flattenCatalog(raw, english = englishMessages) {
+  const out = {};
+  for (const [key, entry] of Object.entries(raw || {})) {
+    if (typeof entry === 'string') {
+      if (entry) out[key] = entry;
+      continue;
+    }
+    if (!entry || typeof entry.text !== 'string' || entry.text === '' || entry.stale) continue;
+    if (entry.src && typeof english[key] === 'string' && entry.src !== sourceHash(english[key])) {
+      continue;
+    }
+    out[key] = entry.text;
+  }
+  return out;
 }
 
 /**
