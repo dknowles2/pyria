@@ -251,7 +251,7 @@
         },
         {
           "id": "trial-64-01-06",
-          "trialType": "code",
+          "trialType": "boss_battle",
           "title": "Launch Polywing Over the Valley (Boss)",
           "storyPrompt": "Polywing needs enough lift to clear the valley walls and break Lord Null's lock. Build a flying blueprint that tracks height and climbs higher with every wing flap.",
           "objective": "Using +=, create the class `Flyer` whose `__init__` starts `self.alt` at `0`, with a `flap` action taking `self` and `lift` that adds `lift` onto `self.alt`. Build `f` from `Flyer`, flap with `10` and `15`, and when `f.alt` is `25` or more, print `\"POLYWING FREE!\"`.",
@@ -261,26 +261,210 @@
           ],
           "shardReward": 200,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "class Flyer:\n    def __init__(self):\n        self.alt = ???\n    def flap(self, lift):\n        self.alt += ???\n\nf = Flyer()\nf.flap(10)\nf.flap(15)\nif f.alt >= 25:\n    print(\"POLYWING FREE!\")\n",
-            "standard": "",
-            "challenge": ""
-          },
-          "referenceSolution": "class Flyer:\n    def __init__(self):\n        self.alt = 0\n    def flap(self, lift):\n        self.alt += lift\n\nf = Flyer()\nf.flap(10)\nf.flap(15)\nif f.alt >= 25:\n    print(\"POLYWING FREE!\")\n",
-          "testCode": "assert f.alt == 25, f\"Expected f.alt == 25, got {f.alt!r}\"\n_f2 = Flyer()\n_f2.flap(7)\nassert _f2.alt == 7, f\"Expected Flyer().flap(7) to set alt == 7, got {_f2.alt!r}\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'POLYWING FREE!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip flaps beside the cliff: 'Start the flyer on the ground in the setup line, let each wing flap add onto its height, and check whether it cleared the wall.'",
             "tier2_pattern": "class Flyer:\n    def __init__(self):\n        self.alt = <start>\n    def flap(self, lift):\n        self.alt += <amount>\n\nf = Flyer()\nf.flap(<first>)\nf.flap(<second>)\nif f.alt >= <goal>:\n    print(<message>)",
             "tier3_walkthrough": "Write:\nclass Flyer:\n    def __init__(self):\n        self.alt = 0\n    def flap(self, lift):\n        self.alt += lift\n\nf = Flyer()\nf.flap(10)\nf.flap(15)\nif f.alt >= 25:\n    print(\"POLYWING FREE!\")"
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "if",
-            "aug_assign"
-          ]
+          "bossBattle": {
+            "boss": {
+              "name": "Sky Glider Bot",
+              "title": "Polygon Valley Sentinel",
+              "spriteKey": "boss_sky_glider",
+              "element": "Sky",
+              "maxHp": 2,
+              "introDialogue": "My wings own Polygon Valley! Show me your class blueprints if you want to reach Polywing!",
+              "defeatDialogue": "My thrusters are stalling... Polywing is yours! The 64-bit sky belongs to Pyria!"
+            },
+            "skillRecap": {
+              "title": "64-Bit Valley Skills",
+              "items": [
+                {
+                  "concept": "Blueprints with class",
+                  "example": "class Gem:\n    def __init__(self, power):\n        self.power = power",
+                  "tip": "A class is a blueprint for building objects with their own saved values."
+                },
+                {
+                  "concept": "Actions that update self",
+                  "example": "def flap(self, lift):\n    self.alt += lift",
+                  "tip": "An action inside a class uses self to change that object's saved value."
+                },
+                {
+                  "concept": "Checking with if",
+                  "example": "if f.alt >= 25:\n    print('READY!')",
+                  "tip": "Check an object's saved value after calling its actions."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step one tile up"
+              },
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step one tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Activate the switch under you"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the rune power number"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell(",
+                "desc": "Fire a spell at the boss"
+              },
+              {
+                "fn": "print(text)",
+                "insert": "print(",
+                "desc": "Shout the rescue message"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Phase 1: Build the Rune Gem",
+                "mode": "maze_spell",
+                "taunt": "Reach the sky switch, scan the rune power, and build a Gem blueprint to break my shield!",
+                "pipTip": "Move onto the switch tile and flip it, then create a simple blueprint that stores the scanned rune number and fire that saved value.",
+                "objective": "Step **up**, **right**, **right** to the glowing switch and call `interact()`. Define `class Gem:` with `__init__(self, power)` saving `self.power = power`. Build `g = Gem(scan_rune())` and call `cast_spell(g.power)`.",
+                "hitReaction": "A direct hit! My wing shield is cracking!",
+                "failTaunt": "Walk up, right, right, use interact(), then build Gem(scan_rune()) and cast g.power!",
+                "arena": {
+                  "width": 6,
+                  "height": 4,
+                  "theme": "valley",
+                  "tiles": [
+                    "######",
+                    "#..S.#",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 2
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1
+                    }
+                  ],
+                  "rune": 18
+                },
+                "starterCode": {
+                  "explorer": "# 1. Walk to the switch: up, right, right, then interact()\nmove_up()\nmove_right()\nmove_right()\ninteract()\n\n# 2. Define class Gem saving self.power\nclass Gem:\n    def __init__(self, power):\n        self.power = ____\n\ng = Gem(scan_rune())\ncast_spell(g.power)\n",
+                  "standard": "# Walk to the switch (up, right, right), call interact()\n# Define class Gem saving self.power, build g = Gem(scan_rune()), and cast g.power\n",
+                  "challenge": "# Reach the switch, build a Gem from scan_rune(), and cast its power\n"
+                },
+                "referenceSolution": "move_up()\nmove_right()\nmove_right()\ninteract()\n\nclass Gem:\n    def __init__(self, power):\n        self.power = power\n\ng = Gem(scan_rune())\ncast_spell(g.power)\n",
+                "testCode": "assert len(ARENA['switches']) >= 1, 'Reach the switch and call interact() first!'\nassert isinstance(g, Gem), 'Build g using Gem(scan_rune()).'\nassert ARENA['spells'][-1] == scan_rune(), f\"Cast g.power ({scan_rune()}), got {ARENA['spells'][-1]!r}.\"",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "def"
+                ],
+                "hints": {
+                  "tier1_nudge": "Move onto the switch tile and flip it, then create a simple blueprint that stores the scanned rune number and fire that saved value.",
+                  "tier2_pattern": "```python\nmove_up()\nmove_right()\nmove_right()\ninteract()\nclass <Name>:\n    def __init__(self, <val>):\n        self.<field> = <val>\n<obj> = <Name>(scan_rune())\ncast_spell(<obj>.<field>)\n```",
+                  "tier3_walkthrough": "```python\nmove_up()\nmove_right()\nmove_right()\ninteract()\n\nclass Gem:\n    def __init__(self, power):\n        self.power = power\n\ng = Gem(scan_rune())\ncast_spell(g.power)\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Rune 27",
+                    "overrides": {
+                      "rune": 27
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "title": "Phase 2: Launch Polywing",
+                "mode": "arena",
+                "taunt": "One last test! Build a Flyer blueprint strong enough to lift Polywing above 25!",
+                "pipTip": "Give your Flyer blueprint a starting altitude of zero and an action that adds each flap's lift. Call it twice, check the total, and fire the altitude.",
+                "objective": "Define `class Flyer:` starting `self.alt = 0` in `__init__(self)`, with `flap(self, lift)` adding `lift` to `self.alt`. Build `f = Flyer()`, call `f.flap(10)` and `f.flap(15)`. If `f.alt >= 25`, print `POLYWING FREE!` and call `cast_spell(f.alt)`.",
+                "hitReaction": "Polywing is soaring past me! My circuits are fried!",
+                "failTaunt": "Start self.alt at 0, add lift in flap(self, lift), flap 10 and 15, then print and cast f.alt!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "valley",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "first_lift": 10,
+                    "second_lift": 15
+                  }
+                },
+                "starterCode": {
+                  "explorer": "class Flyer:\n    def __init__(self):\n        self.alt = 0\n    def flap(self, lift):\n        self.alt += ____\n\nf = Flyer()\nf.flap(first_lift)\nf.flap(second_lift)\nif f.alt >= 25:\n    print(\"POLYWING FREE!\")\n    cast_spell(f.alt)\n",
+                  "standard": "# Define class Flyer with self.alt = 0 and flap(self, lift)\n# Use first_lift and second_lift, then print POLYWING FREE! and cast f.alt\n",
+                  "challenge": "# Build Flyer, flap with first_lift and second_lift, print POLYWING FREE!, and cast f.alt\n"
+                },
+                "referenceSolution": "class Flyer:\n    def __init__(self):\n        self.alt = 0\n    def flap(self, lift):\n        self.alt += lift\n\nf = Flyer()\nf.flap(first_lift)\nf.flap(second_lift)\nif f.alt >= 25:\n    print(\"POLYWING FREE!\")\n    cast_spell(f.alt)\n",
+                "testCode": "expected = first_lift + second_lift\nassert f.alt == expected, f'Expected f.alt == {expected}, got {f.alt!r}'\n_f2 = Flyer()\n_f2.flap(7)\nassert _f2.alt == 7, 'A fresh Flyer should start at 0 and add lift.'\nassert 'POLYWING FREE!' in OUTPUT, 'Print POLYWING FREE! when f.alt >= 25.'\nassert ARENA['spells'][-1] == expected, f'Cast f.alt ({expected}), got {ARENA[\"spells\"][-1]!r}.'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "def",
+                  "if",
+                  "aug_assign"
+                ],
+                "hints": {
+                  "tier1_nudge": "Give your Flyer blueprint a starting altitude of zero and an action that adds each flap's lift. Call it twice, check the total, and fire the altitude.",
+                  "tier2_pattern": "```python\nclass Flyer:\n    def __init__(self):\n        self.alt = 0\n    def flap(self, lift):\n        self.alt += <value>\n<obj> = Flyer()\n<obj>.flap(first_lift)\n<obj>.flap(second_lift)\nif <obj>.alt >= 25:\n    print(\"POLYWING FREE!\")\n    cast_spell(<obj>.alt)\n```",
+                  "tier3_walkthrough": "```python\nclass Flyer:\n    def __init__(self):\n        self.alt = 0\n    def flap(self, lift):\n        self.alt += lift\n\nf = Flyer()\nf.flap(first_lift)\nf.flap(second_lift)\nif f.alt >= 25:\n    print(\"POLYWING FREE!\")\n    cast_spell(f.alt)\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Lift 12 + 18",
+                    "envVars": {
+                      "first_lift": 12,
+                      "second_lift": 18
+                    }
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "trial-64-01-bonus",
@@ -840,7 +1024,7 @@
         },
         {
           "id": "trial-64-07-04",
-          "trialType": "code",
+          "trialType": "boss_battle",
           "title": "Fire Facet's Glass Kiln (Boss)",
           "storyPrompt": "Facet's kiln has to reach full heat before Lord Null's lock will break. Build a kiln that remembers how hot it is and climbs higher every time you stoke it.",
           "objective": "Create the class `Kiln` starting `self.heat` at `0`, with `stoke` taking `self` and `amount` adding `amount` to `self.heat`. Build `k`, stoke it by `30` and then `20`, and if `k.heat` is `50` or more, print `\"KILN READY!\"`.",
@@ -851,27 +1035,188 @@
           ],
           "shardReward": 205,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "class Kiln:\n    def __init__(self):\n        self.heat = ???\n    def stoke(self, amount):\n        self.heat += ???\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nif k.heat >= 50:\n    print(\"KILN READY!\")\n",
-            "standard": "",
-            "challenge": ""
-          },
-          "referenceSolution": "class Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += amount\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nif k.heat >= 50:\n    print(\"KILN READY!\")\n",
-          "testCode": "assert k.heat == 50, f'Expected k.heat to be 50, got {k.heat!r}'\n_k2 = Kiln()\n_k2.stoke(7)\nassert _k2.heat == 7, 'A fresh kiln starts cold and climbs by whatever it is stoked with.'\nassert OUTPUT.strip() == 'KILN READY!', f\"Expected 'KILN READY!', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip watches the dial climb: 'Each stoke adds onto the heat the kiln already holds. Once it reaches full, say so.'",
             "tier2_pattern": "class Kiln:\n    def __init__(self):\n        self.heat = <start>\n    def stoke(self, <amount>):\n        self.heat += <amount>\n\nif k.heat >= <full>:\n    print(\"<message>\")",
             "tier3_walkthrough": "Write:\nclass Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += amount\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nif k.heat >= 50:\n    print(\"KILN READY!\")"
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "if",
-            "call:print",
-            "assign",
-            "math_op"
-          ]
+          "bossBattle": {
+            "boss": {
+              "name": "Kiln Furnace Mech",
+              "title": "Mesh Workshop Warden",
+              "spriteKey": "boss_kiln_mech",
+              "element": "Glass",
+              "maxHp": 2,
+              "introDialogue": "My glass dome never cracks! Prove your blueprints can cap dials and fire a kiln!",
+              "defeatDialogue": "My glass core is overheating! Facet is free to shape the Mesh Workshop again!"
+            },
+            "skillRecap": {
+              "title": "Mesh Workshop Skills",
+              "items": [
+                {
+                  "concept": "Capping a saved value",
+                  "example": "if self.val > 10:\n    self.val = 10",
+                  "tip": "Use if inside an action to keep a saved number from going past a limit."
+                },
+                {
+                  "concept": "Building heat step by step",
+                  "example": "def stoke(self, amount):\n    self.heat += amount",
+                  "tip": "Call the same action more than once to raise an object's saved value."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step one tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Flip the dial switch"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the turn amount"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell(",
+                "desc": "Fire the dial setting at the boss"
+              },
+              {
+                "fn": "print(text)",
+                "insert": "print(",
+                "desc": "Announce KILN READY!"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Phase 1: Cap the Kiln Dial",
+                "mode": "maze_spell",
+                "taunt": "Reach the dial switch, scan the turn amount, and cap your Dial at 10!",
+                "pipTip": "Move onto the switch and activate it, then make a Dial blueprint whose turn action adds the number and stops at 10 if it gets too high.",
+                "objective": "Step **right** twice and call `interact()`. Define `class Dial:` starting `self.val = 0`, with `turn(self, n)` adding `n` to `self.val` and capping `self.val` at `10` if it goes over `10`. Build `d = Dial()`, call `d.turn(scan_rune())`, and call `cast_spell(d.val)`.",
+                "hitReaction": "A fracture in my glass dome!",
+                "failTaunt": "Step right twice, call interact(), cap self.val at 10 inside turn(self, n), and cast d.val!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "mesh",
+                  "tiles": [
+                    "######",
+                    "#..S.#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1
+                    }
+                  ],
+                  "rune": 14
+                },
+                "starterCode": {
+                  "explorer": "move_right()\nmove_right()\ninteract()\n\nclass Dial:\n    def __init__(self):\n        self.val = 0\n    def turn(self, n):\n        self.val += n\n        if self.val > 10:\n            self.val = ____\n\nd = Dial()\nd.turn(scan_rune())\ncast_spell(d.val)\n",
+                  "standard": "# Step right twice, call interact()\n# Define class Dial (starts at 0, turn(self, n) caps at 10), turn by scan_rune(), cast d.val\n",
+                  "challenge": "# Reach the switch, build a capped Dial, turn by scan_rune(), and cast d.val\n"
+                },
+                "referenceSolution": "move_right()\nmove_right()\ninteract()\n\nclass Dial:\n    def __init__(self):\n        self.val = 0\n    def turn(self, n):\n        self.val += n\n        if self.val > 10:\n            self.val = 10\n\nd = Dial()\nd.turn(scan_rune())\ncast_spell(d.val)\n",
+                "testCode": "assert len(ARENA['switches']) >= 1, 'Step onto the switch and call interact()!'\nexpected = min(10, scan_rune())\nassert d.val == expected, f'Expected d.val == {expected}, got {d.val!r}'\nassert ARENA['spells'][-1] == expected, f'Cast d.val ({expected}), got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "if",
+                  "math_op"
+                ],
+                "hints": {
+                  "tier1_nudge": "Move onto the switch and activate it, then make a Dial blueprint whose turn action adds the number and stops at 10 if it gets too high.",
+                  "tier2_pattern": "```python\nmove_right()\nmove_right()\ninteract()\nclass Dial:\n    def __init__(self):\n        self.val = 0\n    def turn(self, n):\n        self.val += n\n        if self.val > <cap>:\n            self.val = <cap>\n<obj> = Dial()\n<obj>.turn(scan_rune())\ncast_spell(<obj>.val)\n```",
+                  "tier3_walkthrough": "```python\nmove_right()\nmove_right()\ninteract()\n\nclass Dial:\n    def __init__(self):\n        self.val = 0\n    def turn(self, n):\n        self.val += n\n        if self.val > 10:\n            self.val = 10\n\nd = Dial()\nd.turn(scan_rune())\ncast_spell(d.val)\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Under cap (7)",
+                    "overrides": {
+                      "rune": 7
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "title": "Phase 2: Fire Facet's Glass Kiln",
+                "mode": "arena",
+                "taunt": "Now try heating the main kiln to 50 or more!",
+                "pipTip": "Create a Kiln blueprint that begins at zero heat and adds fuel in stoke. Warm it up twice, check if it reached 50, then print the message and cast the heat.",
+                "objective": "Define `class Kiln:` starting `self.heat = 0`, with `stoke(self, amount)` adding `amount` to `self.heat`. Build `k = Kiln()`, call `k.stoke(30)` and `k.stoke(20)`. If `k.heat >= 50`, print `KILN READY!` and call `cast_spell(k.heat)`.",
+                "hitReaction": "Too hot! My glass armor is shattering!",
+                "failTaunt": "Stoke the kiln with 30 and 20, check if k.heat >= 50, print KILN READY!, and cast k.heat!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "mesh",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "class Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += ____\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nif k.heat >= 50:\n    print(\"KILN READY!\")\n    cast_spell(k.heat)\n",
+                  "standard": "# Define class Kiln with self.heat = 0 and stoke(self, amount)\n# Stoke 30 and 20, then if k.heat >= 50 print KILN READY! and cast k.heat\n",
+                  "challenge": "# Build Kiln, stoke 30 and 20, print KILN READY!, and cast k.heat\n"
+                },
+                "referenceSolution": "class Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += amount\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nif k.heat >= 50:\n    print(\"KILN READY!\")\n    cast_spell(k.heat)\n",
+                "testCode": "assert k.heat == 50, f'Expected k.heat == 50, got {k.heat!r}'\n_k2 = Kiln()\n_k2.stoke(7)\nassert _k2.heat == 7, 'A fresh Kiln should start at 0 and add amount.'\nassert OUTPUT.strip() == 'KILN READY!', f'Print KILN READY!, got {OUTPUT.strip()!r}'\nassert ARENA['spells'][-1] == 50, f'Cast k.heat (50), got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "if",
+                  "call:print",
+                  "assign",
+                  "math_op"
+                ],
+                "hints": {
+                  "tier1_nudge": "Create a Kiln blueprint that begins at zero heat and adds fuel in stoke. Warm it up twice, check if it reached 50, then print the message and cast the heat.",
+                  "tier2_pattern": "```python\nclass Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += <amount>\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nif k.heat >= 50:\n    print(\"KILN READY!\")\n    cast_spell(k.heat)\n```",
+                  "tier3_walkthrough": "```python\nclass Kiln:\n    def __init__(self):\n        self.heat = 0\n    def stoke(self, amount):\n        self.heat += amount\n\nk = Kiln()\nk.stoke(30)\nk.stoke(20)\nif k.heat >= 50:\n    print(\"KILN READY!\")\n    cast_spell(k.heat)\n```"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-64-07-bonus",
@@ -1446,7 +1791,7 @@
         },
         {
           "id": "trial-64-08-06",
-          "trialType": "code",
+          "trialType": "boss_battle",
           "title": "Light Cluster's Beacon Terrace (Boss)",
           "storyPrompt": "Lord Null dimmed the whole terrace. Sweep the row once, adding up every beacon's power and counting the strong ones, and Cluster's lock will break.",
           "objective": "Loop over `row` once. Add every beacon's `power` into `total`, and count the beacons with `power` of `6` or more in `strong`. Print `total`, then print `strong`.",
@@ -1458,27 +1803,12 @@
           ],
           "shardReward": 210,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nlast_power = 9\nrow = [Beacon(6), Beacon(3), Beacon(last_power)]\ntotal = 0\nstrong = 0\nfor b in row:\n    total += b.???\n    if b.power >= ???:\n        strong += 1\nprint(total)\nprint(strong)\n",
-            "standard": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nlast_power = 9\nrow = [Beacon(6), Beacon(3), Beacon(last_power)]\n",
-            "challenge": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nlast_power = 9\nrow = [Beacon(6), Beacon(3), Beacon(last_power)]\n"
-          },
-          "referenceSolution": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nlast_power = 9\nrow = [Beacon(6), Beacon(3), Beacon(last_power)]\ntotal = 0\nstrong = 0\nfor b in row:\n    total += b.power\n    if b.power >= 6:\n        strong += 1\nprint(total)\nprint(strong)\n",
-          "testCode": "assert total == 18, f'Expected total to be 18, got {total!r}'\nassert strong == 2, f'Expected strong to be 2, got {strong!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['18', '2'], f'Got {lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip walks the terrace once: 'One sweep can do two jobs. Add to the total every turn, and add to the count only when the beacon is strong enough.'",
             "tier2_pattern": "for <beacon> in row:\n    total += <beacon>.<saved_name>\n    if <beacon>.<saved_name> >= <limit>:\n        strong += 1",
             "tier3_walkthrough": "Write:\ntotal = 0\nstrong = 0\nfor b in row:\n    total += b.power\n    if b.power >= 6:\n        strong += 1\nprint(total)\nprint(strong)"
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "for",
-            "if",
-            "call:print",
-            "assign",
-            "math_op"
-          ],
           "variants": [
             {
               "overrides": {
@@ -1490,7 +1820,216 @@
                 "strong": 1
               }
             }
-          ]
+          ],
+          "bossBattle": {
+            "boss": {
+              "name": "Signal Jammer Tower",
+              "title": "Beacon Terrace Blocker",
+              "spriteKey": "boss_signal_jammer",
+              "element": "Signal",
+              "maxHp": 2,
+              "introDialogue": "Static fills Beacon Terrace! No list of beacons can punch through my dishes!",
+              "defeatDialogue": "Signal overload! Every beacon on the terrace is shining for Cluster!"
+            },
+            "skillRecap": {
+              "title": "Beacon Terrace Skills",
+              "items": [
+                {
+                  "concept": "Lists of objects",
+                  "example": "row = [Beacon(6), Beacon(3)]",
+                  "tip": "You can store many objects built from the same class inside one list."
+                },
+                {
+                  "concept": "Looping over objects",
+                  "example": "for b in row:\n    total += b.power",
+                  "tip": "Read each object's saved value inside a for loop."
+                },
+                {
+                  "concept": "Counting strong beacons",
+                  "example": "if b.power >= 6:\n    strong += 1",
+                  "tip": "Use an if check inside the loop to count only the objects that qualify."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "at_goal()",
+                "insert": "at_goal()",
+                "desc": "True when standing on the relay pad"
+              },
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step one tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Activate the relay switch"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the list of beacon powers"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell(",
+                "desc": "Fire the combined beacon total"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print(",
+                "desc": "Report total and strong count"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Phase 1: Power the Relay Row",
+                "mode": "maze_spell",
+                "taunt": "Walk to the relay pad, build a list of Beacons from scan_rune(), and fire their total power!",
+                "pipTip": "Keep moving right until you reach the pad, flip the switch, turn every scanned number into a Beacon object, and sum their powers.",
+                "objective": "Walk right with `while not at_goal(): move_right()`, then call `interact()`. Define `class Beacon:` saving `self.power`. Build `beacons = [Beacon(p) for p in scan_rune()]`, add up every `b.power` into `total`, and call `cast_spell(total)`.",
+                "hitReaction": "My jamming dish just shorted out!",
+                "failTaunt": "Loop while not at_goal(): move_right(), call interact(), build Beacons from scan_rune(), sum b.power, and cast total!",
+                "arena": {
+                  "width": 7,
+                  "height": 3,
+                  "theme": "beacon_terrace",
+                  "tiles": [
+                    "#######",
+                    "#...G.#",
+                    "#######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 5,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 6,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "switches": [
+                    {
+                      "x": 4,
+                      "y": 1
+                    }
+                  ],
+                  "rune": [
+                    4,
+                    6,
+                    5
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "while not at_goal():\n    move_right()\ninteract()\n\nclass Beacon:\n    def __init__(self, power):\n        self.power = power\n\nbeacons = [Beacon(p) for p in scan_rune()]\ntotal = 0\nfor b in beacons:\n    total += ____\ncast_spell(total)\n",
+                  "standard": "# Walk to the goal with while not at_goal(), call interact()\n# Build Beacons from scan_rune(), sum each b.power into total, and cast total\n",
+                  "challenge": "# Reach the relay pad, build a list of Beacons from scan_rune(), and cast their total power\n"
+                },
+                "referenceSolution": "while not at_goal():\n    move_right()\ninteract()\n\nclass Beacon:\n    def __init__(self, power):\n        self.power = power\n\nbeacons = [Beacon(p) for p in scan_rune()]\ntotal = 0\nfor b in beacons:\n    total += b.power\ncast_spell(total)\n",
+                "testCode": "assert len(ARENA['switches']) >= 1, 'Walk to the relay pad and call interact()!'\nexpected = sum(scan_rune())\nassert total == expected, f'Expected total == {expected}, got {total!r}'\nassert ARENA['spells'][-1] == expected, f'Cast total ({expected}), got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "while",
+                  "class",
+                  "for",
+                  "math_op"
+                ],
+                "hints": {
+                  "tier1_nudge": "Keep moving right until you reach the pad, flip the switch, turn every scanned number into a Beacon object, and sum their powers.",
+                  "tier2_pattern": "```python\nwhile not at_goal():\n    move_right()\ninteract()\nclass Beacon:\n    def __init__(self, power):\n        self.power = power\nbeacons = [Beacon(p) for p in scan_rune()]\ntotal = 0\nfor b in beacons:\n    total += b.<field>\ncast_spell(total)\n```",
+                  "tier3_walkthrough": "```python\nwhile not at_goal():\n    move_right()\ninteract()\n\nclass Beacon:\n    def __init__(self, power):\n        self.power = power\n\nbeacons = [Beacon(p) for p in scan_rune()]\ntotal = 0\nfor b in beacons:\n    total += b.power\ncast_spell(total)\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Powers [7, 2, 8]",
+                    "overrides": {
+                      "rune": [
+                        7,
+                        2,
+                        8
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "title": "Phase 2: Light Cluster's Beacon Terrace",
+                "mode": "arena",
+                "taunt": "Count the strong beacons and sum the whole row if you can!",
+                "pipTip": "Build the three-beacon list using last_power, then use one loop to keep a running total and count how many beacons have power 6 or more.",
+                "objective": "Define `class Beacon:` saving `self.power`. Build `row = [Beacon(6), Beacon(3), Beacon(last_power)]` (using the arena's `last_power`). Loop over `row` to sum `b.power` into `total` and count beacons with `b.power >= 6` into `strong`. Print `total`, print `strong`, and call `cast_spell(total)`.",
+                "hitReaction": "The terrace beam broke right through my tower!",
+                "failTaunt": "Loop over row, add b.power to total, count b.power >= 6 in strong, print both, and cast total!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "beacon_terrace",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "last_power": 9
+                  }
+                },
+                "starterCode": {
+                  "explorer": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(6), Beacon(3), Beacon(last_power)]\ntotal = 0\nstrong = 0\nfor b in row:\n    total += b.power\n    if b.power >= ____:\n        strong += 1\nprint(total)\nprint(strong)\ncast_spell(total)\n",
+                  "standard": "# Define class Beacon, build row with [Beacon(6), Beacon(3), Beacon(last_power)]\n# Sum b.power into total, count b.power >= 6 into strong, print both, and cast total\n",
+                  "challenge": "# Build Beacon row using last_power, compute total and strong (>= 6), print both, and cast total\n"
+                },
+                "referenceSolution": "class Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(6), Beacon(3), Beacon(last_power)]\ntotal = 0\nstrong = 0\nfor b in row:\n    total += b.power\n    if b.power >= 6:\n        strong += 1\nprint(total)\nprint(strong)\ncast_spell(total)\n",
+                "testCode": "exp_total = 6 + 3 + last_power\nexp_strong = 1 + (1 if last_power >= 6 else 0)\nassert total == exp_total, f'Expected total == {exp_total}, got {total!r}'\nassert strong == exp_strong, f'Expected strong == {exp_strong}, got {strong!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == [str(exp_total), str(exp_strong)], f'Expected [{exp_total}, {exp_strong}], got {lines!r}'\nassert ARENA['spells'][-1] == exp_total, f'Cast total ({exp_total}), got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "for",
+                  "if",
+                  "call:print",
+                  "assign",
+                  "math_op"
+                ],
+                "hints": {
+                  "tier1_nudge": "Build the three-beacon list using last_power, then use one loop to keep a running total and count how many beacons have power 6 or more.",
+                  "tier2_pattern": "```python\nclass Beacon:\n    def __init__(self, power):\n        self.power = power\nrow = [Beacon(6), Beacon(3), Beacon(last_power)]\ntotal = 0\nstrong = 0\nfor b in row:\n    total += b.power\n    if b.power >= <min_power>:\n        strong += 1\nprint(total)\nprint(strong)\ncast_spell(total)\n```",
+                  "tier3_walkthrough": "```python\nclass Beacon:\n    def __init__(self, power):\n        self.power = power\n\nrow = [Beacon(6), Beacon(3), Beacon(last_power)]\ntotal = 0\nstrong = 0\nfor b in row:\n    total += b.power\n    if b.power >= 6:\n        strong += 1\nprint(total)\nprint(strong)\ncast_spell(total)\n```"
+                },
+                "variants": [
+                  {
+                    "label": "last_power = 4",
+                    "envVars": {
+                      "last_power": 4
+                    }
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "trial-64-08-bonus",
@@ -2093,7 +2632,7 @@
         },
         {
           "id": "trial-64-09-05",
-          "trialType": "code",
+          "trialType": "boss_battle",
           "title": "Steady Mount's Great Rig (Boss)",
           "storyPrompt": "Lord Null has jammed the bay's great rig. Build a rig that carries a lamp, can brighten the lamp it holds, and reports the lamp's reading, and Mount goes free.",
           "objective": "Create the class `Rig` whose `__init__` takes `self` and `lamp` and saves `self.lamp`, with `boost` taking `self` and `amount` to add `amount` onto the lamp's `bright`, and `reading` taking `self` to return the lamp's `bright`. Build `lamp` as `Lamp` with `30` and `rig` as `Rig` holding `lamp`, boost `rig` by `25`, then print what `rig.reading` returns.",
@@ -2103,26 +2642,193 @@
           ],
           "shardReward": 215,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Rig:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def boost(self, amount):\n        self.lamp.bright = self.lamp.bright + ???\n    def reading(self):\n        return self.???.bright\n\nlamp = Lamp(30)\nrig = Rig(lamp)\nrig.boost(25)\nprint(rig.reading())\n",
-            "standard": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\n",
-            "challenge": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n"
-          },
-          "referenceSolution": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Rig:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def boost(self, amount):\n        self.lamp.bright = self.lamp.bright + amount\n    def reading(self):\n        return self.lamp.bright\n\nlamp = Lamp(30)\nrig = Rig(lamp)\nrig.boost(25)\nprint(rig.reading())\n",
-          "testCode": "assert lamp.bright == 55, f'Expected the lamp itself to reach 55, got {lamp.bright!r}'\nassert rig.reading() == 55, f'Expected rig.reading() to be 55, got {rig.reading()!r}'\n_l = Lamp(1)\n_r = Rig(_l)\n_r.boost(2)\nassert _l.bright == 3, 'boost should change the lamp the rig holds.'\nassert OUTPUT.strip() == '55', f\"Expected '55', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip checks both ends of the rig: 'One action reaches through and changes the lamp. The other reaches through and reads it. Both go via `self.lamp`.'",
             "tier2_pattern": "class Rig:\n    def __init__(self, <lamp>):\n        self.<lamp> = <lamp>\n    def boost(self, <amount>):\n        self.<lamp>.bright = self.<lamp>.bright + <amount>\n    def reading(self):\n        return self.<lamp>.bright",
             "tier3_walkthrough": "Write:\nclass Rig:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def boost(self, amount):\n        self.lamp.bright = self.lamp.bright + amount\n    def reading(self):\n        return self.lamp.bright\n\nlamp = Lamp(30)\nrig = Rig(lamp)\nrig.boost(25)\nprint(rig.reading())"
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "return",
-            "call:print"
-          ]
+          "bossBattle": {
+            "boss": {
+              "name": "Heavy Rig Golem",
+              "title": "Mounting Bay Guard",
+              "spriteKey": "boss_rig_golem",
+              "element": "Brass",
+              "maxHp": 2,
+              "introDialogue": "No loose lamp can topple a brass gantry! Show me one object holding another!",
+              "defeatDialogue": "My chest spotlight is blown! Mount's Great Rig is steady and bright!"
+            },
+            "skillRecap": {
+              "title": "Mounting Bay Skills",
+              "items": [
+                {
+                  "concept": "An object holding another",
+                  "example": "class Socket:\n    def __init__(self, lamp):\n        self.lamp = lamp",
+                  "tip": "One object can save another object inside self."
+                },
+                {
+                  "concept": "Reaching through two dots",
+                  "example": "return self.lamp.bright",
+                  "tip": "Use self.lamp.bright to read or change the inner lamp's value."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step one tile right"
+              },
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step one tile up"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Snap the socket switch"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the lamp brightness"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell(",
+                "desc": "Fire the socket's glow reading"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print(",
+                "desc": "Display the final reading"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Phase 1: Wire the Lamp Socket",
+                "mode": "maze_spell",
+                "taunt": "Reach the socket switch, put a Lamp inside a Socket, and cast its glow!",
+                "pipTip": "Move right then up to flip the switch. Make Socket save a Lamp object, and have glow reach inside that lamp for its brightness.",
+                "objective": "Step **right**, then **up**, and call `interact()`. Define `class Lamp:` saving `self.bright`, and `class Socket:` saving `self.lamp` with `glow(self)` returning `self.lamp.bright`. Build `s = Socket(Lamp(scan_rune()))` and call `cast_spell(s.glow())`.",
+                "hitReaction": "Whoa, that glare rattled my brass bolts!",
+                "failTaunt": "Step right, then up, call interact(), build Socket(Lamp(scan_rune())), and cast s.glow()!",
+                "arena": {
+                  "width": 6,
+                  "height": 4,
+                  "theme": "mounting",
+                  "tiles": [
+                    "######",
+                    "#..S.#",
+                    "#....#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 2
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1
+                    }
+                  ],
+                  "rune": 42
+                },
+                "starterCode": {
+                  "explorer": "move_right()\nmove_up()\ninteract()\n\nclass Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Socket:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def glow(self):\n        return self.lamp.____\n\ns = Socket(Lamp(scan_rune()))\ncast_spell(s.glow())\n",
+                  "standard": "# Step right, up, call interact()\n# Define Lamp and Socket (glow returns self.lamp.bright), build Socket(Lamp(scan_rune())), cast s.glow()\n",
+                  "challenge": "# Reach the switch, wire Lamp inside Socket, and cast s.glow()\n"
+                },
+                "referenceSolution": "move_right()\nmove_up()\ninteract()\n\nclass Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Socket:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def glow(self):\n        return self.lamp.bright\n\ns = Socket(Lamp(scan_rune()))\ncast_spell(s.glow())\n",
+                "testCode": "assert len(ARENA['switches']) >= 1, 'Step right, up, and call interact()!'\nassert s.glow() == scan_rune(), f'Expected s.glow() == {scan_rune()}, got {s.glow()!r}'\nassert ARENA['spells'][-1] == scan_rune(), f'Cast s.glow() ({scan_rune()}), got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "def",
+                  "return"
+                ],
+                "hints": {
+                  "tier1_nudge": "Move right then up to flip the switch. Make Socket save a Lamp object, and have glow reach inside that lamp for its brightness.",
+                  "tier2_pattern": "```python\nmove_right()\nmove_up()\ninteract()\nclass Lamp:\n    def __init__(self, bright):\n        self.bright = bright\nclass Socket:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def glow(self):\n        return self.<inner>.<field>\ns = Socket(Lamp(scan_rune()))\ncast_spell(s.glow())\n```",
+                  "tier3_walkthrough": "```python\nmove_right()\nmove_up()\ninteract()\n\nclass Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Socket:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def glow(self):\n        return self.lamp.bright\n\ns = Socket(Lamp(scan_rune()))\ncast_spell(s.glow())\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Brightness 65",
+                    "overrides": {
+                      "rune": 65
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "title": "Phase 2: Steady Mount's Great Rig",
+                "mode": "arena",
+                "taunt": "Now boost the lamp inside your Rig and fire the full reading!",
+                "pipTip": "Give Rig an action that adds to the inner lamp's brightness and another that returns it. Mount a 30-bright lamp, boost it by 25, print, and cast.",
+                "objective": "Define `class Lamp:` saving `self.bright`, and `class Rig:` saving `self.lamp` with `boost(self, amount)` adding `amount` to `self.lamp.bright` and `reading(self)` returning `self.lamp.bright`. Build `lamp = Lamp(30)` and `rig = Rig(lamp)`, call `rig.boost(25)`, print `rig.reading()`, and call `cast_spell(rig.reading())`.",
+                "hitReaction": "Blinding brass light! My gantry is collapsing!",
+                "failTaunt": "Make Rig.boost(self, amount) add to self.lamp.bright, boost Lamp(30) by 25, print and cast rig.reading()!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "mounting",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Rig:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def boost(self, amount):\n        self.lamp.bright += ____\n    def reading(self):\n        return self.lamp.bright\n\nlamp = Lamp(30)\nrig = Rig(lamp)\nrig.boost(25)\nprint(rig.reading())\ncast_spell(rig.reading())\n",
+                  "standard": "# Define Lamp and Rig (with boost and reading)\n# Build lamp = Lamp(30), rig = Rig(lamp), boost by 25, print and cast rig.reading()\n",
+                  "challenge": "# Build Lamp(30) inside Rig, boost by 25, print and cast rig.reading()\n"
+                },
+                "referenceSolution": "class Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Rig:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def boost(self, amount):\n        self.lamp.bright += amount\n    def reading(self):\n        return self.lamp.bright\n\nlamp = Lamp(30)\nrig = Rig(lamp)\nrig.boost(25)\nprint(rig.reading())\ncast_spell(rig.reading())\n",
+                "testCode": "assert lamp.bright == 55, f'Expected lamp.bright == 55, got {lamp.bright!r}'\nassert rig.reading() == 55, f'Expected rig.reading() == 55, got {rig.reading()!r}'\n_l = Lamp(1)\n_r = Rig(_l)\n_r.boost(2)\nassert _l.bright == 3, 'Rig.boost should update the lamp inside it.'\nassert OUTPUT.strip() == '55', f'Print 55, got {OUTPUT.strip()!r}'\nassert ARENA['spells'][-1] == 55, f'Cast 55, got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "def",
+                  "return",
+                  "call:print"
+                ],
+                "hints": {
+                  "tier1_nudge": "Give Rig an action that adds to the inner lamp's brightness and another that returns it. Mount a 30-bright lamp, boost it by 25, print, and cast.",
+                  "tier2_pattern": "```python\nclass Lamp:\n    def __init__(self, bright):\n        self.bright = bright\nclass Rig:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def boost(self, amount):\n        self.lamp.bright += <amount>\n    def reading(self):\n        return self.lamp.bright\nlamp = Lamp(30)\nrig = Rig(lamp)\nrig.boost(25)\nprint(rig.reading())\ncast_spell(rig.reading())\n```",
+                  "tier3_walkthrough": "```python\nclass Lamp:\n    def __init__(self, bright):\n        self.bright = bright\n\nclass Rig:\n    def __init__(self, lamp):\n        self.lamp = lamp\n    def boost(self, amount):\n        self.lamp.bright += amount\n    def reading(self):\n        return self.lamp.bright\n\nlamp = Lamp(30)\nrig = Rig(lamp)\nrig.boost(25)\nprint(rig.reading())\ncast_spell(rig.reading())\n```"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-64-09-bonus",
@@ -2684,7 +3390,7 @@
         },
         {
           "id": "trial-64-10-06",
-          "trialType": "code",
+          "trialType": "boss_battle",
           "title": "Wake Hive's Great Gallery (Boss)",
           "storyPrompt": "Lord Null has scattered the gallery's swarm. Build a hive that can take in new bees and report the honey of the whole swarm, and Hive goes free.",
           "objective": "Create the class `Hive` saving `self.bees`, with `join` taking `self` and `bee` to append `bee` onto `self.bees`, and `honey` taking `self` to return the total `honey` of every bee in `self.bees`. Build `h` holding a list of `Bee` with `3` and `Bee` with `5`, join a `Bee` with `6`, then print what `h.honey` returns.",
@@ -2695,28 +3401,203 @@
           ],
           "shardReward": 220,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(???)\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += ???\n        return total\n\nh = Hive([Bee(3), Bee(5)])\nh.join(Bee(6))\nprint(h.honey())\n",
-            "standard": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\n",
-            "challenge": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n"
-          },
-          "referenceSolution": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(bee)\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.honey\n        return total\n\nh = Hive([Bee(3), Bee(5)])\nh.join(Bee(6))\nprint(h.honey())\n",
-          "testCode": "assert h.honey() == 14, f'Expected 14, got {h.honey()!r}'\nassert len(h.bees) == 3, 'The joined bee should be kept in the hive.'\n_h = Hive([])\n_h.join(Bee(9))\nassert _h.honey() == 9, 'A hive built empty should still take bees and total them.'\nassert OUTPUT.strip() == '14', f\"Expected '14', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip rebuilds the swarm: 'One action grows the list, the other walks it. Both reach the same `self.bees`.'",
             "tier2_pattern": "    def join(self, <bee>):\n        self.<list_name>.append(<bee>)\n    def honey(self):\n        total = <start>\n        for <bee> in self.<list_name>:\n            total += <bee>.<saved_name>\n        return total",
             "tier3_walkthrough": "Add:\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(bee)\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.honey\n        return total\n\nh = Hive([Bee(3), Bee(5)])\nh.join(Bee(6))\nprint(h.honey())"
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "method_call:append",
-            "for",
-            "return",
-            "assign",
-            "math_op"
-          ]
+          "bossBattle": {
+            "boss": {
+              "name": "Drone Swarm Core",
+              "title": "Hive Gallery Overmind",
+              "spriteKey": "boss_drone_core",
+              "element": "Amber",
+              "maxHp": 2,
+              "introDialogue": "My amber drones keep this gallery sealed! Can one object manage a whole list of bees?",
+              "defeatDialogue": "The honey surge overloaded my core! Hive's Great Gallery is humming again!"
+            },
+            "skillRecap": {
+              "title": "Hive Gallery Skills",
+              "items": [
+                {
+                  "concept": "An object holding a list",
+                  "example": "class Swarm:\n    def __init__(self, bees):\n        self.bees = bees",
+                  "tip": "Save a list inside self so the object can grow and inspect it."
+                },
+                {
+                  "concept": "Growing with append",
+                  "example": "def join(self, bee):\n    self.bees.append(bee)",
+                  "tip": "Use .append() inside an action to add a new item to the saved list."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step one tile right"
+              },
+              {
+                "fn": "move_down()",
+                "insert": "move_down()",
+                "desc": "Step one tile down"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Tap the amber switch"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the list of bees"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell(",
+                "desc": "Fire the swarm size at the boss"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print(",
+                "desc": "Report the hive's honey total"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Phase 1: Count the Drone Swarm",
+                "mode": "maze_spell",
+                "taunt": "Reach the amber switch, pack the scanned bees into a Swarm, and cast its size!",
+                "pipTip": "Walk right twice and down once to hit the switch, then store the scanned list inside a Swarm blueprint whose size action returns its length.",
+                "objective": "Step **right** twice and **down** once, then call `interact()`. Define `class Swarm:` saving `self.bees` with `size(self)` returning `len(self.bees)`. Build `s = Swarm(scan_rune())` and call `cast_spell(s.size())`.",
+                "hitReaction": "A crack in my honeycomb shell!",
+                "failTaunt": "Step right twice, down once, call interact(), build Swarm(scan_rune()), and cast s.size()!",
+                "arena": {
+                  "width": 6,
+                  "height": 4,
+                  "theme": "hive",
+                  "tiles": [
+                    "######",
+                    "#....#",
+                    "#..S.#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 2
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 2
+                    }
+                  ],
+                  "rune": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "move_right()\nmove_right()\nmove_down()\ninteract()\n\nclass Swarm:\n    def __init__(self, bees):\n        self.bees = bees\n    def size(self):\n        return ____(self.bees)\n\ns = Swarm(scan_rune())\ncast_spell(s.size())\n",
+                  "standard": "# Step right, right, down, call interact()\n# Define Swarm saving self.bees with size(self) returning len(self.bees), build from scan_rune(), cast s.size()\n",
+                  "challenge": "# Reach the switch, wrap scan_rune() in Swarm, and cast s.size()\n"
+                },
+                "referenceSolution": "move_right()\nmove_right()\nmove_down()\ninteract()\n\nclass Swarm:\n    def __init__(self, bees):\n        self.bees = bees\n    def size(self):\n        return len(self.bees)\n\ns = Swarm(scan_rune())\ncast_spell(s.size())\n",
+                "testCode": "assert len(ARENA['switches']) >= 1, 'Step right, right, down, and call interact()!'\nexpected = len(scan_rune())\nassert s.size() == expected, f'Expected s.size() == {expected}, got {s.size()!r}'\nassert ARENA['spells'][-1] == expected, f'Cast s.size() ({expected}), got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "def",
+                  "return"
+                ],
+                "hints": {
+                  "tier1_nudge": "Walk right twice and down once to hit the switch, then store the scanned list inside a Swarm blueprint whose size action returns its length.",
+                  "tier2_pattern": "```python\nmove_right()\nmove_right()\nmove_down()\ninteract()\nclass Swarm:\n    def __init__(self, bees):\n        self.bees = bees\n    def size(self):\n        return len(self.<list_field>)\ns = Swarm(scan_rune())\ncast_spell(s.size())\n```",
+                  "tier3_walkthrough": "```python\nmove_right()\nmove_right()\nmove_down()\ninteract()\n\nclass Swarm:\n    def __init__(self, bees):\n        self.bees = bees\n    def size(self):\n        return len(self.bees)\n\ns = Swarm(scan_rune())\ncast_spell(s.size())\n```"
+                },
+                "variants": [
+                  {
+                    "label": "2 Bees",
+                    "overrides": {
+                      "rune": [
+                        "X",
+                        "Y"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "title": "Phase 2: Wake Hive's Great Gallery",
+                "mode": "arena",
+                "taunt": "Add a new Bee to your Hive and total all the honey to finish me!",
+                "pipTip": "Give Hive one action to append a new Bee to its saved list and another action to loop over the list and total each bee's honey.",
+                "objective": "Define `class Bee:` saving `self.honey`, and `class Hive:` saving `self.bees` with `join(self, bee)` appending `bee` to `self.bees` and `honey(self)` returning the total `b.honey` of all bees. Build `h = Hive([Bee(3), Bee(5)])`, call `h.join(Bee(6))`, print `h.honey()`, and call `cast_spell(h.honey())`.",
+                "hitReaction": "Golden honey everywhere! My swarm core is down!",
+                "failTaunt": "Append the new bee in join(self, bee), sum b.honey in honey(self), print and cast h.honey()!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "hive",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(____)\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.honey\n        return total\n\nh = Hive([Bee(3), Bee(5)])\nh.join(Bee(6))\nprint(h.honey())\ncast_spell(h.honey())\n",
+                  "standard": "# Define Bee and Hive (with join and honey)\n# Build h = Hive([Bee(3), Bee(5)]), join Bee(6), print and cast h.honey()\n",
+                  "challenge": "# Build Bee and Hive, join Bee(6) to [Bee(3), Bee(5)], print and cast h.honey()\n"
+                },
+                "referenceSolution": "class Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(bee)\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.honey\n        return total\n\nh = Hive([Bee(3), Bee(5)])\nh.join(Bee(6))\nprint(h.honey())\ncast_spell(h.honey())\n",
+                "testCode": "assert h.honey() == 14, f'Expected h.honey() == 14, got {h.honey()!r}'\nassert len(h.bees) == 3, 'The joined bee should be saved in h.bees.'\n_h = Hive([])\n_h.join(Bee(9))\nassert _h.honey() == 9, 'An empty Hive should total joined bees.'\nassert OUTPUT.strip() == '14', f'Print 14, got {OUTPUT.strip()!r}'\nassert ARENA['spells'][-1] == 14, f'Cast 14, got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "method_call:append",
+                  "for",
+                  "return",
+                  "assign",
+                  "math_op"
+                ],
+                "hints": {
+                  "tier1_nudge": "Give Hive one action to append a new Bee to its saved list and another action to loop over the list and total each bee's honey.",
+                  "tier2_pattern": "```python\nclass Bee:\n    def __init__(self, honey):\n        self.honey = honey\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(<item>)\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.honey\n        return total\nh = Hive([Bee(3), Bee(5)])\nh.join(Bee(6))\nprint(h.honey())\ncast_spell(h.honey())\n```",
+                  "tier3_walkthrough": "```python\nclass Bee:\n    def __init__(self, honey):\n        self.honey = honey\n\nclass Hive:\n    def __init__(self, bees):\n        self.bees = bees\n    def join(self, bee):\n        self.bees.append(bee)\n    def honey(self):\n        total = 0\n        for b in self.bees:\n            total += b.honey\n        return total\n\nh = Hive([Bee(3), Bee(5)])\nh.join(Bee(6))\nprint(h.honey())\ncast_spell(h.honey())\n```"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-64-10-bonus",
@@ -3300,7 +4181,7 @@
         },
         {
           "id": "trial-64-11-06",
-          "trialType": "code",
+          "trialType": "boss_battle",
           "title": "Tip Scale's Great Beam (Boss)",
           "storyPrompt": "Lord Null has pinned the court's great beam. Give the ox a comparison of its own, find the champion of the team with it, and name it to free Scale.",
           "objective": "Create the class `Ox` saving `self.name` and `self.pull`, with a `beats` action taking `self` and `other` that returns `self` when `self.pull` is at least `other.pull` and `other` otherwise. Build `team` as one `Ox` per pair in `team_data`, loop over `team` keeping the strongest in `champ`, and print `champ.name`.",
@@ -3312,28 +4193,12 @@
           ],
           "shardReward": 225,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "team_data = [(\"Bruk\", 6), (\"Tol\", 9), (\"Mag\", 4)]\n\nclass Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= ???:\n            return self\n        return ???\n\nteam = [Ox(n, p) for n, p in team_data]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(???)\nprint(champ.name)\n",
-            "standard": "team_data = [(\"Bruk\", 6), (\"Tol\", 9), (\"Mag\", 4)]\n",
-            "challenge": "team_data = [(\"Bruk\", 6), (\"Tol\", 9), (\"Mag\", 4)]\n"
-          },
-          "referenceSolution": "team_data = [(\"Bruk\", 6), (\"Tol\", 9), (\"Mag\", 4)]\n\nclass Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other\n\nteam = [Ox(n, p) for n, p in team_data]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(ox)\nprint(champ.name)\n",
-          "testCode": "assert champ.name == 'Tol', f\"Expected 'Tol', got {champ.name!r}\"\nassert Ox('A', 2).beats(Ox('B', 7)).name == 'B', 'beats should hand back the stronger ox either way round.'\nassert OUTPUT.strip() == 'Tol', f\"Expected 'Tol', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip steadies the beam: 'The ox decides between itself and the one it is handed. The loop just keeps asking.'",
             "tier2_pattern": "    def beats(self, other):\n        if self.pull >= other.pull:\n            return <this_one>\n        return <the_other>\n\nchamp = <team>[0]\nfor <ox> in <team>:\n    champ = champ.beats(<ox>)",
             "tier3_walkthrough": "Add:\nclass Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other\n\nteam = [Ox(n, p) for n, p in team_data]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(ox)\nprint(champ.name)"
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "return",
-            "if",
-            "for",
-            "call:print"
-          ],
           "variants": [
             {
               "overrides": {
@@ -3350,7 +4215,233 @@
               },
               "expectOutput": "Bruk"
             }
-          ]
+          ],
+          "bossBattle": {
+            "boss": {
+              "name": "Iron Arbiter",
+              "title": "Scale Court Judge",
+              "spriteKey": "boss_iron_arbiter",
+              "element": "Iron",
+              "maxHp": 2,
+              "introDialogue": "My iron pans weigh every challenger! Let two objects face off and see who wins!",
+              "defeatDialogue": "The beam tipped in your favor! Scale's court stands balanced once more!"
+            },
+            "skillRecap": {
+              "title": "Scale Court Skills",
+              "items": [
+                {
+                  "concept": "Comparing two objects",
+                  "example": "def beats(self, other):\n    if self.pull >= other.pull:\n        return self\n    return other",
+                  "tip": "An action can take another object of the same class and compare their saved values."
+                },
+                {
+                  "concept": "Finding the champion",
+                  "example": "champ = team[0]\nfor ox in team:\n    champ = champ.beats(ox)",
+                  "tip": "Start with the first item as champ and compare it against every item in the list."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step one tile up"
+              },
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step one tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Unlock the scale pan"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the pair [a, b] of weights"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell(",
+                "desc": "Fire True or False at the boss"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print(",
+                "desc": "Announce the winning Ox"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Phase 1: Weigh the Twin Pans",
+                "mode": "maze_spell",
+                "taunt": "Step up, right, right, flip the switch, and compare the two scanned weights!",
+                "pipTip": "Move up and right twice to hit the switch, then give Weight an action that compares its own kg against another Weight's kg.",
+                "objective": "Step **up**, **right**, **right** and call `interact()`. Define `class Weight:` saving `self.kg` with `heavier(self, other)` returning `self.kg > other.kg`. Read `a, b = scan_rune()`, compute `res = Weight(a).heavier(Weight(b))`, and call `cast_spell(res)`.",
+                "hitReaction": "Clang! My left scale pan just snapped!",
+                "failTaunt": "Walk up, right, right, call interact(), define Weight.heavier(self, other), compare scan_rune(), and cast the result!",
+                "arena": {
+                  "width": 6,
+                  "height": 4,
+                  "theme": "scale",
+                  "tiles": [
+                    "######",
+                    "#..S.#",
+                    "#....#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 2
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1
+                    }
+                  ],
+                  "rune": [
+                    12,
+                    7
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "move_up()\nmove_right()\nmove_right()\ninteract()\n\nclass Weight:\n    def __init__(self, kg):\n        self.kg = kg\n    def heavier(self, other):\n        return self.kg > other.____\n\na, b = scan_rune()\nres = Weight(a).heavier(Weight(b))\ncast_spell(res)\n",
+                  "standard": "# Walk up, right, right, call interact()\n# Define Weight with heavier(self, other), unpack a, b = scan_rune(), cast Weight(a).heavier(Weight(b))\n",
+                  "challenge": "# Reach the switch, compare the scanned pair with Weight.heavier, and cast the boolean\n"
+                },
+                "referenceSolution": "move_up()\nmove_right()\nmove_right()\ninteract()\n\nclass Weight:\n    def __init__(self, kg):\n        self.kg = kg\n    def heavier(self, other):\n        return self.kg > other.kg\n\na, b = scan_rune()\nres = Weight(a).heavier(Weight(b))\ncast_spell(res)\n",
+                "testCode": "assert len(ARENA['switches']) >= 1, 'Reach the switch and call interact()!'\nexpected = scan_rune()[0] > scan_rune()[1]\nassert res is expected, f'Expected {expected!r}, got {res!r}'\nassert ARENA['spells'][-1] is expected, f'Cast {expected!r}, got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "def",
+                  "return"
+                ],
+                "hints": {
+                  "tier1_nudge": "Move up and right twice to hit the switch, then give Weight an action that compares its own kg against another Weight's kg.",
+                  "tier2_pattern": "```python\nmove_up()\nmove_right()\nmove_right()\ninteract()\nclass Weight:\n    def __init__(self, kg):\n        self.kg = kg\n    def heavier(self, other):\n        return self.kg > other.<field>\na, b = scan_rune()\nres = Weight(a).heavier(Weight(b))\ncast_spell(res)\n```",
+                  "tier3_walkthrough": "```python\nmove_up()\nmove_right()\nmove_right()\ninteract()\n\nclass Weight:\n    def __init__(self, kg):\n        self.kg = kg\n    def heavier(self, other):\n        return self.kg > other.kg\n\na, b = scan_rune()\nres = Weight(a).heavier(Weight(b))\ncast_spell(res)\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Lighter first [4, 9]",
+                    "overrides": {
+                      "rune": [
+                        4,
+                        9
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "title": "Phase 2: Tip Scale's Great Beam",
+                "mode": "arena",
+                "taunt": "Find the strongest Ox in team_data and shout its name to topple me!",
+                "pipTip": "Give Ox a beats action that returns whichever Ox has the bigger pull. Turn team_data into Ox objects, keep updating champ in a loop, then print and cast its name.",
+                "objective": "Define `class Ox:` saving `self.name` and `self.pull`, with `beats(self, other)` returning `self` if `self.pull >= other.pull` else `other`. Build `team = [Ox(n, p) for n, p in team_data]` (using the arena's `team_data`), loop to find `champ`, print `champ.name`, and call `cast_spell(champ.name)`.",
+                "hitReaction": "What pulling power! My iron armor is buckling!",
+                "failTaunt": "Build team from team_data, loop champ = champ.beats(ox), print champ.name, and cast champ.name!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "scale",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "team_data": [
+                      [
+                        "Bruk",
+                        6
+                      ],
+                      [
+                        "Tol",
+                        9
+                      ],
+                      [
+                        "Mag",
+                        4
+                      ]
+                    ]
+                  }
+                },
+                "starterCode": {
+                  "explorer": "class Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return ____\n        return other\n\nteam = [Ox(n, p) for n, p in team_data]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(ox)\nprint(champ.name)\ncast_spell(champ.name)\n",
+                  "standard": "# Define class Ox with beats(self, other)\n# Build team from team_data, find champ in a loop, print and cast champ.name\n",
+                  "challenge": "# Build Ox objects from team_data, find the strongest with beats(), print and cast champ.name\n"
+                },
+                "referenceSolution": "class Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other\n\nteam = [Ox(n, p) for n, p in team_data]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(ox)\nprint(champ.name)\ncast_spell(champ.name)\n",
+                "testCode": "best = max(team_data, key=lambda pair: pair[1])[0]\nassert champ.name == best, f'Expected {best!r}, got {champ.name!r}'\nassert Ox('A', 2).beats(Ox('B', 7)).name == 'B', 'beats should return the stronger Ox.'\nassert OUTPUT.strip() == best, f'Print {best!r}, got {OUTPUT.strip()!r}'\nassert ARENA['spells'][-1] == best, f'Cast {best!r}, got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "def",
+                  "return",
+                  "if",
+                  "for",
+                  "call:print"
+                ],
+                "hints": {
+                  "tier1_nudge": "Give Ox a beats action that returns whichever Ox has the bigger pull. Turn team_data into Ox objects, keep updating champ in a loop, then print and cast its name.",
+                  "tier2_pattern": "```python\nclass Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return <winner>\n        return <other>\nteam = [Ox(n, p) for n, p in team_data]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(ox)\nprint(champ.name)\ncast_spell(champ.name)\n```",
+                  "tier3_walkthrough": "```python\nclass Ox:\n    def __init__(self, name, pull):\n        self.name = name\n        self.pull = pull\n    def beats(self, other):\n        if self.pull >= other.pull:\n            return self\n        return other\n\nteam = [Ox(n, p) for n, p in team_data]\nchamp = team[0]\nfor ox in team:\n    champ = champ.beats(ox)\nprint(champ.name)\ncast_spell(champ.name)\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Different team",
+                    "envVars": {
+                      "team_data": [
+                        [
+                          "Ryn",
+                          5
+                        ],
+                        [
+                          "Kora",
+                          11
+                        ],
+                        [
+                          "Bruk",
+                          8
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "trial-64-11-bonus",
@@ -3901,7 +4992,7 @@
         },
         {
           "id": "trial-64-12-06",
-          "trialType": "code",
+          "trialType": "boss_battle",
           "title": "Raise Crest's Great Banner (Boss)",
           "storyPrompt": "Lord Null has torn the hall's crest from every banner. Build a banner blueprint that shares one crest, keeps each banner's own name, and can be re-crested in a single line to free Crest.",
           "objective": "Create the class `Banner` with `crest` set to `\"Null\"` in the class body, `__init__` taking `self` and `name` saving `self.name`, and `sign` taking `self` returning text like `North of Pyria` from `self.name` and `self.crest`. Build `a` with `\"North\"` and `b` with `\"South\"`, change `Banner.crest` to `\"Pyria\"`, then print what `a.sign` and `b.sign` return on separate lines.",
@@ -3911,26 +5002,186 @@
           ],
           "shardReward": 230,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "class Banner:\n    crest = \"Null\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.???}\"\n\na = Banner(\"North\")\nb = Banner(\"South\")\n???.crest = \"Pyria\"\nprint(a.sign())\nprint(b.sign())\n",
-            "standard": "",
-            "challenge": ""
-          },
-          "referenceSolution": "class Banner:\n    crest = \"Null\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.crest}\"\n\na = Banner(\"North\")\nb = Banner(\"South\")\nBanner.crest = \"Pyria\"\nprint(a.sign())\nprint(b.sign())\n",
-          "testCode": "assert a.sign() == 'North of Pyria', f\"Expected 'North of Pyria', got {a.sign()!r}\"\nassert b.sign() == 'South of Pyria', f\"Expected 'South of Pyria', got {b.sign()!r}\"\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['North of Pyria', 'South of Pyria'], f'Got {lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip hauls the new crest up: 'Each banner keeps its own name. The crest is set once, on the blueprint, and both signs change.'",
             "tier2_pattern": "class Banner:\n    crest = \"<start>\"\n    def __init__(self, <name>):\n        self.<name> = <name>\n    def sign(self):\n        return f\"{self.<name>} of {self.crest}\"\n\n<BlueprintName>.crest = \"<new>\"",
             "tier3_walkthrough": "Write:\nclass Banner:\n    crest = \"Null\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.crest}\"\n\na = Banner(\"North\")\nb = Banner(\"South\")\nBanner.crest = \"Pyria\"\nprint(a.sign())\nprint(b.sign())"
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "fstring",
-            "assign",
-            "call:print"
-          ]
+          "bossBattle": {
+            "boss": {
+              "name": "Banner Sentinel",
+              "title": "Crest Hall Knight",
+              "spriteKey": "boss_banner_sentinel",
+              "element": "Silver",
+              "maxHp": 2,
+              "introDialogue": "Every banner in Crest Hall flies Null's mark! Can one shared class value rewrite them all?",
+              "defeatDialogue": "Pyria's silver crest flies over every tower! Crest is free!"
+            },
+            "skillRecap": {
+              "title": "Crest Hall Skills",
+              "items": [
+                {
+                  "concept": "Shared class values",
+                  "example": "class Banner:\n    crest = 'Null'",
+                  "tip": "A value written directly inside a class is shared by every object built from it."
+                },
+                {
+                  "concept": "Updating once for all",
+                  "example": "Banner.crest = 'Pyria'",
+                  "tip": "Changing the class value updates every existing object at once."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step one tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Raise the flag switch"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the new banner mark"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell(",
+                "desc": "Fire the flag's mark at the boss"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print(",
+                "desc": "Announce both banners"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Phase 1: Rewrite the Shared Mark",
+                "mode": "maze_spell",
+                "taunt": "Step right twice, flip the banner switch, and update Flag.mark from scan_rune()!",
+                "pipTip": "Move right twice and flip the switch, then give Flag a shared mark, update it on the class with the scanned rune, and cast it from a Flag object.",
+                "objective": "Step **right** twice and call `interact()`. Define `class Flag:` with shared `mark = \"Null\"` and `__init__(self, wing)` saving `self.wing`. Set `Flag.mark = scan_rune()`, build `f = Flag(\"East\")`, and call `cast_spell(f.mark)`.",
+                "hitReaction": "My silver shield just changed colors!",
+                "failTaunt": "Step right twice, call interact(), set Flag.mark = scan_rune(), build f = Flag('East'), and cast f.mark!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "crest",
+                  "tiles": [
+                    "######",
+                    "#..S.#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1
+                    }
+                  ],
+                  "rune": "Silver"
+                },
+                "starterCode": {
+                  "explorer": "move_right()\nmove_right()\ninteract()\n\nclass Flag:\n    mark = \"Null\"\n    def __init__(self, wing):\n        self.wing = wing\n\nFlag.mark = ____()\nf = Flag(\"East\")\ncast_spell(f.mark)\n",
+                  "standard": "# Step right twice, call interact()\n# Define Flag with shared mark = 'Null', set Flag.mark = scan_rune(), build f = Flag('East'), cast f.mark\n",
+                  "challenge": "# Reach the switch, update Flag.mark with scan_rune(), build Flag('East'), and cast f.mark\n"
+                },
+                "referenceSolution": "move_right()\nmove_right()\ninteract()\n\nclass Flag:\n    mark = \"Null\"\n    def __init__(self, wing):\n        self.wing = wing\n\nFlag.mark = scan_rune()\nf = Flag(\"East\")\ncast_spell(f.mark)\n",
+                "testCode": "assert len(ARENA['switches']) >= 1, 'Step right twice and call interact()!'\nassert Flag.mark == scan_rune(), f'Update Flag.mark to {scan_rune()!r}'\nassert ARENA['spells'][-1] == scan_rune(), f'Cast f.mark ({scan_rune()!r}), got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "assign"
+                ],
+                "hints": {
+                  "tier1_nudge": "Move right twice and flip the switch, then give Flag a shared mark, update it on the class with the scanned rune, and cast it from a Flag object.",
+                  "tier2_pattern": "```python\nmove_right()\nmove_right()\ninteract()\nclass Flag:\n    mark = \"Null\"\n    def __init__(self, wing):\n        self.wing = wing\nFlag.mark = scan_rune()\nf = Flag(\"East\")\ncast_spell(f.<shared>)\n```",
+                  "tier3_walkthrough": "```python\nmove_right()\nmove_right()\ninteract()\n\nclass Flag:\n    mark = \"Null\"\n    def __init__(self, wing):\n        self.wing = wing\n\nFlag.mark = scan_rune()\nf = Flag(\"East\")\ncast_spell(f.mark)\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Mark 'Dawn'",
+                    "overrides": {
+                      "rune": "Dawn"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "title": "Phase 2: Raise Crest's Great Banner",
+                "mode": "arena",
+                "taunt": "Build North and South banners, flip Banner.crest to Pyria, and announce them both!",
+                "pipTip": "Put crest on the Banner class, create both banners first, then update Banner.crest once so both banners sign with Pyria.",
+                "objective": "Define `class Banner:` with shared `crest = \"Null\"`, `__init__(self, name)` saving `self.name`, and `sign(self)` returning `f\"{self.name} of {self.crest}\"`. Build `a = Banner(\"North\")` and `b = Banner(\"South\")`, set `Banner.crest = \"Pyria\"`, print `a.sign()` and `b.sign()`, and call `cast_spell(a.sign())`.",
+                "hitReaction": "Both towers fly Pyria's crest! I yield!",
+                "failTaunt": "Set Banner.crest = 'Pyria' after building a and b, print both signs, and cast a.sign()!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "crest",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "class Banner:\n    crest = \"Null\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.crest}\"\n\na = Banner(\"North\")\nb = Banner(\"South\")\nBanner.crest = ____\nprint(a.sign())\nprint(b.sign())\ncast_spell(a.sign())\n",
+                  "standard": "# Define Banner with shared crest = 'Null' and sign(self)\n# Build North & South, set Banner.crest = 'Pyria', print both signs, and cast a.sign()\n",
+                  "challenge": "# Build North and South Banners, flip Banner.crest to 'Pyria', print both, and cast a.sign()\n"
+                },
+                "referenceSolution": "class Banner:\n    crest = \"Null\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.crest}\"\n\na = Banner(\"North\")\nb = Banner(\"South\")\nBanner.crest = \"Pyria\"\nprint(a.sign())\nprint(b.sign())\ncast_spell(a.sign())\n",
+                "testCode": "assert a.sign() == 'North of Pyria', f'Expected North of Pyria, got {a.sign()!r}'\nassert b.sign() == 'South of Pyria', f'Expected South of Pyria, got {b.sign()!r}'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['North of Pyria', 'South of Pyria'], f'Got {lines!r}'\nassert ARENA['spells'][-1] == 'North of Pyria', f'Cast a.sign(), got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "fstring",
+                  "assign",
+                  "call:print"
+                ],
+                "hints": {
+                  "tier1_nudge": "Put crest on the Banner class, create both banners first, then update Banner.crest once so both banners sign with Pyria.",
+                  "tier2_pattern": "```python\nclass Banner:\n    crest = \"Null\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.crest}\"\na = Banner(\"North\")\nb = Banner(\"South\")\nBanner.crest = <new_crest>\nprint(a.sign())\nprint(b.sign())\ncast_spell(a.sign())\n```",
+                  "tier3_walkthrough": "```python\nclass Banner:\n    crest = \"Null\"\n    def __init__(self, name):\n        self.name = name\n    def sign(self):\n        return f\"{self.name} of {self.crest}\"\n\na = Banner(\"North\")\nb = Banner(\"South\")\nBanner.crest = \"Pyria\"\nprint(a.sign())\nprint(b.sign())\ncast_spell(a.sign())\n```"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-64-12-bonus",
@@ -4569,7 +5820,7 @@
         },
         {
           "id": "trial-64-05-07",
-          "trialType": "code",
+          "trialType": "boss_battle",
           "title": "Light Up Vector's Poly-Forge (Boss)",
           "storyPrompt": "Vector's 3D forge needs both cubes and pyramids spinning together to reach 64 corners of power! Give the pyramid blueprint the same shared action names as the cube so one arena loop can announce every shape and free Vector.",
           "objective": "Create the class `Pyramid` saving `self.size`, with `corners` returning `self.size * 4` and `__str__` formatting `self.size`. Build `shapes` holding a `Cube` of `cube_size` and a `Pyramid` of `pyr_size`, loop over `shapes` to print each shape and add its `corners` into `total`, and when `total` equals `64`, print `\"VECTOR FREE!\"` (with Pyramid labels formatted like Pyramid(4)).",
@@ -4582,28 +5833,12 @@
           ],
           "shardReward": 235,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "class Cube:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 8\n    def __str__(self):\n        return f\"Cube({self.size})\"\n\ncube_size = 6\npyr_size = 4\n\nclass Pyramid:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * ???\n    def __str__(self):\n        return f\"Pyramid({self.???})\"\n\nshapes = [Cube(cube_size), Pyramid(pyr_size)]\ntotal = 0\nfor s in shapes:\n    print(s)\n    total += s.???()\nif total == 64:\n    print(\"VECTOR FREE!\")\n",
-            "standard": "class Cube:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 8\n    def __str__(self):\n        return f\"Cube({self.size})\"\n\ncube_size = 6\npyr_size = 4\n",
-            "challenge": "class Cube:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 8\n    def __str__(self):\n        return f\"Cube({self.size})\"\n\ncube_size = 6\npyr_size = 4\n"
-          },
-          "referenceSolution": "class Cube:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 8\n    def __str__(self):\n        return f\"Cube({self.size})\"\n\ncube_size = 6\npyr_size = 4\n\nclass Pyramid:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 4\n    def __str__(self):\n        return f\"Pyramid({self.size})\"\n\nshapes = [Cube(cube_size), Pyramid(pyr_size)]\ntotal = 0\nfor s in shapes:\n    print(s)\n    total += s.corners()\nif total == 64:\n    print(\"VECTOR FREE!\")\n",
-          "testCode": "assert Pyramid(5).corners() == 20, f'Expected Pyramid(5).corners() == 20, got {Pyramid(5).corners()!r}'\nassert str(Pyramid(5)) == 'Pyramid(5)', f\"Expected str(Pyramid(5)) == 'Pyramid(5)', got {str(Pyramid(5))!r}\"\nassert total == 64, f'Expected total == 64, got {total!r}'\nassert OUTPUT.strip().splitlines() == ['Cube(6)', 'Pyramid(4)', 'VECTOR FREE!'], f'Got {OUTPUT.strip()!r}'\n",
           "hints": {
             "tier1_nudge": "Pip circles the glowing forge: 'Give the pyramid the same two action names as the cube so one loop can print each shape and total all the corners.'",
             "tier2_pattern": "class Pyramid:\n    def __init__(self, size):\n        self.size = <size_in>\n    def corners(self):\n        return self.size * <factor>\n    def __str__(self):\n        return f\"Pyramid({self.<field>})\"\n\nshapes = [Cube(cube_size), Pyramid(pyr_size)]\ntotal = 0\nfor s in shapes:\n    print(s)\n    total += s.<shared_action>()\nif total == <goal>:\n    print(\"VECTOR FREE!\")",
             "tier3_walkthrough": "Write:\nclass Pyramid:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 4\n    def __str__(self):\n        return f\"Pyramid({self.size})\"\n\nshapes = [Cube(cube_size), Pyramid(pyr_size)]\ntotal = 0\nfor s in shapes:\n    print(s)\n    total += s.corners()\nif total == 64:\n    print(\"VECTOR FREE!\")"
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "def",
-            "self_attr",
-            "for",
-            "if",
-            "fstring",
-            "call:print"
-          ],
           "variants": [
             {
               "overrides": {
@@ -4625,7 +5860,203 @@
                 "total": 28
               }
             }
-          ]
+          ],
+          "bossBattle": {
+            "boss": {
+              "name": "Polyhedron Titan",
+              "title": "Poly-Forge Colossal",
+              "spriteKey": "boss_polyhedron_titan",
+              "element": "Light",
+              "maxHp": 2,
+              "introDialogue": "My golden facets outshine every shape! Let two blueprints share one action name!",
+              "defeatDialogue": "Sixty-four corners of pure light! Vector is free to brighten the Poly-Forge!"
+            },
+            "skillRecap": {
+              "title": "Poly-Forge Skills",
+              "items": [
+                {
+                  "concept": "Custom text with __str__",
+                  "example": "def __str__(self):\n    return f'Box({self.side})'",
+                  "tip": "Define __str__(self) so str(obj) and print(obj) show a clean label."
+                },
+                {
+                  "concept": "Shared action names",
+                  "example": "for s in shapes:\n    total += s.corners()",
+                  "tip": "Different classes with the same action name work cleanly in one loop."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step one tile right"
+              },
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step one tile up"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Trigger the forge switch"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the box side size"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell(",
+                "desc": "Fire the box label at the boss"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print(",
+                "desc": "Print each shape and victory line"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Phase 1: Label the Forge Box",
+                "mode": "maze_spell",
+                "taunt": "Step right, then up, flip the switch, and cast your Box label with __str__!",
+                "pipTip": "Move right then up to hit the switch, then give Box a __str__ action that formats its side length inside Box(...).",
+                "objective": "Step **right**, then **up**, and call `interact()`. Define `class Box:` saving `self.side` with `__str__(self)` returning `f\"Box({self.side})\"`. Build `b = Box(scan_rune())` and call `cast_spell(f\"{b}\")`.",
+                "hitReaction": "A sharp light crack across my gold shell!",
+                "failTaunt": "Step right, up, call interact(), define Box.__str__(self) returning f'Box({self.side})', and cast str(b)!",
+                "arena": {
+                  "width": 6,
+                  "height": 4,
+                  "theme": "polyforge",
+                  "tiles": [
+                    "######",
+                    "#..S.#",
+                    "#....#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 2
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1
+                    }
+                  ],
+                  "rune": 5
+                },
+                "starterCode": {
+                  "explorer": "move_right()\nmove_up()\ninteract()\n\nclass Box:\n    def __init__(self, side):\n        self.side = side\n    def __str__(self):\n        return f\"Box({self.____})\"\n\nb = Box(scan_rune())\ncast_spell(f\"{b}\")\n",
+                  "standard": "# Step right, up, call interact()\n# Define Box with __str__(self) returning f'Box({self.side})', build Box(scan_rune()), cast f'{b}'\n",
+                  "challenge": "# Reach the switch, build Box(scan_rune()) with __str__, and cast f'{b}'\n"
+                },
+                "referenceSolution": "move_right()\nmove_up()\ninteract()\n\nclass Box:\n    def __init__(self, side):\n        self.side = side\n    def __str__(self):\n        return f\"Box({self.side})\"\n\nb = Box(scan_rune())\ncast_spell(f\"{b}\")\n",
+                "testCode": "assert len(ARENA['switches']) >= 1, 'Step right, up, and call interact()!'\nexpected = f\"Box({scan_rune()})\"\nassert f\"{b}\" == expected, f'Expected {expected!r}, got {f\"{b}\"!r}'\nassert ARENA['spells'][-1] == expected, f'Cast {expected!r}, got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "def",
+                  "self_attr",
+                  "fstring"
+                ],
+                "hints": {
+                  "tier1_nudge": "Move right then up to hit the switch, then give Box a __str__ action that formats its side length inside Box(...).",
+                  "tier2_pattern": "```python\nmove_right()\nmove_up()\ninteract()\nclass Box:\n    def __init__(self, side):\n        self.side = side\n    def __str__(self):\n        return f\"Box({self.<field>})\"\nb = Box(scan_rune())\ncast_spell(f\"{b}\")\n```",
+                  "tier3_walkthrough": "```python\nmove_right()\nmove_up()\ninteract()\n\nclass Box:\n    def __init__(self, side):\n        self.side = side\n    def __str__(self):\n        return f\"Box({self.side})\"\n\nb = Box(scan_rune())\ncast_spell(f\"{b}\")\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Side 9",
+                    "overrides": {
+                      "rune": 9
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "title": "Phase 2: Light Up Vector's Poly-Forge",
+                "mode": "arena",
+                "taunt": "Combine Cube and Pyramid in one loop and hit 64 corners to shatter me!",
+                "pipTip": "Give both Cube and Pyramid the same corners() and __str__() actions, loop over a list with one of each, total their corners, and cast when you hit 64.",
+                "objective": "Define `class Cube:` (`corners()` returns `self.size * 8`, `__str__()` returns `f\"Cube({self.size})\"`) and `class Pyramid:` (`corners()` returns `self.size * 4`, `__str__()` returns `f\"Pyramid({self.size})\"`). Loop over `[Cube(cube_size), Pyramid(pyr_size)]`, printing each shape and adding `s.corners()` to `total`. If `total == 64`, print `VECTOR FREE!` and call `cast_spell(total)`.",
+                "hitReaction": "64 corners of radiant light! My facets are breaking apart!",
+                "failTaunt": "Define Cube and Pyramid with corners() and __str__(), loop over both, print VECTOR FREE! if total == 64, and cast total!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "polyforge",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "cube_size": 6,
+                    "pyr_size": 4
+                  }
+                },
+                "starterCode": {
+                  "explorer": "class Cube:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 8\n    def __str__(self):\n        return f\"Cube({self.size})\"\n\nclass Pyramid:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * ____\n    def __str__(self):\n        return f\"Pyramid({self.size})\"\n\nshapes = [Cube(cube_size), Pyramid(pyr_size)]\ntotal = 0\nfor s in shapes:\n    print(s)\n    total += s.corners()\nif total == 64:\n    print(\"VECTOR FREE!\")\n    cast_spell(total)\n",
+                  "standard": "# Define Cube (size * 8) and Pyramid (size * 4) with corners() and __str__()\n# Loop over [Cube(cube_size), Pyramid(pyr_size)], print each, total corners, print VECTOR FREE! and cast total\n",
+                  "challenge": "# Build Cube and Pyramid, loop to print and sum corners(), print VECTOR FREE! at 64, and cast total\n"
+                },
+                "referenceSolution": "class Cube:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 8\n    def __str__(self):\n        return f\"Cube({self.size})\"\n\nclass Pyramid:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 4\n    def __str__(self):\n        return f\"Pyramid({self.size})\"\n\nshapes = [Cube(cube_size), Pyramid(pyr_size)]\ntotal = 0\nfor s in shapes:\n    print(s)\n    total += s.corners()\nif total == 64:\n    print(\"VECTOR FREE!\")\n    cast_spell(total)\n",
+                "testCode": "assert Pyramid(5).corners() == 20, 'Pyramid(5).corners() should be 20.'\nassert str(Pyramid(5)) == 'Pyramid(5)', 'Pyramid.__str__ should return Pyramid(5).'\nassert total == 64, f'Expected total == 64, got {total!r}'\nassert 'VECTOR FREE!' in OUTPUT, 'Print VECTOR FREE! when total == 64.'\nassert ARENA['spells'][-1] == 64, f'Cast 64, got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "def",
+                  "self_attr",
+                  "for",
+                  "if",
+                  "fstring",
+                  "call:print"
+                ],
+                "hints": {
+                  "tier1_nudge": "Give both Cube and Pyramid the same corners() and __str__() actions, loop over a list with one of each, total their corners, and cast when you hit 64.",
+                  "tier2_pattern": "```python\nclass Cube:\n    def __init__(self, size): self.size = size\n    def corners(self): return self.size * 8\n    def __str__(self): return f\"Cube({self.size})\"\nclass Pyramid:\n    def __init__(self, size): self.size = size\n    def corners(self): return self.size * <mult>\n    def __str__(self): return f\"Pyramid({self.size})\"\nshapes = [Cube(cube_size), Pyramid(pyr_size)]\ntotal = 0\nfor s in shapes:\n    print(s)\n    total += s.corners()\nif total == 64:\n    print(\"VECTOR FREE!\")\n    cast_spell(total)\n```",
+                  "tier3_walkthrough": "```python\nclass Cube:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 8\n    def __str__(self):\n        return f\"Cube({self.size})\"\n\nclass Pyramid:\n    def __init__(self, size):\n        self.size = size\n    def corners(self):\n        return self.size * 4\n    def __str__(self):\n        return f\"Pyramid({self.size})\"\n\nshapes = [Cube(cube_size), Pyramid(pyr_size)]\ntotal = 0\nfor s in shapes:\n    print(s)\n    total += s.corners()\nif total == 64:\n    print(\"VECTOR FREE!\")\n    cast_spell(total)\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Cube 5 + Pyramid 6",
+                    "envVars": {
+                      "cube_size": 5,
+                      "pyr_size": 6
+                    }
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "trial-64-05-bonus",
@@ -5185,7 +6616,7 @@
         },
         {
           "id": "trial-64-13-06",
-          "trialType": "code",
+          "trialType": "boss_battle",
           "title": "Throw Latch's Great Signal (Boss)",
           "storyPrompt": "Lord Null has jammed the Signal Gate halfway. Build a gate that steps through its states, counts only the openings that really happen, and refuses to signal until it is fully open.",
           "objective": "Create the class `Gate` starting `self.state` at `\"shut\"` and `self.opened` at `0`. Give it `step` taking `self` to move `\"shut\"` to `\"moving\"` and `\"moving\"` to `\"open\"`, adding `1` to `self.opened` only on the step that opens it. Give it `signal` taking `self` returning `\"CLEAR\"` when `self.state` is `\"open\"` and `\"HOLD\"` otherwise. Build `g` from `Gate`, step `g` twice, then print what `g.signal` returns and `g.opened` on separate lines.",
@@ -5195,28 +6626,188 @@
           ],
           "shardReward": 240,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = ???\n            self.opened += ???\n    def signal(self):\n        if self.state == ???:\n            return \"CLEAR\"\n        return \"HOLD\"\n\ng = Gate()\ng.step()\ng.step()\nprint(g.signal())\nprint(g.opened)\n",
-            "standard": "",
-            "challenge": ""
-          },
-          "referenceSolution": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = \"open\"\n            self.opened += 1\n    def signal(self):\n        if self.state == \"open\":\n            return \"CLEAR\"\n        return \"HOLD\"\n\ng = Gate()\ng.step()\ng.step()\nprint(g.signal())\nprint(g.opened)\n",
-          "testCode": "assert g.state == 'open' and g.opened == 1, f'Expected one real opening, got state={g.state!r} opened={g.opened!r}'\n_g = Gate()\n_g.step()\nassert _g.signal() == 'HOLD', 'A half-moved gate should hold.'\n_h = Gate()\n_h.step()\n_h.step()\n_h.step()\nassert _h.opened == 1, 'Extra steps should not count again.'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['CLEAR', '1'], f'Got {lines!r}'\n",
           "hints": {
             "tier1_nudge": "Pip throws the great lever: 'The counter only rises on the step that truly opens the gate, and the signal only clears once it is open.'",
             "tier2_pattern": "    def step(self):\n        if self.state == \"<first>\":\n            self.state = \"<second>\"\n        elif self.state == \"<second>\":\n            self.state = \"<third>\"\n            self.opened += <one>\n    def signal(self):\n        if self.state == \"<third>\":\n            return \"CLEAR\"\n        return \"HOLD\"",
             "tier3_walkthrough": "Write:\nclass Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = \"open\"\n            self.opened += 1\n    def signal(self):\n        if self.state == \"open\":\n            return \"CLEAR\"\n        return \"HOLD\"\n\ng = Gate()\ng.step()\ng.step()\nprint(g.signal())\nprint(g.opened)"
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "if",
-            "elif",
-            "return",
-            "assign",
-            "math_op"
-          ]
+          "bossBattle": {
+            "boss": {
+              "name": "Lockstep Sentinel",
+              "title": "Signal Gate Keeper",
+              "spriteKey": "boss_lockstep_sentinel",
+              "element": "Copper",
+              "maxHp": 2,
+              "introDialogue": "My copper locks step in strict order! Show me a state machine that never skips a beat!",
+              "defeatDialogue": "Green light across the gate! Latch's Great Signal is CLEAR!"
+            },
+            "skillRecap": {
+              "title": "Signal Gate Skills",
+              "items": [
+                {
+                  "concept": "Remembering state",
+                  "example": "self.on = not self.on",
+                  "tip": "An object can flip a True/False switch or walk through named states."
+                },
+                {
+                  "concept": "Stepping with if / elif",
+                  "example": "if self.state == 'shut':\n    self.state = 'moving'\nelif self.state == 'moving':\n    self.state = 'open'",
+                  "tip": "Use elif so each call moves only one step forward."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step one tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Trip the copper switch"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read how many times to flip"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell(",
+                "desc": "Fire True or False at the boss"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print(",
+                "desc": "Report signal and open count"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Phase 1: Flip the Signal Lamp",
+                "mode": "maze_spell",
+                "taunt": "Reach the copper switch, flip a Lamp scan_rune() times, and cast lamp.on!",
+                "pipTip": "Move right twice to hit the switch, then make a Lamp that starts off and flips between False and True each time in a loop.",
+                "objective": "Step **right** twice and call `interact()`. Define `class Lamp:` starting `self.on = False`, with `flip(self)` toggling `self.on = not self.on`. Build `lamp = Lamp()`, call `lamp.flip()` `scan_rune()` times in a loop, and call `cast_spell(lamp.on)`.",
+                "hitReaction": "My red lock light just shorted!",
+                "failTaunt": "Step right twice, call interact(), flip Lamp scan_rune() times in a loop, and cast lamp.on!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "signal_gate",
+                  "tiles": [
+                    "######",
+                    "#..S.#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1
+                    }
+                  ],
+                  "rune": 3
+                },
+                "starterCode": {
+                  "explorer": "move_right()\nmove_right()\ninteract()\n\nclass Lamp:\n    def __init__(self):\n        self.on = False\n    def flip(self):\n        self.on = not self.____\n\nlamp = Lamp()\nfor _ in range(scan_rune()):\n    lamp.flip()\ncast_spell(lamp.on)\n",
+                  "standard": "# Step right twice, call interact()\n# Define Lamp (starts False, flip toggles self.on), flip scan_rune() times, cast lamp.on\n",
+                  "challenge": "# Reach the switch, flip a Lamp scan_rune() times, and cast lamp.on\n"
+                },
+                "referenceSolution": "move_right()\nmove_right()\ninteract()\n\nclass Lamp:\n    def __init__(self):\n        self.on = False\n    def flip(self):\n        self.on = not self.on\n\nlamp = Lamp()\nfor _ in range(scan_rune()):\n    lamp.flip()\ncast_spell(lamp.on)\n",
+                "testCode": "assert len(ARENA['switches']) >= 1, 'Step right twice and call interact()!'\nexpected = (scan_rune() % 2 == 1)\nassert lamp.on is expected, f'Expected lamp.on is {expected!r}, got {lamp.on!r}'\nassert ARENA['spells'][-1] is expected, f'Cast {expected!r}, got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "for"
+                ],
+                "hints": {
+                  "tier1_nudge": "Move right twice to hit the switch, then make a Lamp that starts off and flips between False and True each time in a loop.",
+                  "tier2_pattern": "```python\nmove_right()\nmove_right()\ninteract()\nclass Lamp:\n    def __init__(self):\n        self.on = False\n    def flip(self):\n        self.on = not self.<state>\nlamp = Lamp()\nfor _ in range(scan_rune()):\n    lamp.flip()\ncast_spell(lamp.on)\n```",
+                  "tier3_walkthrough": "```python\nmove_right()\nmove_right()\ninteract()\n\nclass Lamp:\n    def __init__(self):\n        self.on = False\n    def flip(self):\n        self.on = not self.on\n\nlamp = Lamp()\nfor _ in range(scan_rune()):\n    lamp.flip()\ncast_spell(lamp.on)\n```"
+                },
+                "variants": [
+                  {
+                    "label": "4 Flips (False)",
+                    "overrides": {
+                      "rune": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "title": "Phase 2: Throw Latch's Great Signal",
+                "mode": "arena",
+                "taunt": "Step your Gate from shut to moving to open, and send CLEAR!",
+                "pipTip": "Track state and opened on Gate. Use if/elif in step so it moves one stage per call and only adds to opened when reaching open.",
+                "objective": "Define `class Gate:` starting `self.state = \"shut\"` and `self.opened = 0`. Give it `step(self)` (`\"shut\"` -> `\"moving\"`, `\"moving\"` -> `\"open\"` and `self.opened += 1`) and `signal(self)` returning `\"CLEAR\"` if `self.state == \"open\"` else `\"HOLD\"`. Build `g = Gate()`, call `g.step()` twice, print `g.signal()` and `g.opened`, and call `cast_spell(g.signal())`.",
+                "hitReaction": "CLEAR signal received! My copper gate is wide open!",
+                "failTaunt": "Move shut -> moving -> open in step(), count opened only on opening, step twice, print signal & opened, and cast g.signal()!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "signal_gate",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = ____\n            self.opened += 1\n    def signal(self):\n        if self.state == \"open\":\n            return \"CLEAR\"\n        return \"HOLD\"\n\ng = Gate()\ng.step()\ng.step()\nprint(g.signal())\nprint(g.opened)\ncast_spell(g.signal())\n",
+                  "standard": "# Define Gate (shut -> moving -> open, counting opened) with step() and signal()\n# Step twice, print g.signal() and g.opened, and cast g.signal()\n",
+                  "challenge": "# Build Gate state machine, step twice, print signal and opened, and cast g.signal()\n"
+                },
+                "referenceSolution": "class Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = \"open\"\n            self.opened += 1\n    def signal(self):\n        if self.state == \"open\":\n            return \"CLEAR\"\n        return \"HOLD\"\n\ng = Gate()\ng.step()\ng.step()\nprint(g.signal())\nprint(g.opened)\ncast_spell(g.signal())\n",
+                "testCode": "assert g.state == 'open' and g.opened == 1, f'Expected open/1, got {g.state!r}/{g.opened!r}'\n_g = Gate()\n_g.step()\nassert _g.signal() == 'HOLD', 'A moving gate should still HOLD.'\n_g.step()\n_g.step()\nassert _g.opened == 1, 'Stepping an already-open gate should not raise opened.'\nlines = [l.strip() for l in OUTPUT.strip().splitlines()]\nassert lines == ['CLEAR', '1'], f'Expected [CLEAR, 1], got {lines!r}'\nassert ARENA['spells'][-1] == 'CLEAR', f'Cast CLEAR, got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "if",
+                  "elif",
+                  "return",
+                  "assign",
+                  "math_op"
+                ],
+                "hints": {
+                  "tier1_nudge": "Track state and opened on Gate. Use if/elif in step so it moves one stage per call and only adds to opened when reaching open.",
+                  "tier2_pattern": "```python\nclass Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = <final_state>\n            self.opened += 1\n    def signal(self):\n        if self.state == \"open\":\n            return \"CLEAR\"\n        return \"HOLD\"\ng = Gate()\ng.step()\ng.step()\nprint(g.signal())\nprint(g.opened)\ncast_spell(g.signal())\n```",
+                  "tier3_walkthrough": "```python\nclass Gate:\n    def __init__(self):\n        self.state = \"shut\"\n        self.opened = 0\n    def step(self):\n        if self.state == \"shut\":\n            self.state = \"moving\"\n        elif self.state == \"moving\":\n            self.state = \"open\"\n            self.opened += 1\n    def signal(self):\n        if self.state == \"open\":\n            return \"CLEAR\"\n        return \"HOLD\"\n\ng = Gate()\ng.step()\ng.step()\nprint(g.signal())\nprint(g.opened)\ncast_spell(g.signal())\n```"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-64-13-bonus",
@@ -5831,7 +7422,7 @@
         },
         {
           "id": "trial-64-02-06",
-          "trialType": "code",
+          "trialType": "boss_battle",
           "title": "Unlock Stonelight Courtyard (Boss)",
           "storyPrompt": "Vertex's castle gate needs double the stone blocks to open! Build a parent blueprint and a child castle blueprint that doubles the block count to break the lock.",
           "objective": "Create the class `Mesh` saving `self.verts`, and a child class `CastleMesh` of `Mesh` with a `double_verts` action taking `self` that returns `self.verts * 2`. Build a `CastleMesh` with `32`, and when its `double_verts` equals `64`, print `\"VERTEX FREE!\"`.",
@@ -5841,26 +7432,192 @@
           ],
           "shardReward": 245,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "class Mesh:\n    def __init__(self, verts):\n        self.verts = ???\n\nclass CastleMesh(???):\n    def double_verts(self):\n        return self.verts * ???\n\nif CastleMesh(32).double_verts() == 64:\n    print(\"VERTEX FREE!\")\n",
-            "standard": "",
-            "challenge": ""
-          },
-          "referenceSolution": "class Mesh:\n    def __init__(self, verts):\n        self.verts = verts\n\nclass CastleMesh(Mesh):\n    def double_verts(self):\n        return self.verts * 2\n\nif CastleMesh(32).double_verts() == 64:\n    print(\"VERTEX FREE!\")\n",
-          "testCode": "assert issubclass(CastleMesh, Mesh), \"Expected CastleMesh to inherit from Mesh: class CastleMesh(Mesh):\"\nassert CastleMesh(32).double_verts() == 64 and CastleMesh(12).double_verts() == 24, \"Expected double_verts() to return self.verts * 2\"\nimport re as _re\n_norm = lambda s: _re.sub(r\"[^\\w\\s]\", \" \", str(s).lower()).split()\n_val = OUTPUT.strip()\n_exp = 'VERTEX FREE!'\nassert _val, \"Nothing was printed yet! Make sure you call print(...).\"\nif _val != _exp:\n    if _val.lower() == _exp.lower():\n        assert False, f\"Almost! Check your capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \" \".join(_val.split()) == _exp:\n        assert False, f\"Almost! Check your spacing — expected {_exp!r}, got {_val!r}.\"\n    if _norm(_val) == _norm(_exp):\n        assert False, f\"Almost! Check your punctuation, spacing, and capitalization — expected {_exp!r}, got {_val!r}.\"\n    if \"\".join(_norm(_val)) == \"\".join(_norm(_exp)):\n        assert False, f\"Almost! Some words got squished together — expected {_exp!r}, got {_val!r}.\"\n    assert False, f\"Expected {_exp!r}, got {_val!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip taps the stone archway: 'The parent blueprint stores the block count, and the child blueprint doubles that stored count to open the gate.'",
             "tier2_pattern": "class Mesh:\n    def __init__(self, verts):\n        self.verts = <verts_in>\n\nclass CastleMesh(<ParentName>):\n    def double_verts(self):\n        return self.verts * <factor>\n\nif CastleMesh(<start>).double_verts() == <target>:\n    print(<message>)",
             "tier3_walkthrough": "Write:\nclass Mesh:\n    def __init__(self, verts):\n        self.verts = verts\n\nclass CastleMesh(Mesh):\n    def double_verts(self):\n        return self.verts * 2\n\nif CastleMesh(32).double_verts() == 64:\n    print(\"VERTEX FREE!\")"
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "def",
-            "return",
-            "if"
-          ]
+          "bossBattle": {
+            "boss": {
+              "name": "Spire Colossus",
+              "title": "Stonelight Courtyard Guard",
+              "spriteKey": "boss_spire_colossus",
+              "element": "Stone",
+              "maxHp": 2,
+              "introDialogue": "My carved spires stand on ancient blueprints! Show me a child class that builds on its parent!",
+              "defeatDialogue": "My stone pillars are crumbling! Vertex rises free over Stonelight Courtyard!"
+            },
+            "skillRecap": {
+              "title": "Stonelight Courtyard Skills",
+              "items": [
+                {
+                  "concept": "Parent and child classes",
+                  "example": "class CastleMesh(Mesh):\n    def double_verts(self):\n        return self.verts * 2",
+                  "tip": "Put the parent class name in parentheses so the child inherits its saved values."
+                },
+                {
+                  "concept": "Replacing a parent action",
+                  "example": "class StoneGuard(Guard):\n    def roar(self):\n        return 'STONE!'",
+                  "tip": "Giving a child class the same action name replaces the parent's version."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_up()",
+                "insert": "move_up()",
+                "desc": "Step one tile up"
+              },
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step one tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Strike the stone switch"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read the stone roar word"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell(",
+                "desc": "Fire the child guard's roar"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print(",
+                "desc": "Shout VERTEX FREE!"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Phase 1: Replace the Guard's Roar",
+                "mode": "maze_spell",
+                "taunt": "Step up, right, right, hit the switch, and make StoneGuard replace Guard's roar!",
+                "pipTip": "Move up and right twice to flip the switch, then create a child class of Guard whose roar action returns the scanned rune word.",
+                "objective": "Step **up**, **right**, **right** and call `interact()`. Define `class Guard:` with `roar(self)` returning `\"...\"`, and child `class StoneGuard(Guard):` replacing `roar(self)` to return `scan_rune()`. Call `cast_spell(StoneGuard().roar())`.",
+                "hitReaction": "That roar shook loose my keystone runes!",
+                "failTaunt": "Walk up, right, right, call interact(), make StoneGuard(Guard) replace roar(self) to return scan_rune(), and cast it!",
+                "arena": {
+                  "width": 6,
+                  "height": 4,
+                  "theme": "stonelight",
+                  "tiles": [
+                    "######",
+                    "#..S.#",
+                    "#....#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 2
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 4,
+                    "y": 2
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1
+                    }
+                  ],
+                  "rune": "STONELIGHT"
+                },
+                "starterCode": {
+                  "explorer": "move_up()\nmove_right()\nmove_right()\ninteract()\n\nclass Guard:\n    def roar(self):\n        return \"...\"\n\nclass StoneGuard(____):\n    def roar(self):\n        return scan_rune()\n\ncast_spell(StoneGuard().roar())\n",
+                  "standard": "# Walk up, right, right, call interact()\n# Define Guard and child StoneGuard(Guard) replacing roar(self) to return scan_rune(), then cast it\n",
+                  "challenge": "# Reach the switch, replace Guard.roar in StoneGuard(Guard), and cast StoneGuard().roar()\n"
+                },
+                "referenceSolution": "move_up()\nmove_right()\nmove_right()\ninteract()\n\nclass Guard:\n    def roar(self):\n        return \"...\"\n\nclass StoneGuard(Guard):\n    def roar(self):\n        return scan_rune()\n\ncast_spell(StoneGuard().roar())\n",
+                "testCode": "assert len(ARENA['switches']) >= 1, 'Reach the switch and call interact()!'\nassert issubclass(StoneGuard, Guard), 'StoneGuard should inherit from Guard.'\nassert ARENA['spells'][-1] == scan_rune(), f'Cast StoneGuard().roar() ({scan_rune()!r}), got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "def",
+                  "return"
+                ],
+                "hints": {
+                  "tier1_nudge": "Move up and right twice to flip the switch, then create a child class of Guard whose roar action returns the scanned rune word.",
+                  "tier2_pattern": "```python\nmove_up()\nmove_right()\nmove_right()\ninteract()\nclass Guard:\n    def roar(self):\n        return \"...\"\nclass StoneGuard(<Parent>):\n    def roar(self):\n        return scan_rune()\ncast_spell(StoneGuard().roar())\n```",
+                  "tier3_walkthrough": "```python\nmove_up()\nmove_right()\nmove_right()\ninteract()\n\nclass Guard:\n    def roar(self):\n        return \"...\"\n\nclass StoneGuard(Guard):\n    def roar(self):\n        return scan_rune()\n\ncast_spell(StoneGuard().roar())\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Roar 'VERTEX'",
+                    "overrides": {
+                      "rune": "VERTEX"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "title": "Phase 2: Unlock Stonelight Courtyard",
+                "mode": "arena",
+                "taunt": "Build CastleMesh from Mesh and double 32 vertices to 64!",
+                "pipTip": "Let CastleMesh inherit from Mesh so it gets self.verts for free, add an action that doubles it, then check 32 and cast 64.",
+                "objective": "Define `class Mesh:` saving `self.verts`, and child `class CastleMesh(Mesh):` with `double_verts(self)` returning `self.verts * 2`. If `CastleMesh(32).double_verts() == 64`, print `VERTEX FREE!` and call `cast_spell(64)`.",
+                "hitReaction": "64 vertices! My stone spire is shattering!",
+                "failTaunt": "Inherit CastleMesh(Mesh), add double_verts(self) returning self.verts * 2, print VERTEX FREE!, and cast 64!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "stonelight",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "class Mesh:\n    def __init__(self, verts):\n        self.verts = verts\n\nclass CastleMesh(____):\n    def double_verts(self):\n        return self.verts * 2\n\nif CastleMesh(32).double_verts() == 64:\n    print(\"VERTEX FREE!\")\n    cast_spell(64)\n",
+                  "standard": "# Define Mesh saving self.verts and child CastleMesh(Mesh) with double_verts(self)\n# If CastleMesh(32).double_verts() == 64, print VERTEX FREE! and cast 64\n",
+                  "challenge": "# Build CastleMesh(Mesh) with double_verts(), print VERTEX FREE! when 32 doubles to 64, and cast 64\n"
+                },
+                "referenceSolution": "class Mesh:\n    def __init__(self, verts):\n        self.verts = verts\n\nclass CastleMesh(Mesh):\n    def double_verts(self):\n        return self.verts * 2\n\nif CastleMesh(32).double_verts() == 64:\n    print(\"VERTEX FREE!\")\n    cast_spell(64)\n",
+                "testCode": "assert issubclass(CastleMesh, Mesh), 'CastleMesh should inherit from Mesh.'\nassert CastleMesh(32).double_verts() == 64 and CastleMesh(12).double_verts() == 24, 'double_verts should return self.verts * 2.'\nassert OUTPUT.strip() == 'VERTEX FREE!', f'Print VERTEX FREE!, got {OUTPUT.strip()!r}'\nassert ARENA['spells'][-1] == 64, f'Cast 64, got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "def",
+                  "return",
+                  "if"
+                ],
+                "hints": {
+                  "tier1_nudge": "Let CastleMesh inherit from Mesh so it gets self.verts for free, add an action that doubles it, then check 32 and cast 64.",
+                  "tier2_pattern": "```python\nclass Mesh:\n    def __init__(self, verts):\n        self.verts = verts\nclass CastleMesh(<Parent>):\n    def double_verts(self):\n        return self.verts * <mult>\nif CastleMesh(32).double_verts() == 64:\n    print(\"VERTEX FREE!\")\n    cast_spell(64)\n```",
+                  "tier3_walkthrough": "```python\nclass Mesh:\n    def __init__(self, verts):\n        self.verts = verts\n\nclass CastleMesh(Mesh):\n    def double_verts(self):\n        return self.verts * 2\n\nif CastleMesh(32).double_verts() == 64:\n    print(\"VERTEX FREE!\")\n    cast_spell(64)\n```"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-64-02-bonus",
@@ -6412,7 +8169,7 @@
         },
         {
           "id": "trial-64-14-04",
-          "trialType": "code",
+          "trialType": "boss_battle",
           "title": "Seal Keystone's Great Arch (Boss)",
           "storyPrompt": "Lord Null has pulled the keystone from the great arch. Build a child class that lets the parent save the span, adds a carving of its own, and reports both in one line to free Keystone.",
           "objective": "Create the class `Arch` saving `self.span`, and a child class `Keystone` of `Arch` whose `__init__` takes `self`, `span`, and `mark`, uses `super` to call the parent `__init__` with `span`, and saves `self.mark`. Give `Keystone` a `plaque` action taking `self` returning text like `Dragon arch of 20`, build `k` with `20` and `\"Dragon\"`, and print what `k.plaque` returns.",
@@ -6423,26 +8180,193 @@
           ],
           "shardReward": 250,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "class Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(???)\n        self.mark = mark\n    def plaque(self):\n        return f\"{self.mark} arch of {???}\"\n\nk = Keystone(20, \"Dragon\")\nprint(k.plaque())\n",
-            "standard": "",
-            "challenge": ""
-          },
-          "referenceSolution": "class Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(span)\n        self.mark = mark\n    def plaque(self):\n        return f\"{self.mark} arch of {self.span}\"\n\nk = Keystone(20, \"Dragon\")\nprint(k.plaque())\n",
-          "testCode": "assert k.span == 20 and k.mark == 'Dragon', 'Both the parent and child values should be saved.'\nassert k.plaque() == 'Dragon arch of 20', f\"Expected 'Dragon arch of 20', got {k.plaque()!r}\"\nassert Keystone(5, 'Pip').plaque() == 'Pip arch of 5', 'The plaque should read whatever arch it is on.'\nassert OUTPUT.strip() == 'Dragon arch of 20', f\"Expected 'Dragon arch of 20', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip lifts the keystone into place: 'The parent saves the span, the child saves the mark, and the action reads both through `self`.'",
             "tier2_pattern": "class Keystone(Arch):\n    def __init__(self, <span>, <mark>):\n        super().__init__(<span>)\n        self.<mark> = <mark>\n    def plaque(self):\n        return f\"{self.<mark>} arch of {self.<span>}\"",
             "tier3_walkthrough": "Write:\nclass Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(span)\n        self.mark = mark\n    def plaque(self):\n        return f\"{self.mark} arch of {self.span}\"\n\nk = Keystone(20, \"Dragon\")\nprint(k.plaque())"
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "self_attr",
-            "call:super",
-            "fstring",
-            "call:print"
-          ]
+          "bossBattle": {
+            "boss": {
+              "name": "Arch Warden",
+              "title": "Keystone Arch Sentinel",
+              "spriteKey": "boss_arch_warden",
+              "element": "Granite",
+              "maxHp": 2,
+              "introDialogue": "Only a child class that calls super().__init__() can hold up this granite arch!",
+              "defeatDialogue": "The granite keystone locked right into place! Keystone is free!"
+            },
+            "skillRecap": {
+              "title": "Keystone Arch Skills",
+              "items": [
+                {
+                  "concept": "Calling super().__init__()",
+                  "example": "class Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(span)\n        self.mark = mark",
+                  "tip": "Use super().__init__(...) so the parent class saves its values first, then save the child's extra values."
+                },
+                {
+                  "concept": "Formatting with f-strings",
+                  "example": "return f'{self.mark} arch of {self.span}'",
+                  "tip": "Combine both parent and child saved values in one clean f-string."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step one tile right"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Press the granite switch"
+              },
+              {
+                "fn": "scan_rune()",
+                "insert": "scan_rune()",
+                "desc": "Read [width, tag] from the rune"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell(",
+                "desc": "Fire the carved block label"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print(",
+                "desc": "Read the keystone plaque aloud"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Phase 1: Carve the Granite Block",
+                "mode": "maze_spell",
+                "taunt": "Step right twice, flip the switch, and build CarvedBlock using super().__init__(w)!",
+                "pipTip": "Move right twice and activate the switch, then let CarvedBlock run Block's setup with super() before saving its own tag.",
+                "objective": "Step **right** twice and call `interact()`. Define `class Block:` saving `self.w`, and child `class CarvedBlock(Block):` calling `super().__init__(w)` and saving `self.tag`. Read `w, tag = scan_rune()`, build `b = CarvedBlock(w, tag)`, and call `cast_spell(f\"{b.tag}:{b.w}\")`.",
+                "hitReaction": "A granite slab just shook loose from my arch!",
+                "failTaunt": "Step right twice, call interact(), call super().__init__(w) in CarvedBlock, and cast f'{b.tag}:{b.w}'!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "keystone",
+                  "tiles": [
+                    "######",
+                    "#..S.#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "switches": [
+                    {
+                      "x": 3,
+                      "y": 1
+                    }
+                  ],
+                  "rune": [
+                    12,
+                    "Granite"
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "move_right()\nmove_right()\ninteract()\n\nclass Block:\n    def __init__(self, w):\n        self.w = w\n\nclass CarvedBlock(Block):\n    def __init__(self, w, tag):\n        ____().__init__(w)\n        self.tag = tag\n\nw, tag = scan_rune()\nb = CarvedBlock(w, tag)\ncast_spell(f\"{b.tag}:{b.w}\")\n",
+                  "standard": "# Step right twice, call interact()\n# Define Block and CarvedBlock(Block) using super().__init__(w), build from scan_rune(), cast f'{b.tag}:{b.w}'\n",
+                  "challenge": "# Reach the switch, build CarvedBlock(Block) with super(), and cast f'{b.tag}:{b.w}'\n"
+                },
+                "referenceSolution": "move_right()\nmove_right()\ninteract()\n\nclass Block:\n    def __init__(self, w):\n        self.w = w\n\nclass CarvedBlock(Block):\n    def __init__(self, w, tag):\n        super().__init__(w)\n        self.tag = tag\n\nw, tag = scan_rune()\nb = CarvedBlock(w, tag)\ncast_spell(f\"{b.tag}:{b.w}\")\n",
+                "testCode": "assert len(ARENA['switches']) >= 1, 'Step right twice and call interact()!'\nassert issubclass(CarvedBlock, Block), 'CarvedBlock should inherit from Block.'\nexpected = f\"{scan_rune()[1]}:{scan_rune()[0]}\"\nassert ARENA['spells'][-1] == expected, f'Cast {expected!r}, got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "call:super",
+                  "fstring"
+                ],
+                "hints": {
+                  "tier1_nudge": "Move right twice and activate the switch, then let CarvedBlock run Block's setup with super() before saving its own tag.",
+                  "tier2_pattern": "```python\nmove_right()\nmove_right()\ninteract()\nclass Block:\n    def __init__(self, w):\n        self.w = w\nclass CarvedBlock(Block):\n    def __init__(self, w, tag):\n        super().__init__(<parent_val>)\n        self.tag = tag\nw, tag = scan_rune()\nb = CarvedBlock(w, tag)\ncast_spell(f\"{b.tag}:{b.w}\")\n```",
+                  "tier3_walkthrough": "```python\nmove_right()\nmove_right()\ninteract()\n\nclass Block:\n    def __init__(self, w):\n        self.w = w\n\nclass CarvedBlock(Block):\n    def __init__(self, w, tag):\n        super().__init__(w)\n        self.tag = tag\n\nw, tag = scan_rune()\nb = CarvedBlock(w, tag)\ncast_spell(f\"{b.tag}:{b.w}\")\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Block [8, 'Arch']",
+                    "overrides": {
+                      "rune": [
+                        8,
+                        "Arch"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "title": "Phase 2: Seal Keystone's Great Arch",
+                "mode": "arena",
+                "taunt": "Set Keystone(20, 'Dragon') into my lintel and read the plaque!",
+                "pipTip": "Have Keystone pass span to its parent with super().__init__(span), save mark on self, and format both in plaque(self).",
+                "objective": "Define `class Arch:` saving `self.span`, and child `class Keystone(Arch):` calling `super().__init__(span)`, saving `self.mark`, with `plaque(self)` returning `f\"{self.mark} arch of {self.span}\"`. Build `k = Keystone(20, \"Dragon\")`, print `k.plaque()`, and call `cast_spell(k.plaque())`.",
+                "hitReaction": "Dragon arch of 20! My archway core is open!",
+                "failTaunt": "Call super().__init__(span) in Keystone, return f'{self.mark} arch of {self.span}' in plaque(self), print and cast k.plaque()!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "keystone",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  }
+                },
+                "starterCode": {
+                  "explorer": "class Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(____)\n        self.mark = mark\n    def plaque(self):\n        return f\"{self.mark} arch of {self.span}\"\n\nk = Keystone(20, \"Dragon\")\nprint(k.plaque())\ncast_spell(k.plaque())\n",
+                  "standard": "# Define Arch and Keystone(Arch) using super().__init__(span) and plaque(self)\n# Build Keystone(20, 'Dragon'), print and cast k.plaque()\n",
+                  "challenge": "# Build Keystone(Arch) with super() and plaque(), print and cast Keystone(20, 'Dragon').plaque()\n"
+                },
+                "referenceSolution": "class Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(span)\n        self.mark = mark\n    def plaque(self):\n        return f\"{self.mark} arch of {self.span}\"\n\nk = Keystone(20, \"Dragon\")\nprint(k.plaque())\ncast_spell(k.plaque())\n",
+                "testCode": "assert issubclass(Keystone, Arch), 'Keystone should inherit from Arch.'\nassert k.span == 20 and k.mark == 'Dragon', 'Both span and mark should be saved.'\nassert k.plaque() == 'Dragon arch of 20', f'Expected Dragon arch of 20, got {k.plaque()!r}'\nassert Keystone(5, 'Sun').plaque() == 'Sun arch of 5', 'plaque should work for any span and mark.'\nassert OUTPUT.strip() == 'Dragon arch of 20', f'Print Dragon arch of 20, got {OUTPUT.strip()!r}'\nassert ARENA['spells'][-1] == 'Dragon arch of 20', f'Cast k.plaque(), got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "self_attr",
+                  "call:super",
+                  "fstring",
+                  "call:print"
+                ],
+                "hints": {
+                  "tier1_nudge": "Have Keystone pass span to its parent with super().__init__(span), save mark on self, and format both in plaque(self).",
+                  "tier2_pattern": "```python\nclass Arch:\n    def __init__(self, span):\n        self.span = span\nclass Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(span)\n        self.mark = mark\n    def plaque(self):\n        return f\"{self.<mark>} arch of {self.<span_val>}\"\nk = Keystone(20, \"Dragon\")\nprint(k.plaque())\ncast_spell(k.plaque())\n```",
+                  "tier3_walkthrough": "```python\nclass Arch:\n    def __init__(self, span):\n        self.span = span\n\nclass Keystone(Arch):\n    def __init__(self, span, mark):\n        super().__init__(span)\n        self.mark = mark\n    def plaque(self):\n        return f\"{self.mark} arch of {self.span}\"\n\nk = Keystone(20, \"Dragon\")\nprint(k.plaque())\ncast_spell(k.plaque())\n```"
+                }
+              }
+            ]
+          }
         },
         {
           "id": "trial-64-14-bonus",
@@ -7039,7 +8963,7 @@
         },
         {
           "id": "trial-64-04-06",
-          "trialType": "code",
+          "trialType": "boss_battle",
           "title": "Defeat Lord Null and Claim the 64-Bit Crown (Grand Boss)",
           "storyPrompt": "This is the final lock before Aurelion! Across Pyria's four eras you restored `[8, 8, 16, 32]` Bits: 8 in 8-Bit, 8 more to reach 16-Bit, 16 more to reach 32-Bit, and 32 more to reach 64-Bit. Unite all 64 Bits inside Pyria's royal crown to shatter Lord Null's Glitch Storm!",
           "objective": "Create the class `Relic` whose `__init__` saves `self.keeper`. Create a child class `PyriaCrown` of `Relic` whose `__init__` uses `super` to save `keeper` and also saves `self.bits`. Give `PyriaCrown` a `total` action returning the `sum` of `self.bits`, and a `status` action returning `\"64-BIT PYRIA RESTORED!\"` when `self.total` is `64` or fallback text otherwise. Build `c` from `PyriaCrown` with `\"Aurelion\"` and `era_bits`, then print what `c.status` returns, formatting any fallback text like Aurelion: 48 BITS.",
@@ -7052,30 +8976,12 @@
           ],
           "shardReward": 290,
           "unlockId": null,
-          "starterCode": {
-            "explorer": "era_bits = [8, 8, 16, 32]\n\nclass Relic:\n    def __init__(self, keeper):\n        self.keeper = keeper\n\nclass PyriaCrown(???):\n    def __init__(self, keeper, bits):\n        super().__init__(???)\n        self.bits = bits\n    def total(self):\n        return sum(self.???)\n    def status(self):\n        if self.total() == ???:\n            return \"64-BIT PYRIA RESTORED!\"\n        else:\n            return f\"{self.keeper}: {self.total()} BITS\"\n\nc = PyriaCrown(\"Aurelion\", era_bits)\nprint(c.status())\n",
-            "standard": "era_bits = [8, 8, 16, 32]\n",
-            "challenge": "era_bits = [8, 8, 16, 32]\n"
-          },
-          "referenceSolution": "era_bits = [8, 8, 16, 32]\n\nclass Relic:\n    def __init__(self, keeper):\n        self.keeper = keeper\n\nclass PyriaCrown(Relic):\n    def __init__(self, keeper, bits):\n        super().__init__(keeper)\n        self.bits = bits\n    def total(self):\n        return sum(self.bits)\n    def status(self):\n        if self.total() == 64:\n            return \"64-BIT PYRIA RESTORED!\"\n        else:\n            return f\"{self.keeper}: {self.total()} BITS\"\n\nc = PyriaCrown(\"Aurelion\", era_bits)\nprint(c.status())\n",
-          "testCode": "assert issubclass(PyriaCrown, Relic), 'PyriaCrown should inherit from Relic'\nassert c.keeper == 'Aurelion', f'Expected c.keeper to be Aurelion via super().__init__(keeper), got {getattr(c, \"keeper\", None)!r}'\nassert c.total() == 64, f'Expected c.total() to be 64, got {c.total()!r}'\nassert PyriaCrown('Spark', [8, 8]).status() == 'Spark: 16 BITS', 'Check status() when total() is not 64'\nassert OUTPUT.strip() == '64-BIT PYRIA RESTORED!', f\"Expected '64-BIT PYRIA RESTORED!', got {OUTPUT.strip()!r}\"\n",
           "hints": {
             "tier1_nudge": "Pip holds up the crown: 'The parent keeps the guardian's name, and the child keeps the four eras' bits and adds them up. One check then decides whether the crown lights.'",
             "tier2_pattern": "class Relic:\n    def __init__(self, keeper):\n        self.keeper = <keeper_in>\n\nclass PyriaCrown(<ParentName>):\n    def __init__(self, keeper, bits):\n        super().__init__(<keeper_in>)\n        self.bits = <bits_in>\n    def total(self):\n        return sum(self.<bits_field>)\n    def status(self):\n        if self.total() == <all_bits>:\n            return \"64-BIT PYRIA RESTORED!\"\n        else:\n            return f\"{self.keeper}: {self.total()} BITS\"",
             "tier3_walkthrough": "Write:\nclass Relic:\n    def __init__(self, keeper):\n        self.keeper = keeper\n\nclass PyriaCrown(Relic):\n    def __init__(self, keeper, bits):\n        super().__init__(keeper)\n        self.bits = bits\n    def total(self):\n        return sum(self.bits)\n    def status(self):\n        if self.total() == 64:\n            return \"64-BIT PYRIA RESTORED!\"\n        else:\n            return f\"{self.keeper}: {self.total()} BITS\"\n\nc = PyriaCrown(\"Aurelion\", era_bits)\nprint(c.status())"
           },
           "difficultyOverride": null,
-          "requiredConstructs": [
-            "class",
-            "def",
-            "self_attr",
-            "call:super",
-            "call:sum",
-            "if",
-            "else",
-            "return",
-            "call:print"
-          ],
           "variants": [
             {
               "overrides": {
@@ -7099,7 +9005,330 @@
               },
               "expectOutput": "64-BIT PYRIA RESTORED!"
             }
-          ]
+          ],
+          "bossBattle": {
+            "boss": {
+              "name": "Lord Null (64-Bit Sovereign)",
+              "title": "Ruler of the 64-Bit Sanctum",
+              "spriteKey": "lord_null_64bit",
+              "element": "Crown",
+              "maxHp": 3,
+              "introDialogue": "You made it through all four eras, Code-Tamer! Now face my 64-Bit Sanctum, my Glitch Shield, and the Crown itself!",
+              "defeatDialogue": "No! All 64 Bits are burning bright! Aurelion is free, and Pyria belongs to the Code-Tamers forever!"
+            },
+            "skillRecap": {
+              "title": "Grand Finale 64-Bit Skills",
+              "items": [
+                {
+                  "concept": "Sensor navigation",
+                  "example": "while not at_goal():\n    if can_move('right') and not is_hazard('right'):\n        move_right()\n    else:\n        move_down()",
+                  "tip": "Check both walls and hazards before stepping so your code works on any layout."
+                },
+                {
+                  "concept": "Error-proof loops",
+                  "example": "try:\n    power += int(x)\nexcept ValueError:\n    pass",
+                  "tip": "Catch ValueError so broken glitch strings never crash your spell."
+                },
+                {
+                  "concept": "Child classes with super()",
+                  "example": "class PyriaCrown(Relic):\n    def __init__(self, keeper, bits):\n        super().__init__(keeper)\n        self.bits = bits",
+                  "tip": "Build on the parent Relic class, total all bits with sum(), and return the crown status."
+                }
+              ]
+            },
+            "apiDocs": [
+              {
+                "fn": "at_goal()",
+                "insert": "at_goal()",
+                "desc": "True when standing on the goal switch"
+              },
+              {
+                "fn": "can_move(dir)",
+                "insert": "can_move(",
+                "desc": "True if that tile is not a wall"
+              },
+              {
+                "fn": "is_hazard(dir)",
+                "insert": "is_hazard(",
+                "desc": "True if a laser hazard is there"
+              },
+              {
+                "fn": "move_right()",
+                "insert": "move_right()",
+                "desc": "Step one tile right"
+              },
+              {
+                "fn": "move_down()",
+                "insert": "move_down()",
+                "desc": "Step one tile down"
+              },
+              {
+                "fn": "interact()",
+                "insert": "interact()",
+                "desc": "Break the sanctum outer seal"
+              },
+              {
+                "fn": "read_boss_shield()",
+                "insert": "read_boss_shield()",
+                "desc": "Read the mixed numbers and glitch strings"
+              },
+              {
+                "fn": "cast_spell(val)",
+                "insert": "cast_spell(",
+                "desc": "Fire the clean power sum at Null"
+              },
+              {
+                "fn": "print(val)",
+                "insert": "print(",
+                "desc": "Proclaim the crown status"
+              }
+            ],
+            "phases": [
+              {
+                "id": "p1",
+                "title": "Phase 1: Breach the 64-Bit Sanctum",
+                "mode": "maze",
+                "taunt": "My sanctum shifts walls and lasers! Write a loop smart enough to reach the crown switch!",
+                "pipTip": "Keep looping until you stand on the goal. Check if the right tile is both open and hazard-free before stepping right, or go down instead.",
+                "objective": "Write a `while not at_goal():` loop. If `can_move(\"right\") and not is_hazard(\"right\")`, call `move_right()`; otherwise call `move_down()`. After reaching the goal pad, call `interact()`.",
+                "hitReaction": "You crossed my sanctum without a scratch!",
+                "failTaunt": "Loop while not at_goal(): step right when can_move('right') and not is_hazard('right'), else move_down(), then interact()!",
+                "arena": {
+                  "width": 7,
+                  "height": 5,
+                  "theme": "sanctum",
+                  "tiles": [
+                    "#######",
+                    "#..H..#",
+                    "#..#..#",
+                    "#....G#",
+                    "#######"
+                  ],
+                  "heroStart": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 5,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 6,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 5,
+                    "y": 3
+                  },
+                  "switches": [
+                    {
+                      "x": 5,
+                      "y": 3
+                    }
+                  ],
+                  "hazards": [
+                    {
+                      "x": 3,
+                      "y": 1,
+                      "kind": "laser"
+                    }
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "while not at_goal():\n    if can_move(\"right\") and not is_hazard(\"right\"):\n        move_right()\n    else:\n        move_____()\ninteract()\n",
+                  "standard": "# Loop while not at_goal(): move_right() if safe and open, else move_down()\n# Then call interact() on the goal switch\n",
+                  "challenge": "# Navigate around walls and lasers to the goal switch and call interact()\n"
+                },
+                "referenceSolution": "while not at_goal():\n    if can_move(\"right\") and not is_hazard(\"right\"):\n        move_right()\n    else:\n        move_down()\ninteract()\n",
+                "testCode": "assert at_goal(), 'Stop on the glowing goal pad!'\nassert len(ARENA['switches']) >= 1, 'Call interact() once you reach the goal pad!'\nassert ARENA['hazardsHit'] == 0, 'Avoid every laser hazard!'",
+                "requiredConstructs": [
+                  "while",
+                  "if",
+                  "else"
+                ],
+                "hints": {
+                  "tier1_nudge": "Keep looping until you stand on the goal. Check if the right tile is both open and hazard-free before stepping right, or go down instead.",
+                  "tier2_pattern": "```python\nwhile not at_goal():\n    if can_move(\"right\") and not is_hazard(\"right\"):\n        move_right()\n    else:\n        <other_move>()\ninteract()\n```",
+                  "tier3_walkthrough": "```python\nwhile not at_goal():\n    if can_move(\"right\") and not is_hazard(\"right\"):\n        move_right()\n    else:\n        move_down()\ninteract()\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Shifted Lasers",
+                    "overrides": {
+                      "tiles": [
+                        "#######",
+                        "#.H...#",
+                        "#...#.#",
+                        "#....G#",
+                        "#######"
+                      ],
+                      "hazards": [
+                        {
+                          "x": 2,
+                          "y": 1,
+                          "kind": "laser"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "title": "Phase 2: Shield Against Null's Final Glitch",
+                "mode": "arena",
+                "taunt": "My shield is packed with corrupt glitch text! Try summing the real numbers without crashing!",
+                "pipTip": "Loop over every string in the boss shield, try converting it to a whole number and adding it to power, and catch ValueError to skip bad text.",
+                "objective": "Read `items = read_boss_shield()`. Start `power = 0`, loop over `items`, and use `try:` with `power += int(x)` and `except ValueError: pass` to skip glitch strings. Then call `cast_spell(power)`.",
+                "hitReaction": "Impossible! You filtered out every single glitch!",
+                "failTaunt": "Loop over read_boss_shield(), wrap power += int(x) in try / except ValueError: pass, and cast power!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "sanctum",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "shield": [
+                    "16",
+                    "NULL",
+                    "24",
+                    "??",
+                    "24"
+                  ]
+                },
+                "starterCode": {
+                  "explorer": "power = 0\nfor x in read_boss_shield():\n    try:\n        power += int(x)\n    except ____:\n        pass\ncast_spell(power)\n",
+                  "standard": "# Loop over read_boss_shield(), add int(x) to power inside try/except ValueError, and cast power\n",
+                  "challenge": "# Sum all valid integer strings from read_boss_shield() with try/except ValueError and cast power\n"
+                },
+                "referenceSolution": "power = 0\nfor x in read_boss_shield():\n    try:\n        power += int(x)\n    except ValueError:\n        pass\ncast_spell(power)\n",
+                "testCode": "expected = sum(int(x) for x in read_boss_shield() if x.lstrip('-').isdigit())\nassert power == expected, f'Expected power == {expected}, got {power!r}'\nassert ARENA['spells'][-1] == expected, f'Cast power ({expected}), got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "for",
+                  "try",
+                  "except"
+                ],
+                "hints": {
+                  "tier1_nudge": "Loop over every string in the boss shield, try converting it to a whole number and adding it to power, and catch ValueError to skip bad text.",
+                  "tier2_pattern": "```python\npower = 0\nfor x in read_boss_shield():\n    try:\n        power += int(x)\n    except <ErrorType>:\n        pass\ncast_spell(power)\n```",
+                  "tier3_walkthrough": "```python\npower = 0\nfor x in read_boss_shield():\n    try:\n        power += int(x)\n    except ValueError:\n        pass\ncast_spell(power)\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Extra Glitches",
+                    "overrides": {
+                      "shield": [
+                        "ERR",
+                        "8",
+                        "16",
+                        "VOID",
+                        "8"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "p3",
+                "title": "Phase 3: Claim the 64-Bit Crown",
+                "mode": "arena",
+                "taunt": "One final test! Build PyriaCrown from Relic, sum era_bits, and restore all 64 Bits!",
+                "pipTip": "Have PyriaCrown inherit from Relic, pass keeper to super().__init__, sum self.bits in total(), and return the victory line when total is 64 or the bit count otherwise.",
+                "objective": "Define `class Relic:` saving `self.keeper`, and child `class PyriaCrown(Relic):` calling `super().__init__(keeper)` and saving `self.bits`. Add `total(self)` returning `sum(self.bits)` and `status(self)` returning `\"64-BIT PYRIA RESTORED!\"` if `self.total() == 64` else `f\"{self.keeper}: {self.total()} BITS\"`. Build `c = PyriaCrown(\"Aurelion\", era_bits)` (using the arena's `era_bits`), print `c.status()`, and call `cast_spell(c.status())`.",
+                "hitReaction": "64-BIT PYRIA RESTORED! My reign is over!",
+                "failTaunt": "Define Relic and PyriaCrown(Relic) with super().__init__(keeper), total() using sum(self.bits), and status(), then print and cast c.status()!",
+                "arena": {
+                  "width": 6,
+                  "height": 3,
+                  "theme": "sanctum",
+                  "tiles": [
+                    "######",
+                    "#.G..#",
+                    "######"
+                  ],
+                  "heroStart": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "bossPos": {
+                    "x": 4,
+                    "y": 1
+                  },
+                  "dragonPos": {
+                    "x": 5,
+                    "y": 0
+                  },
+                  "castPad": {
+                    "x": 2,
+                    "y": 1
+                  },
+                  "envVars": {
+                    "era_bits": [
+                      8,
+                      8,
+                      16,
+                      32
+                    ]
+                  }
+                },
+                "starterCode": {
+                  "explorer": "class Relic:\n    def __init__(self, keeper):\n        self.keeper = keeper\n\nclass PyriaCrown(Relic):\n    def __init__(self, keeper, bits):\n        super().__init__(keeper)\n        self.bits = bits\n    def total(self):\n        return sum(self.bits)\n    def status(self):\n        if self.total() == 64:\n            return \"64-BIT PYRIA RESTORED!\"\n        else:\n            return f\"{self.keeper}: {self.total()} BITS\"\n\nc = PyriaCrown(\"Aurelion\", era_bits)\nprint(c.status())\ncast_spell(____)\n",
+                  "standard": "# Define Relic and PyriaCrown(Relic) using super().__init__(keeper), total(), and status()\n# Build c = PyriaCrown('Aurelion', era_bits), print and cast c.status()\n",
+                  "challenge": "# Build PyriaCrown(Relic) with super(), total(), and status(), then print and cast c.status()\n"
+                },
+                "referenceSolution": "class Relic:\n    def __init__(self, keeper):\n        self.keeper = keeper\n\nclass PyriaCrown(Relic):\n    def __init__(self, keeper, bits):\n        super().__init__(keeper)\n        self.bits = bits\n    def total(self):\n        return sum(self.bits)\n    def status(self):\n        if self.total() == 64:\n            return \"64-BIT PYRIA RESTORED!\"\n        else:\n            return f\"{self.keeper}: {self.total()} BITS\"\n\nc = PyriaCrown(\"Aurelion\", era_bits)\nprint(c.status())\ncast_spell(c.status())\n",
+                "testCode": "assert issubclass(PyriaCrown, Relic), 'PyriaCrown should inherit from Relic.'\nassert c.keeper == 'Aurelion', 'Save keeper via super().__init__(keeper).'\nexp_total = sum(era_bits)\nexp_status = '64-BIT PYRIA RESTORED!' if exp_total == 64 else f'Aurelion: {exp_total} BITS'\nassert c.total() == exp_total, f'Expected total() == {exp_total}, got {c.total()!r}'\nassert c.status() == exp_status, f'Expected {exp_status!r}, got {c.status()!r}'\nassert OUTPUT.strip() == exp_status, f'Print {exp_status!r}, got {OUTPUT.strip()!r}'\nassert ARENA['spells'][-1] == exp_status, f'Cast {exp_status!r}, got {ARENA[\"spells\"][-1]!r}'",
+                "requiredConstructs": [
+                  "class",
+                  "def",
+                  "self_attr",
+                  "call:super",
+                  "call:sum",
+                  "if",
+                  "else",
+                  "return",
+                  "call:print"
+                ],
+                "hints": {
+                  "tier1_nudge": "Have PyriaCrown inherit from Relic, pass keeper to super().__init__, sum self.bits in total(), and return the victory line when total is 64 or the bit count otherwise.",
+                  "tier2_pattern": "```python\nclass Relic:\n    def __init__(self, keeper): self.keeper = keeper\nclass PyriaCrown(Relic):\n    def __init__(self, keeper, bits):\n        super().__init__(keeper)\n        self.bits = bits\n    def total(self):\n        return sum(self.bits)\n    def status(self):\n        if self.total() == 64:\n            return \"64-BIT PYRIA RESTORED!\"\n        else:\n            return f\"{self.keeper}: {self.total()} BITS\"\nc = PyriaCrown(\"Aurelion\", era_bits)\nprint(c.status())\ncast_spell(c.status())\n```",
+                  "tier3_walkthrough": "```python\nclass Relic:\n    def __init__(self, keeper):\n        self.keeper = keeper\n\nclass PyriaCrown(Relic):\n    def __init__(self, keeper, bits):\n        super().__init__(keeper)\n        self.bits = bits\n    def total(self):\n        return sum(self.bits)\n    def status(self):\n        if self.total() == 64:\n            return \"64-BIT PYRIA RESTORED!\"\n        else:\n            return f\"{self.keeper}: {self.total()} BITS\"\n\nc = PyriaCrown(\"Aurelion\", era_bits)\nprint(c.status())\ncast_spell(c.status())\n```"
+                },
+                "variants": [
+                  {
+                    "label": "Partial 48 Bits",
+                    "envVars": {
+                      "era_bits": [
+                        8,
+                        8,
+                        16,
+                        16
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "trial-64-04-bonus",

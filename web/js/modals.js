@@ -3,8 +3,8 @@
 import { audio } from './audio.js?v=20261201c';
 import { t, tPlural } from './i18n.js?v=20261130c';
 import { music } from './music.js?v=20261201c';
-import { pyRunner } from './pyRunner.js?v=20261202a';
-import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261202a';
+import { pyRunner } from './pyRunner.js?v=20261202b';
+import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261202b';
 import { phaseTests, runsFromResult } from './bossTests.js?v=20261130a';
 import {
   attachAutocomplete,
@@ -1556,10 +1556,29 @@ export class ModalManager {
       return raw.replace(/^dragon-/, '');
     };
 
-    const bossEraKey = era?.id === 'era-03-32bit' ? '32bit' : era?.id === 'era-02-16bit' ? '16bit' : '8bit';
+    const bossEraKey = era?.id === 'era-04-64bit'
+      ? '64bit'
+      : era?.id === 'era-03-32bit'
+        ? '32bit'
+        : era?.id === 'era-02-16bit'
+          ? '16bit'
+          : '8bit';
 
     const getArenaThemeForRealm = () => {
       const id = String(realm?.id || '');
+      // Era 4 (64-Bit N64) — match specific Era 4 realm IDs first so courtyard/terrace never collide with Era 2
+      if (id === 'realm-64-01-valley') return 'valley';
+      if (id === 'realm-64-07-mesh') return 'mesh';
+      if (id === 'realm-64-08-terrace') return 'beacon_terrace';
+      if (id === 'realm-64-09-mounting') return 'mounting';
+      if (id === 'realm-64-10-hive') return 'hive';
+      if (id === 'realm-64-11-scale') return 'scale';
+      if (id === 'realm-64-12-crest') return 'crest';
+      if (id === 'realm-64-05-workshop') return 'polyforge';
+      if (id === 'realm-64-13-signal') return 'signal_gate';
+      if (id === 'realm-64-02-courtyard') return 'stonelight';
+      if (id === 'realm-64-14-keystone') return 'keystone';
+      if (id === 'realm-64-04-sanctum') return 'sanctum';
       // Era 3 (32-Bit PS1) — match specific Era 3 realm IDs first so foundry/vault/bastion/citadel never collide
       if (id === 'realm-32-01-highlands') return 'highlands';
       if (id === 'realm-32-07-stepstone') return 'stepstone';
