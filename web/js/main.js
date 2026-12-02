@@ -30,8 +30,8 @@ import {
   redeemHeroPlayToken,
   logoutSession,
 } from './api.js?v=20261130a';
-import { audio } from './audio.js?v=20261127zb';
-import { music, resolveRegionTheme } from './music.js?v=20261201a';
+import { audio } from './audio.js?v=20261201c';
+import { music, resolveRegionTheme } from './music.js?v=20261201c';
 import { pyRunner } from './pyRunner.js?v=20261201b';
 import { attachAutocomplete, buildCharCreateSuggestions } from './autocomplete.js?v=20261130b';
 import { SpriteManager } from './sprites.js?v=20261130a';
@@ -49,14 +49,14 @@ import {
   attachCodeGutter,
   resolveBonusKitEquip,
   wireQuickKeysBar,
-} from './modals.js?v=20261201b';
+} from './modals.js?v=20261201c';
 import {
   getStoryCutscenes,
   isCutsceneActive,
   isDragonFreedomActive,
   playCutscene,
   playDragonFreedom,
-} from './cutscene.js?v=20261130e';
+} from './cutscene.js?v=20261201c';
 import { AppRouter } from './router.js?v=20261127l';
 import {
   DEFAULT_FAMILIARITY_ID,
@@ -822,10 +822,21 @@ async function runStoryCutsceneById(cutsceneId, { markSeen = false } = {}) {
     save.seenCutscenes = [...seen];
     await persistSave();
   }
+  const isEraTransition = cutsceneId.startsWith('era-transition-');
+  const transitionBeat = isEraTransition ? cs.beats.find((b) => b.eraTransition) : null;
+  const prevMusicEra = music.era;
+
   state.world?.setPaused(true);
-  music.setDucked(true);
-  if (cutsceneId.startsWith('era-transition-')) {
-    audio.playDragonRescue();
+  if (isEraTransition) {
+    // Play dedicated Era Ascension music starting in the previous era,
+    // then upgrade it live to the new era as the golden laser sweeps across!
+    if (transitionBeat?.eraTransition?.fromEra) {
+      music.setEra(transitionBeat.eraTransition.fromEra);
+    }
+    music.setDucked(false);
+    music.setTheme('eraTransition', { debounce: false });
+  } else {
+    music.setDucked(true);
   }
   await playCutscene({
     id: cutsceneId,
@@ -837,8 +848,14 @@ async function runStoryCutsceneById(cutsceneId, { markSeen = false } = {}) {
     eraKey: cs.eraKey || '8bit',
     realmId: cs.realmId || 'realm-01-meadow',
     finalButtonLabel: cs.finalButtonLabel || 'Continue ▸',
+    onEraUpgrade: isEraTransition ? (toEra) => music.setEra(toEra) : null,
   });
-  music.setDucked(false);
+  if (isEraTransition) {
+    music.setEra(save?.visualEra ? normalizeVisualEra(save.visualEra) : prevMusicEra);
+    restoreOverworldMusic();
+  } else {
+    music.setDucked(false);
+  }
   state.world?.setPaused(false);
 }
 
