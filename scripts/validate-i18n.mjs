@@ -34,6 +34,7 @@ import {
 import { SUPPORTED_LOCALES } from '../web/js/i18n.js';
 import { messages as englishUi } from '../web/i18n/en.js';
 import { checkI18nCalls } from './i18n-code-checks.mjs';
+import { expectedManifest } from './i18n-scaffold.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const problems = [];
@@ -62,6 +63,37 @@ const readJson = (rel) => JSON.parse(read(rel));
     }
   }
 }
+
+// ---- which locales to check ----------------------------------------------
+// Every locale with files on disk, not only the shipped ones: a translation
+// is written before its language is switched on, and mistakes in it should
+// surface while it is being written. Staleness is the exception. For a shipped
+// locale it fails, because a player would see English where they had a
+// translation. For one still in progress it is only reported, so editing
+// English does not turn CI red on unrelated work.
+const shippedLocales = new Set(SUPPORTED_LOCALES.filter((l) => l !== 'en'));
+const localesOnDisk = new Set([
+  ...(fs.existsSync(path.join(ROOT, 'content/i18n'))
+    ? fs
+        .readdirSync(path.join(ROOT, 'content/i18n'))
+        .filter((d) => fs.statSync(path.join(ROOT, 'content/i18n', d)).isDirectory())
+    : []),
+  ...fs
+    .readdirSync(path.join(ROOT, 'web/i18n'))
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => f.slice(0, -'.json'.length)),
+]);
+const localesToCheck = [...new Set([...shippedLocales, ...localesOnDisk])].sort();
+
+/** Fails for a shipped locale, notes for one still being translated. */
+function staleProblem(locale, where, detail) {
+  if (shippedLocales.has(locale)) fail(where, detail);
+  else staleNotes.push(`${where}: ${detail}`);
+}
+const staleNotes = [];
+const restampHint = (locale) =>
+  `Retranslate it, then run \`node scripts/i18n-scaffold.mjs ${locale} --restamp\`, ` +
+  'or empty its text to fall back to English.';
 
 // ---- 2 & 3. UI catalog vs the markup it came from --------------------------
 {
@@ -145,29 +177,40 @@ const readJson = (rel) => JSON.parse(read(rel));
   }
 
   // Locale catalogs may only use keys English defines.
-  for (const locale of SUPPORTED_LOCALES) {
-    if (locale === 'en') continue;
+  for (const locale of localesToCheck) {
     const rel = `web/i18n/${locale}.json`;
     if (!fs.existsSync(path.join(ROOT, rel))) {
-      fail(rel, `locale "${locale}" is in SUPPORTED_LOCALES but has no UI catalog`);
+      if (shippedLocales.has(locale)) {
+        fail(rel, `locale "${locale}" is in SUPPORTED_LOCALES but has no UI catalog`);
+      }
       continue;
     }
     const catalog = readJson(rel);
     const unknown = Object.keys(catalog).filter((key) => !(key in englishUi));
     if (unknown.length > 0) {
-      fail(rel, `${unknown.length} key(s) not in English: ${unknown.slice(0, 5).join(', ')}`);
+      fail(
+        rel,
+        `${unknown.length} key(s) not in English: ${unknown.slice(0, 5).join(', ')}. ` +
+          `Run \`node scripts/i18n-scaffold.mjs ${locale}\` to drop them.`
+      );
     }
-    const translated = Object.keys(englishUi).filter(
-      (key) => typeof catalog[key] === 'string' && catalog[key] !== ''
-    ).length;
-    notes.push(
-      `UI  ${locale}: ${translated}/${Object.keys(englishUi).length} keys ` +
-        `(${pct(translated, Object.keys(englishUi).length)})`
-    );
-    for (const [key, text] of Object.entries(catalog)) {
-      if (typeof text !== 'string' || !(key in englishUi)) continue;
+    let translated = 0;
+    for (const [key, entry] of Object.entries(catalog)) {
+      if (!(key in englishUi)) continue;
+      const text = typeof entry === 'string' ? entry : entry?.text;
+      if (typeof text !== 'string' || text === '') continue;
+      if (typeof entry === 'object' && (entry.stale || (entry.src && entry.src !== sourceHash(englishUi[key])))) {
+        staleProblem(locale, rel, `"${key}" is stale: the English changed since it was translated. ${restampHint(locale)}`);
+        continue;
+      }
       checkMarkupParity(rel, key, englishUi[key], text);
+      translated += 1;
     }
+    const total = Object.keys(englishUi).length;
+    notes.push(
+      `UI  ${locale}${shippedLocales.has(locale) ? '' : ' (in progress)'}: ` +
+        `${translated}/${total} keys (${pct(translated, total)})`
+    );
   }
 }
 
@@ -191,41 +234,36 @@ for (const rel of contentFiles) {
   for (const value of strings.values()) if (value.kind === 'prose') totalProse += 1;
 }
 
-for (const locale of SUPPORTED_LOCALES) {
-  if (locale === 'en') continue;
+for (const locale of localesToCheck) {
   const dir = path.join(ROOT, 'content/i18n', locale);
   if (!fs.existsSync(dir)) {
     notes.push(`content ${locale}: no overlays yet (everything falls back to English)`);
     continue;
   }
   // The runtime only fetches overlays the manifest lists, so a file missing
-  // from it is a translation that silently never reaches a player.
+  // from it is a translation that silently never reaches a player, and an
+  // extra one is a fetch that changes nothing.
   const manifestRel = `content/i18n/${locale}/manifest.json`;
-  const onDisk = contentFiles.filter((rel) =>
-    fs.existsSync(path.join(ROOT, `content/i18n/${locale}/${rel}`))
-  );
-  if (!fs.existsSync(path.join(ROOT, manifestRel))) {
+  const expected = expectedManifest(ROOT, locale).files;
+  const listed = fs.existsSync(path.join(ROOT, manifestRel))
+    ? readJson(manifestRel).files || []
+    : [];
+  const missingFromManifest = expected.filter((rel) => !listed.includes(rel));
+  const extraInManifest = listed.filter((rel) => !expected.includes(rel));
+  if (missingFromManifest.length > 0 || extraInManifest.length > 0) {
     fail(
       manifestRel,
-      `missing, so none of the ${onDisk.length} overlay file(s) for "${locale}" would load. ` +
-        'Run `node scripts/i18n-extract.mjs --manifests`.'
+      [
+        missingFromManifest.length
+          ? `does not list ${missingFromManifest.join(', ')}, so those translations never load`
+          : '',
+        extraInManifest.length
+          ? `lists ${extraInManifest.join(', ')}, which hold no live translation`
+          : '',
+      ]
+        .filter(Boolean)
+        .join('; ') + `. Run \`node scripts/i18n-scaffold.mjs ${locale}\`.`
     );
-  } else {
-    const listed = new Set(readJson(manifestRel).files || []);
-    const unlisted = onDisk.filter((rel) => !listed.has(rel));
-    const phantom = [...listed].filter(
-      (rel) => !fs.existsSync(path.join(ROOT, `content/i18n/${locale}/${rel}`))
-    );
-    if (unlisted.length > 0) {
-      fail(
-        manifestRel,
-        `does not list ${unlisted.join(', ')}, so those translations would never load. ` +
-          'Run `node scripts/i18n-extract.mjs --manifests`.'
-      );
-    }
-    if (phantom.length > 0) {
-      fail(manifestRel, `lists file(s) that do not exist: ${phantom.join(', ')}`);
-    }
   }
 
   let translated = 0;
@@ -247,13 +285,13 @@ for (const locale of SUPPORTED_LOCALES) {
         continue;
       }
       const stamped = typeof entry === 'string' ? null : entry.src;
-      if (!stamped) {
+      if (!stamped && !entry?.stale) {
         fail(overlayRel, `"${key}" has no src hash, so drift cannot be detected`);
-      } else if (stamped !== sourceHash(source.text)) {
-        fail(
+      } else if (entry?.stale || stamped !== sourceHash(source.text)) {
+        staleProblem(
+          locale,
           overlayRel,
-          `"${key}" is stale: the English text changed since it was translated. ` +
-            'Retranslate it and restamp src, or delete the entry to fall back to English.'
+          `"${key}" is stale: the English text changed since it was translated. ${restampHint(locale)}`
         );
         continue;
       }
@@ -266,7 +304,10 @@ for (const locale of SUPPORTED_LOCALES) {
       }
     }
   }
-  notes.push(`content ${locale}: ${translated}/${totalProse} prose strings (${pct(translated, totalProse)})`);
+  notes.push(
+    `content ${locale}${shippedLocales.has(locale) ? '' : ' (in progress)'}: ` +
+      `${translated}/${totalProse} prose strings (${pct(translated, totalProse)})`
+  );
 }
 
 // ---- ratchet on prose still hardcoded in web/js --------------------------
@@ -452,8 +493,41 @@ function checkCodeCommentsOnly(where, key, english, translated) {
   }
 }
 
+// ---- one copy of the i18n runtime ------------------------------------------
+// Each `?v=` query is a separate URL, so two specifiers for i18n.js load two
+// copies of it, each with its own active locale and catalogs. setLocale()
+// would then switch one copy while t() in some modules read the other.
+{
+  const specifiers = new Map();
+  const jsDir = path.join(ROOT, 'web/js');
+  for (const name of fs.readdirSync(jsDir).filter((f) => f.endsWith('.js'))) {
+    const src = fs.readFileSync(path.join(jsDir, name), 'utf8');
+    for (const m of src.matchAll(/from\s+'(\.\/(?:i18n|contentI18n)\.js(?:\?[^']*)?)'/g)) {
+      const module = m[1].split('?')[0];
+      if (!specifiers.has(module)) specifiers.set(module, new Map());
+      const seen = specifiers.get(module);
+      if (!seen.has(m[1])) seen.set(m[1], []);
+      seen.get(m[1]).push(`web/js/${name}`);
+    }
+  }
+  for (const [module, seen] of specifiers) {
+    if (seen.size > 1) {
+      fail(
+        'web/js',
+        `${module} is imported under ${seen.size} different URLs, which loads it more than once: ` +
+          [...seen].map(([spec, files]) => `${spec} (${files.join(', ')})`).join('; ')
+      );
+    }
+  }
+}
+
 // ---- report ---------------------------------------------------------------
 for (const note of notes) console.log(`  ${note}`);
+if (staleNotes.length > 0) {
+  console.log(`  ${staleNotes.length} stale entr(y/ies) in locales not yet shipped (not a failure):`);
+  for (const note of staleNotes.slice(0, 5)) console.log(`    ${note}`);
+  if (staleNotes.length > 5) console.log(`    … and ${staleNotes.length - 5} more`);
+}
 
 if (problems.length > 0) {
   console.error(`\nTranslation check failed with ${problems.length} problem(s):\n`);

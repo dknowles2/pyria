@@ -61,10 +61,16 @@ English is the **single source of truth**. Translations are overlays in
   alone — those need one key holding the markup and a `{placeholder}`, or a
   translator gets fragments they cannot reorder. See
   `docs/translation-support.md` section 0.
-- After adding or removing an overlay file, run
-  `node scripts/i18n-extract.mjs --manifests`. The runtime only loads overlays
-  listed in `content/i18n/<locale>/manifest.json`, so an unlisted translation
-  silently never reaches a player; `npm run test:i18n` catches the drift.
+- Create and maintain a locale's files with
+  `node scripts/i18n-scaffold.mjs <locale>`, never by hand. It writes every
+  overlay, the UI catalog and the manifest, keeps translations across English
+  edits, and marks the ones English moved under as `stale`. Run it after
+  translating too: the runtime only loads overlays the manifest lists, so an
+  unlisted translation silently never reaches a player. After retranslating a
+  stale entry, delete its `"stale": true` line and run it with `--restamp`.
+- Every module imports `i18n.js` under the same `?v=` URL. When you bump it,
+  bump it everywhere: a second URL loads a second copy of the runtime with its
+  own active locale. `npm run test:i18n` fails if they differ.
 - `web/js/contentI18n.js` decides which content fields are translatable. A field
   not listed there is frozen, so a new content field defaults to untranslated
   and has to be added deliberately.
@@ -88,8 +94,9 @@ English is the **single source of truth**. Translations are overlays in
   numbers, names and content strings. Building `<strong>${n} more</strong>` in
   JS and passing it in leaves the word "more" in English in every language.
 - When you edit English text that has translations, their `src` hash stops
-  matching and `test:i18n` reports them stale; the runtime falls back to English
-  for those keys until they are retranslated.
+  matching and the runtime falls back to English for those keys until they are
+  retranslated. `test:i18n` fails on that for a shipped locale and only reports
+  it for one still in progress.
 - Rule 0 in `.agents/rules/lesson-authoring.md` is about English. Each locale
   needs its own style guide and jargon list; `npm run test:text` stays
   English-only.
