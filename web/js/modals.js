@@ -1,11 +1,11 @@
 // Interactive Modals: NPC Dialogue, Chest Pickup, Python Trial, Bram's Workshop, Dragon Rescue
 
 import { audio } from './audio.js?v=20261201c';
-import { t, tPlural } from './i18n.js?v=20261201c';
+import { t, tPlural } from './i18n.js?v=20261203c';
 import { renderLanguageSelectHtml } from './languagePicker.js?v=20261201a';
 import { music } from './music.js?v=20261201c';
-import { pyRunner } from './pyRunner.js?v=20261203b';
-import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261203b';
+import { pyRunner } from './pyRunner.js?v=20261203c';
+import { BossArenaRenderer, drawBossPortrait } from './bossArena.js?v=20261203c';
 import { phaseTests, runsFromResult } from './bossTests.js?v=20261130a';
 import {
   attachAutocomplete,
@@ -13,14 +13,14 @@ import {
   buildTrialSuggestions,
   buildWorkshopSuggestions,
   mergeLiveCodeSuggestions,
-} from './autocomplete.js?v=20261203b';
+} from './autocomplete.js?v=20261203c';
 import { renderQrSvg } from './qr.js?v=20261127n';
 import {
   buildChallengeObjectiveHtml,
   renderSafeMarkdown,
   resolveBonusKitEquip,
   resolveDifficulty,
-} from './onboarding.js?v=20261203b';
+} from './onboarding.js?v=20261203c';
 
 export {
   buildChallengeObjectiveHtml,
@@ -3102,10 +3102,19 @@ export class ModalManager {
         const shardMatch = String(res.errorMessage || '').match(
           /Not enough Byte Shards for (.+?)! You need (\d+) Shards, but you have (\d+)/i
         );
-        if (shardMatch) {
-          const itemName = shardMatch[1];
-          const neededCost = Number(shardMatch[2]);
-          const leftAtFailure = Number(shardMatch[3]);
+        const budgetErr =
+          res.budgetError ||
+          (shardMatch
+            ? {
+                item: shardMatch[1],
+                need: Number(shardMatch[2]),
+                have: Number(shardMatch[3]),
+              }
+            : null);
+        if (budgetErr) {
+          const itemName = budgetErr.item;
+          const neededCost = budgetErr.need;
+          const leftAtFailure = budgetErr.have;
           const spentEarlier = Math.max(0, startShards - leftAtFailure);
           const missing = Math.max(1, neededCost - leftAtFailure);
           const lineTag = res.errorLine

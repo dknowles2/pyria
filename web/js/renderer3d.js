@@ -1,6 +1,6 @@
 // Zero-dependency 32-Bit (PS1/GBA Isometric 2.5D) & 64-Bit (Nintendo 64 Canvas 2D Fallback) Renderers
 
-import { t } from './i18n.js?v=20261201c';
+import { t } from './i18n.js?v=20261203c';
 
 const ISO_HW = 30;
 const ISO_HH = 15;

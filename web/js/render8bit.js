@@ -1,7 +1,7 @@
 // Crisp 8-Bit NES Overworld, Shadow, Wayfinder & Minimap Rendering Helpers
 // Strictly 3px (RENDER_SCALE) pixel-snapped NES aesthetics — zero smooth gradients or blur.
 
-import { t } from './i18n.js?v=20261201c';
+import { t } from './i18n.js?v=20261203c';
 
 export const SCALE_8BIT = 3;
 export const TILE_PX_8BIT = 16 * SCALE_8BIT; // 48px

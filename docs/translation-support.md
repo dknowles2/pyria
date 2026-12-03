@@ -15,13 +15,14 @@ Tracking issue: https://github.com/dknowles2/pyria/issues/194
 | --- | --- |
 | Locale resolution, catalogs, `t()`, `tPlural()`, DOM hydration | [web/js/i18n.js](../web/js/i18n.js) |
 | Which content strings may be translated, how they are keyed, overlay merge | [web/js/contentI18n.js](../web/js/contentI18n.js) |
-| English UI catalog (721 keys) | [web/i18n/en.js](../web/i18n/en.js) |
+| English UI catalog (873 keys, including `sandbox.*`) | [web/i18n/en.js](../web/i18n/en.js) |
 | Content overlay loading and the per-locale overlay manifest | `fetchEra` / `fetchMap` / `localizeConfig` in [web/js/api.js](../web/js/api.js) |
 | Per-hero `locale` preference, and the one route a hero can set it through | [worker/types.ts](../worker/types.ts), [worker/validation.ts](../worker/validation.ts), `PUT /api/saves/:id/locale` in [worker/index.ts](../worker/index.ts) |
 | Language picker: title screen, game menu, Parent Console | [web/js/languagePicker.js](../web/js/languagePicker.js) |
 | Writes and maintains one locale's overlays, UI catalog and manifest | [scripts/i18n-scaffold.mjs](../scripts/i18n-scaffold.mjs) |
 | Translates the strings inside a trial's Python and proves it still grades (§5) | [scripts/i18n_trial_strings.py](../scripts/i18n_trial_strings.py), grading with [scripts/trial_runner.py](../scripts/trial_runner.py) |
 | Marks `data-i18n` in the HTML and converts template-literal text in `web/js` | [scripts/i18n-extract.mjs](../scripts/i18n-extract.mjs) |
+| Per-locale style guides & glossaries | [docs/i18n/de-style.md](i18n/de-style.md) |
 | `npm run test:i18n` | [scripts/validate-i18n.mjs](../scripts/validate-i18n.mjs) |
 
 To add, say, Spanish:
@@ -296,8 +297,13 @@ catalog templates — `pip.error.attributeError` with `{objType}`, `{attrName}`,
 `{line}`. Its assertions in `web/js/pyRunner.test.mjs` are English; pin those
 tests to `locale: 'en'`.
 
-`web/py-sandbox.html` carries ~24 player-facing prose strings inside the Python
-shim. They need the same treatment, passed in from the host page.
+`web/py-sandbox.html` Python-shim prose lives under `sandbox.*` keys in
+[web/i18n/en.js](../web/i18n/en.js). `getSandboxMessages()` in
+[web/js/pyRunner.js](../web/js/pyRunner.js) attaches the active locale's map
+to every sandbox run payload, while `web/py-sandbox.html` keeps safe English
+defaults for standalone fallback runs (plus a structured `budgetError` payload
+for Bram's Workshop shard shortages). `npm run test:i18n` verifies every
+`sandbox.*` key used in `web/py-sandbox.html` exists in `web/i18n/en.js`.
 
 ## 4. Locale selection and persistence
 
@@ -390,9 +396,9 @@ in the overlay as `trialCode`, which is what ships; the tables are stripped by
 the asset build. The scaffold regenerates it on every run and lists any trial
 whose table does not work, which then has no `trialCode`.
 
-Checked against the whole curriculum by translating every listed string with
-ROT13 (which keeps lengths, joins and case): all 512 trials it covers still
-grade. A real translation can break a trial where ROT13 cannot, such as code
+Checked against the curriculum by translating every listed string with ROT13
+(which keeps lengths, joins and case): regular trials and all 44 boss battles
+still grade. A real translation can break a trial where ROT13 cannot, such as code
 that adds `"Hello, "` and a name; the generator reports those and the
 translator adjusts the strings.
 
@@ -408,8 +414,13 @@ backtick span quoting one must quote the translation:
 message left in English that names a translated value fails, since it would
 tell the child to print the old word.
 
-**Not covered yet:** boss battles, whose phases run in their own arena with
-their own grader, keep English strings.
+**Boss battles** (`type: "boss_battle"`) use the same `trialStrings` / `trialCode`
+mechanism: phase code (`starterCode`, `referenceSolution`, `testCode`), phase
+hints, phase `variants`, `arena` starting values (`envVars`, `shield`, `rune`),
+and `skillRecap.items[].example` snippets are rewritten and graded via
+`trial_runner.run_boss_phase`, while arena tile grids, switch IDs, and
+arena protocol keys/verbs (`spellsOnPad`, `switches`, movement/hazard directions)
+stay frozen.
 
 `starterCode` comments are translated in the ordinary entries, guarded by a
 check that stripping comments from the translation yields code byte-identical
@@ -429,9 +440,12 @@ For every locale with files on disk, whether or not it has shipped, fail on:
 - **Frozen-field violations** — any overlay key pointing at `testCode`,
   `expectOutput`, `referenceSolution`, `requiredConstructs`, `concepts`, `fn`,
   `insert`, `codeSnippet`, `example`.
-- **Markup parity** — the multiset of `` `backtick` `` spans, `**bold**` markers,
-  `{placeholder}` names, and `\n` counts must match the English string exactly,
-  except that a span quoting a translated trial string uses the translation.
+- **Markup & whitespace parity** — the multiset of `` `backtick` `` spans,
+  `**bold**` markers, `{placeholder}` names, `\n` counts, inline HTML tags in UI
+  catalogs (`<strong>`, `<code>`, `<br>`, balanced open/close tags), and leading
+  or trailing horizontal whitespace (such as `" on line {line}"`) must match
+  the English string exactly, except that a backtick span quoting a translated
+  trial string uses the translation.
 - **Orphan keys** — keys pointing at content that no longer exists.
 - **Trial strings** (§5) — each trial's `trialCode` must be exactly what its
   table generates, and must still grade; a broken template or a table that
@@ -471,9 +485,8 @@ does with `str`).
 
 Ship one language end to end before adding more. Recommend **Spanish**:
 
-- In scope: curriculum prose (§2), game UI chrome (§3), locale plumbing (§4), CI (§6).
-- Out of scope for v1: `site/` marketing page, Parent Console, emails, `web/builder/`,
-  and boss battle strings.
+- In scope: curriculum prose (§2), game UI chrome & sandbox messages (§3), locale plumbing (§4), CI (§6), boss battle strings (§5).
+- Out of scope for v1: `site/` marketing page, Parent Console, emails, and `web/builder/`.
 
 Avoid CJK and RTL in v1. Text is drawn into canvas in places
 ([bossArena.js:861](web/js/bossArena.js:861) uses `bold 11px ui-monospace`), the
@@ -489,7 +502,7 @@ none of that — only room for longer strings, since German and French run
 | 0 | ~~i18n runtime, locale resolution, overlay loader, `locale` preference, `test:i18n`~~ | **done** |
 | 1 | ~~all player-facing text in `web/index.html` and `web/js` into the catalog, `translateErrorForPip` templated, `starterCode` comment rule~~ | **done** |
 | 2 | First language end to end: ~~scaffold tool~~ and ~~language picker~~ (done), then a Spanish style guide and glossary, then translating ~110k words. The machine pass is cheap; native review of 629 trials holding the ~10-year-old register is the real cost | 45–90 h of review per language |
-| 3 | ~~translate the strings inside trial code (§5)~~ tooling **done**; filling the tables adds roughly 30–40% to the translation of a trial. Boss battles remain | — |
+| 3 | ~~translate the strings inside trial code (§5)~~ tooling **done** (including boss battles); filling the tables adds roughly 30–40% to the translation of a trial | — |
 
 Phases 0 and 1 are the ones worth doing first — they are the part that does not
 have to be redone per language.
@@ -503,4 +516,5 @@ authoring rules.
 They describe what a player gets, and today that is still English only: there is
 no language picker and `SUPPORTED_LOCALES` is `['en']`. They need updating in the
 same change that ships the first language, along with a per-locale style guide
-beside `.agents/rules/lesson-authoring.md`, whose rule 0 is English-specific.
+under `docs/i18n/` (see [docs/i18n/de-style.md](i18n/de-style.md) for German),
+since `.agents/rules/lesson-authoring.md` Rule 0 is English-specific.

@@ -8,7 +8,7 @@
 //  - Wind-swaying puff-canopy trees, 3D meadow grass tufts, carved stone dragon monuments, waterfalls
 //  - Vivid 128-bit skybox with cel-shaded cumulus clouds, distant islands & curling wind ribbons
 
-import { t } from './i18n.js?v=20261201c';
+import { t } from './i18n.js?v=20261203c';
 import {
   CEL_ATLAS_GRID,
   CEL_CELL_CORE,

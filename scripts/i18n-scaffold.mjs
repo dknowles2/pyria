@@ -252,11 +252,19 @@ export function trialTable(block) {
  */
 export function trialForGenerator(trial, prefix, entries) {
   const copy = structuredClone(trial);
-  if (!copy.starterCode || typeof copy.starterCode !== 'object') return copy;
-  for (const [tier, code] of Object.entries(copy.starterCode)) {
-    const entry = entries[`${prefix}/starterCode/${tier}`];
-    if (entry && entry.text && !entry.stale && entry.src === sourceHash(code)) {
-      copy.starterCode[tier] = entry.text;
+  const applyStarter = (starter, keyPrefix) => {
+    if (!starter || typeof starter !== 'object') return;
+    for (const [tier, code] of Object.entries(starter)) {
+      const entry = entries[`${keyPrefix}/${tier}`];
+      if (entry && entry.text && !entry.stale && entry.src === sourceHash(code)) {
+        starter[tier] = entry.text;
+      }
+    }
+  };
+  applyStarter(copy.starterCode, `${prefix}/starterCode`);
+  for (const phase of copy.bossBattle?.phases || []) {
+    if (phase && typeof phase === 'object' && typeof phase.id === 'string') {
+      applyStarter(phase.starterCode, `${prefix}/bossBattle/phases/${phase.id}/starterCode`);
     }
   }
   return copy;

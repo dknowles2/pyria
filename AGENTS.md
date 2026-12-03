@@ -99,14 +99,22 @@ English is the **single source of truth**. Translations are overlays in
   which rewrites the code from the table, recomputes variant results, grades
   it with `scripts/trial_runner.py` (the runner `test:content` uses) and
   writes `trialCode`. Never edit `trialCode` by hand: `test:i18n` regenerates
-  it and fails on any difference. A translated trial is all or nothing at run
-  time, so translate all its prose too. Boss battles are not covered. The
+  it and fails on any difference. A translated trial (including `boss_battle`
+  trials) is all or nothing at run time, so translate all its prose too. On boss
+  battles, `trialStrings` / `trialCode` cover phase code, phase hints, phase
+  variants, `arena` starting values (`envVars`, `shield`, `rune`), and
+  `skillRecap.items[].example`, while arena grid geometry and protocol
+  keys/verbs (`switches`, `spellsOnPad`, direction names) stay frozen. The
   generator needs Python 3.12+.
+- Python-shim messages inside `web/py-sandbox.html` live under `sandbox.*` keys
+  in `web/i18n/en.js`, forwarded from `web/js/pyRunner.js` with English
+  fallbacks embedded in the sandbox HTML.
 - The grading runner lives in `scripts/trial_runner.py`. Change grading there,
   not in `validate-content.mjs`, so English and translated trials are graded
   by the same code.
-- Backtick code spans, `**bold**` markers, `{placeholder}` names and line counts
-  must match the English string exactly. `test:i18n` enforces this.
+- Backtick code spans, `**bold**` markers, `{placeholder}` names, line counts,
+  leading/trailing horizontal whitespace, and (on UI catalog entries) inline
+  HTML tags must match the English string exactly. `test:i18n` enforces this.
 - **Never call `t()` at module scope.** The locale is settled by `init()`, which
   runs after imports, so a translated string in a module-level const freezes
   English. Hold catalog keys instead and resolve at the call site (see
@@ -121,8 +129,8 @@ English is the **single source of truth**. Translations are overlays in
   retranslated. `test:i18n` fails on that for a shipped locale and only reports
   it for one still in progress.
 - Rule 0 in `.agents/rules/lesson-authoring.md` is about English. Each locale
-  needs its own style guide and jargon list; `npm run test:text` stays
-  English-only.
+  needs its own style guide and jargon list (e.g. `docs/i18n/de-style.md` for
+  German); `npm run test:text` stays English-only.
 - **Keep dev-only scripts and GLSL shaders clear of the `web/js/` i18n prose ratchet**:
   `scripts/validate-i18n.mjs` scans `web/js/` for hardcoded English prose,
   including `> ... <` inside template literals, multi-word `console.warn`
