@@ -82,7 +82,10 @@ function installMockDom() {
 }
 
 // Import before installing mock document so the module singleton does not spawn an extra channel.
-const { PyRunner, translateErrorForPip } = await import('./pyRunner.js');
+const pyRunnerSrc = fs.readFileSync(new URL('./pyRunner.js', import.meta.url), 'utf8');
+const i18nSpecifier = pyRunnerSrc.match(/['"](\.\/i18n\.js[^'"]*)['"]/)?.[1] || './i18n.js';
+const { PyRunner, getSandboxMessages, translateErrorForPip } = await import('./pyRunner.js');
+const { resetI18nForTests, setCatalog, setLocale } = await import(i18nSpecifier);
 const { iframes } = installMockDom();
 
 async function flushMicrotasks() {
@@ -398,6 +401,7 @@ function extractSandboxPythonConstants() {
   return {
     guard: extract('SANDBOX_GUARD_PY'),
     trial: extract('TRIAL_HARNESS_PY'),
+    charcreate: extract('CHARCREATE_HARNESS_PY'),
     workshop: extract('WORKSHOP_HARNESS_PY'),
     boss: extract('BOSS_BATTLE_HARNESS_PY'),
   };
@@ -874,4 +878,189 @@ print("SPELLS_AND_GEAR_OK")
 `;
   const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });
   assert.ok(out.includes('SPELLS_AND_GEAR_OK'));
+});
+
+test('i18n: getSandboxMessages and PyRunner forward active locale sandbox.* messages and sanitize budgetError', async () => {
+  try {
+    setCatalog('de', {
+      'sandbox.trial.variantFailed': 'Pip hat deinen Zauber mit anderen Startwerten getestet!',
+      'sandbox.workshop.notEnoughShards': 'Nicht genug Byte-Splitter für {item}!',
+    });
+    setLocale('de');
+
+    const msgs = getSandboxMessages();
+    assert.equal(msgs['sandbox.trial.variantFailed'], 'Pip hat deinen Zauber mit anderen Startwerten getestet!');
+    assert.equal(msgs['sandbox.workshop.notEnoughShards'], 'Nicht genug Byte-Splitter für {item}!');
+    assert.ok(msgs['sandbox.construct.if'].includes('if'), 'untranslated keys fall back to English');
+
+    const runner = new PyRunner({ executionTimeoutMs: 200, bootTimeoutMs: 200 });
+    await flushMicrotasks();
+    const port = iframes.at(-1).receivedPorts[0];
+    port.postMessage({ type: 'ready' });
+    await flushMicrotasks();
+
+    let capturedPayload = null;
+    port.onmessage = (ev) => {
+      capturedPayload = ev.data.payload;
+      port.postMessage({
+        type: 'result',
+        id: ev.data.id,
+        result: {
+          passed: false,
+          errorType: 'ValueError',
+          errorMessage: 'Nicht genug Byte-Splitter für Entdecker-Hut!',
+          budgetError: { item: 'Entdecker-Hut', need: 40, have: 10 },
+        },
+      });
+    };
+
+    const res = await runner.runWorkshop('wear_hat("explorer")', [], {});
+    assert.equal(capturedPayload.messages['sandbox.workshop.notEnoughShards'], 'Nicht genug Byte-Splitter für {item}!');
+    assert.deepEqual(res.budgetError, { item: 'Entdecker-Hut', need: 40, have: 10 });
+
+    runner._teardownSandbox();
+  } finally {
+    resetI18nForTests();
+  }
+});
+
+test('i18n: embedded Python harnesses honor translated messages across trial, forge, workshop, and boss battle', () => {
+  const { guard, trial, charcreate, workshop, boss } = extractSandboxPythonConstants();
+  const pyTestScript = `
+${guard}
+${trial}
+${charcreate}
+${workshop}
+${boss}
+
+custom_msgs = {
+    "sandbox.guard.blockedImport": "DE_BLOCKED:{module}",
+    "sandbox.spell.fireSpark": "DE_FIRE_SPARK",
+    "sandbox.construct.if": "DE_NEED_IF",
+    "sandbox.construct.fstring": "DE_FSTRING: f'Hallo {name}'",
+    "sandbox.construct.call": "DE_CALL:{fn}",
+    "sandbox.trial.eofInput": "DE_EOF",
+    "sandbox.trial.variantFailed": "DE_VARIANT_FAIL",
+    "sandbox.forge.nameLength": "DE_NAME_LEN",
+    "sandbox.forge.nameEvent": "DE_NAME_EVT:{name}",
+    "sandbox.forge.nameOutput": "DE_NAME_OUT:{name}",
+    "sandbox.forge.skinUnknown": "DE_SKIN_UNK:{value}:{options}",
+    "sandbox.forge.confirmEvent": "DE_CONFIRM_EVT",
+    "sandbox.forge.confirmOutput": "DE_CONFIRM_OUT:{name}",
+    "sandbox.forge.defaultName": "DE_DEFAULT_HERO",
+    "sandbox.workshop.unknownBlueprint": "DE_NO_BLUEPRINT:{label}",
+    "sandbox.workshop.lockedRealm": "DE_LOCKED:{item}:{realm}",
+    "sandbox.workshop.notEnoughShards": "DE_SHORT:{item}:{cost}:{have}",
+    "sandbox.workshop.forgedEquipped": "DE_FORGED:{item}:{shards}",
+    "sandbox.workshop.tunicSwitched": "DE_TUNIC:{color}",
+    "sandbox.workshop.arrowsNotEnough": "DE_ARROWS_SHORT:{count}:{cost}:{have}",
+    "sandbox.workshop.arrowsOutput": "DE_ARROWS:{count}:{total}:{shards}",
+    "sandbox.workshop.customLabel": "DE_CUSTOM_LBL:{name}:{power}",
+    "sandbox.workshop.customOutput": "DE_CUSTOM:{label}:{shards}",
+    "sandbox.boss.tooManyActions": "DE_BOSS_STEPS",
+    "sandbox.boss.directionUnknown": "DE_BOSS_DIR:{direction}",
+    "sandbox.boss.variantFailed": "DE_BOSS_VAR_FAIL",
+}
+
+# Trial: construct hints (including {name} preserved inside fstring hint), variant fail, EOF, blocked import
+r_if = json.loads(_pyria_run_trial(json.dumps({
+    "studentCode": "x = 1",
+    "testCode": "",
+    "requiredConstructs": ["if"],
+    "messages": custom_msgs,
+})))
+assert r_if["errorMessage"] == "DE_NEED_IF", r_if
+
+r_fstr = json.loads(_pyria_run_trial(json.dumps({
+    "studentCode": "x = 1",
+    "testCode": "",
+    "requiredConstructs": ["fstring"],
+    "messages": custom_msgs,
+})))
+assert r_fstr["errorMessage"] == "DE_FSTRING: f'Hallo {name}'", r_fstr
+
+r_var = json.loads(_pyria_run_trial(json.dumps({
+    "studentCode": "a = 2\\nprint(5)",
+    "testCode": "assert OUTPUT.strip() == '5'",
+    "variants": [{"overrides": {"a": 10}, "expectOutput": "20"}],
+    "messages": custom_msgs,
+})))
+assert r_var["errorMessage"] == "DE_VARIANT_FAIL", r_var
+
+# _pyria_active_messages must be cleared after run even if an exception occurred
+assert _pyria_active_messages == {}, _pyria_active_messages
+
+# Hero Forge: localized events, outputs, and errors
+cc_ok = json.loads(_pyria_run_charcreate(json.dumps({
+    "code": 'set_name("Lukas")\\nconfirm_hero()',
+    "currentAppearance": {},
+    "allowedValues": {"skin": ["warm_tan"], "hair": ["spiky"], "tunic": ["emerald"]},
+    "messages": custom_msgs,
+})))
+assert cc_ok["passed"] and cc_ok["events"] == ["DE_NAME_EVT:Lukas", "DE_CONFIRM_EVT"], cc_ok
+assert "DE_NAME_OUT:Lukas" in cc_ok["stdout"] and "DE_CONFIRM_OUT:Lukas" in cc_ok["stdout"], cc_ok
+
+cc_err = json.loads(_pyria_run_charcreate(json.dumps({
+    "code": 'preview_skin("neon")',
+    "currentAppearance": {},
+    "allowedValues": {"skin": ["warm_tan"]},
+    "messages": custom_msgs,
+})))
+assert not cc_err["passed"] and cc_err["errorMessage"] == "DE_SKIN_UNK:neon:warm_tan", cc_err
+
+# Workshop: localized budgetError + messages + locked realm + unknown blueprint + custom
+unlockables = [
+    {"id": "hat-explorer", "name": "Entdecker-Hut", "shardCost": 50},
+    {"id": "hat-crown-64", "name": "64-Bit-Krone", "shardCost": 100, "unlockRealmId": "realm-64-04-sanctum"},
+]
+w_short = json.loads(_pyria_run_workshop(json.dumps({
+    "code": 'wear_hat("explorer")',
+    "unlockables": unlockables,
+    "saveState": {"byteShards": 10, "ownedUnlockIds": [], "appearance": {}, "stats": {}},
+    "messages": custom_msgs,
+})))
+assert not w_short["passed"] and w_short["errorMessage"] == "DE_SHORT:Entdecker-Hut:50:10", w_short
+assert w_short["budgetError"] == {"item": "Entdecker-Hut", "need": 50, "have": 10}, w_short
+
+w_lock = json.loads(_pyria_run_workshop(json.dumps({
+    "code": 'wear_hat("crown_64")',
+    "unlockables": unlockables,
+    "saveState": {"byteShards": 200, "ownedUnlockIds": [], "unlockedRealmIds": ["realm-01-meadow"], "realmNamesById": {"realm-64-04-sanctum": "Heiligtum"}, "appearance": {}, "stats": {}},
+    "messages": custom_msgs,
+})))
+assert not w_lock["passed"] and w_lock["errorMessage"] == "DE_LOCKED:64-Bit-Krone:Heiligtum", w_lock
+
+w_done = json.loads(_pyria_run_workshop(json.dumps({
+    "code": 'wear_hat("explorer")\\nset_tunic_color("amber")\\nforge_arrows(2)\\nforge_custom("Sternklinge", 5)',
+    "unlockables": unlockables,
+    "saveState": {"byteShards": 100, "ownedUnlockIds": [], "appearance": {}, "stats": {}},
+    "messages": custom_msgs,
+})))
+assert w_done["passed"], w_done
+assert "DE_FORGED:Entdecker-Hut:50" in w_done["stdout"], w_done
+assert "DE_TUNIC:amber" in w_done["stdout"], w_done
+assert "DE_ARROWS:2:2:40" in w_done["stdout"], w_done
+assert "DE_CUSTOM:DE_CUSTOM_LBL:Sternklinge:5:25" in w_done["stdout"], w_done
+
+# Boss battle: localized direction error and variant failure
+arena = {"width": 3, "height": 3, "tiles": ["###", "#G#", "###"], "heroStart": {"x": 1, "y": 1}, "bossPos": {"x": 2, "y": 1}}
+b_dir = json.loads(_pyria_run_boss_battle(json.dumps({
+    "studentCode": 'can_move("sideways")',
+    "arena": arena,
+    "messages": custom_msgs,
+})))
+assert not b_dir["passed"] and b_dir["errorMessage"] == "DE_BOSS_DIR:sideways", b_dir
+
+b_var = json.loads(_pyria_run_boss_battle(json.dumps({
+    "studentCode": 'cast_spell("A")',
+    "arena": arena,
+    "testCode": 'assert ARENA["spells"] == ["A"]',
+    "variants": [{"label": "V2", "expectOutput": "B"}],
+    "messages": custom_msgs,
+})))
+assert not b_var["passed"] and b_var["errorMessage"] == "DE_BOSS_VAR_FAIL", b_var
+print("SANDBOX_I18N_OK")
+`;
+  const out = execFileSync('python3', ['-c', pyTestScript], { encoding: 'utf8' });
+  assert.ok(out.includes('SANDBOX_I18N_OK'));
 });

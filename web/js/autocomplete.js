@@ -2,7 +2,7 @@
 // Supports identifiers, dot-methods, string-argument completions, $0 caret placement,
 // desktop keyboard navigation, and iPadOS Safari touch selection without keyboard blur.
 
-import { t } from './i18n.js?v=20261201c';
+import { t } from './i18n.js?v=20261203c';
 
 const MAX_ITEMS = 8;
 

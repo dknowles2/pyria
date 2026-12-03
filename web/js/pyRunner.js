@@ -2,11 +2,11 @@
 // (<iframe sandbox="allow-scripts">, NO allow-same-origin) with 3-second hard timeout
 // & Pip's Kid-Friendly Error Translator.
 
-import { t } from './i18n.js?v=20261201c';
+import { DEFAULT_LOCALE, getCatalog, t } from './i18n.js?v=20261203c';
 
 const EXECUTION_TIMEOUT_MS = 3000;
 const BOOT_TIMEOUT_MS = 20000;
-const SANDBOX_IFRAME_URL = '/py-sandbox.html?v=20261202b';
+const SANDBOX_IFRAME_URL = '/py-sandbox.html?v=20261203c';
 const MAX_PARTIAL_STDOUT_BYTES = 16384;
 const MAX_PARTIAL_STDOUT_LINES = 200;
 const STDOUT_TRUNCATED_NOTICE = '\n... (output truncated)';
@@ -165,6 +165,28 @@ export function translateErrorForPip(result, showRawTracebacks = false) {
   };
 }
 
+/**
+ * Returns the active locale's `sandbox.*` messages with English fallback per key,
+ * ready to pass into the opaque-origin Python sandbox payload.
+ */
+export function getSandboxMessages() {
+  const en = getCatalog(DEFAULT_LOCALE);
+  const active = getCatalog();
+  const out = {};
+  for (const key of Object.keys(en)) {
+    if (!key.startsWith('sandbox.')) continue;
+    const val = active[key];
+    out[key] = typeof val === 'string' && val !== '' ? val : en[key];
+  }
+  return out;
+}
+
+function attachSandboxMessages(payload) {
+  const base = payload && typeof payload === 'object' ? payload : {};
+  if (base.messages && typeof base.messages === 'object') return base;
+  return { ...base, messages: getSandboxMessages() };
+}
+
 function sanitizePlainObject(obj) {
   if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return {};
   const out = {};
@@ -261,6 +283,21 @@ function sanitizeSandboxResult(mode, raw) {
     base.customItems = sanitizeStringArray(src.customItems)
       .map((item) => item.slice(0, 80))
       .slice(0, 20);
+    if (
+      src.budgetError &&
+      typeof src.budgetError === 'object' &&
+      typeof src.budgetError.item === 'string'
+    ) {
+      const need = Number(src.budgetError.need);
+      const have = Number(src.budgetError.have);
+      if (Number.isFinite(need) && Number.isFinite(have)) {
+        base.budgetError = {
+          item: src.budgetError.item.slice(0, 80),
+          need: Math.max(0, Math.trunc(need)),
+          have: Math.max(0, Math.trunc(have)),
+        };
+      }
+    }
   } else if (mode === 'boss_battle') {
     base.actions = sanitizeArenaActions(src.actions);
     const ar = src.arena && typeof src.arena === 'object' ? src.arena : {};
@@ -513,7 +550,7 @@ export class PyRunner {
           type: 'run',
           id: item.id,
           mode: item.mode,
-          payload: item.payload,
+          payload: attachSandboxMessages(item.payload),
         });
       }
       return;
@@ -548,7 +585,12 @@ export class PyRunner {
       if (this.ready) {
         const timer = this._scheduleExecutionTimeout(id);
         this.pending.set(id, { resolve, timer, mode, sent: true, partialStdout: '' });
-        this.port.postMessage({ type: 'run', id, mode, payload });
+        this.port.postMessage({
+          type: 'run',
+          id,
+          mode,
+          payload: attachSandboxMessages(payload),
+        });
       } else {
         const timer = this._scheduleBootTimeout(id);
         this.pending.set(id, { resolve, timer, mode, sent: false, partialStdout: '' });

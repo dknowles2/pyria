@@ -275,6 +275,27 @@ export function findTrials(content) {
 
 /** The English code a trial's `trialCode` translation was generated from. */
 export function trialCodeSource(trial) {
+  if (trial.trialType === 'boss_battle' && trial.bossBattle && Array.isArray(trial.bossBattle.phases)) {
+    const pick = {
+      phases: trial.bossBattle.phases.map((phase) => ({
+        id: phase?.id ?? null,
+        referenceSolution: phase?.referenceSolution ?? null,
+        testCode: phase?.testCode ?? null,
+        starterCode: phase?.starterCode ?? null,
+        arena: phase?.arena ?? null,
+        variants: (Array.isArray(phase?.variants) ? phase.variants : []).map((v) => {
+          if (!v || typeof v !== 'object') return v;
+          const { label: _label, ...rest } = v;
+          return rest;
+        }),
+      })),
+    };
+    const recapItems = trial.bossBattle.skillRecap?.items;
+    if (Array.isArray(recapItems)) {
+      pick.skillRecapExamples = recapItems.map((it) => (it && typeof it.example === 'string' ? it.example : null));
+    }
+    return JSON.stringify(pick);
+  }
   const pick = {};
   for (const field of TRIAL_CODE_FIELDS) {
     if (trial[field] !== undefined) pick[field] = trial[field];
@@ -304,6 +325,14 @@ function setChoiceCode(choices, codeById) {
   }
 }
 
+function mergeArenaFields(target, source) {
+  if (!source || typeof source !== 'object') return;
+  if (!target.arena || typeof target.arena !== 'object') target.arena = {};
+  for (const [k, v] of Object.entries(source)) {
+    target.arena[k] = structuredClone(v);
+  }
+}
+
 /** Writes a generated `trialCode` block's fields onto a (cloned) trial. */
 function applyTrialCode(trial, fields) {
   for (const field of TRIAL_CODE_FIELDS) {
@@ -314,6 +343,39 @@ function applyTrialCode(trial, fields) {
   if (intro && trial.introChoice && typeof trial.introChoice === 'object') {
     if (typeof intro.codeSnippet === 'string') trial.introChoice.codeSnippet = intro.codeSnippet;
     setChoiceCode(trial.introChoice.choices, intro.choicesCode);
+  }
+  if (fields.phases && typeof fields.phases === 'object' && Array.isArray(trial.bossBattle?.phases)) {
+    for (const phase of trial.bossBattle.phases) {
+      const pFields = phase && typeof phase.id === 'string' ? fields.phases[phase.id] : null;
+      if (!pFields || typeof pFields !== 'object') continue;
+      for (const f of ['referenceSolution', 'testCode', 'starterCode']) {
+        if (pFields[f] !== undefined) phase[f] = structuredClone(pFields[f]);
+      }
+      mergeArenaFields(phase, pFields.arena);
+      if (Array.isArray(pFields.variants) && Array.isArray(phase.variants)) {
+        pFields.variants.forEach((vFields, idx) => {
+          const target = phase.variants[idx];
+          if (!vFields || typeof vFields !== 'object') return;
+          if (!target || typeof target !== 'object') return;
+          for (const [k, v] of Object.entries(vFields)) {
+            if (k === 'arena') mergeArenaFields(target, v);
+            else target[k] = structuredClone(v);
+          }
+        });
+      }
+    }
+  }
+  if (
+    fields.skillRecapExamples &&
+    typeof fields.skillRecapExamples === 'object' &&
+    Array.isArray(trial.bossBattle?.skillRecap?.items)
+  ) {
+    for (const [idxStr, example] of Object.entries(fields.skillRecapExamples)) {
+      const item = trial.bossBattle.skillRecap.items[Number(idxStr)];
+      if (item && typeof item === 'object' && typeof example === 'string') {
+        item.example = example;
+      }
+    }
   }
 }
 
@@ -372,6 +434,13 @@ export function applyOverlay(content, overlay) {
       }
       applyTrialCode(found.trial, block.fields);
       if (block.fields.starterCode !== undefined) starterDone.push(`${prefix}starterCode/`);
+      if (block.fields.phases && typeof block.fields.phases === 'object') {
+        for (const [phaseId, phaseFields] of Object.entries(block.fields.phases)) {
+          if (phaseFields && typeof phaseFields === 'object' && phaseFields.starterCode !== undefined) {
+            starterDone.push(`${prefix}bossBattle/phases/` + `${phaseId}/starterCode/`);
+          }
+        }
+      }
     }
   }
 

@@ -40,6 +40,7 @@ import {
 import { SUPPORTED_LOCALES } from '../web/js/i18n.js';
 import { messages as englishUi } from '../web/i18n/en.js';
 import { checkI18nCalls } from './i18n-code-checks.mjs';
+import { findMarkupParityProblems } from './i18n-markup-checks.mjs';
 import { expectedManifest, generateTrialCode, trialTable } from './i18n-scaffold.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -160,6 +161,15 @@ const restampHint = (locale) =>
     }
   }
 
+  const sandboxHtml = read('web/py-sandbox.html');
+  for (const m of sandboxHtml.matchAll(/['"](sandbox\.[a-zA-Z0-9_.]+)['"]/g)) {
+    const key = m[1];
+    usedKeys.add(key);
+    if (!(key in englishUi)) {
+      fail('web/i18n/en.js', `web/py-sandbox.html uses "${key}" but the catalog has no such key`);
+    }
+  }
+
   // How the code calls t() and tPlural(): the import resolves, nothing runs at
   // module scope, literal keys exist, placeholders and passed values match.
   // These need a parser; see scripts/i18n-code-checks.mjs for why each exists.
@@ -209,7 +219,7 @@ const restampHint = (locale) =>
         staleProblem(locale, rel, `"${key}" is stale: the English changed since it was translated. ${restampHint(locale)}`);
         continue;
       }
-      checkMarkupParity(rel, key, englishUi[key], text);
+      checkMarkupParity(rel, key, englishUi[key], text, { htmlTags: true });
       translated += 1;
     }
     const total = Object.keys(englishUi).length;
@@ -306,7 +316,7 @@ for (const locale of localesToCheck) {
       if (CODE_WITH_COMMENTS_FIELDS.has(field)) {
         checkCodeCommentsOnly(overlayRel, key, source.text, text);
       } else {
-        checkMarkupParity(overlayRel, key, source.text, text, tableOf(key));
+        checkMarkupParity(overlayRel, key, source.text, text, { table: tableOf(key), htmlTags: false });
         translated += 1;
       }
     }
@@ -519,27 +529,6 @@ function mentions(text, word) {
   return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}($|[^\\p{L}\\p{N}])`, 'u').test(text);
 }
 
-/**
- * What a backtick span from English may become in a trial with translated
- * strings: the span with each quoted string (or the whole span, when it is
- * one) translated, or with every occurrence translated, for output spans that
- * join several strings. Without a table it may only stay as it is.
- */
-function spanForms(span, table) {
-  const inner = span.slice(1, -1);
-  const keys = Object.keys(table || {})
-    .filter((en) => table[en] !== en)
-    .sort((a, b) => b.length - a.length);
-  if (!keys.length) return [span];
-  const alt = keys.map((en) => en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-  const precise =
-    table[inner] !== undefined
-      ? table[inner]
-      : inner.replace(new RegExp(`(["'])(${alt})\\1`, 'g'), (_, q, en) => `${q}${table[en]}${q}`);
-  const loose = inner.replace(new RegExp(alt, 'g'), (en) => table[en]);
-  return [...new Set([`\`${precise}\``, `\`${loose}\``])];
-}
-
 // ---- helpers --------------------------------------------------------------
 function pct(part, whole) {
   return whole === 0 ? '100%' : `${Math.round((part / whole) * 100)}%`;
@@ -558,55 +547,12 @@ function decode(text) {
 
 /**
  * The Python inside a lesson is not translatable even when it sits in the
- * middle of a sentence, so the backtick spans, bold markers, placeholders and
- * line breaks a translation contains must be exactly the English ones.
+ * middle of a sentence, so backtick spans, bold markers, placeholders, line
+ * breaks, inline HTML tags (in UI strings), and edge spaces must match English.
  */
-function checkMarkupParity(where, key, english, translated, table = null) {
-  const spans = (text) => (text.match(/`[^`]*`/g) || []).slice().sort();
-  const placeholders = (text) => (text.match(/\{\w+\}/g) || []).slice().sort();
-
-  // In a trial with translated strings, a span quoting one must quote its
-  // translation, because that is what the trial's code now says.
-  const englishSpans = spans(english);
-  const translatedSpans = spans(translated);
-  const unmatched = englishSpans.map((span) => spanForms(span, table));
-  const extra = [];
-  for (const span of translatedSpans) {
-    const at = unmatched.findIndex((forms) => forms.includes(span));
-    if (at === -1) extra.push(span);
-    else unmatched.splice(at, 1);
-  }
-  if (extra.length || unmatched.length) {
-    const expected = englishSpans.map((span) => spanForms(span, table)[0]);
-    fail(
-      where,
-      `"${key}" changed the Python in backticks: expected ${JSON.stringify(expected)}, ` +
-        `translation has ${JSON.stringify(translatedSpans)}`
-    );
-  }
-
-  const englishVars = placeholders(english);
-  const translatedVars = placeholders(translated);
-  if (englishVars.join(',') !== translatedVars.join(',')) {
-    fail(
-      where,
-      `"${key}" changed the placeholders: English has ${JSON.stringify(englishVars)}, ` +
-        `translation has ${JSON.stringify(translatedVars)}`
-    );
-  }
-
-  const bold = (text) => (text.match(/\*\*/g) || []).length;
-  if (bold(english) !== bold(translated)) {
-    fail(where, `"${key}" has ${bold(translated)} ** markers, English has ${bold(english)}`);
-  }
-
-  const lines = (text) => text.split('\n').length;
-  if (lines(english) !== lines(translated)) {
-    fail(
-      where,
-      `"${key}" has ${lines(translated)} line(s), English has ${lines(english)}. ` +
-        'Line breaks are layout, not prose.'
-    );
+function checkMarkupParity(where, key, english, translated, options = {}) {
+  for (const problem of findMarkupParityProblems(key, english, translated, options)) {
+    fail(where, problem);
   }
 }
 

@@ -556,3 +556,103 @@ test('collectHashMatches and fillMatchingEntries ignore stale, commentsOnly, and
   assert.equal(target.staleTarget.text, '');
   assert.equal(target.conflictTarget.text, '');
 });
+
+test('boss battle trialStrings generate graded trialCode including starter comments, arena values, and skillRecap examples', () => {
+  const repo = makeRepo();
+  const boss = {
+    id: 'boss-1',
+    trialType: 'boss_battle',
+    title: 'Boss Fight',
+    bossBattle: {
+      boss: { name: 'Mech', title: 'Guardian' },
+      skillRecap: {
+        title: 'Skills',
+        items: [{ skill: 'Cast', example: 'cast_spell("ICE")', tip: 'Use ICE' }],
+      },
+      phases: [
+        {
+          id: 'p1',
+          title: 'Phase 1',
+          referenceSolution:
+            'if can_move("right") and not is_hazard("right"):\n    move_right()\ninteract()\nif spot == "CORE":\n    cast_spell("ICE")\n',
+          testCode:
+            'assert "sw_1" in ARENA["switches"] and ARENA["spellsOnPad"] == ["ICE"], "Cast ICE!"',
+          starterCode: {
+            explorer: '# Move right and cast\n# Fill in below\ncast_spell("ICE")\n',
+            standard: '# Cast ICE or FLAME\n',
+          },
+          arena: {
+            width: 4,
+            height: 3,
+            tiles: ['####', '#.G#', '####'],
+            heroStart: { x: 1, y: 1 },
+            bossPos: { x: 3, y: 1 },
+            castPad: { x: 2, y: 1 },
+            switches: [{ x: 2, y: 1, id: 'sw_1' }],
+            envVars: { spot: 'CORE' },
+          },
+          variants: [
+            {
+              label: 'Alt',
+              envVars: { spot: 'ARMOR' },
+              testCode: 'assert ARENA["spellsOnPad"] == []',
+            },
+          ],
+        },
+      ],
+    },
+  };
+  repo.write('content/eras/era-01.json', {
+    id: 'era-01',
+    realms: [{ id: 'realm-01', trials: [boss] }],
+  });
+
+  runScaffold({ root: repo.root, locale: 'de', englishUi: ui });
+  const file = path.join(repo.root, 'content/i18n/de/eras/era-01.json');
+  const first = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const keys = Object.keys(first.trialStrings['boss-1'].strings);
+  assert.ok(keys.includes('ICE'));
+  assert.ok(keys.includes('CORE'));
+  assert.ok(keys.includes('ARMOR'));
+  assert.ok(keys.includes('Cast ICE!'));
+  // Protocol tokens never appear in trialStrings
+  assert.equal(keys.includes('right'), false);
+  assert.equal(keys.includes('sw_1'), false);
+  assert.equal(keys.includes('switches'), false);
+  assert.equal(keys.includes('spellsOnPad'), false);
+
+  first.trialStrings['boss-1'].strings.ICE.text = 'EIS';
+  first.trialStrings['boss-1'].strings.CORE.text = 'KERN';
+  first.trialStrings['boss-1'].strings.ARMOR.text = 'PANZER';
+  first.trialStrings['boss-1'].strings['Cast ICE!'].text = 'Wirke EIS!';
+  first.entries['realms/realm-01/trials/boss-1/bossBattle/phases/p1/starterCode/explorer'].text =
+    '# Nach rechts und wirken\n# Unten ausfüllen\ncast_spell("ICE")\n';
+  for (const entry of Object.values(first.entries)) {
+    if (!entry.commentsOnly && entry.text === '') entry.text = `DE:${entry.en}`;
+  }
+  fs.writeFileSync(file, JSON.stringify(first, null, 2));
+
+  const { trialErrors } = runScaffold({ root: repo.root, locale: 'de', englishUi: ui });
+  assert.deepEqual(trialErrors, {});
+
+  const overlay = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const p1 = overlay.trialCode['boss-1'].fields.phases.p1;
+  assert.ok(p1.referenceSolution.includes('can_move("right")'));
+  assert.ok(p1.referenceSolution.includes('if spot == "KERN":'));
+  assert.ok(p1.referenceSolution.includes('cast_spell("EIS")'));
+  assert.ok(p1.testCode.includes('"sw_1" in ARENA["switches"]'));
+  assert.ok(p1.testCode.includes('["EIS"], "Wirke EIS!"'));
+  assert.ok(p1.starterCode.explorer.startsWith('# Nach rechts und wirken'));
+  assert.ok(p1.starterCode.explorer.includes('cast_spell("EIS")'));
+  assert.deepEqual(p1.arena.envVars, { spot: 'KERN' });
+  assert.deepEqual(p1.variants[0].envVars, { spot: 'PANZER' });
+  assert.equal(overlay.trialCode['boss-1'].fields.skillRecapExamples['0'], 'cast_spell("EIS")');
+
+  const english = JSON.parse(fs.readFileSync(path.join(repo.root, 'content/eras/era-01.json'), 'utf8'));
+  const { content, staleTrials } = applyOverlay(english, compactOverlay(overlay));
+  assert.deepEqual(staleTrials, []);
+  const appliedBoss = content.realms[0].trials[0];
+  assert.equal(appliedBoss.bossBattle.skillRecap.items[0].example, 'cast_spell("EIS")');
+  assert.equal(appliedBoss.bossBattle.phases[0].variants[0].label, 'DE:Alt');
+  assert.deepEqual(appliedBoss.bossBattle.phases[0].arena.tiles, ['####', '#.G#', '####']);
+});

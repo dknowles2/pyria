@@ -387,3 +387,117 @@ test('walkTranslatable tags every value as prose or code-comments', () => {
   assert.deepEqual([...kinds].sort(), ['code-comments', 'prose']);
   for (const field of CODE_WITH_COMMENTS_FIELDS) assert.equal(TRANSLATABLE_FIELDS.has(field), false);
 });
+
+function bossTrial() {
+  return {
+    id: 'b1',
+    trialType: 'boss_battle',
+    title: 'Boss: Sentinel',
+    bossBattle: {
+      boss: { name: 'Sentinel', title: 'Gatekeeper' },
+      skillRecap: {
+        title: 'Skills',
+        items: [{ skill: 'Spells', example: 'cast_spell("ICE")', tip: 'Cast ICE' }],
+      },
+      phases: [
+        {
+          id: 'p1',
+          title: 'Phase One',
+          referenceSolution: 'if heat > 50:\n    cast_spell("ICE")\n',
+          testCode: 'assert ARENA["spellsOnPad"] == ["ICE"]',
+          starterCode: { explorer: '# Use ICE\ncast_spell("ICE")\n' },
+          arena: {
+            tiles: ['###', '#G#', '###'],
+            envVars: { spot: 'CORE' },
+            shield: { ember: 10 },
+          },
+          variants: [
+            {
+              label: 'Cool',
+              envVars: { spot: 'ARMOR' },
+              arena: { tiles: ['###', '#S#', '###'], shield: { ember: 2 } },
+              testCode: 'assert ARENA["spellsOnPad"] == ["FLAME"]',
+            },
+          ],
+        },
+      ],
+    },
+  };
+}
+
+test('boss battle trialCodeHash covers phases and skillRecap examples, ignoring prose', () => {
+  const base = trialCodeHash(bossTrial());
+  const edits = [
+    (t) => { t.bossBattle.phases[0].referenceSolution += '\n'; },
+    (t) => { t.bossBattle.phases[0].testCode += ' '; },
+    (t) => { t.bossBattle.phases[0].starterCode.explorer += '\n'; },
+    (t) => { t.bossBattle.phases[0].arena.envVars.spot = 'ALT'; },
+    (t) => { t.bossBattle.phases[0].variants[0].arena.shield.ember = 3; },
+    (t) => { t.bossBattle.skillRecap.items[0].example = 'cast_spell("FIRE")'; },
+  ];
+  for (const edit of edits) {
+    const t = bossTrial();
+    edit(t);
+    assert.notEqual(trialCodeHash(t), base, edit.toString());
+  }
+  const proseOnly = bossTrial();
+  proseOnly.title = 'Boss: Wächter';
+  proseOnly.bossBattle.phases[0].title = 'Phase Eins';
+  proseOnly.bossBattle.phases[0].variants[0].label = 'Kühl';
+  assert.equal(trialCodeHash(proseOnly), base);
+});
+
+test('applyOverlay translates boss battle trialCode while preserving arena geometry and variant labels', () => {
+  const era = { realms: [{ id: 'r1', name: 'Cavern', trials: [bossTrial()] }] };
+  const result = applyOverlay(era, {
+    entries: {
+      'realms/r1/trials/b1/title': { src: sourceHash('Boss: Sentinel'), text: 'Boss: Wächter' },
+      'realms/r1/trials/b1/bossBattle/boss/title': { src: sourceHash('Gatekeeper'), text: 'Torwächter' },
+      'realms/r1/trials/b1/bossBattle/skillRecap/title': { src: sourceHash('Skills'), text: 'Fähigkeiten' },
+      'realms/r1/trials/b1/bossBattle/skillRecap/items/0/skill': { src: sourceHash('Spells'), text: 'Zauber' },
+      'realms/r1/trials/b1/bossBattle/skillRecap/items/0/tip': { src: sourceHash('Cast ICE'), text: 'Wirke EIS' },
+      'realms/r1/trials/b1/bossBattle/phases/p1/title': { src: sourceHash('Phase One'), text: 'Phase Eins' },
+      'realms/r1/trials/b1/bossBattle/phases/p1/starterCode/explorer': {
+        src: sourceHash(bossTrial().bossBattle.phases[0].starterCode.explorer),
+        text: '# Nutze EIS\ncast_spell("ICE")\n',
+      },
+      'realms/r1/trials/b1/bossBattle/phases/p1/variants/0/label': { src: sourceHash('Cool'), text: 'Kühl' },
+    },
+    trialCode: {
+      b1: {
+        src: trialCodeHash(bossTrial()),
+        fields: {
+          phases: {
+            p1: {
+              referenceSolution: 'if heat > 50:\n    cast_spell("EIS")\n',
+              testCode: 'assert ARENA["spellsOnPad"] == ["EIS"]',
+              starterCode: { explorer: '# Nutze EIS\ncast_spell("EIS")\n' },
+              arena: { envVars: { spot: 'KERN' }, shield: { glut: 10 } },
+              variants: [
+                {
+                  envVars: { spot: 'PANZER' },
+                  arena: { shield: { glut: 2 } },
+                  testCode: 'assert ARENA["spellsOnPad"] == ["FLAMME"]',
+                },
+              ],
+            },
+          },
+          skillRecapExamples: { 0: 'cast_spell("EIS")' },
+        },
+      },
+    },
+  });
+
+  assert.deepEqual(result.staleTrials, []);
+  const trial = result.content.realms[0].trials[0];
+  const p1 = trial.bossBattle.phases[0];
+  assert.equal(p1.referenceSolution, 'if heat > 50:\n    cast_spell("EIS")\n');
+  assert.equal(p1.starterCode.explorer, '# Nutze EIS\ncast_spell("EIS")\n');
+  assert.deepEqual(p1.arena.tiles, ['###', '#G#', '###'], 'arena tiles must stay intact');
+  assert.deepEqual(p1.arena.envVars, { spot: 'KERN' });
+  assert.deepEqual(p1.arena.shield, { glut: 10 });
+  assert.equal(p1.variants[0].label, 'Kühl', 'variant label comes from prose entries');
+  assert.deepEqual(p1.variants[0].arena.tiles, ['###', '#S#', '###'], 'variant tiles must stay intact');
+  assert.deepEqual(p1.variants[0].arena.shield, { glut: 2 });
+  assert.equal(trial.bossBattle.skillRecap.items[0].example, 'cast_spell("EIS")');
+});
