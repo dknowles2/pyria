@@ -1,0 +1,205 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "797c883d2b0dbfce",
+      "en": "Crystal Alembic",
+      "text": "Kristall-Destille"
+    },
+    "regions/realm-16-10-alembic-r0/name": {
+      "src": "bfd58f5f7cec1b9b",
+      "en": "Crystal Alembic Camp",
+      "text": "Lager der Kristall-Destille"
+    },
+    "regions/realm-16-10-alembic-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-10-alembic-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-10-alembic-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-10-alembic-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-10-alembic-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-10-alembic-r6/name": {
+      "src": "a336bf08b8f3deea",
+      "en": "Prism's Logic Vault",
+      "text": "Prisms Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-09-terrace/label": {
+      "src": "975c1127d1852beb",
+      "en": "Return to Sulfur Terrace",
+      "text": "Zurück zur Schwefelterrasse"
+    },
+    "entities/trigger-trial-16-10-01/label": {
+      "src": "949b759d0d5b71c4",
+      "en": "Magic f-Strings!",
+      "text": "Magische f-Strings!"
+    },
+    "entities/trigger-trial-16-10-02/label": {
+      "src": "dfb99b45daa9bbac",
+      "en": "Fix the Missing f!",
+      "text": "Ergänze das fehlende f!"
+    },
+    "entities/trigger-trial-16-10-03/label": {
+      "src": "7ae9a73f7c45edd8",
+      "en": "Label a Crystal",
+      "text": "Einen Kristall beschriften"
+    },
+    "entities/trigger-trial-16-10-03b/label": {
+      "src": "105422f6f44f3ffb",
+      "en": "Format a Hero Status (f-String Practice)",
+      "text": "Heldenstatus formatieren (f-String-Übung)"
+    },
+    "entities/trigger-trial-16-10-04/label": {
+      "src": "9e507526ec8d519d",
+      "en": "Sum Dict Values with .values()",
+      "text": "Dict-Werte mit .values() summieren"
+    },
+    "entities/trigger-trial-16-10-05/label": {
+      "src": "49dcbdf668550941",
+      "en": "Format a Recipe Line",
+      "text": "Eine Rezeptzeile formatieren"
+    },
+    "entities/trigger-trial-16-10-06/label": {
+      "src": "543d5e3d99277689",
+      "en": "Focus Prism's Alembic (Boss)",
+      "text": "Fokussiere Prisms Destille (Boss)"
+    },
+    "entities/vault-dragon-prism/label": {
+      "src": "a336bf08b8f3deea",
+      "en": "Prism's Logic Vault",
+      "text": "Prisms Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-11-vault/label": {
+      "src": "90a74b931d69a777",
+      "en": "Portal to Potion Vault",
+      "text": "Portal zum Trankgewölbe"
+    },
+    "entities/chest-realm-16-10-alembic-1/label": {
+      "src": "03acf9ad25440acd",
+      "en": "Crystal Alembic Chest #1",
+      "text": "Kristall-Destille-Truhe #1"
+    },
+    "entities/chest-realm-16-10-alembic-2/label": {
+      "src": "03acf6ad254405b4",
+      "en": "Crystal Alembic Chest #2",
+      "text": "Kristall-Destille-Truhe #2"
+    },
+    "entities/chest-realm-16-10-alembic-3/label": {
+      "src": "03acf7ad25440767",
+      "en": "Crystal Alembic Chest #3",
+      "text": "Kristall-Destille-Truhe #3"
+    },
+    "entities/chest-realm-16-10-alembic-4/label": {
+      "src": "03acf4ad2544024e",
+      "en": "Crystal Alembic Chest #4",
+      "text": "Kristall-Destille-Truhe #4"
+    },
+    "entities/chest-realm-16-10-alembic-5/label": {
+      "src": "03acf5ad25440401",
+      "en": "Crystal Alembic Chest #5",
+      "text": "Kristall-Destille-Truhe #5"
+    },
+    "entities/chest-realm-16-10-alembic-6/label": {
+      "src": "03acf2ad2543fee8",
+      "en": "Crystal Alembic Chest #6",
+      "text": "Kristall-Destille-Truhe #6"
+    },
+    "entities/bonus-realm-16-10-alembic/label": {
+      "src": "ed88f13780c18425",
+      "en": "Secret Rune: Prism's f-String Math!",
+      "text": "Geheimrune: Prisms f-String-Mathe!"
+    },
+    "entities/egg-realm-16-10-alembic-a/label": {
+      "src": "69b96d7b4eab10f6",
+      "en": "Rainbow Prism Lamp",
+      "text": "Regenbogen-Prismalampe"
+    },
+    "entities/egg-realm-16-10-alembic-a/title": {
+      "src": "a6593c35e6e4fdd8",
+      "en": "Disco Mode Switch",
+      "text": "Disco-Modus-Schalter"
+    },
+    "entities/egg-realm-16-10-alembic-a/message": {
+      "src": "ce582dfabe3f86f0",
+      "en": "Flipping a tiny crystal switch turns the floor into rainbow squares! Pip practices his best 16-bit victory pose.",
+      "text": "Wenn du einen winzigen Kristallschalter umlegst, verwandelt sich der Boden in Regenbogen-Quadrate! Pip übt seine beste 16-Bit-Siegespose."
+    },
+    "entities/egg-realm-16-10-alembic-b/label": {
+      "src": "c85b5f1bb0c4f6c7",
+      "en": "Misprinted Potion Label",
+      "text": "Fehlgedrucktes Trank-Etikett"
+    },
+    "entities/egg-realm-16-10-alembic-b/title": {
+      "src": "94036fa786bb13d4",
+      "en": "The Forgotten Letter f",
+      "text": "Der vergessene Buchstabe f"
+    },
+    "entities/egg-realm-16-10-alembic-b/message": {
+      "src": "9b459b5c999dde67",
+      "en": "A rejected sticker in the trash bin reads literally: 'Drink for {bonus} speed!' Someone forgot the f before the quotes!",
+      "text": "Auf einem weggeworfenen Aufkleber im Mülleimer steht buchstäblich: 'Trink für {bonus} Tempo!' Jemand hat das f vor den Anführungszeichen vergessen!"
+    },
+    "entities/rune-16-10-r1/label": {
+      "src": "e141499db560da6c",
+      "en": "Skill Rune: Count the Light Beams",
+      "text": "Übungsrune: Zähle die Lichtstrahlen"
+    },
+    "entities/rune-16-10-r2/label": {
+      "src": "ae25524a1127c2ca",
+      "en": "Skill Rune: The Opal Sign Shows Braces",
+      "text": "Übungsrune: Das Opalschild zeigt Klammern"
+    },
+    "entities/rune-16-10-r3/label": {
+      "src": "73654e9a3e83f817",
+      "en": "Skill Rune: Tag a Glass Tube",
+      "text": "Übungsrune: Ein Glasröhrchen beschriften"
+    },
+    "entities/rune-16-10-r4/label": {
+      "src": "f9d8c1811c283932",
+      "en": "Skill Rune: The Price Tag Mix-Up",
+      "text": "Übungsrune: Das Preisschild-Durcheinander"
+    },
+    "entities/rune-16-10-r5/label": {
+      "src": "4dd53cbda71d1509",
+      "en": "Skill Rune: Total Crystal Glow",
+      "text": "Übungsrune: Gesamtes Kristallleuchten"
+    },
+    "entities/rune-16-10-r6/label": {
+      "src": "6ec55b07b892144e",
+      "en": "Skill Rune: Welcome a Dragon Friend",
+      "text": "Übungsrune: Begrüße einen Drachenfreund"
+    }
+  }
+}

@@ -22,13 +22,14 @@ export const DEFAULT_LOCALE = 'en';
  * catalog exists, because an entry with no catalog would make the language
  * picker offer a language that silently renders as English.
  */
-export const SUPPORTED_LOCALES = ['en'];
+export const SUPPORTED_LOCALES = ['en', 'de'];
 
 export const LOCALE_STORAGE_KEY = 'pyria.locale';
 
 /** Display names for the language picker, in the language itself. */
 export const LOCALE_LABELS = {
   en: 'English',
+  de: 'Deutsch',
 };
 
 const LOCALE_TAG_RE = /^[a-z]{2,3}(?:-[A-Z]{2}|-[0-9]{3})?$/;

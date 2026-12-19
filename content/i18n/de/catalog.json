@@ -1,0 +1,460 @@
+{
+  "locale": "de",
+  "entries": {
+    "characterCreation/description": {
+      "src": "db5f4b270d52be21",
+      "en": "Players forge their Code-Tamer hero by writing real Python function calls.",
+      "text": "Spieler schmieden ihren Code-Zähmer-Helden mit echten Python-Funktionsaufrufen."
+    },
+    "characterCreation/functions/0/description": {
+      "src": "55052d32cc3bbc21",
+      "en": "Sets your hero's display name (2 to 16 characters).",
+      "text": "Legt den Anzeigenamen deines Helden fest (2 bis 16 Zeichen)."
+    },
+    "characterCreation/functions/1/description": {
+      "src": "a9e9d9bcff514285",
+      "en": "Updates the hero's skin tone sprite layer.",
+      "text": "Ändert den Hautton deines Helden."
+    },
+    "characterCreation/functions/2/description": {
+      "src": "9d8424d8f4cfc53f",
+      "en": "Updates the hero's hairstyle sprite layer.",
+      "text": "Ändert die Frisur deines Helden."
+    },
+    "characterCreation/functions/3/description": {
+      "src": "b495e29bb2b1babb",
+      "en": "Updates the hero's starter tunic color.",
+      "text": "Ändert die Farbe der Start-Tunika deines Helden."
+    },
+    "characterCreation/functions/4/description": {
+      "src": "bc91b2d9abad5038",
+      "en": "Locks in your hero and enters Whispering Meadow.",
+      "text": "Speichert deinen Helden und betritt die Flüsterwiese."
+    },
+    "characterCreation/defaults/name": {
+      "src": "8bc260b044465058",
+      "en": "Code-Tamer",
+      "text": "Code-Zähmer"
+    },
+    "unlockables/hat-explorer/name": {
+      "src": "91e2a72c850f1837",
+      "en": "Explorer Hat",
+      "text": "Entdeckerhut"
+    },
+    "unlockables/hat-explorer/description": {
+      "src": "a76dd63c3dbc335c",
+      "en": "A sturdy wide-brimmed meadow hat with a tiny glowing pixel feather.",
+      "text": "Ein robuster Wiesenhut mit breiter Krempe und einer winzigen leuchtenden Pixelfeder."
+    },
+    "unlockables/stat-charisma-1/name": {
+      "src": "11e5d00f6a88584e",
+      "en": "Charisma Spark +1",
+      "text": "Charisma-Funke +1"
+    },
+    "unlockables/stat-charisma-1/description": {
+      "src": "ea21e5b965451009",
+      "en": "Boosts your Dragon Bond and unlocks playful extra dialogue with Pip and Bram.",
+      "text": "Stärkt dein Drachenband und schaltet witzige Extra-Dialoge mit Pip und Bram frei."
+    },
+    "unlockables/boots-swift/name": {
+      "src": "850d26fb86958178",
+      "en": "Swift-Step Boots",
+      "text": "Flinkschritt-Stiefel"
+    },
+    "unlockables/boots-swift/description": {
+      "src": "4ab0962205e95c1c",
+      "en": "Increases overworld walk speed across mossy stones and dungeon tiles.",
+      "text": "Erhöht dein Lauftempo in der Oberwelt über moosige Steine und Dungeon-Böden."
+    },
+    "unlockables/shield-oak/name": {
+      "src": "35571af2022be587",
+      "en": "Oak Rune Shield",
+      "text": "Eichen-Runenschild"
+    },
+    "unlockables/shield-oak/description": {
+      "src": "bd5c03439bc24550",
+      "en": "Carved from Whispering Meadow timber and etched with protective brackets.",
+      "text": "Aus Holz der Flüsterwiese geschnitzt und mit schützenden Klammern verziert."
+    },
+    "unlockables/tunic-crimson/name": {
+      "src": "50eb8a46245de8cb",
+      "en": "Ember-Dyed Crimson Tunic",
+      "text": "Glutrote Tunika"
+    },
+    "unlockables/tunic-crimson/description": {
+      "src": "d40c74e345b98808",
+      "en": "Flame-resistant adventurer tunic dyed with Cinder Cavern coal dust.",
+      "text": "Feuerfeste Abenteurer-Tunika, gefärbt mit Kohlenstaub aus der Gluthöhle."
+    },
+    "unlockables/hat-dragon-helm/name": {
+      "src": "4148414acef89686",
+      "en": "Emberwing Dragon Helm",
+      "text": "Emberwing-Drachenhelm"
+    },
+    "unlockables/hat-dragon-helm/description": {
+      "src": "28f4a6e02613069f",
+      "en": "A horned helm forged in honor of Emberwing, glowing with warm pixel embers.",
+      "text": "Ein gehörnter Helm zu Ehren von Emberwing, der in warmer Pixelglut schimmert."
+    },
+    "unlockables/tunic-navy/name": {
+      "src": "141c3b5a0c82f951",
+      "en": "Frostguard Navy Tunic",
+      "text": "Frostwacht-Tunika"
+    },
+    "unlockables/tunic-navy/description": {
+      "src": "c2c5682f03be17ad",
+      "en": "Fur-trimmed midnight blue tunic built for the winds of Frostbite Hollow.",
+      "text": "Mit Fell besetzte mitternachtsblaue Tunika, gemacht für die Winde der Frostbiss-Senke."
+    },
+    "unlockables/hat-wizard-cap/name": {
+      "src": "ba191258ce5a54a1",
+      "en": "Star-Loop Wizard Cap",
+      "text": "Sternenschleifen-Zauberhut"
+    },
+    "unlockables/hat-wizard-cap/description": {
+      "src": "cd14934717d4f5fe",
+      "en": "A pointed cap stitched with silver text-trick runes.",
+      "text": "Ein spitzer Hut mit eingestickten silbernen Text-Trick-Runen."
+    },
+    "unlockables/cloak-tide/name": {
+      "src": "2ba75000520512b0",
+      "en": "Tide-Weaver Cloak",
+      "text": "Gezeitenweber-Umhang"
+    },
+    "unlockables/cloak-tide/description": {
+      "src": "b4648c6a764d55fc",
+      "en": "Bright sea-green cape that ripples even in 8-bit air.",
+      "text": "Leuchtend meergrüner Umhang, der selbst in 8-Bit-Luft sanft weht."
+    },
+    "unlockables/stat-courage-1/name": {
+      "src": "7b2bff25a6e1a8b8",
+      "en": "Courage Crest +1",
+      "text": "Mut-Wappen +1"
+    },
+    "unlockables/stat-courage-1/description": {
+      "src": "935439c2e4955229",
+      "en": "Steadies your hero's spirit against Lord Null's glitch storms.",
+      "text": "Stärkt den Mut deines Helden gegen Lord Nulls Glitch-Stürme."
+    },
+    "unlockables/pip-scarf-ember/name": {
+      "src": "41cdec00cdd9d777",
+      "en": "Pip's 8-Bit Hero Scarf",
+      "text": "Pips 8-Bit-Heldenschal"
+    },
+    "unlockables/pip-scarf-ember/description": {
+      "src": "ac0733b0a3f0cf32",
+      "en": "A tiny fluttering red scarf for Pip celebrating the restoration of all 8 Bits!",
+      "text": "Ein winziger flatternder roter Schal für Pip zur Feier aller 8 wiederhergestellten Bits!"
+    },
+    "unlockables/shield-coral/name": {
+      "src": "6e222ad7cbfb9b9c",
+      "en": "Tideglass Coral Buckler",
+      "text": "Gezeitenglas-Korallenschild"
+    },
+    "unlockables/shield-coral/description": {
+      "src": "7e919baade0b54ea",
+      "en": "A glowing 16-bit shield grown in the reefs of Coral Shallows.",
+      "text": "Ein leuchtender 16-Bit-Schild, gewachsen in den Riffen der Korallenuntiefen."
+    },
+    "unlockables/boots-sky/name": {
+      "src": "0062f51b36028600",
+      "en": "Clockwork Sky Boots",
+      "text": "Uhrwerk-Himmelsstiefel"
+    },
+    "unlockables/boots-sky/description": {
+      "src": "1f99a9700d3a9fc2",
+      "en": "Spring-loaded brass boots from Steam Foundry that boost your walk speed even higher!",
+      "text": "Gefederte Messingstiefel aus der Dampfschmiede, die dein Lauftempo noch weiter steigern!"
+    },
+    "unlockables/cloak-caldera/name": {
+      "src": "5aa439794ed82bd2",
+      "en": "Caldera Flame Cloak",
+      "text": "Kaldera-Flammenumhang"
+    },
+    "unlockables/cloak-caldera/description": {
+      "src": "debc2f789b68eb7d",
+      "en": "A warm ruby cape crafted in the crystal labs of Crystal Alembic.",
+      "text": "Ein warmer rubinroter Umhang aus den Kristalllaboren der Kristall-Destille."
+    },
+    "unlockables/hat-sky-captain/name": {
+      "src": "673e922c5ce86934",
+      "en": "Skyway Captain Hat",
+      "text": "Himmelskapitän-Hut"
+    },
+    "unlockables/hat-sky-captain/description": {
+      "src": "3921ae6494c0daba",
+      "en": "A bold sky-blue captain hat worn aboard the airships of Cloud Dock.",
+      "text": "Ein kühner himmelblauer Kapitänshut von den Luftschiffen des Wolkendocks."
+    },
+    "unlockables/pip-scarf-sky/name": {
+      "src": "978e028916977c3d",
+      "en": "Pip's Starlight Scarf",
+      "text": "Pips Sternenlicht-Schal"
+    },
+    "unlockables/pip-scarf-sky/description": {
+      "src": "984154d17b30d098",
+      "en": "A bright sky-blue scarf for Pip celebrating victory over the 16-Bit Throne!",
+      "text": "Ein strahlend himmelblauer Schal für Pip zur Feier des Sieges über den 16-Bit-Thron!"
+    },
+    "unlockables/shield-prism/name": {
+      "src": "7503fb75263a3621",
+      "en": "Prism Crystal Shield",
+      "text": "Prisma-Kristallschild"
+    },
+    "unlockables/shield-prism/description": {
+      "src": "2d4b38a4c4f2f67e",
+      "en": "A faceted crystal shield from Prism Caverns that catches rainbow light.",
+      "text": "Ein geschliffener Kristallschild aus den Prismahöhlen, der Regenbogenlicht einfängt."
+    },
+    "unlockables/hat-prism-visor/name": {
+      "src": "6862ed226984c09a",
+      "en": "Prism Crown Visor",
+      "text": "Prisma-Kronenvisier"
+    },
+    "unlockables/hat-prism-visor/description": {
+      "src": "d0f704ab9030f570",
+      "en": "A crystal circlet from the Crystal Archives lined with glowing 3D gems.",
+      "text": "Ein Kristallreif aus den Kristallarchiven, besetzt mit leuchtenden 3D-Edelsteinen."
+    },
+    "unlockables/stat-charisma-2/name": {
+      "src": "8066f276b8d7612f",
+      "en": "Prism Radiance Aura +2",
+      "text": "Prisma-Strahlaura +2"
+    },
+    "unlockables/stat-charisma-2/description": {
+      "src": "90ba3a907ffbe8f4",
+      "en": "Boosts Charisma by +2 and surrounds your hero with floating crystal sparks.",
+      "text": "Erhöht Charisma um +2 und umgibt deinen Helden mit schwebenden Kristallfunken."
+    },
+    "unlockables/cloak-citadel/name": {
+      "src": "d0d8fa383d10a0b1",
+      "en": "Polygon Starlight Cloak",
+      "text": "Polygon-Sternenlichtumhang"
+    },
+    "unlockables/cloak-citadel/description": {
+      "src": "1f8d1cee3211f93f",
+      "en": "A royal violet 3D cape with gold trim from Shieldwall Bastion.",
+      "text": "Ein königlich violetter 3D-Umhang mit Goldsaum aus der Schildwall-Bastion."
+    },
+    "unlockables/boots-starlight/name": {
+      "src": "216fc37424c121fb",
+      "en": "Gravity-Step Boots",
+      "text": "Schwerkraft-Stiefel"
+    },
+    "unlockables/boots-starlight/description": {
+      "src": "79a864e64296c992",
+      "en": "Top-tier speed boots forged in Vortex's Polygon Citadel for blazing overworld travel!",
+      "text": "Erstklassige Tempostiefel aus Vortex' Polygon-Zitadelle für blitzschnelles Reisen in der Oberwelt!"
+    },
+    "unlockables/shield-aegis-64/name": {
+      "src": "948b3a6a2ad4afc1",
+      "en": "64-Bit Guardian Shield",
+      "text": "64-Bit-Wächterschild"
+    },
+    "unlockables/shield-aegis-64/description": {
+      "src": "385061d5cd6ef4fa",
+      "en": "A gold-and-cobalt 3D shield forged high on Beacon Terrace.",
+      "text": "Ein gold-kobaltblauer 3D-Schild, hoch oben auf der Leuchtfeuer-Terrasse geschmiedet."
+    },
+    "unlockables/stat-courage-2/name": {
+      "src": "a73fc3041ed542e3",
+      "en": "64-Bit Hero Aura +2",
+      "text": "64-Bit-Heldenaura +2"
+    },
+    "unlockables/stat-courage-2/description": {
+      "src": "134cb2d8d19095a8",
+      "en": "Boosts Courage by +2 and wraps your hero in golden 64-Bit starlight.",
+      "text": "Erhöht Mut um +2 und hüllt deinen Helden in goldenes 64-Bit-Sternenlicht."
+    },
+    "unlockables/pip-scarf-crown/name": {
+      "src": "c6b4a93b50415f96",
+      "en": "Pip's Royal Gold Scarf",
+      "text": "Pips königlicher Goldschal"
+    },
+    "unlockables/pip-scarf-crown/description": {
+      "src": "7e9f19cca21cf5c6",
+      "en": "A golden champion scarf for Pip from Stonelight Courtyard!",
+      "text": "Ein goldener Champion-Schal für Pip aus dem Steinlicht-Hof!"
+    },
+    "unlockables/hat-crown-64/name": {
+      "src": "040b50e6e80d5b91",
+      "en": "Aurelion's 64-Bit Crown",
+      "text": "Aurelions 64-Bit-Krone"
+    },
+    "unlockables/hat-crown-64/description": {
+      "src": "ad273697f106d710",
+      "en": "The legendary golden 64-Bit Crown worn by Pyria's Grand Code-Tamers!",
+      "text": "Die legendäre goldene 64-Bit-Krone der Großmeister-Code-Zähmer von Pyria!"
+    },
+    "consumables/consumable-arrows/name": {
+      "src": "736644eed43faba6",
+      "en": "Rune Arrows (Stackable)",
+      "text": "Runenpfeile (stapelbar)"
+    },
+    "consumables/consumable-arrows/description": {
+      "src": "4201e2c43ff742be",
+      "en": "Forges glowing pixel arrows. Use a `for` loop or `forge_arrows(5)` to craft a whole quiver!",
+      "text": "Schmiedet leuchtende Pixelpfeile. Nutze eine `for`-Schleife oder `forge_arrows(5)` für einen ganzen Köcher!"
+    },
+    "consumables/consumable-potions/name": {
+      "src": "3cb4f6c2082bed91",
+      "en": "Starlight Potion (Stackable)",
+      "text": "Sternenlicht-Trank (stapelbar)"
+    },
+    "consumables/consumable-potions/description": {
+      "src": "0fcbfd9f66c9af48",
+      "en": "Brews a sparkling dragon-energy potion. Great for testing loops and shard math!",
+      "text": "Braut einen funkelnden Drachenenergie-Trank. Ideal zum Üben von Schleifen und Splitter-Mathe!"
+    },
+    "consumables/consumable-custom/name": {
+      "src": "579456d92a9bddc5",
+      "en": "Custom Relic Forge (Stackable)",
+      "text": "Eigene Relikt-Schmiede (stapelbar)"
+    },
+    "consumables/consumable-custom/description": {
+      "src": "444bcf8eb02801a3",
+      "en": "Pass a `class` object with `.name` and `.power` (or a name and power) to forge your own custom relic!",
+      "text": "Übergib ein `class`-Objekt mit `.name` und `.power` (oder Name und Stärke), um dein eigenes Relikt zu schmieden!"
+    },
+    "workshopRecipes/recipe-say-anvil/title": {
+      "src": "4de1b00f1d368f64",
+      "en": "Greet Bram's Anvil",
+      "text": "Begrüße Brams Amboss"
+    },
+    "workshopRecipes/recipe-say-anvil/description": {
+      "src": "dc6c3f34ee9c52cd",
+      "en": "Test Bram's anvil right away with `say()` and `shout()` before spending any Byte Shards!",
+      "text": "Teste Brams Amboss direkt mit `say()` und `shout()`, bevor du Byte-Splitter ausgibst!"
+    },
+    "workshopRecipes/recipe-if-budget/title": {
+      "src": "d9952ffd3d1d2ac1",
+      "en": "Smart Shard Shopper",
+      "text": "Schlauer Splitter-Einkauf"
+    },
+    "workshopRecipes/recipe-if-budget/description": {
+      "src": "b38fb68422283933",
+      "en": "Check `get_shards()` with `if`/`elif`/`else` to automatically forge the best gear you can afford!",
+      "text": "Prüfe `get_shards()` mit `if`/`elif`/`else`, um automatisch die beste Ausrüstung zu schmieden, die du dir leisten kannst!"
+    },
+    "workshopRecipes/recipe-loop-arrows/title": {
+      "src": "0a6fdcb945fb0065",
+      "en": "Quiver of 5 Rune Arrows",
+      "text": "Köcher mit 5 Runenpfeilen"
+    },
+    "workshopRecipes/recipe-loop-arrows/description": {
+      "src": "d6832e9c07c0ee12",
+      "en": "Use a `for` loop to forge 5 stackable Rune Arrows (5 Shards each = 25 Shards).",
+      "text": "Nutze eine `for`-Schleife, um 5 stapelbare Runenpfeile zu schmieden (5 Splitter pro Stück = 25 Splitter)."
+    },
+    "workshopRecipes/recipe-def-loadout/title": {
+      "src": "c4806a41368ed093",
+      "en": "Reusable Loadout Builder",
+      "text": "Wiederverwendbarer Ausrüstungs-Helfer"
+    },
+    "workshopRecipes/recipe-def-loadout/description": {
+      "src": "1e83b6c3e430c288",
+      "en": "Define a `def` function that crafts a custom number of arrows and potions in one call.",
+      "text": "Schreibe eine `def`-Funktion, die mit einem Aufruf beliebig viele Pfeile und Tränke herstellt."
+    },
+    "workshopRecipes/recipe-class-relic/title": {
+      "src": "40a162799028605e",
+      "en": "Custom Relic Blueprint",
+      "text": "Bauplan für eigene Relikte"
+    },
+    "workshopRecipes/recipe-class-relic/description": {
+      "src": "c9afc2d170608c05",
+      "en": "Create your own Python `class` with `.name` and `.power`, then pass an object to `forge_custom()`!",
+      "text": "Erstelle deine eigene Python-`class` mit `.name` und `.power` und übergib ein Objekt an `forge_custom()`!"
+    },
+    "workshopChallenges/ws-chal-anvil-greeting/title": {
+      "src": "49ed789e6a939741",
+      "en": "Wake the Forge",
+      "text": "Wecke die Schmiede"
+    },
+    "workshopChallenges/ws-chal-anvil-greeting/realmHint": {
+      "src": "d8d6e2e3ab29b688",
+      "en": "Realm 1 Starter",
+      "text": "Reich-1-Einstieg"
+    },
+    "workshopChallenges/ws-chal-anvil-greeting/prompt": {
+      "src": "5b00017bbe02d113",
+      "en": "Use `say()` (or `print()`) to display `\"Anvil awake!\"` so Bram can light the forge.",
+      "text": "Nutze `say()` (oder `print()`), um `\"Anvil awake!\"` anzuzeigen, damit Bram die Schmiede anheizen kann."
+    },
+    "workshopChallenges/ws-chal-arrow-bundle/title": {
+      "src": "d10d10f3ab72f389",
+      "en": "Quiver Math Review",
+      "text": "Köcher-Mathe-Übung"
+    },
+    "workshopChallenges/ws-chal-arrow-bundle/realmHint": {
+      "src": "947dca359bd27bc6",
+      "en": "Era 1 Review",
+      "text": "Ära-1-Übung"
+    },
+    "workshopChallenges/ws-chal-arrow-bundle/prompt": {
+      "src": "a1c5191866973794",
+      "en": "Create `quivers = 3` and `arrows_per_quiver = 6`, store `quivers * arrows_per_quiver` in `total_arrows`, and call `say()` with `total_arrows`.",
+      "text": "Erstelle `quivers = 3` und `arrows_per_quiver = 6`, speichere `quivers * arrows_per_quiver` in `total_arrows` und rufe `say()` mit `total_arrows` auf."
+    },
+    "workshopChallenges/ws-chal-budget-check/title": {
+      "src": "c24d27947ce87b13",
+      "en": "Bram's Bargain Check",
+      "text": "Brams Schnäppchen-Prüfung"
+    },
+    "workshopChallenges/ws-chal-budget-check/realmHint": {
+      "src": "947dca359bd27bc6",
+      "en": "Era 1 Review",
+      "text": "Ära-1-Übung"
+    },
+    "workshopChallenges/ws-chal-budget-check/prompt": {
+      "src": "db9cbd99a22cfc02",
+      "en": "With `shards = 40` and `price = 35`, if `shards >= price`, say `\"Forge it!\"`; otherwise, say `\"Keep saving!\"`.",
+      "text": "Mit `shards = 40` und `price = 35`: Wenn `shards >= price`, gib `\"Forge it!\"` aus; sonst gib `\"Keep saving!\"` aus."
+    },
+    "workshopChallenges/ws-chal-loop-forging/title": {
+      "src": "9ecdb3c7516c80fb",
+      "en": "Anvil Rhythm Loop",
+      "text": "Amboss-Rhythmus-Schleife"
+    },
+    "workshopChallenges/ws-chal-loop-forging/realmHint": {
+      "src": "5fa36a63ea661d0b",
+      "en": "Era 1 to 2 Review",
+      "text": "Ära-1-bis-2-Übung"
+    },
+    "workshopChallenges/ws-chal-loop-forging/prompt": {
+      "src": "e730c21dfb607602",
+      "en": "Use a `for` loop over the word `\"BRAM\"` to say each letter with `\"!\"` glued on the end, one per line.",
+      "text": "Nutze eine `for`-Schleife über das Wort `\"BRAM\"`, um jeden Buchstaben mit `\"!\"` hinten dran auszugeben, einen pro Zeile."
+    },
+    "workshopChallenges/ws-chal-loadout-fn/title": {
+      "src": "1e539df62448c63f",
+      "en": "Forge Cost Function",
+      "text": "Schmiedekosten-Funktion"
+    },
+    "workshopChallenges/ws-chal-loadout-fn/realmHint": {
+      "src": "eb2853de57f9a10f",
+      "en": "Era 2 to 3 Review",
+      "text": "Ära-2-bis-3-Übung"
+    },
+    "workshopChallenges/ws-chal-loadout-fn/prompt": {
+      "src": "a8e700e04ee971b0",
+      "en": "Write a function `bundle_cost(arrows, potions)` that returns `arrows * 5 + potions * 10`, then print `bundle_cost(4, 2)`.",
+      "text": "Schreibe eine Funktion `bundle_cost(arrows, potions)`, die `arrows * 5 + potions * 10` zurückgibt, und gib `bundle_cost(4, 2)` mit print aus."
+    },
+    "workshopChallenges/ws-chal-relic-class/title": {
+      "src": "1a8f9f0c9f437d85",
+      "en": "Masterwork Relic Class",
+      "text": "Meisterwerk-Relikt-Klasse"
+    },
+    "workshopChallenges/ws-chal-relic-class/realmHint": {
+      "src": "02e02d080fcb006b",
+      "en": "Era 4 Review",
+      "text": "Ära-4-Übung"
+    },
+    "workshopChallenges/ws-chal-relic-class/prompt": {
+      "src": "526194c43f6792e2",
+      "en": "Create a class `Relic` whose `__init__(self, name, power)` saves `self.name` and `self.power`, plus an action `describe(self)` that returns `f\"{self.name}: {self.power}\"`. Build `r = Relic(\"Sunburst\", 9)` and print `r.describe()`.",
+      "text": "Erstelle eine Klasse `Relic`, deren `__init__(self, name, power)` `self.name` und `self.power` speichert, plus eine Aktion `describe(self)`, die `f\"{self.name}: {self.power}\"` zurückgibt. Erstelle `r = Relic(\"Sunburst\", 9)` und gib `r.describe()` aus."
+    }
+  }
+}

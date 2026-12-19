@@ -1,0 +1,210 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "e959e63ab465e94c",
+      "en": "Whispering Meadow",
+      "text": "Flüsterwiese"
+    },
+    "regions/elder-ada-clearing/name": {
+      "src": "92f372ad575025c8",
+      "en": "Elder Ada's Clearing",
+      "text": "Lichtung der Ältesten Ada"
+    },
+    "regions/whispering-statues-grove/name": {
+      "src": "675148f77a434e41",
+      "en": "Whispering Statues Grove",
+      "text": "Hain der Flüsterstatuen"
+    },
+    "regions/bram-workshop-camp/name": {
+      "src": "1ee9560fa93c350b",
+      "en": "Bram's Workshop Camp",
+      "text": "Brams Werkstattlager"
+    },
+    "regions/sparkling-stream/name": {
+      "src": "c2e682a2a4c973d5",
+      "en": "Sparkling Stream & Bridge",
+      "text": "Glitzerbach & Brücke"
+    },
+    "regions/sunlit-orchard/name": {
+      "src": "35d92334c6d84ab2",
+      "en": "Sunlit Wildflower Orchard",
+      "text": "Sonniger Wildblumen-Obstgarten"
+    },
+    "regions/firefly-glade/name": {
+      "src": "1d7b9936f78ba047",
+      "en": "Firefly Lantern Glade",
+      "text": "Glühwürmchen-Lichtung"
+    },
+    "regions/spark-logic-vault/name": {
+      "src": "f2d90d80229d57f2",
+      "en": "Spark's Logic Vault",
+      "text": "Sparks Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/trigger-trial-01-01/label": {
+      "src": "dc0a379ab94ed144",
+      "en": "Password Statues (Trial 1.1)",
+      "text": "Passwort-Statuen (Prüfung 1.1)"
+    },
+    "entities/trigger-trial-01-02/label": {
+      "src": "3b4a083465b8967c",
+      "en": "Broken Meadow Bridge (Trial 1.2)",
+      "text": "Kaputte Wiesenbrücke (Prüfung 1.2)"
+    },
+    "entities/trigger-trial-01-03/label": {
+      "src": "f2271b900187e2f0",
+      "en": "Orchard Rune Gate (Trial 1.3)",
+      "text": "Runentor am Obstgarten (Prüfung 1.3)"
+    },
+    "entities/trigger-trial-01-04/label": {
+      "src": "59fd49969d44d65b",
+      "en": "Dragon Banner Shrine (Trial 1.4)",
+      "text": "Drachenbanner-Schrein (Prüfung 1.4)"
+    },
+    "entities/trigger-trial-01-03b/label": {
+      "src": "bfffec992eadbb5f",
+      "en": "Send a Meadow Signal",
+      "text": "Sende ein Wiesensignal"
+    },
+    "entities/trigger-trial-01-05/label": {
+      "src": "3aaf1245ad92e0ba",
+      "en": "Firefly Sanctuary Gate (Trial 1.5)",
+      "text": "Tor zum Glühwürmchen-Hain (Prüfung 1.5)"
+    },
+    "entities/trigger-trial-01-05b/label": {
+      "src": "d345b4ae9701b1b9",
+      "en": "Glue Words With a Space!",
+      "text": "Klebe Wörter mit einem Leerzeichen zusammen!"
+    },
+    "entities/trigger-trial-01-05c/label": {
+      "src": "313e2a0ce195d969",
+      "en": "The Squished Meadow Banner",
+      "text": "Das zusammengequetschte Wiesenbanner"
+    },
+    "entities/trigger-trial-01-06/label": {
+      "src": "66130cbba2993b4f",
+      "en": "Spark's Lightning Lock (Trial 1.6)",
+      "text": "Sparks Blitzschloss (Prüfung 1.6)"
+    },
+    "entities/vault-spark/label": {
+      "src": "f2d90d80229d57f2",
+      "en": "Spark's Logic Vault",
+      "text": "Sparks Logik-Gewölbe"
+    },
+    "entities/portal-to-ruins/label": {
+      "src": "adbc779e5fbe2896",
+      "en": "Portal to Mossy Ruins",
+      "text": "Portal zu den Moosruinen"
+    },
+    "entities/chest-01-01/label": {
+      "src": "84823b3ee378a19f",
+      "en": "South Meadow Glade Chest",
+      "text": "Truhe der Südwiesen-Lichtung"
+    },
+    "entities/chest-01-02/label": {
+      "src": "d88a8121c7e49552",
+      "en": "Camp Berry Grove Chest",
+      "text": "Truhe im Beerenhain am Lager"
+    },
+    "entities/chest-01-03/label": {
+      "src": "c89c0a6ba96ba237",
+      "en": "Riverside Reed Chest",
+      "text": "Schilftruhe am Bachufer"
+    },
+    "entities/chest-01-04/label": {
+      "src": "ab2bcf021dcd9df6",
+      "en": "Orchard Hollow Chest",
+      "text": "Truhe in der Obstgarten-Senke"
+    },
+    "entities/chest-01-05/label": {
+      "src": "6b5dac92eb5d3d29",
+      "en": "Banner Island Chest",
+      "text": "Truhe auf der Banner-Insel"
+    },
+    "entities/chest-01-06/label": {
+      "src": "5e5f3aff6607a4ad",
+      "en": "Firefly Alcove Chest",
+      "text": "Truhe in der Glühwürmchen-Nische"
+    },
+    "entities/bonus-trial-01/label": {
+      "src": "bc287409aef4305c",
+      "en": "Secret Rune: Pip's String Riddle!",
+      "text": "Geheimrune: Pips String-Rätsel!"
+    },
+    "entities/egg-01-a/label": {
+      "src": "018816c99073e5e5",
+      "en": "Suspicious Square Bush",
+      "text": "Verdächtiger würfelförmiger Busch"
+    },
+    "entities/egg-01-a/title": {
+      "src": "39d00b589e19602f",
+      "en": "The Forbidden Dirt Block",
+      "text": "Der verbotene Erdblock"
+    },
+    "entities/egg-01-a/message": {
+      "src": "b8693c2b161aeb59",
+      "en": "You peek behind the leaves and find a perfectly square block of grass with a note: 'Never dig straight down! From a friendly Minecraft villager.'",
+      "text": "Du spähst hinter die Blätter und findest einen perfekt würfelförmigen Grasblock mit einer Notiz: 'Grabe niemals gerade nach unten! Viele Grüße, ein freundlicher Minecraft-Dorfbewohner.'"
+    },
+    "entities/egg-01-b/label": {
+      "src": "0e4c5a8653986701",
+      "en": "Crumpled Purple Note",
+      "text": "Zerknüllter lila Zettel"
+    },
+    "entities/egg-01-b/title": {
+      "src": "c06276c8ba12ab18",
+      "en": "Lord Null's Secret Diary #1",
+      "text": "Lord Nulls geheimes Tagebuch #1"
+    },
+    "entities/egg-01-b/message": {
+      "src": "9eea8dd1a062733d",
+      "en": "Dear Diary: Day 4. Today Pip stole my favorite evil rubber ducky. If a 10-year-old Code-Tamer rescues Spark, I am SO moving to a volcano.",
+      "text": "Liebes Tagebuch: Tag 4. Heute hat Pip meine liebste böse Quietscheente geklaut. Wenn ein zehnjähriger Code-Zähmer Spark rettet, ziehe ich SOFORT in einen Vulkan."
+    },
+    "entities/rune-01-r1/label": {
+      "src": "6635a4d699116943",
+      "en": "Skill Rune: The Broken Firefly Call",
+      "text": "Übungsrune: Der kaputte Glühwürmchen-Ruf"
+    },
+    "entities/rune-01-r2/label": {
+      "src": "c03b1c532f36d92f",
+      "en": "Skill Rune: Greet the Orchard Owl",
+      "text": "Übungsrune: Begrüße die Obstgarten-Eule"
+    },
+    "entities/rune-01-r3/label": {
+      "src": "034c077e32581612",
+      "en": "Skill Rune: Call Across the Stream",
+      "text": "Übungsrune: Rufe über den Bach"
+    },
+    "entities/rune-01-r4/label": {
+      "src": "32c84fa4eedbdd0f",
+      "en": "Skill Rune: Mend the Flower Sign",
+      "text": "Übungsrune: Repariere das Blumenschild"
+    },
+    "entities/rune-01-r5/label": {
+      "src": "108461bc76a9177d",
+      "en": "Skill Rune: Cheer for Brave Spark",
+      "text": "Übungsrune: Feuere den mutigen Spark an"
+    },
+    "entities/rune-01-r6/label": {
+      "src": "b9a8604ad51047a3",
+      "en": "Skill Rune: The Glued Picnic Sign",
+      "text": "Übungsrune: Das zusammengeklebte Picknickschild"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "c80565cb41e87f14",
+      "en": "Null's Polygon Citadel",
+      "text": "Nulls Polygon-Zitadelle"
+    },
+    "regions/realm-32-04-citadel-r0/name": {
+      "src": "0bb5734c74563481",
+      "en": "Null's Polygon Citadel Camp",
+      "text": "Lager vor Nulls Polygon-Zitadelle"
+    },
+    "regions/realm-32-04-citadel-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-32-04-citadel-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-32-04-citadel-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-32-04-citadel-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-32-04-citadel-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-32-04-citadel-r6/name": {
+      "src": "9778143dc27d9d71",
+      "en": "Vortex's Logic Vault",
+      "text": "Logik-Gewölbe von Vortex"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-32-06-bastion/label": {
+      "src": "c70be03b7e981500",
+      "en": "Portal back to Shieldwall Bastion",
+      "text": "Portal zurück zur Schildwall-Bastion"
+    },
+    "entities/trigger-trial-32-04-01/label": {
+      "src": "298c37da7d3f4fcc",
+      "en": "Catching Bad input() With try / except!",
+      "text": "Schlechte input()-Eingaben mit try / except abfangen!"
+    },
+    "entities/trigger-trial-32-04-02/label": {
+      "src": "48924f22b4e6557c",
+      "en": "The Glitch Shield Won't Run! (and pass)",
+      "text": "Der Glitch-Schild läuft nicht! (und pass)"
+    },
+    "entities/trigger-trial-32-04-03/label": {
+      "src": "40775655b5dd9824",
+      "en": "Safe Number Reader",
+      "text": "Sicherer Zahlen-Leser"
+    },
+    "entities/trigger-trial-32-04-03b/label": {
+      "src": "585f9f92ca54d04a",
+      "en": "Whole-Number Division (//)",
+      "text": "Ganzzahl-Division (//)"
+    },
+    "entities/trigger-trial-32-04-04/label": {
+      "src": "38de6eeea10b485d",
+      "en": "Safe Division Spell",
+      "text": "Sicherer Teilungszauber"
+    },
+    "entities/trigger-trial-32-04-04b/label": {
+      "src": "7701338c3dbe9192",
+      "en": "Square a Number With **",
+      "text": "Quadriere eine Zahl mit **"
+    },
+    "entities/trigger-trial-32-04-05/label": {
+      "src": "55a0dfd2d039493c",
+      "en": "3D Distance Squared",
+      "text": "Quadrierter 3D-Abstand"
+    },
+    "entities/trigger-trial-32-04-06/label": {
+      "src": "5258add683588981",
+      "en": "Collapse Null's Polygon Core (Era 3 Boss)",
+      "text": "Lass Nulls Polygon-Kern einstürzen (Ära-3-Boss)"
+    },
+    "entities/vault-dragon-vortex/label": {
+      "src": "9778143dc27d9d71",
+      "en": "Vortex's Logic Vault",
+      "text": "Logik-Gewölbe von Vortex"
+    },
+    "entities/portal-to-realm-64-01-valley/label": {
+      "src": "d54a1630a66ee1dd",
+      "en": "Portal to Polygon Valley",
+      "text": "Portal zum Polygon-Tal"
+    },
+    "entities/chest-realm-32-04-citadel-1/label": {
+      "src": "3bf0cfcc0e1c9d4b",
+      "en": "Null's Polygon Citadel Chest #1",
+      "text": "Nulls Polygon-Zitadelle-Truhe #1"
+    },
+    "entities/chest-realm-32-04-citadel-2/label": {
+      "src": "3bf0d0cc0e1c9efe",
+      "en": "Null's Polygon Citadel Chest #2",
+      "text": "Nulls Polygon-Zitadelle-Truhe #2"
+    },
+    "entities/chest-realm-32-04-citadel-3/label": {
+      "src": "3bf0d1cc0e1ca0b1",
+      "en": "Null's Polygon Citadel Chest #3",
+      "text": "Nulls Polygon-Zitadelle-Truhe #3"
+    },
+    "entities/chest-realm-32-04-citadel-4/label": {
+      "src": "3bf0d2cc0e1ca264",
+      "en": "Null's Polygon Citadel Chest #4",
+      "text": "Nulls Polygon-Zitadelle-Truhe #4"
+    },
+    "entities/chest-realm-32-04-citadel-5/label": {
+      "src": "3bf0d3cc0e1ca417",
+      "en": "Null's Polygon Citadel Chest #5",
+      "text": "Nulls Polygon-Zitadelle-Truhe #5"
+    },
+    "entities/chest-realm-32-04-citadel-6/label": {
+      "src": "3bf0d4cc0e1ca5ca",
+      "en": "Null's Polygon Citadel Chest #6",
+      "text": "Nulls Polygon-Zitadelle-Truhe #6"
+    },
+    "entities/bonus-realm-32-04-citadel/label": {
+      "src": "c675f9e1a1b46959",
+      "en": "Secret Rune: Vortex's 32-Bit Crown Riddle",
+      "text": "Geheimrune: 32-Bit-Kronenrätsel von Vortex"
+    },
+    "entities/egg-realm-32-04-citadel-a/label": {
+      "src": "6894741fb980d129",
+      "en": "Crumpled Villain Poster",
+      "text": "Zerknülltes Schurken-Poster"
+    },
+    "entities/egg-realm-32-04-citadel-a/title": {
+      "src": "19f0e728b845faee",
+      "en": "Lord Null's Typo Poster",
+      "text": "Lord Nulls Tippfehler-Poster"
+    },
+    "entities/egg-realm-32-04-citadel-a/message": {
+      "src": "765618a7d0bf24d7",
+      "en": "A crossed-out banner in the corner reads: 'Welcome to Null's Null's Citadel!' Underneath in tiny letters: 'Who printed my sign twice?!'",
+      "text": "Auf einem durchgestrichenen Banner in der Ecke steht: 'Willkommen in Nulls Nulls Zitadelle!' Darunter in winziger Schrift: 'Wer hat mein Schild doppelt gedruckt?!'"
+    },
+    "entities/egg-realm-32-04-citadel-b/label": {
+      "src": "8a24ab146ec93cdb",
+      "en": "Three-Pronged Controller Statue",
+      "text": "Statue eines Dreizack-Controllers"
+    },
+    "entities/egg-realm-32-04-citadel-b/title": {
+      "src": "3b180519b41eebf7",
+      "en": "64-Bit Preview Peek!",
+      "text": "Vorschau auf 64-Bit!"
+    },
+    "entities/egg-realm-32-04-citadel-b/message": {
+      "src": "3d62ca9427e91f28",
+      "en": "A weird stone controller with three handles hums beside the portal! Pip tilts his head: 'Wait... how many hands do 64-Bit heroes have?!'",
+      "text": "Ein seltsamer Stein-Controller mit drei Griffen summt neben dem Portal! Pip legt den Kopf schief: 'Moment ... wie viele Hände haben 64-Bit-Helden eigentlich?!'"
+    },
+    "entities/rune-32-04-r1/label": {
+      "src": "3dd6e1d1bdac33a4",
+      "en": "Skill Rune: The Slipping Pass",
+      "text": "Übungsrune: Das verrutschte pass"
+    },
+    "entities/rune-32-04-r2/label": {
+      "src": "98c3232d975690ec",
+      "en": "Skill Rune: The Code Reader Shield",
+      "text": "Übungsrune: Der Code-Leser-Schild"
+    },
+    "entities/rune-32-04-r3/label": {
+      "src": "29ab21681e8a726f",
+      "en": "Skill Rune: Split the Shards Evenly",
+      "text": "Übungsrune: Teile die Splitter gleichmäßig auf"
+    },
+    "entities/rune-32-04-r4/label": {
+      "src": "e79e038320222d2a",
+      "en": "Skill Rune: The Fair Share Spell",
+      "text": "Übungsrune: Der Zauber für gerechtes Teilen"
+    },
+    "entities/rune-32-04-r5/label": {
+      "src": "2bf6adee1df3bffa",
+      "en": "Skill Rune: Fill the Cube Room",
+      "text": "Übungsrune: Fülle den Würfelraum"
+    },
+    "entities/rune-32-04-r6/label": {
+      "src": "b2ad02fafc6726cb",
+      "en": "Skill Rune: How Far to the Core?",
+      "text": "Übungsrune: Wie weit bis zum Kern?"
+    }
+  }
+}

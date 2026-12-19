@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "f8b10c699ee3880e",
+      "en": "Mounting Bay",
+      "text": "Montagebucht"
+    },
+    "regions/realm-64-09-mounting-r0/name": {
+      "src": "822ed4ef7eaf915b",
+      "en": "Mounting Bay Camp",
+      "text": "Lager in der Montagebucht"
+    },
+    "regions/realm-64-09-mounting-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-64-09-mounting-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-64-09-mounting-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-64-09-mounting-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-64-09-mounting-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-64-09-mounting-r6/name": {
+      "src": "486fb4f612012022",
+      "en": "Mount's Logic Vault",
+      "text": "Mounts Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-64-08-terrace/label": {
+      "src": "d644a5706b3e75db",
+      "en": "Portal back to Beacon Terrace",
+      "text": "Portal zurück zur Leuchtfeuer-Terrasse"
+    },
+    "entities/trigger-trial-64-09-01/label": {
+      "src": "5105ba400befae41",
+      "en": "One Object Inside Another",
+      "text": "Ein Objekt in einem anderen"
+    },
+    "entities/trigger-trial-64-09-02/label": {
+      "src": "f29f91f54c3d74c9",
+      "en": "The Socket Reports the Whole Bulb",
+      "text": "Die Fassung meldet die ganze Lampe"
+    },
+    "entities/trigger-trial-64-09-03/label": {
+      "src": "b29c8392cdfa3e89",
+      "en": "Fit a Lamp Into a Mount",
+      "text": "Setze eine Lampe in eine Halterung ein"
+    },
+    "entities/trigger-trial-64-01-05/label": {
+      "src": "5f5b647a17c631ee",
+      "en": "Track a Hero With a 3D Camera",
+      "text": "Verfolge einen Helden mit einer 3D-Kamera"
+    },
+    "entities/trigger-trial-64-09-04/label": {
+      "src": "38c4a594c78166d9",
+      "en": "Reach Through and Change It",
+      "text": "Greife hindurch und ändere es"
+    },
+    "entities/trigger-trial-64-09-05/label": {
+      "src": "ec555fabec6dc09d",
+      "en": "Steady Mount's Great Rig (Boss)",
+      "text": "Stabilisiere Mounts großes Gestell (Boss)"
+    },
+    "entities/vault-dragon-mount/label": {
+      "src": "486fb4f612012022",
+      "en": "Mount's Logic Vault",
+      "text": "Mounts Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-64-10-hive/label": {
+      "src": "a74d93d1dc4d78b4",
+      "en": "Portal to Hive Gallery",
+      "text": "Portal zur Wabengalerie"
+    },
+    "entities/chest-realm-64-09-mounting-1/label": {
+      "src": "50113825ec41a10d",
+      "en": "Mounting Bay Chest #1",
+      "text": "Montagebucht-Truhe #1"
+    },
+    "entities/chest-realm-64-09-mounting-2/label": {
+      "src": "50113525ec419bf4",
+      "en": "Mounting Bay Chest #2",
+      "text": "Montagebucht-Truhe #2"
+    },
+    "entities/chest-realm-64-09-mounting-3/label": {
+      "src": "50113625ec419da7",
+      "en": "Mounting Bay Chest #3",
+      "text": "Montagebucht-Truhe #3"
+    },
+    "entities/chest-realm-64-09-mounting-4/label": {
+      "src": "50113325ec41988e",
+      "en": "Mounting Bay Chest #4",
+      "text": "Montagebucht-Truhe #4"
+    },
+    "entities/chest-realm-64-09-mounting-5/label": {
+      "src": "50113425ec419a41",
+      "en": "Mounting Bay Chest #5",
+      "text": "Montagebucht-Truhe #5"
+    },
+    "entities/chest-realm-64-09-mounting-6/label": {
+      "src": "50113125ec419528",
+      "en": "Mounting Bay Chest #6",
+      "text": "Montagebucht-Truhe #6"
+    },
+    "entities/bonus-realm-64-09-mounting/label": {
+      "src": "7283ecae7c65ba42",
+      "en": "Secret Rune: Mount's Two-Dot Riddle",
+      "text": "Geheimrune: Mounts Zwei-Punkte-Rätsel"
+    },
+    "entities/egg-realm-64-09-mounting-a/label": {
+      "src": "0accae3293ace09b",
+      "en": "Cloud-Riding Camera",
+      "text": "Wolkenreitende Kamera"
+    },
+    "entities/egg-realm-64-09-mounting-a/title": {
+      "src": "c9cae467b08717f4",
+      "en": "Lakitu's Spare Lens",
+      "text": "Lakitus Ersatzlinse"
+    },
+    "entities/egg-realm-64-09-mounting-a/message": {
+      "src": "06da3861ad331490",
+      "en": "A little brass camera hangs from a fishing rod! A tag reads: 'Property of the Cloud Camera Crew. Press C-Buttons to look around!'",
+      "text": "Eine kleine Messingkamera hängt an einer Angelrute! Auf einem Schild steht: 'Eigentum der Wolken-Kameracrew. Drücke die C-Knöpfe, um dich umzusehen!'"
+    },
+    "entities/egg-realm-64-09-mounting-b/label": {
+      "src": "db9597802ab08b31",
+      "en": "Stuck Periscope",
+      "text": "Klemmendes Periskop"
+    },
+    "entities/egg-realm-64-09-mounting-b/title": {
+      "src": "bc184bfa3177c950",
+      "en": "Null's Backwards Telescope",
+      "text": "Nulls verkehrtes Fernrohr"
+    },
+    "entities/egg-realm-64-09-mounting-b/message": {
+      "src": "9d544ecba28f6871",
+      "en": "Pip giggles beside a crooked rig: 'Lord Null bolted his spyglass in backwards and thought you shrank to the size of a ladybug!'",
+      "text": "Pip kichert neben einem schiefen Gestell: 'Lord Null hat sein Fernrohr verkehrt herum angeschraubt und dachte, du wärst auf Marienkäfer-Größe geschrumpft!'"
+    },
+    "entities/rune-64-09-r1/label": {
+      "src": "2c25acded2de3e5a",
+      "en": "Skill Rune: Read the Fitted Gem",
+      "text": "Übungsrune: Lies den eingesetzten Edelstein aus"
+    },
+    "entities/rune-64-09-r2/label": {
+      "src": "438c653459acf25e",
+      "en": "Skill Rune: The Holder Returns the Wrong Thing",
+      "text": "Übungsrune: Der Halter gibt das Falsche zurück"
+    },
+    "entities/rune-64-09-r3/label": {
+      "src": "0d6048ad9137cce4",
+      "en": "Skill Rune: Build a Bracket for a Bell",
+      "text": "Übungsrune: Baue eine Halterung für eine Glocke"
+    },
+    "entities/rune-64-09-r4/label": {
+      "src": "124cfd22ba4ac2e3",
+      "en": "Skill Rune: Wind the Held Spool",
+      "text": "Übungsrune: Drehe die gehaltene Spule auf"
+    },
+    "entities/rune-64-01-r5/label": {
+      "src": "9c35a43f178f9638",
+      "en": "Skill Rune: Tower Lookout",
+      "text": "Übungsrune: Turm-Ausguck"
+    },
+    "entities/rune-64-01-r6/label": {
+      "src": "31d5be937f5c61a0",
+      "en": "Skill Rune: Lift the Glass Pane",
+      "text": "Übungsrune: Hebe die Glasscheibe an"
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "e7b57c845881d70d",
+      "en": "Blockstone Highlands",
+      "text": "Blockstein-Hochland"
+    },
+    "regions/realm-32-01-highlands-r0/name": {
+      "src": "e5d2f529356ed18a",
+      "en": "Blockstone Highlands Camp",
+      "text": "Lager im Blockstein-Hochland"
+    },
+    "regions/realm-32-01-highlands-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-32-01-highlands-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-32-01-highlands-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-32-01-highlands-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-32-01-highlands-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-32-01-highlands-r6/name": {
+      "src": "74fc7bef06e07988",
+      "en": "Terracrest's Logic Vault",
+      "text": "Terracrests Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-16-throne/label": {
+      "src": "b70f2af97285414f",
+      "en": "Portal back to Null's 16-Bit Throne",
+      "text": "Portal zurück zu Nulls 16-Bit-Thron"
+    },
+    "entities/trigger-trial-32-01-01/label": {
+      "src": "6651c04e570f823e",
+      "en": "Meet 3D Coordinate Tuples (x, y, z)",
+      "text": "Lerne 3D-Koordinaten-Tupel (x, y, z) kennen"
+    },
+    "entities/trigger-trial-32-01-02/label": {
+      "src": "2c72b52ae9699a55",
+      "en": "The Coordinate Reader Crashes!",
+      "text": "Der Koordinaten-Leser stürzt ab!"
+    },
+    "entities/trigger-trial-32-01-02b/label": {
+      "src": "741bc7f7658f7c9f",
+      "en": "Split a Spot Into Three Boxes",
+      "text": "Teile einen Punkt auf drei Boxen auf"
+    },
+    "entities/trigger-trial-32-01-03/label": {
+      "src": "951d1bdf30106b43",
+      "en": "Climb One Terrace Higher",
+      "text": "Klettere eine Terrasse höher"
+    },
+    "entities/trigger-trial-32-01-05b/label": {
+      "src": "4673fc90746e150c",
+      "en": "Build a Spot and Read Its Height",
+      "text": "Baue einen Punkt und lies seine Höhe aus"
+    },
+    "entities/trigger-trial-32-01-05/label": {
+      "src": "d7f10aea721b6e80",
+      "en": "Find the Highest Peak",
+      "text": "Finde den höchsten Gipfel"
+    },
+    "entities/trigger-trial-32-01-06/label": {
+      "src": "4c1cc32188a59e09",
+      "en": "Raise Terracrest's Bridge (Boss)",
+      "text": "Hebe Terracrests Brücke (Boss)"
+    },
+    "entities/vault-dragon-terracrest/label": {
+      "src": "74fc7bef06e07988",
+      "en": "Terracrest's Logic Vault",
+      "text": "Terracrests Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-32-07-stepstone/label": {
+      "src": "d852a46511658c48",
+      "en": "Portal to Stepstone Ridge",
+      "text": "Portal zum Trittstein-Grat"
+    },
+    "entities/chest-realm-32-01-highlands-1/label": {
+      "src": "03c189ccab9a5784",
+      "en": "Blockstone Highlands Chest #1",
+      "text": "Blockstein-Hochland-Truhe #1"
+    },
+    "entities/chest-realm-32-01-highlands-2/label": {
+      "src": "03c18cccab9a5c9d",
+      "en": "Blockstone Highlands Chest #2",
+      "text": "Blockstein-Hochland-Truhe #2"
+    },
+    "entities/chest-realm-32-01-highlands-3/label": {
+      "src": "03c18bccab9a5aea",
+      "en": "Blockstone Highlands Chest #3",
+      "text": "Blockstein-Hochland-Truhe #3"
+    },
+    "entities/chest-realm-32-01-highlands-4/label": {
+      "src": "03c186ccab9a526b",
+      "en": "Blockstone Highlands Chest #4",
+      "text": "Blockstein-Hochland-Truhe #4"
+    },
+    "entities/chest-realm-32-01-highlands-5/label": {
+      "src": "03c185ccab9a50b8",
+      "en": "Blockstone Highlands Chest #5",
+      "text": "Blockstein-Hochland-Truhe #5"
+    },
+    "entities/chest-realm-32-01-highlands-6/label": {
+      "src": "03c188ccab9a55d1",
+      "en": "Blockstone Highlands Chest #6",
+      "text": "Blockstein-Hochland-Truhe #6"
+    },
+    "entities/bonus-realm-32-01-highlands/label": {
+      "src": "71b9d2b74f388c8e",
+      "en": "Secret Rune: Terracrest's Tuple Riddle",
+      "text": "Geheimrune: Terracrests Tupel-Rätsel"
+    },
+    "entities/egg-realm-32-01-highlands-a/label": {
+      "src": "aa0fdbffe77f484a",
+      "en": "Wobbly 3D Signpost",
+      "text": "Wackeliger 3D-Wegweiser"
+    },
+    "entities/egg-realm-32-01-highlands-a/title": {
+      "src": "e96eb075832cd3cd",
+      "en": "The Third Dimension Manual",
+      "text": "Handbuch der dritten Dimension"
+    },
+    "entities/egg-realm-32-01-highlands-a/message": {
+      "src": "cd180055d4f4d2c0",
+      "en": "Bram nailed up a warning sign: 'Welcome to 32-Bit! Please stop trying to jump off the z-axis just to test gravity!'",
+      "text": "Bram hat ein Warnschild angenagelt: 'Willkommen in 32-Bit! Bitte hört auf, von der z-Achse zu springen, nur um die Schwerkraft zu testen!'"
+    },
+    "entities/egg-realm-32-01-highlands-b/label": {
+      "src": "a97c7611e1e2bd7a",
+      "en": "Chunky Memory Card",
+      "text": "Klobige Speicherkarte"
+    },
+    "entities/egg-realm-32-01-highlands-b/title": {
+      "src": "4514e27d8d22933e",
+      "en": "Slot 1: Do Not Unplug!",
+      "text": "Steckplatz 1: Nicht herausziehen!"
+    },
+    "entities/egg-realm-32-01-highlands-b/message": {
+      "src": "0a23c879a3fa94bf",
+      "en": "A gray plastic memory card sticks out of the stone! Pip whispers: 'It has 15 whole blocks free! Remember not to turn off the power while saving!'",
+      "text": "Eine graue Plastik-Speicherkarte ragt aus dem Stein! Pip flüstert: 'Sie hat ganze 15 Blöcke frei! Denk daran, beim Speichern nicht den Strom auszuschalten!'"
+    },
+    "entities/rune-32-01-r1/label": {
+      "src": "48bcd57efc7b32b8",
+      "en": "Skill Rune: Split the Camp Spot",
+      "text": "Übungsrune: Teile den Lagerpunkt auf"
+    },
+    "entities/rune-32-01-r2/label": {
+      "src": "1d81e026571ac2ef",
+      "en": "Skill Rune: The Flag Reader Jams",
+      "text": "Übungsrune: Der Flaggen-Leser klemmt"
+    },
+    "entities/rune-32-01-r3/label": {
+      "src": "1aa563c4b7943c6e",
+      "en": "Skill Rune: Drop the Stone Block",
+      "text": "Übungsrune: Senke den Steinblock ab"
+    },
+    "entities/rune-32-01-r6/label": {
+      "src": "ede5061c7edf26b2",
+      "en": "Skill Rune: Count the Tall Cliffs",
+      "text": "Übungsrune: Zähle die hohen Klippen"
+    },
+    "entities/rune-32-01-r7/label": {
+      "src": "a513d71dd10c3032",
+      "en": "Skill Rune: Split the Lookout Spot",
+      "text": "Übungsrune: Teile den Aussichtspunkt auf"
+    },
+    "entities/rune-32-01-r8/label": {
+      "src": "10c1160ef40b5cf4",
+      "en": "Skill Rune: Mark the East Ridge",
+      "text": "Übungsrune: Markiere den Ostgrat"
+    }
+  }
+}

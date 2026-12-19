@@ -1,0 +1,4367 @@
+{
+  "pip.where": {
+    "src": "74811165bb8c89fe",
+    "en": " on line {line}",
+    "text": " in Zeile {line}"
+  },
+  "pip.success": {
+    "src": "3f18c4c7dd74d1ab",
+    "en": "Chirp! Your Python spell worked like a charm!",
+    "text": "Piep! Dein Python-Zauber hat wunderbar geklappt!"
+  },
+  "pip.timeout": {
+    "src": "8240cecd1d501801",
+    "en": "Whoa! Your spell got stuck in an endless loop (like a 'while' loop that never stops)! I hit the emergency stop after 3 seconds so Pyria didn't freeze. Check that your 'while' loop updates its counter (like count += 1) or reaches a stopping condition, then try again!",
+    "text": "Whoa! Dein Zauber steckt in einer Endlosschleife fest (wie eine 'while'-Schleife, die nie aufhört)! Ich habe nach 3 Sekunden den Not-Aus gedrückt, damit Pyria nicht einfriert. Prüf, ob deine 'while'-Schleife ihren Zähler ändert (wie count += 1) oder ein Ende erreicht, und probier es nochmal!"
+  },
+  "pip.bootTimeout": {
+    "src": "92f4b5898b25f7dc",
+    "en": "Hold tight! Pip is still warming up the Python spellbook. Tap Run again in a few seconds!",
+    "text": "Kurz Geduld! Pip wärmt das Python-Zauberbuch noch auf. Tippe in ein paar Sekunden nochmal auf Ausführen!"
+  },
+  "pip.syntax.unterminatedString": {
+    "src": "854636baf311157a",
+    "en": "Oops{where}! It looks like a quote mark (\" or ') was opened but never closed. Wrap your text in matching quotes!",
+    "text": "Hoppla{where}! Sieht aus, als hättest du ein Anführungszeichen (\" oder ') geöffnet, aber nicht geschlossen. Pack deinen Text in passende Anführungszeichen!"
+  },
+  "pip.syntax.unclosed": {
+    "src": "2d1a1c0302cd9bc2",
+    "en": "Almost there{where}! Check if you left an opening parenthesis '(' without its matching ')'!",
+    "text": "Fast geschafft{where}! Schau nach, ob du eine öffnende Klammer '(' ohne die passende ')' vergessen hast!"
+  },
+  "pip.syntax.expectedColon": {
+    "src": "e678e26cc8d7a8ea",
+    "en": "Chirp{where}! Remember that 'if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except', and 'with' lines need a colon ':' at the very end!",
+    "text": "Piep{where}! Denk daran: Zeilen mit 'if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except' und 'with' brauchen ganz am Ende einen Doppelpunkt ':'!"
+  },
+  "pip.syntax.generic": {
+    "src": "4712ca15148fb60a",
+    "en": "Python got a tiny bit confused by the spelling or punctuation{where}. Double-check quotes, parentheses (), and colons ':'! ({msg})",
+    "text": "Python war ein kleines bisschen verwirrt von der Schreibweise oder den Zeichen{where}. Prüfe Anführungszeichen, Klammern () und Doppelpunkte ':'! ({msg})"
+  },
+  "pip.indent.expectedBlock": {
+    "src": "2790357425f75cd1",
+    "en": "Watch your spacing{where}! After a colon ':' (like 'if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except', or 'with'), the lines inside MUST be pushed over by 4 spaces. Put your cursor at the start of that line and tap '⇥ Indent' (or 4 spaces)!",
+    "text": "Achte auf die Leerzeichen{where}! Nach einem Doppelpunkt ':' (wie bei 'if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except' oder 'with') MÜSSEN die Zeilen darin um 4 Leerzeichen eingerückt sein. Setz den Cursor an den Zeilenanfang und tippe auf '⇥ Einrücken' (oder 4 Leerzeichen)!"
+  },
+  "pip.indent.unexpected": {
+    "src": "477c9d672903980c",
+    "en": "Extra spaces spotted{where}! Normal lines (not inside an 'if', 'for', 'while', 'def', 'class', 'try', or 'with' block) need to start all the way at the left edge with 0 spaces.",
+    "text": "Extra-Leerzeichen entdeckt{where}! Normale Zeilen (nicht in einem 'if', 'for', 'while', 'def', 'class', 'try' oder 'with'-Block) müssen ganz am linken Rand mit 0 Leerzeichen beginnen."
+  },
+  "pip.indent.generic": {
+    "src": "0e62a47c85615145",
+    "en": "Watch your spacing{where}! Code inside an 'if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except', or 'with' block needs to be indented 4 spaces (tap '⇥ Indent'), and normal lines start at the left edge.",
+    "text": "Achte auf die Leerzeichen{where}! Code in einem 'if', 'elif', 'else', 'for', 'while', 'def', 'class', 'try', 'except' oder 'with'-Block muss 4 Leerzeichen eingerückt sein (tippe '⇥ Einrücken'), und normale Zeilen starten ganz links."
+  },
+  "pip.name.self": {
+    "src": "faace2fc7e580bf8",
+    "en": "Hmm{where}, Python doesn't know 'self' here! Remember: 'self' only works inside an action that belongs to a class, and it has to be the first input inside '()', like 'def roar(self, ...):'.",
+    "text": "Hmm{where}, Python kennt 'self' hier nicht! Denk daran: 'self' klappt nur in einer Aktion, die zu einer Klasse gehört, und muss als erstes in '()' stehen, wie 'def roar(self, ...):'."
+  },
+  "pip.name.variable": {
+    "src": "6c17d2d31b25afb8",
+    "en": "Hmm{where}, Python doesn't know what '{name}' is yet! Did you spell it the same way, or forget quotes around text like \"{name}\"?",
+    "text": "Hmm{where}, Python weiß noch nicht, was '{name}' ist! Hast du es genauso geschrieben oder Anführungszeichen um Text wie \"{name}\" vergessen?"
+  },
+  "pip.name.generic": {
+    "src": "7d54ed4e13f1e1ef",
+    "en": "Python couldn't find one of your variable or function names{where}. Check your spelling and capitalization!",
+    "text": "Python konnte einen deiner Variablen- oder Funktionsnamen nicht finden{where}. Prüfe Schreibweise und Groß-/Kleinschreibung!"
+  },
+  "pip.attribute.none": {
+    "src": "b1ac0f034a78418a",
+    "en": "Oops{where}! That value is None (empty), so it doesn't have '.{attr}'. Make sure your variable or function actually returned a value before calling '.{attr}'!",
+    "text": "Hoppla{where}! Dieser Wert ist None (leer), also hat er kein '.{attr}'. Achte darauf, dass deine Variable oder Funktion wirklich einen Wert zurückgibt, bevor du '.{attr}' aufrufst!"
+  },
+  "pip.attribute.object": {
+    "src": "f8d80ecac48c1ec5",
+    "en": "Pip checked your {objType}{where}, and it doesn't have '.{attr}'! Check the spelling after the dot. Inside a class, make sure you set 'self.{attr}' in '__init__', or that you spelled the action's name right!",
+    "text": "Pip hat dein {objType} geprüft{where}, und es hat kein '.{attr}'! Prüfe die Schreibweise nach dem Punkt. In einer Klasse achte darauf, dass du 'self.{attr}' in '__init__' setzt oder den Aktionsnamen richtig schreibst!"
+  },
+  "pip.attribute.generic": {
+    "src": "3598f7a9a87c87a3",
+    "en": "Pip couldn't find that name after the dot{where}! Check your spelling after the dot '.' (and inside a class, values you stored need 'self.'). Detail: {msg}",
+    "text": "Pip konnte den Namen nach dem Punkt nicht finden{where}! Prüfe die Schreibweise nach dem Punkt '.' (und in einer Klasse brauchen gespeicherte Werte 'self.'). Detail: {msg}"
+  },
+  "pip.type.missingArgs": {
+    "src": "0d1aef466a22251a",
+    "en": "Almost there{where}! You called a function without enough inputs inside '()'. Check how many inputs it expects! ({msg})",
+    "text": "Fast geschafft{where}! Du hast eine Funktion mit zu wenigen Eingaben in '()' aufgerufen. Prüfe, wie viele sie erwartet! ({msg})"
+  },
+  "pip.type.argCount": {
+    "src": "8d9fe8a962d91c25",
+    "en": "Whoa{where}! You passed a different number of inputs than the function expects inside '()' (if this is an action in a class, remember 'self' counts as the first input!). Detail: {msg}",
+    "text": "Whoa{where}! Du hast eine andere Anzahl Eingaben in '()' übergeben als erwartet (bei einer Aktion in einer Klasse zählt 'self' als erste Eingabe mit!). Detail: {msg}"
+  },
+  "pip.type.mismatch": {
+    "src": "2adcf3e4c92fe448",
+    "en": "Mix-and-match alert{where}! You tried to combine two different kinds of things (like adding text and a number, or passing in the wrong kind of value). Detail: {msg}",
+    "text": "Mischmasch-Alarm{where}! Du hast versucht, zwei verschiedene Arten von Werten zu mischen (wie Text und Zahl zusammenzuzählen oder den falschen Typ zu übergeben). Detail: {msg}"
+  },
+  "pip.value": {
+    "src": "9f82b9e8dc671cbf",
+    "en": "Good spell format{where}, but the value didn't quite fit: {msg}",
+    "text": "Gute Zauberform{where}, aber der Wert passte nicht ganz: {msg}"
+  },
+  "pip.zeroDivision": {
+    "src": "89018357ac734f18",
+    "en": "Whoa{where}! Even dragons can't divide by zero! Check the number after / or // or %.",
+    "text": "Whoa{where}! Nicht mal Drachen können durch Null teilen! Prüfe die Zahl nach / oder // oder %."
+  },
+  "pip.index": {
+    "src": "8491d100f67eb883",
+    "en": "Careful{where}! You reached past the end of a list. Remember Python starts counting at 0!",
+    "text": "Vorsicht{where}! Du hast über das Ende einer Liste hinausgegriffen. Denk daran: Python zählt ab 0!"
+  },
+  "pip.key": {
+    "src": "b338af361c8b083c",
+    "en": "Pip peeked inside your dictionary{where} and couldn't find the key {msg}. Check the exact spelling!",
+    "text": "Pip hat in dein Wörterbuch geschaut{where} und den Schlüssel {msg} nicht gefunden. Prüfe die genaue Schreibweise!"
+  },
+  "pip.eof": {
+    "src": "a7c7701eee30b3a5",
+    "en": "Whoa{where}! {msg}",
+    "text": "Whoa{where}! {msg}"
+  },
+  "pip.eof.default": {
+    "src": "88d79a3384845dd0",
+    "en": "Your spell called input() again after every input line was already read. Check your loop stopping rule!",
+    "text": "Dein Zauber hat input() nochmal aufgerufen, obwohl schon alle Eingaben gelesen waren. Prüfe die Stopp-Regel deiner Schleife!"
+  },
+  "pip.assertion.withMessage": {
+    "src": "eaba783916b37425",
+    "en": "Your code ran without crashing, nice! One tiny tweak needed: {msg}",
+    "text": "Dein Code lief ohne Fehler, stark! Nur eine kleine Anpassung fehlt: {msg}"
+  },
+  "pip.assertion.generic": {
+    "src": "579c28a5a2196152",
+    "en": "Your code ran cleanly, but the output or variable value did not quite match the Trial objective yet. Check the exact spelling, numbers, and capitalization!",
+    "text": "Dein Code lief sauber durch, aber die Ausgabe oder der Wert passt noch nicht ganz zum Ziel der Prüfung. Prüfe Schreibweise, Zahlen und Groß-/Kleinschreibung!"
+  },
+  "pip.unknown": {
+    "src": "0c11e2f1e281a086",
+    "en": "Pip spotted a {type}{where}: {msg}",
+    "text": "Pip hat ein {type} entdeckt{where}: {msg}"
+  },
+  "pip.unknown.default": {
+    "src": "572ef24715823ef2",
+    "en": "Something unexpected happened. Try tweaking your spell!",
+    "text": "Etwas Unerwartetes ist passiert. Versuch deinen Zauber anzupassen!"
+  },
+  "account.adminMode": {
+    "src": "e82f8516209fdc32",
+    "en": "🛡️ Admin Mode",
+    "text": "🛡️ Admin-Modus"
+  },
+  "account.btn.signOut": {
+    "src": "8fa032cdafb3c9b0",
+    "en": "Sign Out",
+    "text": "Abmelden"
+  },
+  "account.btn.signingOut": {
+    "src": "ea6ff86442041be6",
+    "en": "Signing out...",
+    "text": "Wird abgemeldet..."
+  },
+  "account.guestMode": {
+    "src": "8e76074e0d068999",
+    "en": "✨ Guest Mode (Saved on this device)",
+    "text": "✨ Gastmodus (Auf diesem Gerät gespeichert)"
+  },
+  "account.signedIn": {
+    "src": "70819501b0aee822",
+    "en": "👤 Signed In",
+    "text": "👤 Angemeldet"
+  },
+  "account.signedOut": {
+    "src": "f58c60635e4d9b60",
+    "en": "Signed out!",
+    "text": "Abgemeldet!"
+  },
+  "audio.musicOff": {
+    "src": "5865b42d6f3f9f85",
+    "en": "🎵 Music: Off",
+    "text": "🎵 Musik: Aus"
+  },
+  "audio.musicOn": {
+    "src": "0bd826f6b037ffe9",
+    "en": "🎵 Music: On",
+    "text": "🎵 Musik: An"
+  },
+  "audio.sfxOff": {
+    "src": "36280380be199ff9",
+    "en": "🔇 SFX: Off",
+    "text": "🔇 SFX: Aus"
+  },
+  "audio.sfxOn": {
+    "src": "ac361cf44e7fa3f6",
+    "en": "🔊 SFX: On",
+    "text": "🔊 SFX: An"
+  },
+  "boss.arena.commandsAriaLabel": {
+    "src": "c84c1b94d6ccb9a6",
+    "en": "Arena Commands",
+    "text": "Arena-Befehle"
+  },
+  "boss.arena.fizzled": {
+    "src": "4559b8f80bfe5e0b",
+    "en": "Spell fizzled! Try again.",
+    "text": "Zauber verpufft! Versuch es nochmal."
+  },
+  "boss.arena.phaseCleared": {
+    "src": "e2c0275c565edb17",
+    "en": "Phase {n} cleared!",
+    "text": "Phase {n} geschafft!"
+  },
+  "boss.arena.reset": {
+    "src": "2f919cc9aa8336da",
+    "en": "Arena reset! Ready for your next spell.",
+    "text": "Arena zurückgesetzt! Bereit für deinen nächsten Zauber."
+  },
+  "boss.arena.running": {
+    "src": "eff5dcfa921e40b2",
+    "en": "Running Python spell...",
+    "text": "Python-Zauber läuft..."
+  },
+  "boss.arena.victory": {
+    "src": "0b957f286d5c75cc",
+    "en": "Victory! Boss defeated!",
+    "text": "Sieg! Boss besiegt!"
+  },
+  "boss.btn.back": {
+    "src": "8680e6899453bf34",
+    "en": "⚔️ Back to Battle!",
+    "text": "⚔️ Zurück zum Kampf!"
+  },
+  "boss.btn.face": {
+    "src": "88c2a540e5435f3d",
+    "en": "⚔️ Face the Boss Trial!",
+    "text": "⚔️ Zur Boss-Prüfung!"
+  },
+  "boss.btn.free": {
+    "src": "8a627dca573a45eb",
+    "en": "🐉 Free {dragon}!",
+    "text": "🐉 Befreie {dragon}!"
+  },
+  "boss.btn.nextPhase": {
+    "src": "0350269bf28ced7d",
+    "en": "➡ Next Phase!",
+    "text": "➡ Nächste Phase!"
+  },
+  "boss.btn.start": {
+    "src": "7144510f77a67b4f",
+    "en": "⚔️ Start Boss Battle!",
+    "text": "⚔️ Bosskampf starten!"
+  },
+  "boss.encounterTitle": {
+    "src": "99f222535116040b",
+    "en": "⚔️ BOSS ENCOUNTER",
+    "text": "⚔️ BOSSKAMPF"
+  },
+  "boss.fallbackLabel": {
+    "src": "febc9970d552960c",
+    "en": "the Realm Boss",
+    "text": "der Reichs-Boss"
+  },
+  "boss.hp.ariaLabel": {
+    "src": "ee8c186219816ad5",
+    "en": "Boss Shield Pips",
+    "text": "Boss-Schildpunkte"
+  },
+  "boss.hud.shield": {
+    "src": "ffa040d386532717",
+    "en": "Shield: {value}",
+    "text": "Schild: {value}"
+  },
+  "boss.hud.rune": {
+    "src": "76db0fe24bdfa8a8",
+    "en": "Rune: {value}",
+    "text": "Rune: {value}"
+  },
+  "boss.skillRecap.title": {
+    "src": "13d95ab222ee7cbe",
+    "en": "Skills for This Battle",
+    "text": "Fähigkeiten für diesen Kampf"
+  },
+  "chest.alreadyEmpty": {
+    "src": "d6b7b3393b94c50c",
+    "en": "This chest is already empty!",
+    "text": "Diese Truhe ist schon leer!"
+  },
+  "cloud.btn.save": {
+    "src": "adedc88830ce233d",
+    "en": "☁️ Save to Cloud",
+    "text": "☁️ In Cloud speichern"
+  },
+  "cloud.saveTip": {
+    "src": "9253e1bf434eb597",
+    "en": "☁️ Tip: Tap Save to Cloud anytime to back up your hero across devices!",
+    "text": "☁️ Tipp: Tippe jederzeit auf In Cloud speichern, um deinen Helden auf allen Geräten zu sichern!"
+  },
+  "cloud.savedTitle": {
+    "src": "a857c4c3d98e7a7a",
+    "en": "☁️ Saved to Cloud!",
+    "text": "☁️ In Cloud gespeichert!"
+  },
+  "confirm.defaultTitle": {
+    "src": "268ecd1cef45a9a8",
+    "en": "Are you sure?",
+    "text": "Bist du sicher?"
+  },
+  "cutscene.bitsRestored": {
+    "src": "d9635d617748a6e7",
+    "en": "✨ {bits} RESTORED",
+    "text": "✨ {bits} WIEDERHERGESTELLT"
+  },
+  "cutscene.worldUpgradeRestored": {
+    "src": "45611789bd67d2ed",
+    "en": "✨ WORLD UPGRADE RESTORED",
+    "text": "✨ WELT-UPGRADE WIEDERHERGESTELLT"
+  },
+  "dialogue.secret.default": {
+    "src": "dd2fb4f5524c3e64",
+    "en": "You found a hidden secret of Pyria!",
+    "text": "Du hast ein verborgenes Geheimnis von Pyria entdeckt!"
+  },
+  "doc.title.forge": {
+    "src": "4b731453c5b5378a",
+    "en": "Forge Your Hero — Pyria",
+    "text": "Schmiede deinen Helden — Pyria"
+  },
+  "doc.title.game": {
+    "src": "9a984075a5a036cc",
+    "en": "Pyria: Return of the Bits",
+    "text": "Pyria: Rückkehr der Bits"
+  },
+  "dragon.btn.hear": {
+    "src": "6fc06855d301f514",
+    "en": "🐉 Hear the Dragon Guardian ▸",
+    "text": "🐉 Drachenwächter anhören ▸"
+  },
+  "dragon.fallbackName": {
+    "src": "aabc0efbfe82a11f",
+    "en": "the Dragon",
+    "text": "der Drache"
+  },
+  "dragon.fallbackTitle": {
+    "src": "9638522656ea37c9",
+    "en": "Dragon Guardian",
+    "text": "Drachenwächter"
+  },
+  "editor.btn.runSpell": {
+    "src": "79a33f18fad5ecb8",
+    "en": "▶ Run Python Spell",
+    "text": "▶ Python-Zauber ausführen"
+  },
+  "editor.ctaFix": {
+    "src": "c4be8762a444187e",
+    "en": "🐛 EDIT &amp; FIX YOUR PYTHON CODE BELOW",
+    "text": "🐛 BEARBEITE &amp; REPARIERE DEINEN PYTHON-CODE UNTEN"
+  },
+  "editor.ctaType": {
+    "src": "0087cbfbf774dd3e",
+    "en": "⌨️ TYPE YOUR PYTHON CODE BELOW",
+    "text": "⌨️ TIPPE DEINEN PYTHON-CODE UNTEN EIN"
+  },
+  "editor.output.print": {
+    "src": "7a8186cb0bb4b753",
+    "en": "Your print() output:",
+    "text": "Deine print()-Ausgabe:"
+  },
+  "editor.output.spell": {
+    "src": "32df75f29a081bc7",
+    "en": "Your spell's output:",
+    "text": "Ausgabe deines Zaubers:"
+  },
+  "editor.quickKeys.ariaLabel": {
+    "src": "b538ea091a505510",
+    "en": "Python Quick Keys",
+    "text": "Python-Schnelltasten"
+  },
+  "era.fallbackLabel": {
+    "src": "a404b3cfdc9b72a7",
+    "en": "8-Bit NES",
+    "text": "8-Bit NES"
+  },
+  "era.label.128bit": {
+    "src": "fcb7e3a4cdb9fbf3",
+    "en": "128-Bit Cel-Shaded 3D",
+    "text": "128-Bit Cel-Shaded 3D"
+  },
+  "era.label.16bit": {
+    "src": "46045a1cd32490f5",
+    "en": "16-Bit SNES",
+    "text": "16-Bit SNES"
+  },
+  "era.label.32bit": {
+    "src": "6e7e10e1a7345983",
+    "en": "32-Bit Isometric",
+    "text": "32-Bit Isometrisch"
+  },
+  "era.label.64bit": {
+    "src": "8672141f498a8398",
+    "en": "64-Bit N64 3D",
+    "text": "64-Bit N64 3D"
+  },
+  "era.label.8bit": {
+    "src": "a404b3cfdc9b72a7",
+    "en": "8-Bit NES",
+    "text": "8-Bit NES"
+  },
+  "forge.btn.advancedMode": {
+    "src": "49f91711cf8f278c",
+    "en": "⚡ Advanced Mode: Write Python",
+    "text": "⚡ Profi-Modus: Python schreiben"
+  },
+  "forge.btn.runPython": {
+    "src": "164871de3cf4ddaa",
+    "en": "▶ Run Python",
+    "text": "▶ Python ausführen"
+  },
+  "forge.btn.visualMode": {
+    "src": "b13865fb64882e37",
+    "en": "✨ Switch to Visual Mode",
+    "text": "✨ Zum visuellen Modus"
+  },
+  "forge.group.hair": {
+    "src": "edd1923ea18b905b",
+    "en": "Hairstyles",
+    "text": "Frisuren"
+  },
+  "forge.group.skin": {
+    "src": "06e567a4d033db81",
+    "en": "Skin Tones",
+    "text": "Hauttöne"
+  },
+  "forge.group.tunic": {
+    "src": "c66db9158af58c18",
+    "en": "Tunic Colors",
+    "text": "Tunikafarben"
+  },
+  "forge.previewUpdated": {
+    "src": "d75cd8ba749cf3b3",
+    "en": "Preview updated!",
+    "text": "Vorschau aktualisiert!"
+  },
+  "forge.title": {
+    "src": "a40e5ccc02d0bfba",
+    "en": "Hero Forge",
+    "text": "Helden-Schmiede"
+  },
+  "forge.titlePython": {
+    "src": "4066ab1c7c90e227",
+    "en": "Hero Forge (Python)",
+    "text": "Helden-Schmiede (Python)"
+  },
+  "freedom.title": {
+    "src": "c453d8fb7525d0d6",
+    "en": "🐉 {dragon} Breaks Free",
+    "text": "🐉 {dragon} bricht aus"
+  },
+  "freedom.stageAriaLabel": {
+    "src": "ccea3a3e77f3b5bb",
+    "en": "The dragon breaking out of its vault",
+    "text": "Der Drache bricht aus seinem Gewölbe aus"
+  },
+  "freedom.caption.locked": {
+    "src": "cf2b920b050b2fb9",
+    "en": "{dragon} is locked inside the vault.",
+    "text": "{dragon} ist im Gewölbe eingesperrt."
+  },
+  "freedom.caption.crack": {
+    "src": "c7e0156033ad7658",
+    "en": "The lock cracks and the vault bursts open!",
+    "text": "Das Schloss knackt und das Gewölbe springt auf!"
+  },
+  "freedom.caption.rise": {
+    "src": "d17f647feec44e95",
+    "en": "{dragon} stands up and opens both wings.",
+    "text": "{dragon} richtet sich auf und breitet beide Flügel aus."
+  },
+  "freedom.caption.soar": {
+    "src": "0aa14a767f6ceb45",
+    "en": "{dragon} is free!",
+    "text": "{dragon} ist frei!"
+  },
+  "gate.bridgeRepaired": {
+    "src": "8020ee68400d33c0",
+    "en": "The broken bridge is repaired. You can cross now!",
+    "text": "Die kaputte Brücke ist repariert. Du kannst jetzt rüber!"
+  },
+  "gate.gateOpened": {
+    "src": "40e48336cf1dd263",
+    "en": "The mossy gate slid open. The path ahead is clear!",
+    "text": "Das moosige Tor glitt auf. Der Weg voraus ist frei!"
+  },
+  "gate.solveEarlierTrial": {
+    "src": "c49b4759f7ec5eb8",
+    "en": "Solve the earlier Trial first to unlock this path!",
+    "text": "Löse zuerst die frühere Prüfung, um diesen Weg zu öffnen!"
+  },
+  "hero.fallbackName": {
+    "src": "35ff1b8d04c7f9ae",
+    "en": "Your hero",
+    "text": "Dein Held"
+  },
+  "hero.switchCancel": {
+    "src": "efc1009562472ed7",
+    "en": "Stay Signed In",
+    "text": "Angemeldet bleiben"
+  },
+  "hero.switchConfirm": {
+    "src": "7c520dcfe7c9f09f",
+    "en": "Switch Hero",
+    "text": "Held wechseln"
+  },
+  "hero.switchTitle": {
+    "src": "095e1846dc23dfe0",
+    "en": "Switch Hero?",
+    "text": "Held wechseln?"
+  },
+  "hero.switchedToGuest": {
+    "src": "098dfbd7729c975f",
+    "en": "Switched back to Guest Mode.",
+    "text": "Zurück zum Gastmodus gewechselt."
+  },
+  "heroCode.btn.load": {
+    "src": "3382b9d5ab56c6a7",
+    "en": "✦ Load Hero",
+    "text": "✦ Held laden"
+  },
+  "heroCode.changed": {
+    "src": "0f497ae545f769b4",
+    "en": "Your Hero Code changed. Progress backed up locally. Enter your new Hero Code!",
+    "text": "Dein Helden-Code hat sich geändert. Fortschritt lokal gesichert. Gib deinen neuen Helden-Code ein!"
+  },
+  "heroCode.enterFirst": {
+    "src": "eb0dfb96ec9fc666",
+    "en": "Please enter your Hero Code first!",
+    "text": "Bitte gib zuerst deinen Helden-Code ein!"
+  },
+  "heroCode.loadFailed": {
+    "src": "3b995e309cad91c4",
+    "en": "Could not load hero for that code.",
+    "text": "Held konnte für diesen Code nicht geladen werden."
+  },
+  "heroCode.noneReturned": {
+    "src": "e13d035e09640dca",
+    "en": "Server did not return a Hero Code",
+    "text": "Server hat keinen Helden-Code zurückgegeben"
+  },
+  "heroCode.redeemFailed": {
+    "src": "d31dbd02002f9bb6",
+    "en": "Could not redeem Hero Code. Check spelling and try again.",
+    "text": "Helden-Code konnte nicht eingelöst werden. Prüfe die Schreibweise und versuch es nochmal."
+  },
+  "heroCode.secretKeyNote": {
+    "src": "63cfbca1e86a6fe5",
+    "en": "Your secret key to play on any tablet or computer! Shown only once, so write it down or copy it.",
+    "text": "Dein geheimer Schlüssel für jedes Tablet oder jeden Computer! Wird nur einmal gezeigt – schreib ihn auf oder kopiere ihn."
+  },
+  "heroCode.selectAndCopy": {
+    "src": "a4195878214b4509",
+    "en": "Select & Copy Above",
+    "text": "Oben markieren & kopieren"
+  },
+  "hint.btn.allShown.one": {
+    "src": "62d4f3bfd1a6aebf",
+    "en": "💡 All {count} Hint Shown",
+    "text": "💡 {count} Tipp gezeigt"
+  },
+  "hint.btn.allShown.other": {
+    "src": "0af00466c71fe08a",
+    "en": "💡 All {count} Hints Shown",
+    "text": "💡 Alle {count} Tipps gezeigt"
+  },
+  "hint.btn.allShownBoss": {
+    "src": "4dbf60432aac57bd",
+    "en": "💡 All Hints Shown",
+    "text": "💡 Alle Tipps gezeigt"
+  },
+  "hint.btn.ask": {
+    "src": "da93e67d33d998ea",
+    "en": "💡 Ask Pip (Hint {n}/{max})",
+    "text": "💡 Pip fragen (Tipp {n}/{max})"
+  },
+  "hint.btn.askBoss": {
+    "src": "8646c54ea9aed038",
+    "en": "💡 Ask Pip ({n}/3)",
+    "text": "💡 Pip fragen ({n}/3)"
+  },
+  "hint.btn.challengeShown": {
+    "src": "8174594a7771219a",
+    "en": "💡 Challenge Hint Shown (1/1)",
+    "text": "💡 Herausforderungs-Tipp gezeigt (1/1)"
+  },
+  "hint.btn.disabled": {
+    "src": "162b4d2ca0898345",
+    "en": "💡 Hints Disabled",
+    "text": "💡 Tipps aus"
+  },
+  "hint.btn.exampleShown": {
+    "src": "5ead3ad977d16777",
+    "en": "🐉 Pip's Example Shown",
+    "text": "🐉 Pips Beispiel gezeigt"
+  },
+  "hint.btn.showExample": {
+    "src": "d5e7b1aebcf5c5d6",
+    "en": "🐉 Still Stuck? Show Pip's Example",
+    "text": "🐉 Festgefahren? Pips Beispiel zeigen"
+  },
+  "hint.tier1": {
+    "src": "dfce1f9cb978d554",
+    "en": "Hint 1: Clue",
+    "text": "Tipp 1: Hinweis"
+  },
+  "hint.tier2": {
+    "src": "36db322d57e8b966",
+    "en": "Hint 2: Pattern",
+    "text": "Tipp 2: Muster"
+  },
+  "hint.tier3Steps": {
+    "src": "6bde0ec759b603f6",
+    "en": "Hint 3: Step-by-Step",
+    "text": "Tipp 3: Schritt für Schritt"
+  },
+  "hint.tier3Walkthrough": {
+    "src": "b643d09f999a0fef",
+    "en": "Hint 3: Walkthrough",
+    "text": "Tipp 3: Anleitung"
+  },
+  "hint.tier4Secret": {
+    "src": "d53f065a1ac1aac7",
+    "en": "Hint 4: 🌟 Pip's Secret Answer",
+    "text": "Tipp 4: 🌟 Pips geheime Lösung"
+  },
+  "hof.cutsceneAriaLabel": {
+    "src": "bd2da224b16d2626",
+    "en": "Choose a story scene to replay",
+    "text": "Wähle eine Story-Szene zum Wiederholen"
+  },
+  "hof.realmAriaLabel": {
+    "src": "fc0ce8bcb22606a2",
+    "en": "Choose a realm to explore",
+    "text": "Wähle ein Reich zum Erkunden"
+  },
+  "hud.exploreTip": {
+    "src": "125f265077e837b4",
+    "en": "Explore the realm! Press E or click nearby to interact.",
+    "text": "Erkunde das Reich! Drücke E oder klicke in der Nähe zum Interagieren."
+  },
+  "hud.previewMode": {
+    "src": "0ee5606757eb7280",
+    "en": "✦ Preview Realm",
+    "text": "✦ Vorschau-Reich"
+  },
+  "link.alreadyLinked": {
+    "src": "20ae5087a00dcfe4",
+    "en": "This hero is already linked to an account!",
+    "text": "Dieser Held ist schon mit einem Konto verknüpft!"
+  },
+  "link.btn.account": {
+    "src": "48c9d6a1ef894d0c",
+    "en": "🔗 Link Account",
+    "text": "🔗 Konto verknüpfen"
+  },
+  "link.btn.toAccount": {
+    "src": "cf921caeeb0dba93",
+    "en": "🔗 Link to Account",
+    "text": "🔗 Mit Konto verknüpfen"
+  },
+  "link.connected": {
+    "src": "4f36e5a8f0e48f3b",
+    "en": "{hero} is connected to an account",
+    "text": "{hero} ist mit einem Konto verbunden"
+  },
+  "link.copied": {
+    "src": "a3430eaf80ece507",
+    "en": "✓ Link Copied!",
+    "text": "✓ Link kopiert!"
+  },
+  "link.copyFailed": {
+    "src": "ca365f82b78b8501",
+    "en": "Copy Failed",
+    "text": "Kopieren fehlgeschlagen"
+  },
+  "link.generateFailed": {
+    "src": "8ce79ee7c9a3d5db",
+    "en": "Could not generate a parent link right now.",
+    "text": "Eltern-Link konnte gerade nicht erstellt werden."
+  },
+  "link.nowConnected": {
+    "src": "ece7150f38ac64f7",
+    "en": "{hero} is now connected!",
+    "text": "{hero} ist jetzt verbunden!"
+  },
+  "menu.closeAriaLabel": {
+    "src": "f2cf2458d63a73ae",
+    "en": "Close Menu",
+    "text": "Menü schließen"
+  },
+  "menu.progressSaved": {
+    "src": "dcdd530a36d4b850",
+    "en": "✓ Progress Saved",
+    "text": "✓ Fortschritt gespeichert"
+  },
+  "nav.btn.stopWalking": {
+    "src": "e097254a4de69e18",
+    "en": "⏹ Stop Walking",
+    "text": "⏹ Anhalten"
+  },
+  "nav.btn.walkToNext": {
+    "src": "5b17e9e552e8a67f",
+    "en": "🧭 Walk to Next",
+    "text": "🧭 Zum nächsten Ziel"
+  },
+  "nav.noObjectives": {
+    "src": "00c6bf97fc825329",
+    "en": "✨ No remaining objectives in this Realm!",
+    "text": "✨ Keine offenen Ziele mehr in diesem Reich!"
+  },
+  "nav.pathBlocked": {
+    "src": "aebca5a7c307c48f",
+    "en": "🧭 Path is blocked right now. Try unlocking the gate or bridge first!",
+    "text": "🧭 Der Weg ist gerade blockiert. Öffne zuerst das Tor oder die Brücke!"
+  },
+  "newHero.cancelLabel": {
+    "src": "a6b9bca3353e30ed",
+    "en": "Keep Playing Current Hero",
+    "text": "Mit aktuellem Helden weiterspielen"
+  },
+  "newHero.confirmLabel": {
+    "src": "cf50e03d3ae324d7",
+    "en": "Start New Hero",
+    "text": "Neuen Helden starten"
+  },
+  "newHero.confirmTitle": {
+    "src": "07ff0d3c23edace3",
+    "en": "Start a New Hero?",
+    "text": "Neuen Helden starten?"
+  },
+  "npc.fallbackCatchphrase": {
+    "src": "3d97ebf2626a3af3",
+    "en": "Good luck, Code-Tamer!",
+    "text": "Viel Glück, Code-Zähmer!"
+  },
+  "npc.fallbackRole": {
+    "src": "7bf3b283b3f22c4b",
+    "en": "Guide",
+    "text": "Begleiter"
+  },
+  "play.autoSaveNote": {
+    "src": "3668fd7225046aab",
+    "en": "Your progress will save automatically to the cloud!",
+    "text": "Dein Fortschritt wird automatisch in der Cloud gespeichert!"
+  },
+  "play.btn.loading": {
+    "src": "6342414866bd7c6d",
+    "en": "Loading Hero...",
+    "text": "Held wird geladen..."
+  },
+  "play.btn.now": {
+    "src": "db51cf563cea6a6e",
+    "en": "✦ Play Now!",
+    "text": "✦ Jetzt spielen!"
+  },
+  "play.btn.switch": {
+    "src": "9974f3f31ffc539f",
+    "en": "✦ Switch Hero",
+    "text": "✦ Held wechseln"
+  },
+  "play.linkExpired": {
+    "src": "0dac7eac33b2bee3",
+    "en": "That play link has expired or was replaced by a newer Hero Code.",
+    "text": "Dieser Spiel-Link ist abgelaufen oder wurde durch einen neueren Helden-Code ersetzt."
+  },
+  "play.linkInvalid": {
+    "src": "62c51233b706c467",
+    "en": "This play link has expired or is no longer valid.",
+    "text": "Dieser Spiel-Link ist abgelaufen oder nicht mehr gültig."
+  },
+  "play.linkLoadFailed": {
+    "src": "258de5f3f57248eb",
+    "en": "Could not load hero for that play link.",
+    "text": "Held konnte für diesen Spiel-Link nicht geladen werden."
+  },
+  "play.loadFailed": {
+    "src": "e3bcaa321e32ccb2",
+    "en": "Could not load hero. Try entering the Hero Code instead.",
+    "text": "Held konnte nicht geladen werden. Gib stattdessen den Helden-Code ein."
+  },
+  "play.readyTitle": {
+    "src": "cea14ada571dbf14",
+    "en": "🔑 Ready to Play!",
+    "text": "🔑 Bereit zum Spielen!"
+  },
+  "play.switchTitle": {
+    "src": "250ca01f93a7e949",
+    "en": "🔄 Switch Hero?",
+    "text": "🔄 Held wechseln?"
+  },
+  "portal.completeTrials": {
+    "src": "269a0ce97cf56a3a",
+    "en": "Complete the Realm Trials to activate this Portal!",
+    "text": "Schließe die Prüfungen dieses Reichs ab, um das Portal zu aktivieren!"
+  },
+  "portal.returnToMeadow": {
+    "src": "b3dafd88abf79c97",
+    "en": "Return to Whispering Meadow",
+    "text": "Zurück zur Flüsterwiese"
+  },
+  "portal.unlocked": {
+    "src": "4c64ad3144aff7ab",
+    "en": "Portal unlocked!",
+    "text": "Portal freigeschaltet!"
+  },
+  "portal.victoryHall": {
+    "src": "e60bcb8795b42a98",
+    "en": "🏆 Enter 64-Bit Victory & Hall of Fame",
+    "text": "🏆 64-Bit-Sieg & Ruhmeshalle betreten"
+  },
+  "portal.workshop": {
+    "src": "1320d32c125c0d8a",
+    "en": "⚒ Open Bram's Workshop",
+    "text": "⚒ Brams Werkstatt öffnen"
+  },
+  "realm.entered": {
+    "src": "a945dda5ea400a9b",
+    "en": "Entered {realm} ({era})!",
+    "text": "{realm} ({era}) betreten!"
+  },
+  "realm.fallbackName": {
+    "src": "e959e63ab465e94c",
+    "en": "Whispering Meadow",
+    "text": "Flüsterwiese"
+  },
+  "realm.laterFallback": {
+    "src": "afb11dc7416891e5",
+    "en": "a later Realm",
+    "text": "ein späteres Reich"
+  },
+  "realm.nextFallback": {
+    "src": "c24c0574535ea80a",
+    "en": "the next Realm",
+    "text": "das nächste Reich"
+  },
+  "rename.btn.save": {
+    "src": "030171c0f1545efb",
+    "en": "✦ Save Name",
+    "text": "✦ Name speichern"
+  },
+  "rename.failed": {
+    "src": "c3e6c563dee6bba6",
+    "en": "Could not rename hero. Please try again.",
+    "text": "Held konnte nicht umbenannt werden. Bitte versuch es nochmal."
+  },
+  "rename.lengthError": {
+    "src": "ff89cfd50497df66",
+    "en": "Hero name must be between 2 and 24 characters long!",
+    "text": "Der Heldenname muss zwischen 2 und 24 Zeichen lang sein!"
+  },
+  "rename.placeholder": {
+    "src": "de2c25ff71e60640",
+    "en": "Enter hero name...",
+    "text": "Heldennamen eingeben..."
+  },
+  "rescue.btn.celebrate": {
+    "src": "89e3927eea92d865",
+    "en": "✦ Celebrate & Open Portal!",
+    "text": "✦ Feiern & Portal öffnen!"
+  },
+  "rescue.btn.claim": {
+    "src": "6939716cea331844",
+    "en": "✦ Claim {bits} & Open Portal!",
+    "text": "✦ {bits} sichern & Portal öffnen!"
+  },
+  "rescue.btn.continue": {
+    "src": "6c4a0f4f74438e04",
+    "en": "Continue Exploring",
+    "text": "Weiter erkunden"
+  },
+  "rescue.btn.victoryPortal": {
+    "src": "2b955558c78771dc",
+    "en": "🏆 Step to the 64-Bit Victory Portal!",
+    "text": "🏆 Zum 64-Bit-Siegesportal!"
+  },
+  "rune.lockedReason": {
+    "src": "9139063f04d43087",
+    "en": "Complete the earlier Realm Trials first to unseal this secret rune!",
+    "text": "Schließe zuerst die früheren Prüfungen ab, um diese Geheimrune zu entsiegeln!"
+  },
+  "save.guestMissing": {
+    "src": "493601397f4d0ecf",
+    "en": "Could not find local guest save to rename.",
+    "text": "Lokaler Gast-Spielstand zum Umbenennen nicht gefunden."
+  },
+  "save.loadFailed": {
+    "src": "929aad2450de97a4",
+    "en": "Could not load that hero save. Returned to Main Title.",
+    "text": "Dieser Helden-Spielstand konnte nicht geladen werden. Zurück zum Titelbildschirm."
+  },
+  "save.noneSelected": {
+    "src": "b21c0dcf14ae73ae",
+    "en": "No hero save selected.",
+    "text": "Kein Helden-Spielstand ausgewählt."
+  },
+  "save.renameAriaLabel": {
+    "src": "c1b46bed24e75261",
+    "en": "Rename {hero}",
+    "text": "{hero} umbenennen"
+  },
+  "save.renameBtn": {
+    "src": "a99ac8e96348576e",
+    "en": "✏️ Rename",
+    "text": "✏️ Umbenennen"
+  },
+  "save.renameTitle": {
+    "src": "0f11bd1a678396ad",
+    "en": "Rename Hero",
+    "text": "Held umbenennen"
+  },
+  "save.saved": {
+    "src": "a77d284187ad3580",
+    "en": "Progress saved!",
+    "text": "Fortschritt gespeichert!"
+  },
+  "start.btn.start": {
+    "src": "c908e65eb2374273",
+    "en": "✦ Start Adventure",
+    "text": "✦ Abenteuer starten"
+  },
+  "start.btn.starting": {
+    "src": "5a87cc9ab21a26f5",
+    "en": "Starting Adventure...",
+    "text": "Abenteuer startet ..."
+  },
+  "trial.brief.ariaLabel": {
+    "src": "2fdc41869eb424aa",
+    "en": "Trial Challenge",
+    "text": "Prüfungsaufgabe"
+  },
+  "trial.brief.bugReport": {
+    "src": "82f12303e0283631",
+    "en": "Bug report:",
+    "text": "Fehlerbericht:"
+  },
+  "trial.brief.goal": {
+    "src": "c7987810e3b43393",
+    "en": "✓ Goal:",
+    "text": "✓ Ziel:"
+  },
+  "trial.brief.kickerBug": {
+    "src": "dd992d8f874dc0de",
+    "en": "🐛 The Bug to Fix",
+    "text": "🐛 Der Fehler zum Reparieren"
+  },
+  "trial.brief.kickerChallenge": {
+    "src": "f585d5e4b0b2d4ad",
+    "en": "📜 The Challenge",
+    "text": "📜 Die Aufgabe"
+  },
+  "trial.brief.question": {
+    "src": "dea3258e0df4e0ea",
+    "en": "✓ Question:",
+    "text": "✓ Frage:"
+  },
+  "trial.bug.defaultCode": {
+    "src": "d0823f9d2563900f",
+    "en": "Lord Null broke this code. Find and fix the bug, then run it!",
+    "text": "Lord Null hat diesen Code kaputtgemacht. Finde und repariere den Fehler, dann führe ihn aus!"
+  },
+  "trial.bug.defaultSpell": {
+    "src": "88b57bc97ba68a64",
+    "en": "Lord Null broke this spell. Find and fix the bug, then run it!",
+    "text": "Lord Null hat diesen Zauber kaputtgemacht. Finde und repariere den Fehler, dann führe ihn aus!"
+  },
+  "trial.choice.retryHint": {
+    "src": "db5111eee90aa0a2",
+    "en": "Look closely at how each choice is written!",
+    "text": "Schau dir genau an, wie jede Antwort geschrieben ist!"
+  },
+  "trial.choice.retrySpell": {
+    "src": "90d86fe482fe6fb4",
+    "en": "Look closely at each line of the Python spell and try again!",
+    "text": "Schau dir jede Zeile des Python-Zaubers genau an und versuch es nochmal!"
+  },
+  "trial.done.alreadyClaimed": {
+    "src": "1113b0235e6fabf0",
+    "en": "Chirp! Spot-on answer again! (Byte Shards were already claimed for this Trial.)",
+    "text": "Tschirp! Wieder genau richtig! (Die Byte-Splitter für diese Prüfung hast du schon eingesammelt.)"
+  },
+  "trial.done.pill": {
+    "src": "067286258b8b1583",
+    "en": "✓ TRIAL COMPLETE",
+    "text": "✓ PRÜFUNG GESCHAFFT"
+  },
+  "trial.done.pillBonus": {
+    "src": "25667eb201be0737",
+    "en": "✦ BONUS TRIAL COMPLETE",
+    "text": "✦ BONUSPRÜFUNG GESCHAFFT"
+  },
+  "trial.done.pillPractice": {
+    "src": "d0dd48088a67c860",
+    "en": "✓ PRACTICE COMPLETE",
+    "text": "✓ ÜBUNG GESCHAFFT"
+  },
+  "trial.done.pillRune": {
+    "src": "31423c94aa718aed",
+    "en": "✦ SKILL RUNE COMPLETE",
+    "text": "✦ ÜBUNGSRUNE GELÖST"
+  },
+  "trial.done.title": {
+    "src": "e73d4e5cabbdb063",
+    "en": "🎉 Trial Complete!",
+    "text": "🎉 Prüfung geschafft!"
+  },
+  "trial.done.titleBonus": {
+    "src": "381e929529f20c0a",
+    "en": "🌟 Hidden Bonus Complete!",
+    "text": "🌟 Versteckter Bonus geschafft!"
+  },
+  "trial.done.titleChallenge": {
+    "src": "ef638c694a00bb49",
+    "en": "🏆 Challenge Mode Mastered!",
+    "text": "🏆 Herausforderungsmodus gemeistert!"
+  },
+  "trial.done.titlePractice": {
+    "src": "0474692abaddb2e1",
+    "en": "Great Practice Run!",
+    "text": "Klasse Übungsrunde!"
+  },
+  "trial.done.titleRune": {
+    "src": "2c46f039e31c06d2",
+    "en": "✦ Skill Rune Solved!",
+    "text": "✦ Übungsrune gelöst!"
+  },
+  "trial.intro.correct": {
+    "src": "788d62b699a8516e",
+    "en": "Great job! Now try writing it yourself!",
+    "text": "Super gemacht! Jetzt schreib es selbst!"
+  },
+  "trial.intro.retry": {
+    "src": "8bf57c73420c8e82",
+    "en": "Look closely at the Python example and try again!",
+    "text": "Schau dir das Python-Beispiel genau an und versuch es nochmal!"
+  },
+  "trial.mode.badge": {
+    "src": "b5d01170bfbdcbc1",
+    "en": "Mode: {mode}",
+    "text": "Modus: {mode}"
+  },
+  "trial.mode.badgeChallenge": {
+    "src": "8be438db49850431",
+    "en": "Mode: 🏆 challenge",
+    "text": "Modus: 🏆 Herausforderung"
+  },
+  "vault.unlockFirst": {
+    "src": "4ab493b04fcd3ad2",
+    "en": "Unlock the Vault Gate Trial first!",
+    "text": "Schalte zuerst die Gewölbetor-Prüfung frei!"
+  },
+  "workshop.activeInEditor": {
+    "src": "16ced585cf169d13",
+    "en": "Active in Editor",
+    "text": "Im Editor aktiv"
+  },
+  "workshop.blueprintSealed": {
+    "src": "f5977fdede3ef18e",
+    "en": "🔒 Blueprint sealed until Realm reached",
+    "text": "🔒 Bauplan versiegelt bis zum Reich"
+  },
+  "workshop.btn.checkChallenge": {
+    "src": "fbec454823d34499",
+    "en": "▶ Check Challenge Code",
+    "text": "▶ Aufgaben-Code prüfen"
+  },
+  "workshop.btn.runForge": {
+    "src": "fbc950573d469be4",
+    "en": "⚒ Run Forge Code",
+    "text": "⚒ Schmiede-Code ausführen"
+  },
+  "workshop.customRelic": {
+    "src": "ccbb32c13d033001",
+    "en": "Custom Relic",
+    "text": "Eigenes Relikt"
+  },
+  "workshop.forgeCodeBox": {
+    "src": "d95224f74b3322f2",
+    "en": "⚒ FORGE CODE BOX",
+    "text": "⚒ SCHMIEDE-CODEFELD"
+  },
+  "workshop.gearForged": {
+    "src": "a6d5483a7b5b92b6",
+    "en": "Gear forged and equipped!",
+    "text": "Ausrüstung geschmiedet und angelegt!"
+  },
+  "workshop.loadRecipe": {
+    "src": "d8eb6124449ec963",
+    "en": "Load Recipe →",
+    "text": "Bauplan laden →"
+  },
+  "workshop.locked": {
+    "src": "cddacffc3d48c3c0",
+    "en": "🔒 Locked",
+    "text": "🔒 Gesperrt"
+  },
+  "workshop.practiceAgain": {
+    "src": "c439fdffa393c2ba",
+    "en": "Practice Again →",
+    "text": "Nochmal üben →"
+  },
+  "workshop.reachRealm": {
+    "src": "479c290cb96e4a66",
+    "en": "🔒 Reach {realm}",
+    "text": "🔒 Erreiche {realm}"
+  },
+  "workshop.readyToTinker": {
+    "src": "cd85cb05d4018a9d",
+    "en": "✨ Ready to tinker!",
+    "text": "✨ Bereit zum Tüfteln!"
+  },
+  "workshop.spacedReview": {
+    "src": "8ea3f64239d9e075",
+    "en": "Spaced Review",
+    "text": "Wiederholung"
+  },
+  "workshop.tryChallenge": {
+    "src": "5c6de7c8f4841c5d",
+    "en": "Try Challenge →",
+    "text": "Aufgabe starten →"
+  },
+  "boss.hintGate": {
+    "src": "819ca4cb42004351",
+    "en": "<strong>🐉 Pip:</strong> Try running your code at least once before unlocking Hint 2!",
+    "text": "<strong>🐉 Pip:</strong> Führe deinen Code mindestens einmal aus, bevor du Tipp 2 freischaltest!"
+  },
+  "hint.gate.firstAnswer": {
+    "src": "c1a4823795dba80b",
+    "en": "Try picking an answer first! Make at least <strong>1 attempt</strong> before unlocking <strong>Hint 2: Pattern</strong>. Guessing and checking helps you learn!",
+    "text": "Wähle zuerst eine Antwort! Mach mindestens <strong>1 Versuch</strong>, bevor du <strong>Tipp 2: Muster</strong> freischaltest. Ausprobieren hilft beim Lernen!"
+  },
+  "hint.gate.firstRun": {
+    "src": "fabff0e95e3bcb67",
+    "en": "Give your code a try first! Press <strong>▶ Run Python Spell</strong> at least once before unlocking <strong>Hint 2: Pattern</strong>. Making mistakes is how Code-Tamers learn!",
+    "text": "Probier deinen Code zuerst aus! Klicke mindestens einmal auf <strong>▶ Python-Zauber ausführen</strong>, bevor du <strong>Tipp 2: Muster</strong> freischaltest. Durch Fehler lernen Code-Zähmer!"
+  },
+  "hint.gate.moreAnswers.one": {
+    "src": "362eeb5e8f3e9184",
+    "en": "Almost! Try <strong>{count} more answer</strong> (2 attempts total) before unlocking <strong>Hint {tier}</strong>. You've got this!",
+    "text": "Fast! Probier noch <strong>{count} weitere Antwort</strong> (insgesamt 2 Versuche), bevor du <strong>Tipp {tier}</strong> freischaltest. Du schaffst das!"
+  },
+  "hint.gate.moreAnswers.other": {
+    "src": "e154287f66ec8add",
+    "en": "Almost! Try <strong>{count} more answers</strong> (2 attempts total) before unlocking <strong>Hint {tier}</strong>. You've got this!",
+    "text": "Fast! Probier noch <strong>{count} weitere Antworten</strong> (insgesamt 2 Versuche), bevor du <strong>Tipp {tier}</strong> freischaltest. Du schaffst das!"
+  },
+  "hint.gate.moreRuns.one": {
+    "src": "ca432ef84c03f980",
+    "en": "Almost! Try running your code <strong>{count} more time</strong> (2 attempts total) before unlocking <strong>Hint {tier}</strong>. You've got this!",
+    "text": "Fast! Führe deinen Code noch <strong>{count}-mal</strong> aus (insgesamt 2 Versuche), bevor du <strong>Tipp {tier}</strong> freischaltest. Du schaffst das!"
+  },
+  "hint.gate.moreRuns.other": {
+    "src": "e9ee8a8460140191",
+    "en": "Almost! Try running your code <strong>{count} more times</strong> (2 attempts total) before unlocking <strong>Hint {tier}</strong>. You've got this!",
+    "text": "Fast! Führe deinen Code noch <strong>{count}-mal</strong> aus (insgesamt 2 Versuche), bevor du <strong>Tipp {tier}</strong> freischaltest. Du schaffst das!"
+  },
+  "play.readyToPlayAs": {
+    "src": "89780ccd7fe38336",
+    "en": "Ready to play as <strong>{hero}</strong> on this device?",
+    "text": "Bereit, als <strong>{hero}</strong> auf diesem Gerät zu spielen?"
+  },
+  "play.switchFromTo": {
+    "src": "93063aea97bee15f",
+    "en": "Switch from <strong>{from}</strong> to <strong>{to}</strong> on this device?",
+    "text": "Auf diesem Gerät von <strong>{from}</strong> zu <strong>{to}</strong> wechseln?"
+  },
+  "trial.bug.lockedClue": {
+    "src": "7fc997b81c7019aa",
+    "en": "Lord Null broke this code! Read it carefully, spot what is wrong, and run your fix. <em>(A detailed bug clue unlocks after your first test run, or in Explorer mode.)</em>",
+    "text": "Lord Null hat diesen Code kaputtgemacht! Lies ihn genau, finde den Fehler und teste deine Lösung. <em>(Ein genauer Fehler-Hinweis erscheint nach dem ersten Testlauf oder im Entdecker-Modus.)</em>"
+  },
+  "trial.done.reward": {
+    "src": "860a52484ae7b5f2",
+    "en": "Chirp! Pip does a backflip! You earned <strong style=\"color: var(--accent-gold);\">+{shards} Byte Shards</strong> and saved your progress!",
+    "text": "Tschirp! Pip macht einen Rückwärtssalto! Du hast <strong style=\"color: var(--accent-gold);\">+{shards} Byte-Splitter</strong> verdient und dein Fortschritt ist gespeichert!"
+  },
+  "trial.done.rewardChallenge": {
+    "src": "c84ae711e52e15c9",
+    "en": "Chirp! Pip does a double backflip! You conquered Challenge Mode and earned <strong style=\"color: var(--accent-gold);\">+{shards} Byte Shards</strong> (including <strong>+{bonus} Challenge Bonus</strong>)!",
+    "text": "Tschirp! Pip macht einen doppelten Rückwärtssalto! Du hast den Herausforderungsmodus gemeistert und <strong style=\"color: var(--accent-gold);\">+{shards} Byte-Splitter</strong> verdient (inklusive <strong>+{bonus} Herausforderungs-Bonus</strong>)!"
+  },
+  "trial.newBlueprint": {
+    "src": "64639a2b46fa8267",
+    "en": "New blueprint ready in Bram's Workshop: <strong>{item}</strong> (<code>{call}</code>)",
+    "text": "Neuer Bauplan in Brams Werkstatt bereit: <strong>{item}</strong> (<code>{call}</code>)"
+  },
+  "trial.pill.challengeMastered": {
+    "src": "1d00c50706d3819c",
+    "en": "🏆 CHALLENGE MASTERED (+{bonus} Bonus 💎)",
+    "text": "🏆 HERAUSFORDERUNG GEMEISTERT (+{bonus} Bonus 💎)"
+  },
+  "trial.pipExplains": {
+    "src": "ef8689716f019dc0",
+    "en": "🐉 Pip explains:",
+    "text": "🐉 Pip erklärt:"
+  },
+  "workshop.budget.afterEarlier": {
+    "src": "b7ab65286c5d462c",
+    "en": "You have <strong>{start} 💎</strong> total. Earlier lines used <strong>{spent} 💎</strong> (leaving <strong>{left} 💎</strong>), then <strong>{item}</strong>{where} costs <strong>{cost} 💎</strong> (short by <strong>{missing} 💎</strong>). Delete{del} and run again!",
+    "text": "Du hast insgesamt <strong>{start} 💎</strong>. Vorherige Zeilen verbrauchen <strong>{spent} 💎</strong> (bleiben <strong>{left} 💎</strong>), dann kostet <strong>{item}</strong>{where} <strong>{cost} 💎</strong> (es fehlen <strong>{missing} 💎</strong>). Lösche{del} und führe es erneut aus!"
+  },
+  "workshop.budget.deleteAnyLine": {
+    "src": "31a192a89ece4dc4",
+    "en": " a line",
+    "text": " eine Zeile"
+  },
+  "workshop.budget.deleteLine": {
+    "src": "0a8eaf2d40f4afe1",
+    "en": " Line {line}",
+    "text": " Zeile {line}"
+  },
+  "workshop.budget.tooExpensive": {
+    "src": "8c3338e307e26df3",
+    "en": "You have <strong>{start} 💎</strong>, and <strong>{item}</strong>{where} costs <strong>{cost} 💎</strong>. Earn <strong>{missing} more Byte Shards</strong> from Trials or hidden chests!",
+    "text": "Du hast <strong>{start} 💎</strong>, und <strong>{item}</strong>{where} kostet <strong>{cost} 💎</strong>. Sammle <strong>{missing} weitere Byte-Splitter</strong> in Prüfungen oder versteckten Truhen!"
+  },
+  "workshop.onLine": {
+    "src": "4388d530368dbd51",
+    "en": " on <strong>Line {line}</strong>",
+    "text": " in <strong>Zeile {line}</strong>"
+  },
+  "admin.allAccounts": {
+    "src": "03337a470a513710",
+    "en": "All Accounts",
+    "text": "Alle Konten"
+  },
+  "save.emptyCloud": {
+    "src": "44e72e11630473a5",
+    "en": "No saved heroes yet. Click <strong>Start New Adventure</strong> to forge your first Code-Tamer!",
+    "text": "Noch keine gespeicherten Helden. Klicke auf <strong>Neues Abenteuer starten</strong>, um deinen ersten Code-Zähmer zu erschaffen!"
+  },
+  "save.emptyGuest": {
+    "src": "bb8939f9124f4322",
+    "en": "No heroes yet! Click <strong>Start New Adventure</strong> to play right away, or <strong>Enter Hero Code</strong> to load a hero.",
+    "text": "Noch keine Helden! Klicke auf <strong>Neues Abenteuer starten</strong>, um direkt loszuspielen, oder auf <strong>Helden-Code eingeben</strong>, um einen Helden zu laden."
+  },
+  "save.pill.cloud": {
+    "src": "a140ff542ae5ce28",
+    "en": "☁️ Cloud Save",
+    "text": "☁️ Cloud-Speicher"
+  },
+  "save.pill.cloudLinked": {
+    "src": "be2adad39ec7a4b4",
+    "en": "☁️ Cloud Save · ✓ Account Linked",
+    "text": "☁️ Cloud-Speicher · ✓ Konto verknüpft"
+  },
+  "save.pill.local": {
+    "src": "758ba8ee87b12250",
+    "en": "Local Save (This Device)",
+    "text": "Lokal gespeichert (dieses Gerät)"
+  },
+  "workshop.lockedNote": {
+    "src": "e83f91d0b772e8ed",
+    "en": "{label}. Keep exploring so you learn this Python skill first!",
+    "text": "{label}. Entdecke weiter, um zuerst diese Python-Fähigkeit zu lernen!"
+  },
+  "workshop.noChallenges": {
+    "src": "6b65a7ba41230e55",
+    "en": "No review challenges available yet.",
+    "text": "Noch keine Wiederholungsaufgaben verfügbar."
+  },
+  "workshop.noRecipes": {
+    "src": "20cab75888512b82",
+    "en": "No recipes available yet.",
+    "text": "Noch keine Baupläne verfügbar."
+  },
+  "workshop.pill.owned": {
+    "src": "0412d0557247b703",
+    "en": "✓ Owned (Free to Equip)",
+    "text": "✓ Im Besitz (kostenlos anlegen)"
+  },
+  "workshop.reachForChallenge": {
+    "src": "fa145233ae2027e7",
+    "en": "Reach <strong>{realm}</strong> to unlock this review challenge!",
+    "text": "Erreiche <strong>{realm}</strong>, um diese Wiederholungsaufgabe freizuschalten!"
+  },
+  "boss.defeatedMsg": {
+    "src": "1c892755e1871094",
+    "en": "You defeated {boss}!",
+    "text": "Du hast {boss} besiegt!"
+  },
+  "boss.nextPhaseMsg": {
+    "src": "b03f780e0115bb3b",
+    "en": "Press Next Phase to continue!",
+    "text": "Drücke Nächste Phase, um weiterzumachen!"
+  },
+  "editor.outputLabel": {
+    "src": "066db7cf9d5ea1ba",
+    "en": "Output:",
+    "text": "Ausgabe:"
+  },
+  "workshop.challengePractice": {
+    "src": "9092d58a260fa18e",
+    "en": "Spot-on practice run on <strong>{title}</strong>! (Bonus shards already claimed.)",
+    "text": "Klasse Übungsrunde bei <strong>{title}</strong>! (Bonus-Splitter schon eingesammelt.)"
+  },
+  "workshop.challengeReward": {
+    "src": "2c87fe8323a3dd4a",
+    "en": "Bram rings the anvil! You earned <strong style=\"color:var(--accent-gold);\">+{shards} Byte Shards</strong> for completing <strong>{title}</strong>!",
+    "text": "Bram schlägt auf den Amboss! Du hast <strong style=\"color:var(--accent-gold);\">+{shards} Byte-Splitter</strong> für <strong>{title}</strong> verdient!"
+  },
+  "arena.popup.hit": {
+    "src": "b357ced939d91a91",
+    "en": "HIT!",
+    "text": "TREFFER!"
+  },
+  "arena.popup.shieldCracked": {
+    "src": "c6dbe5f86be3cd42",
+    "en": "SHIELD CRACKED!",
+    "text": "SCHILD ZERBROCHEN!"
+  },
+  "arena.popup.tryAgain": {
+    "src": "734d8ec17e988d21",
+    "en": "TRY AGAIN!",
+    "text": "NOCHMAL!"
+  },
+  "cutscene3d.128bit.label": {
+    "src": "003cbdf6816034e6",
+    "en": "▼ BIT-DRAIN!  KICKED BACK TO 128-BIT",
+    "text": "▼ BIT-ABZUG!  ZURÜCK AUF 128-BIT"
+  },
+  "cutscene3d.128bit.shortLabel": {
+    "src": "8106905c12dc6743",
+    "en": "128-BIT 3D",
+    "text": "128-BIT 3D"
+  },
+  "cutscene3d.16bit.label": {
+    "src": "274c9c9ab516ba09",
+    "en": "▼ CRITICAL!  FLATTENED TO 16-BIT SNES",
+    "text": "▼ KRITISCH!  PLATT AUF 16-BIT SNES"
+  },
+  "cutscene3d.16bit.shortLabel": {
+    "src": "661c2fbfe6d314b5",
+    "en": "16-BIT SNES",
+    "text": "16-BIT SNES"
+  },
+  "cutscene3d.32bit.label": {
+    "src": "97ec0e596fa126a1",
+    "en": "▼ BIT-DRAIN!  KICKED BACK TO 32-BIT ISO",
+    "text": "▼ BIT-ABZUG!  ZURÜCK AUF 32-BIT ISO"
+  },
+  "cutscene3d.32bit.shortLabel": {
+    "src": "c8efa1ad6576d77f",
+    "en": "32-BIT ISO",
+    "text": "32-BIT ISO"
+  },
+  "cutscene3d.64bit.label": {
+    "src": "cd142410354a1b03",
+    "en": "▼ BIT-DRAIN!  KICKED BACK TO 64-BIT N64",
+    "text": "▼ BIT-ABZUG!  ZURÜCK AUF 64-BIT N64"
+  },
+  "cutscene3d.64bit.shortLabel": {
+    "src": "dc5966e0f00d508d",
+    "en": "64-BIT N64",
+    "text": "64-BIT N64"
+  },
+  "cutscene3d.8bit.label": {
+    "src": "9e00ef62d76c69ae",
+    "en": "✖ TIME-KICKED TO 8-BIT NES  •  0/8 BITS",
+    "text": "✖ ZURÜCKGEWORFEN AUF 8-BIT NES  •  0/8 BITS"
+  },
+  "cutscene3d.8bit.shortLabel": {
+    "src": "f932fd80ab2ab5e7",
+    "en": "8-BIT NES",
+    "text": "8-BIT NES"
+  },
+  "cutscene3d.badge.8bitRestored": {
+    "src": "770907edcce8a55a",
+    "en": "8-BIT NES  •  0/8 BITS RESTORED",
+    "text": "8-BIT NES  •  0/8 BITS ZURÜCK"
+  },
+  "cutscene3d.badge.switchEra": {
+    "src": "7c75805b040ea8e6",
+    "en": "PYRIA  •  SWITCH-ERA HD 3D",
+    "text": "PYRIA  •  SWITCH-ÄRA HD 3D"
+  },
+  "cutscene3d.live3d.mouse": {
+    "src": "af101c4a2207cb54",
+    "en": "LIVE 3D  •  MOVE MOUSE TO TILT",
+    "text": "LIVE 3D  •  MAUS BEWEGEN ZUM NEIGEN"
+  },
+  "cutscene3d.live3d.touch": {
+    "src": "87e025ff77b6c8fb",
+    "en": "LIVE 3D  •  TOUCH & DRAG",
+    "text": "LIVE 3D  •  TIPPEN & ZIEHEN"
+  },
+  "cutscene3d.switch3d.label": {
+    "src": "20b1cf5c8874a4a0",
+    "en": "⚠ GLITCH STORM!  SWITCH-ERA HD 3D",
+    "text": "⚠ GLITCH-STURM!  SWITCH-ÄRA HD 3D"
+  },
+  "cutscene3d.switch3d.shortLabel": {
+    "src": "ad629c0acab21aca",
+    "en": "SWITCH HD 3D",
+    "text": "SWITCH HD 3D"
+  },
+  "editor.suggest.function": {
+    "src": "3987a485b7900cb7",
+    "en": "Function mentioned in this Trial",
+    "text": "Funktion aus dieser Prüfung"
+  },
+  "editor.suggest.owned": {
+    "src": "c7afd828f4182143",
+    "en": "✓ Owned (free to equip)",
+    "text": "✓ Im Besitz (kostenlos anlegen)"
+  },
+  "editor.suggest.secretSpell": {
+    "src": "65f9f459be1b8267",
+    "en": "Secret Dragon Spell (free)",
+    "text": "Geheimer Drachenzauber (kostenlos)"
+  },
+  "editor.suggest.starterTunic": {
+    "src": "1e187ff6f2b436ad",
+    "en": "Starter tunic color (free)",
+    "text": "Start-Tunika-Farbe (kostenlos)"
+  },
+  "editor.suggest.variable": {
+    "src": "8bb864cad29db9b4",
+    "en": "Variable in this Trial",
+    "text": "Variable in dieser Prüfung"
+  },
+  "forge.suggest.confirm": {
+    "src": "a926378cb4b76060",
+    "en": "Lock in your hero & start the adventure!",
+    "text": "Helden bestätigen & Abenteuer starten!"
+  },
+  "forge.suggest.hair": {
+    "src": "995cd4267a94674e",
+    "en": "Change hero hairstyle",
+    "text": "Frisur ändern"
+  },
+  "forge.suggest.setName": {
+    "src": "d36ff4144dd08b2d",
+    "en": "Set your hero's display name (2–16 chars)",
+    "text": "Heldennamen festlegen (2–16 Zeichen)"
+  },
+  "forge.suggest.skin": {
+    "src": "41faf77eff62c87c",
+    "en": "Change hero skin tone",
+    "text": "Hautfarbe ändern"
+  },
+  "forge.suggest.tunic": {
+    "src": "054c548c05d93aaa",
+    "en": "Change starter tunic color",
+    "text": "Start-Tunika-Farbe ändern"
+  },
+  "hint.redactedCode": {
+    "src": "15fd407712c5759d",
+    "en": "your Python code",
+    "text": "dein Python-Code"
+  },
+  "map.label.32bitIso": {
+    "src": "49c5d64d927e631c",
+    "en": "◆ 32-BIT ISO MAP",
+    "text": "◆ 32-BIT ISO-KARTE"
+  },
+  "map.label.128bitCel": {
+    "src": "45b6bc6b48ed5653",
+    "en": "128-BIT CEL-SHADED 3D",
+    "text": "128-BIT CEL-SHADED 3D"
+  },
+  "map.label.64bitN64": {
+    "src": "189acb78afb02c5b",
+    "en": "64-BIT N64 GOURAUD 3D",
+    "text": "64-BIT N64 GOURAUD 3D"
+  },
+  "map.label.8bit": {
+    "src": "03a3dd80b1959dbb",
+    "en": "8-BIT MAP",
+    "text": "8-BIT KARTE"
+  },
+  "nav.hud.walkTo": {
+    "src": "7211ebeb26ddb8a9",
+    "en": "{arrow} {name} ({steps}m) · Click to walk",
+    "text": "{arrow} {name} ({steps}m) · Klick zum Gehen"
+  },
+  "nav.hud.walking": {
+    "src": "629f361c5e20c92e",
+    "en": "🧭 Walking to {name} ({steps}m) · Click to stop",
+    "text": "🧭 Auf dem Weg zu {name} ({steps}m) · Klick zum Stoppen"
+  },
+  "nav.skillRuneProgress": {
+    "src": "96912bf966528569",
+    "en": "Skill Rune {done}/{total}",
+    "text": "Übungsrune {done}/{total}"
+  },
+  "onboarding.comfortable.description": {
+    "src": "640467c258d6d213",
+    "en": "Used variables, if/else, or loops in Python",
+    "text": "Schon Variablen, if/else oder Schleifen in Python genutzt"
+  },
+  "onboarding.comfortable.label": {
+    "src": "584bd935e057fda5",
+    "en": "Comfortable with Python",
+    "text": "Sicher in Python"
+  },
+  "onboarding.comfortable.summary": {
+    "src": "7eae19325ac39c9d",
+    "en": "Starts in Challenge mode with real Python tracebacks and 1 Pip hint. Tip: try Advanced Mode above to forge your hero in Python!",
+    "text": "Startet im Herausforderungsmodus mit echten Python-Fehlermeldungen und 1 Pip-Tipp. Tipp: Probier oben den Profi-Modus, um deinen Helden in Python zu schmieden!"
+  },
+  "onboarding.new.description": {
+    "src": "46d6373c1e43e4f6",
+    "en": "Never written code before",
+    "text": "Noch nie Code geschrieben"
+  },
+  "onboarding.new.label": {
+    "src": "ef415b495fad5461",
+    "en": "Brand new to coding",
+    "text": "Ganz neu beim Programmieren"
+  },
+  "onboarding.new.summary": {
+    "src": "c8fad6259cfede33",
+    "en": "Starts in Explorer mode with guided fill-in-the-blank starter spells, friendly Pip clues, and 3 hints.",
+    "text": "Startet im Entdecker-Modus mit Lückentext-Startzaubern, freundlichen Pip-Hinweisen und 3 Tipps."
+  },
+  "onboarding.some.description": {
+    "src": "a6c88a02a10d434e",
+    "en": "Tried Scratch, another language, or a bit of Python",
+    "text": "Schon Scratch, eine andere Sprache oder etwas Python probiert"
+  },
+  "onboarding.some.label": {
+    "src": "7862244ab9c23287",
+    "en": "Some coding or a little Python",
+    "text": "Etwas Erfahrung oder ein bisschen Python"
+  },
+  "onboarding.some.summary": {
+    "src": "3e2b56ae5caa082c",
+    "en": "Starts in Standard mode with scaffolded starter code, friendly Pip clues, and 3 hints.",
+    "text": "Startet im Standard-Modus mit vorbereitetem Start-Code, freundlichen Pip-Hinweisen und 3 Tipps."
+  },
+  "rune.openGate.one": {
+    "src": "8c50c5f55b07a5cb",
+    "en": "Solve {count} more Skill Rune to open this gate.",
+    "text": "Löse noch {count} Übungsrune, um dieses Tor zu öffnen."
+  },
+  "rune.openGate.other": {
+    "src": "b828ff99ff697cd2",
+    "en": "Solve {count} more Skill Runes to open this gate.",
+    "text": "Löse noch {count} Übungsrunen, um dieses Tor zu öffnen."
+  },
+  "sandbox.initFailed": {
+    "src": "0c591eae07c6750e",
+    "en": "Failed to initialize Python sandbox",
+    "text": "Python-Sandbox konnte nicht gestartet werden"
+  },
+  "sandbox.loadFailed": {
+    "src": "f579c56f55bb59a2",
+    "en": "Python sandbox failed to load",
+    "text": "Python-Sandbox konnte nicht geladen werden"
+  },
+  "sandbox.reset": {
+    "src": "08a20c19798d0f0a",
+    "en": "Python sandbox was reset",
+    "text": "Python-Sandbox wurde zurückgesetzt"
+  },
+  "sandbox.guard.blockedImport": {
+    "src": "792f9880b6be5bcc",
+    "en": "Importing '{module}' is not allowed in Pyria's Python spellbook.",
+    "text": "Das Importieren von '{module}' ist in Pyrias Python-Zauberbuch nicht erlaubt."
+  },
+  "sandbox.spell.fireSpark": {
+    "src": "04cfa72b4b3206e8",
+    "en": "🔥 Emberwing's fire_spark crackles with dragon flame!",
+    "text": "🔥 Emberwings fire_spark knistert vor Drachenfeuer!"
+  },
+  "sandbox.spell.iceShimmer": {
+    "src": "1ee55598b1f85a78",
+    "en": "❄️ Glacier's ice_shimmer sparkles across the frost!",
+    "text": "❄️ Glaciers ice_shimmer funkelt über dem Frost!"
+  },
+  "sandbox.spell.echoCall": {
+    "src": "c02da905ecee6702",
+    "en": "🌿 Bramble's echo_call rings across the treetops!",
+    "text": "🌿 Brambles echo_call hallt über die Baumwipfel!"
+  },
+  "sandbox.spell.tideWave": {
+    "src": "33734c8150779902",
+    "en": "🌊 Mire's tide_wave surges forward!",
+    "text": "🌊 Mires tide_wave brandet nach vorn!"
+  },
+  "sandbox.spell.default": {
+    "src": "9defa45b2f54e80f",
+    "en": "✨ Secret dragon spell {fn}() flashes with magic!",
+    "text": "✨ Geheimer Drachenzauber {fn}() blitzt magisch auf!"
+  },
+  "sandbox.construct.if": {
+    "src": "50fe749f3e798fd6",
+    "en": "Try using an 'if' statement to make a decision!",
+    "text": "Probier eine 'if'-Abfrage aus, um eine Entscheidung zu treffen!"
+  },
+  "sandbox.construct.elif": {
+    "src": "9661214db8567aac",
+    "en": "Try using 'elif' to check another condition!",
+    "text": "Probier 'elif' aus, um noch eine Bedingung zu prüfen!"
+  },
+  "sandbox.construct.else": {
+    "src": "e92e88e5ef6efa98",
+    "en": "Try adding an 'else:' branch for when the condition is False!",
+    "text": "Füge einen 'else:'-Zweig hinzu für den Fall, dass die Bedingung False ist!"
+  },
+  "sandbox.construct.for": {
+    "src": "f06f53b4c799e706",
+    "en": "Try using a 'for' loop to repeat through each item!",
+    "text": "Probier eine 'for'-Schleife aus, um jedes Element durchzugehen!"
+  },
+  "sandbox.construct.while": {
+    "src": "b11d0f50400de4bb",
+    "en": "Try using a 'while' loop to keep repeating while the condition is True!",
+    "text": "Probier eine 'while'-Schleife aus, die weitermacht, solange die Bedingung True ist!"
+  },
+  "sandbox.construct.while_true": {
+    "src": "b40a574fd1865e9a",
+    "en": "Try using a 'while True:' loop with a 'break' when you're done!",
+    "text": "Probier eine 'while True:'-Schleife mit 'break', sobald du fertig bist!"
+  },
+  "sandbox.construct.break": {
+    "src": "8bd5cec08d0649fa",
+    "en": "Try using 'break' to exit the loop when the stopping condition is met!",
+    "text": "Probier 'break' aus, um die Schleife zu beenden, wenn die Stopp-Bedingung erfüllt ist!"
+  },
+  "sandbox.construct.continue": {
+    "src": "286c48d7c4bf0679",
+    "en": "Try using 'continue' to skip to the next step of the loop!",
+    "text": "Probier 'continue' aus, um direkt zum nächsten Schleifenschritt zu springen!"
+  },
+  "sandbox.construct.def": {
+    "src": "cef10358a6cda066",
+    "en": "Try defining a reusable function with 'def'!",
+    "text": "Probier es mit 'def', um eine wiederverwendbare Funktion zu schreiben!"
+  },
+  "sandbox.construct.return": {
+    "src": "8579d041874a2804",
+    "en": "Make sure your function uses 'return' to send back its answer!",
+    "text": "Achte darauf, dass deine Funktion ihr Ergebnis mit 'return' zurückgibt!"
+  },
+  "sandbox.construct.class": {
+    "src": "526a9b41b6cd8920",
+    "en": "Try creating a 'class' blueprint!",
+    "text": "Probier es mit 'class', um einen Bauplan zu erstellen!"
+  },
+  "sandbox.construct.try": {
+    "src": "895e9a486af08801",
+    "en": "Try wrapping the risky code in a 'try:' / 'except:' block!",
+    "text": "Probier den riskanten Code in einen 'try:' / 'except:'-Block zu packen!"
+  },
+  "sandbox.construct.except": {
+    "src": "3e71fbe2c48c45b2",
+    "en": "Try adding an 'except:' block to catch the error!",
+    "text": "Füge einen 'except:'-Block hinzu, um den Fehler abzufangen!"
+  },
+  "sandbox.construct.with": {
+    "src": "d4a4a2024156908b",
+    "en": "Try using a 'with' statement!",
+    "text": "Probier eine 'with'-Anweisung aus!"
+  },
+  "sandbox.construct.list_comp": {
+    "src": "34b6ddffac464958",
+    "en": "Try building the list in one line like '[... for x in ...]'!",
+    "text": "Probier die Liste in einer Zeile zu bauen, wie '[... for x in ...]'!"
+  },
+  "sandbox.construct.gen_exp": {
+    "src": "fc87eafb3e526b53",
+    "en": "Try putting the 'for' loop straight inside the call with no square brackets, like 'sum(x for x in ...)'!",
+    "text": "Probier die 'for'-Schleife direkt in den Aufruf ohne eckige Klammern zu schreiben, wie 'sum(x for x in ...)'!"
+  },
+  "sandbox.construct.lambda": {
+    "src": "044dfbe692cfd089",
+    "en": "Try using a short 'lambda' function!",
+    "text": "Probier eine kurze 'lambda'-Funktion aus!"
+  },
+  "sandbox.construct.str_concat": {
+    "src": "bf197225893a0203",
+    "en": "Try using '+' to glue the strings together!",
+    "text": "Probier '+' aus, um die Strings aneinanderzukleben!"
+  },
+  "sandbox.construct.aug_assign": {
+    "src": "cd7f51fb408dc0bd",
+    "en": "Try using a shortcut operator like '+=' or '-=' to update the variable!",
+    "text": "Probier eine Kurzform wie '+=' oder '-=' aus, um die Variable zu ändern!"
+  },
+  "sandbox.construct.assign": {
+    "src": "029188946e312386",
+    "en": "Try storing your value in a variable using '='!",
+    "text": "Probier deinen Wert mit '=' in einer Variable zu speichern!"
+  },
+  "sandbox.construct.compare": {
+    "src": "7dd6f407b97b289d",
+    "en": "Try using a comparison operator like '==', '!=', '<', or '>'!",
+    "text": "Probier einen Vergleich wie '==', '!=', '<' oder '>' aus!"
+  },
+  "sandbox.construct.bool_op": {
+    "src": "b26305ef7d4e9ad1",
+    "en": "Try combining conditions with 'and', 'or', or 'not'!",
+    "text": "Probier Bedingungen mit 'and', 'or' oder 'not' zu verknüpfen!"
+  },
+  "sandbox.construct.in_op": {
+    "src": "a292bd521ce9eaad",
+    "en": "Try using the 'in' operator to check if an item is inside!",
+    "text": "Probier 'in' aus, um zu prüfen, ob etwas darin steckt!"
+  },
+  "sandbox.construct.math_op": {
+    "src": "893d9dd80b438ef6",
+    "en": "Try computing the result with a math operator (+, -, *, /, //, %) instead of typing the answer directly!",
+    "text": "Probier das Ergebnis mit einem Rechenzeichen (+, -, *, /, //, %) zu berechnen, statt die Antwort direkt einzutippen!"
+  },
+  "sandbox.construct.fstring": {
+    "src": "98976bd4d9ec481b",
+    "en": "Try using an f-string like f'Hello {name}' to put variables inside your text!",
+    "text": "Probier einen f-String wie f'Hallo {name}' aus, um Variablen in deinen Text einzubauen!"
+  },
+  "sandbox.construct.self_attr": {
+    "src": "79f7d549e42e8e6e",
+    "en": "Try saving or reading values on 'self' (like 'self.name')!",
+    "text": "Probier Werte auf 'self' zu speichern oder auszulesen (wie 'self.name')!"
+  },
+  "sandbox.construct.list": {
+    "src": "b0d45536e802c4e1",
+    "en": "Try creating a list using square brackets '[...]'!",
+    "text": "Probier eine Liste mit eckigen Klammern '[...]' zu erstellen!"
+  },
+  "sandbox.construct.dict": {
+    "src": "fdc34e816ce59bce",
+    "en": "Try creating a dictionary using curly braces '{key: value}'!",
+    "text": "Probier ein Wörterbuch mit geschweiften Klammern '{key: value}' zu erstellen!"
+  },
+  "sandbox.construct.tuple": {
+    "src": "b37508846d9e4a1e",
+    "en": "Try creating a tuple using parentheses '(...)'!",
+    "text": "Probier ein Tupel mit runden Klammern '(...)' zu erstellen!"
+  },
+  "sandbox.construct.set": {
+    "src": "df14424757dab721",
+    "en": "Try creating a set!",
+    "text": "Probier ein Set zu erstellen!"
+  },
+  "sandbox.construct.slice": {
+    "src": "209a6c14c04656fd",
+    "en": "Try using a slice like 'text[0:4]' to grab part of the sequence!",
+    "text": "Probier einen Ausschnitt wie 'text[0:4]' aus, um dir einen Teil herauszuholen!"
+  },
+  "sandbox.construct.subscript": {
+    "src": "72d4f381f9e8fd3c",
+    "en": "Try indexing with square brackets like 'items[0]' or 'data[key]'!",
+    "text": "Probier mit eckigen Klammern wie 'items[0]' oder 'data[key]' auf ein Element zuzugreifen!"
+  },
+  "sandbox.construct.none": {
+    "src": "f80ece7cb4814581",
+    "en": "Try using 'None' to represent an empty value!",
+    "text": "Probier 'None' für einen leeren Wert aus!"
+  },
+  "sandbox.construct.bool": {
+    "src": "5d72b5fef2d0f7d3",
+    "en": "Try using 'True' or 'False'!",
+    "text": "Probier 'True' oder 'False' aus!"
+  },
+  "sandbox.construct.str_call": {
+    "src": "f85e920dee6a230c",
+    "en": "Try using 'str()' to turn a value into text!",
+    "text": "Probier 'str()' aus, um einen Wert in Text umzuwandeln!"
+  },
+  "sandbox.construct.int_call": {
+    "src": "63429fd6d0b1b550",
+    "en": "Try using 'int()' to turn a value into a whole number!",
+    "text": "Probier 'int()' aus, um einen Wert in eine ganze Zahl umzuwandeln!"
+  },
+  "sandbox.construct.float_call": {
+    "src": "5e164b408af73063",
+    "en": "Try using 'float()' to turn a value into a decimal number!",
+    "text": "Probier 'float()' aus, um einen Wert in eine Kommazahl umzuwandeln!"
+  },
+  "sandbox.construct.call": {
+    "src": "63813658c1997050",
+    "en": "Try calling '{fn}()' in your spell!",
+    "text": "Probier '{fn}()' in deinem Zauber aufzurufen!"
+  },
+  "sandbox.construct.methodCall": {
+    "src": "131990578eb7a564",
+    "en": "Try calling '.{fn}()' in your spell!",
+    "text": "Probier '.{fn}()' in deinem Zauber aufzurufen!"
+  },
+  "sandbox.construct.generic": {
+    "src": "97aa8a9d3eed9c76",
+    "en": "Try using '{token}' in your spell to practice this Trial's concept!",
+    "text": "Probier '{token}' in deinem Zauber aus, um das Thema dieser Prüfung zu üben!"
+  },
+  "sandbox.trial.eofInput": {
+    "src": "da4b2c0fbbf13c96",
+    "en": "Your spell called input() again after every input line was already read! Check your loop stopping rule (like breaking on 'STOP' or 'END').",
+    "text": "Dein Zauber hat input() nochmal aufgerufen, obwohl schon alle Eingabezeilen gelesen waren! Prüfe die Stopp-Regel deiner Schleife (z. B. Abbruch bei 'STOP' oder 'END')."
+  },
+  "sandbox.trial.variantFailed": {
+    "src": "66e11b28f441f64a",
+    "en": "Pip tested your spell with different starting values and got a different result! Make sure your code uses the variables instead of typing the final answer directly.",
+    "text": "Pip hat deinen Zauber mit anderen Startwerten getestet und ein anderes Ergebnis bekommen! Achte darauf, dass dein Code die Variablen nutzt, statt die Endantwort direkt einzutippen."
+  },
+  "sandbox.forge.nameType": {
+    "src": "6ada554c59ad20bc",
+    "en": "set_name() needs text inside quotes, like set_name(\"Rowan\")",
+    "text": "set_name() braucht Text in Anführungszeichen, wie set_name(\"Rowan\")"
+  },
+  "sandbox.forge.nameLength": {
+    "src": "ff89cfd50497df66",
+    "en": "Hero name must be between 2 and 24 characters long!",
+    "text": "Der Heldenname muss zwischen 2 und 24 Zeichen lang sein!"
+  },
+  "sandbox.forge.nameEvent": {
+    "src": "4f90bd61f493c821",
+    "en": "Hero name set to {name}!",
+    "text": "Heldenname auf {name} gesetzt!"
+  },
+  "sandbox.forge.nameOutput": {
+    "src": "dc70712aaf0e02d0",
+    "en": "Name forged: {name}",
+    "text": "Name geschmiedet: {name}"
+  },
+  "sandbox.forge.skinType": {
+    "src": "c8aa9489e9f3d9cf",
+    "en": "preview_skin() needs a quoted skin name, like preview_skin(\"warm_tan\")",
+    "text": "preview_skin() braucht einen Hautton in Anführungszeichen, wie preview_skin(\"warm_tan\")"
+  },
+  "sandbox.forge.skinUnknown": {
+    "src": "28844aaf1ceb6727",
+    "en": "Unknown skin '{value}'. Choose one of: {options}",
+    "text": "Unbekannter Hautton '{value}'. Wähle einen davon: {options}"
+  },
+  "sandbox.forge.skinEvent": {
+    "src": "044413240c02cddc",
+    "en": "Skin tone set to {value}",
+    "text": "Hautton auf {value} gesetzt"
+  },
+  "sandbox.forge.skinOutput": {
+    "src": "0f0145b29b328093",
+    "en": "Skin preview: {value}",
+    "text": "Hautton-Vorschau: {value}"
+  },
+  "sandbox.forge.hairType": {
+    "src": "a5bb8e72d2782587",
+    "en": "preview_hair() needs a quoted hairstyle, like preview_hair(\"spiky\")",
+    "text": "preview_hair() braucht eine Frisur in Anführungszeichen, wie preview_hair(\"spiky\")"
+  },
+  "sandbox.forge.hairUnknown": {
+    "src": "a65afca6fe0a77be",
+    "en": "Unknown hair '{value}'. Choose one of: {options}",
+    "text": "Unbekannte Frisur '{value}'. Wähle eine davon: {options}"
+  },
+  "sandbox.forge.hairEvent": {
+    "src": "800bb775dac9f33a",
+    "en": "Hairstyle set to {value}",
+    "text": "Frisur auf {value} gesetzt"
+  },
+  "sandbox.forge.hairOutput": {
+    "src": "fad5a72bcb4fdcd8",
+    "en": "Hair preview: {value}",
+    "text": "Frisur-Vorschau: {value}"
+  },
+  "sandbox.forge.tunicType": {
+    "src": "2377f0f3bb247a35",
+    "en": "preview_tunic() needs a quoted color, like preview_tunic(\"emerald\")",
+    "text": "preview_tunic() braucht eine Farbe in Anführungszeichen, wie preview_tunic(\"emerald\")"
+  },
+  "sandbox.forge.tunicUnknown": {
+    "src": "76c4de85682b341b",
+    "en": "Unknown tunic '{value}'. Choose one of: {options}",
+    "text": "Unbekannte Tunika '{value}'. Wähle eine davon: {options}"
+  },
+  "sandbox.forge.tunicEvent": {
+    "src": "2e47c9948e38eac5",
+    "en": "Tunic color set to {value}",
+    "text": "Tunikafarbe auf {value} gesetzt"
+  },
+  "sandbox.forge.tunicOutput": {
+    "src": "4086def36ac58937",
+    "en": "Tunic preview: {value}",
+    "text": "Tunika-Vorschau: {value}"
+  },
+  "sandbox.forge.confirmEvent": {
+    "src": "7db62f471b81b6de",
+    "en": "Hero confirmed! Entering Whispering Meadow...",
+    "text": "Held bestätigt! Auf in die Flüsterwiese..."
+  },
+  "sandbox.forge.confirmOutput": {
+    "src": "9ab45b87205e729a",
+    "en": "Hero {name} confirmed!",
+    "text": "Held {name} bestätigt!"
+  },
+  "sandbox.forge.defaultName": {
+    "src": "8bc260b044465058",
+    "en": "Code-Tamer",
+    "text": "Code-Zähmer"
+  },
+  "sandbox.workshop.unknownBlueprint": {
+    "src": "ad95df6a79aa475e",
+    "en": "Bram scratches his beard: I don't have a blueprint for '{label}'!",
+    "text": "Bram kratzt sich am Bart: Für '{label}' habe ich keinen Bauplan!"
+  },
+  "sandbox.workshop.lockedRealm": {
+    "src": "afa38f124fe979d5",
+    "en": "Bram taps his map: {item} unlocks once you reach {realm}! Keep rescuing dragons to unlock it.",
+    "text": "Bram tippt auf seine Karte: {item} wird freigeschaltet, sobald du {realm} erreichst! Rette weiter Drachen, um es freizuschalten."
+  },
+  "sandbox.workshop.notEnoughShards": {
+    "src": "1fdfa1a47f883131",
+    "en": "Not enough Byte Shards for {item}! You need {cost} Shards, but you have {have}.",
+    "text": "Nicht genug Byte-Splitter für {item}! Du brauchst {cost} Splitter, hast aber nur {have}."
+  },
+  "sandbox.workshop.hatType": {
+    "src": "6fe5235950f1bfa7",
+    "en": "wear_hat() needs a quoted hat name, like wear_hat(\"explorer\")",
+    "text": "wear_hat() braucht einen Hutnamen in Anführungszeichen, wie wear_hat(\"explorer\")"
+  },
+  "sandbox.workshop.hatRemovedEvent": {
+    "src": "69b4a36c2ff66912",
+    "en": "Hat removed",
+    "text": "Hut abgesetzt"
+  },
+  "sandbox.workshop.hatRemovedOutput": {
+    "src": "89e83434392aada4",
+    "en": "Took off hat.",
+    "text": "Hut abgesetzt."
+  },
+  "sandbox.workshop.hatUnknown": {
+    "src": "2069776fab9b1f81",
+    "en": "Unknown hat '{value}'. Try: explorer, dragon_helm, wizard_cap, sky_captain, prism_visor, crown_64, or none",
+    "text": "Unbekannter Hut '{value}'. Probier: explorer, dragon_helm, wizard_cap, sky_captain, prism_visor, crown_64 oder none"
+  },
+  "sandbox.workshop.forgedEquipped": {
+    "src": "4c3f1f007834bd32",
+    "en": "Forged and equipped {item}! ({shards} Shards left)",
+    "text": "{item} geschmiedet und angelegt! (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.equipped": {
+    "src": "9f96ad7f644a6550",
+    "en": "Equipped {item}! ({shards} Shards left)",
+    "text": "{item} angelegt! (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.tunicType": {
+    "src": "a07b0c63cc050410",
+    "en": "set_tunic_color() needs a quoted color, like set_tunic_color(\"crimson\")",
+    "text": "set_tunic_color() braucht eine Farbe in Anführungszeichen, wie set_tunic_color(\"crimson\")"
+  },
+  "sandbox.workshop.tunicAlready": {
+    "src": "73c0835a05bc3ffc",
+    "en": "Already wearing the {color} tunic!",
+    "text": "Du trägst die Tunika in {color} schon!"
+  },
+  "sandbox.workshop.dyedEquipped": {
+    "src": "87b672de23c0f9f9",
+    "en": "Dyed and equipped {item}! ({shards} Shards left)",
+    "text": "{item} gefärbt und angelegt! (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.tunicEquippedLabel": {
+    "src": "38830e31c29b6603",
+    "en": "{color} tunic",
+    "text": "Tunika ({color})"
+  },
+  "sandbox.workshop.tunicSwitched": {
+    "src": "1e7d821a01dcbff1",
+    "en": "Switched tunic color to {color}!",
+    "text": "Tunikafarbe auf {color} gewechselt!"
+  },
+  "sandbox.workshop.tunicUnknown": {
+    "src": "e0b0c33b0db6391c",
+    "en": "Unknown tunic color '{value}'. Try: emerald, amber, violet, slate, crimson, or navy",
+    "text": "Unbekannte Tunikafarbe '{value}'. Probier: emerald, amber, violet, slate, crimson oder navy"
+  },
+  "sandbox.workshop.bootsType": {
+    "src": "efaf0c7822d76d1e",
+    "en": "equip_boots() needs a quoted name, like equip_boots(\"swift\")",
+    "text": "equip_boots() braucht einen Namen in Anführungszeichen, wie equip_boots(\"swift\")"
+  },
+  "sandbox.workshop.bootsDefaultName": {
+    "src": "5ecce93e39f3d61d",
+    "en": "Starter Boots",
+    "text": "Start-Stiefel"
+  },
+  "sandbox.workshop.bootsDefaultOutput": {
+    "src": "cfe45852b9eeba10",
+    "en": "Equipped Starter Boots.",
+    "text": "Start-Stiefel angelegt."
+  },
+  "sandbox.workshop.bootsUnknown": {
+    "src": "2ea51c1d1de2aca4",
+    "en": "Unknown boots '{value}'. Try: swift, sky, starlight, or default",
+    "text": "Unbekannte Stiefel '{value}'. Probier: swift, sky, starlight oder default"
+  },
+  "sandbox.workshop.bootsForgedEquipped": {
+    "src": "cc5fb9c3c5600287",
+    "en": "Forged and equipped {item}! Walk speed boosted! ({shards} Shards left)",
+    "text": "{item} geschmiedet und angelegt! Lauftempo erhöht! (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.bootsEquipped": {
+    "src": "37eb1ed4e27afb01",
+    "en": "Equipped {item}! Walk speed boosted! ({shards} Shards left)",
+    "text": "{item} angelegt! Lauftempo erhöht! (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.shieldType": {
+    "src": "4e926b69e5875cde",
+    "en": "equip_shield() needs a quoted name, like equip_shield(\"oak\")",
+    "text": "equip_shield() braucht einen Namen in Anführungszeichen, wie equip_shield(\"oak\")"
+  },
+  "sandbox.workshop.shieldRemovedEvent": {
+    "src": "71d97a624ff9a24e",
+    "en": "Shield unequipped",
+    "text": "Schild abgelegt"
+  },
+  "sandbox.workshop.shieldRemovedOutput": {
+    "src": "8c258017134e7be5",
+    "en": "Put away shield.",
+    "text": "Schild weggesteckt."
+  },
+  "sandbox.workshop.shieldUnknown": {
+    "src": "75b7905eb282a624",
+    "en": "Unknown shield '{value}'. Try: oak, coral, prism, aegis_64, or none",
+    "text": "Unbekannter Schild '{value}'. Probier: oak, coral, prism, aegis_64 oder none"
+  },
+  "sandbox.workshop.cloakType": {
+    "src": "703d0a149a59d7d1",
+    "en": "equip_cloak() needs a quoted name, like equip_cloak(\"tide\")",
+    "text": "equip_cloak() braucht einen Namen in Anführungszeichen, wie equip_cloak(\"tide\")"
+  },
+  "sandbox.workshop.cloakRemovedEvent": {
+    "src": "2d99b7665ceb0007",
+    "en": "Cloak removed",
+    "text": "Umhang abgelegt"
+  },
+  "sandbox.workshop.cloakRemovedOutput": {
+    "src": "f5b6699183916efb",
+    "en": "Removed cloak.",
+    "text": "Umhang abgelegt."
+  },
+  "sandbox.workshop.cloakUnknown": {
+    "src": "dbb8e90b62ffaba3",
+    "en": "Unknown cloak '{value}'. Try: tide, ember, starlight, or none",
+    "text": "Unbekannter Umhang '{value}'. Probier: tide, ember, starlight oder none"
+  },
+  "sandbox.workshop.woveEquipped": {
+    "src": "4a78adeed88edf84",
+    "en": "Wove and equipped {item}! ({shards} Shards left)",
+    "text": "{item} gewebt und angelegt! (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.charismaValue": {
+    "src": "b19e94ce951d5d9c",
+    "en": "add_charisma() needs a positive whole number, like add_charisma(1)",
+    "text": "add_charisma() braucht eine positive ganze Zahl, wie add_charisma(1)"
+  },
+  "sandbox.workshop.charismaUnlocked": {
+    "src": "b6ee9ac8c2652bf9",
+    "en": "Unlocked {item}! Charisma is now {value}. ({shards} Shards left)",
+    "text": "{item} freigeschaltet! Charisma ist jetzt {value}. (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.charismaActivated": {
+    "src": "12d8d050b3106c99",
+    "en": "Activated {item}! Charisma is now {value}. ({shards} Shards left)",
+    "text": "{item} aktiviert! Charisma ist jetzt {value}. (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.courageValue": {
+    "src": "3a8b0ae08b72bd6a",
+    "en": "add_courage() needs a positive whole number, like add_courage(1)",
+    "text": "add_courage() braucht eine positive ganze Zahl, wie add_courage(1)"
+  },
+  "sandbox.workshop.courageUnlocked": {
+    "src": "bc9422ec86c52f97",
+    "en": "Unlocked {item}! Courage is now {value}. ({shards} Shards left)",
+    "text": "{item} freigeschaltet! Mut ist jetzt {value}. (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.courageActivated": {
+    "src": "d457338399c24e37",
+    "en": "Activated {item}! Courage is now {value}. ({shards} Shards left)",
+    "text": "{item} aktiviert! Mut ist jetzt {value}. (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.pipScarfType": {
+    "src": "9a6e8a54861bd846",
+    "en": "equip_pip_scarf() needs a quoted name, like equip_pip_scarf(\"ember\")",
+    "text": "equip_pip_scarf() braucht einen Namen in Anführungszeichen, wie equip_pip_scarf(\"ember\")"
+  },
+  "sandbox.workshop.pipScarfRemovedEvent": {
+    "src": "ace787584e1a9313",
+    "en": "Pip scarf removed",
+    "text": "Pips Schal abgenommen"
+  },
+  "sandbox.workshop.pipScarfRemovedOutput": {
+    "src": "bdac59b665ff740d",
+    "en": "Took off Pip's scarf.",
+    "text": "Pips Schal abgenommen."
+  },
+  "sandbox.workshop.pipScarfUnknown": {
+    "src": "ec6ce1d1db9d5e63",
+    "en": "Unknown Pip scarf '{value}'. Try: ember, sky, royal, or none",
+    "text": "Unbekannter Pip-Schal '{value}'. Probier: ember, sky, royal oder none"
+  },
+  "sandbox.workshop.pipScarfStitchedEquipped": {
+    "src": "e98c01f0d9d5a95d",
+    "en": "Stitched and equipped {item}! Pip chirps happily! ({shards} Shards left)",
+    "text": "{item} genäht und angelegt! Pip piept fröhlich! (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.pipScarfEquipped": {
+    "src": "8290487be31989ea",
+    "en": "Equipped {item}! Pip chirps happily! ({shards} Shards left)",
+    "text": "{item} angelegt! Pip piept fröhlich! (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.arrowsCount": {
+    "src": "e248645f6d0334e8",
+    "en": "forge_arrows() needs a whole number from 1 to 50, like forge_arrows(5)",
+    "text": "forge_arrows() braucht eine ganze Zahl von 1 bis 50, wie forge_arrows(5)"
+  },
+  "sandbox.workshop.arrowsItemName": {
+    "src": "79004e9944876bc6",
+    "en": "{count} Dragon Arrow(s)",
+    "text": "{count} Drachenpfeil(e)"
+  },
+  "sandbox.workshop.arrowsNotEnough": {
+    "src": "a6476c77a7c467a1",
+    "en": "Not enough Byte Shards for {count} Dragon Arrow(s)! You need {cost} Shards, but you have {have}.",
+    "text": "Nicht genug Byte-Splitter für {count} Drachenpfeil(e)! Du brauchst {cost} Splitter, hast aber nur {have}."
+  },
+  "sandbox.workshop.arrowsPurchased": {
+    "src": "043a8c8d668edd4f",
+    "en": "{count}x Dragon Arrows",
+    "text": "{count}x Drachenpfeile"
+  },
+  "sandbox.workshop.arrowsOutput": {
+    "src": "168a0fb209c70a34",
+    "en": "Forged {count} Dragon Arrow(s)! Total arrows: {total}. ({shards} Shards left)",
+    "text": "{count} Drachenpfeil(e) geschmiedet! Pfeile gesamt: {total}. (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.potionsCount": {
+    "src": "bdab01db7fe8a72d",
+    "en": "brew_potion() needs a whole number from 1 to 50, like brew_potion(2)",
+    "text": "brew_potion() braucht eine ganze Zahl von 1 bis 50, wie brew_potion(2)"
+  },
+  "sandbox.workshop.potionsItemName": {
+    "src": "4f0b3480723b1f89",
+    "en": "{count} Starlight Potion(s)",
+    "text": "{count} Sternenlicht-Trank/-Tränke"
+  },
+  "sandbox.workshop.potionsNotEnough": {
+    "src": "a9e66a474ea9c442",
+    "en": "Not enough Byte Shards for {count} Starlight Potion(s)! You need {cost} Shards, but you have {have}.",
+    "text": "Nicht genug Byte-Splitter für {count} Sternenlicht-Trank/-Tränke! Du brauchst {cost} Splitter, hast aber nur {have}."
+  },
+  "sandbox.workshop.potionsPurchased": {
+    "src": "72f862e43c33161c",
+    "en": "{count}x Starlight Potions",
+    "text": "{count}x Sternenlicht-Tränke"
+  },
+  "sandbox.workshop.potionsOutput": {
+    "src": "2d87c170d9916ab9",
+    "en": "Brewed {count} Starlight Potion(s)! Total potions: {total}. ({shards} Shards left)",
+    "text": "{count} Sternenlicht-Trank/-Tränke gebraut! Tränke gesamt: {total}. (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.workshop.customType": {
+    "src": "de1a6f29f03193ea",
+    "en": "forge_custom() needs an item name (like forge_custom(\"Flame Blade\", 5)) or an object with .name!",
+    "text": "forge_custom() braucht einen Gegenstandsnamen (wie forge_custom(\"Flame Blade\", 5)) oder ein Objekt mit .name!"
+  },
+  "sandbox.workshop.customNameLength": {
+    "src": "03c05b564d28f147",
+    "en": "Custom item name must be between 1 and 40 characters!",
+    "text": "Der Name für eigene Gegenstände muss zwischen 1 und 40 Zeichen lang sein!"
+  },
+  "sandbox.workshop.customPower": {
+    "src": "f9f15667849fd98b",
+    "en": "Custom item power must be a positive whole number, like 5!",
+    "text": "Die Stärke für eigene Gegenstände muss eine positive ganze Zahl sein, wie 5!"
+  },
+  "sandbox.workshop.customElementLength": {
+    "src": "dd9d2d0bf1316a6e",
+    "en": "Custom item element must be 24 characters or fewer!",
+    "text": "Das Element für eigene Gegenstände darf höchstens 24 Zeichen lang sein!"
+  },
+  "sandbox.workshop.customShelfFull": {
+    "src": "d5f33d8e353b6fd2",
+    "en": "Bram's trophy shelf is full (max 20 custom forged items)!",
+    "text": "Brams Trophäenregal ist voll (max. 20 selbst geschmiedete Gegenstände)!"
+  },
+  "sandbox.workshop.customNotEnough": {
+    "src": "b52f7108ee298e24",
+    "en": "Not enough Byte Shards to forge '{name}'! You need {cost} Shards, but you have {have}.",
+    "text": "Nicht genug Byte-Splitter, um '{name}' zu schmieden! Du brauchst {cost} Splitter, hast aber nur {have}."
+  },
+  "sandbox.workshop.customLabelWithElement": {
+    "src": "ae07ab2a465dbb65",
+    "en": "{name} ({element}, Power {power})",
+    "text": "{name} ({element}, Stärke {power})"
+  },
+  "sandbox.workshop.customLabel": {
+    "src": "25cbe4efb2e06de3",
+    "en": "{name} (Power {power})",
+    "text": "{name} (Stärke {power})"
+  },
+  "sandbox.workshop.customOutput": {
+    "src": "1c5ef5f3d9f3387d",
+    "en": "Bram cheers: Magnificent craft! Forged {label}! ({shards} Shards left)",
+    "text": "Bram jubelt: Meisterhafte Arbeit! {label} geschmiedet! (Noch {shards} Splitter übrig)"
+  },
+  "sandbox.boss.tooManyActions": {
+    "src": "914895b29e1cf997",
+    "en": "Too many arena actions! Check your loop so your hero does not keep moving forever.",
+    "text": "Zu viele Arena-Aktionen! Prüfe deine Schleife, damit dein Held nicht endlos weiterläuft."
+  },
+  "sandbox.boss.directionType": {
+    "src": "484a22fc9e20dbd1",
+    "en": "Direction must be text like \"up\", \"down\", \"left\", or \"right\"",
+    "text": "Die Richtung muss ein Text sein, wie \"up\", \"down\", \"left\" oder \"right\""
+  },
+  "sandbox.boss.directionUnknown": {
+    "src": "33d3e7af83242063",
+    "en": "Unknown direction \"{direction}\". Use \"up\", \"down\", \"left\", or \"right\".",
+    "text": "Unbekannte Richtung \"{direction}\". Nutze \"up\", \"down\", \"left\" oder \"right\"."
+  },
+  "sandbox.boss.variantFailed": {
+    "src": "d9ad0a9e25022eb3",
+    "en": "The boss shifted the arena for a second test and your spell missed! Check your conditions so your code handles every case.",
+    "text": "Der Boss hat die Arena für einen zweiten Test umgebaut und dein Zauber ging daneben! Prüfe deine Bedingungen, damit dein Code jeden Fall schafft."
+  },
+  "egg.pill.discovered": {
+    "src": "c5ff0c8c8d725276",
+    "en": "✓ Discovered",
+    "text": "✓ Entdeckt"
+  },
+  "nav.portalFallback": {
+    "src": "a5d557ec0ee568bf",
+    "en": "Next Realm Portal",
+    "text": "Portal ins nächste Reich"
+  },
+  "nav.vaultFallback": {
+    "src": "a2cedaccd6891066",
+    "en": "Dragon Vault",
+    "text": "Drachengewölbe"
+  },
+  "reward.shardPill": {
+    "src": "10887cc4d0a403c6",
+    "en": "+{shards} Byte Shards",
+    "text": "+{shards} Byte-Splitter"
+  },
+  "reward.shardPillAfterStep2": {
+    "src": "9b6c154b08a275a3",
+    "en": "+{shards} Byte Shards (after Step 2)",
+    "text": "+{shards} Byte-Splitter (nach Schritt 2)"
+  },
+  "eraWipe.from32bit": {
+    "src": "983fd78feb203fc3",
+    "en": "32-BIT ISOMETRIC",
+    "text": "32-BIT ISOMETRISCH"
+  },
+  "eraWipe.to32bit": {
+    "src": "fc27dce6ffc4e064",
+    "en": "32-BIT ISOMETRIC 2.5D",
+    "text": "32-BIT ISOMETRISCH 2.5D"
+  },
+  "eraWipe.to64bit": {
+    "src": "782b800a1ff670d7",
+    "en": "64-BIT NINTENDO 64 3D",
+    "text": "64-BIT NINTENDO 64 3D"
+  },
+  "eraWipe.transition": {
+    "src": "d9242cbd0be19d5c",
+    "en": "{from}  ➔  {to}",
+    "text": "{from}  ➔  {to}"
+  },
+  "eraWipe.from16bit": {
+    "src": "661c2fbfe6d314b5",
+    "en": "16-BIT SNES",
+    "text": "16-BIT SNES"
+  },
+  "eraWipe.from8bit": {
+    "src": "f932fd80ab2ab5e7",
+    "en": "8-BIT NES",
+    "text": "8-BIT NES"
+  },
+  "eraWipe.to16bit": {
+    "src": "661c2fbfe6d314b5",
+    "en": "16-BIT SNES",
+    "text": "16-BIT SNES"
+  },
+  "language.label": {
+    "src": "efcf950b3cc4fc3b",
+    "en": "Language",
+    "text": "Sprache"
+  },
+  "language.saveFailed": {
+    "src": "8dfcb6862061d73f",
+    "en": "Could not save that language. Please try again!",
+    "text": "Diese Sprache konnte nicht gespeichert werden. Bitte versuche es noch einmal!"
+  },
+  "menu.stats.shards": {
+    "src": "20c42b9fee0341d7",
+    "en": "✦ {shards} Shards",
+    "text": "✦ {shards} Splitter"
+  },
+  "menu.stats.dragons": {
+    "src": "926d5cee165f364d",
+    "en": "🐉 {dragons} Dragons",
+    "text": "🐉 {dragons} Drachen"
+  },
+  "cutscene.advanceHint": {
+    "src": "65973ed7739efb66",
+    "en": "Tap anywhere or press Space / Enter",
+    "text": "Tippe irgendwo hin oder drücke Leertaste / Enter"
+  },
+  "cutscene.btn.continue": {
+    "src": "2a1672f0c3326bc4",
+    "en": "Continue ▸",
+    "text": "Weiter ▸"
+  },
+  "cutscene.btn.next": {
+    "src": "325cc12fe462b430",
+    "en": "Next ▸",
+    "text": "Weiter ▸"
+  },
+  "cutscene.btn.skip": {
+    "src": "9114723c8d3002ee",
+    "en": "Skip ▸▸",
+    "text": "Überspringen ▸▸"
+  },
+  "cutscene.era-transition-16bit.beat1": {
+    "src": "6dc028dbbe547a27",
+    "en": "ALL EIGHT BITS ARE WHOLE, {heroName}! Feel the starlight surge across the flatlands as our 8 dragons unite their power!",
+    "text": "ALLE ACHT BITS SIND WIEDER GANZ, {heroName}! Spürst du, wie das Sternenlicht über das Flachland strömt, während unsere 8 Drachen ihre Kraft vereinen?"
+  },
+  "cutscene.era-transition-16bit.beat2": {
+    "src": "55b55ac54ff31a36",
+    "en": "The flat 8-bit pixels burst into bright 16-Bit SNES color, layered sprites, and big synth music!",
+    "text": "Die flachen 8-Bit-Pixel verwandeln sich in leuchtende 16-Bit-SNES-Farben, mehrschichtige Sprites und satte Synth-Musik!"
+  },
+  "cutscene.era-transition-16bit.beat3": {
+    "src": "d878f1a2fea0cbe4",
+    "en": "Too many colors! My eyes! Run to the Sunken Isles. Let's see you get through 16 Realms of Lists, Functions, and Dictionaries, {heroName}!",
+    "text": "Zu viele Farben! Meine Augen! Ab zu den Versunkenen Inseln. Mal sehen, ob du 16 Reiche voller Listen, Funktionen und Wörterbücher schaffst, {heroName}!"
+  },
+  "cutscene.era-transition-16bit.beat4": {
+    "src": "47397ed84acd9bcb",
+    "en": "Look at those glowing 16-bit waves, {heroName}! Next stop: Coral Shallows in the Tideglass Archipelago!",
+    "text": "Schau dir diese leuchtenden 16-Bit-Wellen an, {heroName}! Nächster Halt: die Korallenuntiefen im Gezeitenglas-Archipel!"
+  },
+  "cutscene.era-transition-16bit.finalButtonLabel": {
+    "src": "fa15d5f268448c3e",
+    "en": "Sail into 16-Bit! ▸",
+    "text": "Auf in die 16-Bit-Ära! ▸"
+  },
+  "cutscene.era-transition-16bit.label": {
+    "src": "ac657cf059d63b19",
+    "en": "🌅 Era Upgrade: 8-Bit NES → 16-Bit SNES",
+    "text": "🌅 Ära-Upgrade: 8-Bit NES → 16-Bit SNES"
+  },
+  "cutscene.era-transition-16bit.subtitle": {
+    "src": "1e006f8d28a71c4b",
+    "en": "All 8 Bits Restored: The Sunken Isles Awaken!",
+    "text": "Alle 8 Bits gerettet: Die Versunkenen Inseln erwachen!"
+  },
+  "cutscene.era-transition-16bit.title": {
+    "src": "f3a4d4967ba4e7d7",
+    "en": "✨ ERA EVOLUTION: 8-BIT ➔ 16-BIT SNES!",
+    "text": "✨ ÄRA-UPGRADE: 8-BIT ➔ 16-BIT SNES!"
+  },
+  "cutscene.era-transition-32bit.beat1": {
+    "src": "2b4bb47a23f25d08",
+    "en": "Incredible, {heroName}! You conquered all four Acts of the 16-Bit Era and shattered Lord Null’s Throne! Watch the horizon tilt upward!",
+    "text": "Unglaublich, {heroName}! Du hast alle vier Akte der 16-Bit-Ära gemeistert und Lord Nulls Thron zerschmettert! Schau, wie sich der Horizont hebt!"
+  },
+  "cutscene.era-transition-32bit.beat2": {
+    "src": "02375eff8e1c7224",
+    "en": "Flat 2D tiles push upward into tall 32-Bit cliffs, waterfalls, and high (x, y, z) highlands!",
+    "text": "Flache 2D-Felder wachsen empor zu hohen 32-Bit-Klippen, Wasserfällen und weitem (x, y, z)-Hochland!"
+  },
+  "cutscene.era-transition-32bit.beat3": {
+    "src": "d380b038b5b9353f",
+    "en": "A third dimension? No way! Wait until you try finding your way through 3D Tuples, Sets, and Error Traps inside my Polygon Citadel!",
+    "text": "Eine dritte Dimension? Niemals! Warte ab, bis du dich durch 3D-Tupel, Mengen und Fehlerfallen in meiner Polygon-Zitadelle kämpfen musst!"
+  },
+  "cutscene.era-transition-32bit.beat4": {
+    "src": "25cf26eb83156b20",
+    "en": "Chirp! We have height now, {heroName}! Welcome to Blockstone Highlands in 32-Bit 2.5D!",
+    "text": "Tschirp! Jetzt geht es in die Höhe, {heroName}! Willkommen im Blockstein-Hochland in 32-Bit 2.5D!"
+  },
+  "cutscene.era-transition-32bit.finalButtonLabel": {
+    "src": "818369f0e27eefba",
+    "en": "Climb into 32-Bit! ▸",
+    "text": "Hinauf in die 32-Bit-Ära! ▸"
+  },
+  "cutscene.era-transition-32bit.label": {
+    "src": "7517b0ce925b0278",
+    "en": "🧊 Era Upgrade: 16-Bit SNES → 32-Bit Isometric 2.5D",
+    "text": "🧊 Ära-Upgrade: 16-Bit SNES → 32-Bit Isometrisch 2.5D"
+  },
+  "cutscene.era-transition-32bit.subtitle": {
+    "src": "3c5536e5bc8e52be",
+    "en": "All 16 Bits Restored: The World Rises into 2.5D!",
+    "text": "Alle 16 Bits gerettet: Die Welt wächst in 2.5D!"
+  },
+  "cutscene.era-transition-32bit.title": {
+    "src": "aeedd60b2b573974",
+    "en": "✨ ERA EVOLUTION: 16-BIT ➔ 32-BIT ISOMETRIC!",
+    "text": "✨ ÄRA-UPGRADE: 16-BIT ➔ 32-BIT ISOMETRISCH!"
+  },
+  "cutscene.era-transition-64bit.beat1": {
+    "src": "12c13066641d031e",
+    "en": "All 32 Bits are restored! Hold onto your spellbook, {heroName}. The world is breaking wide open into full 3D space!",
+    "text": "Alle 32 Bits sind zurück! Halt dein Zauberbuch gut fest, {heroName}. Die Welt öffnet sich in echtes 3D!"
+  },
+  "cutscene.era-transition-64bit.beat2": {
+    "src": "f2d722800287ccbe",
+    "en": "Textured 3D hills, deep blue skies, far-off mountains, and big N64 horns fill the view!",
+    "text": "3D-Hügel, tiefblauer Himmel, ferne Berge und mächtige N64-Fanfaren erfüllen die Welt!"
+  },
+  "cutscene.era-transition-64bit.beat3": {
+    "src": "d3e96b452a1b11cf",
+    "en": "No! Full 64-bit 3D? Fine. Face my 64-Bit Sanctum! Only a true master of Python Classes, Inheritance, and 3D Scripting can claim the 64-Bit Crown!",
+    "text": "Nein! Echtes 64-Bit-3D? Na gut! Stell dich meinem 64-Bit-Heiligtum! Nur ein wahrer Meister von Python-Klassen, Vererbung und 3D-Skripten holt sich die 64-Bit-Krone!"
+  },
+  "cutscene.era-transition-64bit.beat4": {
+    "src": "60b15116e11f3cf8",
+    "en": "Look at those 3D mountains, {heroName}! Let’s fly into Polygon Valley and win the 64-Bit Crown!",
+    "text": "Schau dir diese 3D-Berge an, {heroName}! Fliegen wir ins Polygon-Tal und holen uns die 64-Bit-Krone!"
+  },
+  "cutscene.era-transition-64bit.finalButtonLabel": {
+    "src": "8ca2b4f0ca2d7129",
+    "en": "Enter 64-Bit 3D! ▸",
+    "text": "Auf in 64-Bit 3D! ▸"
+  },
+  "cutscene.era-transition-64bit.label": {
+    "src": "e89966f683ca9849",
+    "en": "🏔️ Era Upgrade: 32-Bit Isometric → 64-Bit Nintendo 64 3D",
+    "text": "🏔️ Ära-Upgrade: 32-Bit Isometrisch → 64-Bit Nintendo 64 3D"
+  },
+  "cutscene.era-transition-64bit.subtitle": {
+    "src": "bec49a551ff1ed72",
+    "en": "All 32 Bits Restored: Welcome to Free-Roam 3D!",
+    "text": "Alle 32 Bits gerettet: Willkommen in freiem 3D!"
+  },
+  "cutscene.era-transition-64bit.title": {
+    "src": "d41bccb34b44cc5b",
+    "en": "✨ ERA EVOLUTION: 32-BIT ➔ 64-BIT NINTENDO 64!",
+    "text": "✨ ÄRA-UPGRADE: 32-BIT ➔ 64-BIT NINTENDO 64!"
+  },
+  "cutscene.opening.beat1": {
+    "src": "9325cdff3a3463b8",
+    "en": "Long ago, the kingdom of Pyria shone in breathtaking modern 3D! Great Dragons soared above sunlit sky-islands and crystal waterfalls, powered by ancient Python spells.",
+    "text": "Vor langer Zeit strahlte das Königreich Pyria in tollem modernem 3D! Große Drachen flogen über sonnige Himmelsinseln und glasklare Wasserfälle, angetrieben von alten Python-Zaubern."
+  },
+  "cutscene.opening.beat2": {
+    "src": "5a3da496bb6ce261",
+    "en": "Mwahahaha! Far too many polygons! With my Glitch Storm, I am kicking Pyria all the way back in time to flat, blocky 8-bit pixels, and locking every Dragon in a Logic Vault! Soon all of Pyria will return None!",
+    "text": "Mwahahaha! Viel zu viele Polygone! Mit meinem Glitch-Sturm werfe ich Pyria zurück in flache, klobige 8-Bit-Pixel und sperre jeden Drachen in ein Logik-Gewölbe! Bald gibt ganz Pyria None zurück!"
+  },
+  "cutscene.opening.beat3": {
+    "src": "997eba29d6a7dff8",
+    "en": "Our only hope is a brave young Code-Tamer with a Python Spellbook: you, {heroName}! Every Dragon you rescue restores more Bits of reality and levels up our world, era by era!",
+    "text": "Unsere einzige Hoffnung ist ein mutiger junger Code-Zähmer mit einem Python-Zauberbuch: du, {heroName}! Jeder Drache, den du rettest, bringt mehr Bits zurück und lässt unsere Welt Ära für Ära wachsen!"
+  },
+  "cutscene.opening.beat4": {
+    "src": "c980b2cfd77622ab",
+    "en": "Earn Byte Shards from Trials and hidden chests, kid! Bring 'em to my Workshop and write real Python calls to forge hats, armor, boots, and power-ups!",
+    "text": "Sammle Byte-Splitter in Prüfungen und versteckten Truhen! Bring sie in meine Werkstatt und schreib echte Python-Befehle, um Hüte, Rüstungen, Stiefel und Power-ups zu schmieden!"
+  },
+  "cutscene.opening.beat5": {
+    "src": "63bb7513b773e069",
+    "en": "Chirp! I'm Pip, your dragon sidekick! We got knocked all the way back to 8-bit, {heroName}, so let's rescue Spark in Whispering Meadow and start the Return of the Bits!",
+    "text": "Tschirp! Ich bin Pip, dein Drachen-Kumpel! Wir wurden bis in die 8-Bit-Zeit zurückgeworfen, {heroName} – retten wir Spark auf der Flüsterwiese und starten die Rückkehr der Bits!"
+  },
+  "cutscene.opening.finalButtonLabel": {
+    "src": "8be234a00e965cd9",
+    "en": "Begin Adventure! ▸",
+    "text": "Abenteuer starten! ▸"
+  },
+  "cutscene.opening.label": {
+    "src": "c8efe861700d7090",
+    "en": "📖 Opening Story: The Shattering of Pyria",
+    "text": "📖 Vorgeschichte: Der Zerfall von Pyria"
+  },
+  "cutscene.opening.subtitle": {
+    "src": "939de26133c47035",
+    "en": "How Pyria Was Kicked Back in Time, and How Python Brings the Bits Back",
+    "text": "Wie Pyria in der Zeit zurückgeworfen wurde und wie Python die Bits zurückbringt"
+  },
+  "cutscene.opening.title": {
+    "src": "a1623724acaf4216",
+    "en": "✨ PROLOGUE: THE SHATTERING OF PYRIA",
+    "text": "✨ PROLOG: DER ZERFALL VON PYRIA"
+  },
+  "cutscene.progress": {
+    "src": "7d78982c790ef236",
+    "en": "{n} / {total}",
+    "text": "{n} / {total}"
+  },
+  "cutscene.victory-64bit.beat1": {
+    "src": "1e71b37dfee69ca2",
+    "en": "All 64 Bits shine across the sky, {heroName}! All 44 Dragon Guardians are free, from flat 8-bit meadows all the way to our high 3D mountain peaks!",
+    "text": "Alle 64 Bits leuchten am Himmel, {heroName}! Alle 44 Drachenwächter sind frei, von den flachen 8-Bit-Wiesen bis zu unseren hohen 3D-Berggipfeln!"
+  },
+  "cutscene.victory-64bit.beat2": {
+    "src": "7b808ed305f64600",
+    "en": "Curses and curly braces! My Glitch Storm is completely gone! Enjoy your 64-Bit Crown for now, {heroName}. Just wait until I cook up a 128-Bit HD mega-plan!",
+    "text": "Verflixte geschweifte Klammern! Mein Glitch-Sturm ist komplett weg! Genieße deine 64-Bit-Krone, {heroName}. Warte nur, bis ich einen 128-Bit-HD-Megaplan aushecke!"
+  },
+  "cutscene.victory-64bit.beat3": {
+    "src": "9bdee58603b1554b",
+    "en": "Look how bright Pyria is again, {heroName}! Line by line, your Python code brought back color, music, height, and living 3D worlds.",
+    "text": "Schau, wie hell Pyria wieder strahlt, {heroName}! Zeile für Zeile hat dein Python-Code Farben, Musik, Höhe und lebendige 3D-Welten zurückgebracht."
+  },
+  "cutscene.victory-64bit.beat4": {
+    "src": "2dba8f7664e72202",
+    "en": "Ha! Lord Null tripped over his own broken code and zoomed away! My Workshop anvil is always warm whenever you want to craft legendary gear, Grand Code-Tamer!",
+    "text": "Ha! Lord Null ist über seinen eigenen kaputten Code gestolpert und abgehauen! Mein Werkstatt-Amboss ist immer warm, wenn du legendäre Ausrüstung schmieden willst, Groß-Code-Zähmer!"
+  },
+  "cutscene.victory-64bit.beat5": {
+    "src": "1c3262a810feb0b3",
+    "en": "Chirp! From our very first say() spell in Whispering Meadow to full 64-Bit Python classes, we did it together, {heroName}! Welcome to the Grand Code-Tamer Hall of Fame!",
+    "text": "Tschirp! Von unserem allerersten say()-Zauber auf der Flüsterwiese bis zu echten 64-Bit-Python-Klassen haben wir es gemeinsam geschafft, {heroName}! Willkommen in der Ruhmeshalle der Groß-Code-Zähmer!"
+  },
+  "cutscene.victory-64bit.finalButtonLabel": {
+    "src": "9f348089da096bc6",
+    "en": "🏆 Enter the Hall of Fame! ▸",
+    "text": "🏆 Ab in die Ruhmeshalle! ▸"
+  },
+  "cutscene.victory-64bit.label": {
+    "src": "8837c7a09130831b",
+    "en": "🏆 Grand Finale: 64-Bit Victory & Hall of Fame",
+    "text": "🏆 Großes Finale: 64-Bit-Sieg & Ruhmeshalle"
+  },
+  "cutscene.victory-64bit.subtitle": {
+    "src": "9e4ca2d089d07f16",
+    "en": "All 44 Dragon Guardians Are Free Across Pyria!",
+    "text": "Alle 44 Drachenwächter in ganz Pyria sind frei!"
+  },
+  "cutscene.victory-64bit.title": {
+    "src": "d2651db081031c88",
+    "en": "🏆 GRAND FINALE: ALL 64 BITS RESTORED!",
+    "text": "🏆 GROSSES FINALE: ALLE 64 BITS WIEDERHERGESTELLT!"
+  },
+  "account.heroLinked": {
+    "src": "48f74bc5f24794ce",
+    "en": "🧙 Hero: {hero} · ✓ Account Linked",
+    "text": "🧙 Held: {hero} · ✓ Konto verknüpft"
+  },
+  "account.signOutLinked": {
+    "src": "b58cf79181b62723",
+    "en": "{hero}'s cloud progress is safe and linked to an account. You can always generate a fresh Hero Code in the Console.",
+    "text": "Der Cloud-Fortschritt von {hero} ist sicher und mit einem Konto verknüpft. Du kannst in der Konsole jederzeit einen neuen Helden-Code erstellen."
+  },
+  "account.signOutQuestion": {
+    "src": "b46061ce135c6f90",
+    "en": "Sign out {hero} on this device?",
+    "text": "{hero} auf diesem Gerät abmelden?"
+  },
+  "account.signOutWriteDown": {
+    "src": "e46e0ccb10ec5dc6",
+    "en": "Make sure you have {hero}'s Hero Code written down so you can sign back in later!",
+    "text": "Schreib dir unbedingt den Helden-Code von {hero} auf, damit du dich später wieder anmelden kannst!"
+  },
+  "account.signedInAs": {
+    "src": "ead9f91fc4251e04",
+    "en": "Signed in as {hero}",
+    "text": "Angemeldet als {hero}"
+  },
+  "admin.jumpFailed": {
+    "src": "00740c6e74f40f4f",
+    "en": "Jump failed: {detail}",
+    "text": "Sprung fehlgeschlagen: {detail}"
+  },
+  "admin.previewCutscene": {
+    "src": "6b0afac1695170b6",
+    "en": "🎬 Preview Cutscene…",
+    "text": "🎬 Zwischensequenz-Vorschau…"
+  },
+  "admin.previewEraGroup": {
+    "src": "c58a469708ca1763",
+    "en": "{name} (Preview)",
+    "text": "{name} (Vorschau)"
+  },
+  "boot.failed": {
+    "src": "6c25d649fa710d97",
+    "en": "Failed to boot Pyria: {detail}",
+    "text": "Pyria konnte nicht gestartet werden: {detail}"
+  },
+  "boss.defeatedExplanation": {
+    "src": "e80bd2f3c795aaab",
+    "en": "{boss} has been defeated! Walk up to {dragon}'s vault to free your dragon friend!",
+    "text": "{boss} wurde besiegt! Geh zum Gewölbe von {dragon}, um deinen Drachenfreund zu befreien!"
+  },
+  "boss.phaseGoal": {
+    "src": "38db51ac39bf3c80",
+    "en": "✓ Phase {n} Goal:",
+    "text": "✓ Ziel Phase {n}:"
+  },
+  "boss.pill.phaseOf": {
+    "src": "e145b396447a09d5",
+    "en": "Phase {n} of {total}",
+    "text": "Phase {n} von {total}"
+  },
+  "boss.pill.phases": {
+    "src": "49500c91660f1ed4",
+    "en": "⚔️ Boss Battle ({count} Phases)",
+    "text": "⚔️ Bosskampf ({count} Phasen)"
+  },
+  "boss.pill.practiceReplay": {
+    "src": "000778cbc667ad9c",
+    "en": "✓ Practice Replay",
+    "text": "✓ Übungs-Wiederholung"
+  },
+  "boss.tests.ariaLabel": {
+    "src": "8ed7aac5bd0e3be9",
+    "en": "Boss tests",
+    "text": "Boss-Tests"
+  },
+  "boss.tests.intro": {
+    "src": "dcf33635f401e5e5",
+    "en": "{boss} runs your code {count} times, and the values change each time. Click a test to see it.",
+    "text": "{boss} führt deinen Code {count}-mal aus, und die Werte ändern sich jedes Mal. Klick auf einen Test, um ihn zu sehen."
+  },
+  "boss.tests.name": {
+    "src": "1b4b529a44567e21",
+    "en": "Test {n}",
+    "text": "Test {n}"
+  },
+  "boss.writeThenCast": {
+    "src": "28625745cbd7c9e2",
+    "en": "Write your Python spell above and press {cast}!",
+    "text": "Schreib oben deinen Python-Zauber und drück auf {cast}!"
+  },
+  "bram.charismaLine": {
+    "src": "19ded357c03807c3",
+    "en": "Hah! I can feel that Charisma Spark glowing on ya, {hero}! ",
+    "text": "Ha! Ich spür den Charisma-Funken bei dir glühen, {hero}! "
+  },
+  "bram.intro": {
+    "src": "6593eee92ad745ae",
+    "en": "{charisma}Bring me Byte Shards from Trials and chests, and write real Python function calls at my anvil to forge gear and upgrades!",
+    "text": "{charisma}Bring mir Byte-Splitter aus Prüfungen und Truhen und schreib echte Python-Funktionsaufrufe an meinem Amboss, um Ausrüstung und Upgrades zu schmieden!"
+  },
+  "chapter.complete": {
+    "src": "c3a3cb9d83a22ed0",
+    "en": "Chapter Complete, {hero}! You've conquered {realm} and rescued {dragons} dragons! Stay tuned for {next}. Feel free to return to Whispering Meadow or forge more gear at Bram's Workshop!",
+    "text": "Kapitel geschafft, {hero}! Du hast {realm} gemeistert und {dragons} Drachen gerettet! Bleib gespannt auf {next}. Du kannst jederzeit zur Flüsterwiese zurückkehren oder in Brams Werkstatt mehr Ausrüstung schmieden!"
+  },
+  "chest.youFound": {
+    "src": "cdb4b9362cf0fd18",
+    "en": "You found <strong style=\"color: var(--accent-gold);\">+{shards} Byte Shards</strong>!",
+    "text": "Du hast <strong style=\"color: var(--accent-gold);\">+{shards} Byte-Splitter</strong> gefunden!"
+  },
+  "chest.youNowHave": {
+    "src": "1ac09eac33fe014e",
+    "en": "You now have <strong>{shards} Byte Shards</strong> to spend at Bram's Workshop.",
+    "text": "Du hast jetzt <strong>{shards} Byte-Splitter</strong> für Brams Werkstatt."
+  },
+  "cutscene.actKicker": {
+    "src": "9bd2f1ca6051c4eb",
+    "en": "✨ {era} · Act {act} of {total}",
+    "text": "✨ {era} · Akt {act} von {total}"
+  },
+  "cutscene.realmTrialSubtitle": {
+    "src": "8485ade82902eda0",
+    "en": "{realm} — {trial}",
+    "text": "{realm} — {trial}"
+  },
+  "doc.title.hero": {
+    "src": "50ae7235109b8c4a",
+    "en": "{hero} — Pyria",
+    "text": "{hero} — Pyria"
+  },
+  "doc.title.heroRealm": {
+    "src": "3fd62b4d395595b8",
+    "en": "{hero} · {realm} — Pyria",
+    "text": "{hero} · {realm} — Pyria"
+  },
+  "editor.allComments": {
+    "src": "c8ea9924447ad9ee",
+    "en": "Every line in the coding box starts with <code>#</code>. Those are <strong>comments</strong> (notes that Python skips)! Click inside the coding box, start a new line <strong>without <code>#</code></strong>, type your Python code, and press {run}!",
+    "text": "Jede Zeile im Codefeld beginnt mit <code>#</code>. Das sind <strong>Kommentare</strong> (Notizen, die Python überspringt)! Klick ins Codefeld, beginn eine neue Zeile <strong>ohne <code>#</code></strong>, tipp deinen Python-Code ein und drück auf {run}!"
+  },
+  "editor.emptyBox": {
+    "src": "1babe6cf2ae6c091",
+    "en": "Your coding box is empty! Click or tap inside the {box} box, type your Python spell, and press {run}!",
+    "text": "Dein Codefeld ist leer! Klick oder tipp in das Feld {box}, schreib deinen Python-Zauber und drück auf {run}!"
+  },
+  "editor.writeThenRun": {
+    "src": "3845b98fbc0cb4d9",
+    "en": "Write your Python code above and press {run}!",
+    "text": "Schreib oben deinen Python-Code und drück auf {run}!"
+  },
+  "egg.findMore.one": {
+    "src": "4fe5857270b8cdb4",
+    "en": "Find <strong>{count} more</strong> Easter Egg to earn your next Bonus Hint! (Current Bonus Hints: <strong>{hints}</strong>)",
+    "text": "Finde noch <strong>{count} weiteres</strong> Easter Egg für deinen nächsten Bonus-Tipp! (Aktuelle Bonus-Tipps: <strong>{hints}</strong>)"
+  },
+  "egg.findMore.other": {
+    "src": "d3e6791647b5b39d",
+    "en": "Find <strong>{count} more</strong> Easter Eggs to earn your next Bonus Hint! (Current Bonus Hints: <strong>{hints}</strong>)",
+    "text": "Finde noch <strong>{count} weitere</strong> Easter Eggs für deinen nächsten Bonus-Tipp! (Aktuelle Bonus-Tipps: <strong>{hints}</strong>)"
+  },
+  "egg.unlockedBonusHint": {
+    "src": "32734b2d0f2724fe",
+    "en": "✨ You discovered 2 Easter Eggs and unlocked <strong>+1 Bonus Hint</strong>!",
+    "text": "✨ Du hast 2 Easter Eggs entdeckt und <strong>+1 Bonus-Tipp</strong> freigeschaltet!"
+  },
+  "error.glitch": {
+    "src": "97b40877d0e46bc3",
+    "en": "Oops, a glitch popped up! You can keep playing. If something looks wrong, reload the page.",
+    "text": "Ups, da ist ein Glitch aufgetaucht! Du kannst weiterspielen. Wenn etwas komisch aussieht, lad die Seite neu."
+  },
+  "error.tryAgain": {
+    "src": "cd1dd6ff53d0d01a",
+    "en": "Try again",
+    "text": "Nochmal versuchen"
+  },
+  "forge.pipIntro": {
+    "src": "ff4926795835cb4c",
+    "en": "Change your name, skin, hair, or tunic using real Python calls! Click any Spellbook pill on the left, then press {run}. Include {confirm} to launch into Whispering Meadow!",
+    "text": "Ändere deinen Namen, deine Haut, Haare oder Tunika mit echten Python-Aufrufen! Klick links auf einen Zauberbuch-Baustein und drück dann {run}. Füg {confirm} hinzu, um in die Flüsterwiese zu starten!"
+  },
+  "forge.saveFailed": {
+    "src": "c843fa24b16d46c5",
+    "en": "Could not save hero: {detail}",
+    "text": "Held konnte nicht gespeichert werden: {detail}"
+  },
+  "hero.currentFallback": {
+    "src": "82d09738829c0ce9",
+    "en": "your current hero",
+    "text": "deinen aktuellen Helden"
+  },
+  "hero.defaultName": {
+    "src": "8bc260b044465058",
+    "en": "Code-Tamer",
+    "text": "Code-Zähmer"
+  },
+  "hero.genericName": {
+    "src": "34dbfcd860d2c1d9",
+    "en": "Hero",
+    "text": "Held"
+  },
+  "hero.welcomeBack": {
+    "src": "78f93c5b63decc55",
+    "en": "Welcome back, {hero}!",
+    "text": "Willkommen zurück, {hero}!"
+  },
+  "hero.welcomeNew": {
+    "src": "4527ed3f128e4e40",
+    "en": "Welcome to Pyria, {hero}!",
+    "text": "Willkommen in Pyria, {hero}!"
+  },
+  "hero.yourHeroFallback": {
+    "src": "3a2f7191a82f7e4e",
+    "en": "your hero",
+    "text": "deinen Helden"
+  },
+  "heroCode.createFailed": {
+    "src": "84e4114998c4f51d",
+    "en": "Could not create Hero Code: {detail}",
+    "text": "Helden-Code konnte nicht erstellt werden: {detail}"
+  },
+  "heroCode.linkLaterNote": {
+    "src": "437a2126b42950bf",
+    "en": "{question} No problem, tap {link} on the title screen anytime.",
+    "text": "{question} Kein Problem, tipp jederzeit auf dem Titelbildschirm auf {link}."
+  },
+  "heroCode.sessionUpdated": {
+    "src": "b2330ac7b43d00b9",
+    "en": "Your Hero Code session for <strong>{hero}</strong> was updated or expired.",
+    "text": "Deine Helden-Code-Sitzung für <strong>{hero}</strong> wurde aktualisiert oder ist abgelaufen."
+  },
+  "hint.allUsedChoice": {
+    "src": "2e249c5be1486cb0",
+    "en": "All hints used! Here is how to solve this one: {answer}",
+    "text": "Alle Tipps aufgebraucht! So löst du diese Aufgabe: {answer}"
+  },
+  "hint.secretAnswer": {
+    "src": "20dee3a7705da562",
+    "en": "Secret Answer: \"{label}\". {explanation}",
+    "text": "Geheime Antwort: \"{label}\". {explanation}"
+  },
+  "hint.secretSolutionGuide": {
+    "src": "2fb21fd9b21f192a",
+    "en": "Pip's Secret Solution Guide:\n{solution}",
+    "text": "Pips geheime Lösung:\n{solution}"
+  },
+  "hof.secretsLabel": {
+    "src": "5608352e22004134",
+    "en": "Secrets ({bonus} Bonus · {eggs} Eggs)",
+    "text": "Geheimnisse ({bonus} Bonus · {eggs} Eggs)"
+  },
+  "hud.allBitsShine": {
+    "src": "01532dffc2f00782",
+    "en": "{dragon} is free and all 64 Bits shine! Step into the glowing 64-Bit Victory Portal to enter the Hall of Fame!",
+    "text": "{dragon} ist frei und alle 64 Bits leuchten! Geh durch das leuchtende 64-Bit-Siegesportal in die Ruhmeshalle!"
+  },
+  "hud.allTrialsSolved": {
+    "src": "e761f829d4ac22a2",
+    "en": "All {total} Trials solved! Head to {dragon}'s Logic Vault (red dot on minimap) to rescue {dragon}!",
+    "text": "Alle {total} Prüfungen gelöst! Geh zum Logik-Gewölbe von {dragon} (roter Punkt auf der Minimap), um {dragon} zu retten!"
+  },
+  "hud.bossGateLocked": {
+    "src": "d0ad903df8888ac7",
+    "en": "The boss gate is locked! {need} Look for the teal ✦ Skill Rune stones.",
+    "text": "Das Boss-Tor ist verschlossen! {need} Such nach den türkisen ✦ Übungsrunen-Steinen."
+  },
+  "hud.dragonFree": {
+    "src": "eb96e4021523db72",
+    "en": "{dragon} is free! Step into the glowing Portal or visit Bram's Workshop to spend your Byte Shards!",
+    "text": "{dragon} ist frei! Geh durch das leuchtende Portal oder besuch Brams Werkstatt, um deine Byte-Splitter auszugeben!"
+  },
+  "hud.nextTrial": {
+    "src": "554e7ae499dac130",
+    "en": "Next Trial ({solved}/{total}): {title} Follow the gold ! marker on your minimap!",
+    "text": "Nächste Prüfung ({solved}/{total}): {title} Folge dem goldenen !-Zeichen auf deiner Minimap!"
+  },
+  "hud.runesSolved": {
+    "src": "3478017dfc7ac725",
+    "en": "Skill Runes solved: {solved} of {total}. The boss gate needs {required}.",
+    "text": "Übungsrunen gelöst: {solved} von {total}. Das Boss-Tor braucht {required}."
+  },
+  "hud.secretsFound": {
+    "src": "7d27e357f1d416f4",
+    "en": "Secrets Found: {bonus} Bonus Trials, {eggs} Easter Eggs (+{hints} Bonus Hints)",
+    "text": "Geheimnisse gefunden: {bonus} Bonus-Prüfungen, {eggs} Easter Eggs (+{hints} Bonus-Tipps)"
+  },
+  "link.createFailed": {
+    "src": "e74da1599c26171e",
+    "en": "Could not create link: {detail}",
+    "text": "Link konnte nicht erstellt werden: {detail}"
+  },
+  "link.modalTitle": {
+    "src": "536693d8a60b167e",
+    "en": "🔗 Link {hero} to an Account",
+    "text": "🔗 {hero} mit Konto verknüpfen"
+  },
+  "link.scanHeading": {
+    "src": "ea6729fb2c464fa0",
+    "en": "Scan to Link to an Account",
+    "text": "Scannen zum Verknüpfen"
+  },
+  "link.scanNote": {
+    "src": "ff19306ea9c5f19e",
+    "en": "Connect to your account or a parent's phone to sync progress, tune difficulty &amp; Pip hints, and recover this hero anytime.",
+    "text": "Verbinde dich mit deinem Konto oder dem Handy deiner Eltern, um den Fortschritt zu sichern, Schwierigkeit &amp; Pip-Tipps anzupassen und diesen Helden jederzeit wiederherzustellen."
+  },
+  "link.validFor.one": {
+    "src": "63e0f5732025fc6f",
+    "en": "Valid for {count} minute",
+    "text": "Gültig für {count} Minute"
+  },
+  "link.validFor.other": {
+    "src": "dd3d2e9fa08b6394",
+    "en": "Valid for {count} minutes",
+    "text": "Gültig für {count} Minuten"
+  },
+  "marker.locked": {
+    "src": "e3e714766f25ef93",
+    "en": "Locked",
+    "text": "Gesperrt"
+  },
+  "marker.lockedBonus": {
+    "src": "d9fcd70495421854",
+    "en": "🔒 {label} (Beat Realm Boss to unlock)",
+    "text": "🔒 {label} (Besiege den Reichs-Boss zum Freischalten)"
+  },
+  "marker.lockedNeedsRunes.one": {
+    "src": "6e9787e640de9adf",
+    "en": "🔒 {label} (Needs {count} more Skill Rune)",
+    "text": "🔒 {label} (Braucht noch {count} Übungsrune)"
+  },
+  "marker.lockedNeedsRunes.other": {
+    "src": "cb48be403b452c6c",
+    "en": "🔒 {label} (Needs {count} more Skill Runes)",
+    "text": "🔒 {label} (Braucht noch {count} Übungsrunen)"
+  },
+  "marker.lockedPortal": {
+    "src": "f4cf01e2bcde3641",
+    "en": "🔒 {label} (Rescue {dragon} first)",
+    "text": "🔒 {label} (Rette zuerst {dragon})"
+  },
+  "marker.lockedRune": {
+    "src": "d90c5e7dec49977c",
+    "en": "🔒 {label} (Solve \"{trial}\" first)",
+    "text": "🔒 {label} (Löse zuerst \"{trial}\")"
+  },
+  "menu.btn.saveToCloud": {
+    "src": "0aa89c90b7e931f9",
+    "en": "☁️ Save to Cloud (Get Hero Code)",
+    "text": "☁️ In Cloud speichern (Helden-Code)"
+  },
+  "nav.alreadyAtObjective": {
+    "src": "251d99888a73b3ec",
+    "en": "✨ You're already right at {label}!",
+    "text": "✨ Du bist schon direkt bei {label}!"
+  },
+  "nav.alreadyNextTo": {
+    "src": "e50b50320870d36b",
+    "en": "✨ You're already next to {label}!",
+    "text": "✨ Du stehst schon neben {label}!"
+  },
+  "nav.cannotReach": {
+    "src": "4849f7eff8741704",
+    "en": "🧭 Can't reach {label} yet. Clear earlier paths first!",
+    "text": "🧭 {label} ist noch nicht erreichbar. Mach erst frühere Wege frei!"
+  },
+  "nav.fastTraveled": {
+    "src": "346b25d2b5ab3845",
+    "en": "✨ Fast-traveled to {label}!",
+    "text": "✨ Schnellreise zu {label}!"
+  },
+  "nav.markerFallback": {
+    "src": "eddcb72b15486e77",
+    "en": "marker",
+    "text": "Markierung"
+  },
+  "nav.nextTrialFallback": {
+    "src": "3640692c725113d4",
+    "en": "next Trial",
+    "text": "nächste Prüfung"
+  },
+  "nav.objectiveFallback": {
+    "src": "13e21c5ecb7953dc",
+    "en": "your next objective",
+    "text": "dein nächstes Ziel"
+  },
+  "nav.thatMarkerFallback": {
+    "src": "b6a6a7d3a02b724e",
+    "en": "that marker",
+    "text": "diese Markierung"
+  },
+  "nav.walkingTo": {
+    "src": "7871efeda18e3993",
+    "en": "🧭 Walking to {label}… (press WASD/Arrows to cancel)",
+    "text": "🧭 Gehe zu {label}… (WASD/Pfeiltasten zum Abbrechen)"
+  },
+  "newHero.linkedNote": {
+    "src": "ee051ae28696da58",
+    "en": "{hero} is safely linked to an account. You can always generate a fresh Hero Code in the Console!",
+    "text": "{hero} ist sicher mit einem Konto verknüpft. Du kannst in der Konsole jederzeit einen neuen Helden-Code erstellen!"
+  },
+  "newHero.signOutNote": {
+    "src": "6a68ca4a81b9652d",
+    "en": "This will sign out {hero} on this device so a new adventure can begin.",
+    "text": "Dadurch wird {hero} auf diesem Gerät abgemeldet, damit ein neues Abenteuer beginnen kann."
+  },
+  "newHero.writeDownNote": {
+    "src": "e46e17cb10ec7077",
+    "en": "Make sure you have {hero}'s Hero Code written down so you can sign back in later.",
+    "text": "Schreib dir den Helden-Code von {hero} auf, damit du dich später wieder anmelden kannst."
+  },
+  "npc.allSolved": {
+    "src": "cce0fdc4153da025",
+    "en": "All {total} Trials are solved, {hero}! Head to {dragon}'s Logic Vault (the glowing red dot on your minimap) to rescue {dragon}!",
+    "text": "Alle {total} Prüfungen sind gelöst, {hero}! Geh zum Logik-Gewölbe von {dragon} (der leuchtende rote Punkt auf deiner Minimap), um {dragon} zu retten!"
+  },
+  "npc.dragonFreed": {
+    "src": "00488d8ed9755d0f",
+    "en": "Wonderful work, {hero}! {dragon} is free! {outro} Step through the glowing exit Portal to continue your quest through Pyria!",
+    "text": "Wunderbare Arbeit, {hero}! {dragon} ist frei! {outro} Geh durch das leuchtende Ausgangsportal, um dein Abenteuer durch Pyria fortzusetzen!"
+  },
+  "npc.dragonFreedBits": {
+    "src": "db4d868edcc07626",
+    "en": "Wonderful work, {hero}! {dragon} is free and {bits} is restored! {outro} Step through the glowing exit Portal to continue your quest through Pyria!",
+    "text": "Wunderbare Arbeit, {hero}! {dragon} ist frei und {bits} wurde wiederhergestellt! {outro} Geh durch das leuchtende Ausgangsportal, um dein Abenteuer durch Pyria fortzusetzen!"
+  },
+  "npc.finaleAllBits": {
+    "src": "ff4e88d8546a86b3",
+    "en": "All 64 Bits are restored, {hero}! {dragon} is free and Lord Null's Glitch Storm is gone for good! Step into the glowing 64-Bit Victory Portal (or celebrate right here) to enter the Grand Code-Tamer Hall of Fame!",
+    "text": "Alle 64 Bits sind wiederhergestellt, {hero}! {dragon} ist frei und Lord Nulls Glitch-Sturm ist für immer verschwunden! Geh durch das leuchtende 64-Bit-Siegesportal (oder feier einfach hier), um in die Große Code-Zähmer-Ruhmeshalle einzuziehen!"
+  },
+  "npc.progress": {
+    "src": "b068d89a07ed5698",
+    "en": "{intro}You have conquered {solved} of {total} Trials in {realm}, {hero}! Follow the gold ! marker on your minimap to find \"{title}\".",
+    "text": "{intro}Du hast {solved} von {total} Prüfungen in {realm} gemeistert, {hero}! Folge dem goldenen !-Zeichen auf deiner Minimap, um \"{title}\" zu finden."
+  },
+  "play.currentHeroSafe": {
+    "src": "fa837a21357c84e0",
+    "en": "{hero}'s cloud progress stays completely safe.",
+    "text": "Der Cloud-Fortschritt von {hero} bleibt völlig sicher."
+  },
+  "qr.scanToLink": {
+    "src": "83ede3cf28fa90f3",
+    "en": "Scan to link {hero} to Parent Console",
+    "text": "Scannen, um {hero} mit der Eltern-Konsole zu verknüpfen"
+  },
+  "realm.thisFallback": {
+    "src": "63deb0c0fba2b706",
+    "en": "this Realm",
+    "text": "dieses Reich"
+  },
+  "rename.chooseFor": {
+    "src": "59270afb4a1c36b5",
+    "en": "Choose a new name for <strong>{hero}</strong>!",
+    "text": "Wähl einen neuen Namen für <strong>{hero}</strong>!"
+  },
+  "rescue.toast.bits": {
+    "src": "7ee4453483f25b00",
+    "en": "✨ {bits} Restored! {dragon} is free! {note}",
+    "text": "✨ {bits} wiederhergestellt! {dragon} ist frei! {note}"
+  },
+  "rescue.toast.dragon": {
+    "src": "fb0d616226e5bf11",
+    "en": "✨ {dragon} is free! {note}",
+    "text": "✨ {dragon} ist frei! {note}"
+  },
+  "rune.lockedBoss": {
+    "src": "07503258178436ed",
+    "en": "Defeat {boss} first to unseal this secret rune!",
+    "text": "Besiege zuerst {boss}, um diese Geheimrune zu entsiegeln!"
+  },
+  "rune.lockedBossTrials": {
+    "src": "85ae11d449bb4256",
+    "en": "Defeat {boss} ({count} Realm Trials left) to unseal this secret rune!",
+    "text": "Besiege {boss} (noch {count} Reichs-Prüfungen), um diese Geheimrune zu entsiegeln!"
+  },
+  "rune.pipNeedRunes": {
+    "src": "fcbcce73a125aed4",
+    "en": "🔒 Pip: {need} Look for the teal ✦ Skill Rune stones!",
+    "text": "🔒 Pip: {need} Such nach den türkisen ✦ Übungsrunen-Steinen!"
+  },
+  "rune.pipSolveFirst": {
+    "src": "7e03814a9eda6c8b",
+    "en": "🔒 Pip: Solve \"{trial}\" first to wake this Skill Rune!",
+    "text": "🔒 Pip: Löse zuerst \"{trial}\", um diese Übungsrune zu wecken!"
+  },
+  "save.cardMeta": {
+    "src": "477fc02cfa17f47a",
+    "en": "{realm} · ✦ {shards} Shards · 🐉 {dragons} Dragons",
+    "text": "{realm} · ✦ {shards} Splitter · 🐉 {dragons} Drachen"
+  },
+  "save.renamedTo": {
+    "src": "43d1218ef530974a",
+    "en": "Hero renamed to \"{name}\"!",
+    "text": "Held umbenannt in \"{name}\"!"
+  },
+  "save.serverUnreachable": {
+    "src": "bbb9bbf88a5f36f9",
+    "en": "Could not reach save server: {detail}",
+    "text": "Speicher-Server nicht erreichbar: {detail}"
+  },
+  "trial.alreadyMasteredNote": {
+    "src": "ed6808fa58486ced",
+    "en": "You've already mastered this Trial and claimed its <strong>{shards} Byte Shards</strong>!",
+    "text": "Du hast diese Prüfung schon gemeistert und ihre <strong>{shards} Byte-Splitter</strong> eingesammelt!"
+  },
+  "trial.btn.reviewConcept": {
+    "src": "3ffd483a21f252b1",
+    "en": "← Review Concept",
+    "text": "← Konzept ansehen"
+  },
+  "trial.challengeBanner": {
+    "src": "e1103b886c945553",
+    "en": "🏆 {mode}: Blank starter box · Hints capped at Hint 1",
+    "text": "🏆 {mode}: Leeres Codefeld · Maximal Tipp 1"
+  },
+  "trial.challengeBonusPill": {
+    "src": "2c147000d5a08321",
+    "en": "+{shards} Bonus Shards &amp; 🏆 Badge",
+    "text": "+{shards} Bonus-Splitter &amp; 🏆 Abzeichen"
+  },
+  "trial.commentTipBody": {
+    "src": "f0e7f26b0e41bd72",
+    "en": "Lines starting with <code>#</code> are <strong>comments</strong> (notes that Python skips). Type your real Python code on a <strong>new line without <code>#</code></strong>!",
+    "text": "Zeilen mit <code>#</code> am Anfang sind <strong>Kommentare</strong> (Notizen, die Python überspringt). Tipp deinen echten Python-Code in eine <strong>neue Zeile ohne <code>#</code></strong>!"
+  },
+  "trial.commentTipTitle": {
+    "src": "ab580d2fd666d652",
+    "en": "💬 What are <code>#</code> lines?",
+    "text": "💬 Was sind <code>#</code>-Zeilen?"
+  },
+  "trial.earlierFallback": {
+    "src": "0597e2250a45b764",
+    "en": "the earlier Trial",
+    "text": "die frühere Prüfung"
+  },
+  "trial.notFound": {
+    "src": "5e93d18c1e057a17",
+    "en": "Trial {id} not found.",
+    "text": "Prüfung {id} nicht gefunden."
+  },
+  "trial.pill.bonusHints.one": {
+    "src": "a4d972090d090fcd",
+    "en": "✨ +{count} Bonus Hint",
+    "text": "✨ +{count} Bonus-Tipp"
+  },
+  "trial.pill.bonusHints.other": {
+    "src": "268c83612665bfda",
+    "en": "✨ +{count} Bonus Hints",
+    "text": "✨ +{count} Bonus-Tipps"
+  },
+  "trial.pill.completedPractice": {
+    "src": "3122d9c190ff8361",
+    "en": "✓ COMPLETED · Practice Mode (No Extra Shards)",
+    "text": "✓ GESCHAFFT · Übungsmodus (Keine Extra-Splitter)"
+  },
+  "trial.pill.completedPracticeShort": {
+    "src": "126ec26ff831d0d0",
+    "en": "✓ COMPLETED · Practice Mode",
+    "text": "✓ GESCHAFFT · Übungsmodus"
+  },
+  "trial.pill.step2": {
+    "src": "ec80bb8e19d67ba8",
+    "en": "✓ Step 1 Done · ⌨️ Step 2 of 2: Code It!",
+    "text": "✓ Schritt 1 fertig · ⌨️ Schritt 2 von 2: Programmier es!"
+  },
+  "trial.stepTitle": {
+    "src": "0f7d190c8c87a587",
+    "en": "{trial} — {step}",
+    "text": "{trial} — {step}"
+  },
+  "trial.toast.bonusComplete": {
+    "src": "4529b28ccc22b4bc",
+    "en": "🌟 Bonus Complete! +{shards} Shards & +1 Bonus Hint!",
+    "text": "🌟 Bonus geschafft! +{shards} Splitter & +1 Bonus-Tipp!"
+  },
+  "trial.toast.complete": {
+    "src": "c8ae5a5fe515257a",
+    "en": "✓ Trial Complete! +{shards} Byte Shards!",
+    "text": "✓ Prüfung geschafft! +{shards} Byte-Splitter!"
+  },
+  "trial.toast.practicePassed": {
+    "src": "b27863ddc2b82c6a",
+    "en": "✓ Practice run passed for {title}!",
+    "text": "✓ Übungsdurchlauf für {title} bestanden!"
+  },
+  "trial.unlockNote": {
+    "src": "156a6bb9f8607b53",
+    "en": "Unlocks in Bram's Workshop: <strong>{item}</strong> (<code class=\"trial-inline-code\">{call}</code>)",
+    "text": "Schaltet in Brams Werkstatt frei: <strong>{item}</strong> (<code class=\"trial-inline-code\">{call}</code>)"
+  },
+  "vault.rescueFirst": {
+    "src": "0310c5ebcb8e7a12",
+    "en": "Rescue {dragon} in the Logic Vault first!",
+    "text": "Rette zuerst {dragon} im Logik-Gewölbe!"
+  },
+  "workshop.balanceBanner": {
+    "src": "d1f5e7cee194d36b",
+    "en": "💎 Your Byte Shards: <strong id=\"ws-balance-value\">{shards}</strong>",
+    "text": "💎 Deine Byte-Splitter: <strong id=\"ws-balance-value\">{shards}</strong>"
+  },
+  "workshop.bramLockedRealm": {
+    "src": "7437bf75b593c129",
+    "en": "Bram taps his map: Keep rescuing dragons and reach <strong>{realm}</strong> to unlock this blueprint!",
+    "text": "Bram tippt auf seine Karte: Rette weiter Drachen und erreiche <strong>{realm}</strong>, um diesen Bauplan freizuschalten!"
+  },
+  "workshop.bramPitch": {
+    "src": "a3e2ebe99b47964e",
+    "en": "\"No buttons in my shop, kid! Write real Python (loops, <code>if</code> checks, functions, or classes) to forge gear, stock stackable items, or try spaced-review challenges!\"",
+    "text": "\"Keine Knöpfe in meinem Laden, Kumpel! Schreib echtes Python (Schleifen, <code>if</code>-Prüfungen, Funktionen oder Klassen), um Ausrüstung zu schmieden, Vorräte aufzustocken oder Wiederholungs-Aufgaben zu lösen!\""
+  },
+  "workshop.cart.overAfter": {
+    "src": "ceb6ca65df1c07aa",
+    "en": "Line {line}: {name} (−{cost} 💎): still over budget",
+    "text": "Zeile {line}: {name} (−{cost} 💎): immer noch zu teuer"
+  },
+  "workshop.cart.overTrigger": {
+    "src": "3fa478fa5c6c5558",
+    "en": "⚠️ <strong>Line {line}</strong>: {name} (−{cost} 💎): <strong>went over budget here!</strong> (had {had} 💎, need {need} more)",
+    "text": "⚠️ <strong>Zeile {line}</strong>: {name} (−{cost} 💎): <strong>hier reicht es nicht mehr!</strong> (hattest {had} 💎, fehlen noch {need})"
+  },
+  "workshop.cart.owned": {
+    "src": "e03963a0835d27f7",
+    "en": "Line {line}: {name} (Owned · 0 💎) ✓",
+    "text": "Zeile {line}: {name} (Im Besitz · 0 💎) ✓"
+  },
+  "workshop.cart.spent": {
+    "src": "01e97d787eff043e",
+    "en": "Line {line}: {name} (−{cost} 💎 → {left} left) ✓",
+    "text": "Zeile {line}: {name} (−{cost} 💎 → noch {left}) ✓"
+  },
+  "workshop.cartEmptyHint": {
+    "src": "7aced5df8b141be5",
+    "en": "Add blueprints or run loops, <code>if</code>, <code>def</code>, or <code>class</code> code!",
+    "text": "Füg Baupläne hinzu oder schreib Schleifen, <code>if</code>-, <code>def</code>- oder <code>class</code>-Code!"
+  },
+  "workshop.cartLeftAfter": {
+    "src": "7d92a3b5987b786e",
+    "en": "= ✨ Left After: <strong>{remaining}</strong>",
+    "text": "= ✨ Danach übrig: <strong>{remaining}</strong>"
+  },
+  "workshop.cartOverOnLine": {
+    "src": "2738671d301c50b7",
+    "en": " (over budget on <strong>Line {line}</strong>)",
+    "text": " (zu teuer in <strong>Zeile {line}</strong>)"
+  },
+  "workshop.cartShortBy": {
+    "src": "0e82d067f96c5a81",
+    "en": "= 🔒 <strong>Short by {short} 💎</strong>{where}",
+    "text": "= 🔒 <strong>Es fehlen {short} 💎</strong>{where}"
+  },
+  "workshop.codePlaceholder": {
+    "src": "83558d4d78e86fdc",
+    "en": "Click a blueprint, load a recipe, or write Python (loops, if, def, class)...",
+    "text": "Klick auf einen Bauplan, lad ein Rezept oder schreib Python (Schleifen, if, def, class)..."
+  },
+  "workshop.item.arrows": {
+    "src": "5587818389b3cae9",
+    "en": "Rune Arrows ×{qty}",
+    "text": "Runenpfeile ×{qty}"
+  },
+  "workshop.item.potion": {
+    "src": "a4517d6211fb355a",
+    "en": "Starlight Potion ×{qty}",
+    "text": "Sternenlicht-Trank ×{qty}"
+  },
+  "workshop.lockRealm": {
+    "src": "0ca10edd9bc47502",
+    "en": "🔒 Unlocks when you reach {realm}",
+    "text": "🔒 Schaltet frei, wenn du {realm} erreichst"
+  },
+  "workshop.lockTrials": {
+    "src": "3df05bd87b2b0030",
+    "en": "🔒 Solve {needed} Trials to unlock ({solved}/{needed})",
+    "text": "🔒 Löse {needed} Prüfungen zum Freischalten ({solved}/{needed})"
+  },
+  "workshop.overBudgetBadge": {
+    "src": "93052ae390d578c3",
+    "en": "⚠️ OVER BUDGET (need {need} more 💎)",
+    "text": "⚠️ ZU TEUER (fehlen {need} 💎)"
+  },
+  "workshop.overBudgetHeader": {
+    "src": "4498804c71951a52",
+    "en": "🔒 Over budget{line}. Nothing was spent!",
+    "text": "🔒 Nicht genug Splitter{line}. Nichts wurde ausgegeben!"
+  },
+  "workshop.pill.each": {
+    "src": "5c2982806c10d163",
+    "en": "💎 {cost} each · Owned: {count}",
+    "text": "💎 {cost} pro Stück · Im Besitz: {count}"
+  },
+  "workshop.pill.inCode": {
+    "src": "029de7e5c46634a6",
+    "en": "🛒 In Code ({cost} 💎)",
+    "text": "🛒 Im Code ({cost} 💎)"
+  },
+  "workshop.pill.needMore": {
+    "src": "facce7fddf907f3e",
+    "en": "{cost} 💎 · 🔒 Need {missing} more",
+    "text": "{cost} 💎 · 🔒 Fehlen noch {missing}"
+  },
+  "workshop.pill.readyToForge": {
+    "src": "e7798befc12c3475",
+    "en": "💎 {cost} Shards · Ready to Forge!",
+    "text": "💎 {cost} Splitter · Bereit zum Schmieden!"
+  },
+  "workshop.pill.shards": {
+    "src": "c57879ad1e505f8c",
+    "en": "💎 {shards} Byte Shards",
+    "text": "💎 {shards} Byte-Splitter"
+  },
+  "workshop.pill.stats": {
+    "src": "46d75069a9fd3a92",
+    "en": "Charisma: {charisma} · Courage: {courage}",
+    "text": "Charisma: {charisma} · Mut: {courage}"
+  },
+  "workshop.pipIntro": {
+    "src": "34b5da96e688d603",
+    "en": "Click a blueprint, try a {recipe} (like a <code>for</code> loop with <code>forge_arrows(1)</code>), or earn extra shards in {challenges}!",
+    "text": "Klick auf einen Bauplan, probier ein {recipe} (z. B. eine <code>for</code>-Schleife mit <code>forge_arrows(1)</code>) oder verdien Extra-Splitter bei {challenges}!"
+  },
+  "workshop.reviewChallenge": {
+    "src": "29a83f1fc8c8fcae",
+    "en": "🎯 Review Challenge: {title}",
+    "text": "🎯 Wiederholungs-Aufgabe: {title}"
+  },
+  "app.continue": {
+    "src": "29e10cf0c305e202",
+    "en": "Continue →",
+    "text": "Weiter →"
+  },
+  "app.could-not-save-hero": {
+    "src": "83bb52bc57e2f976",
+    "en": "⚠️ Could not save hero",
+    "text": "⚠️ Held konnte nicht gespeichert werden"
+  },
+  "app.hero-forged": {
+    "src": "5888739ebb7bb887",
+    "en": "🎉 Hero Forged!",
+    "text": "🎉 Held geschmiedet!"
+  },
+  "app.pip-s-clue": {
+    "src": "6fd93a81050061c5",
+    "en": "🐉 Pip's Clue:",
+    "text": "🐉 Pips Hinweis:"
+  },
+  "app.pip-says": {
+    "src": "4571e14cd72dbb74",
+    "en": "🐉 Pip says:",
+    "text": "🐉 Pip sagt:"
+  },
+  "app.run-python": {
+    "src": "674353ada98c9f68",
+    "en": "Run Python",
+    "text": "Python ausführen"
+  },
+  "modal.2-24-characters": {
+    "src": "eb0c961e52a747b6",
+    "en": "2–24 characters",
+    "text": "2–24 Zeichen"
+  },
+  "modal.64-bit-crown-champion": {
+    "src": "bda830f2831ecfd8",
+    "en": "👑 64-Bit Crown Champion",
+    "text": "👑 64-Bit-Kronenchampion"
+  },
+  "modal.all-arena-checks-passed": {
+    "src": "38df74590f0d710e",
+    "en": "✓ All arena checks passed!",
+    "text": "✓ Alle Arena-Checks bestanden!"
+  },
+  "modal.all-hints-used-here": {
+    "src": "5c75ba1c3a527451",
+    "en": "All hints used! Here is an example of how to solve it. Read each line carefully and try typing it into your spellbook:",
+    "text": "Alle Tipps aufgebraucht! Hier ist ein Lösungsbeispiel. Lies jede Zeile genau und tipp sie in dein Zauberbuch:"
+  },
+  "modal.awesome": {
+    "src": "9a9825c5b625e8e7",
+    "en": "Awesome!",
+    "text": "Super!"
+  },
+  "modal.awesome-2": {
+    "src": "9a9825c5b625e8e7",
+    "en": "Awesome!",
+    "text": "Super!"
+  },
+  "modal.back-to-free-forge": {
+    "src": "5120333e82090b2c",
+    "en": "← Back to Free Forge",
+    "text": "← Zurück zum Freien Schmieden"
+  },
+  "modal.bits-restored": {
+    "src": "65dff251303905bd",
+    "en": "Bits Restored",
+    "text": "Wiederhergestellte Bits"
+  },
+  "modal.blueprint-sealed": {
+    "src": "ac325cfe3a164edb",
+    "en": "🔒 Blueprint Sealed:",
+    "text": "🔒 Bauplan versiegelt:"
+  },
+  "modal.bram-cheers": {
+    "src": "5d5f463268356b90",
+    "en": "⚒ Bram cheers!",
+    "text": "⚒ Bram jubelt!"
+  },
+  "modal.bram-s-tinkerer-workshop": {
+    "src": "4cd85e8a811bc90e",
+    "en": "⚒ Bram's Tinkerer Workshop",
+    "text": "⚒ Brams Tüftler-Werkstatt"
+  },
+  "modal.bram-says": {
+    "src": "f8de9a4cc0010113",
+    "en": "⚒ Bram says:",
+    "text": "⚒ Bram sagt:"
+  },
+  "modal.cancel": {
+    "src": "2ceb11be2290bb1b",
+    "en": "Cancel",
+    "text": "Abbrechen"
+  },
+  "modal.cancel-2": {
+    "src": "2ceb11be2290bb1b",
+    "en": "Cancel",
+    "text": "Abbrechen"
+  },
+  "modal.cancel-3": {
+    "src": "2ceb11be2290bb1b",
+    "en": "Cancel",
+    "text": "Abbrechen"
+  },
+  "modal.cast-spell-run-code": {
+    "src": "dcfa88d863fbcd66",
+    "en": "⚡ Cast Spell / Run Code",
+    "text": "⚡ Zauber wirken / Code ausführen"
+  },
+  "modal.cast-spell-run-code-2": {
+    "src": "dcfa88d863fbcd66",
+    "en": "⚡ Cast Spell / Run Code",
+    "text": "⚡ Zauber wirken / Code ausführen"
+  },
+  "modal.challenge": {
+    "src": "7993aa2490416ffe",
+    "en": "Challenge",
+    "text": "Herausforderung"
+  },
+  "modal.challenge-cleared": {
+    "src": "4bb63b794bed7ce1",
+    "en": "🎯 Challenge Cleared!",
+    "text": "🎯 Herausforderung geschafft!"
+  },
+  "modal.challenge-goal": {
+    "src": "9b1bf54300a2d10f",
+    "en": "🏆 Challenge Goal:",
+    "text": "🏆 Ziel der Herausforderung:"
+  },
+  "modal.challenge-mode-active": {
+    "src": "73cdcc442915ff3d",
+    "en": "Challenge Mode Active",
+    "text": "Herausforderungsmodus aktiv"
+  },
+  "modal.challenges": {
+    "src": "68b8bdf74bb0438f",
+    "en": "🎯 Challenges",
+    "text": "🎯 Herausforderungen"
+  },
+  "modal.clear": {
+    "src": "b4f1dffbb6be6302",
+    "en": "Clear",
+    "text": "Leeren"
+  },
+  "modal.click-items-on-the": {
+    "src": "fc3ed0db522565f1",
+    "en": "Click items on the left or write Python below",
+    "text": "Klick links auf Gegenstände oder schreib unten Python"
+  },
+  "modal.click-or-tap-inside": {
+    "src": "811ff2a87deaa94a",
+    "en": "Click or tap inside the box to type",
+    "text": "Klick oder tipp ins Feld zum Schreiben"
+  },
+  "modal.close": {
+    "src": "5e8250fb85d64c23",
+    "en": "Close",
+    "text": "Schließen"
+  },
+  "modal.close-2": {
+    "src": "5e8250fb85d64c23",
+    "en": "Close",
+    "text": "Schließen"
+  },
+  "modal.cloud-save-active": {
+    "src": "5c90e4a1054824d2",
+    "en": "☁️ Cloud Save Active",
+    "text": "☁️ Cloud-Speicher aktiv"
+  },
+  "modal.concept-recipe": {
+    "src": "b2086a648fbe198b",
+    "en": "📜 Concept Recipe",
+    "text": "📜 Konzept-Rezept"
+  },
+  "modal.continue-exploring": {
+    "src": "0477746475943f04",
+    "en": "✦ Continue Exploring",
+    "text": "✦ Weiter erkunden"
+  },
+  "modal.copy-hero-code": {
+    "src": "242a13a5ca73d35a",
+    "en": "📋 Copy Hero Code",
+    "text": "📋 Helden-Code kopieren"
+  },
+  "modal.copy-link": {
+    "src": "c986dcff02eac266",
+    "en": "🔗 Copy Link",
+    "text": "🔗 Link kopieren"
+  },
+  "modal.core-trials-solved": {
+    "src": "87f25fbba8b354bc",
+    "en": "Core Trials Solved",
+    "text": "Hauptprüfungen gelöst"
+  },
+  "modal.dashes-optional-spaces-or": {
+    "src": "2572d7f2110ab79c",
+    "en": "Dashes optional. Spaces or no dashes work too!",
+    "text": "Bindestriche sind freiwillig. Leerzeichen oder gar keine Striche klappen auch!"
+  },
+  "modal.don-t-worry-pip": {
+    "src": "600aa2e36fc0fc97",
+    "en": "Don't worry, Pip saved a safe backup of your progress right on this device! Get a fresh Hero Code from the Console, or keep playing locally.",
+    "text": "Keine Sorge, Pip hat deinen Fortschritt sicher auf diesem Gerät gespeichert! Hol dir einen neuen Helden-Code aus der Konsole oder spiel lokal weiter."
+  },
+  "modal.done": {
+    "src": "0379fc73608ab971",
+    "en": "Done",
+    "text": "Fertig"
+  },
+  "modal.dragons-rescued": {
+    "src": "ccb181cf1bc96728",
+    "en": "Dragons Rescued",
+    "text": "Gerettete Drachen"
+  },
+  "modal.enter-hero-code": {
+    "src": "1e3322ef9de33cb0",
+    "en": "🔑 Enter Hero Code",
+    "text": "🔑 Helden-Code eingeben"
+  },
+  "modal.enter-hero-code-2": {
+    "src": "1e3322ef9de33cb0",
+    "en": "🔑 Enter Hero Code",
+    "text": "🔑 Helden-Code eingeben"
+  },
+  "modal.enter-hero-code-instead": {
+    "src": "ab358686c3ff579a",
+    "en": "🔑 Enter Hero Code Instead",
+    "text": "🔑 Stattdessen Helden-Code eingeben"
+  },
+  "modal.equip-now": {
+    "src": "fcfd0fbd8727a790",
+    "en": "✨ Equip Now!",
+    "text": "✨ Jetzt ausrüsten!"
+  },
+  "modal.explore-any-realm": {
+    "src": "e61cbda52f9bf12a",
+    "en": "🧭 Explore Any Realm",
+    "text": "🧭 Beliebiges Reich erkunden"
+  },
+  "modal.explorer": {
+    "src": "2c9893e0d072260a",
+    "en": "Explorer",
+    "text": "Entdecker"
+  },
+  "modal.for-you-secret-hero": {
+    "src": "5667e9d9bc53b150",
+    "en": "🔑 For You: Secret Hero Code",
+    "text": "🔑 Für dich: Geheimer Helden-Code"
+  },
+  "modal.forge-code-box": {
+    "src": "d95224f74b3322f2",
+    "en": "⚒ FORGE CODE BOX",
+    "text": "⚒ SCHMIEDE-CODEFELD"
+  },
+  "modal.game-menu": {
+    "src": "28b3f19197c1c5f0",
+    "en": "☰ Game Menu",
+    "text": "☰ Spielmenü"
+  },
+  "modal.gear-items": {
+    "src": "c4e9ccf65fa63111",
+    "en": "⚒ Gear &amp; Items",
+    "text": "⚒ Ausrüstung &amp; Items"
+  },
+  "modal.generate-a-fresh-qr": {
+    "src": "0e5172c09004f8e3",
+    "en": "Generate a fresh QR code in the Console, or type your Hero Code below!",
+    "text": "Erstelle einen neuen QR-Code in der Konsole oder gib unten deinen Helden-Code ein!"
+  },
+  "modal.goal": {
+    "src": "7eb26b307ac10044",
+    "en": "Goal:",
+    "text": "Ziel:"
+  },
+  "modal.goal-2": {
+    "src": "c7987810e3b43393",
+    "en": "✓ Goal:",
+    "text": "✓ Ziel:"
+  },
+  "modal.got-it": {
+    "src": "84682e163a7ef4f1",
+    "en": "Got it!",
+    "text": "Verstanden!"
+  },
+  "modal.grand-code-tamer-hall": {
+    "src": "fca89f29a1c2015b",
+    "en": "🏆 Grand Code-Tamer Hall of Fame",
+    "text": "🏆 Ruhmeshalle der Groß-Code-Zähmer"
+  },
+  "modal.here-is-a-working": {
+    "src": "d6e3ff0160cce110",
+    "en": "Here is a working example. Read each line and try typing it into your spellbook:",
+    "text": "Hier ist ein funktionierendes Beispiel. Lies jede Zeile und tipp sie in dein Zauberbuch ein:"
+  },
+  "modal.hero-code-changed": {
+    "src": "3b745f403b7f27c2",
+    "en": "🔑 Hero Code Changed",
+    "text": "🔑 Helden-Code geändert"
+  },
+  "modal.hidden-secret": {
+    "src": "95ef73cc2836319b",
+    "en": "✦ Hidden Secret",
+    "text": "✦ Verstecktes Geheimnis"
+  },
+  "modal.i-saved-my-code": {
+    "src": "c03823ae656e3a28",
+    "en": "I Saved My Code. Keep Playing!",
+    "text": "Code gespeichert. Weiter spielen!"
+  },
+  "modal.keep-exploring": {
+    "src": "61bd63355e899c70",
+    "en": "✦ Keep Exploring",
+    "text": "✦ Weiter erkunden"
+  },
+  "modal.keep-exploring-any-realm": {
+    "src": "b6e728686723ae08",
+    "en": "Keep exploring any Realm to find every hidden secret, forge legendary gear at Bram's Workshop, or replay your favorite story scenes below!",
+    "text": "Erkunde beliebige Reiche weiter, finde jedes versteckte Geheimnis, schmiede legendäre Ausrüstung in Brams Werkstatt oder sieh dir unten deine Lieblingsszenen nochmal an!"
+  },
+  "modal.keep-playing-locally": {
+    "src": "38ca6e3d5335da12",
+    "en": "Keep Playing Locally",
+    "text": "Lokal weiterspielen"
+  },
+  "modal.link-account": {
+    "src": "48c9d6a1ef894d0c",
+    "en": "🔗 Link Account",
+    "text": "🔗 Konto verknüpfen"
+  },
+  "modal.link-unavailable": {
+    "src": "2031d751c482511f",
+    "en": "Link Unavailable",
+    "text": "Link nicht verfügbar"
+  },
+  "modal.linked-to-account": {
+    "src": "938a420ab1e39764",
+    "en": "✓ Linked to Account!",
+    "text": "✓ Mit Konto verknüpft!"
+  },
+  "modal.linked-to-account-2": {
+    "src": "938a420ab1e39764",
+    "en": "✓ Linked to Account!",
+    "text": "✓ Mit Konto verknüpft!"
+  },
+  "modal.load-hero": {
+    "src": "3382b9d5ab56c6a7",
+    "en": "✦ Load Hero",
+    "text": "✦ Held laden"
+  },
+  "modal.load-your-hero": {
+    "src": "19e950d7123826b8",
+    "en": "Load Your Hero",
+    "text": "Lade deinen Helden"
+  },
+  "modal.local-backup-saved": {
+    "src": "a8989ac1e83895d0",
+    "en": "💾 Local Backup Saved",
+    "text": "💾 Lokale Sicherung gespeichert"
+  },
+  "modal.not-quite-try-another": {
+    "src": "2bd7d8972f0ed006",
+    "en": "🐉 Not quite! Try another choice.",
+    "text": "🐉 Nicht ganz! Probier eine andere Antwort."
+  },
+  "modal.not-quite-try-another-2": {
+    "src": "2bd7d8972f0ed006",
+    "en": "🐉 Not quite! Try another choice.",
+    "text": "🐉 Nicht ganz! Probier eine andere Antwort."
+  },
+  "modal.not-yet": {
+    "src": "ed740ec571e09efc",
+    "en": "Not Yet",
+    "text": "Noch nicht"
+  },
+  "modal.now-try-it-yourself": {
+    "src": "c5e46b8d922f91af",
+    "en": "⌨️ Now Try It Yourself! (Step 2 of 2) →",
+    "text": "⌨️ Jetzt bist du dran! (Schritt 2 von 2) →"
+  },
+  "modal.open-bram-s-workshop": {
+    "src": "1320d32c125c0d8a",
+    "en": "⚒ Open Bram's Workshop",
+    "text": "⚒ Brams Werkstatt öffnen"
+  },
+  "modal.open-on-this-device": {
+    "src": "0a1dcf266414c88e",
+    "en": "Open on This Device →",
+    "text": "Auf diesem Gerät öffnen →"
+  },
+  "modal.pack": {
+    "src": "49b9dd0dca1d12ae",
+    "en": "Pack:",
+    "text": "Rucksack:"
+  },
+  "modal.pick-the-right-answer": {
+    "src": "0b1e2e45418a961e",
+    "en": "Pick the right answer first to unlock Step 2 and write your own Python spell!",
+    "text": "Wähle zuerst die richtige Antwort, um Schritt 2 freizuschalten und deinen eigenen Python-Zauber zu schreiben!"
+  },
+  "modal.pip-encourages-you": {
+    "src": "1b448291f4629ab7",
+    "en": "🐉 Pip encourages you:",
+    "text": "🐉 Pip feuert dich an:"
+  },
+  "modal.pip-encourages-you-2": {
+    "src": "1b448291f4629ab7",
+    "en": "🐉 Pip encourages you:",
+    "text": "🐉 Pip feuert dich an:"
+  },
+  "modal.pip-is-watching-your": {
+    "src": "367c9c72b85b9041",
+    "en": "🐉 Pip is watching your spellbook:",
+    "text": "🐉 Pip schaut in dein Zauberbuch:"
+  },
+  "modal.pip-points-at-the": {
+    "src": "bbf5e7be6fad404e",
+    "en": "🐉 Pip points at the coding box:",
+    "text": "🐉 Pip zeigt auf das Codefeld:"
+  },
+  "modal.pip-s-challenge-clue": {
+    "src": "6c71fdd9deb5ff34",
+    "en": "🐉 Pip's Challenge Clue:",
+    "text": "🐉 Pips Tipp zur Aufgabe:"
+  },
+  "modal.pip-s-clue": {
+    "src": "6fd93a81050061c5",
+    "en": "🐉 Pip's Clue:",
+    "text": "🐉 Pips Tipp:"
+  },
+  "modal.pip-s-forge-clue": {
+    "src": "c7bd416e03467dca",
+    "en": "🐉 Pip's Forge Clue:",
+    "text": "🐉 Pips Schmiede-Tipp:"
+  },
+  "modal.pip-s-worked-example": {
+    "src": "b3c2c1ebbe105886",
+    "en": "🐉 Pip's Worked Example",
+    "text": "🐉 Pips Beispiel-Lösung"
+  },
+  "modal.pip-s-worked-example-2": {
+    "src": "b3c2c1ebbe105886",
+    "en": "🐉 Pip's Worked Example",
+    "text": "🐉 Pips Beispiel-Lösung"
+  },
+  "modal.pip-s-worked-example-3": {
+    "src": "66665df60a1eb9f8",
+    "en": "✨ Pip's Worked Example",
+    "text": "✨ Pips Beispiel-Lösung"
+  },
+  "modal.pip-says": {
+    "src": "4571e14cd72dbb74",
+    "en": "🐉 Pip says:",
+    "text": "🐉 Pip sagt:"
+  },
+  "modal.pip-says-2": {
+    "src": "4571e14cd72dbb74",
+    "en": "🐉 Pip says:",
+    "text": "🐉 Pip sagt:"
+  },
+  "modal.pip-spots-a-comment": {
+    "src": "089efc59ce9cd7af",
+    "en": "🐉 Pip spots a comment-only spell!",
+    "text": "🐉 Pip entdeckt einen Zauber, der nur aus Kommentaren besteht!"
+  },
+  "modal.play-link-expired": {
+    "src": "edc1aa947dce6b80",
+    "en": "🐉 Play Link Expired",
+    "text": "🐉 Spiel-Link abgelaufen"
+  },
+  "modal.practice-again-no-extra": {
+    "src": "85c10db537fb51d5",
+    "en": "Practice Again (No Extra Shards)",
+    "text": "Nochmal üben (keine Extra-Splitter)"
+  },
+  "modal.predict-choose": {
+    "src": "5f8c9540c8c47ed8",
+    "en": "🧠 Predict &amp; Choose",
+    "text": "🧠 Schätzen &amp; Wählen"
+  },
+  "modal.quick-check-step-1": {
+    "src": "0804242ab2eacb8b",
+    "en": "Quick Check (Step 1 of 2):",
+    "text": "Kurzer Check (Schritt 1 von 2):"
+  },
+  "modal.quick-symbol-buttons-tap": {
+    "src": "01307a690d7b89af",
+    "en": "Quick symbol buttons (tap to insert):",
+    "text": "Schnell-Tasten für Zeichen (tippen zum Einfügen):"
+  },
+  "modal.read-the-python-spell": {
+    "src": "69d350a8147b74c9",
+    "en": "Read the Python spell carefully and tap the answer you predict!",
+    "text": "Lies den Python-Zauber genau durch und tipp auf das Ergebnis, das du erwartest!"
+  },
+  "modal.ready-to-run-your": {
+    "src": "fd2808b3ad526564",
+    "en": "Ready to run your Python spell!",
+    "text": "Bereit, deinen Python-Zauber auszuführen!"
+  },
+  "modal.rename-hero": {
+    "src": "0b4571f0c9b7101a",
+    "en": "✏️ Rename Hero",
+    "text": "✏️ Held umbenennen"
+  },
+  "modal.replay": {
+    "src": "fc4127d393c88b20",
+    "en": "▶ Replay",
+    "text": "▶ Nochmal"
+  },
+  "modal.replay-any-story-scene": {
+    "src": "a9e29893f616dbaa",
+    "en": "🎬 Replay Any Story Scene",
+    "text": "🎬 Story-Szene nochmal ansehen"
+  },
+  "modal.reset": {
+    "src": "1f6623c76e9f75ca",
+    "en": "↺ Reset",
+    "text": "↺ Zurücksetzen"
+  },
+  "modal.reset-code": {
+    "src": "2b056629873c1a43",
+    "en": "↺ Reset Code",
+    "text": "↺ Code zurücksetzen"
+  },
+  "modal.restored-your-saved-draft": {
+    "src": "2bd8c8e9f1fae611",
+    "en": "💾 Restored your saved draft",
+    "text": "💾 Gespeicherten Entwurf wiederhergestellt"
+  },
+  "modal.resume-adventure": {
+    "src": "a1fd6daa71920098",
+    "en": "▶ Resume Adventure",
+    "text": "▶ Abenteuer fortsetzen"
+  },
+  "modal.run-forge-code": {
+    "src": "fbc950573d469be4",
+    "en": "⚒ Run Forge Code",
+    "text": "⚒ Schmiede-Code ausführen"
+  },
+  "modal.run-python-spell": {
+    "src": "79a33f18fad5ecb8",
+    "en": "▶ Run Python Spell",
+    "text": "▶ Python-Zauber ausführen"
+  },
+  "modal.run-python-spell-2": {
+    "src": "e56a1d710787a592",
+    "en": "Run Python Spell",
+    "text": "Python-Zauber ausführen"
+  },
+  "modal.run-python-spell-3": {
+    "src": "79a33f18fad5ecb8",
+    "en": "▶ Run Python Spell",
+    "text": "▶ Python-Zauber ausführen"
+  },
+  "modal.run-python-spell-4": {
+    "src": "79a33f18fad5ecb8",
+    "en": "▶ Run Python Spell",
+    "text": "▶ Python-Zauber ausführen"
+  },
+  "modal.save-name": {
+    "src": "030171c0f1545efb",
+    "en": "✦ Save Name",
+    "text": "✦ Name speichern"
+  },
+  "modal.save-progress-now": {
+    "src": "d6dedeaace339048",
+    "en": "💾 Save Progress Now",
+    "text": "💾 Jetzt speichern"
+  },
+  "modal.save-return-to-main": {
+    "src": "0d8b4657dfc356a5",
+    "en": "← Save &amp; Return to Main Title",
+    "text": "← Speichern &amp; zum Titelbildschirm"
+  },
+  "modal.scan-this-qr-code": {
+    "src": "eba41a2c41b6292c",
+    "en": "Scan this QR code on your phone (or a parent's phone) to view live progress, tune settings, and back up your hero. You can create a fresh link anytime.",
+    "text": "Scanne diesen QR-Code mit dem Handy (oder dem Handy deiner Eltern), um den Fortschritt zu sehen, Einstellungen anzupassen und deinen Helden zu sichern. Du kannst jederzeit einen neuen Link erstellen."
+  },
+  "modal.scan-with-a-phone": {
+    "src": "4f912cc316e09de1",
+    "en": "Scan with a Phone or Open Console",
+    "text": "Mit Handy scannen oder Konsole öffnen"
+  },
+  "modal.secret-dragon-spells": {
+    "src": "ab53b4fd72d2d937",
+    "en": "Secret Dragon Spells:",
+    "text": "Geheime Drachenzauber:"
+  },
+  "modal.secret-easter-egg-found": {
+    "src": "bdf2f6b89ec7fb45",
+    "en": "✨ Secret Easter Egg Found!",
+    "text": "✨ Verstecktes Easter Egg gefunden!"
+  },
+  "modal.skill-recap": {
+    "src": "666c18e89f713ebb",
+    "en": "📖 Skill Recap",
+    "text": "📖 Gelerntes im Überblick"
+  },
+  "modal.spot-on-you-unlocked": {
+    "src": "489b8bd9aae3078c",
+    "en": "🐉 Spot on! You unlocked Step 2!",
+    "text": "🐉 Volltreffer! Du hast Schritt 2 freigeschaltet!"
+  },
+  "modal.standard": {
+    "src": "53a526d5c80c3e28",
+    "en": "Standard",
+    "text": "Standard"
+  },
+  "modal.starter": {
+    "src": "70c7307e5c4fc6ea",
+    "en": "Starter:",
+    "text": "Start:"
+  },
+  "modal.starter-mode": {
+    "src": "2bc04a8d3c359f1f",
+    "en": "Starter Mode:",
+    "text": "Startmodus:"
+  },
+  "modal.step-1-of-2": {
+    "src": "cf1fc10ee3db44ff",
+    "en": "🧠 Step 1 of 2: Learn It First!",
+    "text": "🧠 Schritt 1 von 2: Erst verstehen!"
+  },
+  "modal.travel-to-selected-realm": {
+    "src": "5c0bc25e5c5ee6fc",
+    "en": "✦ Travel to Selected Realm",
+    "text": "✦ Ins gewählte Reich reisen"
+  },
+  "modal.treasure-chest-opened": {
+    "src": "ebbf6b4d11d21985",
+    "en": "✦ Treasure Chest Opened!",
+    "text": "✦ Schatztruhe geöffnet!"
+  },
+  "modal.trial-already-mastered": {
+    "src": "7f5bf6970c5220d5",
+    "en": "Trial Already Mastered!",
+    "text": "Prüfung schon gemeistert!"
+  },
+  "modal.turn-hero": {
+    "src": "383ff70275b86b6f",
+    "en": "↻ Turn Hero",
+    "text": "↻ Held drehen"
+  },
+  "modal.turn-hero-2": {
+    "src": "383ff70275b86b6f",
+    "en": "↻ Turn Hero",
+    "text": "↻ Held drehen"
+  },
+  "modal.type-your-python-code": {
+    "src": "7c8787eabe4fab22",
+    "en": "TYPE YOUR PYTHON CODE BELOW",
+    "text": "GIB DEINEN PYTHON-CODE UNTEN EIN"
+  },
+  "modal.type-your-secret-hero": {
+    "src": "452ca8a877cd190f",
+    "en": "Type your secret Hero Code below to continue your adventure on this device!",
+    "text": "Gib unten deinen geheimen Helden-Code ein, um dein Abenteuer auf diesem Gerät fortzusetzen!"
+  },
+  "modal.visit-bram-s-workshop": {
+    "src": "62aa4c646ae75f7b",
+    "en": "⚒ Visit Bram's Workshop",
+    "text": "⚒ Brams Werkstatt besuchen"
+  },
+  "modal.want-to-link-later": {
+    "src": "3855f86248b374db",
+    "en": "Want to link later?",
+    "text": "Später verknüpfen?"
+  },
+  "modal.watch-story-scene": {
+    "src": "ff7c87d5fb0aba0b",
+    "en": "▶ Watch Story Scene",
+    "text": "▶ Story-Szene ansehen"
+  },
+  "modal.you-can-now-track": {
+    "src": "12f6311758069b40",
+    "en": "You can now track progress and generate a fresh Hero Code anytime in the Console.",
+    "text": "Du kannst jetzt in der Konsole deinen Fortschritt sehen und jederzeit einen neuen Helden-Code erstellen."
+  },
+  "modal.you-can-now-track-2": {
+    "src": "5e04916577f217ce",
+    "en": "You can now track progress and recover your hero anytime in the Console.",
+    "text": "Du kannst jetzt in der Konsole deinen Fortschritt sehen und deinen Helden jederzeit wiederherstellen."
+  },
+  "modal.you-journeyed-from-flat": {
+    "src": "3677d81867b0475e",
+    "en": "You journeyed from flat 8-Bit pixels through 16-Bit islands and 32-Bit cliffs all the way to full 64-Bit 3D! Lord Null's Glitch Storm is gone, and Pyria shines brighter than ever.",
+    "text": "Du bist von flachen 8-Bit-Pixeln über 16-Bit-Inseln und 32-Bit-Klippen bis ins volle 64-Bit-3D gereist! Lord Nulls Glitch-Sturm ist vorbei, und Pyria strahlt heller als je zuvor."
+  },
+  "ui.account-signout.sign-out": {
+    "src": "8fa032cdafb3c9b0",
+    "en": "Sign Out",
+    "text": "Abmelden"
+  },
+  "ui.admin-account-bar.account": {
+    "src": "e48b90e6c2a29492",
+    "en": "Account:",
+    "text": "Konto:"
+  },
+  "ui.cc-familiarity-options.arialabel.python-experience-level": {
+    "src": "aeed658cc22aa6fb",
+    "en": "Python experience level",
+    "text": "Python-Erfahrungsstufe"
+  },
+  "ui.cc-live-python-box.generated-from-your-picks": {
+    "src": "80c4acac7fa06aaf",
+    "en": "Generated from your picks",
+    "text": "Aus deiner Auswahl erstellt"
+  },
+  "ui.cc-live-python-box.live-python-preview": {
+    "src": "44b117a3d0eea6bf",
+    "en": "🐍 Live Python Preview",
+    "text": "🐍 Live-Python-Vorschau"
+  },
+  "ui.charcreate-advanced-panel.click-or-tap-inside": {
+    "src": "811ff2a87deaa94a",
+    "en": "Click or tap inside the box to type",
+    "text": "Zum Tippen ins Feld klicken oder tippen"
+  },
+  "ui.charcreate-advanced-panel.hero-forge-python-code": {
+    "src": "526dfe2df2c92a91",
+    "en": "⌨️ HERO FORGE PYTHON CODE",
+    "text": "⌨️ HELDEN-SCHMIEDE PYTHON-CODE"
+  },
+  "ui.charcreate-advanced.advanced-mode-write-python": {
+    "src": "49f91711cf8f278c",
+    "en": "⚡ Advanced Mode: Write Python",
+    "text": "⚡ Profi-Modus: Python schreiben"
+  },
+  "ui.charcreate-back.back-to-title": {
+    "src": "f9906968c0329461",
+    "en": "← Back to Title",
+    "text": "← Zum Titel"
+  },
+  "ui.charcreate-music.music-on": {
+    "src": "0bd826f6b037ffe9",
+    "en": "🎵 Music: On",
+    "text": "🎵 Musik: An"
+  },
+  "ui.charcreate-music.title.toggle-background-music": {
+    "src": "c089058b23cb2e80",
+    "en": "Toggle Background Music",
+    "text": "Hintergrundmusik umschalten"
+  },
+  "ui.charcreate-output.pip-says": {
+    "src": "4571e14cd72dbb74",
+    "en": "🐉 Pip says:",
+    "text": "🐉 Pip sagt:"
+  },
+  "ui.charcreate-output.run-python": {
+    "src": "674353ada98c9f68",
+    "en": "Run Python",
+    "text": "Python ausführen"
+  },
+  "ui.charcreate-py-status.loading-python": {
+    "src": "ceabe4771f14a0e3",
+    "en": "Loading Python...",
+    "text": "Python wird geladen..."
+  },
+  "ui.charcreate-quick-keys.arialabel.python-quick-keys": {
+    "src": "b538ea091a505510",
+    "en": "Python Quick Keys",
+    "text": "Python-Schnelltasten"
+  },
+  "ui.charcreate-reset.reset-starter-code": {
+    "src": "062bd312f1557fe2",
+    "en": "↺ Reset Starter Code",
+    "text": "↺ Startcode zurücksetzen"
+  },
+  "ui.charcreate-run.run-python": {
+    "src": "164871de3cf4ddaa",
+    "en": "▶ Run Python",
+    "text": "▶ Python ausführen"
+  },
+  "ui.charcreate-spellbook-box.click-any-pill-to": {
+    "src": "aca287513f6f18eb",
+    "en": "(click any pill to insert)",
+    "text": "(zum Einfügen anklicken)"
+  },
+  "ui.charcreate-start.start-adventure": {
+    "src": "c908e65eb2374273",
+    "en": "✦ Start Adventure",
+    "text": "✦ Abenteuer starten"
+  },
+  "ui.charcreate-visual-panel.2-24-characters": {
+    "src": "f366e27abc873853",
+    "en": "(2–24 characters)",
+    "text": "(2–24 Zeichen)"
+  },
+  "ui.charcreate-visual-panel.calibrates-hints-starter-code": {
+    "src": "a79011809fb80f2e",
+    "en": "(calibrates hints & starter code)",
+    "text": "(passt Tipps & Startcode an)"
+  },
+  "ui.charcreate-visual-panel.hairstyle": {
+    "src": "e949dad5c58552ca",
+    "en": "Hairstyle",
+    "text": "Frisur"
+  },
+  "ui.charcreate-visual-panel.placeholder.enter-hero-name": {
+    "src": "de2c25ff71e60640",
+    "en": "Enter hero name...",
+    "text": "Heldennamen eingeben..."
+  },
+  "ui.charcreate-visual-panel.skin-tone": {
+    "src": "7a0d271754a28b88",
+    "en": "Skin Tone",
+    "text": "Hautfarbe"
+  },
+  "ui.charcreate-visual-panel.tunic-color": {
+    "src": "236cf61bb59447fb",
+    "en": "Tunic Color",
+    "text": "Farbe der Tunika"
+  },
+  "ui.charcreate.forge-your-code-tamer": {
+    "src": "02082e5c382ee7d4",
+    "en": "Forge Your Code-Tamer Hero",
+    "text": "Schmiede deinen Code-Zähmer-Helden"
+  },
+  "ui.enter-hero-code.enter-hero-code": {
+    "src": "1e3322ef9de33cb0",
+    "en": "🔑 Enter Hero Code",
+    "text": "🔑 Helden-Code eingeben"
+  },
+  "ui.forge-panel-title.hero-forge": {
+    "src": "a40e5ccc02d0bfba",
+    "en": "Hero Forge",
+    "text": "Helden-Schmiede"
+  },
+  "ui.game.shards": {
+    "src": "f075c482c215fcc8",
+    "en": "Shards",
+    "text": "Splitter"
+  },
+  "ui.game.title.byte-shards": {
+    "src": "af87b6bc1094e980",
+    "en": "Byte Shards",
+    "text": "Byte-Splitter"
+  },
+  "ui.hero-link-parent.link-account": {
+    "src": "48c9d6a1ef894d0c",
+    "en": "🔗 Link Account",
+    "text": "🔗 Konto verknüpfen"
+  },
+  "ui.hero-signout.switch-hero": {
+    "src": "7c520dcfe7c9f09f",
+    "en": "Switch Hero",
+    "text": "Held wechseln"
+  },
+  "ui.hud-admin-cutscene-preview.arialabel.admin-preview-cutscene": {
+    "src": "73c42fa0c9630430",
+    "en": "Admin Preview Cutscene",
+    "text": "Admin: Szene ansehen"
+  },
+  "ui.hud-admin-cutscene-preview.title.admin-preview-story-era": {
+    "src": "2a52c1051e169600",
+    "en": "Admin: Preview Story & Era-Transition Cutscenes",
+    "text": "Admin: Story- & Ära-Wechsel-Szenen ansehen"
+  },
+  "ui.hud-admin-realm-jump.arialabel.admin-jump-to-era": {
+    "src": "402c969604246023",
+    "en": "Admin Jump to Era or Realm",
+    "text": "Admin: Zu Ära oder Reich springen"
+  },
+  "ui.hud-admin-realm-jump.title.admin-jump-to-any": {
+    "src": "88019b0cd091c965",
+    "en": "Admin: Jump to any Era / Realm",
+    "text": "Admin: Zu beliebiger Ära / Reich springen"
+  },
+  "ui.hud-autopath.title.auto-walk-to-your": {
+    "src": "32e1d8dd15daa7a5",
+    "en": "Auto-walk to your next Trial or objective (or click any minimap marker to travel)",
+    "text": "Automatisch zur nächsten Prüfung oder Aufgabe laufen (oder auf ein Minimap-Symbol klicken)"
+  },
+  "ui.hud-autopath.walk-to-next": {
+    "src": "5b17e9e552e8a67f",
+    "en": "🧭 Walk to Next",
+    "text": "🧭 Zum Ziel"
+  },
+  "ui.hud-dragons.title.rescued-dragons": {
+    "src": "4af27d351c98f000",
+    "en": "Rescued Dragons",
+    "text": "Gerettete Drachen"
+  },
+  "ui.hud-era-badge.8-bit-era": {
+    "src": "f01aead0072c67ab",
+    "en": "8-Bit Era",
+    "text": "8-Bit-Ära"
+  },
+  "ui.hud-hero-code.save-to-cloud": {
+    "src": "adedc88830ce233d",
+    "en": "☁️ Save to Cloud",
+    "text": "☁️ In Cloud sichern"
+  },
+  "ui.hud-hero-code.title.save-your-hero-to": {
+    "src": "39b63d3edeed9192",
+    "en": "Save your hero to the cloud with a Hero Code",
+    "text": "Speichere deinen Helden mit einem Helden-Code in der Cloud"
+  },
+  "ui.hud-hero-name.code-tamer": {
+    "src": "8bc260b044465058",
+    "en": "Code-Tamer",
+    "text": "Code-Zähmer"
+  },
+  "ui.hud-menu.menu": {
+    "src": "5dcab54d2799d200",
+    "en": "☰ Menu",
+    "text": "☰ Menü"
+  },
+  "ui.hud-menu.title.game-menu-esc": {
+    "src": "888718136690789e",
+    "en": "Game Menu (Esc)",
+    "text": "Spielmenü (Esc)"
+  },
+  "ui.hud-music.music-on": {
+    "src": "0bd826f6b037ffe9",
+    "en": "🎵 Music: On",
+    "text": "🎵 Musik: An"
+  },
+  "ui.hud-music.title.toggle-background-music": {
+    "src": "c089058b23cb2e80",
+    "en": "Toggle Background Music",
+    "text": "Hintergrundmusik umschalten"
+  },
+  "ui.hud-mute.title.toggle-sound-effects": {
+    "src": "d00e8dce93c63be4",
+    "en": "Toggle Sound Effects",
+    "text": "Soundeffekte umschalten"
+  },
+  "ui.hud-objective.walk-with-wasd-or": {
+    "src": "e63e1b190ecd77f6",
+    "en": "Walk with WASD or Arrow keys. Press E or click nearby to talk to Elder Ada!",
+    "text": "Laufe mit WASD oder den Pfeiltasten. Drücke E oder klicke in der Nähe, um mit Älteste Ada zu sprechen!"
+  },
+  "ui.hud-py-status.python-loading": {
+    "src": "82177503df51dac3",
+    "en": "Python: Loading...",
+    "text": "Python: Lädt..."
+  },
+  "ui.hud-realm-name.whispering-meadow": {
+    "src": "e959e63ab465e94c",
+    "en": "Whispering Meadow",
+    "text": "Flüsterwiese"
+  },
+  "ui.hud-rename.arialabel.rename-hero": {
+    "src": "0f11bd1a678396ad",
+    "en": "Rename Hero",
+    "text": "Held umbenennen"
+  },
+  "ui.hud-rename.title.rename-hero": {
+    "src": "0f11bd1a678396ad",
+    "en": "Rename Hero",
+    "text": "Held umbenennen"
+  },
+  "ui.hud-secrets.secrets-0": {
+    "src": "15b77c291985bf04",
+    "en": "✦ Secrets: 0",
+    "text": "✦ Geheimnisse: 0"
+  },
+  "ui.hud-secrets.title.secrets-found-bonus-trials": {
+    "src": "65d079b861177db7",
+    "en": "Secrets Found (Bonus Trials & Easter Eggs)",
+    "text": "Gefundene Geheimnisse (Bonus-Prüfungen & Easter Eggs)"
+  },
+  "ui.hud-title.title": {
+    "src": "1243e4c68dbec2bd",
+    "en": "← Title",
+    "text": "← Titel"
+  },
+  "ui.hud-title.title.save-return-to-main": {
+    "src": "7b7917d911dceec4",
+    "en": "Save & Return to Main Title Screen",
+    "text": "Speichern & zum Titelbildschirm zurückkehren"
+  },
+  "ui.hud-trials-progress.title.realm-trials-completed": {
+    "src": "5efc04d3dc016120",
+    "en": "Realm Trials Completed",
+    "text": "Abgeschlossene Prüfungen im Reich"
+  },
+  "ui.hud-trials-progress.trials-0-0": {
+    "src": "cecf100477c2e478",
+    "en": "★ Trials: 0/0",
+    "text": "★ Prüfungen: 0/0"
+  },
+  "ui.hud-workshop.title.open-bram-s-workshop": {
+    "src": "cbda55194bddea60",
+    "en": "Open Bram's Workshop",
+    "text": "Brams Werkstatt öffnen"
+  },
+  "ui.hud-workshop.workshop": {
+    "src": "b055e977d1cf679e",
+    "en": "⚒ Workshop",
+    "text": "⚒ Werkstatt"
+  },
+  "ui.interact-prompt-label.talk-to-elder-ada": {
+    "src": "0676235fbf529f44",
+    "en": "Talk to Elder Ada",
+    "text": "Mit Älteste Ada sprechen"
+  },
+  "ui.new-adventure.start-new-adventure": {
+    "src": "ed21524034f6d591",
+    "en": "✦ Start New Adventure",
+    "text": "✦ Neues Abenteuer starten"
+  },
+  "ui.parent-console.open-console": {
+    "src": "336641b2ef5f28e6",
+    "en": "Open Console →",
+    "text": "Konsole öffnen →"
+  },
+  "ui.preview-turn.title.turn-hero": {
+    "src": "dce7a8f0bb57b53e",
+    "en": "Turn hero",
+    "text": "Held drehen"
+  },
+  "ui.preview-turn.turn": {
+    "src": "26f80ef847d06ce1",
+    "en": "↻ Turn",
+    "text": "↻ Drehen"
+  },
+  "ui.region-banner.elder-ada-s-clearing": {
+    "src": "92f372ad575025c8",
+    "en": "Elder Ada's Clearing",
+    "text": "Lichtung der Ältesten Ada"
+  },
+  "ui.saves-count.loading": {
+    "src": "49730f3d5751a433",
+    "en": "Loading...",
+    "text": "Lädt..."
+  },
+  "ui.saves-list.checking-elder-ada-s": {
+    "src": "c3f8365ad067e38d",
+    "en": "Checking Elder Ada's Great Compiler for saved heroes...",
+    "text": "Suche im Großen Compiler der Ältesten Ada nach gespeicherten Helden..."
+  },
+  "ui.title-builder.builder": {
+    "src": "661eed5f56ab41f2",
+    "en": "🛠️ Builder",
+    "text": "🛠️ Builder"
+  },
+  "ui.title-music.music-on": {
+    "src": "0bd826f6b037ffe9",
+    "en": "🎵 Music: On",
+    "text": "🎵 Musik: An"
+  },
+  "ui.title-music.title.toggle-background-music": {
+    "src": "c089058b23cb2e80",
+    "en": "Toggle Background Music",
+    "text": "Hintergrundmusik umschalten"
+  },
+  "ui.title-parents.sign-in": {
+    "src": "6b7681792b7a9121",
+    "en": "👤 Sign In",
+    "text": "👤 Anmelden"
+  },
+  "ui.title-user-pill.signed-in": {
+    "src": "70819501b0aee822",
+    "en": "👤 Signed In",
+    "text": "👤 Angemeldet"
+  },
+  "ui.title.account-parent-console": {
+    "src": "72127a5d71477d51",
+    "en": "👤 Account & Parent Console",
+    "text": "👤 Konto & Eltern-Konsole"
+  },
+  "ui.title.python-adventure-rpg": {
+    "src": "5252da2fd316b2d4",
+    "en": "PYTHON ADVENTURE RPG",
+    "text": "PYTHON-ABENTEUER-RPG"
+  },
+  "ui.title.return-of-the-bits": {
+    "src": "1222961da543c6cd",
+    "en": "Return of the Bits",
+    "text": "Rückkehr der Bits"
+  },
+  "ui.title.saved-heroes": {
+    "src": "9b0a94b8a62a55f8",
+    "en": "Saved Heroes",
+    "text": "Gespeicherte Helden"
+  },
+  "ui.title.sign-in-to-sync": {
+    "src": "7564812a4006291f",
+    "en": "Sign in to sync heroes across devices, track Python progress, tune difficulty & Pip hints, or manage family heroes.",
+    "text": "Melde dich an, um Helden geräteübergreifend zu synchronisieren, Python-Fortschritte zu verfolgen, Schwierigkeit & Pips Tipps anzupassen oder Familien-Helden zu verwalten."
+  },
+  "ui.touch-interact-label.act": {
+    "src": "f9c5d519a01990cb",
+    "en": "Act",
+    "text": "Aktion"
+  },
+  "ui.touch-interact.arialabel.interact": {
+    "src": "ee1a91137da362cf",
+    "en": "Interact",
+    "text": "Interagieren"
+  },
+  "ui.touch-joystick.arialabel.virtual-thumbstick": {
+    "src": "55801857afd5df34",
+    "en": "Virtual Thumbstick",
+    "text": "Virtueller Stick"
+  }
+}

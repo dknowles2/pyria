@@ -1,0 +1,65 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "81c6fd560d977973",
+      "en": "Windcrest Archipelago",
+      "text": "Windkamm-Archipel"
+    },
+    "regions/reg-128-01-harbor/name": {
+      "src": "b3382c91311879f9",
+      "en": "Windcrest Landing",
+      "text": "Windkamm-Anleger"
+    },
+    "regions/reg-128-01-bridges/name": {
+      "src": "6a3acbe9eb856c3b",
+      "en": "Breeze-Arch Crossing",
+      "text": "Brisenbogen-Übergang"
+    },
+    "regions/reg-128-01-monument/name": {
+      "src": "ec87a628f37fad99",
+      "en": "Dragon Cliff Overlook",
+      "text": "Drachenklippen-Ausblick"
+    },
+    "regions/reg-128-01-shrine/name": {
+      "src": "1859990f38fcdd8d",
+      "en": "Zephyr's Sea Shrine",
+      "text": "Zephyrs Meeresschrein"
+    },
+    "entities/npc-ada-128-01/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram-128-01/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/vault-zephyr/label": {
+      "src": "866ae5692c700a18",
+      "en": "Zephyr's Shrine",
+      "text": "Zephyrs Schrein"
+    },
+    "entities/portal-128-01/label": {
+      "src": "cc6fb5062033b4ea",
+      "en": "Realm Travel Portal",
+      "text": "Reichs-Reiseportal"
+    },
+    "entities/chest-128-01-1/label": {
+      "src": "85022915f4a91dfb",
+      "en": "Wind-Swept Cove Chest",
+      "text": "Truhe der Windbucht"
+    },
+    "entities/chest-128-01-2/label": {
+      "src": "a951afc77f004151",
+      "en": "Bridgewatch Cache",
+      "text": "Brückenwacht-Versteck"
+    },
+    "entities/chest-128-01-3/label": {
+      "src": "feed3932c6531453",
+      "en": "Cliffside Treasure",
+      "text": "Klippenschatz"
+    }
+  }
+}

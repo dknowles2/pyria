@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "deb139ab39c3c85f",
+      "en": "Driftwood Market",
+      "text": "Treibholzmarkt"
+    },
+    "regions/realm-16-02-market-r0/name": {
+      "src": "cce4983b7bcfee0c",
+      "en": "Driftwood Market Camp",
+      "text": "Treibholzmarkt-Lager"
+    },
+    "regions/realm-16-02-market-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-02-market-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-02-market-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-02-market-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-02-market-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-02-market-r6/name": {
+      "src": "9ccbfd3d6a3455ce",
+      "en": "Gullwing's Logic Vault",
+      "text": "Gullwings Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-01-shallows/label": {
+      "src": "dafdab6898b6e86e",
+      "en": "Return to Coral Shallows",
+      "text": "Zurück zu den Korallenuntiefen"
+    },
+    "entities/trigger-trial-16-02-01/label": {
+      "src": "c8ae1e1582fd26c9",
+      "en": "Looping Over a List!",
+      "text": "Mit einer Schleife durch eine Liste!"
+    },
+    "entities/trigger-trial-16-02-02/label": {
+      "src": "6431e776f7d92b1b",
+      "en": "Fix the Market Crate Loop!",
+      "text": "Repariere die Marktkisten-Schleife!"
+    },
+    "entities/trigger-trial-16-02-03/label": {
+      "src": "c5af7c8f662d38d0",
+      "en": "Count Cargo Weight",
+      "text": "Zähle das Frachtgewicht"
+    },
+    "entities/trigger-trial-16-02-04/label": {
+      "src": "4fa19a5a92152606",
+      "en": "Spot Rare Cargo with `in`",
+      "text": "Entdecke seltene Fracht mit `in`"
+    },
+    "entities/trigger-trial-16-02-05/label": {
+      "src": "7f2c08235ec0bedf",
+      "en": "Ring the Harbor Bell With range()",
+      "text": "Läute die Hafenglocke mit range()"
+    },
+    "entities/trigger-trial-16-02-06/label": {
+      "src": "082972436cb2fc0c",
+      "en": "Unpack Gullwing's Pier (Boss)",
+      "text": "Entlade Gullwings Pier (Boss)"
+    },
+    "entities/vault-dragon-gullwing/label": {
+      "src": "9ccbfd3d6a3455ce",
+      "en": "Gullwing's Logic Vault",
+      "text": "Gullwings Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-03-grotto/label": {
+      "src": "c1db10b8371f2cbf",
+      "en": "Portal to Pearl Grotto",
+      "text": "Portal zur Perlengrotte"
+    },
+    "entities/chest-realm-16-02-market-1/label": {
+      "src": "c20b9c096f659dbe",
+      "en": "Driftwood Market Chest #1",
+      "text": "Treibholzmarkt-Truhe #1"
+    },
+    "entities/chest-realm-16-02-market-2/label": {
+      "src": "c20b9b096f659c0b",
+      "en": "Driftwood Market Chest #2",
+      "text": "Treibholzmarkt-Truhe #2"
+    },
+    "entities/chest-realm-16-02-market-3/label": {
+      "src": "c20b9a096f659a58",
+      "en": "Driftwood Market Chest #3",
+      "text": "Treibholzmarkt-Truhe #3"
+    },
+    "entities/chest-realm-16-02-market-4/label": {
+      "src": "c20ba1096f65a63d",
+      "en": "Driftwood Market Chest #4",
+      "text": "Treibholzmarkt-Truhe #4"
+    },
+    "entities/chest-realm-16-02-market-5/label": {
+      "src": "c20ba0096f65a48a",
+      "en": "Driftwood Market Chest #5",
+      "text": "Treibholzmarkt-Truhe #5"
+    },
+    "entities/chest-realm-16-02-market-6/label": {
+      "src": "c20b9f096f65a2d7",
+      "en": "Driftwood Market Chest #6",
+      "text": "Treibholzmarkt-Truhe #6"
+    },
+    "entities/bonus-realm-16-02-market/label": {
+      "src": "81860cbd8694b804",
+      "en": "Secret Rune: Gullwing's `in` Check!",
+      "text": "Geheimrune: Gullwings `in`-Prüfung!"
+    },
+    "entities/egg-realm-16-02-market-a/label": {
+      "src": "e57a40b7e06fa0b2",
+      "en": "Barrel of Rubber Ducks",
+      "text": "Fass voller Quietscheentchen"
+    },
+    "entities/egg-realm-16-02-market-a/title": {
+      "src": "a539a332731392fb",
+      "en": "Bram's Debugging Squad",
+      "text": "Brams Fehlersuch-Truppe"
+    },
+    "entities/egg-realm-16-02-market-a/message": {
+      "src": "a0aeae3a35db4d05",
+      "en": "Dozens of yellow rubber ducks wear tiny sailor hats! Bram's tag reads: 'Explain your broken loop to a duck. Works every time!'",
+      "text": "Dutzende gelbe Quietscheentchen tragen winzige Matrosenhüte! Auf Brams Zettel steht: 'Erkläre deine kaputte Schleife einer Ente. Klappt jedes Mal!'"
+    },
+    "entities/egg-realm-16-02-market-b/label": {
+      "src": "808b34bbafc16560",
+      "en": "Seagull Wanted Poster",
+      "text": "Möwen-Steckbrief"
+    },
+    "entities/egg-realm-16-02-market-b/title": {
+      "src": "a8f50c7a4b5cf51f",
+      "en": "Public Enemy #0",
+      "text": "Staatsfeind #0"
+    },
+    "entities/egg-realm-16-02-market-b/message": {
+      "src": "a00dfe4ebebfee6e",
+      "en": "A harbor poster warns: 'Wanted: One loud seagull who stole three fish sandwiches in a single for-loop. Answers to Captain Gull.'",
+      "text": "Ein Hafenplakat warnt: 'Gesucht: Eine laute Möwe, die drei Fischbrötchen in einer einzigen for-Schleife geklaut hat. Hört auf den Namen Captain Gull.'"
+    },
+    "entities/rune-16-02-r1/label": {
+      "src": "7826d841d5514925",
+      "en": "Skill Rune: Call Out the Sails",
+      "text": "Übungsrune: Rufe die Segel aus"
+    },
+    "entities/rune-16-02-r2/label": {
+      "src": "d757add324d82142",
+      "en": "Skill Rune: The Net Loop Falls Over",
+      "text": "Übungsrune: Die Netz-Schleife stolpert"
+    },
+    "entities/rune-16-02-r3/label": {
+      "src": "7ebcb629cbb75e6c",
+      "en": "Skill Rune: Fill the Coin Purse",
+      "text": "Übungsrune: Fülle den Münzbeutel"
+    },
+    "entities/rune-16-02-r4/label": {
+      "src": "2c174396f88bd53b",
+      "en": "Skill Rune: Handle With Care",
+      "text": "Übungsrune: Vorsichtig behandeln"
+    },
+    "entities/rune-16-02-r5/label": {
+      "src": "d372c0e7bf2be179",
+      "en": "Skill Rune: Heave the Anchor",
+      "text": "Übungsrune: Hieve den Anker"
+    },
+    "entities/rune-16-02-r6/label": {
+      "src": "555482671a6a9bce",
+      "en": "Skill Rune: Number the Rafts",
+      "text": "Übungsrune: Nummeriere die Flöße"
+    }
+  }
+}

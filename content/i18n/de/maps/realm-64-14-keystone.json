@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "e7b23e43dee5ae37",
+      "en": "Keystone Arch",
+      "text": "Schlusssteinbogen"
+    },
+    "regions/realm-64-14-keystone-r0/name": {
+      "src": "212dad50c6226744",
+      "en": "Keystone Arch Camp",
+      "text": "Lager am Schlusssteinbogen"
+    },
+    "regions/realm-64-14-keystone-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-64-14-keystone-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-64-14-keystone-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-64-14-keystone-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-64-14-keystone-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-64-14-keystone-r6/name": {
+      "src": "4788487300e09781",
+      "en": "Keystone's Logic Vault",
+      "text": "Keystones Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-64-02-courtyard/label": {
+      "src": "28a5ebf56a9d8799",
+      "en": "Portal back to Stonelight Courtyard",
+      "text": "Portal zurück zum Steinlicht-Hof"
+    },
+    "entities/trigger-trial-64-14-01/label": {
+      "src": "ad51b33479cc844e",
+      "en": "Letting the Parent Set Up First",
+      "text": "Die Elternklasse zuerst einrichten lassen"
+    },
+    "entities/trigger-trial-64-14-02/label": {
+      "src": "b2f08937a52d90d8",
+      "en": "The Carved Stone Has Lost Its Weight",
+      "text": "Der behauene Stein hat sein Gewicht verloren"
+    },
+    "entities/trigger-trial-64-02-04/label": {
+      "src": "0fc3feaa004844d0",
+      "en": "Run Parent Setup With super().__init__()",
+      "text": "Starte die Eltern-Einrichtung mit super().__init__()"
+    },
+    "entities/trigger-trial-64-02-04b/label": {
+      "src": "1b3716e1e111dcad",
+      "en": "Default Depth With super()",
+      "text": "Standardtiefe mit super()"
+    },
+    "entities/trigger-trial-64-14-03/label": {
+      "src": "3761524e1a82e9d2",
+      "en": "Describe a Stone Arch",
+      "text": "Beschreibe einen Steinbogen"
+    },
+    "entities/trigger-trial-64-14-04/label": {
+      "src": "d0fd57873feb2a5f",
+      "en": "Seal Keystone's Great Arch (Boss)",
+      "text": "Versiegle Keystones großen Bogen (Boss)"
+    },
+    "entities/vault-dragon-keystone/label": {
+      "src": "4788487300e09781",
+      "en": "Keystone's Logic Vault",
+      "text": "Keystones Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-64-04-sanctum/label": {
+      "src": "c163410214a5cbe6",
+      "en": "Portal to Null's 64-Bit Sanctum",
+      "text": "Portal zu Nulls 64-Bit-Sanktum"
+    },
+    "entities/chest-realm-64-14-keystone-1/label": {
+      "src": "66453a83e10cf576",
+      "en": "Keystone Arch Chest #1",
+      "text": "Schlusssteinbogen-Truhe #1"
+    },
+    "entities/chest-realm-64-14-keystone-2/label": {
+      "src": "66453983e10cf3c3",
+      "en": "Keystone Arch Chest #2",
+      "text": "Schlusssteinbogen-Truhe #2"
+    },
+    "entities/chest-realm-64-14-keystone-3/label": {
+      "src": "66453883e10cf210",
+      "en": "Keystone Arch Chest #3",
+      "text": "Schlusssteinbogen-Truhe #3"
+    },
+    "entities/chest-realm-64-14-keystone-4/label": {
+      "src": "66453f83e10cfdf5",
+      "en": "Keystone Arch Chest #4",
+      "text": "Schlusssteinbogen-Truhe #4"
+    },
+    "entities/chest-realm-64-14-keystone-5/label": {
+      "src": "66453e83e10cfc42",
+      "en": "Keystone Arch Chest #5",
+      "text": "Schlusssteinbogen-Truhe #5"
+    },
+    "entities/chest-realm-64-14-keystone-6/label": {
+      "src": "66453d83e10cfa8f",
+      "en": "Keystone Arch Chest #6",
+      "text": "Schlusssteinbogen-Truhe #6"
+    },
+    "entities/bonus-realm-64-14-keystone/label": {
+      "src": "3685229d21d5aadd",
+      "en": "Secret Rune: Keystone's Missing Parent Riddle",
+      "text": "Geheimrune: Keystones Rätsel um die fehlende Elternklasse"
+    },
+    "entities/egg-realm-64-14-keystone-a/label": {
+      "src": "b173fc0eda04143a",
+      "en": "Three-Prong Controller Statue",
+      "text": "Statue eines dreizackigen Controllers"
+    },
+    "entities/egg-realm-64-14-keystone-a/title": {
+      "src": "94795bf088f60775",
+      "en": "How Many Hands Do You Need?",
+      "text": "Wie viele Hände braucht man?"
+    },
+    "entities/egg-realm-64-14-keystone-a/message": {
+      "src": "d1164639edcedc65",
+      "en": "An ancient stone gamepad has three handles sticking out of the bottom. Pip scratches his head: 'Did 64-Bit heroes grow an extra arm?'",
+      "text": "Aus einem uralten Stein-Gamepad ragen unten drei Griffe heraus. Pip kratzt sich am Kopf: 'Ist 64-Bit-Helden etwa ein dritter Arm gewachsen?'"
+    },
+    "entities/egg-realm-64-14-keystone-b/label": {
+      "src": "7c0158308ad7b774",
+      "en": "Wobbly Foam Brick",
+      "text": "Wackeliger Schaumstoff-Ziegel"
+    },
+    "entities/egg-realm-64-14-keystone-b/title": {
+      "src": "797f192fbe9ec6ad",
+      "en": "Null's Fake Keystone",
+      "text": "Nulls gefälschter Schlussstein"
+    },
+    "entities/egg-realm-64-14-keystone-b/message": {
+      "src": "29a95cfc5f43dd0b",
+      "en": "Hidden behind the arch is a painted foam sponge labeled: 'Swap this in when Keystone naps. Nobody will notice the bridge bouncing!'",
+      "text": "Hinter dem Bogen ist ein bemalter Schaumstoffschwamm versteckt, mit der Aufschrift: 'Austauschen, wenn Keystone ein Nickerchen macht. Niemand wird merken, dass die Brücke hüpft!'"
+    },
+    "entities/rune-64-14-r1/label": {
+      "src": "90802f1f4cb42c17",
+      "en": "Skill Rune: A Tile With a Glaze",
+      "text": "Übungsrune: Eine Fliese mit Glasur"
+    },
+    "entities/rune-64-14-r2/label": {
+      "src": "213fd4fcf9682d7b",
+      "en": "Skill Rune: The Iron Door Has No Height",
+      "text": "Übungsrune: Die Eisentür hat keine Höhe"
+    },
+    "entities/rune-64-14-r3/label": {
+      "src": "724efd2f17156113",
+      "en": "Skill Rune: A Lamp With a Shade",
+      "text": "Übungsrune: Eine Lampe mit Schirm"
+    },
+    "entities/rune-64-14-r4/label": {
+      "src": "65632ac848fa12bf",
+      "en": "Skill Rune: Label the Banded Barrel",
+      "text": "Übungsrune: Beschrifte das gebänderte Fass"
+    },
+    "entities/rune-64-02-r4/label": {
+      "src": "c2ac7f2246d086ba",
+      "en": "Skill Rune: Hero on the Wall",
+      "text": "Übungsrune: Held auf der Mauer"
+    },
+    "entities/rune-64-02-r5/label": {
+      "src": "bf62e4f266c18d73",
+      "en": "Skill Rune: Gem With a Price",
+      "text": "Übungsrune: Edelstein mit Preis"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "a94f2b694ff9ec4b",
+      "en": "Cloudspire Aerie",
+      "text": "Wolkenspitzen-Horst"
+    },
+    "regions/reg-128-05-dock/name": {
+      "src": "9c26d73a5c5c6be0",
+      "en": "Cloudspire Dock",
+      "text": "Wolkenspitzen-Dock"
+    },
+    "regions/reg-128-05-center/name": {
+      "src": "0236ff3dcdb88e12",
+      "en": "Sun-Brass Hub",
+      "text": "Sonnenmessing-Platz"
+    },
+    "regions/reg-128-05-spire/name": {
+      "src": "2bbc17d75368cf2b",
+      "en": "Stratos's Sky Spire",
+      "text": "Stratos' Himmelsturm"
+    },
+    "entities/npc-ada-128-05/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram-128-05/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/vault-stratos/label": {
+      "src": "13df87035dab74f4",
+      "en": "Stratos's Shrine",
+      "text": "Stratos' Schrein"
+    },
+    "entities/portal-128-05/label": {
+      "src": "cc6fb5062033b4ea",
+      "en": "Realm Travel Portal",
+      "text": "Reichs-Reiseportal"
+    },
+    "entities/chest-128-05-1/label": {
+      "src": "616f08f580459e4b",
+      "en": "Sky-Dock Chest",
+      "text": "Himmelsdock-Truhe"
+    },
+    "entities/chest-128-05-2/label": {
+      "src": "1180bb4d101258cd",
+      "en": "Cloud-Heart Cache",
+      "text": "Wolkenherz-Versteck"
+    },
+    "entities/chest-128-05-3/label": {
+      "src": "355893c054c6737c",
+      "en": "Tailwind Chest",
+      "text": "Rückenwind-Truhe"
+    }
+  }
+}

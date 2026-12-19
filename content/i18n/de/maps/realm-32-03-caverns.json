@@ -1,0 +1,205 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "135c7d63352e495c",
+      "en": "Prism Caverns",
+      "text": "Prismahöhlen"
+    },
+    "regions/realm-32-03-caverns-r0/name": {
+      "src": "5db610141cfce789",
+      "en": "Prism Caverns Camp",
+      "text": "Lager der Prismahöhlen"
+    },
+    "regions/realm-32-03-caverns-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-32-03-caverns-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-32-03-caverns-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-32-03-caverns-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-32-03-caverns-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-32-03-caverns-r6/name": {
+      "src": "4e9029383fbe9b45",
+      "en": "Lumina's Logic Vault",
+      "text": "Luminas Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-32-02-foundry/label": {
+      "src": "403db47d39f81095",
+      "en": "Portal back to Sky-Forge Foundry",
+      "text": "Portal zurück zur Himmelsschmiede"
+    },
+    "entities/trigger-trial-32-03-01/label": {
+      "src": "3b0163719074087c",
+      "en": "Meet Python Sets!",
+      "text": "Lerne Python-Sets kennen!"
+    },
+    "entities/trigger-trial-32-03-02b/label": {
+      "src": "6230d8165d59ddf8",
+      "en": "The Shard Counter Counts Repeats",
+      "text": "Der Splitter-Zähler zählt Doppelte mit"
+    },
+    "entities/trigger-trial-32-03-03/label": {
+      "src": "19f64a39ba27e0cc",
+      "en": "Drop Duplicate Crystal Shards",
+      "text": "Entferne doppelte Kristallsplitter"
+    },
+    "entities/trigger-trial-32-03-03b/label": {
+      "src": "f1e2011c75908631",
+      "en": "Combine Sets With Union (|)",
+      "text": "Verbinde Sets mit Vereinigung (|)"
+    },
+    "entities/trigger-trial-32-03-04/label": {
+      "src": "f646e5d21bdcdb35",
+      "en": "Set Intersection (&)",
+      "text": "Schnittmenge von Sets (&)"
+    },
+    "entities/trigger-trial-32-03-04c/label": {
+      "src": "cd48ea93a7c46a53",
+      "en": "Find Colors Only You Have",
+      "text": "Finde Farben, die nur du hast"
+    },
+    "entities/trigger-trial-32-03-07/label": {
+      "src": "1958962b3688cfa1",
+      "en": "Light Lumina's Crystal Lenses (Boss)",
+      "text": "Entzünde Luminas Kristalllinsen (Boss)"
+    },
+    "entities/vault-dragon-lumina/label": {
+      "src": "4e9029383fbe9b45",
+      "en": "Lumina's Logic Vault",
+      "text": "Luminas Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-32-05-archives/label": {
+      "src": "6eaeeed64a8d9e4c",
+      "en": "Portal to The Crystal Archives",
+      "text": "Portal zu den Kristallarchiven"
+    },
+    "entities/chest-realm-32-03-caverns-1/label": {
+      "src": "da2252b2c2df7ed3",
+      "en": "Prism Caverns Chest #1",
+      "text": "Prismahöhlen-Truhe #1"
+    },
+    "entities/chest-realm-32-03-caverns-2/label": {
+      "src": "da2253b2c2df8086",
+      "en": "Prism Caverns Chest #2",
+      "text": "Prismahöhlen-Truhe #2"
+    },
+    "entities/chest-realm-32-03-caverns-3/label": {
+      "src": "da2254b2c2df8239",
+      "en": "Prism Caverns Chest #3",
+      "text": "Prismahöhlen-Truhe #3"
+    },
+    "entities/chest-realm-32-03-caverns-4/label": {
+      "src": "da2255b2c2df83ec",
+      "en": "Prism Caverns Chest #4",
+      "text": "Prismahöhlen-Truhe #4"
+    },
+    "entities/chest-realm-32-03-caverns-5/label": {
+      "src": "da2256b2c2df859f",
+      "en": "Prism Caverns Chest #5",
+      "text": "Prismahöhlen-Truhe #5"
+    },
+    "entities/chest-realm-32-03-caverns-6/label": {
+      "src": "da2257b2c2df8752",
+      "en": "Prism Caverns Chest #6",
+      "text": "Prismahöhlen-Truhe #6"
+    },
+    "entities/bonus-realm-32-03-caverns/label": {
+      "src": "c16c46b7fa8b4164",
+      "en": "Secret Rune: Lumina's Set Union",
+      "text": "Geheimrune: Luminas Set-Vereinigung"
+    },
+    "entities/egg-realm-32-03-caverns-a/label": {
+      "src": "08facd30e68138d2",
+      "en": "Twin Mirror Pillar",
+      "text": "Zwillings-Spiegelsäule"
+    },
+    "entities/egg-realm-32-03-caverns-a/title": {
+      "src": "ce8b73d02305682b",
+      "en": "No Clones Allowed!",
+      "text": "Keine Klone erlaubt!"
+    },
+    "entities/egg-realm-32-03-caverns-a/message": {
+      "src": "0901a128d1d82907",
+      "en": "Lord Null tried to bring five shadow clones into the caverns, and Python's set() bounced four of them right back out the door!",
+      "text": "Lord Null wollte fünf Schattenklone in die Höhlen mitbringen, und Pythons set() hat vier davon direkt wieder vor die Tür gesetzt!"
+    },
+    "entities/egg-realm-32-03-caverns-b/label": {
+      "src": "ac85c07db70179a5",
+      "en": "Shiny Gem Pile",
+      "text": "Glänzender Edelsteinhaufen"
+    },
+    "entities/egg-realm-32-03-caverns-b/title": {
+      "src": "85cb2c6f930eb0d0",
+      "en": "Pip's Trading Card Stash",
+      "text": "Pips Sammelkarten-Versteck"
+    },
+    "entities/egg-realm-32-03-caverns-b/message": {
+      "src": "657e6afa7564d634",
+      "en": "Pip peeks into a crystal nook: 'Hey, my extra holographic dragon cards vanished! Wait... who put my deck inside a set()?!'",
+      "text": "Pip späht in eine Kristallnische: 'Hey, meine doppelten holografischen Drachenkarten sind verschwunden! Moment ... wer hat mein Deck in ein set() gesteckt?!'"
+    },
+    "entities/rune-32-03-r2/label": {
+      "src": "9fea9c28b1193037",
+      "en": "Skill Rune: Count the Cave Critters",
+      "text": "Übungsrune: Zähle die Höhlentierchen"
+    },
+    "entities/rune-32-03-r3/label": {
+      "src": "13ff749412afcb23",
+      "en": "Skill Rune: Join the Two Gem Piles",
+      "text": "Übungsrune: Vereine die zwei Edelsteinhaufen"
+    },
+    "entities/rune-32-03-r4/label": {
+      "src": "46bcb65f0ccd585d",
+      "en": "Skill Rune: Gems in Both Bags",
+      "text": "Übungsrune: Edelsteine in beiden Beuteln"
+    },
+    "entities/rune-32-03-r7/label": {
+      "src": "b927b902addb1608",
+      "en": "Skill Rune: Count the Lantern Colors",
+      "text": "Übungsrune: Zähle die Laternenfarben"
+    },
+    "entities/rune-32-03-r8/label": {
+      "src": "09a7636c08a6c99c",
+      "en": "Skill Rune: The Gem Counter Counts Twice",
+      "text": "Übungsrune: Der Edelstein-Zähler zählt doppelt"
+    },
+    "entities/rune-32-03-r9/label": {
+      "src": "61b5d23edef58219",
+      "en": "Skill Rune: Crystals Only This Tunnel Has",
+      "text": "Übungsrune: Kristalle nur in diesem Tunnel"
+    }
+  }
+}

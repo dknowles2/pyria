@@ -1,0 +1,210 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "8687f8757b1a4378",
+      "en": "Shieldwall Bastion",
+      "text": "Schildwall-Bastion"
+    },
+    "regions/realm-32-06-bastion-r0/name": {
+      "src": "55a56800efde02b5",
+      "en": "Shieldwall Bastion Camp",
+      "text": "Lager der Schildwall-Bastion"
+    },
+    "regions/realm-32-06-bastion-r1/name": {
+      "src": "77863eb4ff2eb7f8",
+      "en": "Stormward Crossing",
+      "text": "Sturmwärts-Übergang"
+    },
+    "regions/realm-32-06-bastion-r2/name": {
+      "src": "25a966e523158b4c",
+      "en": "Outer Bulwark",
+      "text": "Äußeres Bollwerk"
+    },
+    "regions/realm-32-06-bastion-r3/name": {
+      "src": "fc475f5fe4ac9fd3",
+      "en": "Wind-Crest Terrace",
+      "text": "Windkamm-Terrasse"
+    },
+    "regions/realm-32-06-bastion-r4/name": {
+      "src": "3e1c7f3ea92dc2db",
+      "en": "Upper Battlement",
+      "text": "Oberer Wehrgang"
+    },
+    "regions/realm-32-06-bastion-r5/name": {
+      "src": "d4459c4f0aea6328",
+      "en": "Inner Keep",
+      "text": "Innerer Bergfried"
+    },
+    "regions/realm-32-06-bastion-r6/name": {
+      "src": "4ae3ebca41485f24",
+      "en": "Aegis's Logic Vault",
+      "text": "Logik-Gewölbe von Aegis"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-32-08-deepvault/label": {
+      "src": "743f5ec51962ea2b",
+      "en": "Portal back to Deepvault Archive",
+      "text": "Portal zurück zum Tiefengewölbe-Archiv"
+    },
+    "entities/trigger-trial-32-06-01/label": {
+      "src": "e7adde2111315705",
+      "en": "How try / except Protects Your Code!",
+      "text": "Wie try / except deinen Code schützt!"
+    },
+    "entities/trigger-trial-32-06-02/label": {
+      "src": "22c964b1bc4b14dc",
+      "en": "The Broken Shield Colon!",
+      "text": "Der kaputte Schild-Doppelpunkt!"
+    },
+    "entities/trigger-trial-32-06-02b/label": {
+      "src": "cf7f86c5a419795c",
+      "en": "Catch One Bad Number",
+      "text": "Fange eine falsche Zahl ab"
+    },
+    "entities/trigger-trial-32-06-03/label": {
+      "src": "7191206c95461d03",
+      "en": "Add a Shield Boost Safely",
+      "text": "Füge sicher einen Schild-Boost hinzu"
+    },
+    "entities/trigger-trial-32-06-04/label": {
+      "src": "be7218797973a986",
+      "en": "Catch Divide-by-Zero (ZeroDivisionError)",
+      "text": "Fange Teilen durch Null ab (ZeroDivisionError)"
+    },
+    "entities/trigger-trial-32-06-05/label": {
+      "src": "fbaa8396fe8c577e",
+      "en": "Catch a Missing Key (KeyError)",
+      "text": "Fange einen fehlenden Schlüssel ab (KeyError)"
+    },
+    "entities/trigger-trial-32-06-06/label": {
+      "src": "50649a1330d8b09f",
+      "en": "Skip Bad Entries in a Loop",
+      "text": "Überspringe fehlerhafte Einträge in einer Schleife"
+    },
+    "entities/trigger-trial-32-06-07/label": {
+      "src": "f646a346c312aa20",
+      "en": "Raise Aegis's Error-Proof Shield (Boss)",
+      "text": "Hebe den fehlerfesten Schild von Aegis (Boss)"
+    },
+    "entities/vault-dragon-aegis/label": {
+      "src": "4ae3ebca41485f24",
+      "en": "Aegis's Logic Vault",
+      "text": "Logik-Gewölbe von Aegis"
+    },
+    "entities/portal-to-realm-32-04-citadel/label": {
+      "src": "e8aa49b9d41a8a81",
+      "en": "Portal to Null's Polygon Citadel",
+      "text": "Portal zu Nulls Polygon-Zitadelle"
+    },
+    "entities/chest-32-06-1/label": {
+      "src": "027162e34f9c2297",
+      "en": "Shieldwall Bastion Chest #1",
+      "text": "Schildwall-Bastion-Truhe #1"
+    },
+    "entities/chest-32-06-2/label": {
+      "src": "027163e34f9c244a",
+      "en": "Shieldwall Bastion Chest #2",
+      "text": "Schildwall-Bastion-Truhe #2"
+    },
+    "entities/chest-32-06-3/label": {
+      "src": "027164e34f9c25fd",
+      "en": "Shieldwall Bastion Chest #3",
+      "text": "Schildwall-Bastion-Truhe #3"
+    },
+    "entities/chest-32-06-4/label": {
+      "src": "02715de34f9c1a18",
+      "en": "Shieldwall Bastion Chest #4",
+      "text": "Schildwall-Bastion-Truhe #4"
+    },
+    "entities/chest-32-06-5/label": {
+      "src": "02715ee34f9c1bcb",
+      "en": "Shieldwall Bastion Chest #5",
+      "text": "Schildwall-Bastion-Truhe #5"
+    },
+    "entities/chest-32-06-6/label": {
+      "src": "02715fe34f9c1d7e",
+      "en": "Shieldwall Bastion Chest #6",
+      "text": "Schildwall-Bastion-Truhe #6"
+    },
+    "entities/bonus-realm-32-06-bastion/label": {
+      "src": "fbd858a1b04aac28",
+      "en": "Secret Rune: Aegis's Safety-Net Riddle",
+      "text": "Geheimrune: Fangnetz-Rätsel von Aegis"
+    },
+    "entities/egg-realm-32-06-bastion-a/label": {
+      "src": "2ceca5c491191c60",
+      "en": "Padded Practice Wall",
+      "text": "Gepolsterte Übungswand"
+    },
+    "entities/egg-realm-32-06-bastion-a/title": {
+      "src": "2b849ac64a6bf190",
+      "en": "Zero-Division Helmet Zone",
+      "text": "Helmpflicht-Zone: Teilen durch Null"
+    },
+    "entities/egg-realm-32-06-bastion-a/message": {
+      "src": "1f16552117182f40",
+      "en": "A dented helmet hangs on a peg with a sign: 'Rule #1 of Shieldwall Bastion: Never divide zero cookies among zero dragons without a try block!'",
+      "text": "Ein verbeulter Helm hängt an einem Haken mit einem Schild: 'Regel Nr. 1 der Schildwall-Bastion: Teile niemals null Kekse unter null Drachen auf, ohne einen try-Block!'"
+    },
+    "entities/egg-realm-32-06-bastion-b/label": {
+      "src": "ad72bac3680c5b2a",
+      "en": "Bouncy Safety Net",
+      "text": "Federndes Sicherheitsnetz"
+    },
+    "entities/egg-realm-32-06-bastion-b/title": {
+      "src": "12ac3f532a112851",
+      "en": "Pip's Trampoline Test",
+      "text": "Pips Trampolin-Test"
+    },
+    "entities/egg-realm-32-06-bastion-b/message": {
+      "src": "4c39ee2b72a17ba2",
+      "en": "Pip bounces three feet into the air off a glowing shield pad: 'Chirp! Catching errors is almost as fun as catching snacks!'",
+      "text": "Pip hüpft einen Meter hoch von einer leuchtenden Schildplatte ab: 'Piep! Fehler abfangen macht fast so viel Spaß wie Snacks fangen!'"
+    },
+    "entities/rune-32-06-r1/label": {
+      "src": "5c29557dc0ff8b22",
+      "en": "Skill Rune: Guard the Missing Door",
+      "text": "Übungsrune: Bewache die fehlende Tür"
+    },
+    "entities/rune-32-06-r2/label": {
+      "src": "081df665199e5dad",
+      "en": "Skill Rune: The Cracked Except Line",
+      "text": "Übungsrune: Die rissige except-Zeile"
+    },
+    "entities/rune-32-06-r3/label": {
+      "src": "b51b9810e9d4f8ec",
+      "en": "Skill Rune: Count the Arrows Safely",
+      "text": "Übungsrune: Zähle die Pfeile sicher"
+    },
+    "entities/rune-32-06-r4/label": {
+      "src": "5c7ab63d666fd3e6",
+      "en": "Skill Rune: Share the Bread",
+      "text": "Übungsrune: Teile das Brot"
+    },
+    "entities/rune-32-06-r5/label": {
+      "src": "d334be565bd9fa43",
+      "en": "Skill Rune: Find the Right Shield",
+      "text": "Übungsrune: Finde den richtigen Schild"
+    },
+    "entities/rune-32-06-r6/label": {
+      "src": "1927e133e5ea9145",
+      "en": "Skill Rune: Keep the Good Numbers",
+      "text": "Übungsrune: Behalte die guten Zahlen"
+    }
+  }
+}

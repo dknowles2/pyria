@@ -1,0 +1,210 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "5c9ff4cae736a62d",
+      "en": "Sky-Forge Foundry",
+      "text": "Himmelsschmiede"
+    },
+    "regions/realm-32-02-foundry-r0/name": {
+      "src": "c5aa1744cfbabc6a",
+      "en": "Sky-Forge Foundry Camp",
+      "text": "Lager der Himmelsschmiede"
+    },
+    "regions/realm-32-02-foundry-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-32-02-foundry-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-32-02-foundry-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-32-02-foundry-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-32-02-foundry-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-32-02-foundry-r6/name": {
+      "src": "d719b4b2ffe93552",
+      "en": "Anvilwing's Logic Vault",
+      "text": "Anvilwings Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-32-07-stepstone/label": {
+      "src": "c00a44d799da40f7",
+      "en": "Portal back to Stepstone Ridge",
+      "text": "Portal zurück zum Trittstein-Grat"
+    },
+    "entities/trigger-trial-32-02-01/label": {
+      "src": "b807cc15d93bfe23",
+      "en": "One-Line List Builders!",
+      "text": "Einzeilige Listen-Bauer!"
+    },
+    "entities/trigger-trial-32-02-02/label": {
+      "src": "752f120326ba680c",
+      "en": "The Foundry List Loop Won't Run!",
+      "text": "Die Schmiede-Listenschleife läuft nicht!"
+    },
+    "entities/trigger-trial-32-02-02b/label": {
+      "src": "d5d9fe138301bac8",
+      "en": "Your First One-Line List Builder",
+      "text": "Dein erster einzeiliger Listen-Bauer"
+    },
+    "entities/trigger-trial-32-02-03/label": {
+      "src": "b59e23098ffd537b",
+      "en": "Filter a List in One Line",
+      "text": "Filtere eine Liste in einer Zeile"
+    },
+    "entities/trigger-trial-32-02-04/label": {
+      "src": "c2d66d22e547d3ea",
+      "en": "Build 2D Grid Coordinates",
+      "text": "Baue 2D-Gitterkoordinaten"
+    },
+    "entities/trigger-trial-32-02-05/label": {
+      "src": "85b4640c2b46f858",
+      "en": "Shout the Rune Tags",
+      "text": "Rufe die Runen-Etiketten laut aus"
+    },
+    "entities/trigger-trial-32-02-05b/label": {
+      "src": "d8ba9231c9bea044",
+      "en": "Drop the Brackets Inside sum()",
+      "text": "Lass die Klammern in sum() weg"
+    },
+    "entities/trigger-trial-32-02-06/label": {
+      "src": "9acf758178ed25b1",
+      "en": "Ignite Anvilwing's Sky-Forge (Boss)",
+      "text": "Entfache Anvilwings Himmelsschmiede (Boss)"
+    },
+    "entities/vault-dragon-anvilwing/label": {
+      "src": "d719b4b2ffe93552",
+      "en": "Anvilwing's Logic Vault",
+      "text": "Anvilwings Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-32-03-caverns/label": {
+      "src": "0fd6dc3c4cb2ebb3",
+      "en": "Portal to Prism Caverns",
+      "text": "Portal zu den Prismahöhlen"
+    },
+    "entities/chest-realm-32-02-foundry-1/label": {
+      "src": "9a526c74782c7864",
+      "en": "Sky-Forge Foundry Chest #1",
+      "text": "Himmelsschmiede-Truhe #1"
+    },
+    "entities/chest-realm-32-02-foundry-2/label": {
+      "src": "9a526f74782c7d7d",
+      "en": "Sky-Forge Foundry Chest #2",
+      "text": "Himmelsschmiede-Truhe #2"
+    },
+    "entities/chest-realm-32-02-foundry-3/label": {
+      "src": "9a526e74782c7bca",
+      "en": "Sky-Forge Foundry Chest #3",
+      "text": "Himmelsschmiede-Truhe #3"
+    },
+    "entities/chest-realm-32-02-foundry-4/label": {
+      "src": "9a526974782c734b",
+      "en": "Sky-Forge Foundry Chest #4",
+      "text": "Himmelsschmiede-Truhe #4"
+    },
+    "entities/chest-realm-32-02-foundry-5/label": {
+      "src": "9a526874782c7198",
+      "en": "Sky-Forge Foundry Chest #5",
+      "text": "Himmelsschmiede-Truhe #5"
+    },
+    "entities/chest-realm-32-02-foundry-6/label": {
+      "src": "9a526b74782c76b1",
+      "en": "Sky-Forge Foundry Chest #6",
+      "text": "Himmelsschmiede-Truhe #6"
+    },
+    "entities/bonus-realm-32-02-foundry/label": {
+      "src": "377bc37431c2746f",
+      "en": "Secret Rune: Anvilwing's Square Riddle",
+      "text": "Geheimrune: Anvilwings Quadrat-Rätsel"
+    },
+    "entities/egg-realm-32-02-foundry-a/label": {
+      "src": "bd5a1083a161f117",
+      "en": "Scorched Lunch Tin",
+      "text": "Angesengte Brotdose"
+    },
+    "entities/egg-realm-32-02-foundry-a/title": {
+      "src": "955721248c3988f6",
+      "en": "Anvilwing's Instant Toast",
+      "text": "Anvilwings Blitz-Toast"
+    },
+    "entities/egg-realm-32-02-foundry-a/message": {
+      "src": "3e957beb7cd0d341",
+      "en": "A metal lunchbox sits beside the furnace with a note from Bram: 'Pro tip: one second on a dragon anvil makes toast. Two seconds makes coal.'",
+      "text": "Eine Brotdose aus Metall steht neben dem Schmelzofen, mit einer Notiz von Bram: 'Profi-Tipp: Eine Sekunde auf einem Drachenamboss ergibt Toast. Zwei Sekunden ergeben Kohle.'"
+    },
+    "entities/egg-realm-32-02-foundry-b/label": {
+      "src": "fe69ac4ef3bcbdc5",
+      "en": "Stamped Iron Plate",
+      "text": "Gestempelte Eisenplatte"
+    },
+    "entities/egg-realm-32-02-foundry-b/title": {
+      "src": "1e6fe3f8652e0b2a",
+      "en": "Lord Null's Rejected Armor",
+      "text": "Lord Nulls abgelehnte Rüstung"
+    },
+    "entities/egg-realm-32-02-foundry-b/message": {
+      "src": "cf7d5c2319a0d83a",
+      "en": "An order slip reads: '1x Extra-Spiky Villain Cape (Fireproof).' Stamped across the bottom in red ink: 'Denied by Anvilwing.'",
+      "text": "Auf einem Bestellschein steht: '1x Extra-stacheliger Schurken-Umhang (feuerfest).' Quer über den unteren Rand prangt ein roter Stempel: 'Abgelehnt von Anvilwing.'"
+    },
+    "entities/rune-32-02-r1/label": {
+      "src": "fc73b166d9f475e4",
+      "en": "Skill Rune: The Coal Cart Mix-Up",
+      "text": "Übungsrune: Das Kohlewagen-Durcheinander"
+    },
+    "entities/rune-32-02-r2/label": {
+      "src": "092df87e6674961d",
+      "en": "Skill Rune: Heat Every Rivet",
+      "text": "Übungsrune: Erhitze jede Niete"
+    },
+    "entities/rune-32-02-r3/label": {
+      "src": "7f9d5a063a55bf5d",
+      "en": "Skill Rune: Light Loads Only",
+      "text": "Übungsrune: Nur leichte Ladungen"
+    },
+    "entities/rune-32-02-r4/label": {
+      "src": "3327a6ffcf01349d",
+      "en": "Skill Rune: Map the Anvil Floor",
+      "text": "Übungsrune: Kartiere den Ambossboden"
+    },
+    "entities/rune-32-02-r5/label": {
+      "src": "b8d9b01550c8515d",
+      "en": "Skill Rune: Stamp the Sword Names",
+      "text": "Übungsrune: Präge die Schwertnamen ein"
+    },
+    "entities/rune-32-02-r6/label": {
+      "src": "c56aa698584b16c7",
+      "en": "Skill Rune: Weigh the Bolt Boxes",
+      "text": "Übungsrune: Wiege die Bolzenkisten"
+    }
+  }
+}

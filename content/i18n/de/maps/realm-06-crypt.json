@@ -1,0 +1,220 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "ed15f26eec75308d",
+      "en": "Sunken Crypt",
+      "text": "Versunkene Gruft"
+    },
+    "regions/realm-06-crypt-r0/name": {
+      "src": "bbde59ef4e196e0a",
+      "en": "Sunken Crypt Camp",
+      "text": "Lager an der Versunkenen Gruft"
+    },
+    "regions/realm-06-crypt-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-06-crypt-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-06-crypt-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-06-crypt-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-06-crypt-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-06-crypt-r6/name": {
+      "src": "dc10d399e4cdc61a",
+      "en": "Mire's Logic Vault",
+      "text": "Mires Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-05-woods/label": {
+      "src": "51cdaecb4f873927",
+      "en": "Return to Echo Woods",
+      "text": "Zurück zum Echowald"
+    },
+    "entities/trigger-trial-06-01/label": {
+      "src": "5d071b5f7022c96b",
+      "en": "Predict the Diving Bell Air Gauge!",
+      "text": "Sage den Luftmesser der Taucherglocke voraus!"
+    },
+    "entities/trigger-trial-06-02/label": {
+      "src": "010c6d45f4585cff",
+      "en": "Fix the Crypt Sluice Rune!",
+      "text": "Repariere die Gruftschleusen-Rune!"
+    },
+    "entities/trigger-trial-06-02b/label": {
+      "src": "4462ae97025b2477",
+      "en": "Diving Bell Air Check (-)",
+      "text": "Luftprüfung der Taucherglocke (-)"
+    },
+    "entities/trigger-trial-06-03/label": {
+      "src": "090b6424f442e48c",
+      "en": "Twin Pressure Valves (and + Comparisons)",
+      "text": "Zwillings-Druckventile (and + Vergleiche)"
+    },
+    "entities/trigger-trial-06-03b/label": {
+      "src": "b5ecbbdb0ac363f4",
+      "en": "Either Hatch Sensor (or)",
+      "text": "Einer der Lukensensoren (or)"
+    },
+    "entities/trigger-trial-06-04/label": {
+      "src": "0a9265b76b421437",
+      "en": "Flood Pump Emergency (or + Math)",
+      "text": "Flutpumpen-Notfall (or + Rechnen)"
+    },
+    "entities/trigger-trial-06-04b/label": {
+      "src": "0fc50a114f84f5a7",
+      "en": "Weigh the Sunken Chests (*)",
+      "text": "Wiege die versunkenen Truhen (*)"
+    },
+    "entities/trigger-trial-06-04c/label": {
+      "src": "433c020dea230485",
+      "en": "The Backwards Air Gauge",
+      "text": "Der verkehrte Luftmesser"
+    },
+    "entities/trigger-trial-06-05/label": {
+      "src": "e05731180c5ebc99",
+      "en": "Crypt Ferry Weight Check",
+      "text": "Gewichtsprüfung der Gruftfähre"
+    },
+    "entities/trigger-trial-06-06/label": {
+      "src": "6e367bbbafa59979",
+      "en": "Release Mire (Sunken Crypt Capstone)",
+      "text": "Befreie Mire (Gruft-Finale)"
+    },
+    "entities/vault-dragon-mire/label": {
+      "src": "dc10d399e4cdc61a",
+      "en": "Mire's Logic Vault",
+      "text": "Mires Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-07-keep/label": {
+      "src": "cc808571ac3e12a6",
+      "en": "Portal to Obsidian Keep",
+      "text": "Portal zur Obsidianburg"
+    },
+    "entities/chest-realm-06-crypt-1/label": {
+      "src": "c2fe680355aafc04",
+      "en": "Sunken Crypt Chest #1",
+      "text": "Gruft-Truhe #1"
+    },
+    "entities/chest-realm-06-crypt-2/label": {
+      "src": "c2fe6b0355ab011d",
+      "en": "Sunken Crypt Chest #2",
+      "text": "Gruft-Truhe #2"
+    },
+    "entities/chest-realm-06-crypt-3/label": {
+      "src": "c2fe6a0355aaff6a",
+      "en": "Sunken Crypt Chest #3",
+      "text": "Gruft-Truhe #3"
+    },
+    "entities/chest-realm-06-crypt-4/label": {
+      "src": "c2fe650355aaf6eb",
+      "en": "Sunken Crypt Chest #4",
+      "text": "Gruft-Truhe #4"
+    },
+    "entities/chest-realm-06-crypt-5/label": {
+      "src": "c2fe640355aaf538",
+      "en": "Sunken Crypt Chest #5",
+      "text": "Gruft-Truhe #5"
+    },
+    "entities/chest-realm-06-crypt-6/label": {
+      "src": "c2fe670355aafa51",
+      "en": "Sunken Crypt Chest #6",
+      "text": "Gruft-Truhe #6"
+    },
+    "entities/bonus-realm-06-crypt/label": {
+      "src": "da08cfcdfc38df03",
+      "en": "Secret Rune: Mire's Pearl Cipher",
+      "text": "Geheimrune: Mires Perlen-Geheimcode"
+    },
+    "entities/egg-realm-06-crypt-a/label": {
+      "src": "3f77b49b8b7f9fdc",
+      "en": "Soggy Bottled Note",
+      "text": "Durchnässte Flaschenpost"
+    },
+    "entities/egg-realm-06-crypt-a/title": {
+      "src": "b0371e899bee39be",
+      "en": "Water Level Complaint Box",
+      "text": "Beschwerdekasten für Wasser-Level"
+    },
+    "entities/egg-realm-06-crypt-a/message": {
+      "src": "b37408a151e48515",
+      "en": "Inside an old glass bottle is a note from Bram: 'Every classic adventure game has one tricky water level. At least you do not need heavy iron boots in this one!'",
+      "text": "In einer alten Glasflasche steckt eine Notiz von Bram: 'Jedes klassische Abenteuerspiel hat ein kniffliges Wasser-Level. Immerhin brauchst du hier keine schweren Eisenstiefel!'"
+    },
+    "entities/egg-realm-06-crypt-b/label": {
+      "src": "568aca58af03e2c8",
+      "en": "Splashing Fish Statue",
+      "text": "Plätschernde Fischstatue"
+    },
+    "entities/egg-realm-06-crypt-b/title": {
+      "src": "869d2398d8cc2686",
+      "en": "Zero-Damage Splash",
+      "text": "Platscher ohne Schaden"
+    },
+    "entities/egg-realm-06-crypt-b/message": {
+      "src": "b0156a42bbbe2a2c",
+      "en": "A tiny stone fish statue flops happily in a puddle without doing any damage at all. Pip cheers: 'Keep training, little buddy! One day you will be a dragon too!'",
+      "text": "Eine winzige steinerne Fischstatue zappelt fröhlich in einer Pfütze, ohne überhaupt Schaden anzurichten. Pip feuert sie an: 'Trainiere weiter, kleiner Kumpel! Eines Tages wirst du auch ein Drache!'"
+    },
+    "entities/rune-06-r1/label": {
+      "src": "9ccc2b075827c9fe",
+      "en": "Skill Rune: The Glowing Torch Signal",
+      "text": "Übungsrune: Das leuchtende Fackelsignal"
+    },
+    "entities/rune-06-r2/label": {
+      "src": "49fb210e6b1bc913",
+      "en": "Skill Rune: Bram's Rescue Rope",
+      "text": "Übungsrune: Brams Rettungsseil"
+    },
+    "entities/rune-06-r3/label": {
+      "src": "353302127fb74e97",
+      "en": "Skill Rune: The Two Flood Bells",
+      "text": "Übungsrune: Die zwei Flutglocken"
+    },
+    "entities/rune-06-r4/label": {
+      "src": "d8288313b38061fa",
+      "en": "Skill Rune: Light the Glowworm Hall",
+      "text": "Übungsrune: Erleuchte die Glühwürmchenhalle"
+    },
+    "entities/rune-06-r5/label": {
+      "src": "7c75944191c90c10",
+      "en": "Skill Rune: The Mixed-Up Gem Chest",
+      "text": "Übungsrune: Die vertauschte Edelsteintruhe"
+    },
+    "entities/rune-06-r6/label": {
+      "src": "caaf29573f19c200",
+      "en": "Skill Rune: Sandbag Wall Check",
+      "text": "Übungsrune: Sandsackmauer-Prüfung"
+    }
+  }
+}

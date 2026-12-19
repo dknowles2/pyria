@@ -1,0 +1,110 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "e18af02fd959d0c1",
+      "en": "The 128-Bit Era",
+      "text": "Die 128-Bit-Ära"
+    },
+    "subtitle": {
+      "src": "aa97fe5b52b235cf",
+      "en": "The Cel-Shaded Seas & Sky",
+      "text": "Die Cel-Shading-Meere & der Himmel"
+    },
+    "description": {
+      "src": "0cc80592bcd7f4f7",
+      "en": "A bright, wind-swept cel-shaded 3D archipelago of emerald cliffs, spiral turquoise seas, and sky islands. World maps, renderer, and characters are ready; lesson plans coming soon.",
+      "text": "Ein helles, windumwehtes 3D-Inselreich im Cel-Shading-Stil mit smaragdgrünen Klippen, wirbelnden türkisfarbenen Meeren und Himmelsinseln. Weltkarten, Grafik-Engine und Figuren sind fertig; die Lektionen folgen bald."
+    },
+    "realms/realm-128-01-windcrest/name": {
+      "src": "81c6fd560d977973",
+      "en": "Windcrest Archipelago",
+      "text": "Windkamm-Archipel"
+    },
+    "realms/realm-128-01-windcrest/description": {
+      "src": "d4f805d09ac3e6cf",
+      "en": "Sunlit emerald sea-cliffs linked by arched timber bridges over swirling turquoise currents, crowned by a carved stone dragon monument.",
+      "text": "Sonnenbeschienene smaragdgrüne Meeresklippen, verbunden durch gewölbte Holzbrücken über wirbelnden türkisfarbenen Strömungen, gekrönt von einem gemeißelten Drachendenkmal aus Stein."
+    },
+    "realms/realm-128-01-windcrest/dragon/title": {
+      "src": "d610df3c62c6bd33",
+      "en": "Gale Sea-Dragon",
+      "text": "Sturmwind-Meeresdrache"
+    },
+    "realms/realm-128-02-atoll/name": {
+      "src": "b134b2160d198fdd",
+      "en": "Tideglass Atoll",
+      "text": "Gezeitenglas-Atoll"
+    },
+    "realms/realm-128-02-atoll/description": {
+      "src": "3c62c4292f86a83a",
+      "en": "A crescent of golden coral sandbars ringing a sparkling turquoise lagoon filled with colorful coral gardens.",
+      "text": "Ein Halbmond aus goldenen Korallen-Sandbänken rund um eine glitzernde türkisfarbene Lagune voller bunter Korallengärten."
+    },
+    "realms/realm-128-02-atoll/dragon/title": {
+      "src": "9c595892b8cd61ad",
+      "en": "Tideglass Reef-Dragon",
+      "text": "Gezeitenglas-Riffdrache"
+    },
+    "realms/realm-128-03-canyon/name": {
+      "src": "f0e5ddf94f0808e9",
+      "en": "Sunstone Terraces",
+      "text": "Sonnenstein-Terrassen"
+    },
+    "realms/realm-128-03-canyon/description": {
+      "src": "50433d914986210c",
+      "en": "Golden-hour highland plateaus carved with ancient marble colonnades, sun-warmed stone courtyards, and canyon river bridges.",
+      "text": "Hochebenen im goldenen Abendlicht mit uralten Marmor-Säulengängen, sonnengewärmten Steinhöfen und Brücken über Schluchtflüsse."
+    },
+    "realms/realm-128-03-canyon/dragon/title": {
+      "src": "bb543bce5308654a",
+      "en": "Sunstone Canyon-Dragon",
+      "text": "Sonnenstein-Schluchtdrache"
+    },
+    "realms/realm-128-04-falls/name": {
+      "src": "3bbd40f733d6bad8",
+      "en": "Prism Cascade",
+      "text": "Prisma-Kaskade"
+    },
+    "realms/realm-128-04-falls/description": {
+      "src": "1ca3bd4eb79e3f6a",
+      "en": "Sparkling crystal-ice terraces and emerald river ledges surrounded by glowing prism spires and rushing waterfalls.",
+      "text": "Glitzernde Kristalleis-Terrassen und smaragdgrüne Flussufer, umgeben von leuchtenden Prisma-Türmen und rauschenden Wasserfällen."
+    },
+    "realms/realm-128-04-falls/dragon/title": {
+      "src": "42cb105e770ea4b0",
+      "en": "Prism Falls-Dragon",
+      "text": "Prisma-Wasserfalldrache"
+    },
+    "realms/realm-128-05-cloudspire/name": {
+      "src": "a94f2b694ff9ec4b",
+      "en": "Cloudspire Aerie",
+      "text": "Wolkenspitzen-Horst"
+    },
+    "realms/realm-128-05-cloudspire/description": {
+      "src": "b07b0ef3319024dc",
+      "en": "Sunlit emerald and golden-marble sky islands floating above a billowing sea of clouds, linked by arched skybridges and wind-crystal spires.",
+      "text": "Sonnenbeschienene Himmelsinseln aus Smaragd und goldenem Marmor, die über einem wogenden Wolkenmeer schweben, verbunden durch gewölbte Himmelsbrücken und Windkristall-Türme."
+    },
+    "realms/realm-128-05-cloudspire/dragon/title": {
+      "src": "294acdb26430da9c",
+      "en": "Cloudspire Sky-Dragon",
+      "text": "Wolkenspitzen-Himmelsdrache"
+    },
+    "realms/realm-128-06-citadel/name": {
+      "src": "73844529333f5321",
+      "en": "Celestial Bastion",
+      "text": "Himmelsbastion"
+    },
+    "realms/realm-128-06-citadel/description": {
+      "src": "f13b6fea079d26c3",
+      "en": "Crescent starlight marble terraces floating above a sparkling astral sea, crowned with crystal obelisks, golden walkways, and Celestia’s Grand Sanctum.",
+      "text": "Halbmondförmige Terrassen aus Sternenlicht-Marmor über einem funkelnden Astralmeer, gekrönt von Kristall-Obelisken, goldenen Wegen und Celestias Großem Sanktum."
+    },
+    "realms/realm-128-06-citadel/dragon/title": {
+      "src": "9946420603dd5e21",
+      "en": "Starlight Citadel-Dragon",
+      "text": "Sternenlicht-Zitadellendrache"
+    }
+  }
+}

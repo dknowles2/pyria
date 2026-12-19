@@ -122,7 +122,7 @@ test('initI18n keeps English when a locale catalog cannot be loaded', async () =
 
 test('initI18n ignores a locale we do not ship', async () => {
   let fetched = false;
-  const locale = await initI18n('de', async () => {
+  const locale = await initI18n('fr', async () => {
     fetched = true;
     return {};
   });
@@ -280,24 +280,24 @@ test('initI18n loads an unshipped locale in preview mode and falls back if missi
   }
 });
 
-test('browser ?lang=de previews locally via window.location and stays disabled in production', async () => {
+test('browser ?lang=fr previews locally via window.location and stays disabled in production', async () => {
   const prevWindow = globalThis.window;
   resetI18nForTests();
   try {
-    globalThis.window = { location: { href: 'http://127.0.0.1:8080/?lang=de', hostname: '127.0.0.1' } };
+    globalThis.window = { location: { href: 'http://127.0.0.1:8080/?lang=fr', hostname: '127.0.0.1' } };
     const localSources = readBrowserLocaleSources();
     assert.equal(localSources.allowUnshipped, true);
     const localResolved = resolveLocale(localSources);
-    assert.equal(localResolved, 'de');
-    const active = await initI18n(localResolved, async () => ({ 'pip.success': 'Piep!' }));
-    assert.equal(active, 'de');
-    assert.equal(t('pip.success'), 'Piep!');
+    assert.equal(localResolved, 'fr');
+    const active = await initI18n(localResolved, async () => ({ 'pip.success': 'Cui-cui !' }));
+    assert.equal(active, 'fr');
+    assert.equal(t('pip.success'), 'Cui-cui !');
 
     resetI18nForTests();
     globalThis.window = { location: { href: 'http://localhost:8080/', hostname: 'localhost' } };
     let fetchedWithoutQuery = false;
     assert.equal(
-      await initI18n('de', async () => {
+      await initI18n('fr', async () => {
         fetchedWithoutQuery = true;
         return {};
       }),
@@ -307,22 +307,22 @@ test('browser ?lang=de previews locally via window.location and stays disabled i
 
     resetI18nForTests();
     globalThis.window = {
-      location: { href: 'https://play.pyria.dev/?lang=de', hostname: 'play.pyria.dev' },
+      location: { href: 'https://play.pyria.dev/?lang=fr', hostname: 'play.pyria.dev' },
     };
     const prodSources = readBrowserLocaleSources();
     assert.equal(prodSources.allowUnshipped, false);
     assert.equal(resolveLocale(prodSources), DEFAULT_LOCALE);
     let fetchedInProd = false;
     assert.equal(
-      await initI18n('de', async () => {
+      await initI18n('fr', async () => {
         fetchedInProd = true;
         return {};
       }),
       DEFAULT_LOCALE
     );
     assert.equal(fetchedInProd, false);
-    assert.deepEqual(SUPPORTED_LOCALES, ['en']);
-    assert.deepEqual(LOCALE_LABELS, { en: 'English' });
+    assert.deepEqual(SUPPORTED_LOCALES, ['en', 'de']);
+    assert.deepEqual(LOCALE_LABELS, { en: 'English', de: 'Deutsch' });
   } finally {
     resetI18nForTests();
     if (prevWindow === undefined) delete globalThis.window;

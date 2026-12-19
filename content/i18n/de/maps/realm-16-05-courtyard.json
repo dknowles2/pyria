@@ -1,0 +1,205 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "fdde28d8fa24cedd",
+      "en": "Brass Courtyard",
+      "text": "Messinghof"
+    },
+    "regions/realm-16-05-courtyard-r0/name": {
+      "src": "2f52d13d74884a9a",
+      "en": "Brass Courtyard Camp",
+      "text": "Lager am Messinghof"
+    },
+    "regions/realm-16-05-courtyard-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-05-courtyard-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-05-courtyard-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-05-courtyard-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-05-courtyard-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-05-courtyard-r6/name": {
+      "src": "7d26f7162b063256",
+      "en": "Sprocket's Logic Vault",
+      "text": "Sprockets Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-04-lighthouse/label": {
+      "src": "59370a3181c6c592",
+      "en": "Return to Maelstrom Lighthouse",
+      "text": "Zurück zum Mahlstrom-Leuchtturm"
+    },
+    "entities/trigger-trial-16-05-01/label": {
+      "src": "a4ee86ef74005d80",
+      "en": "How Does a while Loop Work?",
+      "text": "Wie funktioniert eine while-Schleife?"
+    },
+    "entities/trigger-trial-16-05-02/label": {
+      "src": "6532893fdd69c541",
+      "en": "The Runaway Brass Gear Loop",
+      "text": "Die durchdrehende Messingzahnrad-Schleife"
+    },
+    "entities/trigger-trial-16-05-03/label": {
+      "src": "c315ecb13cdc3212",
+      "en": "Wind the Brass Spring",
+      "text": "Zieh die Messingfeder auf"
+    },
+    "entities/trigger-trial-16-05-03b/label": {
+      "src": "9b60586897057033",
+      "en": "Count Up Four Gears (while)",
+      "text": "Zähle vier Zahnräder hoch (while)"
+    },
+    "entities/trigger-trial-16-05-04/label": {
+      "src": "e125fa911abbb151",
+      "en": "Countdown Timer",
+      "text": "Countdown-Timer"
+    },
+    "entities/trigger-trial-16-05-05/label": {
+      "src": "f892c7700af463b1",
+      "en": "Count Steps to 50",
+      "text": "Zähle Schritte bis 50"
+    },
+    "entities/trigger-trial-16-05-06/label": {
+      "src": "7ae700fdba4b8d4c",
+      "en": "Wind Sprocket's Mainspring (Boss)",
+      "text": "Zieh Sprockets Hauptfeder auf (Boss)"
+    },
+    "entities/vault-dragon-sprocket/label": {
+      "src": "7d26f7162b063256",
+      "en": "Sprocket's Logic Vault",
+      "text": "Sprockets Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-06-pendulum/label": {
+      "src": "fbe31835c317e8ae",
+      "en": "Portal to Pendulum Halls",
+      "text": "Portal zu den Pendelhallen"
+    },
+    "entities/chest-realm-16-05-courtyard-1/label": {
+      "src": "3e72ab20af4cd894",
+      "en": "Brass Courtyard Chest #1",
+      "text": "Messinghof-Truhe #1"
+    },
+    "entities/chest-realm-16-05-courtyard-2/label": {
+      "src": "3e72ae20af4cddad",
+      "en": "Brass Courtyard Chest #2",
+      "text": "Messinghof-Truhe #2"
+    },
+    "entities/chest-realm-16-05-courtyard-3/label": {
+      "src": "3e72ad20af4cdbfa",
+      "en": "Brass Courtyard Chest #3",
+      "text": "Messinghof-Truhe #3"
+    },
+    "entities/chest-realm-16-05-courtyard-4/label": {
+      "src": "3e72a820af4cd37b",
+      "en": "Brass Courtyard Chest #4",
+      "text": "Messinghof-Truhe #4"
+    },
+    "entities/chest-realm-16-05-courtyard-5/label": {
+      "src": "3e72a720af4cd1c8",
+      "en": "Brass Courtyard Chest #5",
+      "text": "Messinghof-Truhe #5"
+    },
+    "entities/chest-realm-16-05-courtyard-6/label": {
+      "src": "3e72aa20af4cd6e1",
+      "en": "Brass Courtyard Chest #6",
+      "text": "Messinghof-Truhe #6"
+    },
+    "entities/bonus-realm-16-05-courtyard/label": {
+      "src": "1ecdb88af8e31434",
+      "en": "Secret Rune: Sprocket's Stop-Check!",
+      "text": "Geheimrune: Sprockets Stopp-Test!"
+    },
+    "entities/egg-realm-16-05-courtyard-a/label": {
+      "src": "ea8ea02db4d7d26b",
+      "en": "Spinning Copper Top",
+      "text": "Kreiselnder Kupferkreisel"
+    },
+    "entities/egg-realm-16-05-courtyard-a/title": {
+      "src": "fd5074a3024e9edd",
+      "en": "The Loop That Forgot to Stop",
+      "text": "Die Schleife, die vergaß anzuhalten"
+    },
+    "entities/egg-realm-16-05-courtyard-a/message": {
+      "src": "0b3ad0a37087b54b",
+      "en": "A tiny wind-up top sits in a padded box with a sign: 'Spun for three weeks straight before Bram added turns += 1.'",
+      "text": "Ein winziger Aufziehkreisel liegt in einer gepolsterten Kiste mit einem Schild: 'Drehte sich drei Wochen am Stück, bevor Bram turns += 1 hinzugefügt hat.'"
+    },
+    "entities/egg-realm-16-05-courtyard-b/label": {
+      "src": "b15c04c37f28e0ae",
+      "en": "Oil Can Lunchbox",
+      "text": "Ölkännchen-Brotdose"
+    },
+    "entities/egg-realm-16-05-courtyard-b/title": {
+      "src": "070a3f31e015c3c1",
+      "en": "Sprocket's Snack Tin",
+      "text": "Sprockets Snackdose"
+    },
+    "entities/egg-realm-16-05-courtyard-b/message": {
+      "src": "f43a4ba2452c5120",
+      "en": "Inside the brass lunchbox are crunchy gear-shaped crackers! Pip sneaks one and gives it five stars out of five.",
+      "text": "In der Messing-Brotdose sind knusprige Cracker in Zahnradform! Pip stibitzt einen und gibt fünf von fünf Sternen."
+    },
+    "entities/rune-16-05-r1/label": {
+      "src": "cf3fba30ca0659cd",
+      "en": "Skill Rune: Tick the Brass Clock",
+      "text": "Übungsrune: Lass die Messinguhr ticken"
+    },
+    "entities/rune-16-05-r2/label": {
+      "src": "5c429f246f49d5ec",
+      "en": "Skill Rune: The Oil Pump Won't Start",
+      "text": "Übungsrune: Die Ölpumpe springt nicht an"
+    },
+    "entities/rune-16-05-r3/label": {
+      "src": "2faee8cb1e005226",
+      "en": "Skill Rune: Build Up the Steam",
+      "text": "Übungsrune: Baue den Dampf auf"
+    },
+    "entities/rune-16-05-r4/label": {
+      "src": "b771931f4bc2ad42",
+      "en": "Skill Rune: Call Out Each Cog",
+      "text": "Übungsrune: Rufe jedes Zahnrad auf"
+    },
+    "entities/rune-16-05-r5/label": {
+      "src": "b14d6ae36c28af33",
+      "en": "Skill Rune: Drain the Oil Can",
+      "text": "Übungsrune: Leere die Ölkanne"
+    },
+    "entities/rune-16-05-r6/label": {
+      "src": "f7a473b4f4047a3c",
+      "en": "Skill Rune: Heat the Brass Furnace",
+      "text": "Übungsrune: Heize den Messingofen auf"
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "09b581607c2f912b",
+      "en": "Crest Hall",
+      "text": "Wappenhalle"
+    },
+    "regions/realm-64-12-crest-r0/name": {
+      "src": "552d40285f11f008",
+      "en": "Crest Hall Camp",
+      "text": "Lager in der Wappenhalle"
+    },
+    "regions/realm-64-12-crest-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-64-12-crest-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-64-12-crest-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-64-12-crest-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-64-12-crest-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-64-12-crest-r6/name": {
+      "src": "493060aed1d81e58",
+      "en": "Crest's Logic Vault",
+      "text": "Crests Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-64-11-scale/label": {
+      "src": "25f4e3332aba3f36",
+      "en": "Portal back to Scale Court",
+      "text": "Portal zurück zum Schuppenhof"
+    },
+    "entities/trigger-trial-64-12-01/label": {
+      "src": "4fb73246f0d94062",
+      "en": "One Crest for Every Banner",
+      "text": "Ein Wappen für jedes Banner"
+    },
+    "entities/trigger-trial-64-12-02/label": {
+      "src": "1515311c5d7a25e7",
+      "en": "Every Banner Ends Up Named the Same",
+      "text": "Jedes Banner heißt am Ende gleich"
+    },
+    "entities/trigger-trial-64-12-03/label": {
+      "src": "d734764912bf5d91",
+      "en": "Give a Blueprint a Shared Mark",
+      "text": "Gib einem Bauplan ein gemeinsames Zeichen"
+    },
+    "entities/trigger-trial-64-12-04/label": {
+      "src": "c85f14cbb3c0a005",
+      "en": "Change the Shared Mark Once",
+      "text": "Ändere das gemeinsame Zeichen einmal"
+    },
+    "entities/trigger-trial-64-12-05/label": {
+      "src": "b8a51e94802f716c",
+      "en": "Read Both Kinds in One Line",
+      "text": "Lies beide Arten in einer Zeile"
+    },
+    "entities/trigger-trial-64-12-06/label": {
+      "src": "89c2f497b1d6fe69",
+      "en": "Raise Crest's Great Banner (Boss)",
+      "text": "Hisse Crests großes Banner (Boss)"
+    },
+    "entities/vault-dragon-crest/label": {
+      "src": "493060aed1d81e58",
+      "en": "Crest's Logic Vault",
+      "text": "Crests Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-64-05-workshop/label": {
+      "src": "bfc0b8ba76630eeb",
+      "en": "Portal to Poly-Forge Arena",
+      "text": "Portal zur Poly-Schmiede-Arena"
+    },
+    "entities/chest-realm-64-12-crest-1/label": {
+      "src": "48cc2b9a107e9962",
+      "en": "Crest Hall Chest #1",
+      "text": "Wappenhalle-Truhe #1"
+    },
+    "entities/chest-realm-64-12-crest-2/label": {
+      "src": "48cc2a9a107e97af",
+      "en": "Crest Hall Chest #2",
+      "text": "Wappenhalle-Truhe #2"
+    },
+    "entities/chest-realm-64-12-crest-3/label": {
+      "src": "48cc299a107e95fc",
+      "en": "Crest Hall Chest #3",
+      "text": "Wappenhalle-Truhe #3"
+    },
+    "entities/chest-realm-64-12-crest-4/label": {
+      "src": "48cc289a107e9449",
+      "en": "Crest Hall Chest #4",
+      "text": "Wappenhalle-Truhe #4"
+    },
+    "entities/chest-realm-64-12-crest-5/label": {
+      "src": "48cc279a107e9296",
+      "en": "Crest Hall Chest #5",
+      "text": "Wappenhalle-Truhe #5"
+    },
+    "entities/chest-realm-64-12-crest-6/label": {
+      "src": "48cc269a107e90e3",
+      "en": "Crest Hall Chest #6",
+      "text": "Wappenhalle-Truhe #6"
+    },
+    "entities/bonus-realm-64-12-crest/label": {
+      "src": "84e0edf88aa6b94a",
+      "en": "Secret Rune: Crest's Shared Mark Riddle",
+      "text": "Geheimrune: Crests Rätsel vom gemeinsamen Zeichen"
+    },
+    "entities/egg-realm-64-12-crest-a/label": {
+      "src": "58a7dbf1cd267a90",
+      "en": "Crooked Portrait Frame",
+      "text": "Schiefer Bilderrahmen"
+    },
+    "entities/egg-realm-64-12-crest-a/title": {
+      "src": "de4e658688b38711",
+      "en": "Painting You Can't Jump Into",
+      "text": "Gemälde, in das man nicht springen kann"
+    },
+    "entities/egg-realm-64-12-crest-a/message": {
+      "src": "f0ed56ae024e42f5",
+      "en": "Pip bonks his nose gently on a canvas of Bob-omb hills: 'Aww, this painting is solid wall! Worth checking just in case!'",
+      "text": "Pip stößt sich leicht die Nase an einer Leinwand mit Bob-omb-Hügeln: 'Och, dieses Gemälde ist eine feste Wand! War trotzdem einen Versuch wert!'"
+    },
+    "entities/egg-realm-64-12-crest-b/label": {
+      "src": "f8c35d3014652206",
+      "en": "Spilled Purple Paint",
+      "text": "Verschüttete lila Farbe"
+    },
+    "entities/egg-realm-64-12-crest-b/title": {
+      "src": "036ffa2230a45f80",
+      "en": "Lord Null's Art Class",
+      "text": "Lord Nulls Kunstunterricht"
+    },
+    "entities/egg-realm-64-12-crest-b/message": {
+      "src": "63b15ba092dfacd9",
+      "en": "A bucket of purple paint sits beside twenty stick-figure doodles of Null wearing a giant crown, titled: 'Me Being Super Tall and Cool.'",
+      "text": "Ein Eimer lila Farbe steht neben zwanzig Strichmännchen-Kritzeleien von Null mit einer riesigen Krone, mit dem Titel: 'Ich, supergroß und cool.'"
+    },
+    "entities/rune-64-12-r1/label": {
+      "src": "ed0ab131af7140a1",
+      "en": "Skill Rune: One Forge for Every Blade",
+      "text": "Übungsrune: Eine Schmiede für jede Klinge"
+    },
+    "entities/rune-64-12-r2/label": {
+      "src": "2207292fafe2145b",
+      "en": "Skill Rune: All the Lamps Share One Name",
+      "text": "Übungsrune: Alle Lampen teilen sich einen Namen"
+    },
+    "entities/rune-64-12-r3/label": {
+      "src": "a4b9bedc2ea7b718",
+      "en": "Skill Rune: Give the Shields One Maker",
+      "text": "Übungsrune: Gib den Schilden einen Schmied"
+    },
+    "entities/rune-64-12-r4/label": {
+      "src": "fbae220931798982",
+      "en": "Skill Rune: Repaint Every Helm at Once",
+      "text": "Übungsrune: Streiche alle Helme auf einmal um"
+    },
+    "entities/rune-64-12-r5/label": {
+      "src": "21a997aeea2f159f",
+      "en": "Skill Rune: Stamp a Full Shield Mark",
+      "text": "Übungsrune: Präge ein volles Schildzeichen"
+    },
+    "entities/rune-64-12-r6/label": {
+      "src": "6cd98899f41c9f67",
+      "en": "Skill Rune: Count the Shared and the Own",
+      "text": "Übungsrune: Zähle das Gemeinsame und das Eigene"
+    }
+  }
+}

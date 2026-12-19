@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "1529f225a9e7080d",
+      "en": "Magma Core",
+      "text": "Magmakern"
+    },
+    "regions/realm-16-12-core-r0/name": {
+      "src": "2724cf66b4dac48a",
+      "en": "Magma Core Camp",
+      "text": "Lager am Magmakern"
+    },
+    "regions/realm-16-12-core-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-12-core-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-12-core-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-12-core-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-12-core-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-12-core-r6/name": {
+      "src": "95397cc5b8cebe8c",
+      "en": "Crucible's Logic Vault",
+      "text": "Crucibles Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-11-vault/label": {
+      "src": "0a01a8662939096b",
+      "en": "Return to Potion Vault",
+      "text": "Zurück zum Trankgewölbe"
+    },
+    "entities/trigger-trial-16-12-01/label": {
+      "src": "17792dffd2cf44fc",
+      "en": "Functions + Dictionaries!",
+      "text": "Funktionen + Wörterbücher!"
+    },
+    "entities/trigger-trial-16-12-02/label": {
+      "src": "cb170a8d15450814",
+      "en": "Fix the Magma Key!",
+      "text": "Repariere den Magma-Schlüssel!"
+    },
+    "entities/trigger-trial-16-12-03/label": {
+      "src": "a0215a86587eb096",
+      "en": "Build a Recipe Function",
+      "text": "Baue eine Rezept-Funktion"
+    },
+    "entities/trigger-trial-16-12-04/label": {
+      "src": "7b6c7c4e084a0cfc",
+      "en": "Count Items in a Dict",
+      "text": "Gegenstände in einem Dict zählen"
+    },
+    "entities/trigger-trial-16-12-05/label": {
+      "src": "96f2d98cfb47e578",
+      "en": "Merge Two Dicts",
+      "text": "Zwei Dicts zusammenführen"
+    },
+    "entities/trigger-trial-16-12-06/label": {
+      "src": "93cdf20a49e31aba",
+      "en": "Cool Crucible's Magma Core (Act III Boss)",
+      "text": "Kühle Crucibles Magmakern (Akt-III-Boss)"
+    },
+    "entities/vault-dragon-crucible/label": {
+      "src": "95397cc5b8cebe8c",
+      "en": "Crucible's Logic Vault",
+      "text": "Crucibles Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-13-clouddock/label": {
+      "src": "afe1ed6d137fd1b4",
+      "en": "Portal to Cloud Dock",
+      "text": "Portal zum Wolkendock"
+    },
+    "entities/chest-realm-16-12-core-1/label": {
+      "src": "c7908d306d32fa84",
+      "en": "Magma Core Chest #1",
+      "text": "Magmakern-Truhe #1"
+    },
+    "entities/chest-realm-16-12-core-2/label": {
+      "src": "c79090306d32ff9d",
+      "en": "Magma Core Chest #2",
+      "text": "Magmakern-Truhe #2"
+    },
+    "entities/chest-realm-16-12-core-3/label": {
+      "src": "c7908f306d32fdea",
+      "en": "Magma Core Chest #3",
+      "text": "Magmakern-Truhe #3"
+    },
+    "entities/chest-realm-16-12-core-4/label": {
+      "src": "c7908a306d32f56b",
+      "en": "Magma Core Chest #4",
+      "text": "Magmakern-Truhe #4"
+    },
+    "entities/chest-realm-16-12-core-5/label": {
+      "src": "c79089306d32f3b8",
+      "en": "Magma Core Chest #5",
+      "text": "Magmakern-Truhe #5"
+    },
+    "entities/chest-realm-16-12-core-6/label": {
+      "src": "c7908c306d32f8d1",
+      "en": "Magma Core Chest #6",
+      "text": "Magmakern-Truhe #6"
+    },
+    "entities/bonus-realm-16-12-core/label": {
+      "src": "d576cc166431a2da",
+      "en": "Secret Rune: Crucible's Act III Riddle!",
+      "text": "Geheimrune: Crucibles Akt-III-Rätsel!"
+    },
+    "entities/egg-realm-16-12-core-a/label": {
+      "src": "81af156464b76cf8",
+      "en": "Long Iron Marshmallow Stick",
+      "text": "Langer eiserner Marshmallow-Stock"
+    },
+    "entities/egg-realm-16-12-core-a/title": {
+      "src": "091a6ed76fff65f9",
+      "en": "Caldera Campfire Champ",
+      "text": "Krater-Lagerfeuer-Champion"
+    },
+    "entities/egg-realm-16-12-core-a/message": {
+      "src": "be6e19bac4a03ee8",
+      "en": "Crucible left a note by a lava vent: 'Hold marshmallow 3 feet above magma for 2 seconds. Golden brown every single time!'",
+      "text": "Crucible hat an einem Lavaschlot eine Notiz hinterlassen: 'Marshmallow 1 Meter über das Magma halten, 2 Sekunden lang. Jedes Mal perfekt goldbraun!'"
+    },
+    "entities/egg-realm-16-12-core-b/label": {
+      "src": "f80fcf5cd3729af1",
+      "en": "Stone Game Cartridge",
+      "text": "Steinerne Spielkassette"
+    },
+    "entities/egg-realm-16-12-core-b/title": {
+      "src": "16a5daffcd6bc439",
+      "en": "Ancient 16-Bit Cartridge",
+      "text": "Uralte 16-Bit-Kassette"
+    },
+    "entities/egg-realm-16-12-core-b/message": {
+      "src": "658a429a8dd2b96b",
+      "en": "A carved stone cartridge says: 'Dragon Quest of Pyria, 1994 Edition. Never blow dust into the lava slot!'",
+      "text": "Auf einer gemeißelten Steinkassette steht: 'Dragon Quest of Pyria, Ausgabe 1994. Niemals Staub in den Lavaschlitz pusten!'"
+    },
+    "entities/rune-16-12-r1/label": {
+      "src": "2d0f5fa975734cfe",
+      "en": "Skill Rune: Golem Health Check",
+      "text": "Übungsrune: Golem-Gesundheitscheck"
+    },
+    "entities/rune-16-12-r2/label": {
+      "src": "0607e22d09b731b9",
+      "en": "Skill Rune: The Coal Bin Mix-Up",
+      "text": "Übungsrune: Das Kohlenkisten-Durcheinander"
+    },
+    "entities/rune-16-12-r3/label": {
+      "src": "f8bf09296f8896eb",
+      "en": "Skill Rune: Triple the Lava Heat",
+      "text": "Übungsrune: Verdreifache die Lavahitze"
+    },
+    "entities/rune-16-12-r4/label": {
+      "src": "6b99bc7a55e55024",
+      "en": "Skill Rune: Count the Lava Rocks",
+      "text": "Übungsrune: Zähle die Lavasteine"
+    },
+    "entities/rune-16-12-r5/label": {
+      "src": "a2e7a91c126d1032",
+      "en": "Skill Rune: Pack Two Bags",
+      "text": "Übungsrune: Packe zwei Beutel zusammen"
+    },
+    "entities/rune-16-12-r6/label": {
+      "src": "2cc1afa89df0609f",
+      "en": "Skill Rune: Total Ore After the Merge",
+      "text": "Übungsrune: Gesamtes Erz nach dem Zusammenführen"
+    }
+  }
+}

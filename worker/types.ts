@@ -52,7 +52,7 @@ export type DifficultyMode = 'explorer' | 'standard' | 'challenge';
  * Locales a hero may be set to. Must stay in step with SUPPORTED_LOCALES in
  * web/js/i18n.js; `npm run test:i18n` fails if the two lists diverge.
  */
-export const SUPPORTED_LOCALES = ['en'] as const;
+export const SUPPORTED_LOCALES = ['en', 'de'] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 

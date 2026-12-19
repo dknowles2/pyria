@@ -1,0 +1,215 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "c56f9e21a2adb681",
+      "en": "Obsidian Keep",
+      "text": "Obsidianburg"
+    },
+    "regions/realm-07-keep-r0/name": {
+      "src": "18083e8a873c2f8e",
+      "en": "Obsidian Keep Camp",
+      "text": "Lager an der Obsidianburg"
+    },
+    "regions/realm-07-keep-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-07-keep-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-07-keep-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-07-keep-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-07-keep-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-07-keep-r6/name": {
+      "src": "cc045d1d1aa56112",
+      "en": "Gale's Logic Vault",
+      "text": "Gales Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-06-crypt/label": {
+      "src": "f5aabdd9569b0370",
+      "en": "Return to Sunken Crypt",
+      "text": "Zurück zur Versunkenen Gruft"
+    },
+    "entities/trigger-trial-07-01/label": {
+      "src": "1ee6fefc62944c18",
+      "en": "Predict the Wind Loop!",
+      "text": "Sage die Wind-Schleife voraus!"
+    },
+    "entities/trigger-trial-07-02/label": {
+      "src": "98829e84cb1d3e6f",
+      "en": "Fix the Broken Wind Loop!",
+      "text": "Repariere die kaputte Wind-Schleife!"
+    },
+    "entities/trigger-trial-07-02b/label": {
+      "src": "590bcf764baaba06",
+      "en": "The Un-Indented Gale Loop",
+      "text": "Die nicht eingerückte Sturm-Schleife"
+    },
+    "entities/trigger-trial-07-03/label": {
+      "src": "9a28e114d1bbb45e",
+      "en": "Sound the Four Gale Horns",
+      "text": "Blase die vier Sturmhörner"
+    },
+    "entities/trigger-trial-07-03b/label": {
+      "src": "b0c1c0924983c0f2",
+      "en": "Peek at the Loop Variable",
+      "text": "Schau in die Schleifen-Variable"
+    },
+    "entities/trigger-trial-07-04/label": {
+      "src": "7871fef547305339",
+      "en": "Cheer the Sky Tower",
+      "text": "Juble dem Himmelsturm zu"
+    },
+    "entities/trigger-trial-07-04b/label": {
+      "src": "846a2e79cac35800",
+      "en": "Charge Up With += in a Loop",
+      "text": "Lade mit += in einer Schleife auf"
+    },
+    "entities/trigger-trial-07-05/label": {
+      "src": "04fb9293ed69f898",
+      "en": "Count the Rune Letters",
+      "text": "Zähle die Runenbuchstaben"
+    },
+    "entities/trigger-trial-07-06/label": {
+      "src": "7b0c377fd772c318",
+      "en": "Charge Gale's Five Wind Turbines (Boss)",
+      "text": "Lade Gales fünf Windräder auf (Boss)"
+    },
+    "entities/vault-dragon-gale/label": {
+      "src": "cc045d1d1aa56112",
+      "en": "Gale's Logic Vault",
+      "text": "Gales Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-08-citadel/label": {
+      "src": "cb1cbe35d306f473",
+      "en": "Portal to Null's Pixel Citadel",
+      "text": "Portal zu Nulls Pixel-Zitadelle"
+    },
+    "entities/chest-realm-07-keep-1/label": {
+      "src": "569acee2af778dd0",
+      "en": "Obsidian Keep Chest #1",
+      "text": "Obsidianburg-Truhe #1"
+    },
+    "entities/chest-realm-07-keep-2/label": {
+      "src": "569ad1e2af7792e9",
+      "en": "Obsidian Keep Chest #2",
+      "text": "Obsidianburg-Truhe #2"
+    },
+    "entities/chest-realm-07-keep-3/label": {
+      "src": "569ad0e2af779136",
+      "en": "Obsidian Keep Chest #3",
+      "text": "Obsidianburg-Truhe #3"
+    },
+    "entities/chest-realm-07-keep-4/label": {
+      "src": "569ad3e2af77964f",
+      "en": "Obsidian Keep Chest #4",
+      "text": "Obsidianburg-Truhe #4"
+    },
+    "entities/chest-realm-07-keep-5/label": {
+      "src": "569ad2e2af77949c",
+      "en": "Obsidian Keep Chest #5",
+      "text": "Obsidianburg-Truhe #5"
+    },
+    "entities/chest-realm-07-keep-6/label": {
+      "src": "569ad5e2af7799b5",
+      "en": "Obsidian Keep Chest #6",
+      "text": "Obsidianburg-Truhe #6"
+    },
+    "entities/bonus-realm-07-keep/label": {
+      "src": "e6056c078aee1e33",
+      "en": "Secret Rune: Gale's Backwards Riddle!",
+      "text": "Geheimrune: Gales Rückwärts-Rätsel!"
+    },
+    "entities/egg-realm-07-keep-a/label": {
+      "src": "2c1ce1ec22d6c1b7",
+      "en": "Wind-Swept Homework",
+      "text": "Vom Wind verwehte Hausaufgaben"
+    },
+    "entities/egg-realm-07-keep-a/title": {
+      "src": "e68901697fc62b1d",
+      "en": "Lord Null's Loop Homework",
+      "text": "Lord Nulls Schleifen-Hausaufgaben"
+    },
+    "entities/egg-realm-07-keep-a/message": {
+      "src": "7632bc1735838a51",
+      "en": "A crumpled scroll blows against the battlements: 'I will not copy-paste the same spell 100 times.' Lord Null wrote it 99 times by hand instead of using a for loop.",
+      "text": "Eine zerknüllte Schriftrolle weht gegen die Zinnen: 'Ich werde denselben Zauber nicht 100-mal kopieren und einfügen.' Lord Null hat es 99-mal von Hand geschrieben, statt eine for-Schleife zu benutzen."
+    },
+    "entities/egg-realm-07-keep-b/label": {
+      "src": "b6e8a1c31e8fb3c5",
+      "en": "Spinning Weather Vane",
+      "text": "Wirbelnde Wetterfahne"
+    },
+    "entities/egg-realm-07-keep-b/title": {
+      "src": "e7c247fcf4329340",
+      "en": "Paraglider Launch Pad",
+      "text": "Paragleiter-Startplatz"
+    },
+    "entities/egg-realm-07-keep-b/message": {
+      "src": "bf35f6cd13a23c75",
+      "en": "Pip spreads his little wings in the updraft: 'Look, no green stamina wheel! Wait until we rescue Gale and catch a real tailwind!'",
+      "text": "Pip breitet seine kleinen Flügel im Aufwind aus: 'Schau mal, kein grüner Ausdauerkreis! Warte ab, bis wir Gale retten und echten Rückenwind bekommen!'"
+    },
+    "entities/rune-07-r1/label": {
+      "src": "e3aa33001bbc17b1",
+      "en": "Skill Rune: The Still Flag Loop",
+      "text": "Übungsrune: Die stille Flaggen-Schleife"
+    },
+    "entities/rune-07-r2/label": {
+      "src": "b65d2cfa178732b9",
+      "en": "Skill Rune: The Flat Kite Loop",
+      "text": "Übungsrune: Die schlaffe Drachen-Schleife"
+    },
+    "entities/rune-07-r3/label": {
+      "src": "7d71c8df6e95f50a",
+      "en": "Skill Rune: Ring the Tower Bells",
+      "text": "Übungsrune: Läute die Turmglocken"
+    },
+    "entities/rune-07-r4/label": {
+      "src": "90a758b229794bb2",
+      "en": "Skill Rune: Call the Four Winds",
+      "text": "Übungsrune: Rufe die vier Winde"
+    },
+    "entities/rune-07-r5/label": {
+      "src": "6199c3e9e5205078",
+      "en": "Skill Rune: Fill the Sails",
+      "text": "Übungsrune: Fülle die Segel"
+    },
+    "entities/rune-07-r6/label": {
+      "src": "7d5f53e8bdde5a3b",
+      "en": "Skill Rune: Count Gale's Secret Name",
+      "text": "Übungsrune: Zähle Gales geheimen Namen"
+    }
+  }
+}

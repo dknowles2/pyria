@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "69b7dae52a5049a9",
+      "en": "Hive Gallery",
+      "text": "Wabengalerie"
+    },
+    "regions/realm-64-02-courtyard-r0/name": {
+      "src": "696e9f207ea4ccb6",
+      "en": "Hive Gallery Camp",
+      "text": "Lager in der Wabengalerie"
+    },
+    "regions/realm-64-02-courtyard-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-64-02-courtyard-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-64-02-courtyard-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-64-02-courtyard-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-64-02-courtyard-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-64-02-courtyard-r6/name": {
+      "src": "a1ef3b4427c7a133",
+      "en": "Hive's Logic Vault",
+      "text": "Hives Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-64-09-mounting/label": {
+      "src": "9d711dd008b329f6",
+      "en": "Portal back to Mounting Bay",
+      "text": "Portal zurück zur Montagebucht"
+    },
+    "entities/trigger-trial-64-10-01/label": {
+      "src": "645e9e7f2352398e",
+      "en": "An Object Holding a Whole List",
+      "text": "Ein Objekt mit einer ganzen Liste"
+    },
+    "entities/trigger-trial-64-10-02/label": {
+      "src": "84576606e6ad47e5",
+      "en": "The Hive Counts Itself",
+      "text": "Der Stock zählt sich selbst"
+    },
+    "entities/trigger-trial-64-10-03/label": {
+      "src": "8b57cbcc35c8c5b8",
+      "en": "Build a Hive Around a Swarm",
+      "text": "Baue einen Stock um einen Schwarm"
+    },
+    "entities/trigger-trial-64-10-04/label": {
+      "src": "ab6c9b3f5719f159",
+      "en": "Total the Hive's Honey",
+      "text": "Zähle den Honig des Stocks zusammen"
+    },
+    "entities/trigger-trial-64-10-05/label": {
+      "src": "6d2a260055152ba1",
+      "en": "Let a New Bee Join",
+      "text": "Lass eine neue Biene dazukommen"
+    },
+    "entities/trigger-trial-64-10-06/label": {
+      "src": "052f0e2b02497fe8",
+      "en": "Wake Hive's Great Gallery (Boss)",
+      "text": "Wecke Hives große Galerie (Boss)"
+    },
+    "entities/vault-dragon-hive/label": {
+      "src": "a1ef3b4427c7a133",
+      "en": "Hive's Logic Vault",
+      "text": "Hives Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-64-11-scale/label": {
+      "src": "f4f980f13124df09",
+      "en": "Portal to Scale Court",
+      "text": "Portal zum Schuppenhof"
+    },
+    "entities/chest-realm-64-10-hive-1/label": {
+      "src": "447e018ae8ba9df8",
+      "en": "Hive Gallery Chest #1",
+      "text": "Wabengalerie-Truhe #1"
+    },
+    "entities/chest-realm-64-10-hive-2/label": {
+      "src": "447e048ae8baa311",
+      "en": "Hive Gallery Chest #2",
+      "text": "Wabengalerie-Truhe #2"
+    },
+    "entities/chest-realm-64-10-hive-3/label": {
+      "src": "447e038ae8baa15e",
+      "en": "Hive Gallery Chest #3",
+      "text": "Wabengalerie-Truhe #3"
+    },
+    "entities/chest-realm-64-10-hive-4/label": {
+      "src": "447e068ae8baa677",
+      "en": "Hive Gallery Chest #4",
+      "text": "Wabengalerie-Truhe #4"
+    },
+    "entities/chest-realm-64-10-hive-5/label": {
+      "src": "447e058ae8baa4c4",
+      "en": "Hive Gallery Chest #5",
+      "text": "Wabengalerie-Truhe #5"
+    },
+    "entities/chest-realm-64-10-hive-6/label": {
+      "src": "447e088ae8baa9dd",
+      "en": "Hive Gallery Chest #6",
+      "text": "Wabengalerie-Truhe #6"
+    },
+    "entities/bonus-realm-64-10-hive/label": {
+      "src": "95612c2a8c375476",
+      "en": "Secret Rune: Hive's Growing Swarm Riddle",
+      "text": "Geheimrune: Hives Rätsel vom wachsenden Schwarm"
+    },
+    "entities/egg-realm-64-10-hive-a/label": {
+      "src": "13ee26cc5732fe72",
+      "en": "Golden Puzzle Piece",
+      "text": "Goldenes Puzzleteil"
+    },
+    "entities/egg-realm-64-10-hive-a/title": {
+      "src": "686ecabfbd9d013d",
+      "en": "Jiggy in the Honeycomb",
+      "text": "Jiggy in der Honigwabe"
+    },
+    "entities/egg-realm-64-10-hive-a/message": {
+      "src": "56eb4c91ac2ac781",
+      "en": "A bright golden jigsaw piece hums inside an alcove! Pip hums a cheerful banjo tune: 'Only 99 more golden puzzle pieces to collect!'",
+      "text": "Ein strahlend goldenes Puzzleteil summt in einer Nische! Pip summt eine fröhliche Banjo-Melodie: 'Nur noch 99 goldene Puzzleteile zu sammeln!'"
+    },
+    "entities/egg-realm-64-10-hive-b/label": {
+      "src": "a6e62db1cf00beac",
+      "en": "Sticky Honey Jar",
+      "text": "Klebriges Honigglas"
+    },
+    "entities/egg-realm-64-10-hive-b/title": {
+      "src": "b7f3f5a98361dfac",
+      "en": "Lord Null's Snack Regret",
+      "text": "Lord Nulls Snack-Reue"
+    },
+    "entities/egg-realm-64-10-hive-b/message": {
+      "src": "9eea8189375ec526",
+      "en": "An empty honey pot has a purple fingerprint and a note: 'Tried to bribe the clockwork bees with jam. Got chased down three flights of stairs.'",
+      "text": "Auf einem leeren Honigtopf klebt ein lila Fingerabdruck und ein Zettel: 'Habe versucht, die Uhrwerk-Bienen mit Marmelade zu bestechen. Wurde drei Treppen hinuntergejagt.'"
+    },
+    "entities/rune-64-10-r1/label": {
+      "src": "06b89b03570b20ba",
+      "en": "Skill Rune: Count the Nest's Eggs",
+      "text": "Übungsrune: Zähle die Eier im Nest"
+    },
+    "entities/rune-64-10-r2/label": {
+      "src": "90a74ada8df9d56a",
+      "en": "Skill Rune: The Rack Measures Itself",
+      "text": "Übungsrune: Das Regal misst sich selbst"
+    },
+    "entities/rune-64-10-r3/label": {
+      "src": "274a9d7317706b26",
+      "en": "Skill Rune: Build a Crate of Shards",
+      "text": "Übungsrune: Baue eine Kiste voller Splitter"
+    },
+    "entities/rune-64-10-r4/label": {
+      "src": "0c9fa75a798e8ebf",
+      "en": "Skill Rune: Weigh the Whole Crate",
+      "text": "Übungsrune: Wiege die ganze Kiste"
+    },
+    "entities/rune-64-10-r5/label": {
+      "src": "bc1e4a94a1e010b9",
+      "en": "Skill Rune: Add a Shard to the Crate",
+      "text": "Übungsrune: Lege einen Splitter in die Kiste"
+    },
+    "entities/rune-64-10-r6/label": {
+      "src": "d1b94bc4e59f007d",
+      "en": "Skill Rune: Count the Bright Shards Only",
+      "text": "Übungsrune: Zähle nur die hellen Splitter"
+    }
+  }
+}

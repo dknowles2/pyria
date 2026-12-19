@@ -1,0 +1,205 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "60890546a67cdd7d",
+      "en": "Mossy Ruins",
+      "text": "Moosruinen"
+    },
+    "regions/ruin-vestibule/name": {
+      "src": "93ffe084c791e1e1",
+      "en": "Mossy Vestibule",
+      "text": "Moosige Vorhalle"
+    },
+    "regions/pillar-courtyard/name": {
+      "src": "af4dcf4a7919b5cd",
+      "en": "Collapsed Pillar Courtyard",
+      "text": "Hof der eingestürzten Säulen"
+    },
+    "regions/sunken-cistern/name": {
+      "src": "8f0d0e0c08108a0b",
+      "en": "Sunken Cistern",
+      "text": "Versunkene Zisterne"
+    },
+    "regions/torchlight-gallery/name": {
+      "src": "d8ba918d916accb1",
+      "en": "Torchlight Gallery",
+      "text": "Fackelgalerie"
+    },
+    "regions/golem-forge/name": {
+      "src": "5e1e97bbee5cfe18",
+      "en": "Ancient Golem Forge",
+      "text": "Uralte Golemschmiede"
+    },
+    "regions/ancient-treasury/name": {
+      "src": "7c626a818bd5adc8",
+      "en": "Ancient Treasury",
+      "text": "Uralte Schatzkammer"
+    },
+    "regions/pebble-logic-vault/name": {
+      "src": "54ec527f8ed748a5",
+      "en": "Pebble's Logic Vault",
+      "text": "Pebbles Logik-Gewölbe"
+    },
+    "entities/trigger-trial-02-01/label": {
+      "src": "9fae30b75cd8d379",
+      "en": "Moss Stone Pillars (Trial 2.1)",
+      "text": "Moosstein-Säulen (Prüfung 2.1)"
+    },
+    "entities/trigger-trial-02-02/label": {
+      "src": "85ec3436d2ec308a",
+      "en": "Broken Chasm Bridge (Trial 2.2)",
+      "text": "Kaputte Abgrundbrücke (Prüfung 2.2)"
+    },
+    "entities/trigger-trial-02-02b/label": {
+      "src": "b65dbb140e1a02bc",
+      "en": "A String Inside a Variable Box!",
+      "text": "Ein String in einer Variablen-Box!"
+    },
+    "entities/trigger-trial-02-02c/label": {
+      "src": "c4c27341d6e037ee",
+      "en": "The Quoted Dragon Name",
+      "text": "Der Drachenname in Anführungszeichen"
+    },
+    "entities/trigger-trial-02-02d/label": {
+      "src": "b924075b50e6b9b5",
+      "en": "Glue Two String Variables!",
+      "text": "Klebe zwei String-Variablen zusammen!"
+    },
+    "entities/trigger-trial-02-03/label": {
+      "src": "0229fa60c26b6b2d",
+      "en": "Cistern Treasure Gate (Trial 2.3)",
+      "text": "Schatztor der Zisterne (Prüfung 2.3)"
+    },
+    "entities/trigger-trial-02-03b/label": {
+      "src": "4eeca772d8adc3d7",
+      "en": "Add Two Variable Boxes",
+      "text": "Addiere zwei Variablen-Boxen"
+    },
+    "entities/trigger-trial-02-04/label": {
+      "src": "7b103419da3c6077",
+      "en": "Torchlight Gallery Gate (Trial 2.4)",
+      "text": "Tor der Fackelgalerie (Prüfung 2.4)"
+    },
+    "entities/trigger-trial-02-04b/label": {
+      "src": "efe099f56407b1d6",
+      "en": "Level Up a Variable Box",
+      "text": "Werte eine Variablen-Box auf"
+    },
+    "entities/trigger-trial-02-05/label": {
+      "src": "d5b7127c0e4d1647",
+      "en": "Golem Bridge Seal (Trial 2.5)",
+      "text": "Siegel der Golembrücke (Prüfung 2.5)"
+    },
+    "entities/trigger-trial-02-06/label": {
+      "src": "81a1515bd30688f2",
+      "en": "Pebble's Sanctum Lock (Trial 2.6)",
+      "text": "Pebbles Heiligtumsschloss (Prüfung 2.6)"
+    },
+    "entities/vault-pebble/label": {
+      "src": "54ec527f8ed748a5",
+      "en": "Pebble's Logic Vault",
+      "text": "Pebbles Logik-Gewölbe"
+    },
+    "entities/portal-to-cavern/label": {
+      "src": "aa688b236b4f2ada",
+      "en": "Portal to Cinder Cavern",
+      "text": "Portal zur Gluthöhle"
+    },
+    "entities/chest-02-01/label": {
+      "src": "1d5a8ef07c8f37a2",
+      "en": "Entry Crypt Chest",
+      "text": "Truhe in der Eingangsgruft"
+    },
+    "entities/chest-02-02/label": {
+      "src": "45c528eac74d74ff",
+      "en": "Collapsed Pillar Chest",
+      "text": "Truhe bei den eingestürzten Säulen"
+    },
+    "entities/chest-02-03/label": {
+      "src": "927e0ccdb0f652ea",
+      "en": "Sunken Cistern Chest",
+      "text": "Truhe der versunkenen Zisterne"
+    },
+    "entities/chest-02-04/label": {
+      "src": "5590ae424cd61698",
+      "en": "Torchlight Gallery Chest",
+      "text": "Truhe der Fackelgalerie"
+    },
+    "entities/chest-02-05/label": {
+      "src": "36d7ef2ae6ded9e5",
+      "en": "Golem Forge Chest",
+      "text": "Truhe der Golemschmiede"
+    },
+    "entities/chest-02-06/label": {
+      "src": "3a1dacf7efa1b6dd",
+      "en": "Ancient Treasury Chest",
+      "text": "Truhe der uralten Schatzkammer"
+    },
+    "entities/bonus-trial-02/label": {
+      "src": "f8c463a6facdb144",
+      "en": "Secret Rune: The Jammed Gold Counter",
+      "text": "Geheimrune: Der klemmende Goldzähler"
+    },
+    "entities/egg-02-a/label": {
+      "src": "f72c3cef84e7cad5",
+      "en": "Floating Invisible Stair",
+      "text": "Schwebende unsichtbare Treppe"
+    },
+    "entities/egg-02-a/title": {
+      "src": "43e7c2b55581a6f6",
+      "en": "Obby Checkpoint #99",
+      "text": "Obby-Checkpoint #99"
+    },
+    "entities/egg-02-a/message": {
+      "src": "ba964e60721422c2",
+      "en": "A tiny Roblox-style glowing neon pad beeps under your boots: 'CHECKPOINT REACHED! Warning: lava bricks ahead in Realm 3, no jumping over them!'",
+      "text": "Eine winzige leuchtende Neonplatte im Roblox-Stil piept unter deinen Stiefeln: 'CHECKPOINT ERREICHT! Achtung: In Reich 3 warten Lavasteine, nicht drüberspringen!'"
+    },
+    "entities/egg-02-b/label": {
+      "src": "7a9ad9711a5a59a8",
+      "en": "Carved Wing Print",
+      "text": "Eingemeißelter Flügelabdruck"
+    },
+    "entities/egg-02-b/title": {
+      "src": "5256f2cb2e66f75c",
+      "en": "Night Fury Claw Marks",
+      "text": "Nachtschatten-Krallenspuren"
+    },
+    "entities/egg-02-b/message": {
+      "src": "296f4f38f0726754",
+      "en": "Sleek black dragon scales shimmer on the mossy stone! Pip whispers: 'Whoa... I think a Night Fury stopped by here for fish snacks!'",
+      "text": "Glatte schwarze Drachenschuppen glänzen auf dem moosigen Stein! Pip flüstert: 'Whoa... Ich glaube, hier hat ein Nachtschatten für Fisch-Snacks angehalten!'"
+    },
+    "entities/rune-02-r1/label": {
+      "src": "ce6e52ec0f585110",
+      "en": "Skill Rune: The Mixed-Up Moss Counter",
+      "text": "Übungsrune: Der verwechselte Mooszähler"
+    },
+    "entities/rune-02-r2/label": {
+      "src": "4bc0c9a13e41f1e2",
+      "en": "Skill Rune: Pebble's Lost Snack",
+      "text": "Übungsrune: Pebbles verlorener Snack"
+    },
+    "entities/rune-02-r3/label": {
+      "src": "0b08b96d26b0c5ef",
+      "en": "Skill Rune: Name the Old Statue",
+      "text": "Übungsrune: Benenne die alte Statue"
+    },
+    "entities/rune-02-r4/label": {
+      "src": "6a5037c8fb2e74df",
+      "en": "Skill Rune: Count the Mushrooms",
+      "text": "Übungsrune: Zähle die Pilze"
+    },
+    "entities/rune-02-r5/label": {
+      "src": "536963e0afb70168",
+      "en": "Skill Rune: Vines on the Pillars",
+      "text": "Übungsrune: Ranken an den Säulen"
+    },
+    "entities/rune-02-r6/label": {
+      "src": "13c999001fc1b496",
+      "en": "Skill Rune: Bram Buys a Hammer",
+      "text": "Übungsrune: Bram kauft einen Hammer"
+    }
+  }
+}

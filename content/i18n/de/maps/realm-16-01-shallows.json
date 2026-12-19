@@ -1,0 +1,210 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "c451314ea71e84c3",
+      "en": "Coral Shallows",
+      "text": "Korallenuntiefen"
+    },
+    "regions/realm-16-01-shallows-r0/name": {
+      "src": "2b585d4667ec05a0",
+      "en": "Coral Shallows Camp",
+      "text": "Lager der Korallenuntiefen"
+    },
+    "regions/realm-16-01-shallows-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-01-shallows-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-01-shallows-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-01-shallows-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-01-shallows-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-01-shallows-r6/name": {
+      "src": "9088fe3f3b6f7897",
+      "en": "Ripple's Logic Vault",
+      "text": "Ripples Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-08-citadel/label": {
+      "src": "a92db79911c7a02f",
+      "en": "Return to Null's Pixel Citadel",
+      "text": "Zurück zu Nulls Pixel-Zitadelle"
+    },
+    "entities/trigger-trial-16-01-00/label": {
+      "src": "87df25c7ad20c310",
+      "en": "Meet print(): say()'s Real Name!",
+      "text": "Lerne print() kennen: den echten Namen von say()!"
+    },
+    "entities/trigger-trial-16-01-01/label": {
+      "src": "fb1075c4e266a24e",
+      "en": "Peek Inside a List!",
+      "text": "Schau in eine Liste!"
+    },
+    "entities/trigger-trial-16-01-02/label": {
+      "src": "50dfcdd3cd427b22",
+      "en": "Fix the Missing Bracket!",
+      "text": "Repariere die fehlende Klammer!"
+    },
+    "entities/trigger-trial-16-01-02b/label": {
+      "src": "a728536c2065aa1f",
+      "en": "Grab & Print Two Crystals",
+      "text": "Schnappe & zeige zwei Kristalle"
+    },
+    "entities/trigger-trial-16-01-03/label": {
+      "src": "dc111a5968af332f",
+      "en": "Grab First & Last Crystal",
+      "text": "Schnappe den ersten & letzten Kristall"
+    },
+    "entities/trigger-trial-16-01-04/label": {
+      "src": "ef9bfd67ef375130",
+      "en": "Add a Pearl with .append()",
+      "text": "Füge mit .append() eine Perle hinzu"
+    },
+    "entities/trigger-trial-16-01-05/label": {
+      "src": "430a3cb463d03488",
+      "en": "Swap a Broken Reef Tile",
+      "text": "Tausche eine kaputte Riff-Kachel aus"
+    },
+    "entities/trigger-trial-16-01-06/label": {
+      "src": "78ae376e5270f717",
+      "en": "Chart the Reef Crystals (Ripple Boss)",
+      "text": "Kartiere die Riff-Kristalle (Ripple-Boss)"
+    },
+    "entities/vault-dragon-ripple/label": {
+      "src": "9088fe3f3b6f7897",
+      "en": "Ripple's Logic Vault",
+      "text": "Ripples Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-02-market/label": {
+      "src": "bbbd49e49d6735ee",
+      "en": "Portal to Driftwood Market",
+      "text": "Portal zum Treibholzmarkt"
+    },
+    "entities/chest-realm-16-01-shallows-1/label": {
+      "src": "45bf7f281c84935a",
+      "en": "Coral Shallows Chest #1",
+      "text": "Korallenuntiefen-Truhe #1"
+    },
+    "entities/chest-realm-16-01-shallows-2/label": {
+      "src": "45bf7e281c8491a7",
+      "en": "Coral Shallows Chest #2",
+      "text": "Korallenuntiefen-Truhe #2"
+    },
+    "entities/chest-realm-16-01-shallows-3/label": {
+      "src": "45bf7d281c848ff4",
+      "en": "Coral Shallows Chest #3",
+      "text": "Korallenuntiefen-Truhe #3"
+    },
+    "entities/chest-realm-16-01-shallows-4/label": {
+      "src": "45bf7c281c848e41",
+      "en": "Coral Shallows Chest #4",
+      "text": "Korallenuntiefen-Truhe #4"
+    },
+    "entities/chest-realm-16-01-shallows-5/label": {
+      "src": "45bf7b281c848c8e",
+      "en": "Coral Shallows Chest #5",
+      "text": "Korallenuntiefen-Truhe #5"
+    },
+    "entities/chest-realm-16-01-shallows-6/label": {
+      "src": "45bf7a281c848adb",
+      "en": "Coral Shallows Chest #6",
+      "text": "Korallenuntiefen-Truhe #6"
+    },
+    "entities/bonus-realm-16-01-shallows/label": {
+      "src": "ba5ddb19264b762d",
+      "en": "Secret Rune: Ripple's Last-Item Riddle",
+      "text": "Geheimrune: Ripples Letztes-Element-Rätsel"
+    },
+    "entities/egg-realm-16-01-shallows-a/label": {
+      "src": "1a326af7f3bb5abf",
+      "en": "Hermit Crab Signpost",
+      "text": "Einsiedlerkrebs-Wegweiser"
+    },
+    "entities/egg-realm-16-01-shallows-a/title": {
+      "src": "f512be5150fb4d1e",
+      "en": "Crab's Indexing Tip",
+      "text": "Index-Tipp vom Krebs"
+    },
+    "entities/egg-realm-16-01-shallows-a/message": {
+      "src": "5b904b2abbd6cd67",
+      "en": "A tiny hermit crab waves a wooden sign: 'Shell #0 is my starter home. Shell #-1 is my beach mansion at the end of the row!'",
+      "text": "Ein winziger Einsiedlerkrebs winkt mit einem Holzschild: 'Muschel #0 ist mein erstes Häuschen. Muschel #-1 ist meine Strandvilla am Ende der Reihe!'"
+    },
+    "entities/egg-realm-16-01-shallows-b/label": {
+      "src": "1597c5354887dc8b",
+      "en": "Soggy Purple Notebook",
+      "text": "Durchweichtes lila Notizbuch"
+    },
+    "entities/egg-realm-16-01-shallows-b/title": {
+      "src": "f3e523fd48d2cfdc",
+      "en": "Lord Null's Beach Log",
+      "text": "Lord Nulls Strand-Logbuch"
+    },
+    "entities/egg-realm-16-01-shallows-b/message": {
+      "src": "7a564647c1b2b33d",
+      "en": "You fish out a waterproof note from Lord Null: 'Note to self: stop hiding secret plans in tide pools. A crab pinched my cape.'",
+      "text": "Du fischst eine wasserfeste Notiz von Lord Null heraus: 'Notiz an mich: Geheimpläne nicht mehr in Gezeitentümpeln verstecken. Ein Krebs hat in meinen Umhang gezwickt.'"
+    },
+    "entities/rune-16-01-r1/label": {
+      "src": "7df8a41d4cb33fa7",
+      "en": "Skill Rune: Ahoy, Reef Fish",
+      "text": "Übungsrune: Ahoi, Rifffisch"
+    },
+    "entities/rune-16-01-r2/label": {
+      "src": "c54cf0e8cc1ba321",
+      "en": "Skill Rune: Pick the Middle Shell",
+      "text": "Übungsrune: Wähle die mittlere Muschel"
+    },
+    "entities/rune-16-01-r3/label": {
+      "src": "5f7710df65aa8a0c",
+      "en": "Skill Rune: The Starfish Count Breaks",
+      "text": "Übungsrune: Der Seestern-Zähler klemmt"
+    },
+    "entities/rune-16-01-r4/label": {
+      "src": "30563085e7602c35",
+      "en": "Skill Rune: First and Last Boat",
+      "text": "Übungsrune: Erstes und letztes Boot"
+    },
+    "entities/rune-16-01-r5/label": {
+      "src": "611c7e16706ebbc6",
+      "en": "Skill Rune: A Crab Joins the Net",
+      "text": "Übungsrune: Ein Krebs geht ins Netz"
+    },
+    "entities/rune-16-01-r6/label": {
+      "src": "238d70f26e651cd1",
+      "en": "Skill Rune: Fix the Torn Flag",
+      "text": "Übungsrune: Repariere die zerrissene Flagge"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "376256d77056821a",
+      "en": "Null's Pixel Citadel",
+      "text": "Nulls Pixel-Zitadelle"
+    },
+    "regions/realm-08-citadel-r0/name": {
+      "src": "c10036ad5a60c677",
+      "en": "Null's Pixel Citadel Camp",
+      "text": "Lager vor Nulls Pixel-Zitadelle"
+    },
+    "regions/realm-08-citadel-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-08-citadel-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-08-citadel-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-08-citadel-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-08-citadel-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-08-citadel-r6/name": {
+      "src": "2618a4fc8a1f74df",
+      "en": "Nova's Logic Vault",
+      "text": "Novas Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-07-keep/label": {
+      "src": "b6be30ffc187d50a",
+      "en": "Return to Obsidian Keep",
+      "text": "Zurück zur Obsidianburg"
+    },
+    "entities/trigger-trial-08-01/label": {
+      "src": "84c34b96ce19183f",
+      "en": "Predict the Bit Scanner!",
+      "text": "Sage den Bit-Scanner voraus!"
+    },
+    "entities/trigger-trial-08-01b/label": {
+      "src": "16a3d10a03144dd1",
+      "en": "Light Up the Bits (if / else in a Loop)",
+      "text": "Erleuchte die Bits (if / else in einer Schleife)"
+    },
+    "entities/trigger-trial-08-02/label": {
+      "src": "6cf8379a4ec4664e",
+      "en": "Fix the Citadel Indentation Trap!",
+      "text": "Repariere die Einrückungsfalle der Zitadelle!"
+    },
+    "entities/trigger-trial-08-02b/label": {
+      "src": "6e95bd478d44a8b4",
+      "en": "Build Nova's Star Password",
+      "text": "Baue Novas Sternen-Passwort"
+    },
+    "entities/trigger-trial-08-03/label": {
+      "src": "6dd902cae2cecd39",
+      "en": "Sort the Pixel Colors (elif in a Loop)",
+      "text": "Sortiere die Pixelfarben (elif in einer Schleife)"
+    },
+    "entities/trigger-trial-08-04b/label": {
+      "src": "30610f7b9ee1fbd8",
+      "en": "Count the Star Letters (or)",
+      "text": "Zähle die Sternenbuchstaben (or)"
+    },
+    "entities/trigger-trial-08-05/label": {
+      "src": "ad67c7b6bba02c70",
+      "en": "Power the Starlight Conduits",
+      "text": "Aktiviere die Sternenlicht-Leitungen"
+    },
+    "entities/trigger-trial-08-06/label": {
+      "src": "5b957e7913ae4404",
+      "en": "Shatter the 8-Bit Null Barrier (Era 1 Boss)",
+      "text": "Zerschmettere die 8-Bit-Null-Barriere (Ära-1-Boss)"
+    },
+    "entities/vault-dragon-nova/label": {
+      "src": "2618a4fc8a1f74df",
+      "en": "Nova's Logic Vault",
+      "text": "Novas Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-01-shallows/label": {
+      "src": "038756e045b711ba",
+      "en": "Portal to Coral Shallows",
+      "text": "Portal zu den Korallenuntiefen"
+    },
+    "entities/chest-realm-08-citadel-1/label": {
+      "src": "100c6455414caa41",
+      "en": "Null's Pixel Citadel Chest #1",
+      "text": "Pixel-Zitadellen-Truhe #1"
+    },
+    "entities/chest-realm-08-citadel-2/label": {
+      "src": "100c6155414ca528",
+      "en": "Null's Pixel Citadel Chest #2",
+      "text": "Pixel-Zitadellen-Truhe #2"
+    },
+    "entities/chest-realm-08-citadel-3/label": {
+      "src": "100c6255414ca6db",
+      "en": "Null's Pixel Citadel Chest #3",
+      "text": "Pixel-Zitadellen-Truhe #3"
+    },
+    "entities/chest-realm-08-citadel-4/label": {
+      "src": "100c6755414caf5a",
+      "en": "Null's Pixel Citadel Chest #4",
+      "text": "Pixel-Zitadellen-Truhe #4"
+    },
+    "entities/chest-realm-08-citadel-5/label": {
+      "src": "100c6855414cb10d",
+      "en": "Null's Pixel Citadel Chest #5",
+      "text": "Pixel-Zitadellen-Truhe #5"
+    },
+    "entities/chest-realm-08-citadel-6/label": {
+      "src": "100c6555414cabf4",
+      "en": "Null's Pixel Citadel Chest #6",
+      "text": "Pixel-Zitadellen-Truhe #6"
+    },
+    "entities/bonus-realm-08-citadel/label": {
+      "src": "8d3d6f087c4dd284",
+      "en": "Secret Rune: Nova's Starlight Multiplier",
+      "text": "Geheimrune: Novas Sternenlicht-Verstärker"
+    },
+    "entities/egg-realm-08-citadel-a/label": {
+      "src": "f0395d02d00c9cd0",
+      "en": "Royal Throne Clipboard",
+      "text": "Klemmbrett am Königsthron"
+    },
+    "entities/egg-realm-08-citadel-a/title": {
+      "src": "7fec1838c5341dea",
+      "en": "Lord Null's Final Boss Checklist",
+      "text": "Lord Nulls Endboss-Checkliste"
+    },
+    "entities/egg-realm-08-citadel-a/message": {
+      "src": "5117bdf9b98e3b90",
+      "en": "1. Dramatic pixel cape? Check. 2. Unbreakable 8-Bit Barrier? Check. 3. Backup rowboat to the 16-Bit Sunken Isles just in case? Double check.",
+      "text": "1. Dramatischer Pixel-Umhang? Check. 2. Unzerbrechliche 8-Bit-Barriere? Check. 3. Ersatz-Ruderboot zu den Versunkenen 16-Bit-Inseln für alle Fälle? Doppel-Check."
+    },
+    "entities/egg-realm-08-citadel-b/label": {
+      "src": "b63bdee988689889",
+      "en": "Retro Arcade Cabinet",
+      "text": "Retro-Arcade-Automat"
+    },
+    "entities/egg-realm-08-citadel-b/title": {
+      "src": "b9d29e1f61f9db6e",
+      "en": "1985 High Score Table",
+      "text": "Highscore-Liste von 1985"
+    },
+    "entities/egg-realm-08-citadel-b/message": {
+      "src": "c025a5a730a176ac",
+      "en": "An old 8-bit arcade screen blinks in the corner: '1ST: ADA 999,900. 2ND: PIP 888,800. 3RD: NUL 000,000 (forgot a colon on Stage 1).'",
+      "text": "Ein alter 8-Bit-Arcade-Bildschirm blinkt in der Ecke: '1.: ADA 999.900. 2.: PIP 888.800. 3.: NUL 000.000 (hat in Level 1 einen Doppelpunkt vergessen).'"
+    },
+    "entities/rune-08-r1/label": {
+      "src": "1c3320f886baaf17",
+      "en": "Skill Rune: Stars or Dark Sky",
+      "text": "Übungsrune: Sterne oder dunkler Himmel"
+    },
+    "entities/rune-08-r2/label": {
+      "src": "bf8b540925ff0f1a",
+      "en": "Skill Rune: The Dark Bit Counter",
+      "text": "Übungsrune: Der dunkle Bit-Zähler"
+    },
+    "entities/rune-08-r3/label": {
+      "src": "41c73e29f2a6127e",
+      "en": "Skill Rune: Nova's Double Echo",
+      "text": "Übungsrune: Novas Doppelecho"
+    },
+    "entities/rune-08-r4/label": {
+      "src": "8433157c1f793fde",
+      "en": "Skill Rune: Sort the Gem Codes",
+      "text": "Übungsrune: Sortiere die Edelstein-Codes"
+    },
+    "entities/rune-08-r5/label": {
+      "src": "9a34fd8a3ce58018",
+      "en": "Skill Rune: Count the Moon Letters",
+      "text": "Übungsrune: Zähle die Mondbuchstaben"
+    },
+    "entities/rune-08-r6/label": {
+      "src": "5f207289df244634",
+      "en": "Skill Rune: Charge the Crystal Path",
+      "text": "Übungsrune: Lade den Kristallpfad auf"
+    }
+  }
+}

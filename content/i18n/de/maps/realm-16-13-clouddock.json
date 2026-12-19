@@ -1,0 +1,205 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "1e87cf4018b4cafd",
+      "en": "Cloud Dock",
+      "text": "Wolkendock"
+    },
+    "regions/realm-16-13-clouddock-r0/name": {
+      "src": "4e58111d5436e97a",
+      "en": "Cloud Dock Camp",
+      "text": "Wolkendock-Lager"
+    },
+    "regions/realm-16-13-clouddock-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-13-clouddock-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-13-clouddock-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-13-clouddock-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-13-clouddock-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-13-clouddock-r6/name": {
+      "src": "1adce3bc15290c3f",
+      "en": "Nimbus's Logic Vault",
+      "text": "Logik-Gewölbe von Nimbus"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-12-core/label": {
+      "src": "2f76b1b874e0e300",
+      "en": "Return to Magma Core",
+      "text": "Zurück zum Magmakern"
+    },
+    "entities/trigger-trial-16-13-01/label": {
+      "src": "a148b0727335c957",
+      "en": "Nested Loops (A Loop Inside a Loop)!",
+      "text": "Verschachtelte Schleifen (Eine Schleife in einer Schleife)!"
+    },
+    "entities/trigger-trial-16-13-02/label": {
+      "src": "7206e59cd4a26deb",
+      "en": "Fix the Sky Grid Loop!",
+      "text": "Repariere die Himmelsgitter-Schleife!"
+    },
+    "entities/trigger-trial-16-13-02b/label": {
+      "src": "0b9393dda7ed7f8d",
+      "en": "Count a 2x3 Grid With Nested range()",
+      "text": "Zähle ein 2x3-Gitter mit verschachteltem range()"
+    },
+    "entities/trigger-trial-16-13-03/label": {
+      "src": "b5f53f823adbd012",
+      "en": "Sum a 2D Cloud Grid",
+      "text": "Addiere ein 2D-Wolkengitter"
+    },
+    "entities/trigger-trial-16-13-04/label": {
+      "src": "56d1f31c8b80028a",
+      "en": "Count Dock Pairs",
+      "text": "Zähle die Dock-Paare"
+    },
+    "entities/trigger-trial-16-13-05/label": {
+      "src": "5da5fc4b0cb6dd46",
+      "en": "Find Max in a 2D Grid",
+      "text": "Finde das Maximum in einem 2D-Gitter"
+    },
+    "entities/trigger-trial-16-13-06/label": {
+      "src": "80de9389c7e365e4",
+      "en": "Launch Nimbus from Cloud Dock (Boss)",
+      "text": "Starte Nimbus vom Wolkendock (Boss)"
+    },
+    "entities/vault-dragon-nimbus/label": {
+      "src": "1adce3bc15290c3f",
+      "en": "Nimbus's Logic Vault",
+      "text": "Logik-Gewölbe von Nimbus"
+    },
+    "entities/portal-to-realm-16-14-starbridge/label": {
+      "src": "32261267af644b69",
+      "en": "Portal to Starlight Bridge",
+      "text": "Portal zur Sternenlichtbrücke"
+    },
+    "entities/chest-realm-16-13-clouddock-1/label": {
+      "src": "f3282a5ee80d8574",
+      "en": "Cloud Dock Chest #1",
+      "text": "Wolkendock-Truhe #1"
+    },
+    "entities/chest-realm-16-13-clouddock-2/label": {
+      "src": "f3282d5ee80d8a8d",
+      "en": "Cloud Dock Chest #2",
+      "text": "Wolkendock-Truhe #2"
+    },
+    "entities/chest-realm-16-13-clouddock-3/label": {
+      "src": "f3282c5ee80d88da",
+      "en": "Cloud Dock Chest #3",
+      "text": "Wolkendock-Truhe #3"
+    },
+    "entities/chest-realm-16-13-clouddock-4/label": {
+      "src": "f328275ee80d805b",
+      "en": "Cloud Dock Chest #4",
+      "text": "Wolkendock-Truhe #4"
+    },
+    "entities/chest-realm-16-13-clouddock-5/label": {
+      "src": "f328265ee80d7ea8",
+      "en": "Cloud Dock Chest #5",
+      "text": "Wolkendock-Truhe #5"
+    },
+    "entities/chest-realm-16-13-clouddock-6/label": {
+      "src": "f328295ee80d83c1",
+      "en": "Cloud Dock Chest #6",
+      "text": "Wolkendock-Truhe #6"
+    },
+    "entities/bonus-realm-16-13-clouddock/label": {
+      "src": "99a41c3754ad212e",
+      "en": "Secret Rune: Nimbus's Grid Riddle!",
+      "text": "Geheimrune: Das Gitter-Rätsel von Nimbus!"
+    },
+    "entities/egg-realm-16-13-clouddock-a/label": {
+      "src": "c84316e22e36bb0a",
+      "en": "Yellow Skyship Ticket",
+      "text": "Gelber Luftschiff-Strafzettel"
+    },
+    "entities/egg-realm-16-13-clouddock-a/title": {
+      "src": "a333007c83bc1a52",
+      "en": "Airship Parking Citation",
+      "text": "Luftschiff-Knöllchen"
+    },
+    "entities/egg-realm-16-13-clouddock-a/message": {
+      "src": "69ebb6450c818961",
+      "en": "A bright yellow slip flutters on a post: 'Ticketed: 1 dark purple villain blimp parked crooked across Row 1, Spot 0!'",
+      "text": "Ein knallgelber Zettel flattert an einem Pfosten: 'Strafzettel: 1 dunkellila Schurken-Zeppelin schief geparkt quer über Reihe 1, Platz 0!'"
+    },
+    "entities/egg-realm-16-13-clouddock-b/label": {
+      "src": "5f84f7634a2fef1e",
+      "en": "Fluffy Cloud Bench",
+      "text": "Flauschige Wolkenbank"
+    },
+    "entities/egg-realm-16-13-clouddock-b/title": {
+      "src": "8dbd5258936c116f",
+      "en": "100% Real Cumulus",
+      "text": "100 % echte Schönwetterwolke"
+    },
+    "entities/egg-realm-16-13-clouddock-b/message": {
+      "src": "f7e6fb7d63d99a5b",
+      "en": "You poke a stone bench painted like a cloud. Bram's plaque grins: 'Fooled ya! Real clouds make terrible chairs.'",
+      "text": "Du stupst eine Steinbank an, die wie eine Wolke bemalt ist. Brams Schild grinst: 'Reingelegt! Echte Wolken geben furchtbare Stühle ab.'"
+    },
+    "entities/rune-16-13-r1/label": {
+      "src": "049e9b42de3b3d75",
+      "en": "Skill Rune: Skyship Seat Tickets",
+      "text": "Übungsrune: Luftschiff-Sitzplatzkarten"
+    },
+    "entities/rune-16-13-r2/label": {
+      "src": "47fa86dad933fd0f",
+      "en": "Skill Rune: The Chatty Crate Counter",
+      "text": "Übungsrune: Der plappernde Kistenzähler"
+    },
+    "entities/rune-16-13-r3/label": {
+      "src": "5fd52e5a1418390e",
+      "en": "Skill Rune: Count the Sails",
+      "text": "Übungsrune: Zähle die Segel"
+    },
+    "entities/rune-16-13-r4/label": {
+      "src": "9ac4cb7b5b96e961",
+      "en": "Skill Rune: Weigh the Cargo Grid",
+      "text": "Übungsrune: Wiege das Frachtgitter"
+    },
+    "entities/rune-16-13-r5/label": {
+      "src": "1f7e725efc1a5a77",
+      "en": "Skill Rune: Kite and Flag Banners",
+      "text": "Übungsrune: Drachen- und Flaggenbanner"
+    },
+    "entities/rune-16-13-r6/label": {
+      "src": "6cbfe093dec2298a",
+      "en": "Skill Rune: Sky Pressure Scanner",
+      "text": "Übungsrune: Himmelsdruck-Scanner"
+    }
+  }
+}
