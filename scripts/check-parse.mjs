@@ -16,11 +16,11 @@
  * "t is not a function", which parses fine and only fails at run time.
  */
 import { execFile } from 'node:child_process';
-import { readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import ts from 'typescript';
+import { parseModule, walkWithScopes } from './js-ast.mjs';
 
 const execFileAsync = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,34 +48,33 @@ await Promise.all(
 
 // Calls whose name matches one of the file's imports but resolve to a local.
 const webFiles = files.filter((rel) => rel.startsWith('web/js/') && !rel.includes('.test.'));
-const program = ts.createProgram(
-  webFiles.map((rel) => path.join(ROOT, rel)),
-  { allowJs: true, checkJs: false, noEmit: true, target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext }
-);
-const checker = program.getTypeChecker();
 for (const rel of webFiles) {
-  const sf = program.getSourceFile(path.join(ROOT, rel));
-  if (!sf) continue;
+  const text = await readFile(path.join(ROOT, rel), 'utf8');
+  let ast;
+  try {
+    ast = parseModule(text);
+  } catch {
+    continue; // Already reported by node --check above.
+  }
   const imported = new Set();
-  for (const stmt of sf.statements) {
-    const bindings = ts.isImportDeclaration(stmt) && stmt.importClause?.namedBindings;
-    if (bindings && ts.isNamedImports(bindings)) {
-      for (const el of bindings.elements) imported.add(el.name.text);
+  for (const stmt of ast.body) {
+    if (stmt.type === 'ImportDeclaration') {
+      for (const spec of stmt.specifiers) {
+        if (spec.type === 'ImportSpecifier') imported.add(spec.local.name);
+      }
     }
   }
   if (imported.size === 0) continue;
-  const visit = (node) => {
-    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && imported.has(node.expression.text)) {
-      const decl = checker.getSymbolAtLocation(node.expression)?.declarations?.[0];
-      if (decl && !ts.isImportSpecifier(decl)) {
-        const { line } = sf.getLineAndCharacterOfPosition(node.expression.getStart(sf));
-        const name = node.expression.text;
-        failures.push(`${rel}:${line + 1}\n    ${name}() is imported, but a local ${name} hides it here. Rename the local.`);
+  walkWithScopes(ast, (node, { resolve }) => {
+    if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && imported.has(node.callee.name)) {
+      const binding = resolve(node.callee.name);
+      if (binding && binding.kind !== 'import') {
+        const line = node.callee.loc.start.line;
+        const name = node.callee.name;
+        failures.push(`${rel}:${line}\n    ${name}() is imported, but a local ${name} hides it here. Rename the local.`);
       }
     }
-    ts.forEachChild(node, visit);
-  };
-  visit(sf);
+  });
 }
 
 if (failures.length > 0) {

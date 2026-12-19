@@ -150,3 +150,20 @@ test('flags modules that import i18n.js under different specifiers', () => {
   const src = `${IMPORT}export const f = () => t('ui.hello');\n`;
   assertOne(check(src, { extra: [other] }), /imported under 2 different specifiers/);
 });
+
+test('tracks shadowed bindings across destructuring, loops, catch, var hoisting, and class expressions', () => {
+  const src = `${IMPORT}
+export function demo({ t: a = 1, ...rest }, [first]) {
+  for (let i = 0; i < 1; i++) { void i; }
+  try {
+    var hoisted = 1;
+    void hoisted;
+  } catch (t) {
+    t('ui.hello');
+  }
+  const C = class Inner { static { void 0; } };
+  return [a, rest, first, C, t('ui.hello')];
+}
+`;
+  assertOne(check(src), /a\.js:9: t\(\) here calls a local variable or parameter named t/);
+});
