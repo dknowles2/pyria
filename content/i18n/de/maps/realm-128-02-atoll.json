@@ -1,0 +1,60 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "b134b2160d198fdd",
+      "en": "Tideglass Atoll",
+      "text": "Gezeitenglas-Atoll"
+    },
+    "regions/reg-128-02-south/name": {
+      "src": "74631bc7bcb5c96d",
+      "en": "Coral Beach",
+      "text": "Korallenstrand"
+    },
+    "regions/reg-128-02-lagoon/name": {
+      "src": "0b14ab936eb719fd",
+      "en": "Tideglass Lagoon",
+      "text": "Gezeitenglas-Lagune"
+    },
+    "regions/reg-128-02-reef/name": {
+      "src": "cd79db34ad32b563",
+      "en": "Coralyn's Reef Vault",
+      "text": "Coralyns Riff-Gewölbe"
+    },
+    "entities/npc-ada-128-02/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram-128-02/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/vault-coralyn/label": {
+      "src": "8fbf7521e0605faa",
+      "en": "Coralyn's Shrine",
+      "text": "Coralyns Schrein"
+    },
+    "entities/portal-128-02/label": {
+      "src": "cc6fb5062033b4ea",
+      "en": "Realm Travel Portal",
+      "text": "Reichs-Reiseportal"
+    },
+    "entities/chest-128-02-1/label": {
+      "src": "4143cd90a59f3e22",
+      "en": "Lagoon Shell Chest",
+      "text": "Lagunenmuschel-Truhe"
+    },
+    "entities/chest-128-02-2/label": {
+      "src": "1ca83c042c001ea3",
+      "en": "Atoll Heart Cache",
+      "text": "Atollherz-Versteck"
+    },
+    "entities/chest-128-02-3/label": {
+      "src": "a9d7708e8a7c1c7c",
+      "en": "Sunlit Sandbar Chest",
+      "text": "Sonnensandbank-Truhe"
+    }
+  }
+}

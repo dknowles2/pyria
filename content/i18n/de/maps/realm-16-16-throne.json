@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "48e2d77ce0ddf407",
+      "en": "Null's 16-Bit Throne",
+      "text": "Nulls 16-Bit-Thron"
+    },
+    "regions/realm-16-16-throne-r0/name": {
+      "src": "d110e975abab3514",
+      "en": "Null's 16-Bit Throne Camp",
+      "text": "Lager vor Nulls 16-Bit-Thron"
+    },
+    "regions/realm-16-16-throne-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-16-throne-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-16-throne-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-16-throne-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-16-throne-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-16-throne-r6/name": {
+      "src": "144462cb68adfa3d",
+      "en": "Zenith's Logic Vault",
+      "text": "Zeniths Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-15-bastion/label": {
+      "src": "c98b64113184ffb5",
+      "en": "Return to Storm Bastion",
+      "text": "Zurück zur Sturmbastion"
+    },
+    "entities/trigger-trial-16-16-01/label": {
+      "src": "0340763ab01f4ab6",
+      "en": "16-Bit Finale Warm-Up",
+      "text": "Aufwärmen fürs 16-Bit-Finale"
+    },
+    "entities/trigger-trial-16-16-02/label": {
+      "src": "fc2e8b44a4305f48",
+      "en": "Zenith's Throne Lock Refuses the Word",
+      "text": "Zeniths Thronschloss weist das Wort ab"
+    },
+    "entities/trigger-trial-16-16-03/label": {
+      "src": "2f9be0f7afa88675",
+      "en": "Rally the Four Acts",
+      "text": "Versammle die vier Akte"
+    },
+    "entities/trigger-trial-16-16-04/label": {
+      "src": "cc40975027e3780a",
+      "en": "Decode Null's Grid",
+      "text": "Entschlüssele Nulls Gitter"
+    },
+    "entities/trigger-trial-16-16-05/label": {
+      "src": "b437a06c2ede25f2",
+      "en": "Test Zenith's Seals With Two Helpers",
+      "text": "Prüfe Zeniths Siegel mit zwei Helfern"
+    },
+    "entities/trigger-trial-16-16-06/label": {
+      "src": "330d26009adbcda0",
+      "en": "Shatter the 16-Bit Throne (Era 2 Boss)",
+      "text": "Zerschmettere den 16-Bit-Thron (Ära-2-Boss)"
+    },
+    "entities/vault-dragon-zenith/label": {
+      "src": "144462cb68adfa3d",
+      "en": "Zenith's Logic Vault",
+      "text": "Zeniths Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-32-01-highlands/label": {
+      "src": "a3f062e60d12a798",
+      "en": "Portal to Blockstone Highlands",
+      "text": "Portal zum Blockstein-Hochland"
+    },
+    "entities/chest-realm-16-16-throne-1/label": {
+      "src": "6a2f3d23391e8f46",
+      "en": "Null's 16-Bit Throne Chest #1",
+      "text": "Nulls 16-Bit-Thron-Truhe #1"
+    },
+    "entities/chest-realm-16-16-throne-2/label": {
+      "src": "6a2f3c23391e8d93",
+      "en": "Null's 16-Bit Throne Chest #2",
+      "text": "Nulls 16-Bit-Thron-Truhe #2"
+    },
+    "entities/chest-realm-16-16-throne-3/label": {
+      "src": "6a2f3b23391e8be0",
+      "en": "Null's 16-Bit Throne Chest #3",
+      "text": "Nulls 16-Bit-Thron-Truhe #3"
+    },
+    "entities/chest-realm-16-16-throne-4/label": {
+      "src": "6a2f4223391e97c5",
+      "en": "Null's 16-Bit Throne Chest #4",
+      "text": "Nulls 16-Bit-Thron-Truhe #4"
+    },
+    "entities/chest-realm-16-16-throne-5/label": {
+      "src": "6a2f4123391e9612",
+      "en": "Null's 16-Bit Throne Chest #5",
+      "text": "Nulls 16-Bit-Thron-Truhe #5"
+    },
+    "entities/chest-realm-16-16-throne-6/label": {
+      "src": "6a2f4023391e945f",
+      "en": "Null's 16-Bit Throne Chest #6",
+      "text": "Nulls 16-Bit-Thron-Truhe #6"
+    },
+    "entities/bonus-realm-16-16-throne/label": {
+      "src": "20e1bb0d778127a3",
+      "en": "Secret Rune: Zenith's 16-Bit Crown Riddle",
+      "text": "Geheimrune: Zeniths 16-Bit-Kronenrätsel"
+    },
+    "entities/egg-realm-16-16-throne-a/label": {
+      "src": "feb97dceaa1ab825",
+      "en": "Crumpled Royal Sticky Note",
+      "text": "Zerknüllter königlicher Klebezettel"
+    },
+    "entities/egg-realm-16-16-throne-a/title": {
+      "src": "dd0fa6f58416d971",
+      "en": "Lord Null's Throne Memo",
+      "text": "Lord Nulls Thron-Notiz"
+    },
+    "entities/egg-realm-16-16-throne-a/message": {
+      "src": "9819ec4e500c2a86",
+      "en": "Stuck to the armrest of the throne: 'If the Code-Tamer beats my 16-Bit Throne, pack my 3D sunglasses and run for the 32-Bit portal!'",
+      "text": "An der Armlehne des Throns klebt ein Zettel: 'Falls der Code-Zähmer meinen 16-Bit-Thron besiegt, pack meine 3D-Sonnenbrille ein und renn zum 32-Bit-Portal!'"
+    },
+    "entities/egg-realm-16-16-throne-b/label": {
+      "src": "35dbd25ab1f569e2",
+      "en": "Shimmer-Free Pixel Cushion",
+      "text": "Schimmerfreies Pixel-Kissen"
+    },
+    "entities/egg-realm-16-16-throne-b/title": {
+      "src": "c0e1a4f09508fdb4",
+      "en": "The Royal Booster Seat",
+      "text": "Die königliche Sitzerhöhung"
+    },
+    "entities/egg-realm-16-16-throne-b/message": {
+      "src": "15c55a2a0378c648",
+      "en": "Pip peeks behind the giant throne and giggles: 'Aha! Lord Null stands on three stacked dictionaries to look taller!'",
+      "text": "Pip linst hinter den riesigen Thron und kichert: 'Aha! Lord Null steht auf drei gestapelten Wörterbüchern, um größer zu wirken!'"
+    },
+    "entities/rune-16-16-r1/label": {
+      "src": "f2228f418753acdc",
+      "en": "Skill Rune: Count the Sleepy Guards",
+      "text": "Übungsrune: Zähle die schläfrigen Wachen"
+    },
+    "entities/rune-16-16-r2/label": {
+      "src": "305f7efda2f3c094",
+      "en": "Skill Rune: The Crown Word Is Refused",
+      "text": "Übungsrune: Das Kronenwort wird abgewiesen"
+    },
+    "entities/rune-16-16-r3/label": {
+      "src": "8892136fbe9b8e09",
+      "en": "Skill Rune: Count Every Glitch",
+      "text": "Übungsrune: Zähle jeden Glitch"
+    },
+    "entities/rune-16-16-r4/label": {
+      "src": "0e9b020a95078004",
+      "en": "Skill Rune: Small Numbers in Null's Code",
+      "text": "Übungsrune: Kleine Zahlen in Nulls Code"
+    },
+    "entities/rune-16-16-r5/label": {
+      "src": "3006a024d270a056",
+      "en": "Skill Rune: Find the Heaviest Glitch Shard",
+      "text": "Übungsrune: Finde den schwersten Glitch-Splitter"
+    },
+    "entities/rune-16-16-r6/label": {
+      "src": "c102d65ea9b51607",
+      "en": "Skill Rune: Count Full Act Banners",
+      "text": "Übungsrune: Zähle die vollständigen Akt-Banner"
+    }
+  }
+}

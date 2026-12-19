@@ -118,6 +118,7 @@ Pyria's long-term visual ladder spans 7 eras of video game history (see [docs/ga
 - **Bram's Tinkerer Workshop & Secret Spells**: Earn **Byte Shards** from Trials and chests, then forge progressive Era 1–4 gear by writing Python (`wear_hat("explorer")`, `set_tunic_color("crimson")`, `equip_boots("swift")`, `equip_shield("aegis_64")`, `wear_hat("crown_64")`, `add_charisma(2)`), cast unlocked secret dragon spells (`fire_spark()`, `ice_shimmer()`, `echo_call()`, `tide_wave()`), and practice progressive concept recipes and spaced-review challenges—with a **live shard budget bar** and inline over-budget line highlighting.
 - **Pip's 3-Tier (+ Secret Tier 4) Help System**: Every Trial includes progressive hints plus warm, plain-English Python error translations.
 - **iPad & Touch Ready**: Installable Home Screen PWA with a 360° analog virtual thumbstick and touch-friendly action buttons.
+- **English & German (`Deutsch`) Support**: Full UI, curriculum prose, sandbox hints, and graded Python trial strings (including all 44 boss battles) in English and German, switchable from the title screen, in-game menu, or Parent Console (per-hero preference synced across devices).
 - **Instant Guest Play, Kid-Friendly Hero Codes & Dual-Mode Parent Console**: Players can start playing immediately in guest mode (`localStorage`) with zero sign-up. Kids can upgrade to cloud saves with a memorable **Hero Code** (e.g. `EMBER-DRAGON-4821`) or **Scan-to-Play QR code**—never needing a parent login on their device—while parents sign in with Google or a passwordless Email Magic Link at `/console` to monitor real-time progress, opt into weekly progress digest emails, tune per-hero difficulty/hints, override trials, and rotate codes. Locally, `/builder` retains full Story/Trial authoring, Trial Calibration analytics, and client-side Pyodide solution testing.
 
 ![Pyria Parent & Builder Console](assets/screenshots/builder-console.png)
@@ -136,6 +137,7 @@ pyria/
 │   ├── catalog.json           # Python character creation & Byte Shard unlockables
 │   ├── schema.json            # JSON Schema + Python OUTPUT test harness convention
 │   ├── eras/                  # era-01-8bit (8R), era-02-16bit (16R), era-03-32bit (8R), era-04-64bit (12R)
+│   ├── i18n/                  # Locale content overlays (e.g. de/ for German)
 │   └── maps/                  # 44 playable 64x48 Realm tilemaps (with 3D elevation layers for 32/64-Bit)
 ├── assets/            # Visual art, screenshots, pixel-art generators & previewers
 │   ├── screenshots/           # Live 8-Bit, 16-Bit, 32-Bit, 64-Bit & /builder screenshots

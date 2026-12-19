@@ -1,0 +1,60 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "73844529333f5321",
+      "en": "Celestial Bastion",
+      "text": "Himmelsbastion"
+    },
+    "regions/reg-128-06-gate/name": {
+      "src": "7c47041bb9f013e3",
+      "en": "Starlight Causeway",
+      "text": "Sternenlicht-Damm"
+    },
+    "regions/reg-128-06-court/name": {
+      "src": "342fcdaafb309b19",
+      "en": "Astral Courtyard",
+      "text": "Astraler Innenhof"
+    },
+    "regions/reg-128-06-sanctum/name": {
+      "src": "ff1ef31163885054",
+      "en": "Celestia's Grand Sanctum",
+      "text": "Celestias Großes Sanktum"
+    },
+    "entities/npc-ada-128-06/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram-128-06/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/vault-celestia/label": {
+      "src": "67e21858c2a1a384",
+      "en": "Celestia's Shrine",
+      "text": "Celestias Schrein"
+    },
+    "entities/portal-128-06/label": {
+      "src": "cc6fb5062033b4ea",
+      "en": "Realm Travel Portal",
+      "text": "Reichs-Reiseportal"
+    },
+    "entities/chest-128-06-1/label": {
+      "src": "b926ee95d538fbe3",
+      "en": "Astral Vault Chest",
+      "text": "Astralgewölbe-Truhe"
+    },
+    "entities/chest-128-06-2/label": {
+      "src": "b86d17282652b79e",
+      "en": "Starlight Courtyard Cache",
+      "text": "Sternenlichthof-Versteck"
+    },
+    "entities/chest-128-06-3/label": {
+      "src": "fc777a136cad10b8",
+      "en": "Celestial Armory Chest",
+      "text": "Himmelswaffenkammer-Truhe"
+    }
+  }
+}

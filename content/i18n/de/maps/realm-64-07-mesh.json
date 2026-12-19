@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "6c0eee6d1cc9764d",
+      "en": "Mesh Workshop",
+      "text": "Netz-Werkstatt"
+    },
+    "regions/realm-64-07-mesh-r0/name": {
+      "src": "3015d2fcb73d174a",
+      "en": "Mesh Workshop Camp",
+      "text": "Lager in der Netz-Werkstatt"
+    },
+    "regions/realm-64-07-mesh-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-64-07-mesh-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-64-07-mesh-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-64-07-mesh-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-64-07-mesh-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-64-07-mesh-r6/name": {
+      "src": "f1494857bf730d80",
+      "en": "Facet's Logic Vault",
+      "text": "Facets Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-64-01-valley/label": {
+      "src": "dd487fc807b6f95c",
+      "en": "Portal back to Polygon Valley",
+      "text": "Portal zurück zum Polygon-Tal"
+    },
+    "entities/trigger-trial-64-07-01/label": {
+      "src": "e975ff200aeb85fe",
+      "en": "An Action That Changes Its Own Thing",
+      "text": "Eine Aktion, die ihr eigenes Ding ändert"
+    },
+    "entities/trigger-trial-64-07-02/label": {
+      "src": "638a87af6493a247",
+      "en": "The Workshop Fan Never Speeds Up",
+      "text": "Der Werkstatt-Ventilator wird nie schneller"
+    },
+    "entities/trigger-trial-64-07-03/label": {
+      "src": "609aa71b828bf404",
+      "en": "Raise the Workshop Crane",
+      "text": "Hebe den Werkstatt-Kran"
+    },
+    "entities/trigger-trial-64-07-05/label": {
+      "src": "945c70fdb19db7ea",
+      "en": "Stop the Dial at Full",
+      "text": "Stoppe die Anzeige bei Voll"
+    },
+    "entities/trigger-trial-64-07-06/label": {
+      "src": "0e8e7ee3346596d3",
+      "en": "An Action That Works Something Out",
+      "text": "Eine Aktion, die etwas ausrechnet"
+    },
+    "entities/trigger-trial-64-07-04/label": {
+      "src": "1249c1aa12200f62",
+      "en": "Fire Facet's Glass Kiln (Boss)",
+      "text": "Heize Facets Glasofen an (Boss)"
+    },
+    "entities/vault-dragon-facet/label": {
+      "src": "f1494857bf730d80",
+      "en": "Facet's Logic Vault",
+      "text": "Facets Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-64-08-terrace/label": {
+      "src": "61c7062d86a3a6ca",
+      "en": "Portal to Beacon Terrace",
+      "text": "Portal zur Leuchtfeuer-Terrasse"
+    },
+    "entities/chest-realm-64-07-mesh-1/label": {
+      "src": "6e5a3ca5f977bdc4",
+      "en": "Mesh Workshop Chest #1",
+      "text": "Netz-Werkstatt-Truhe #1"
+    },
+    "entities/chest-realm-64-07-mesh-2/label": {
+      "src": "6e5a3fa5f977c2dd",
+      "en": "Mesh Workshop Chest #2",
+      "text": "Netz-Werkstatt-Truhe #2"
+    },
+    "entities/chest-realm-64-07-mesh-3/label": {
+      "src": "6e5a3ea5f977c12a",
+      "en": "Mesh Workshop Chest #3",
+      "text": "Netz-Werkstatt-Truhe #3"
+    },
+    "entities/chest-realm-64-07-mesh-4/label": {
+      "src": "6e5a39a5f977b8ab",
+      "en": "Mesh Workshop Chest #4",
+      "text": "Netz-Werkstatt-Truhe #4"
+    },
+    "entities/chest-realm-64-07-mesh-5/label": {
+      "src": "6e5a38a5f977b6f8",
+      "en": "Mesh Workshop Chest #5",
+      "text": "Netz-Werkstatt-Truhe #5"
+    },
+    "entities/chest-realm-64-07-mesh-6/label": {
+      "src": "6e5a3ba5f977bc11",
+      "en": "Mesh Workshop Chest #6",
+      "text": "Netz-Werkstatt-Truhe #6"
+    },
+    "entities/bonus-realm-64-07-mesh/label": {
+      "src": "c09c787a7eadace3",
+      "en": "Secret Rune: Facet's Workshop Riddle",
+      "text": "Geheimrune: Facets Werkstatt-Rätsel"
+    },
+    "entities/egg-realm-64-07-mesh-a/label": {
+      "src": "1a6c77145ccb2ac1",
+      "en": "Wobbly Glass Teapot",
+      "text": "Wackelige Glasteekanne"
+    },
+    "entities/egg-realm-64-07-mesh-a/title": {
+      "src": "4d6196ccaa3f6f99",
+      "en": "The Famous 3D Test Teapot",
+      "text": "Die berühmte 3D-Test-Teekanne"
+    },
+    "entities/egg-realm-64-07-mesh-a/message": {
+      "src": "cee8945dfb901fd5",
+      "en": "Bram left a tiny glass teapot on the bench with a tag: 'Every 3D artist tests lighting on a teapot first. Please do not brew soup in it.'",
+      "text": "Bram hat eine winzige Glasteekanne mit einem Schild auf der Werkbank gelassen: 'Jeder 3D-Künstler testet Licht zuerst an einer Teekanne. Bitte keine Suppe darin kochen.'"
+    },
+    "entities/egg-realm-64-07-mesh-b/label": {
+      "src": "3410a7ccadb1b5ee",
+      "en": "Singed Glove Note",
+      "text": "Notiz am angesengten Handschuh"
+    },
+    "entities/egg-realm-64-07-mesh-b/title": {
+      "src": "823a27862aece4a9",
+      "en": "Null's Kiln Complaint",
+      "text": "Nulls Ofen-Beschwerde"
+    },
+    "entities/egg-realm-64-07-mesh-b/message": {
+      "src": "1de9ab4f74dbc18d",
+      "en": "A scorched sticky note reads: 'Note to self: never poke Facet's glass furnace to check if `self.heat` works. My cape still smells like toast.'",
+      "text": "Auf einem verkohlten Klebezettel steht: 'Merke: Niemals Facets Glasofen anstupsen, um zu prüfen, ob `self.heat` klappt. Mein Umhang riecht immer noch nach Toast.'"
+    },
+    "entities/rune-64-01-r4/label": {
+      "src": "bab59de49e37e9f6",
+      "en": "Skill Rune: Tighten the Workshop Vice",
+      "text": "Übungsrune: Ziehe den Schraubstock fest"
+    },
+    "entities/rune-64-07-r1/label": {
+      "src": "80369d6aef735cde",
+      "en": "Skill Rune: Wind the Glass Spindle",
+      "text": "Übungsrune: Drehe die Glasspindel auf"
+    },
+    "entities/rune-64-07-r2/label": {
+      "src": "4d1e15a89fd5cc98",
+      "en": "Skill Rune: The Polish Wheel Stays Dull",
+      "text": "Übungsrune: Die Polierscheibe bleibt matt"
+    },
+    "entities/rune-64-07-r3/label": {
+      "src": "981076912f1c2fb0",
+      "en": "Skill Rune: Stack the Glass Panes",
+      "text": "Übungsrune: Stapele die Glasscheiben"
+    },
+    "entities/rune-64-07-r4/label": {
+      "src": "b544020def7fb7f6",
+      "en": "Skill Rune: The Bellows Never Fill",
+      "text": "Übungsrune: Der Blasebalg füllt sich nie"
+    },
+    "entities/rune-64-07-r5/label": {
+      "src": "d67c2a701426778f",
+      "en": "Skill Rune: Do Not Overfill the Flask",
+      "text": "Übungsrune: Überfülle den Kolben nicht"
+    }
+  }
+}

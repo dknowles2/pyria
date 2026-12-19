@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "0bb40f8c8d804e14",
+      "en": "Polygon Valley",
+      "text": "Polygon-Tal"
+    },
+    "regions/realm-64-01-valley-r0/name": {
+      "src": "048f8c456cc14181",
+      "en": "Polygon Valley Camp",
+      "text": "Polygon-Tal-Lager"
+    },
+    "regions/realm-64-01-valley-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-64-01-valley-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-64-01-valley-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-64-01-valley-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-64-01-valley-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-64-01-valley-r6/name": {
+      "src": "f6dd8e670aa84180",
+      "en": "Polywing's Logic Vault",
+      "text": "Polywings Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-32-04-citadel/label": {
+      "src": "edf320d3a5656d9c",
+      "en": "Portal back to Null's Polygon Citadel",
+      "text": "Portal zurück zu Nulls Polygon-Zitadelle"
+    },
+    "entities/trigger-trial-64-01-01/label": {
+      "src": "d2bd3d581f88daa4",
+      "en": "Meet Your First Blueprint",
+      "text": "Lerne deinen ersten Bauplan kennen"
+    },
+    "entities/trigger-trial-64-01-01b/label": {
+      "src": "3e28749b7c7fa4be",
+      "en": "Build a Gem and Read It Back",
+      "text": "Einen Edelstein bauen und auslesen"
+    },
+    "entities/trigger-trial-64-01-01c/label": {
+      "src": "773d05674dd6e1e5",
+      "en": "A Blueprint That Saves Two Things",
+      "text": "Ein Bauplan, der zwei Dinge speichert"
+    },
+    "entities/trigger-trial-64-01-02/label": {
+      "src": "7dd33ad736f841ac",
+      "en": "The 3D Player Won't Move",
+      "text": "Die 3D-Spielfigur bewegt sich nicht"
+    },
+    "entities/trigger-trial-64-01-03/label": {
+      "src": "7ad62afe94562164",
+      "en": "Build a 3D Gem Class",
+      "text": "Baue eine 3D-Edelstein-Klasse"
+    },
+    "entities/trigger-trial-64-01-06/label": {
+      "src": "2f38434f237da281",
+      "en": "Launch Polywing Over the Valley (Boss)",
+      "text": "Lass Polywing über das Tal starten (Boss)"
+    },
+    "entities/vault-dragon-polywing/label": {
+      "src": "f6dd8e670aa84180",
+      "en": "Polywing's Logic Vault",
+      "text": "Polywings Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-64-07-mesh/label": {
+      "src": "de90579b702b2486",
+      "en": "Portal to Mesh Workshop",
+      "text": "Portal zur Netz-Werkstatt"
+    },
+    "entities/chest-realm-64-01-valley-1/label": {
+      "src": "8ae397c7114afa4b",
+      "en": "Polygon Valley Chest #1",
+      "text": "Polygon-Tal-Truhe #1"
+    },
+    "entities/chest-realm-64-01-valley-2/label": {
+      "src": "8ae398c7114afbfe",
+      "en": "Polygon Valley Chest #2",
+      "text": "Polygon-Tal-Truhe #2"
+    },
+    "entities/chest-realm-64-01-valley-3/label": {
+      "src": "8ae399c7114afdb1",
+      "en": "Polygon Valley Chest #3",
+      "text": "Polygon-Tal-Truhe #3"
+    },
+    "entities/chest-realm-64-01-valley-4/label": {
+      "src": "8ae39ac7114aff64",
+      "en": "Polygon Valley Chest #4",
+      "text": "Polygon-Tal-Truhe #4"
+    },
+    "entities/chest-realm-64-01-valley-5/label": {
+      "src": "8ae39bc7114b0117",
+      "en": "Polygon Valley Chest #5",
+      "text": "Polygon-Tal-Truhe #5"
+    },
+    "entities/chest-realm-64-01-valley-6/label": {
+      "src": "8ae39cc7114b02ca",
+      "en": "Polygon Valley Chest #6",
+      "text": "Polygon-Tal-Truhe #6"
+    },
+    "entities/bonus-realm-64-01-valley/label": {
+      "src": "0dc89ca9135f0b65",
+      "en": "Secret Rune: Polywing's Blueprint Riddle",
+      "text": "Geheimrune: Polywings Bauplan-Rätsel"
+    },
+    "entities/egg-realm-64-01-valley-a/label": {
+      "src": "a9703c718a508f8f",
+      "en": "Triple-Jump Signpost",
+      "text": "Dreisprung-Wegweiser"
+    },
+    "entities/egg-realm-64-01-valley-a/title": {
+      "src": "6bc93f5524924024",
+      "en": "120 Power Stars Ahead?",
+      "text": "120 Power-Sterne voraus?"
+    },
+    "entities/egg-realm-64-01-valley-a/message": {
+      "src": "a6d117075880dcfe",
+      "en": "A wooden sign by the hill reads: 'Try a running triple-jump! Just kidding, keep your boots on the grass and watch out for wing-cap gusts.'",
+      "text": "Auf einem Holzschild am Hügel steht: 'Probier mal einen Dreisprung aus dem Lauf! Nur Spaß, bleib mit deinen Stiefeln im Gras und pass auf Federkappen-Böen auf.'"
+    },
+    "entities/egg-realm-64-01-valley-b/label": {
+      "src": "50a1e26c2d7d4fb4",
+      "en": "Dropped Purple Cartridge",
+      "text": "Fallengelassenes lila Spielmodul"
+    },
+    "entities/egg-realm-64-01-valley-b/title": {
+      "src": "afdef63ef4133ad4",
+      "en": "Lord Null's 64-Bit Diary #1",
+      "text": "Lord Nulls 64-Bit-Tagebuch #1"
+    },
+    "entities/egg-realm-64-01-valley-b/message": {
+      "src": "167b460b9e76c28a",
+      "en": "You blow dust out of a chunky gray game cartridge. Null's note inside grumbles: 'Why does everyone in 3D have so many triangles?!'",
+      "text": "Du pustest Staub aus einem klobigen grauen Spielmodul. Auf Nulls Zettel darin steht grummelig: 'Warum hat in 3D eigentlich jeder so viele Dreiecke?!'"
+    },
+    "entities/rune-64-01-r1/label": {
+      "src": "48d700904d6c7d11",
+      "en": "Skill Rune: Valley Crystal",
+      "text": "Übungsrune: Talkristall"
+    },
+    "entities/rune-64-01-r2/label": {
+      "src": "50a2c50212ea8d55",
+      "en": "Skill Rune: The Stuck Watchtower",
+      "text": "Übungsrune: Der blockierte Wachturm"
+    },
+    "entities/rune-64-01-r3/label": {
+      "src": "35d726c207ae2850",
+      "en": "Skill Rune: Star Map Label",
+      "text": "Übungsrune: Sternenkarten-Schild"
+    },
+    "entities/rune-64-01-r7/label": {
+      "src": "de4b1e8682c55c76",
+      "en": "Skill Rune: Build a Valley Tree",
+      "text": "Übungsrune: Baue einen Talbaum"
+    },
+    "entities/rune-64-01-r8/label": {
+      "src": "3fb4e2bf03672a92",
+      "en": "Skill Rune: Name a Valley Gate",
+      "text": "Übungsrune: Benenne ein Taltor"
+    },
+    "entities/rune-64-01-r9/label": {
+      "src": "656317259d8bd439",
+      "en": "Skill Rune: Stamp a Stone Marker",
+      "text": "Übungsrune: Beschrifte einen Steinmarker"
+    }
+  }
+}

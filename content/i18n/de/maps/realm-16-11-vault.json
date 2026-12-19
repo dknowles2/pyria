@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "b14e27d8ad959552",
+      "en": "Potion Vault",
+      "text": "Trankgewölbe"
+    },
+    "regions/realm-16-11-vault-r0/name": {
+      "src": "511d8f8d6e8d9fef",
+      "en": "Potion Vault Camp",
+      "text": "Lager am Trankgewölbe"
+    },
+    "regions/realm-16-11-vault-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-11-vault-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-11-vault-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-11-vault-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-11-vault-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-11-vault-r6/name": {
+      "src": "6a50c2be6ff61872",
+      "en": "Elixir's Logic Vault",
+      "text": "Elixirs Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-10-alembic/label": {
+      "src": "11d39575ec067689",
+      "en": "Return to Crystal Alembic",
+      "text": "Zurück zur Kristall-Destille"
+    },
+    "entities/trigger-trial-16-11-01/label": {
+      "src": "b8f9060834d43acd",
+      "en": "List of Dictionaries!",
+      "text": "Liste von Wörterbüchern!"
+    },
+    "entities/trigger-trial-16-11-02/label": {
+      "src": "237f640e0e238272",
+      "en": "Fix the Vault Lookup!",
+      "text": "Repariere die Gewölbe-Abfrage!"
+    },
+    "entities/trigger-trial-16-11-03/label": {
+      "src": "9af6cdd4e776a28a",
+      "en": "Sum All Potion HP",
+      "text": "Alle Trank-HP zusammenzählen"
+    },
+    "entities/trigger-trial-16-11-04/label": {
+      "src": "c06cdb90b468decc",
+      "en": "Find the Strongest Brew",
+      "text": "Finde den stärksten Trank"
+    },
+    "entities/trigger-trial-16-11-05/label": {
+      "src": "5382131fd6816744",
+      "en": "Count Rare Elixirs",
+      "text": "Zähle seltene Elixiere"
+    },
+    "entities/trigger-trial-16-11-06/label": {
+      "src": "72f6455bffc070b3",
+      "en": "Open Elixir's Potion Vault (Boss)",
+      "text": "Öffne Elixirs Trankgewölbe (Boss)"
+    },
+    "entities/vault-dragon-elixir/label": {
+      "src": "6a50c2be6ff61872",
+      "en": "Elixir's Logic Vault",
+      "text": "Elixirs Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-12-core/label": {
+      "src": "8ee0abe0fe2f4384",
+      "en": "Portal to Magma Core",
+      "text": "Portal zum Magmakern"
+    },
+    "entities/chest-realm-16-11-vault-1/label": {
+      "src": "14181bc29960cb59",
+      "en": "Potion Vault Chest #1",
+      "text": "Trankgewölbe-Truhe #1"
+    },
+    "entities/chest-realm-16-11-vault-2/label": {
+      "src": "141818c29960c640",
+      "en": "Potion Vault Chest #2",
+      "text": "Trankgewölbe-Truhe #2"
+    },
+    "entities/chest-realm-16-11-vault-3/label": {
+      "src": "141819c29960c7f3",
+      "en": "Potion Vault Chest #3",
+      "text": "Trankgewölbe-Truhe #3"
+    },
+    "entities/chest-realm-16-11-vault-4/label": {
+      "src": "14181ec29960d072",
+      "en": "Potion Vault Chest #4",
+      "text": "Trankgewölbe-Truhe #4"
+    },
+    "entities/chest-realm-16-11-vault-5/label": {
+      "src": "14181fc29960d225",
+      "en": "Potion Vault Chest #5",
+      "text": "Trankgewölbe-Truhe #5"
+    },
+    "entities/chest-realm-16-11-vault-6/label": {
+      "src": "14181cc29960cd0c",
+      "en": "Potion Vault Chest #6",
+      "text": "Trankgewölbe-Truhe #6"
+    },
+    "entities/bonus-realm-16-11-vault/label": {
+      "src": "bb3f802b34c96852",
+      "en": "Secret Rune: Elixir's Count Riddle!",
+      "text": "Geheimrune: Elixirs Zählrätsel!"
+    },
+    "entities/egg-realm-16-11-vault-a/label": {
+      "src": "c0564f9f5655bbf0",
+      "en": "Fizzy Purple Flask",
+      "text": "Sprudelnde lila Flasche"
+    },
+    "entities/egg-realm-16-11-vault-a/title": {
+      "src": "0270a07bdd8e72da",
+      "en": "Burp-Bubble Elixir",
+      "text": "Rülpsblasen-Elixier"
+    },
+    "entities/egg-realm-16-11-vault-a/message": {
+      "src": "b218f1fc7ad0329a",
+      "en": "The tag warns: 'Effect: makes drinker hiccup purple soap bubbles for 60 seconds. Keep away from baby dragons!'",
+      "text": "Das Etikett warnt: 'Wirkung: Lässt den Trinker 60 Sekunden lang lila Seifenblasen hicksen. Von Babydrachen fernhalten!'"
+    },
+    "entities/egg-realm-16-11-vault-b/label": {
+      "src": "84bd9e11c21d1655",
+      "en": "Lord Null's Shopping List",
+      "text": "Lord Nulls Einkaufsliste"
+    },
+    "entities/egg-realm-16-11-vault-b/title": {
+      "src": "c53a43471effdae5",
+      "en": "Evil Grocery Run",
+      "text": "Böser Wocheneinkauf"
+    },
+    "entities/egg-realm-16-11-vault-b/message": {
+      "src": "edc37b866ecdd81a",
+      "en": "A dropped list of dictionaries reads: '[{\"item\": \"gloom\", \"qty\": 5}, {\"item\": \"cookies\", \"qty\": 99}]'. Even villains love cookies!",
+      "text": "Auf einer fallen gelassenen Liste von Wörterbüchern steht: '[{\"item\": \"gloom\", \"qty\": 5}, {\"item\": \"cookies\", \"qty\": 99}]'. Selbst Bösewichte lieben Kekse!"
+    },
+    "entities/rune-16-11-r1/label": {
+      "src": "43348c0ec642154c",
+      "en": "Skill Rune: Pick the Third Flask",
+      "text": "Übungsrune: Nimm die dritte Flasche"
+    },
+    "entities/rune-16-11-r2/label": {
+      "src": "332d7c8f3555ad80",
+      "en": "Skill Rune: The Missing Wind Scroll",
+      "text": "Übungsrune: Die fehlende Windrolle"
+    },
+    "entities/rune-16-11-r3/label": {
+      "src": "7c953af5774e7f14",
+      "en": "Skill Rune: Moon Water Jars",
+      "text": "Übungsrune: Mondwasser-Gläser"
+    },
+    "entities/rune-16-11-r4/label": {
+      "src": "025ead297e5e8ea6",
+      "en": "Skill Rune: The Oldest Bottle",
+      "text": "Übungsrune: Die älteste Flasche"
+    },
+    "entities/rune-16-11-r5/label": {
+      "src": "5271dc9cc83cea74",
+      "en": "Skill Rune: Almost Sold Out",
+      "text": "Übungsrune: Fast ausverkauft"
+    },
+    "entities/rune-16-11-r6/label": {
+      "src": "a73b4dfa795f6a73",
+      "en": "Skill Rune: Total Shelf Power",
+      "text": "Übungsrune: Gesamte Regal-Kraft"
+    }
+  }
+}

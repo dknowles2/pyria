@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "5e163452a66f5f95",
+      "en": "Null's 64-Bit Sanctum",
+      "text": "Nulls 64-Bit-Sanktum"
+    },
+    "regions/realm-64-04-sanctum-r0/name": {
+      "src": "eb03a0a9917a4212",
+      "en": "Null's 64-Bit Sanctum Camp",
+      "text": "Lager vor Nulls 64-Bit-Sanktum"
+    },
+    "regions/realm-64-04-sanctum-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-64-04-sanctum-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-64-04-sanctum-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-64-04-sanctum-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-64-04-sanctum-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-64-04-sanctum-r6/name": {
+      "src": "68cb3c7a424bf384",
+      "en": "Aurelion's Logic Vault",
+      "text": "Aurelions Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-64-14-keystone/label": {
+      "src": "158cd945fe5c9d3f",
+      "en": "Portal back to Keystone Arch",
+      "text": "Portal zurück zum Schlusssteinbogen"
+    },
+    "entities/trigger-trial-64-04-01/label": {
+      "src": "38ab441bae28d885",
+      "en": "64-Bit Final Check",
+      "text": "64-Bit-Abschlussprüfung"
+    },
+    "entities/trigger-trial-64-04-02/label": {
+      "src": "2f7220326806ab0d",
+      "en": "The Sanctum Core Crashes",
+      "text": "Der Sanktum-Kern stürzt ab"
+    },
+    "entities/trigger-trial-64-04-03/label": {
+      "src": "c8bb8de941f0bacd",
+      "en": "Script a 3D Spell Path",
+      "text": "Programmiere einen 3D-Zauberpfad"
+    },
+    "entities/trigger-trial-64-04-04/label": {
+      "src": "2607e8f8ebe54443",
+      "en": "Pick the Council's Leader",
+      "text": "Wähle die Leitung des Rats"
+    },
+    "entities/trigger-trial-64-04-05/label": {
+      "src": "e9f5aeb896b0715b",
+      "en": "Shield Against Null's Final Glitch",
+      "text": "Schutzschild gegen Nulls letzten Glitch"
+    },
+    "entities/trigger-trial-64-04-06/label": {
+      "src": "60e793c0a55ef21b",
+      "en": "Defeat Lord Null and Claim the 64-Bit Crown (Grand Boss)",
+      "text": "Besiege Lord Null und hol dir die 64-Bit-Krone (Endboss)"
+    },
+    "entities/vault-dragon-aurelion/label": {
+      "src": "68cb3c7a424bf384",
+      "en": "Aurelion's Logic Vault",
+      "text": "Aurelions Logik-Gewölbe"
+    },
+    "entities/portal-victory-64bit/label": {
+      "src": "ab74ac0180bc0cb3",
+      "en": "64-Bit Victory Portal",
+      "text": "64-Bit-Siegesportal"
+    },
+    "entities/chest-realm-64-04-sanctum-1/label": {
+      "src": "a88d8b6151f7f36c",
+      "en": "Null's 64-Bit Sanctum Chest #1",
+      "text": "Nulls 64-Bit-Sanktum-Truhe #1"
+    },
+    "entities/chest-realm-64-04-sanctum-2/label": {
+      "src": "a88d8e6151f7f885",
+      "en": "Null's 64-Bit Sanctum Chest #2",
+      "text": "Nulls 64-Bit-Sanktum-Truhe #2"
+    },
+    "entities/chest-realm-64-04-sanctum-3/label": {
+      "src": "a88d8d6151f7f6d2",
+      "en": "Null's 64-Bit Sanctum Chest #3",
+      "text": "Nulls 64-Bit-Sanktum-Truhe #3"
+    },
+    "entities/chest-realm-64-04-sanctum-4/label": {
+      "src": "a88d886151f7ee53",
+      "en": "Null's 64-Bit Sanctum Chest #4",
+      "text": "Nulls 64-Bit-Sanktum-Truhe #4"
+    },
+    "entities/chest-realm-64-04-sanctum-5/label": {
+      "src": "a88d876151f7eca0",
+      "en": "Null's 64-Bit Sanctum Chest #5",
+      "text": "Nulls 64-Bit-Sanktum-Truhe #5"
+    },
+    "entities/chest-realm-64-04-sanctum-6/label": {
+      "src": "a88d8a6151f7f1b9",
+      "en": "Null's 64-Bit Sanctum Chest #6",
+      "text": "Nulls 64-Bit-Sanktum-Truhe #6"
+    },
+    "entities/bonus-realm-64-04-sanctum/label": {
+      "src": "992caf6a2a3cef28",
+      "en": "Secret Rune: Aurelion's 64-Bit Riddle",
+      "text": "Geheimrune: Aurelions 64-Bit-Rätsel"
+    },
+    "entities/egg-realm-64-04-sanctum-a/label": {
+      "src": "3fab25bf7e1c5548",
+      "en": "Endless Staircase Rug",
+      "text": "Endlostreppen-Teppich"
+    },
+    "entities/egg-realm-64-04-sanctum-a/title": {
+      "src": "f570b8dd279623de",
+      "en": "No Backwards Long-Jumps",
+      "text": "Keine Rückwärts-Weitsprünge"
+    },
+    "entities/egg-realm-64-04-sanctum-a/message": {
+      "src": "3d12d3a5a9984658",
+      "en": "A sign at the foot of the sanctum steps warns: 'Strictly no backwards long-jumping up Lord Null's stairs! Solve the Python locks fairly!'",
+      "text": "Ein Schild am Fuß der Sanktumstufen warnt: 'Rückwärts-Weitsprünge über Lord Nulls Treppe sind streng verboten! Löse die Python-Schlösser fair!'"
+    },
+    "entities/egg-realm-64-04-sanctum-b/label": {
+      "src": "8820d742ca189d07",
+      "en": "Packed Villain Suitcase",
+      "text": "Gepackter Schurkenkoffer"
+    },
+    "entities/egg-realm-64-04-sanctum-b/title": {
+      "src": "557741afcaa3cae2",
+      "en": "Lord Null's Escape Bag",
+      "text": "Lord Nulls Fluchtkoffer"
+    },
+    "entities/egg-realm-64-04-sanctum-b/message": {
+      "src": "8bf9a99dddc749b6",
+      "en": "Behind a pillar sits a tiny purple suitcase stuffed with snacks, a rubber ducky, and a book titled '128-Bit Villainy for Beginners'.",
+      "text": "Hinter einer Säule steht ein winziger lila Koffer, vollgestopft mit Snacks, einer Quietscheente und einem Buch namens '128-Bit-Schurkerei für Anfänger'."
+    },
+    "entities/rune-64-04-r1/label": {
+      "src": "c018851f55962ba1",
+      "en": "Skill Rune: Add Up the Shields",
+      "text": "Übungsrune: Zähle die Schilde zusammen"
+    },
+    "entities/rune-64-04-r2/label": {
+      "src": "7f1f1591243f9bb4",
+      "en": "Skill Rune: The Throne Lock Bug",
+      "text": "Übungsrune: Der Thronschloss-Fehler"
+    },
+    "entities/rune-64-04-r3/label": {
+      "src": "a5dfb2f488e51971",
+      "en": "Skill Rune: Double Jump in 3D",
+      "text": "Übungsrune: Doppelsprung in 3D"
+    },
+    "entities/rune-64-04-r4/label": {
+      "src": "d97cd50824717da2",
+      "en": "Skill Rune: Toughest Guard First",
+      "text": "Übungsrune: Stärkste Wache zuerst"
+    },
+    "entities/rune-64-04-r5/label": {
+      "src": "2091157e888b330f",
+      "en": "Skill Rune: Count Null's Glitches",
+      "text": "Übungsrune: Zähle Nulls Glitches"
+    },
+    "entities/rune-64-04-r6/label": {
+      "src": "7b62e62b7d990a27",
+      "en": "Skill Rune: Keep Only Good Shards",
+      "text": "Übungsrune: Behalte nur gute Splitter"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "3bbd40f733d6bad8",
+      "en": "Prism Cascade",
+      "text": "Prisma-Kaskade"
+    },
+    "regions/reg-128-04-lower/name": {
+      "src": "0ad63aa5d1f6218d",
+      "en": "Emerald Plunge Pools",
+      "text": "Smaragd-Wasserbecken"
+    },
+    "regions/reg-128-04-upper/name": {
+      "src": "f974d8fdb1b7513d",
+      "en": "Glimmer's Prism Falls",
+      "text": "Glimmers Prisma-Wasserfälle"
+    },
+    "entities/npc-ada-128-04/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram-128-04/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/vault-glimmer/label": {
+      "src": "28fed1b33e8b92c5",
+      "en": "Glimmer's Shrine",
+      "text": "Glimmers Schrein"
+    },
+    "entities/portal-128-04/label": {
+      "src": "cc6fb5062033b4ea",
+      "en": "Realm Travel Portal",
+      "text": "Reichs-Reiseportal"
+    },
+    "entities/chest-128-04-1/label": {
+      "src": "ae976e7be839a3df",
+      "en": "Cascade Mist Chest",
+      "text": "Kaskadennebel-Truhe"
+    },
+    "entities/chest-128-04-2/label": {
+      "src": "519df4ac522bb08e",
+      "en": "Crystal Ledge Cache",
+      "text": "Kristallsims-Versteck"
+    },
+    "entities/chest-128-04-3/label": {
+      "src": "b871c2c42bab72f3",
+      "en": "Frost-Pool Chest",
+      "text": "Frostbecken-Truhe"
+    }
+  }
+}

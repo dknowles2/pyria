@@ -1,8 +1,9 @@
 # Translation Support (i18n) — Investigation & Design
 
-Status: **phases 0 and 1 landed; phase 2 tooling in progress.** No language
-ships yet: `SUPPORTED_LOCALES` is `['en']`, so every player still sees English.
-What exists is the machinery a language needs, the checks that keep a
+Status: **phases 0–2 landed; German (`de`) shipped.** `SUPPORTED_LOCALES` is
+`['en', 'de']`, with full UI (`873` keys including `sandbox.*`), content prose,
+and graded `trialStrings` (including all 44 boss battles) in German. What exists
+is the machinery any additional language needs, the checks that keep a
 translation honest, and a tool that writes and maintains a locale's files.
 Section 1's measurements were taken at `78ce70b`; at `cd0221b` the content had
 grown to 9,324 translatable strings, about 110k words.

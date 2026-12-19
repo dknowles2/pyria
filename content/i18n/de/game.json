@@ -1,0 +1,430 @@
+{
+  "locale": "de",
+  "entries": {
+    "title": {
+      "src": "9a984075a5a036cc",
+      "en": "Pyria: Return of the Bits",
+      "text": "Pyria: Rückkehr der Bits"
+    },
+    "currencyName": {
+      "src": "af87b6bc1094e980",
+      "en": "Byte Shards",
+      "text": "Byte-Splitter"
+    },
+    "terminology/era": {
+      "src": "d90638198e170a75",
+      "en": "Era",
+      "text": "Ära"
+    },
+    "terminology/realm": {
+      "src": "9c2eae548d3c1c30",
+      "en": "Realm",
+      "text": "Reich"
+    },
+    "terminology/trial": {
+      "src": "e3d7a30d5e45c393",
+      "en": "Trial",
+      "text": "Prüfung"
+    },
+    "npcs/pip/role": {
+      "src": "1b459b6491be5fa2",
+      "en": "Dragon Sidekick & Code Guide",
+      "text": "Drachen-Begleiter & Code-Helfer"
+    },
+    "npcs/pip/personality": {
+      "src": "6e6a4f7f1b1517de",
+      "en": "Playful, curious tiny dragon who turns scary Python errors into friendly clues and gives helpful hints.",
+      "text": "Verspielter, neugieriger kleiner Drache, der unheimliche Python-Fehler in freundliche Hinweise verwandelt und dir Tipps gibt."
+    },
+    "npcs/pip/catchphrase": {
+      "src": "240081d7cf255228",
+      "en": "One line at a time, Code-Tamer. We've got this!",
+      "text": "Immer eine Zeile nach der anderen, Code-Zähmer. Wir schaffen das!"
+    },
+    "npcs/elder-ada/role": {
+      "src": "24cb7c7f70c1ac37",
+      "en": "Keeper of the Great Compiler",
+      "text": "Hüterin des Großen Compilers"
+    },
+    "npcs/elder-ada/personality": {
+      "src": "09a68c40830218be",
+      "en": "Kind, wise storyteller who remembers when Pyria was in full 3D color and guides you from Realm to Realm.",
+      "text": "Freundliche, weise Geschichtenerzählerin, die sich noch an Pyria in voller 3D-Farbe erinnert und dich von Reich zu Reich begleitet."
+    },
+    "npcs/elder-ada/catchphrase": {
+      "src": "e3eafd8c6b4c1742",
+      "en": "Every rescued dragon brings another Bit of our world back to life.",
+      "text": "Jeder gerettete Drache erweckt ein weiteres Bit unserer Welt wieder zum Leben."
+    },
+    "npcs/bram/role": {
+      "src": "bf77a8f4b0c8445c",
+      "en": "Workshop Master & Gear Smith",
+      "text": "Werkstattmeister & Ausrüstungsschmied"
+    },
+    "npcs/bram/personality": {
+      "src": "5bec8020bd61a25d",
+      "en": "Loud, cheerful dwarf builder who only takes Python commands to make gear and upgrades with Byte Shards.",
+      "text": "Lauter, fröhlicher Zwergen-Baumeister, der nur Python-Befehle annimmt, um mit Byte-Splittern Ausrüstung und Upgrades zu schmieden."
+    },
+    "npcs/bram/catchphrase": {
+      "src": "c303dc3b19674c08",
+      "en": "No buttons in my shop, kid! Type the command and watch the sparks fly!",
+      "text": "Keine Knöpfe in meiner Werkstatt, Kleiner! Tipp den Befehl ein und sieh zu, wie die Funken fliegen!"
+    },
+    "npcs/lord-null/role": {
+      "src": "dfdf28ab32549d77",
+      "en": "The Bit-Thief Overlord",
+      "text": "Der Bit-Dieb-Oberherr"
+    },
+    "npcs/lord-null/personality": {
+      "src": "9922a7122d74825c",
+      "en": "Goofy, glitchy villain who wants to turn Pyria into an empty void of None and broken code.",
+      "text": "Alberner, verbuggter Bösewicht, der Pyria in eine leere Ödnis aus None und kaputtem Code verwandeln will."
+    },
+    "npcs/lord-null/catchphrase": {
+      "src": "43e3ff98d6812c87",
+      "en": "Soon all of Pyria will return None! Mwahahaha!",
+      "text": "Bald gibt ganz Pyria nur noch None zurück! Mwahahaha!"
+    },
+    "conceptProgression/function_calls/label": {
+      "src": "0dc8863d467c21de",
+      "en": "Calling Functions",
+      "text": "Funktionen aufrufen"
+    },
+    "conceptProgression/function_calls/description": {
+      "src": "4157241a82fbb215",
+      "en": "Running commands with parentheses and inputs inside them, including input() later on.",
+      "text": "Befehle mit Klammern und Eingaben darin ausführen, später auch mit input()."
+    },
+    "conceptProgression/print_output/label": {
+      "src": "46113cc915ca790d",
+      "en": "Printing Output",
+      "text": "Ausgabe anzeigen"
+    },
+    "conceptProgression/print_output/description": {
+      "src": "d6e2c329e94d5719",
+      "en": "Showing messages on the screen with say() and shout() in 8-Bit, and Python's print() from 16-Bit on.",
+      "text": "Nachrichten auf dem Bildschirm anzeigen: mit say() und shout() in 8-Bit und ab 16-Bit mit Pythons print()."
+    },
+    "conceptProgression/strings/label": {
+      "src": "8dfe890a56357d76",
+      "en": "Strings & Text",
+      "text": "Strings & Text"
+    },
+    "conceptProgression/strings/description": {
+      "src": "52c09031e77b0bb8",
+      "en": "Writing text inside quotes and joining pieces of text together with +.",
+      "text": "Text in Anführungszeichen schreiben und Textstücke mit + zusammenkleben."
+    },
+    "conceptProgression/variables/label": {
+      "src": "b39940945f8f7122",
+      "en": "Variables",
+      "text": "Variablen"
+    },
+    "conceptProgression/variables/description": {
+      "src": "99e5ee4b64b2392a",
+      "en": "Saving and updating values in named boxes with =.",
+      "text": "Werte mit = in benannten Boxen speichern und aktualisieren."
+    },
+    "conceptProgression/basic_math/label": {
+      "src": "ec6a1a554b5a8729",
+      "en": "Basic Math",
+      "text": "Grundrechnen"
+    },
+    "conceptProgression/basic_math/description": {
+      "src": "47a437b8cae038ea",
+      "en": "Doing math with +, -, *, /, %, //, and **, and updating totals with += and -=.",
+      "text": "Rechnen mit +, -, *, /, %, // und ** sowie Summen mit += und -= aktualisieren."
+    },
+    "conceptProgression/type_conversion/label": {
+      "src": "ca0e74a6ffc8f1da",
+      "en": "Changing Types (int / float)",
+      "text": "Typen umwandeln (int / float)"
+    },
+    "conceptProgression/type_conversion/description": {
+      "src": "6e2d52379561b39d",
+      "en": "Turning text and numbers into whole numbers, decimals, or text with int(), float(), and str().",
+      "text": "Text und Zahlen mit int(), float() und str() in ganze Zahlen, Kommazahlen oder Text verwandeln."
+    },
+    "conceptProgression/booleans/label": {
+      "src": "d000bd547520b444",
+      "en": "True & False",
+      "text": "True & False"
+    },
+    "conceptProgression/booleans/description": {
+      "src": "ea72cb19aff0d669",
+      "en": "Working with yes-or-no True and False values.",
+      "text": "Mit Ja-oder-Nein-Werten wie True und False arbeiten."
+    },
+    "conceptProgression/comparisons/label": {
+      "src": "d6e5d8613e297df5",
+      "en": "Comparisons",
+      "text": "Vergleiche"
+    },
+    "conceptProgression/comparisons/description": {
+      "src": "adfc20c686145304",
+      "en": "Comparing values with ==, !=, <, <=, >, and >=.",
+      "text": "Werte mit ==, !=, <, <=, > und >= vergleichen."
+    },
+    "conceptProgression/conditionals_if/label": {
+      "src": "b1fcabf21ed8f338",
+      "en": "If Statements",
+      "text": "if-Abfragen"
+    },
+    "conceptProgression/conditionals_if/description": {
+      "src": "fdf6b894f3504924",
+      "en": "Running 4-space indented code only when a check is True.",
+      "text": "Um 4 Leerzeichen eingerückten Code nur ausführen, wenn eine Prüfung True ergibt."
+    },
+    "conceptProgression/conditionals_elif_else/label": {
+      "src": "d49b2a74a1c90343",
+      "en": "If / Elif / Else",
+      "text": "if / elif / else"
+    },
+    "conceptProgression/conditionals_elif_else/description": {
+      "src": "93e726a176f2e0f7",
+      "en": "Choosing between multiple paths in order with if, elif, and else.",
+      "text": "Mit if, elif und else der Reihe nach zwischen mehreren Wegen wählen."
+    },
+    "conceptProgression/boolean_logic/label": {
+      "src": "55f932d4bc7c347c",
+      "en": "And / Or / Not",
+      "text": "and / or / not"
+    },
+    "conceptProgression/boolean_logic/description": {
+      "src": "14215220901f0568",
+      "en": "Combining or flipping True and False checks with and, or, and not.",
+      "text": "True- und False-Prüfungen mit and, or und not kombinieren oder umdrehen."
+    },
+    "conceptProgression/string_methods/label": {
+      "src": "fc14d4f678b9c616",
+      "en": "Text Tricks",
+      "text": "Text-Tricks"
+    },
+    "conceptProgression/string_methods/description": {
+      "src": "93f7110e7c631972",
+      "en": "Cleaning and changing text with .replace(), .split(), .strip(), .lower(), and .upper().",
+      "text": "Text mit .replace(), .split(), .strip(), .lower() und .upper() aufräumen und verändern."
+    },
+    "conceptProgression/for_loops/label": {
+      "src": "fd5ea1de50d51267",
+      "en": "For Loops",
+      "text": "for-Schleifen"
+    },
+    "conceptProgression/for_loops/description": {
+      "src": "1dd0ec37025dc588",
+      "en": "Repeating code for every letter in a word, every item in a list, or a set count.",
+      "text": "Code für jeden Buchstaben in einem Wort, jedes Element in einer Liste oder eine feste Anzahl wiederholen."
+    },
+    "conceptProgression/range_function/label": {
+      "src": "9c37bb90831d3e85",
+      "en": "Using range()",
+      "text": "range() nutzen"
+    },
+    "conceptProgression/range_function/description": {
+      "src": "07a458b7d0ae096d",
+      "en": "Counting through whole numbers with range(stop) and range(start, stop).",
+      "text": "Mit range(stop) und range(start, stop) durch ganze Zahlen zählen."
+    },
+    "conceptProgression/lists/label": {
+      "src": "e855e5b585519e56",
+      "en": "Lists",
+      "text": "Listen"
+    },
+    "conceptProgression/lists/description": {
+      "src": "1a1e2b7de36f6389",
+      "en": "Keeping an ordered group of items in square brackets [ ], adding with .append(), and slicing.",
+      "text": "Eine geordnete Gruppe von Dingen in eckigen Klammern [ ] speichern, mit .append() erweitern und zuschneiden."
+    },
+    "conceptProgression/list_indexing/label": {
+      "src": "e14256e0e5e6a209",
+      "en": "List Positions",
+      "text": "Listen-Positionen"
+    },
+    "conceptProgression/list_indexing/description": {
+      "src": "e056635e79b39ddc",
+      "en": "Reading and changing items by position number (starting at 0, or -1 for the last item).",
+      "text": "Einträge über ihre Positionsnummer lesen und ändern (ab 0 oder -1 für den letzten Eintrag)."
+    },
+    "conceptProgression/list_iteration/label": {
+      "src": "02223b805b412eed",
+      "en": "Looping Through Lists",
+      "text": "Durch Listen laufen"
+    },
+    "conceptProgression/list_iteration/description": {
+      "src": "dd32b0231f25a669",
+      "en": "Going through every item in a list one by one with a for loop.",
+      "text": "Mit einer for-Schleife jedes Element einer Liste der Reihe nach durchgehen."
+    },
+    "conceptProgression/while_loops/label": {
+      "src": "d2329927b5a6d5f1",
+      "en": "While Loops",
+      "text": "while-Schleifen"
+    },
+    "conceptProgression/while_loops/description": {
+      "src": "1c3184d596a63de8",
+      "en": "Repeating code while a check stays True, or stopping early with break.",
+      "text": "Code wiederholen, solange eine Prüfung True bleibt, oder mit break vorzeitig stoppen."
+    },
+    "conceptProgression/functions_def/label": {
+      "src": "d5672775cb6c46f9",
+      "en": "Making Functions",
+      "text": "Eigene Funktionen"
+    },
+    "conceptProgression/functions_def/description": {
+      "src": "98974dad6fd265f6",
+      "en": "Building your own reusable commands with def and input slots.",
+      "text": "Mit def und Eingabefeldern deine eigenen wiederverwendbaren Befehle bauen."
+    },
+    "conceptProgression/functions_return/label": {
+      "src": "b77c549266763751",
+      "en": "Returning Values",
+      "text": "Werte zurückgeben"
+    },
+    "conceptProgression/functions_return/description": {
+      "src": "526a2c4b2842cd83",
+      "en": "Sending an answer back from a function with return so other code can use it.",
+      "text": "Mit return eine Antwort aus einer Funktion zurückgeben, damit anderer Code sie nutzen kann."
+    },
+    "conceptProgression/dictionaries/label": {
+      "src": "fa7836840ec78589",
+      "en": "Dictionaries",
+      "text": "Dictionaries"
+    },
+    "conceptProgression/dictionaries/description": {
+      "src": "fb2ebdd2d2d4ba37",
+      "en": "Storing label-and-value pairs inside curly braces {} and reading them safely with .get().",
+      "text": "Name-Wert-Paare in geschweiften Klammern {} speichern und sicher mit .get() auslesen."
+    },
+    "conceptProgression/dict_iteration/label": {
+      "src": "8ad50459aea3c7bc",
+      "en": "Looping Through Dictionaries",
+      "text": "Durch Dictionaries laufen"
+    },
+    "conceptProgression/dict_iteration/description": {
+      "src": "c2397fe89844f3fc",
+      "en": "Going through a dictionary's labels, values, or pairs with .keys(), .values(), and .items().",
+      "text": "Mit .keys(), .values() und .items() durch Schlüssel, Werte oder Paare eines Dictionarys laufen."
+    },
+    "conceptProgression/nested_loops/label": {
+      "src": "a281a2a35aa7ebd5",
+      "en": "Nested Loops",
+      "text": "Verschachtelte Schleifen"
+    },
+    "conceptProgression/nested_loops/description": {
+      "src": "1422a167540063e8",
+      "en": "Putting one loop inside another to work with grids and pairs.",
+      "text": "Eine Schleife in eine andere setzen, um mit Gittern und Paaren zu arbeiten."
+    },
+    "conceptProgression/classes_intro/label": {
+      "src": "af1eb84fbed076fa",
+      "en": "Intro to Classes",
+      "text": "Einstieg in Klassen"
+    },
+    "conceptProgression/classes_intro/description": {
+      "src": "549ceeb50bfd3c7a",
+      "en": "Making blueprints for 3D objects with class and __init__, storing self data, and adding actions.",
+      "text": "Mit class und __init__ Baupläne für 3D-Objekte erstellen, self-Daten speichern und Aktionen hinzufügen."
+    },
+    "conceptProgression/f_strings/label": {
+      "src": "109f942ef6daab6a",
+      "en": "f-Strings",
+      "text": "f-Strings"
+    },
+    "conceptProgression/f_strings/description": {
+      "src": "3e7036d30c770041",
+      "en": "Plugging variables straight into text with f\"...{var}...\".",
+      "text": "Variablen mit f\"...{var}...\" direkt in Text einsetzen."
+    },
+    "conceptProgression/tuples/label": {
+      "src": "3b4af6d57f15a826",
+      "en": "Tuples",
+      "text": "Tupel"
+    },
+    "conceptProgression/tuples/description": {
+      "src": "37fa03fbb7540b21",
+      "en": "Locked groups in parentheses like (x, y, z) that unpack cleanly into variables.",
+      "text": "Feste Gruppen in runden Klammern wie (x, y, z), die sich sauber in Variablen entpacken lassen."
+    },
+    "conceptProgression/coords_3d/label": {
+      "src": "fdc42acbca8e6869",
+      "en": "3D Spots (x, y, z)",
+      "text": "3D-Positionen (x, y, z)"
+    },
+    "conceptProgression/coords_3d/description": {
+      "src": "c85aed088a8d34b2",
+      "en": "Using x, y, and height z to place and move things in 3D worlds.",
+      "text": "Mit x, y und der Höhe z Dinge in 3D-Welten platzieren und bewegen."
+    },
+    "conceptProgression/list_comprehensions/label": {
+      "src": "4c508fe2fe240f8d",
+      "en": "One-Line Lists",
+      "text": "Einzeiler-Listen"
+    },
+    "conceptProgression/list_comprehensions/description": {
+      "src": "ad9a01bf4bd8186a",
+      "en": "Building a new or filtered list in one short line of Python.",
+      "text": "Eine neue oder gefilterte Liste in einer einzigen kurzen Zeile Python bauen."
+    },
+    "conceptProgression/generator_expressions/label": {
+      "src": "11168349ff6bb2e9",
+      "en": "Loops Without Brackets",
+      "text": "Schleifen ohne Klammern"
+    },
+    "conceptProgression/generator_expressions/description": {
+      "src": "4cf733a3b5c2646e",
+      "en": "Putting a short loop straight inside sum() or max() with no square brackets.",
+      "text": "Eine kurze Schleife ohne eckige Klammern direkt in sum() oder max() schreiben."
+    },
+    "conceptProgression/dictionaries_nested/label": {
+      "src": "94b1a42da47bbba2",
+      "en": "Nested Dictionaries",
+      "text": "Verschachtelte Dictionaries"
+    },
+    "conceptProgression/dictionaries_nested/description": {
+      "src": "8268f8ddc0e583ab",
+      "en": "Putting dictionaries inside dictionaries to organize rooms, items, and game data.",
+      "text": "Dictionaries in Dictionaries packen, um Räume, Gegenstände und Spieldaten zu ordnen."
+    },
+    "conceptProgression/sets/label": {
+      "src": "57c2e124d58ec5d0",
+      "en": "Sets",
+      "text": "Sets"
+    },
+    "conceptProgression/sets/description": {
+      "src": "7c11799d49e4ad10",
+      "en": "Keeping only unique items and comparing groups with & (shared) and - (difference).",
+      "text": "Nur einzigartige Einträge behalten und Gruppen mit & (gemeinsam) und - (Unterschied) vergleichen."
+    },
+    "conceptProgression/error_handling/label": {
+      "src": "c9d23cec56bcc9c8",
+      "en": "Try / Except",
+      "text": "try / except"
+    },
+    "conceptProgression/error_handling/description": {
+      "src": "4b928b8ee24d516f",
+      "en": "Catching errors with try and except so bad data never crashes your program.",
+      "text": "Fehler mit try und except abfangen, damit schlechte Daten dein Programm nie zum Absturz bringen."
+    },
+    "conceptProgression/class_inheritance/label": {
+      "src": "adf189cea7a08333",
+      "en": "Class Inheritance",
+      "text": "Klassen-Vererbung"
+    },
+    "conceptProgression/class_inheritance/description": {
+      "src": "92e0ddd9e92b13ba",
+      "en": "Creating child classes that build on a parent class and use super().__init__(...).",
+      "text": "Kindklassen erstellen, die auf einer Elternklasse aufbauen und super().__init__(...) nutzen."
+    },
+    "conceptProgression/world_scripting_3d/label": {
+      "src": "f7c0b5bcb68a3214",
+      "en": "3D World Coding",
+      "text": "3D-Welten programmieren"
+    },
+    "conceptProgression/world_scripting_3d/description": {
+      "src": "caf074659ccb104b",
+      "en": "Combining objects, sorting rules, and 3D movement to script living 64-Bit worlds.",
+      "text": "Objekte, Sortierregeln und 3D-Bewegung kombinieren, um lebendige 64-Bit-Welten zu programmieren."
+    }
+  }
+}

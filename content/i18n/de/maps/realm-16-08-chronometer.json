@@ -1,0 +1,210 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "e21ecd3a55a7ab9d",
+      "en": "Grand Chronometer",
+      "text": "Großes Chronometer"
+    },
+    "regions/realm-16-08-chronometer-r0/name": {
+      "src": "3e1e519c8f1ad6da",
+      "en": "Grand Chronometer Camp",
+      "text": "Lager am Großen Chronometer"
+    },
+    "regions/realm-16-08-chronometer-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-08-chronometer-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-08-chronometer-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-08-chronometer-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-08-chronometer-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-08-chronometer-r6/name": {
+      "src": "f29a648b5e25512c",
+      "en": "Aether's Logic Vault",
+      "text": "Aethers Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-07-foundry/label": {
+      "src": "f2a62f449893ddf5",
+      "en": "Return to Steam Foundry",
+      "text": "Zurück zur Dampfschmiede"
+    },
+    "entities/trigger-trial-16-08-01/label": {
+      "src": "54a72bf69e0608a7",
+      "en": "Default Inputs",
+      "text": "Standard-Eingaben"
+    },
+    "entities/trigger-trial-16-08-02/label": {
+      "src": "3ba15b588af1bcce",
+      "en": "Fix the Missing return!",
+      "text": "Ergänze das fehlende return!"
+    },
+    "entities/trigger-trial-16-08-02b/label": {
+      "src": "d6cec2f97a476826",
+      "en": "Write a Default Input",
+      "text": "Schreibe eine Standard-Eingabe"
+    },
+    "entities/trigger-trial-16-08-03/label": {
+      "src": "0ed490eb54f42f2a",
+      "en": "Function Calling a Function",
+      "text": "Eine Funktion ruft eine Funktion auf"
+    },
+    "entities/trigger-trial-16-08-03b/label": {
+      "src": "a66afac5b887adbc",
+      "en": "Meet None & is None",
+      "text": "Lerne None & is None kennen"
+    },
+    "entities/trigger-trial-16-08-04/label": {
+      "src": "5395f053e8c9baad",
+      "en": "Return None When Nothing Matches",
+      "text": "Gib None zurück, wenn nichts passt"
+    },
+    "entities/trigger-trial-16-08-05/label": {
+      "src": "3aa06d48d53687aa",
+      "en": "Is It Strong? Function",
+      "text": "Ist es stark?-Funktion"
+    },
+    "entities/trigger-trial-16-08-06/label": {
+      "src": "5dd034e6feb452ad",
+      "en": "Unlock the Grand Chronometer (Aether Boss)",
+      "text": "Entsperre das Große Chronometer (Aether-Boss)"
+    },
+    "entities/vault-dragon-aether/label": {
+      "src": "f29a648b5e25512c",
+      "en": "Aether's Logic Vault",
+      "text": "Aethers Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-09-terrace/label": {
+      "src": "00f283dab02cda9f",
+      "en": "Portal to Sulfur Terrace",
+      "text": "Portal zur Schwefelterrasse"
+    },
+    "entities/chest-realm-16-08-chronometer-1/label": {
+      "src": "afbe51b15d0fbb54",
+      "en": "Grand Chronometer Chest #1",
+      "text": "Truhe am Großen Chronometer #1"
+    },
+    "entities/chest-realm-16-08-chronometer-2/label": {
+      "src": "afbe54b15d0fc06d",
+      "en": "Grand Chronometer Chest #2",
+      "text": "Truhe am Großen Chronometer #2"
+    },
+    "entities/chest-realm-16-08-chronometer-3/label": {
+      "src": "afbe53b15d0fbeba",
+      "en": "Grand Chronometer Chest #3",
+      "text": "Truhe am Großen Chronometer #3"
+    },
+    "entities/chest-realm-16-08-chronometer-4/label": {
+      "src": "afbe4eb15d0fb63b",
+      "en": "Grand Chronometer Chest #4",
+      "text": "Truhe am Großen Chronometer #4"
+    },
+    "entities/chest-realm-16-08-chronometer-5/label": {
+      "src": "afbe4db15d0fb488",
+      "en": "Grand Chronometer Chest #5",
+      "text": "Truhe am Großen Chronometer #5"
+    },
+    "entities/chest-realm-16-08-chronometer-6/label": {
+      "src": "afbe50b15d0fb9a1",
+      "en": "Grand Chronometer Chest #6",
+      "text": "Truhe am Großen Chronometer #6"
+    },
+    "entities/bonus-realm-16-08-chronometer/label": {
+      "src": "51c51ec732a089bd",
+      "en": "Secret Rune: Aether's Act II Riddle!",
+      "text": "Geheimrune: Aethers Akt-II-Rätsel!"
+    },
+    "entities/egg-realm-16-08-chronometer-a/label": {
+      "src": "a4371780b1bb674c",
+      "en": "Oversized Snooze Button",
+      "text": "Übergroße Schlummertaste"
+    },
+    "entities/egg-realm-16-08-chronometer-a/title": {
+      "src": "d0a44cb51d567f31",
+      "en": "Default Sleep = 30",
+      "text": "Standard-Schlaf = 30"
+    },
+    "entities/egg-realm-16-08-chronometer-a/message": {
+      "src": "9fa13b9faf6df661",
+      "en": "A brass button on Aether's desk reads: 'Snooze adds 30 extra minutes by default. Pip pressed this four times on Monday.'",
+      "text": "Auf einem Messingknopf auf Aethers Schreibtisch steht: 'Schlummern fügt standardmäßig 30 Minuten hinzu. Pip hat am Montag viermal darauf gedrückt.'"
+    },
+    "entities/egg-realm-16-08-chronometer-b/label": {
+      "src": "b57165c4979dab01",
+      "en": "Empty Velvet Box",
+      "text": "Leeres Samtkästchen"
+    },
+    "entities/egg-realm-16-08-chronometer-b/title": {
+      "src": "bdd8ba2ce046437c",
+      "en": "Museum of None",
+      "text": "Museum des None"
+    },
+    "entities/egg-realm-16-08-chronometer-b/message": {
+      "src": "3340bb4cadddd668",
+      "en": "Inside the glass case sits... nothing at all! The plaque proudly states: 'Behold an authentic piece of Python None.'",
+      "text": "In der Glasvitrine liegt ... überhaupt nichts! Auf der Plakette steht stolz: 'Bestaune ein echtes Stück Python-None.'"
+    },
+    "entities/rune-16-08-r1/label": {
+      "src": "364d107f3d469aa3",
+      "en": "Skill Rune: The Slow Clock Hand",
+      "text": "Übungsrune: Der langsame Uhrzeiger"
+    },
+    "entities/rune-16-08-r2/label": {
+      "src": "9605ce5cdb00e3d8",
+      "en": "Skill Rune: Warm the Clock Oil",
+      "text": "Übungsrune: Wärme das Uhröl auf"
+    },
+    "entities/rune-16-08-r3/label": {
+      "src": "38685a9e8fa57b23",
+      "en": "Skill Rune: Double the Double",
+      "text": "Übungsrune: Verdopple das Doppelte"
+    },
+    "entities/rune-16-08-r4/label": {
+      "src": "4e5f3f2110fbafce",
+      "en": "Skill Rune: The Missing Alarm",
+      "text": "Übungsrune: Der fehlende Wecker"
+    },
+    "entities/rune-16-08-r5/label": {
+      "src": "0f578a7215f5323f",
+      "en": "Skill Rune: Not On the Guest List",
+      "text": "Übungsrune: Nicht auf der Gästeliste"
+    },
+    "entities/rune-16-08-r6/label": {
+      "src": "e8f8029ffb070bc7",
+      "en": "Skill Rune: Ring at Noon",
+      "text": "Übungsrune: Läute am Mittag"
+    }
+  }
+}

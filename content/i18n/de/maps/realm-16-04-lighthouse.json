@@ -1,0 +1,205 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "90bebec9ad25d40b",
+      "en": "Maelstrom Lighthouse",
+      "text": "Mahlstrom-Leuchtturm"
+    },
+    "regions/realm-16-04-lighthouse-r0/name": {
+      "src": "0bffcc20624043a8",
+      "en": "Maelstrom Lighthouse Camp",
+      "text": "Lager am Mahlstrom-Leuchtturm"
+    },
+    "regions/realm-16-04-lighthouse-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-04-lighthouse-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-04-lighthouse-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-04-lighthouse-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-04-lighthouse-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-04-lighthouse-r6/name": {
+      "src": "a43c20aea6bb6279",
+      "en": "Tempest's Logic Vault",
+      "text": "Tempests Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-03-grotto/label": {
+      "src": "afb05c1fa581a35b",
+      "en": "Return to Pearl Grotto",
+      "text": "Zurück zur Perlengrotte"
+    },
+    "entities/trigger-trial-16-04-01/label": {
+      "src": "6e91f137c4d8c24d",
+      "en": "Filtering Beacons in a Loop!",
+      "text": "Leuchtfeuer in einer Schleife filtern!"
+    },
+    "entities/trigger-trial-16-04-02/label": {
+      "src": "4b529615a5d52a42",
+      "en": "Fix the Beacon Append!",
+      "text": "Repariere das Anhängen der Leuchtfeuer!"
+    },
+    "entities/trigger-trial-16-04-03/label": {
+      "src": "c1bdb170d04abc1d",
+      "en": "Double Every Signal",
+      "text": "Verdopple jedes Signal"
+    },
+    "entities/trigger-trial-16-04-04/label": {
+      "src": "53e00ae9cf33674d",
+      "en": "Classify Waves",
+      "text": "Sortiere die Wellen ein"
+    },
+    "entities/trigger-trial-16-04-04b/label": {
+      "src": "6ee2cfaea4cfa99b",
+      "en": "Swap Characters With .replace()",
+      "text": "Tausche Zeichen mit .replace() aus"
+    },
+    "entities/trigger-trial-16-04-05/label": {
+      "src": "ce1b1d975b5b41b7",
+      "en": "Decode & Clean the Beacon Signal",
+      "text": "Entschlüssle & säubere das Leuchtfeuer-Signal"
+    },
+    "entities/trigger-trial-16-04-06/label": {
+      "src": "940f25592f077d70",
+      "en": "Light the Maelstrom Lens (Tempest Boss)",
+      "text": "Entzünde die Mahlstrom-Linse (Tempest-Boss)"
+    },
+    "entities/vault-dragon-tempest/label": {
+      "src": "a43c20aea6bb6279",
+      "en": "Tempest's Logic Vault",
+      "text": "Tempests Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-05-courtyard/label": {
+      "src": "82bb33645517da86",
+      "en": "Portal to Brass Courtyard",
+      "text": "Portal zum Messinghof"
+    },
+    "entities/chest-realm-16-04-lighthouse-1/label": {
+      "src": "83d01bd5b0453e82",
+      "en": "Maelstrom Lighthouse Chest #1",
+      "text": "Mahlstrom-Leuchtturm-Truhe #1"
+    },
+    "entities/chest-realm-16-04-lighthouse-2/label": {
+      "src": "83d01ad5b0453ccf",
+      "en": "Maelstrom Lighthouse Chest #2",
+      "text": "Mahlstrom-Leuchtturm-Truhe #2"
+    },
+    "entities/chest-realm-16-04-lighthouse-3/label": {
+      "src": "83d019d5b0453b1c",
+      "en": "Maelstrom Lighthouse Chest #3",
+      "text": "Mahlstrom-Leuchtturm-Truhe #3"
+    },
+    "entities/chest-realm-16-04-lighthouse-4/label": {
+      "src": "83d018d5b0453969",
+      "en": "Maelstrom Lighthouse Chest #4",
+      "text": "Mahlstrom-Leuchtturm-Truhe #4"
+    },
+    "entities/chest-realm-16-04-lighthouse-5/label": {
+      "src": "83d017d5b04537b6",
+      "en": "Maelstrom Lighthouse Chest #5",
+      "text": "Mahlstrom-Leuchtturm-Truhe #5"
+    },
+    "entities/chest-realm-16-04-lighthouse-6/label": {
+      "src": "83d016d5b0453603",
+      "en": "Maelstrom Lighthouse Chest #6",
+      "text": "Mahlstrom-Leuchtturm-Truhe #6"
+    },
+    "entities/bonus-realm-16-04-lighthouse/label": {
+      "src": "ca48edf2d6cbaf51",
+      "en": "Secret Rune: Tempest's Act I Riddle!",
+      "text": "Geheimrune: Tempests Akt-I-Rätsel!"
+    },
+    "entities/egg-realm-16-04-lighthouse-a/label": {
+      "src": "86eeae3f4037bf48",
+      "en": "Foghorn Megaphone",
+      "text": "Nebelhorn-Megafon"
+    },
+    "entities/egg-realm-16-04-lighthouse-a/title": {
+      "src": "ac897e1e8e2edbab",
+      "en": "Do Not Blow Indoors",
+      "text": "Nicht drinnen blasen"
+    },
+    "entities/egg-realm-16-04-lighthouse-a/message": {
+      "src": "2ea4ee9b9efe990e",
+      "en": "A brass note beside the giant horn reads: 'Pip tested this horn once. All the tea mugs on Floor 3 rattled down the stairs.'",
+      "text": "Auf einer Messingtafel neben dem riesigen Horn steht: 'Pip hat dieses Horn einmal getestet. Alle Teetassen im 3. Stock sind die Treppe hinuntergerappelt.'"
+    },
+    "entities/egg-realm-16-04-lighthouse-b/label": {
+      "src": "f0cf5639eb7b9344",
+      "en": "Crumpled Raincoat Tag",
+      "text": "Zerknittertes Regenmantel-Etikett"
+    },
+    "entities/egg-realm-16-04-lighthouse-b/title": {
+      "src": "630a87f7ba93fa5e",
+      "en": "Lord Null's Weather Gripe",
+      "text": "Lord Nulls Wetter-Gemecker"
+    },
+    "entities/egg-realm-16-04-lighthouse-b/message": {
+      "src": "bbe571f18a9cc6ca",
+      "en": "Lord Null wrote on a napkin: 'Evil capes look terrible in sea wind. Moving my secret base indoors to a nice dry clock tower!'",
+      "text": "Lord Null hat auf eine Serviette gekritzelt: 'Böse Umhänge sehen im Seewind furchtbar aus. Ich verlege mein Geheimversteck nach drinnen in einen schön trockenen Uhrturm!'"
+    },
+    "entities/rune-16-04-r1/label": {
+      "src": "b222e4210473a4ec",
+      "en": "Skill Rune: Keep the Gentle Winds",
+      "text": "Übungsrune: Behalte die sanften Winde"
+    },
+    "entities/rune-16-04-r2/label": {
+      "src": "0001538be1a94789",
+      "en": "Skill Rune: The Lamp Collector Jams",
+      "text": "Übungsrune: Der Lampensammler klemmt"
+    },
+    "entities/rune-16-04-r3/label": {
+      "src": "5bcfe57e393b5eef",
+      "en": "Skill Rune: Top Up the Lamp Oil",
+      "text": "Übungsrune: Fülle das Lampenöl auf"
+    },
+    "entities/rune-16-04-r4/label": {
+      "src": "13f36b2253b06c4d",
+      "en": "Skill Rune: Lit and Dark Windows",
+      "text": "Übungsrune: Helle und dunkle Fenster"
+    },
+    "entities/rune-16-04-r5/label": {
+      "src": "65b434f9e2f6f91d",
+      "en": "Skill Rune: Switch the Sign On",
+      "text": "Übungsrune: Schalte das Schild ein"
+    },
+    "entities/rune-16-04-r6/label": {
+      "src": "8df37f119d4d8ee9",
+      "en": "Skill Rune: Read the Ship Log",
+      "text": "Übungsrune: Lies das Schiffstagebuch"
+    }
+  }
+}

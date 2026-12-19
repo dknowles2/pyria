@@ -1,0 +1,210 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "0272213312823caf",
+      "en": "Stepstone Ridge",
+      "text": "Trittstein-Grat"
+    },
+    "regions/realm-32-07-stepstone-r0/name": {
+      "src": "59735d94c903a55c",
+      "en": "Stepstone Ridge Camp",
+      "text": "Lager am Trittstein-Grat"
+    },
+    "regions/realm-32-07-stepstone-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-32-07-stepstone-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-32-07-stepstone-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-32-07-stepstone-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-32-07-stepstone-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-32-07-stepstone-r6/name": {
+      "src": "4d23615bce2c4b05",
+      "en": "Tally's Logic Vault",
+      "text": "Tallys Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-32-01-highlands/label": {
+      "src": "af21dd6e941cd0b5",
+      "en": "Portal back to Blockstone Highlands",
+      "text": "Portal zurück zum Blockstein-Hochland"
+    },
+    "entities/trigger-trial-32-07-01/label": {
+      "src": "8e1486f866046bd6",
+      "en": "Walking a List With Its Position Numbers",
+      "text": "Eine Liste mit ihren Positionsnummern ablaufen"
+    },
+    "entities/trigger-trial-32-07-02/label": {
+      "src": "f0463dfa25ebb7e3",
+      "en": "The Step Counter Prints Pairs",
+      "text": "Der Schrittzähler gibt Paare aus"
+    },
+    "entities/trigger-trial-32-01-03b/label": {
+      "src": "becf04f2eace40ba",
+      "en": "Print Position and Height With enumerate()",
+      "text": "Gib Position und Höhe mit enumerate() aus"
+    },
+    "entities/trigger-trial-32-07-03/label": {
+      "src": "67207218157f4238",
+      "en": "Number Every Step on the Ridge",
+      "text": "Nummeriere jede Stufe auf dem Grat"
+    },
+    "entities/trigger-trial-32-07-03b/label": {
+      "src": "d4ea28a83bfaad67",
+      "en": "Start the Count at 1",
+      "text": "Starte das Zählen bei 1"
+    },
+    "entities/trigger-trial-32-01-04/label": {
+      "src": "72b1dce5e4eb13d3",
+      "en": "Find the Tallest Terrace With enumerate()",
+      "text": "Finde die höchste Terrasse mit enumerate()"
+    },
+    "entities/trigger-trial-32-07-04/label": {
+      "src": "1845811f0fdb7fff",
+      "en": "Find Which Step Is Loose",
+      "text": "Finde heraus, welche Stufe locker ist"
+    },
+    "entities/trigger-trial-32-07-05/label": {
+      "src": "d9218cb9292f2272",
+      "en": "Climb Tally's Stepstone Ridge (Boss)",
+      "text": "Erklimme Tallys Trittstein-Grat (Boss)"
+    },
+    "entities/vault-dragon-tally/label": {
+      "src": "4d23615bce2c4b05",
+      "en": "Tally's Logic Vault",
+      "text": "Tallys Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-32-02-foundry/label": {
+      "src": "708946977684d15a",
+      "en": "Portal to Sky-Forge Foundry",
+      "text": "Portal zur Himmelsschmiede"
+    },
+    "entities/chest-realm-32-07-stepstone-1/label": {
+      "src": "92eb1760c50b3e8e",
+      "en": "Stepstone Ridge Chest #1",
+      "text": "Trittstein-Grat-Truhe #1"
+    },
+    "entities/chest-realm-32-07-stepstone-2/label": {
+      "src": "92eb1660c50b3cdb",
+      "en": "Stepstone Ridge Chest #2",
+      "text": "Trittstein-Grat-Truhe #2"
+    },
+    "entities/chest-realm-32-07-stepstone-3/label": {
+      "src": "92eb1560c50b3b28",
+      "en": "Stepstone Ridge Chest #3",
+      "text": "Trittstein-Grat-Truhe #3"
+    },
+    "entities/chest-realm-32-07-stepstone-4/label": {
+      "src": "92eb1c60c50b470d",
+      "en": "Stepstone Ridge Chest #4",
+      "text": "Trittstein-Grat-Truhe #4"
+    },
+    "entities/chest-realm-32-07-stepstone-5/label": {
+      "src": "92eb1b60c50b455a",
+      "en": "Stepstone Ridge Chest #5",
+      "text": "Trittstein-Grat-Truhe #5"
+    },
+    "entities/chest-realm-32-07-stepstone-6/label": {
+      "src": "92eb1a60c50b43a7",
+      "en": "Stepstone Ridge Chest #6",
+      "text": "Trittstein-Grat-Truhe #6"
+    },
+    "entities/bonus-realm-32-07-stepstone/label": {
+      "src": "35574d02945dc070",
+      "en": "Secret Rune: Tally's Position Riddle",
+      "text": "Geheimrune: Tallys Positionsrätsel"
+    },
+    "entities/egg-realm-32-07-stepstone-a/label": {
+      "src": "767c074eced5e6bc",
+      "en": "Chalk Step Zero",
+      "text": "Kreidestufe Null"
+    },
+    "entities/egg-realm-32-07-stepstone-a/title": {
+      "src": "4445d15b37b9316b",
+      "en": "Step 0 Was Here!",
+      "text": "Stufe 0 war hier!"
+    },
+    "entities/egg-realm-32-07-stepstone-a/message": {
+      "src": "c6b209a096d9d3da",
+      "en": "Someone painted a giant '0' on the very first step. Lord Null crossed it out and wrote '1', then tripped right over his own cape!",
+      "text": "Jemand hat eine riesige '0' auf die allererste Stufe gemalt. Lord Null hat sie durchgestrichen und '1' hingeschrieben, und ist dann glatt über seinen eigenen Umhang gestolpert!"
+    },
+    "entities/egg-realm-32-07-stepstone-b/label": {
+      "src": "66f8425e78de1462",
+      "en": "Ticking Brass Watch",
+      "text": "Tickende Messinguhr"
+    },
+    "entities/egg-realm-32-07-stepstone-b/title": {
+      "src": "3ccd7219662dc6ac",
+      "en": "Tally's Step Counter Watch",
+      "text": "Tallys Schrittzähler-Uhr"
+    },
+    "entities/egg-realm-32-07-stepstone-b/message": {
+      "src": "7a8eb40b9a614c01",
+      "en": "A brass step-counter ticks loudly on the rock: '9,999 steps climbed today!' Pip flaps in place trying to make it hit 10,000.",
+      "text": "Ein Schrittzähler aus Messing tickt laut auf dem Felsen: 'Heute 9.999 Stufen erklommen!' Pip flattert auf der Stelle und versucht, die 10.000 voll zu machen."
+    },
+    "entities/rune-32-01-r4/label": {
+      "src": "337a49fa8979ef21",
+      "en": "Skill Rune: Number the Path Stones",
+      "text": "Übungsrune: Nummeriere die Wegsteine"
+    },
+    "entities/rune-32-01-r5/label": {
+      "src": "e02655c3093fc3e9",
+      "en": "Skill Rune: Find the Lowest Landing",
+      "text": "Übungsrune: Finde den tiefsten Absatz"
+    },
+    "entities/rune-32-07-r1/label": {
+      "src": "3542b4af3d6a26fc",
+      "en": "Skill Rune: Count Tally's Tools",
+      "text": "Übungsrune: Zähle Tallys Werkzeuge"
+    },
+    "entities/rune-32-07-r2/label": {
+      "src": "16d91d4756abb109",
+      "en": "Skill Rune: The Crate Counter Prints Pairs",
+      "text": "Übungsrune: Der Kistenzähler gibt Paare aus"
+    },
+    "entities/rune-32-07-r3/label": {
+      "src": "1992ec26185f273b",
+      "en": "Skill Rune: Number Tally's Jobs",
+      "text": "Übungsrune: Nummeriere Tallys Aufgaben"
+    },
+    "entities/rune-32-07-r4/label": {
+      "src": "a065dfd2bff23ce4",
+      "en": "Skill Rune: Spot the Cracked Plank",
+      "text": "Übungsrune: Finde die rissige Planke"
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "368587ed5c687ce1",
+      "en": "Stonelight Courtyard",
+      "text": "Steinlicht-Hof"
+    },
+    "regions/realm-64-02-courtyard-r0/name": {
+      "src": "4a43e3b409aab7ae",
+      "en": "Stonelight Courtyard Camp",
+      "text": "Steinlicht-Hof-Lager"
+    },
+    "regions/realm-64-02-courtyard-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-64-02-courtyard-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-64-02-courtyard-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-64-02-courtyard-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-64-02-courtyard-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-64-02-courtyard-r6/name": {
+      "src": "4dd12fb1261888c7",
+      "en": "Vertex's Logic Vault",
+      "text": "Logik-Gewölbe von Vertex"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-64-13-signal/label": {
+      "src": "d18351d24c0e2e84",
+      "en": "Portal back to Signal Gate",
+      "text": "Portal zurück zum Signaltor"
+    },
+    "entities/trigger-trial-64-02-01/label": {
+      "src": "ddc3f0b033440ba2",
+      "en": "Parent and Child Classes",
+      "text": "Eltern- und Kind-Klassen"
+    },
+    "entities/trigger-trial-64-02-02/label": {
+      "src": "1b1d514acdd96dae",
+      "en": "IceDragon Can't Roar",
+      "text": "IceDragon kann nicht brüllen"
+    },
+    "entities/trigger-trial-64-02-03/label": {
+      "src": "a9dc4f1573470e42",
+      "en": "Replace a Parent Action",
+      "text": "Eine Eltern-Aktion ersetzen"
+    },
+    "entities/trigger-trial-64-02-03b/label": {
+      "src": "6d0dd0c429765d08",
+      "en": "Give a Child Class Its Own Speed",
+      "text": "Gib einer Kind-Klasse ihr eigenes Tempo"
+    },
+    "entities/trigger-trial-64-02-05/label": {
+      "src": "4ea5ac567f4c4b9e",
+      "en": "Update Different Objects in One Loop",
+      "text": "Verschiedene Objekte in einer Schleife aktualisieren"
+    },
+    "entities/trigger-trial-64-02-06/label": {
+      "src": "ccf74539ef1d81b1",
+      "en": "Unlock Stonelight Courtyard (Boss)",
+      "text": "Entriegele den Steinlicht-Hof (Boss)"
+    },
+    "entities/vault-dragon-vertex/label": {
+      "src": "4dd12fb1261888c7",
+      "en": "Vertex's Logic Vault",
+      "text": "Logik-Gewölbe von Vertex"
+    },
+    "entities/portal-to-realm-64-14-keystone/label": {
+      "src": "275f31d3829a87b4",
+      "en": "Portal to Keystone Arch",
+      "text": "Portal zum Schlusssteinbogen"
+    },
+    "entities/chest-realm-64-02-courtyard-1/label": {
+      "src": "2499b046b425a170",
+      "en": "Stonelight Courtyard Chest #1",
+      "text": "Steinlicht-Hof-Truhe #1"
+    },
+    "entities/chest-realm-64-02-courtyard-2/label": {
+      "src": "2499b346b425a689",
+      "en": "Stonelight Courtyard Chest #2",
+      "text": "Steinlicht-Hof-Truhe #2"
+    },
+    "entities/chest-realm-64-02-courtyard-3/label": {
+      "src": "2499b246b425a4d6",
+      "en": "Stonelight Courtyard Chest #3",
+      "text": "Steinlicht-Hof-Truhe #3"
+    },
+    "entities/chest-realm-64-02-courtyard-4/label": {
+      "src": "2499b546b425a9ef",
+      "en": "Stonelight Courtyard Chest #4",
+      "text": "Steinlicht-Hof-Truhe #4"
+    },
+    "entities/chest-realm-64-02-courtyard-5/label": {
+      "src": "2499b446b425a83c",
+      "en": "Stonelight Courtyard Chest #5",
+      "text": "Steinlicht-Hof-Truhe #5"
+    },
+    "entities/chest-realm-64-02-courtyard-6/label": {
+      "src": "2499b746b425ad55",
+      "en": "Stonelight Courtyard Chest #6",
+      "text": "Steinlicht-Hof-Truhe #6"
+    },
+    "entities/bonus-realm-64-02-courtyard/label": {
+      "src": "8c2419f578b3f1d7",
+      "en": "Secret Rune: Vertex's Inherited Action Riddle",
+      "text": "Geheimrune: Rätsel der vererbten Aktion von Vertex"
+    },
+    "entities/egg-realm-64-02-courtyard-a/label": {
+      "src": "17140daa9767bc19",
+      "en": "Star Fountain Plaque",
+      "text": "Sternenbrunnen-Tafel"
+    },
+    "entities/egg-realm-64-02-courtyard-a/title": {
+      "src": "ca76056069e0af10",
+      "en": "L Is Real 2401",
+      "text": "L Is Real 2401"
+    },
+    "entities/egg-realm-64-02-courtyard-a/message": {
+      "src": "1bf2922d8800773d",
+      "en": "Tiny blurry letters are carved on the courtyard fountain base. Pip squints hard: 'Wait... does that say `Pip Is Real 2401`?'",
+      "text": "Winzige, verschwommene Buchstaben sind in den Sockel des Hofbrunnens geritzt. Pip kneift die Augen zusammen: 'Warte mal... steht da etwa `Pip Is Real 2401`?'"
+    },
+    "entities/egg-realm-64-02-courtyard-b/label": {
+      "src": "578dec2ca7a64d19",
+      "en": "Stone Gargoyle Nose",
+      "text": "Steinerne Wasserspeier-Nase"
+    },
+    "entities/egg-realm-64-02-courtyard-b/title": {
+      "src": "68c2549a89951484",
+      "en": "Family Resemblance",
+      "text": "Familienähnlichkeit"
+    },
+    "entities/egg-realm-64-02-courtyard-b/message": {
+      "src": "34522f5c621dd791",
+      "en": "Lord Null stuck a cardboard mustache onto a baby dragon statue with a note: 'See? Definitely not inheriting from `Dragon` anymore!'",
+      "text": "Lord Null hat einer Babydrachen-Statue einen Schnurrbart aus Pappe angeklebt und einen Zettel dazugehängt: 'Siehst du? Erbt garantiert nicht mehr von `Dragon`!'"
+    },
+    "entities/rune-64-02-r1/label": {
+      "src": "a4a7c5006dc58d8c",
+      "en": "Skill Rune: Player Can't Jump",
+      "text": "Übungsrune: Die Spielfigur kann nicht springen"
+    },
+    "entities/rune-64-02-r2/label": {
+      "src": "efa02566b76ff903",
+      "en": "Skill Rune: Triple-Light Ruby",
+      "text": "Übungsrune: Dreifach-Licht-Rubin"
+    },
+    "entities/rune-64-02-r3/label": {
+      "src": "19a3fe872316373a",
+      "en": "Skill Rune: Smoke or Fire",
+      "text": "Übungsrune: Rauch oder Feuer"
+    },
+    "entities/rune-64-02-r6/label": {
+      "src": "1ec9fe0322c0c45a",
+      "en": "Skill Rune: Bolt and Coil Boost",
+      "text": "Übungsrune: Blitz- und Spulen-Schub"
+    },
+    "entities/rune-64-02-r7/label": {
+      "src": "c47ccc85082b95f7",
+      "en": "Skill Rune: The Child That Adds Nothing",
+      "text": "Übungsrune: Das Kind, das nichts hinzufügt"
+    },
+    "entities/rune-64-02-r8/label": {
+      "src": "0221355ffcb4e5c9",
+      "en": "Skill Rune: One Loop, Two Kinds of Prop",
+      "text": "Übungsrune: Eine Schleife, zwei Arten von Objekten"
+    }
+  }
+}

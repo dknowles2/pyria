@@ -1,0 +1,205 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "dfc5ee98161066c9",
+      "en": "The Crystal Archives",
+      "text": "Die Kristallarchive"
+    },
+    "regions/realm-32-05-archives-r0/name": {
+      "src": "1e1557d9c903be3d",
+      "en": "Crystal Archives Camp",
+      "text": "Lager der Kristallarchive"
+    },
+    "regions/realm-32-05-archives-r1/name": {
+      "src": "bbd7d09c73c90c36",
+      "en": "Runic Crossing",
+      "text": "Runenübergang"
+    },
+    "regions/realm-32-05-archives-r2/name": {
+      "src": "22c4e639bf6b55b7",
+      "en": "Outer Scriptorium",
+      "text": "Äußeres Skriptorium"
+    },
+    "regions/realm-32-05-archives-r3/name": {
+      "src": "900a84018d6a741f",
+      "en": "Star-Scroll Terrace",
+      "text": "Sternenrollen-Terrasse"
+    },
+    "regions/realm-32-05-archives-r4/name": {
+      "src": "c70f821282fb4b31",
+      "en": "Upper Vault Approach",
+      "text": "Oberer Gewölbezugang"
+    },
+    "regions/realm-32-05-archives-r5/name": {
+      "src": "e4975bbfe1c7adf0",
+      "en": "Inner Library",
+      "text": "Innere Bibliothek"
+    },
+    "regions/realm-32-05-archives-r6/name": {
+      "src": "613aa288e6849f05",
+      "en": "Chronis's Logic Vault",
+      "text": "Logik-Gewölbe von Chronis"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-32-03-caverns/label": {
+      "src": "aa4b3124e5c77664",
+      "en": "Portal back to Prism Caverns",
+      "text": "Portal zurück zu den Prismahöhlen"
+    },
+    "entities/trigger-trial-32-05-01/label": {
+      "src": "73847a6eabd8a8f9",
+      "en": "Read a Nested Room Map!",
+      "text": "Lies eine verschachtelte Raumkarte!"
+    },
+    "entities/trigger-trial-32-05-02/label": {
+      "src": "6985b32c3e76eab0",
+      "en": "The Archive KeyError!",
+      "text": "Der Archiv-KeyError!"
+    },
+    "entities/trigger-trial-32-05-03/label": {
+      "src": "62a8b6656de83125",
+      "en": "Read a Nested Boss Name",
+      "text": "Lies einen verschachtelten Boss-Namen"
+    },
+    "entities/trigger-trial-32-03-04b/label": {
+      "src": "138d4b9070984144",
+      "en": "Combine Two Vault Counts",
+      "text": "Kombiniere zwei Gewölbezahlen"
+    },
+    "entities/trigger-trial-32-03-05/label": {
+      "src": "ea3789dc1a203e58",
+      "en": "Compare Two Archive Rooms",
+      "text": "Vergleiche zwei Archivräume"
+    },
+    "entities/trigger-trial-32-05-06/label": {
+      "src": "47dcd28df6617b88",
+      "en": "Sum All Rooms in a Nested Dict",
+      "text": "Addiere alle Räume in einem verschachtelten dict"
+    },
+    "entities/trigger-trial-32-03-06/label": {
+      "src": "0eb081648d099f87",
+      "en": "Map Every Chamber in the Archives (Chronis Boss)",
+      "text": "Kartiere jede Kammer im Archiv (Chronis-Boss)"
+    },
+    "entities/vault-dragon-chronis/label": {
+      "src": "613aa288e6849f05",
+      "en": "Chronis's Logic Vault",
+      "text": "Logik-Gewölbe von Chronis"
+    },
+    "entities/portal-to-realm-32-08-deepvault/label": {
+      "src": "57039f4f4c19f744",
+      "en": "Portal to Deepvault Archive",
+      "text": "Portal zum Tiefengewölbe-Archiv"
+    },
+    "entities/chest-32-05-1/label": {
+      "src": "0a675bfea62282d8",
+      "en": "The Crystal Archives Chest #1",
+      "text": "Kristallarchive-Truhe #1"
+    },
+    "entities/chest-32-05-2/label": {
+      "src": "0a675efea62287f1",
+      "en": "The Crystal Archives Chest #2",
+      "text": "Kristallarchive-Truhe #2"
+    },
+    "entities/chest-32-05-3/label": {
+      "src": "0a675dfea622863e",
+      "en": "The Crystal Archives Chest #3",
+      "text": "Kristallarchive-Truhe #3"
+    },
+    "entities/chest-32-05-4/label": {
+      "src": "0a6760fea6228b57",
+      "en": "The Crystal Archives Chest #4",
+      "text": "Kristallarchive-Truhe #4"
+    },
+    "entities/chest-32-05-5/label": {
+      "src": "0a675ffea62289a4",
+      "en": "The Crystal Archives Chest #5",
+      "text": "Kristallarchive-Truhe #5"
+    },
+    "entities/chest-32-05-6/label": {
+      "src": "0a6762fea6228ebd",
+      "en": "The Crystal Archives Chest #6",
+      "text": "Kristallarchive-Truhe #6"
+    },
+    "entities/bonus-realm-32-05-archives/label": {
+      "src": "3c4828d85d49b411",
+      "en": "Secret Rune: Chronis's Nested Key Riddle",
+      "text": "Geheimrune: Verschachteltes Schlüsselrätsel von Chronis"
+    },
+    "entities/egg-realm-32-05-archives-a/label": {
+      "src": "08e83d5753d0dab0",
+      "en": "Box Inside a Box",
+      "text": "Kiste in einer Kiste"
+    },
+    "entities/egg-realm-32-05-archives-a/title": {
+      "src": "41cf99d1d47e88b5",
+      "en": "Chronis's Nesting Chests",
+      "text": "Verschachtelte Truhen von Chronis"
+    },
+    "entities/egg-realm-32-05-archives-a/message": {
+      "src": "2479542b1ab78951",
+      "en": "You open a chest to find a smaller chest, holding a tiny chest, holding a note: 'Congratulations, you just practiced nested dictionaries in real life!'",
+      "text": "Du öffnest eine Truhe und findest eine kleinere Truhe, darin eine winzige Truhe und darin einen Zettel: 'Glückwunsch, du hast gerade verschachtelte Wörterbücher im echten Leben geübt!'"
+    },
+    "entities/egg-realm-32-05-archives-b/label": {
+      "src": "4b822e79e4f43962",
+      "en": "Overdue Library Slip",
+      "text": "Überfälliger Bibliotheksschein"
+    },
+    "entities/egg-realm-32-05-archives-b/title": {
+      "src": "ea2dbf2e909c8928",
+      "en": "400 Years Overdue!",
+      "text": "400 Jahre überfällig!"
+    },
+    "entities/egg-realm-32-05-archives-b/message": {
+      "src": "948f750c5fef2a64",
+      "en": "An archive card reads: 'How to Look Scary in a Cape, checked out by Lord Null. Late fee: 9,000 Byte Shards.'",
+      "text": "Auf einer Archivkarte steht: 'Wie man im Umhang gruselig aussieht, ausgeliehen von Lord Null. Mahngebühr: 9.000 Byte-Splitter.'"
+    },
+    "entities/rune-32-03-r5/label": {
+      "src": "c75e1009236ab5e3",
+      "en": "Skill Rune: Fish in the Glow Pool",
+      "text": "Übungsrune: Fische im Leuchtteich"
+    },
+    "entities/rune-32-03-r6/label": {
+      "src": "9f38e33cbe262c47",
+      "en": "Skill Rune: Which Way Out?",
+      "text": "Übungsrune: Wo geht es raus?"
+    },
+    "entities/rune-32-05-r1/label": {
+      "src": "a116828e6ba64dba",
+      "en": "Skill Rune: The Backward Shelf Lookup",
+      "text": "Übungsrune: Die verdrehte Regalsuche"
+    },
+    "entities/rune-32-05-r2/label": {
+      "src": "1ec7185fc6c6deda",
+      "en": "Skill Rune: Read a Scroll Title",
+      "text": "Übungsrune: Lies einen Rollentitel"
+    },
+    "entities/rune-32-05-r5/label": {
+      "src": "68b05f4a2fb28f89",
+      "en": "Skill Rune: Count Every Candle",
+      "text": "Übungsrune: Zähle jede Kerze"
+    },
+    "entities/rune-32-05-r7/label": {
+      "src": "1c682715fd21af44",
+      "en": "Skill Rune: Read the Lamp Room Map",
+      "text": "Übungsrune: Lies die Lampenraum-Karte"
+    }
+  }
+}

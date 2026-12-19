@@ -1,0 +1,205 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "d62ef1491f7314f4",
+      "en": "Starlight Bridge",
+      "text": "Sternenlichtbrücke"
+    },
+    "regions/realm-16-14-starbridge-r0/name": {
+      "src": "7ad37bf1af67b821",
+      "en": "Starlight Bridge Camp",
+      "text": "Lager an der Sternenlichtbrücke"
+    },
+    "regions/realm-16-14-starbridge-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-14-starbridge-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-14-starbridge-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-14-starbridge-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-14-starbridge-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-14-starbridge-r6/name": {
+      "src": "198cdb3fef1bb3ef",
+      "en": "Comet's Logic Vault",
+      "text": "Comets Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-13-clouddock/label": {
+      "src": "d3e1276ca3b7d128",
+      "en": "Return to Cloud Dock",
+      "text": "Zurück zum Wolkendock"
+    },
+    "entities/trigger-trial-16-14-01/label": {
+      "src": "d4520fd89990027b",
+      "en": "The Signal With a Hidden Space",
+      "text": "Das Signal mit dem versteckten Leerzeichen"
+    },
+    "entities/trigger-trial-16-14-02/label": {
+      "src": "d2f59521b053b93f",
+      "en": "The Bridge Gate Will Not Open",
+      "text": "Das Brückentor will nicht aufgehen"
+    },
+    "entities/trigger-trial-16-14-03/label": {
+      "src": "dd1a874d883e617d",
+      "en": "Match the Word Whatever the Capitals",
+      "text": "Erkenne das Wort trotz Groß- und Kleinschreibung"
+    },
+    "entities/trigger-trial-16-14-03b/label": {
+      "src": "f7f81c77aa2ef59f",
+      "en": "Shout a Star Tag",
+      "text": "Rufe ein Sternenschild aus"
+    },
+    "entities/trigger-trial-16-14-04/label": {
+      "src": "998db1dae4b4d0c4",
+      "en": "Is the Star Code the Right Size?",
+      "text": "Hat der Sternencode die richtige Länge?"
+    },
+    "entities/trigger-trial-16-14-05/label": {
+      "src": "c6763cdcc6d69b21",
+      "en": "Clean the Signal, Then Check the List",
+      "text": "Säubere das Signal, dann prüfe die Liste"
+    },
+    "entities/trigger-trial-16-14-06/label": {
+      "src": "967f11c99af86dd4",
+      "en": "Cross Starlight Bridge (Comet Boss)",
+      "text": "Überquere die Sternenlichtbrücke (Comet-Boss)"
+    },
+    "entities/vault-dragon-comet/label": {
+      "src": "198cdb3fef1bb3ef",
+      "en": "Comet's Logic Vault",
+      "text": "Comets Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-15-bastion/label": {
+      "src": "45e98540bc15b7e9",
+      "en": "Portal to Storm Bastion",
+      "text": "Portal zur Sturmbastion"
+    },
+    "entities/chest-realm-16-14-starbridge-1/label": {
+      "src": "e7536f045b1436eb",
+      "en": "Starlight Bridge Chest #1",
+      "text": "Sternenlichtbrücken-Truhe #1"
+    },
+    "entities/chest-realm-16-14-starbridge-2/label": {
+      "src": "e75370045b14389e",
+      "en": "Starlight Bridge Chest #2",
+      "text": "Sternenlichtbrücken-Truhe #2"
+    },
+    "entities/chest-realm-16-14-starbridge-3/label": {
+      "src": "e75371045b143a51",
+      "en": "Starlight Bridge Chest #3",
+      "text": "Sternenlichtbrücken-Truhe #3"
+    },
+    "entities/chest-realm-16-14-starbridge-4/label": {
+      "src": "e75372045b143c04",
+      "en": "Starlight Bridge Chest #4",
+      "text": "Sternenlichtbrücken-Truhe #4"
+    },
+    "entities/chest-realm-16-14-starbridge-5/label": {
+      "src": "e75373045b143db7",
+      "en": "Starlight Bridge Chest #5",
+      "text": "Sternenlichtbrücken-Truhe #5"
+    },
+    "entities/chest-realm-16-14-starbridge-6/label": {
+      "src": "e75374045b143f6a",
+      "en": "Starlight Bridge Chest #6",
+      "text": "Sternenlichtbrücken-Truhe #6"
+    },
+    "entities/bonus-realm-16-14-starbridge/label": {
+      "src": "c0ef804b93961df5",
+      "en": "Secret Rune: Comet's Hidden Space Riddle",
+      "text": "Geheimrune: Comets Leerzeichen-Rätsel"
+    },
+    "entities/egg-realm-16-14-starbridge-a/label": {
+      "src": "9003c565ef317ed7",
+      "en": "Tiny Broom by the Gate",
+      "text": "Winziger Besen am Tor"
+    },
+    "entities/egg-realm-16-14-starbridge-a/title": {
+      "src": "4710556b1b5dd48d",
+      "en": "The Space Sweeper",
+      "text": "Der Leerzeichen-Feger"
+    },
+    "entities/egg-realm-16-14-starbridge-a/message": {
+      "src": "b53959f9981b986a",
+      "en": "A miniature broom leans against a star post with a tag: 'For sweeping sneaky extra spaces off both ends of passwords!'",
+      "text": "Ein Miniaturbesen lehnt an einem Sternenpfosten mit einem Schildchen: 'Zum Wegfegen fieser Extra-Leerzeichen an beiden Enden von Passwörtern!'"
+    },
+    "entities/egg-realm-16-14-starbridge-b/label": {
+      "src": "3414203f2aebb9cc",
+      "en": "Constellation Telescope",
+      "text": "Sternbild-Teleskop"
+    },
+    "entities/egg-realm-16-14-starbridge-b/title": {
+      "src": "3fe105c920c0bc62",
+      "en": "The Great Rubber Duck Star",
+      "text": "Der Große Quietscheenten-Stern"
+    },
+    "entities/egg-realm-16-14-starbridge-b/message": {
+      "src": "d0627d5cd8f83269",
+      "en": "Peeking through the brass lens, you spot seven bright stars shaped suspiciously like Pip eating a berry!",
+      "text": "Als du durch die Messinglinse schaust, entdeckst du sieben helle Sterne, die verdächtig genau wie Pip beim Beerenknabbern aussehen!"
+    },
+    "entities/rune-16-14-r1/label": {
+      "src": "9ca1357decdaef69",
+      "en": "Skill Rune: The Lantern Word",
+      "text": "Übungsrune: Das Laternenwort"
+    },
+    "entities/rune-16-14-r2/label": {
+      "src": "ef01119869b5b0ed",
+      "en": "Skill Rune: The Rope Gate Sticks",
+      "text": "Übungsrune: Das Seiltor klemmt"
+    },
+    "entities/rune-16-14-r3/label": {
+      "src": "d83d5f25abeead8c",
+      "en": "Skill Rune: Any Way You Say Snow",
+      "text": "Übungsrune: Egal wie man Schnee schreibt"
+    },
+    "entities/rune-16-14-r4/label": {
+      "src": "a66e1281d04e1adf",
+      "en": "Skill Rune: Light Up the Pier Sign",
+      "text": "Übungsrune: Beleuchte das Stegschild"
+    },
+    "entities/rune-16-14-r5/label": {
+      "src": "d47e36e758717ab1",
+      "en": "Skill Rune: Measure the Rope Tag",
+      "text": "Übungsrune: Miss das Seilschild"
+    },
+    "entities/rune-16-14-r6/label": {
+      "src": "d2b60f2578f89bd6",
+      "en": "Skill Rune: Check the Beacon Color",
+      "text": "Übungsrune: Prüfe die Leuchtfeuerfarbe"
+    }
+  }
+}

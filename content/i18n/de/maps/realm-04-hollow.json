@@ -1,0 +1,215 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "0bbafcba45cf7c7e",
+      "en": "Frostbite Hollow",
+      "text": "Frostbiss-Senke"
+    },
+    "regions/realm-04-hollow-r0/name": {
+      "src": "dbbee22d3892074b",
+      "en": "Frostbite Hollow Camp",
+      "text": "Lager an der Frostbiss-Senke"
+    },
+    "regions/realm-04-hollow-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-04-hollow-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-04-hollow-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-04-hollow-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-04-hollow-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-04-hollow-r6/name": {
+      "src": "8a99f6273b30a45a",
+      "en": "Glacier's Logic Vault",
+      "text": "Glaciers Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-03-cavern/label": {
+      "src": "cd5b2bd8d37439c6",
+      "en": "Return to Cinder Cavern",
+      "text": "Zurück zur Gluthöhle"
+    },
+    "entities/trigger-trial-04-01/label": {
+      "src": "1e91c571ca8eb4b8",
+      "en": "Meet <= (At Most) & >= (At Least)",
+      "text": "Lerne <= (höchstens) & >= (mindestens)"
+    },
+    "entities/trigger-trial-04-01b/label": {
+      "src": "55974b3cea353b07",
+      "en": "Predict the if / elif / else Path!",
+      "text": "Sage den if / elif / else-Weg voraus!"
+    },
+    "entities/trigger-trial-04-02/label": {
+      "src": "a17c7d44cc693ac4",
+      "en": "Snowstorm Wind Gauge",
+      "text": "Schneesturm-Windmesser"
+    },
+    "entities/trigger-trial-04-02b/label": {
+      "src": "dc056c0080b5c210",
+      "en": "The Weather Sign Mix-Up (= vs ==)",
+      "text": "Die Wetterschild-Verwechslung (= statt ==)"
+    },
+    "entities/trigger-trial-04-03/label": {
+      "src": "db8f2b2476e9c33d",
+      "en": "Fix the Frozen elif Gate!",
+      "text": "Repariere das vereiste elif-Tor!"
+    },
+    "entities/trigger-trial-04-04/label": {
+      "src": "d113f9bc9d7ec404",
+      "en": "Four-Tier Explorer Badge",
+      "text": "Vierstufiges Entdecker-Abzeichen"
+    },
+    "entities/trigger-trial-04-05/label": {
+      "src": "d3f3bfd57c86c34d",
+      "en": "Matching Rune Words with elif",
+      "text": "Runenwörter mit elif prüfen"
+    },
+    "entities/trigger-trial-04-05b/label": {
+      "src": "b91f0b8e6a6b461e",
+      "en": "Pick the Right Sled (if / elif / else)",
+      "text": "Wähle den richtigen Schlitten (if / elif / else)"
+    },
+    "entities/trigger-trial-04-06/label": {
+      "src": "130ec4ebbe0241d2",
+      "en": "Free Glacier (Multi-Branch Capstone)",
+      "text": "Befreie Glacier (Verzweigungen-Finale)"
+    },
+    "entities/vault-dragon-glacier/label": {
+      "src": "8a99f6273b30a45a",
+      "en": "Glacier's Logic Vault",
+      "text": "Glaciers Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-05-woods/label": {
+      "src": "8c3a3d1997838d83",
+      "en": "Portal to Echo Woods",
+      "text": "Portal zum Echowald"
+    },
+    "entities/chest-realm-04-hollow-1/label": {
+      "src": "13c2b9bd9d0a447d",
+      "en": "Frostbite Hollow Chest #1",
+      "text": "Frostbiss-Senken-Truhe #1"
+    },
+    "entities/chest-realm-04-hollow-2/label": {
+      "src": "13c2b6bd9d0a3f64",
+      "en": "Frostbite Hollow Chest #2",
+      "text": "Frostbiss-Senken-Truhe #2"
+    },
+    "entities/chest-realm-04-hollow-3/label": {
+      "src": "13c2b7bd9d0a4117",
+      "en": "Frostbite Hollow Chest #3",
+      "text": "Frostbiss-Senken-Truhe #3"
+    },
+    "entities/chest-realm-04-hollow-4/label": {
+      "src": "13c2b4bd9d0a3bfe",
+      "en": "Frostbite Hollow Chest #4",
+      "text": "Frostbiss-Senken-Truhe #4"
+    },
+    "entities/chest-realm-04-hollow-5/label": {
+      "src": "13c2b5bd9d0a3db1",
+      "en": "Frostbite Hollow Chest #5",
+      "text": "Frostbiss-Senken-Truhe #5"
+    },
+    "entities/chest-realm-04-hollow-6/label": {
+      "src": "13c2b2bd9d0a3898",
+      "en": "Frostbite Hollow Chest #6",
+      "text": "Frostbiss-Senken-Truhe #6"
+    },
+    "entities/bonus-realm-04-hollow/label": {
+      "src": "da09bf8d20d894e0",
+      "en": "Secret Rune: Glacier's Snowball Riddle",
+      "text": "Geheimrune: Glaciers Schneeball-Rätsel"
+    },
+    "entities/egg-realm-04-hollow-a/label": {
+      "src": "117bd205b4fb5b20",
+      "en": "Frozen Warning Sign",
+      "text": "Zugefrorenes Warnschild"
+    },
+    "entities/egg-realm-04-hollow-a/title": {
+      "src": "db7f680776df900a",
+      "en": "Ice Pillar Rule #1",
+      "text": "Eissäulen-Regel #1"
+    },
+    "entities/egg-realm-04-hollow-a/message": {
+      "src": "2355a4bbfcc9130c",
+      "en": "A wooden sign frozen to the pedestal reads: 'Please do not lick the ice pillars. Yes, even if you are an evil wizard. Especially if you are Lord Null.'",
+      "text": "Auf einem am Sockel festgefrorenen Holzschild steht: 'Bitte nicht an den Eissäulen lecken. Ja, auch nicht, wenn du ein böser Zauberer bist. Besonders nicht, wenn du Lord Null bist.'"
+    },
+    "entities/egg-realm-04-hollow-b/label": {
+      "src": "c0ffffeaa4383eeb",
+      "en": "Tiny Penguin Trophy",
+      "text": "Winziger Pinguin-Pokal"
+    },
+    "entities/egg-realm-04-hollow-b/title": {
+      "src": "cd0ad78d07ee59a2",
+      "en": "Snowball Speedrun Record",
+      "text": "Schneeball-Speedrun-Rekord"
+    },
+    "entities/egg-realm-04-hollow-b/message": {
+      "src": "328cf684e692919c",
+      "en": "Pip reads a tiny flag in the snow: 'Frostbite Hollow Penguin Sled Cup: 1st Place, Sir Waddles (4.2 seconds). Lord Null: disqualified for melting the track.'",
+      "text": "Pip liest eine winzige Fahne im Schnee: 'Pinguin-Schlitten-Cup der Frostbiss-Senke: 1. Platz, Sir Watschel (4,2 Sekunden). Lord Null: disqualifiziert wegen Schmelzens der Bahn.'"
+    },
+    "entities/rune-04-r1/label": {
+      "src": "18da22bf35e4d4c7",
+      "en": "Skill Rune: Feed the Penguin",
+      "text": "Übungsrune: Füttere den Pinguin"
+    },
+    "entities/rune-04-r2/label": {
+      "src": "fe548714a189e2af",
+      "en": "Skill Rune: The Snowy Mountain Path",
+      "text": "Übungsrune: Der verschneite Bergpfad"
+    },
+    "entities/rune-04-r3/label": {
+      "src": "3502e36415cd25c7",
+      "en": "Skill Rune: The Pet Food Sign",
+      "text": "Übungsrune: Das Tierfutter-Schild"
+    },
+    "entities/rune-04-r4/label": {
+      "src": "3d869414cb97626d",
+      "en": "Skill Rune: Marks on the Ice Wall",
+      "text": "Übungsrune: Zeichen an der Eiswand"
+    },
+    "entities/rune-04-r5/label": {
+      "src": "611e32024c29c116",
+      "en": "Skill Rune: Ice Flag Signals",
+      "text": "Übungsrune: Eisflaggen-Signale"
+    },
+    "entities/rune-04-r6/label": {
+      "src": "5dce59ef64c290ca",
+      "en": "Skill Rune: Pick a Warm Coat",
+      "text": "Übungsrune: Wähle einen warmen Mantel"
+    }
+  }
+}

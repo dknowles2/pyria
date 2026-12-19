@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "c089745192bf2a5e",
+      "en": "Scale Court",
+      "text": "Schuppenhof"
+    },
+    "regions/realm-64-11-scale-r0/name": {
+      "src": "e29efec658846eeb",
+      "en": "Scale Court Camp",
+      "text": "Lager im Schuppenhof"
+    },
+    "regions/realm-64-11-scale-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-64-11-scale-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-64-11-scale-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-64-11-scale-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-64-11-scale-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-64-11-scale-r6/name": {
+      "src": "0500b2a804f73649",
+      "en": "Scale's Logic Vault",
+      "text": "Scales Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-64-10-hive/label": {
+      "src": "4cbaf8bbf417d341",
+      "en": "Portal back to Hive Gallery",
+      "text": "Portal zurück zur Wabengalerie"
+    },
+    "entities/trigger-trial-64-11-01/label": {
+      "src": "44546dd86d298785",
+      "en": "Two Objects, Same Numbers",
+      "text": "Zwei Objekte, gleiche Zahlen"
+    },
+    "entities/trigger-trial-64-11-02/label": {
+      "src": "d1661e20b3f93d9a",
+      "en": "The Scale Weighs an Ox Against a Number",
+      "text": "Die Waage wiegt einen Ochsen gegen eine Zahl"
+    },
+    "entities/trigger-trial-64-11-03/label": {
+      "src": "c94f809548e040bd",
+      "en": "An Action That Takes Another Object",
+      "text": "Eine Aktion, die ein anderes Objekt annimmt"
+    },
+    "entities/trigger-trial-64-11-04/label": {
+      "src": "3c1f93865a006633",
+      "en": "Return the Winner",
+      "text": "Gib den Gewinner zurück"
+    },
+    "entities/trigger-trial-64-11-05/label": {
+      "src": "e7de7b41e45cad31",
+      "en": "Find the Court Champion",
+      "text": "Finde den Hof-Champion"
+    },
+    "entities/trigger-trial-64-11-06/label": {
+      "src": "977618463ed3496a",
+      "en": "Tip Scale's Great Beam (Boss)",
+      "text": "Kippe Scales großen Balken (Boss)"
+    },
+    "entities/vault-dragon-scale/label": {
+      "src": "0500b2a804f73649",
+      "en": "Scale's Logic Vault",
+      "text": "Scales Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-64-12-crest/label": {
+      "src": "935b5b3a560b7dae",
+      "en": "Portal to Crest Hall",
+      "text": "Portal zur Wappenhalle"
+    },
+    "entities/chest-realm-64-11-scale-1/label": {
+      "src": "c7c959c518a1171d",
+      "en": "Scale Court Chest #1",
+      "text": "Schuppenhof-Truhe #1"
+    },
+    "entities/chest-realm-64-11-scale-2/label": {
+      "src": "c7c956c518a11204",
+      "en": "Scale Court Chest #2",
+      "text": "Schuppenhof-Truhe #2"
+    },
+    "entities/chest-realm-64-11-scale-3/label": {
+      "src": "c7c957c518a113b7",
+      "en": "Scale Court Chest #3",
+      "text": "Schuppenhof-Truhe #3"
+    },
+    "entities/chest-realm-64-11-scale-4/label": {
+      "src": "c7c954c518a10e9e",
+      "en": "Scale Court Chest #4",
+      "text": "Schuppenhof-Truhe #4"
+    },
+    "entities/chest-realm-64-11-scale-5/label": {
+      "src": "c7c955c518a11051",
+      "en": "Scale Court Chest #5",
+      "text": "Schuppenhof-Truhe #5"
+    },
+    "entities/chest-realm-64-11-scale-6/label": {
+      "src": "c7c952c518a10b38",
+      "en": "Scale Court Chest #6",
+      "text": "Schuppenhof-Truhe #6"
+    },
+    "entities/bonus-realm-64-11-scale/label": {
+      "src": "58b00b7cf1548a84",
+      "en": "Secret Rune: Scale's Same-or-Equal Riddle",
+      "text": "Geheimrune: Scales Gleich-oder-Dasselbe-Rätsel"
+    },
+    "entities/egg-realm-64-11-scale-a/label": {
+      "src": "54bc5471c3a520cf",
+      "en": "Heavy Iron Boots",
+      "text": "Schwere Eisenstiefel"
+    },
+    "entities/egg-realm-64-11-scale-a/title": {
+      "src": "5e1d4f2e4b2da408",
+      "en": "Water Temple Sinkers",
+      "text": "Wassertempel-Bleistiefel"
+    },
+    "entities/egg-realm-64-11-scale-a/message": {
+      "src": "178e998be23f5a88",
+      "en": "Two clanky iron boots sit beside the scale pan. A label warns: 'Great for walking underwater. Terrible for tap-dancing.'",
+      "text": "Zwei klobige Eisenstiefel stehen neben der Waagschale. Ein Schild warnt: 'Super zum Laufen unter Wasser. Schrecklich zum Stepptanzen.'"
+    },
+    "entities/egg-realm-64-11-scale-b/label": {
+      "src": "bbfd0b5bb1d61012",
+      "en": "Thumb-Pressed Scale",
+      "text": "Gezinkte Waage"
+    },
+    "entities/egg-realm-64-11-scale-b/title": {
+      "src": "dc09a21ec4e384b0",
+      "en": "Null's Rigged Weigh-In",
+      "text": "Nulls geschummeltes Wiegen"
+    },
+    "entities/egg-realm-64-11-scale-b/message": {
+      "src": "187c493ab0458804",
+      "en": "A lead paperweight is taped under Lord Null's side of a tiny scale, labeled: '100% Fair Villain Weight. No peeking underneath!'",
+      "text": "Ein schwerer Briefbeschwerer aus Blei klebt unter Lord Nulls Seite einer winzigen Waage, mit der Aufschrift: '100 % faires Schurkengewicht. Nicht drunterschauen!'"
+    },
+    "entities/rune-64-11-r1/label": {
+      "src": "f25bb553de9596cd",
+      "en": "Skill Rune: Two Carts, One Load",
+      "text": "Übungsrune: Zwei Karren, eine Ladung"
+    },
+    "entities/rune-64-11-r2/label": {
+      "src": "5f281a55421ef910",
+      "en": "Skill Rune: The Rope Test Compares Wrong",
+      "text": "Übungsrune: Der Seiltest vergleicht falsch"
+    },
+    "entities/rune-64-11-r3/label": {
+      "src": "ec56a5302e25c5ae",
+      "en": "Skill Rune: Which Lantern Burns Brighter",
+      "text": "Übungsrune: Welche Laterne leuchtet heller"
+    },
+    "entities/rune-64-11-r4/label": {
+      "src": "6d245fbd87ee650d",
+      "en": "Skill Rune: Return the Louder Bell",
+      "text": "Übungsrune: Gib die lautere Glocke zurück"
+    },
+    "entities/rune-64-11-r5/label": {
+      "src": "aa581e12e51b4530",
+      "en": "Skill Rune: Find the Heaviest Stone",
+      "text": "Übungsrune: Finde den schwersten Stein"
+    },
+    "entities/rune-64-11-r6/label": {
+      "src": "e83521adc1f6211c",
+      "en": "Skill Rune: Are the Gears a Match?",
+      "text": "Übungsrune: Passen die Zahnräder zusammen?"
+    }
+  }
+}

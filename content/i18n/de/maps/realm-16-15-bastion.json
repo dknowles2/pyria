@@ -1,0 +1,200 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "eba99ac3d4a1e56a",
+      "en": "Storm Bastion",
+      "text": "Sturmbastion"
+    },
+    "regions/realm-16-15-bastion-r0/name": {
+      "src": "962b2fe083359ec7",
+      "en": "Storm Bastion Camp",
+      "text": "Sturmbastion-Lager"
+    },
+    "regions/realm-16-15-bastion-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-15-bastion-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-15-bastion-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-15-bastion-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-15-bastion-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-15-bastion-r6/name": {
+      "src": "8d5f3f87a2fc282c",
+      "en": "Fulmin's Logic Vault",
+      "text": "Fulmins Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-14-starbridge/label": {
+      "src": "57f7873b825db285",
+      "en": "Return to Starlight Bridge",
+      "text": "Zurück zur Sternenlichtbrücke"
+    },
+    "entities/trigger-trial-16-15-01/label": {
+      "src": "521e004dfd138497",
+      "en": "Two Helpers, One Job",
+      "text": "Zwei Helfer, eine Aufgabe"
+    },
+    "entities/trigger-trial-16-15-02/label": {
+      "src": "c9e4fd1f16e9a775",
+      "en": "The Shield Helper Returns Nothing",
+      "text": "Der Schild-Helfer gibt nichts zurück"
+    },
+    "entities/trigger-trial-16-15-03/label": {
+      "src": "f4e857cd3c69ed81",
+      "en": "Write the Lookup Helper",
+      "text": "Schreibe den Nachschlage-Helfer"
+    },
+    "entities/trigger-trial-16-15-04/label": {
+      "src": "3955dfcbac2e1be9",
+      "en": "Write the Totaling Helper",
+      "text": "Schreibe den Summier-Helfer"
+    },
+    "entities/trigger-trial-16-15-05/label": {
+      "src": "3191bf35a6b23760",
+      "en": "Put the Two Helpers Together",
+      "text": "Setze beide Helfer zusammen"
+    },
+    "entities/trigger-trial-16-15-06/label": {
+      "src": "7f4b38a284e3e920",
+      "en": "Breach Storm Bastion (Fulmin Boss)",
+      "text": "Durchbrich die Sturmbastion (Fulmin-Boss)"
+    },
+    "entities/vault-dragon-fulmin/label": {
+      "src": "8d5f3f87a2fc282c",
+      "en": "Fulmin's Logic Vault",
+      "text": "Fulmins Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-16-throne/label": {
+      "src": "d8e64747681dedce",
+      "en": "Portal to Null's 16-Bit Throne",
+      "text": "Portal zu Nulls 16-Bit-Thron"
+    },
+    "entities/chest-realm-16-15-bastion-1/label": {
+      "src": "eca503baf65eab91",
+      "en": "Storm Bastion Chest #1",
+      "text": "Sturmbastion-Truhe #1"
+    },
+    "entities/chest-realm-16-15-bastion-2/label": {
+      "src": "eca500baf65ea678",
+      "en": "Storm Bastion Chest #2",
+      "text": "Sturmbastion-Truhe #2"
+    },
+    "entities/chest-realm-16-15-bastion-3/label": {
+      "src": "eca501baf65ea82b",
+      "en": "Storm Bastion Chest #3",
+      "text": "Sturmbastion-Truhe #3"
+    },
+    "entities/chest-realm-16-15-bastion-4/label": {
+      "src": "eca506baf65eb0aa",
+      "en": "Storm Bastion Chest #4",
+      "text": "Sturmbastion-Truhe #4"
+    },
+    "entities/chest-realm-16-15-bastion-5/label": {
+      "src": "eca507baf65eb25d",
+      "en": "Storm Bastion Chest #5",
+      "text": "Sturmbastion-Truhe #5"
+    },
+    "entities/chest-realm-16-15-bastion-6/label": {
+      "src": "eca504baf65ead44",
+      "en": "Storm Bastion Chest #6",
+      "text": "Sturmbastion-Truhe #6"
+    },
+    "entities/bonus-realm-16-15-bastion/label": {
+      "src": "8433dc65877ad592",
+      "en": "Secret Rune: Fulmin's Missing Return Riddle",
+      "text": "Geheimrune: Fulmins Rätsel vom fehlenden return"
+    },
+    "entities/egg-realm-16-15-bastion-a/label": {
+      "src": "1a48e976fd7a6286",
+      "en": "Static Hair Warning Sign",
+      "text": "Warnschild für elektrisch aufgeladene Haare"
+    },
+    "entities/egg-realm-16-15-bastion-a/title": {
+      "src": "8c75a7881aa4a6e2",
+      "en": "Helmet Hair Zone",
+      "text": "Strubbelhaar-Zone"
+    },
+    "entities/egg-realm-16-15-bastion-a/message": {
+      "src": "a460857b121cbc3e",
+      "en": "A copper plaque crackles softly: 'Warning: standing near Fulmin's lightning coils turns all hero hairstyles 200% spiky!'",
+      "text": "Eine Kupfertafel knistert leise: 'Achtung: Wer zu nah an Fulmins Blitzspulen steht, bekommt zu 200 % eine Stachelfrisur!'"
+    },
+    "entities/egg-realm-16-15-bastion-b/label": {
+      "src": "5b1eba0455a7fb66",
+      "en": "Clipboard of Tiny Chores",
+      "text": "Klemmbrett voller kleiner Aufgaben"
+    },
+    "entities/egg-realm-16-15-bastion-b/title": {
+      "src": "d4ea57aad0ad05e1",
+      "en": "Helper Function Manifesto",
+      "text": "Regeln für Hilfsfunktionen"
+    },
+    "entities/egg-realm-16-15-bastion-b/message": {
+      "src": "a8a8313d69449592",
+      "en": "Elder Ada's note reads: 'Why write one giant messy spell when two tidy little helper functions can share the work?'",
+      "text": "Auf der Notiz der Ältesten Ada steht: 'Warum einen riesigen, chaotischen Zauber schreiben, wenn sich zwei ordentliche kleine Hilfsfunktionen die Arbeit teilen können?'"
+    },
+    "entities/rune-16-15-r1/label": {
+      "src": "2c33d86568b348ad",
+      "en": "Skill Rune: Follow the Two Helpers",
+      "text": "Übungsrune: Folge den zwei Helfern"
+    },
+    "entities/rune-16-15-r2/label": {
+      "src": "1dc75b76c7fe9b43",
+      "en": "Skill Rune: The Gear Reader Returns Nothing",
+      "text": "Übungsrune: Der Zahnradleser gibt nichts zurück"
+    },
+    "entities/rune-16-15-r3/label": {
+      "src": "5b2b23c8fe8b1fef",
+      "en": "Skill Rune: Read One Coil",
+      "text": "Übungsrune: Lies eine Spule ab"
+    },
+    "entities/rune-16-15-r4/label": {
+      "src": "1bcbcac6d5a2ae6a",
+      "en": "Skill Rune: Add Up Every Coil",
+      "text": "Übungsrune: Addiere alle Spulen"
+    },
+    "entities/rune-16-15-r5/label": {
+      "src": "b8b8815036daf4cd",
+      "en": "Skill Rune: Label One Coil",
+      "text": "Übungsrune: Beschrifte eine Spule"
+    },
+    "entities/rune-16-15-r6/label": {
+      "src": "e753d87b65522e05",
+      "en": "Skill Rune: The Badge Shows Curly Braces",
+      "text": "Übungsrune: Das Abzeichen zeigt geschweifte Klammern"
+    }
+  }
+}

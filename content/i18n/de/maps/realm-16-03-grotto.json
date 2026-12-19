@@ -1,0 +1,215 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "07133c1fd19780ae",
+      "en": "Pearl Grotto",
+      "text": "Perlengrotte"
+    },
+    "regions/realm-16-03-grotto-r0/name": {
+      "src": "cfca9aca449af7bb",
+      "en": "Pearl Grotto Camp",
+      "text": "Perlengrotten-Lager"
+    },
+    "regions/realm-16-03-grotto-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-03-grotto-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-03-grotto-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-03-grotto-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-03-grotto-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-03-grotto-r6/name": {
+      "src": "a8270f4551cbbba4",
+      "en": "Nacre's Logic Vault",
+      "text": "Nacres Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-02-market/label": {
+      "src": "aa256e4ba918d8b2",
+      "en": "Return to Driftwood Market",
+      "text": "Zurück zum Treibholzmarkt"
+    },
+    "entities/trigger-trial-16-03-01/label": {
+      "src": "19ead98dff27985b",
+      "en": "Finding the Biggest Pearl!",
+      "text": "Finde die größte Perle!"
+    },
+    "entities/trigger-trial-16-03-02/label": {
+      "src": "41db91b295761ac9",
+      "en": "Fix the Pearl Sorter!",
+      "text": "Repariere den Perlen-Sortierer!"
+    },
+    "entities/trigger-trial-16-03-02b/label": {
+      "src": "4af2c12bedd0b4ae",
+      "en": "Number the Pearl Shelves (range(start, stop))",
+      "text": "Nummeriere die Perlenregale (range(start, stop))"
+    },
+    "entities/trigger-trial-16-03-03/label": {
+      "src": "67fefd8e31afb7d4",
+      "en": "Slice Pearls & Shell Codes",
+      "text": "Schneide Perlen & Muschel-Codes zu"
+    },
+    "entities/trigger-trial-16-03-03b/label": {
+      "src": "b9ca3cd18c5cafac",
+      "en": "Sum and Smallest Together (sum & min)",
+      "text": "Summe und Kleinstes zusammen (sum & min)"
+    },
+    "entities/trigger-trial-16-03-04/label": {
+      "src": "3c893f9475410724",
+      "en": "Weigh Pearls with float(), max(), and min()",
+      "text": "Wiege Perlen mit float(), max() und min()"
+    },
+    "entities/trigger-trial-16-03-04b/label": {
+      "src": "36403214b6bab3d0",
+      "en": "Split the Pearls Evenly (/)",
+      "text": "Teile die Perlen gleichmäßig auf (/)"
+    },
+    "entities/trigger-trial-16-03-05/label": {
+      "src": "97748250caa0ad8d",
+      "en": "Build a Filtered List",
+      "text": "Baue eine gefilterte Liste"
+    },
+    "entities/trigger-trial-16-03-06/label": {
+      "src": "74d92ae61f665016",
+      "en": "Unlock Nacre's Shell Vault (Boss)",
+      "text": "Öffne Nacres Muschel-Gewölbe (Boss)"
+    },
+    "entities/vault-dragon-nacre/label": {
+      "src": "a8270f4551cbbba4",
+      "en": "Nacre's Logic Vault",
+      "text": "Nacres Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-04-lighthouse/label": {
+      "src": "dfd4d6a6d27e204e",
+      "en": "Portal to Maelstrom Lighthouse",
+      "text": "Portal zum Mahlstrom-Leuchtturm"
+    },
+    "entities/chest-realm-16-03-grotto-1/label": {
+      "src": "a31082b22c947c6d",
+      "en": "Pearl Grotto Chest #1",
+      "text": "Perlengrotten-Truhe #1"
+    },
+    "entities/chest-realm-16-03-grotto-2/label": {
+      "src": "a3107fb22c947754",
+      "en": "Pearl Grotto Chest #2",
+      "text": "Perlengrotten-Truhe #2"
+    },
+    "entities/chest-realm-16-03-grotto-3/label": {
+      "src": "a31080b22c947907",
+      "en": "Pearl Grotto Chest #3",
+      "text": "Perlengrotten-Truhe #3"
+    },
+    "entities/chest-realm-16-03-grotto-4/label": {
+      "src": "a3107db22c9473ee",
+      "en": "Pearl Grotto Chest #4",
+      "text": "Perlengrotten-Truhe #4"
+    },
+    "entities/chest-realm-16-03-grotto-5/label": {
+      "src": "a3107eb22c9475a1",
+      "en": "Pearl Grotto Chest #5",
+      "text": "Perlengrotten-Truhe #5"
+    },
+    "entities/chest-realm-16-03-grotto-6/label": {
+      "src": "a3107bb22c947088",
+      "en": "Pearl Grotto Chest #6",
+      "text": "Perlengrotten-Truhe #6"
+    },
+    "entities/bonus-realm-16-03-grotto/label": {
+      "src": "811ac200a2f0d4cf",
+      "en": "Secret Rune: Nacre's Min Riddle!",
+      "text": "Geheimrune: Nacres Min-Rätsel!"
+    },
+    "entities/egg-realm-16-03-grotto-a/label": {
+      "src": "054849dba9fa2fd7",
+      "en": "Glowing Clam Jukebox",
+      "text": "Leuchtende Muschel-Jukebox"
+    },
+    "entities/egg-realm-16-03-grotto-a/title": {
+      "src": "946b264c52bde665",
+      "en": "16-Bit Chiptune Clam",
+      "text": "16-Bit-Chiptune-Muschel"
+    },
+    "entities/egg-realm-16-03-grotto-a/message": {
+      "src": "a3a6aa30133fb6ef",
+      "en": "When you tap the giant clam, it plays a bouncy 16-bit ocean tune! Pip does a happy tail-wiggle dance on the wet sand.",
+      "text": "Wenn du die Riesenmuschel antippst, spielt sie eine fröhliche 16-Bit-Meeresmelodie! Pip macht einen vergnügten Schwanzwackel-Tanz im nassen Sand."
+    },
+    "entities/egg-realm-16-03-grotto-b/label": {
+      "src": "ea44d7bc7c0dcbf7",
+      "en": "Carved Cave Wall",
+      "text": "Eingeritzte Höhlenwand"
+    },
+    "entities/egg-realm-16-03-grotto-b/title": {
+      "src": "06b51ec05aa6fd90",
+      "en": "The Doorway Doodle",
+      "text": "Die Türen-Kritzelei"
+    },
+    "entities/egg-realm-16-03-grotto-b/message": {
+      "src": "b0209aa288bb2a0f",
+      "en": "An old explorer scratched a diagram on the rock: 'Slice [1:4] stops right in front of door 4. Do not bump your nose on door 4!'",
+      "text": "Ein alter Entdecker hat eine Zeichnung in den Fels geritzt: 'Der Ausschnitt [1:4] stoppt genau vor Tür 4. Stoß dir nicht die Nase an Tür 4!'"
+    },
+    "entities/rune-16-03-r1/label": {
+      "src": "054f7e144a3e37ba",
+      "en": "Skill Rune: The Shell Line Crashes",
+      "text": "Übungsrune: Die Muschelreihe stürzt ab"
+    },
+    "entities/rune-16-03-r2/label": {
+      "src": "54e5ec8c61945ae6",
+      "en": "Skill Rune: Count the Cave Steps",
+      "text": "Übungsrune: Zähle die Höhlenstufen"
+    },
+    "entities/rune-16-03-r3/label": {
+      "src": "c323b0a8a9b82f36",
+      "en": "Skill Rune: Slice the Fish Parade",
+      "text": "Übungsrune: Schneide die Fischparade zu"
+    },
+    "entities/rune-16-03-r4/label": {
+      "src": "fcc53bb83330534c",
+      "en": "Skill Rune: Measure the Deep Pools",
+      "text": "Übungsrune: Miss die tiefen Becken"
+    },
+    "entities/rune-16-03-r5/label": {
+      "src": "52591373654323b1",
+      "en": "Skill Rune: Share the Glow Stones",
+      "text": "Übungsrune: Teile die Leuchtsteine"
+    },
+    "entities/rune-16-03-r6/label": {
+      "src": "19335e2430dde811",
+      "en": "Skill Rune: Keep the Tiny Pebbles",
+      "text": "Übungsrune: Behalte die kleinen Kiesel"
+    }
+  }
+}

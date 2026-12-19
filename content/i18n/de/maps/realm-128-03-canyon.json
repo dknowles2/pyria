@@ -1,0 +1,60 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "f0e5ddf94f0808e9",
+      "en": "Sunstone Terraces",
+      "text": "Sonnenstein-Terrassen"
+    },
+    "regions/reg-128-03-entry/name": {
+      "src": "350b5d4945a3116a",
+      "en": "Sunstone Approach",
+      "text": "Sonnenstein-Zugang"
+    },
+    "regions/reg-128-03-plaza/name": {
+      "src": "829b99309fa704d5",
+      "en": "Marble Colonnade",
+      "text": "Marmor-Säulengang"
+    },
+    "regions/reg-128-03-shrine/name": {
+      "src": "463af2958044b50d",
+      "en": "Solaris's Sun Sanctum",
+      "text": "Solaris' Sonnensanktum"
+    },
+    "entities/npc-ada-128-03/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram-128-03/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/vault-solaris/label": {
+      "src": "5d95c86a07d7a5f3",
+      "en": "Solaris's Shrine",
+      "text": "Solaris' Schrein"
+    },
+    "entities/portal-128-03/label": {
+      "src": "cc6fb5062033b4ea",
+      "en": "Realm Travel Portal",
+      "text": "Reichs-Reiseportal"
+    },
+    "entities/chest-128-03-1/label": {
+      "src": "2e8394fee372e2a1",
+      "en": "Sun-Arch Chest",
+      "text": "Sonnenbogen-Truhe"
+    },
+    "entities/chest-128-03-2/label": {
+      "src": "c90e636d363816b4",
+      "en": "Colonnade Cache",
+      "text": "Säulengang-Versteck"
+    },
+    "entities/chest-128-03-3/label": {
+      "src": "086ad20fe78607dd",
+      "en": "Terrace Lookout Chest",
+      "text": "Terrassenausblick-Truhe"
+    }
+  }
+}

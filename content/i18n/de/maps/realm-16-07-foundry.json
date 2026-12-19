@@ -1,0 +1,210 @@
+{
+  "locale": "de",
+  "entries": {
+    "name": {
+      "src": "7c87d21027fbb58e",
+      "en": "Steam Foundry",
+      "text": "Dampfschmiede"
+    },
+    "regions/realm-16-07-foundry-r0/name": {
+      "src": "96b94cc8106029db",
+      "en": "Steam Foundry Camp",
+      "text": "Lager an der Dampfschmiede"
+    },
+    "regions/realm-16-07-foundry-r1/name": {
+      "src": "5c61c3677a728c3f",
+      "en": "First Crossing",
+      "text": "Erster Übergang"
+    },
+    "regions/realm-16-07-foundry-r2/name": {
+      "src": "f35c62a433b9604b",
+      "en": "Outer Sanctum",
+      "text": "Äußeres Heiligtum"
+    },
+    "regions/realm-16-07-foundry-r3/name": {
+      "src": "108cf4a3205d8164",
+      "en": "Central Terrace",
+      "text": "Zentrale Terrasse"
+    },
+    "regions/realm-16-07-foundry-r4/name": {
+      "src": "0ecba9ec3cf9a539",
+      "en": "Upper Approach",
+      "text": "Oberer Zugang"
+    },
+    "regions/realm-16-07-foundry-r5/name": {
+      "src": "cc20f3d5fb773d8f",
+      "en": "Inner Bastion",
+      "text": "Innere Bastion"
+    },
+    "regions/realm-16-07-foundry-r6/name": {
+      "src": "5ceeb53d21935c38",
+      "en": "Piston's Logic Vault",
+      "text": "Pistons Logik-Gewölbe"
+    },
+    "entities/npc-elder-ada/label": {
+      "src": "d5ef44c29fcfd22b",
+      "en": "Elder Ada",
+      "text": "Älteste Ada"
+    },
+    "entities/npc-bram/label": {
+      "src": "7fa6623a0a33c2ac",
+      "en": "Bram the Tinkerer",
+      "text": "Bram der Tüftler"
+    },
+    "entities/workshop-bram-anvil/label": {
+      "src": "f244f412ec4a33be",
+      "en": "Bram's Workshop",
+      "text": "Brams Werkstatt"
+    },
+    "entities/portal-back-realm-16-06-pendulum/label": {
+      "src": "a7c37f8cd1d8267a",
+      "en": "Return to Pendulum Halls",
+      "text": "Zurück zu den Pendelhallen"
+    },
+    "entities/trigger-trial-16-07-01/label": {
+      "src": "25f849630c1cff66",
+      "en": "Your First Custom Function (def)!",
+      "text": "Deine erste eigene Funktion (def)!"
+    },
+    "entities/trigger-trial-16-07-02/label": {
+      "src": "f7411e55b4ea2f68",
+      "en": "Fix the Steam Function!",
+      "text": "Repariere die Dampf-Funktion!"
+    },
+    "entities/trigger-trial-16-07-03/label": {
+      "src": "00b534c4ee3ea0a2",
+      "en": "Define a Shout Spell",
+      "text": "Definiere einen Rufzauber"
+    },
+    "entities/trigger-trial-16-07-04/label": {
+      "src": "79cd55183283ea44",
+      "en": "Pass an Input into a Function",
+      "text": "Übergib eine Eingabe an eine Funktion"
+    },
+    "entities/trigger-trial-16-07-04b/label": {
+      "src": "8815747a4edbe821",
+      "en": "Greet Any Dragon (Input Practice)",
+      "text": "Begrüße jeden Drachen (Eingabe-Übung)"
+    },
+    "entities/trigger-trial-16-07-05/label": {
+      "src": "af975efab2b324cc",
+      "en": "Return a Value!",
+      "text": "Gib einen Wert zurück!"
+    },
+    "entities/trigger-trial-16-07-05b/label": {
+      "src": "f18c572a2a5b8678",
+      "en": "Multiply Burners & Heat (Two Inputs)",
+      "text": "Multipliziere Brenner & Hitze (Zwei Eingaben)"
+    },
+    "entities/trigger-trial-16-07-06/label": {
+      "src": "4dece4339e59c6a2",
+      "en": "Release Piston's Pressure Valve (Boss)",
+      "text": "Öffne Pistons Druckventil (Boss)"
+    },
+    "entities/vault-dragon-piston/label": {
+      "src": "5ceeb53d21935c38",
+      "en": "Piston's Logic Vault",
+      "text": "Pistons Logik-Gewölbe"
+    },
+    "entities/portal-to-realm-16-08-chronometer/label": {
+      "src": "957004daa8fbc4c6",
+      "en": "Portal to Grand Chronometer",
+      "text": "Portal zum Großen Chronometer"
+    },
+    "entities/chest-realm-16-07-foundry-1/label": {
+      "src": "d4446598b3c6018d",
+      "en": "Steam Foundry Chest #1",
+      "text": "Dampfschmiede-Truhe #1"
+    },
+    "entities/chest-realm-16-07-foundry-2/label": {
+      "src": "d4446298b3c5fc74",
+      "en": "Steam Foundry Chest #2",
+      "text": "Dampfschmiede-Truhe #2"
+    },
+    "entities/chest-realm-16-07-foundry-3/label": {
+      "src": "d4446398b3c5fe27",
+      "en": "Steam Foundry Chest #3",
+      "text": "Dampfschmiede-Truhe #3"
+    },
+    "entities/chest-realm-16-07-foundry-4/label": {
+      "src": "d4446098b3c5f90e",
+      "en": "Steam Foundry Chest #4",
+      "text": "Dampfschmiede-Truhe #4"
+    },
+    "entities/chest-realm-16-07-foundry-5/label": {
+      "src": "d4446198b3c5fac1",
+      "en": "Steam Foundry Chest #5",
+      "text": "Dampfschmiede-Truhe #5"
+    },
+    "entities/chest-realm-16-07-foundry-6/label": {
+      "src": "d4445e98b3c5f5a8",
+      "en": "Steam Foundry Chest #6",
+      "text": "Dampfschmiede-Truhe #6"
+    },
+    "entities/bonus-realm-16-07-foundry/label": {
+      "src": "bb5217571aaa8f5d",
+      "en": "Secret Rune: Piston's Return Riddle!",
+      "text": "Geheimrune: Pistons return-Rätsel!"
+    },
+    "entities/egg-realm-16-07-foundry-a/label": {
+      "src": "a7b3fe9b592093a7",
+      "en": "Whistling Teakettle",
+      "text": "Pfeifender Teekessel"
+    },
+    "entities/egg-realm-16-07-foundry-a/title": {
+      "src": "132303de1f663ffe",
+      "en": "Bram's Steam Cocoa Maker",
+      "text": "Brams Dampf-Kakaomaschine"
+    },
+    "entities/egg-realm-16-07-foundry-a/message": {
+      "src": "acc08ed3b13e2955",
+      "en": "A giant forge boiler is piped straight into a tiny mug labeled: 'def make_cocoa(marshmallows): return marshmallows * 10'.",
+      "text": "Ein riesiger Schmiedekessel ist direkt mit einer winzigen Tasse verbunden, auf der steht: 'def make_cocoa(marshmallows): return marshmallows * 10'."
+    },
+    "entities/egg-realm-16-07-foundry-b/label": {
+      "src": "3cdcab7afd9cedd1",
+      "en": "Scorched Sticky Note",
+      "text": "Angesengter Haftzettel"
+    },
+    "entities/egg-realm-16-07-foundry-b/title": {
+      "src": "c2a8ce049d5163ae",
+      "en": "Lord Null's Singed Eyebrow",
+      "text": "Lord Nulls angesengte Augenbraue"
+    },
+    "entities/egg-realm-16-07-foundry-b/message": {
+      "src": "3d402001b25ac508",
+      "en": "A slightly toasted note reads: 'Reminder to minions: check which way the steam vent points before pulling the red lever.'",
+      "text": "Auf einem leicht angekokelten Zettel steht: 'Erinnerung an alle Schergen: Schaut zuerst, wohin das Dampfventil zeigt, bevor ihr den roten Hebel zieht.'"
+    },
+    "entities/rune-16-07-r1/label": {
+      "src": "fe2bb855d761ccac",
+      "en": "Skill Rune: The Bell That Won't Ring",
+      "text": "Übungsrune: Die Glocke, die nicht läutet"
+    },
+    "entities/rune-16-07-r2/label": {
+      "src": "dc16056635fe63e2",
+      "en": "Skill Rune: Vent the Steam Three Times",
+      "text": "Übungsrune: Lass dreimal Dampf ab"
+    },
+    "entities/rune-16-07-r3/label": {
+      "src": "1eeda81a515ea76d",
+      "en": "Skill Rune: Blast With Extra Power",
+      "text": "Übungsrune: Stoß mit Extrakraft"
+    },
+    "entities/rune-16-07-r4/label": {
+      "src": "bd97481898dea455",
+      "en": "Skill Rune: Ring In the Workers",
+      "text": "Übungsrune: Läute die Arbeiter herbei"
+    },
+    "entities/rune-16-07-r5/label": {
+      "src": "e71c00e14efda1eb",
+      "en": "Skill Rune: Triple the Oven Heat",
+      "text": "Übungsrune: Verdreifache die Ofenhitze"
+    },
+    "entities/rune-16-07-r6/label": {
+      "src": "bdfef32b1183198c",
+      "en": "Skill Rune: Let Off Some Steam",
+      "text": "Übungsrune: Lass etwas Dampf ab"
+    }
+  }
+}
