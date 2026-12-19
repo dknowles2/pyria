@@ -25,8 +25,7 @@
  *      `?v=` tags load two copies of the module, and a locale set on one copy
  *      never reaches modules holding the other.
  */
-import path from 'node:path';
-import ts from 'typescript';
+import { parseModule, walkWithScopes } from './js-ast.mjs';
 
 const HELPERS = new Set(['t', 'tPlural']);
 
@@ -44,41 +43,13 @@ function isI18nSpecifier(text) {
   return /(^|\/)i18n\.js(\?|$)/.test(text);
 }
 
-/** Builds a TypeScript program over in-memory sources so tests need no files. */
-function createProgram(sources) {
-  const options = {
-    allowJs: true,
-    checkJs: false,
-    noEmit: true,
-    noResolve: true,
-    target: ts.ScriptTarget.ESNext,
-    module: ts.ModuleKind.ESNext,
-  };
-  const byName = new Map(sources.map((s) => [path.resolve('/virtual', s.rel), s]));
-  const host = ts.createCompilerHost(options);
-  host.fileExists = (name) => byName.has(path.resolve(name));
-  host.readFile = (name) => byName.get(path.resolve(name))?.text;
-  host.getSourceFile = (name, languageVersion) => {
-    const source = byName.get(path.resolve(name));
-    return source ? ts.createSourceFile(name, source.text, languageVersion, true) : undefined;
-  };
-  const program = ts.createProgram([...byName.keys()], options, host);
-  return { program, byName };
-}
-
-/** True when `node` runs only once some function or constructor is called. */
-function runsLater(node) {
-  for (let p = node.parent; p; p = p.parent) {
-    if (ts.isFunctionLike(p)) return true;
-    // A non-static class field initializer runs per instance, inside the
-    // constructor. A static one runs when the class is defined.
-    if (ts.isPropertyDeclaration(p) && ts.isClassLike(p.parent)) {
-      const isStatic = ts.getCombinedModifierFlags(p) & ts.ModifierFlags.Static;
-      if (!isStatic) return true;
-    }
-    if (ts.isClassStaticBlockDeclaration?.(p)) return false;
+function staticStringValue(node) {
+  if (!node) return null;
+  if (node.type === 'Literal' && typeof node.value === 'string') return node.value;
+  if (node.type === 'TemplateLiteral' && node.expressions.length === 0) {
+    return node.quasis[0]?.value?.cooked ?? null;
   }
-  return false;
+  return null;
 }
 
 /**
@@ -88,61 +59,53 @@ function runsLater(node) {
  */
 export function checkI18nCalls(sources, english) {
   const problems = [];
-  const { program, byName } = createProgram(sources);
-  const checker = program.getTypeChecker();
   const specifiers = new Map();
 
-  for (const [fileName, source] of byName) {
-    const sf = program.getSourceFile(fileName);
-    if (!sf) continue;
-    const at = (node) => `${source.rel}:${sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1}`;
+  for (const source of sources) {
+    const ast = parseModule(source.text);
+    const at = (node) => `${source.rel}:${node.loc.start.line}`;
 
-    for (const stmt of sf.statements) {
-      if (ts.isImportDeclaration(stmt) && ts.isStringLiteral(stmt.moduleSpecifier)) {
-        const spec = stmt.moduleSpecifier.text;
+    for (const stmt of ast.body) {
+      if (stmt.type === 'ImportDeclaration' && typeof stmt.source.value === 'string') {
+        const spec = stmt.source.value;
         if (isI18nSpecifier(spec)) specifiers.set(source.rel, spec);
       }
     }
 
-    const visit = (node) => {
-      if (ts.isStringLiteral(node) && /\$\{\s*t(Plural)?\(/.test(node.text)) {
+    walkWithScopes(ast, (node, { resolve, runsLater }) => {
+      if (node.type === 'Literal' && typeof node.value === 'string' && /\$\{\s*t(Plural)?\(/.test(node.value)) {
         problems.push(
           `${at(node)}: \${t(...)} is inside a plain quoted string, so it shows as text. Use backticks.`
         );
       }
       if (
-        ts.isCallExpression(node) &&
-        ts.isIdentifier(node.expression) &&
-        HELPERS.has(node.expression.text)
+        node.type === 'CallExpression' &&
+        node.callee.type === 'Identifier' &&
+        HELPERS.has(node.callee.name)
       ) {
-        checkCall(node, sf, at);
+        checkCall(node, resolve, runsLater, at);
       }
-      ts.forEachChild(node, visit);
-    };
-    visit(sf);
+    });
   }
 
-  function checkCall(call, sf, at) {
-    const name = call.expression.text;
+  function checkCall(call, resolve, runsLater, at) {
+    const name = call.callee.name;
 
     // 1. The name must reach the i18n.js import.
-    const decl = checker.getSymbolAtLocation(call.expression)?.declarations?.[0];
-    if (!decl) {
+    const binding = resolve(name);
+    if (!binding) {
       problems.push(`${at(call)}: calls ${name}() but never imports it from i18n.js`);
-    } else if (!ts.isImportSpecifier(decl)) {
+    } else if (binding.kind !== 'import') {
       problems.push(
         `${at(call)}: ${name}() here calls a local variable or parameter named ${name}, ` +
           `not the ${name}() from i18n.js. Rename the local.`
       );
-    } else {
-      const spec = decl.parent.parent.parent.moduleSpecifier;
-      if (!ts.isStringLiteral(spec) || !isI18nSpecifier(spec.text)) {
-        problems.push(`${at(call)}: ${name}() is imported from ${spec.getText(sf)}, not i18n.js`);
-      }
+    } else if (!isI18nSpecifier(binding.specifier)) {
+      problems.push(`${at(call)}: ${name}() is imported from '${binding.specifier}', not i18n.js`);
     }
 
     // 2. Not at module scope.
-    if (!runsLater(call)) {
+    if (!runsLater) {
       problems.push(
         `${at(call)}: ${name}() runs when the module loads, before init() sets the locale, ` +
           'so it freezes English. Call it inside a function.'
@@ -150,11 +113,10 @@ export function checkI18nCalls(sources, english) {
     }
 
     // 3. The key must exist.
-    const keyArg = call.arguments[0];
-    if (!keyArg || !(ts.isStringLiteral(keyArg) || ts.isNoSubstitutionTemplateLiteral(keyArg))) {
+    const key = staticStringValue(call.arguments[0]);
+    if (key === null) {
       return; // A key built at run time; validate-i18n checks key tables instead.
     }
-    const key = keyArg.text;
     let texts;
     if (name === 't') {
       if (!(key in english)) {
@@ -174,11 +136,12 @@ export function checkI18nCalls(sources, english) {
 
     // 4. Placeholders and passed values must match.
     const varsArg = name === 't' ? call.arguments[1] : call.arguments[2];
-    if (varsArg && !ts.isObjectLiteralExpression(varsArg)) return; // Built elsewhere.
+    if (varsArg && varsArg.type !== 'ObjectExpression') return; // Built elsewhere.
     const given = new Set();
     for (const prop of varsArg?.properties || []) {
-      if (ts.isSpreadAssignment(prop) || !prop.name || ts.isComputedPropertyName(prop.name)) return;
-      given.add(prop.name.text);
+      if (prop.type === 'SpreadElement' || prop.computed) return;
+      const propName = prop.key.type === 'Identifier' ? prop.key.name : String(prop.key.value);
+      given.add(propName);
     }
     const needed = new Set();
     for (const text of texts) for (const p of placeholdersIn(text)) needed.add(p);
